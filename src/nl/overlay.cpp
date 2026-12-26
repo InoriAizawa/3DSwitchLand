@@ -1344,13 +1344,14 @@ void Overlay::DrawControlHints(float width, float height) {
 
 /// 3dnewland: a gamepad combo's capture (Quick save, Quick load) counting down to when it takes what is held. `until`
 /// is on the host's clock (steady_clock, seconds).
-static std::string ComboPrompt(double until, bool brief) {
+static std::string ComboPrompt(double until, bool brief, bool any = false) {   // any: one button or none will do
     const double now =
         std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
     const int left = std::max(0, static_cast<int>(std::ceil(until - now)));
     char text[96];
     std::snprintf(text, sizeof(text),
-                  brief ? "Hold the buttons: %d" : "Hold two gamepad buttons or more: %d   (Esc cancels)", left);
+                  brief ? "Hold the buttons: %d" : any ? "Hold it, or nothing for off: %d"
+                                                       : "Hold two gamepad buttons or more: %d   (Esc cancels)", left);
     return text;
 }
 
@@ -1429,7 +1430,6 @@ void Overlay::DrawControls(float scale, float label_width,
             ButtonGlyphs::Keys("Crouch: {L} or {R} (also {ZL} or {ZR})        Stocked item: {Select}"),
             ButtonGlyphs::Keys("Settings: {Close}        Fullscreen: F11"),
             "Fast-forward, held: the right stick's click, or G",
-            "Texture packs off and on (to compare): the left stick's click, or T",
         };
         // a pad chooses and goes back in menus with its own layout's buttons (nl/glyphs.cpp), whatever A and B do in play
         const u32 dev = ButtonGlyphs::device.load();
@@ -1453,7 +1453,7 @@ void Overlay::DrawControls(float scale, float label_width,
         ImGui::PushID(row.id);
         Label(row.label.c_str(), label_width);
         if (snapshot.capturing == row.id) {
-            const std::string prompt = row.id >= ControlsSnapshot::ComboRow ? ComboPrompt(snapshot.combo_until, false)
+            const std::string prompt = row.id >= ControlsSnapshot::ComboRow ? ComboPrompt(snapshot.combo_until, false, row.id == ControlsSnapshot::ComboRow + 2)
                                        : row.id >= 100 ? "Move a stick...   (Esc cancels)"
                                                        : "Press a button, trigger or key...   (Esc cancels)";
             // The same ID whatever the label, so focus stays on the row while it changes.
@@ -1472,7 +1472,7 @@ void Overlay::DrawControls(float scale, float label_width,
         if (row.id < ControlsSnapshot::ComboRow) bind_row(row);
     }
     if (native) {
-        Section("QUICK SAVE AND LOAD");
+        Section("SHORTCUTS");
         for (const auto& row : snapshot.rows) {
             if (row.id >= ControlsSnapshot::ComboRow) bind_row(row);
         }

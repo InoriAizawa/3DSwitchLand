@@ -1656,6 +1656,14 @@ int video_pad_any_held(void) {   /* for a new binding: the button that chose the
     if (gc) for (int b = 0; b < SDL_CONTROLLER_BUTTON_MAX; b++) if (SDL_GameControllerGetButton(gc, (SDL_GameControllerButton)b)) return 1;
     return 0;
 }
+int video_combo_single(unsigned mask) {   /* one button alone that may be a combo of its own (the texture packs'): not one the game, the settings or fast-forward use */
+    for (int b = 0; b < SDL_CONTROLLER_BUTTON_MAX; b++)
+        if (mask == input_combo_bit(b))
+            return input_pad_control_now(b) < 0 && b != SDL_CONTROLLER_BUTTON_BACK && b != SDL_CONTROLLER_BUTTON_START &&
+                   b != SDL_CONTROLLER_BUTTON_GUIDE && b != SDL_CONTROLLER_BUTTON_RIGHTSTICK;
+    return 0;
+}
+static void packs_toggle(void);
 unsigned video_pad_combo_held(void) {   /* the pad's buttons held now, as combo bits: what a combo's 5 s count ends on */
     unsigned m = 0;
     if (!gc) return 0;
@@ -1713,13 +1721,14 @@ static int combo_event(const SDL_Event *e) {   /* 1: a combo went off, the event
     for (int i = 0; i < COMBO_COUNT; i++) {
         const unsigned m = input_combo(i);
         if (!(m & bit) || (combo_held & m) != m || (combo_fired >> i & 1)) continue;
+        if (m == bit && !video_combo_single(m)) continue;   /* (a single button given to the game since: the game's) */
         combo_fired |= 1u << i;
         if (select_waiting) select_spent = 1;
         for (int b = 0; b < SDL_CONTROLLER_BUTTON_MAX; b++) if (m & ~bit & input_combo_bit(b)) input_pad_sdl(b, 0);
         if (m & ~bit & input_combo_bit(PAD_TRIGGER_LEFT)) input_pad_sdl(PAD_TRIGGER_LEFT, 0);
         if (m & ~bit & input_combo_bit(PAD_TRIGGER_RIGHT)) input_pad_sdl(PAD_TRIGGER_RIGHT, 0);
-        fprintf(stderr, "native: %s (gamepad combo)\n", i == COMBO_SAVE ? "quick save" : "quick load");
-        if (i == COMBO_SAVE) nl_state_quick_save(); else nl_state_quick_load();
+        fprintf(stderr, "native: %s (gamepad combo)\n", i == COMBO_SAVE ? "quick save" : i == COMBO_LOAD ? "quick load" : "texture packs");
+        if (i == COMBO_SAVE) nl_state_quick_save(); else if (i == COMBO_LOAD) nl_state_quick_load(); else packs_toggle();
         return 1;
     }
     return 0;
@@ -1970,7 +1979,7 @@ static void pad_axes(void) {
 
 /* next screen layout (F9, the gamepad's Back/Select): a label shows the new layout for 1.5 s, and the choice is saved */
 static double toast_until; static int toast_dirty; static const char *toast_text;
-/* (#13) L3 or T, unless bound to a game button: the texture packs hidden or shown again, said where the layout label
+/* (#13) The Controls tab's combo (input.c) or T, unless bound to a game button: the texture packs hidden or shown again, said where the layout label
    goes (the game's own textures to compare with; not saved) */
 static void packs_toggle(void) {
     static char shown[64];
@@ -2617,9 +2626,6 @@ int video_frame(void) {
             }
             if (e.cbutton.button == SDL_CONTROLLER_BUTTON_RIGHTSTICK && input_pad_control_now(e.cbutton.button) < 0) {
                 ff_pad = e.type == SDL_CONTROLLERBUTTONDOWN; break; }   /* fast-forward (video_fast_forward) */
-            if (e.cbutton.button == SDL_CONTROLLER_BUTTON_LEFTSTICK && input_pad_control_now(e.cbutton.button) < 0) {
-                if (e.type == SDL_CONTROLLERBUTTONDOWN && !nl_overlay_visible()) packs_toggle();   /* (#13) */
-                break; }
             input_pad_sdl(e.cbutton.button, e.type == SDL_CONTROLLERBUTTONDOWN); break;
         case SDL_CONTROLLERAXISMOTION: if (!g_input_none) {
             {   /* a stick pushed past half way or a trigger pulled: this pad is in use */

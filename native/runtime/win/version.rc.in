@@ -1,0 +1,28 @@
+// What Windows shows of the program (Properties > Details, Task Manager, a firewall's question): its name, version and
+// where it comes from. CMake fills it in, for 3dnewland.exe and 3dnewland-direct.exe (native/CMakeLists.txt). Without it
+// both were nameless unsigned programs, one more reason for a virus scanner to guess wrong (#64).
+1 VERSIONINFO
+FILEVERSION @NL_VERSION_COMMAS@
+PRODUCTVERSION @NL_VERSION_COMMAS@
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "gminustwo"
+      VALUE "FileDescription", "@NL_RC_DESCRIPTION@"
+      VALUE "FileVersion", "@NL_NATIVE_VERSION@"
+      VALUE "InternalName", "@NL_RC_FILE@"
+      VALUE "LegalCopyright", "GPL-3.0, github.com/gminustwo/3DNewLand"
+      VALUE "OriginalFilename", "@NL_RC_FILE@.exe"
+      VALUE "ProductName", "3DNewLand"
+      VALUE "ProductVersion", "@NL_NATIVE_VERSION@"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

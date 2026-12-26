@@ -849,6 +849,12 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
     nl_nx_where((uintptr_t)ctx->lr.x, lr, sizeof lr);
     fprintf(stderr, "native: CRASH: %s (0x%x, ESR 0x%x) at %s, address 0x%llx; lr %s, sp 0x%llx\n", what, ctx->error_desc, ctx->esr,
             pc, (unsigned long long)ctx->far.x, lr, (unsigned long long)ctx->sp.x);
+    /* inside the 3DS's memory: the game's own address (a PC gives zeros where it was never given any, PWR_STRAY there
+       names such a read; #50) */
+    if (g_guest && ctx->far.x >= (u64)(uintptr_t)g_guest && ctx->far.x - (u64)(uintptr_t)g_guest < (1ull << 32)) {
+        const u32 at = (u32)(ctx->far.x - (u64)(uintptr_t)g_guest);
+        fprintf(stderr, "native:   the 3DS's address %08x (%s)\n", at, nl_nx_guest_present(at) ? "given" : "never given");
+    }
     fprintf(stderr, "native:   called from (frame pointers):\n");
     uintptr_t fp = (uintptr_t)ctx->fp.x;
     for (int i = 0; i < 32 && fp && !(fp & 7); i++) {

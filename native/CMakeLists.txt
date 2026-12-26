@@ -4,7 +4,7 @@
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
 project(nl_native C CXX)
-set(NL_NATIVE_VERSION "0.2.2")   # the launcher shows it; the native code's module.json records it
+set(NL_NATIVE_VERSION "0.2.3a")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp)
 set(NL_UPDATE_REPO "gminustwo/3DNewLand" CACHE STRING "GitHub repository whose releases the launcher offers as updates")
@@ -441,16 +441,22 @@ if(WIN32)
   target_link_libraries(3dnewland PRIVATE winmm shell32 dxgi dwmapi comdlg32 ole32 uuid ws2_32)   # ws2_32: soc.c   # ole32, uuid: the folder dialog
   # a window program: no console opens with it (the launcher logs to user/launcher.log, the game to the file it is given)
   set_target_properties(3dnewland PROPERTIES WIN32_EXECUTABLE TRUE)
-  # 3dnewland-direct.exe (runtime/win/direct.c): the game without the launcher. It is inside 3dnewland.exe (resource
-  # 200), and the launcher writes it beside the program once the native code is built. Windows' libraries only.
-  add_executable(3dnewland-direct WIN32 runtime/win/direct.c runtime/win/direct.rc)
+  # the name, version and source both programs carry (version.rc.in; "0.2.3a" is 0,2,3,0 as a number)
+  string(REGEX REPLACE "^([0-9]+)[.]([0-9]+)[.]([0-9]+).*$" "\\1,\\2,\\3,0" NL_VERSION_COMMAS "${NL_NATIVE_VERSION}")
+  set(NL_RC_FILE "3dnewland")
+  set(NL_RC_DESCRIPTION "3DNewLand")
+  configure_file(runtime/win/version.rc.in ${CMAKE_CURRENT_BINARY_DIR}/version.rc @ONLY)
+  target_sources(3dnewland PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/version.rc)
+  set(NL_RC_FILE "3dnewland-direct")
+  set(NL_RC_DESCRIPTION "3DNewLand (starts the game without the launcher)")
+  configure_file(runtime/win/version.rc.in ${CMAKE_CURRENT_BINARY_DIR}/direct/version.rc @ONLY)
+  # 3dnewland-direct.exe (runtime/win/direct.c): the game without the launcher, beside the program in the release's zip
+  # (tools/package/windows.py). Until 0.2.2 it was also inside 3dnewland.exe, which wrote it out when it was missing: a
+  # program that carries another and writes it is what virus scanners look for (#64). Windows' libraries only.
+  add_executable(3dnewland-direct WIN32 runtime/win/direct.c runtime/win/direct.rc ${CMAKE_CURRENT_BINARY_DIR}/direct/version.rc)
   set_target_properties(3dnewland-direct PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/direct)
   set_source_files_properties(runtime/win/direct.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/runtime/win/pwr.manifest;${CMAKE_CURRENT_SOURCE_DIR}/runtime/win/3dnewland.ico")
   target_link_options(3dnewland-direct PRIVATE -static -s)
-  set(NL_DIRECT_EXE ${CMAKE_CURRENT_BINARY_DIR}/direct/3dnewland-direct.exe)
-  configure_file(runtime/win/direct_embed.rc.in ${CMAKE_CURRENT_BINARY_DIR}/direct_embed.rc @ONLY)
-  target_sources(3dnewland PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/direct_embed.rc)
-  set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/direct_embed.rc PROPERTIES OBJECT_DEPENDS ${NL_DIRECT_EXE})
   add_dependencies(3dnewland 3dnewland-direct)
 endif()
 

@@ -221,12 +221,44 @@ static uint32_t sh(void) { return shmem ? shmem->addr : 0; }
    for a list that never ran, and a frozen screen). */
 static uint32_t *hdr(uint32_t q) { return (uint32_t *)(g_mem + q); }
 
+/* The last GX commands and completion interrupts, for the hang report: what a freeze waiting for the GPU was missing (under G) */
+enum { GXH_START, GXH_DONE, GXH_IRQ, GXH_LOST, GXH_HELD, GXH_TRIGGER, GXH_MENDED };
+#define GXH_CAP 48
+static struct { uint64_t ns; uint8_t what, id, queued; int8_t who; } gxh[GXH_CAP]; static unsigned gxh_n;
+static void gxh_note(int what, int id, uint32_t queued) {
+    const unsigned i = gxh_n++ % GXH_CAP;
+    gxh[i].ns = gxs_now(); gxh[i].what = (uint8_t)what; gxh[i].id = (uint8_t)id; gxh[i].queued = (uint8_t)queued; gxh[i].who = (int8_t)k_current_index();
+}
+
+/* The interrupt queue holds 52. As on the 3DS, VBlanks go in only while fewer than 32 wait, so that the other 20 places are
+   left to the GX commands' completions: the game's interrupt thread kept from running for under half a second (a thread
+   that holds the run token while the PC pages memory in or reads a slow disk) had the queue filled by VBlanks alone, a
+   completion that came then was dropped, and the game waited for its GPU for good (#61, #67: every log of a freeze had
+   the queue's "missed" mark, a healthy run's has none). PWR_GSP_VBLANK_FILLS=1: VBlanks up to 52, as before (a test). */
 void k_ev(int code, uint32_t a, uint32_t b);
 static void push_irq_now(int id) {
     k_ev(0x20, (uint32_t)id, 0);
     if (!shmem || !shmem->addr) return;
+    const int vblank = id == GSP_IRQ_VBLANK_TOP || id == GSP_IRQ_VBLANK_BOTTOM;
+    static int fills = -1; if (fills < 0) fills = getenv("PWR_GSP_VBLANK_FILLS") != NULL;
+    if (!vblank) {   /* PWR_TEST_IRQ_DROP=<n> (a test): the n-th completion from the quick load on is lost */
+        static long drop = -1, n; if (drop < 0) { const char *e = getenv("PWR_TEST_IRQ_DROP"); drop = e ? atol(e) : 0; }
+        extern int nl_test_loaded(void);
+        if (drop > 0 && nl_test_loaded() && ++n == drop) { gxh_note(GXH_LOST, id, 0); fprintf(stderr, "gsp: PWR_TEST_IRQ_DROP: interrupt %d dropped on purpose\n", id); return; }
+    }
     for (int t = 0; t < nthreads; t++) {
         uint32_t q = sh() + 0x40u * (uint32_t)t, old = __atomic_load_n(hdr(q), __ATOMIC_SEQ_CST), nw;
+        if (vblank && !fills && ((old >> 8) & 0xff) >= 0x20) {   /* the 3DS counts these at +4 and +8 */
+            const uint32_t c = q + (id == GSP_IRQ_VBLANK_TOP ? 4u : 8u);
+            wr32(c, rd32(c) + 1);
+            if (events[t]) k_signal(events[t]);
+            continue;
+        }
+        if (!vblank) {
+            const uint32_t waiting = (old >> 8) & 0xff;
+            gxh_note(waiting >= 0x34 ? GXH_LOST : GXH_IRQ, id, waiting);
+            static int told; if (waiting >= 0x34 && told < 5) { told++; fprintf(stderr, "[stall] gsp: a GPU completion (interrupt %d) lost: the game's interrupt queue was full\n", id); }
+        }
         do {
             uint32_t first = old & 0xff, count = (old >> 8) & 0xff;
             if (count >= 0x34) nw = old | 0x10000u;                /* missed */
@@ -253,6 +285,7 @@ static void push_irq(int id) {
             static int told;
             for (int i = 0; i < nheld && told < 5; i++) if (held[i] == id) { told++; fprintf(stderr, "gsp: interrupt %d twice in one held batch (both delivered)\n", id); break; }
         }
+        if (id != GSP_IRQ_VBLANK_TOP && id != GSP_IRQ_VBLANK_BOTTOM) gxh_note(GXH_HELD, id, (uint32_t)nheld);
         if (nheld < 64) held[nheld++] = id;
         return;
     }
@@ -321,6 +354,7 @@ static void take_fb_info(int screen) {
 }
 
 static int gx_busy;   /* the worker holds a popped command (under G) */
+static int gx_pending;   /* (the worker is asked to look: below) */
 
 /* PWR_GX_TIMELINE=1: one line per GX command start/end and per VBlank (pushed or held back), with host time */
 static int gxt = -1;
@@ -390,6 +424,46 @@ void gsp_vblank_hold_text(char *out, size_t n) {   /* (main.c's lock line) since
     pthread_mutex_unlock(&G);
 }
 
+/* The game's graphics library (nngx, 0x41CFA0): its command list's requests, how many it gave to the GPU and how many it has
+   counted done (by the completion interrupts). 0 when there is no list to read. */
+typedef struct { uint32_t at, list, count, issued, done, requests; int running, stopping; } Nngx;
+static int nngx_read(Nngx *n) {
+    static uint32_t at = 1; if (at == 1) at = nl_addr(0x41CFA0u);
+    memset(n, 0, sizeof *n); n->at = at;
+    if (!at) return 0;
+    n->list = rd32(at + 0xA0); n->running = rd8(at + 0x11); n->stopping = rd8(at + 0x18);
+    if (n->list < 0x08000000u || n->list >= 0x1F000000u || (n->list & 3)) return 0;
+    n->requests = rd32(n->list + 0x18); n->count = rd32(n->list + 0x20); n->issued = rd32(n->list + 0x24); n->done = rd32(n->list + 0x28);
+    return n->requests >= 0x08000000u && n->requests < 0x1F000000u && n->count <= 0x10000u && n->issued <= n->count;
+}
+/* That count never moving again while the GPU has nothing to do: the game's main thread waits for its list for good (the
+   freeze of #61 and #67). After a second of it (60 VBlanks) the completions it lacks are given again, or, with the count
+   ahead of its last request (one too many), the list is ended as its handler would have; the log says which.
+   PWR_GSP_NO_MEND=1: not (a test). Under G. */
+static void nngx_mend(void) {
+    static int off = -1; if (off < 0) off = getenv("PWR_GSP_NO_MEND") != NULL;
+    static unsigned still; static uint32_t was[3];
+    Nngx n;
+    int idle = !off && shmem && shmem->addr && !gx_busy && !gx_pending && !irq_hold && !nheld && !vblank_held;
+    for (int t = 0; idle && t < nthreads; t++)
+        idle = !rd8(sh() + 0x801u + 0x200u * (uint32_t)t) && ((__atomic_load_n(hdr(sh() + 0x40u * (uint32_t)t), __ATOMIC_SEQ_CST) >> 8) & 0xff) <= 2;
+    if (!idle || !nngx_read(&n) || !n.running || n.list != was[0] || n.issued != was[1] || n.done != was[2]) {
+        still = 0;
+        if (idle && nngx_read(&n)) { was[0] = n.list; was[1] = n.issued; was[2] = n.done; }
+        return;
+    }
+    if (++still < 60) return;
+    still = 0;
+    static unsigned mended; mended++;
+    if (mended <= 10) fprintf(stderr, "[stall] gsp: the game waits for its GPU, which has nothing left to do (%u of %u requests given, %u counted done%s): %s\n", n.issued, n.count, n.done,
+                              n.stopping ? ", stopping" : "", n.issued > n.done ? "the missing completions given again" : n.stopping ? "its list ended" : "left as it is");
+    gxh_note(GXH_MENDED, (int)(n.issued - n.done), 0);
+    if (n.issued > n.done && n.issued - n.done <= 15) {
+        static const int irq_of[5] = { GSP_IRQ_DMA, GSP_IRQ_P3D, GSP_IRQ_PSC0, GSP_IRQ_PPF, GSP_IRQ_PPF };   /* by the request's kind (its first byte) */
+        for (uint32_t i = n.done; i < n.issued; i++) { const uint32_t kind = rd8(n.requests + 28u * i); push_irq(kind < 5 ? irq_of[kind] : GSP_IRQ_PSC0); }
+    } else if (n.stopping) { wr8(n.at + 0x12, 0); wr8(n.at + 0x18, 0); wr8(n.at + 0x11, 0); }
+}
+
 void gsp_vblank(void) {
     {   /* PWR_TRACE_WINDOW=<start s>,<length s>: PWR_TRACE output only in that window (counted in 60 Hz VBlanks) */
         extern int g_trace; static long n, a = -2, b;
@@ -429,6 +503,7 @@ void gsp_vblank(void) {
         if (pica_vk_owed_asked() && !gx_busy) gx_wake_up();
         const uint64_t land = gxs_now() - l0;
         if (!after) deliver_vblank();
+        nngx_mend();
         vb_hold_note(h0, land);
     }
     pthread_mutex_unlock(&G);
@@ -932,6 +1007,7 @@ int gsp_fi_request(double t, int wait_ms, int more_ms) {
 unsigned long long g_gx_busy_ns;   /* every GX command's time, on the worker or run inline (main.c's 2 s load line) */
 static void gx_done(const uint32_t *w, uint64_t t0, const int irqs[2]) {
     { unsigned c = w[0] & 7; const uint64_t d = gxs_now() - t0; gxs_ns[c] += d; gxs_n[c]++; g_gx_busy_ns += d; }
+    gxh_note(GXH_DONE, (int)(w[0] & 0xff), 0);
     if (irqs[0] >= 0) push_irq(irqs[0]);
     if (irqs[1] >= 0) push_irq(irqs[1]);
     /* a VBlank held back while the worker lagged arrives as soon as it has caught up, not a whole tick later: above
@@ -992,6 +1068,7 @@ static void *gx_worker(void *arg) {
             pthread_cond_wait(&gx_wake, &G); g_holder = k_who();
         }
         gx_busy = 1;
+        gxh_note(GXH_START, (int)(w[0] & 0xff), 0);
         uint64_t gxs_t0 = gxs_now();
         if (gxl_trig) { gxl_ts += gxs_t0 - gxl_trig; gxl_tsn++; gxl_trig = 0; }
         uint8_t *snap = (w[0] & 0xff) == 0x01 ? take_snapshot(qs[0], qs[1], w[1], w[2]) : NULL;
@@ -1024,6 +1101,7 @@ static void gx_inline(void) {
     GXT("inline begin\n");
     while (pop_gx(w, qs)) {
         uint64_t t0 = gxs_now();
+        gxh_note(GXH_START, (int)(w[0] & 0xff), 0);
         uint8_t *snap = (w[0] & 0xff) == 0x01 ? take_snapshot(qs[0], qs[1], w[1], w[2]) : NULL;
         pthread_mutex_unlock(&G);
         int irqs[2]; gx_exec(w, snap, irqs);
@@ -1115,6 +1193,7 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s) {
             }
         }
         GXT("trigger by k%d\n", k_current_index());
+        gxh_note(GXH_TRIGGER, 0, 0);
         { uint64_t n = gxs_now(); if (gxl_end) { gxl_et += n - gxl_end; gxl_etn++; gxl_end = 0; } if (!gx_busy) gxl_trig = n; }
         if (k_step()) { gx_step(); cmd[0] = HDR(0xC, 1, 0); cmd[1] = RES_OK; break; }
         {   /* PWR_GX_SYNC_MAX=<bytes>: the 3DS GPU finishes a small command list before the CPU gets far, and the game then reuses
@@ -1196,6 +1275,19 @@ void gsp_hang_report(void) {
     for (int t = 0; shmem && shmem->addr && t < nthreads; t++)
         fprintf(stderr, "hang:  gsp thread %d: interrupt queue header %08x, GX queue header %08x, event %s\n", t,
                 rd32(sh() + 0x40u * (uint32_t)t), rd32(sh() + 0x800u + 0x200u * (uint32_t)t), events[t] ? (events[t]->signaled ? "signaled" : "clear") : "none");
+    {   Nngx n;
+        if (nngx_read(&n)) fprintf(stderr, "hang: the game's GPU list %08x: %srunning%s, %u requests, %u given to the GPU, %u counted done\n", n.list, n.running ? "" : "not ",
+                                   n.stopping ? ", stopping" : "", n.count, n.issued, n.done);
+        static const char *const what[] = { "start", "end", "irq", "irq LOST", "irq held", "trigger", "mended" };
+        const unsigned end = gxh_n, from = end > GXH_CAP ? end - GXH_CAP : 0; const uint64_t now = gxs_now();
+        fprintf(stderr, "hang: the last GX commands and completions (ms ago):");
+        for (unsigned i = from; i < end; i++) { const unsigned k = i % GXH_CAP;
+            fprintf(stderr, " %.1f %s", (double)(now - gxh[k].ns) / 1e6, gxh[k].what < 7 ? what[gxh[k].what] : "?");
+            if (gxh[k].what != GXH_TRIGGER) fprintf(stderr, " %u", gxh[k].id);
+            if (gxh[k].what == GXH_IRQ && gxh[k].queued) fprintf(stderr, " (%u before it)", gxh[k].queued);
+            if (gxh[k].who >= 0) fprintf(stderr, " k%d", gxh[k].who);
+            fputc(i + 1 < end ? ';' : ' ', stderr); }
+        fputc('\n', stderr); }
     extern void dsp_hang_report(void); dsp_hang_report();
     { extern void state_find_strings(void); state_find_strings(); }   /* PWR_NL_FINDSTR (state.c) */
     const char *e = getenv("PWR_HANG_DUMP");   /* <hex addr>:<hex bytes>[,...]: guest memory words (mapped ones only!) */

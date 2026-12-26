@@ -1352,6 +1352,16 @@ void rt_svc(CPU *c, uint32_t num, uint32_t pc) {
     const int frame = t && t->index == g_k_frame_thread;
     uint64_t s0 = 0, i0 = 0, k0 = 0, x0 = 0;
     if (frame) { extern volatile uint64_t g_gsp_frame_gx_ns; s0 = now_ns(); i0 = g_k_frame_idle_ns; k0 = g_k_frame_token_ns; x0 = g_gsp_frame_gx_ns; }
+    {   /* PWR_TEST_TOKEN_HOLD=<every ms>:<ms> (a test): from the quick load on, a thread of the game's own stops that long now and
+           then with the run token, as when the PC pages its memory in: the game's interrupt thread cannot run meanwhile */
+        static double every = -1, hold; static uint64_t next;
+        if (every < 0) { const char *e = getenv("PWR_TEST_TOKEN_HOLD"), *h = e ? strchr(e, ':') : NULL; every = e && h ? atof(e) : 0; hold = h ? atof(h + 1) : 0; }
+        extern int nl_test_loaded(void);
+        if (every > 0 && t && t->prio > 40 && nl_test_loaded() && now_ns() >= next) {
+            next = now_ns() + (uint64_t)((every + hold) * 1e6);
+            const struct timespec ts = { (time_t)(hold / 1e3), (long)((uint64_t)(hold * 1e6) % 1000000000ull) }; nanosleep(&ts, NULL);
+        }
+    }
     svc_body(c, num, pc);
     if (frame && t->index == g_k_frame_thread) frame_svc_note(t, num, now_ns() - s0, i0, k0, x0);
     if (t) t->in_svc = 0;

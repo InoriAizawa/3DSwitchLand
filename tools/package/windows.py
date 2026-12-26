@@ -50,15 +50,11 @@ def main():
     shutil.copy2(shaderc, out / shaderc.name)
     subprocess.run([str(MSYS / 'ucrt64/bin/strip.exe'), '-s', str(out / shaderc.name)], check=True, env=env)
 
-    # 3dnewland-direct.exe (runtime/win/direct.c, static and stripped already): in the zip from the start, so a
-    # shortcut, Steam or a frontend can point at it before the first build (until then it opens the launcher). The
-    # launcher writes the copy inside 3dnewland.exe (resource 200) when the file differs: the same bytes, or it would
-    # replace this one on every first start
+    # 3dnewland-direct.exe (runtime/win/direct.c, static and stripped already): a shortcut, Steam or a frontend can
+    # point at it before the first build too (until then it opens the launcher)
     direct = build / 'direct' / '3dnewland-direct.exe'
     if not direct.is_file():
         sys.exit(f'{direct}: missing (it is built with 3dnewland.exe)')
-    if direct.read_bytes() not in exe.read_bytes():
-        sys.exit(f'{direct}: not the one inside {exe.name} (rebuild: cmake --build {build.name})')
     shutil.copy2(direct, out / direct.name)
 
     # the recompiler, as the launcher looks for it: recomp/tools/nl/recomp/build_module.py

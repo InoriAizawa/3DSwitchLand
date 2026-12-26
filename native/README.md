@@ -249,7 +249,8 @@ tests). Tested on Windows with an RTX 5090 at 1x-10x internal resolution (4K = 9
   the D-pad) moves it at 160 pixels a second, A again lifts it there; B takes it back to where it was taken from and
   lifts it there 0.1 s later (a bar pin goes back to the bar, a map pin to its place). A drag ends, lifted, once the
   pause screen has been gone 0.5 s. The bar's choice is kept while its pins are hidden (a pin held, one dropped) and
-  over a moment's other reading. `PWR_TEST_PAD` takes `sleft`, `sright`, `sup` and `sdown` for the left stick.
+  over a moment's other reading. `PWR_STRAY=1` (Windows) names each first read or write above the 3DS's 512 MiB, memory the
+  game was never given: zeros on a PC, a phone and a Mac, a crash on the Switch (#50). `PWR_TEST_PAD` takes `sleft`, `sright`, `sup` and `sdown` for the left stick.
   Then (the user: "allow the circle stick to move the pin around the whole map of the area ... Make this smooth like
   it would be on the regular pause screen"): the finger stays in the map's view (MinimapHang's rectangle, which the
   tree walk keeps: `nl_gui_map_view`; 6 pixels in; a bar pin rises into it from the bar), and the stick pushed past

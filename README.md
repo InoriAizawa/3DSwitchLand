@@ -60,7 +60,7 @@ shown: its menus are drawn over the game and its buttons are on your controller.
 3. Start `3dnewland.exe` (or the AppImage). In the launcher's GAME tab, choose your
    decrypted dump of **Super Mario 3D Land**: a `.3ds`, `.cci`, `.cxi` or `.zcci` file, of one of
    the releases below. The launcher checks it and builds the native code (a few minutes, once).
-4. Press **Play**. `3dnewland-direct.exe`, which the launcher writes beside the program,
+4. Press **Play**. `3dnewland-direct.exe`, beside the program,
    starts the game without the launcher; so does **Skip the launcher**.
 
 These releases of the game work, each in its own languages (**Language** on the launcher's GAME tab):
@@ -101,8 +101,9 @@ Both can also be put in place by hand over USB, after the app's first start: the
 
 ### On Switch (homebrew)
 
-**Very experimental:** it has been tested only in an emulator. On a real Switch, a player reported crashes at the start
-([#50](https://github.com/gminustwo/3DNewLand/issues/50)), which are not fixed yet. It needs a Switch that already runs Atmosphère and the homebrew menu, and a game to start the menu from.
+**Very experimental:** it has been tested only in an emulator. On a real Switch, a player reported crashes at the start,
+at the title and in the Mii menu of a new save ([#50](https://github.com/gminustwo/3DNewLand/issues/50)): both causes are
+fixed since 0.2.3, but not yet confirmed on a real Switch. It needs a Switch that already runs Atmosphère and the homebrew menu, and a game to start the menu from.
 
 1. Unzip `3dnewland-<version>-switch.zip` to the top of the SD card: it makes `switch/3dnewland/3dnewland.nro`.
 2. On a PC, with your game file chosen: GAME tab, **Build for Android** (a few minutes). The Switch runs the same code.
@@ -252,6 +253,20 @@ with it on).
   work.
 - The European, Japanese, Korean and Taiwanese releases are new here, and have been played far less than the USA one. In
   a bug report, say which one you play (the log names it too).
+
+## If your antivirus stops it
+
+Windows Defender has removed `3dnewland.exe` on a player's PC as a "Trojan"
+([#64](https://github.com/gminustwo/3DNewLand/issues/64)). It is a false alarm: the program is not signed, few PCs have
+seen it, and its launcher downloads build tools and builds the game's code on your PC, which scanners are wary of.
+Before you let it through:
+
+- Download it only from this repository's [Releases](https://github.com/gminustwo/3DNewLand/releases) page.
+- Compare the file: the page shows each file's SHA-256, and `Get-FileHash <the zip>` in PowerShell shows yours. If they
+  differ, delete it.
+- If they are the same, open **Windows Security > Virus & threat protection > Protection history**, choose the entry,
+  then **Actions > Restore**. There is no need to turn your antivirus off.
+- Tell us what it was called there and in which version ([Issues](https://github.com/gminustwo/3DNewLand/issues/new/choose)).
 
 ## Reporting a problem
 

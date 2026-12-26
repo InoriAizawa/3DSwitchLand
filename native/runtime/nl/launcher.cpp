@@ -10,7 +10,7 @@
 //     launcher hides until it ends and starts it again when its menu's Restart asks (exit code 75);
 //   - updates: a newer release on GitHub, offered when the launcher starts and put in place of this installation's own
 //     files (the updates section below);
-//   - the direct start: once the native code is built, 3dnewland-direct.exe beside the program (3dnewland-direct.sh
+//   - the direct start: 3dnewland-direct.exe beside the program, from the release's zip (3dnewland-direct.sh
 //     beside the AppImage, 3dnewland-direct.app beside 3dnewland.app) starts the game without the launcher (the
 //     direct start section below); Skip the launcher (under Play) plays so when the program itself is started, and the
 //     game's menu has Quit to the launcher there (PlayWithoutLauncher; --launcher opens the launcher all the same);
@@ -3273,15 +3273,14 @@ void CancelReport() {
 }
 
 // ---- the direct start: the game without the launcher ----
-// Once the native code is built (CheckCode finds it ready), the launcher writes a program beside itself that starts the
-// game directly: 3dnewland-direct.exe on Windows (runtime/win/direct.c, inside this program as resource 200),
-// 3dnewland-direct.sh beside the AppImage on Linux, or 3dnewland-direct.app beside 3dnewland.app on macOS (an app
+// 3dnewland-direct.exe on Windows (runtime/win/direct.c) comes with the release's zip, and an update brings its own.
+// Elsewhere, once the native code is built (CheckCode finds it ready), the launcher writes a program beside itself that
+// starts the game directly: 3dnewland-direct.sh beside the AppImage on Linux, or 3dnewland-direct.app beside 3dnewland.app on macOS (an app
 // whose program is a shell script; DirectPath is that script). Each runs this program with --direct (nl_launcher_direct): Play
 // without the launcher's window, Restart included (PlayWithoutLauncher, as Skip the launcher plays it); while the game
 // cannot start (no game file, the native code missing or built by another version) or a newer release waits, the
 // launcher opens instead. A shortcut, Steam or a frontend can start it. Written
-// again when this version's differs (after an update; the old one, perhaps running, renamed aside as an update's old
-// files are), and left out when the program's folder cannot be written to.
+// again when this version's differs (after an update), and left out when the program's folder cannot be written to.
 #ifdef __APPLE__
 constexpr const char* DirectApp = "3dnewland-direct.app";
 #endif
@@ -3297,13 +3296,17 @@ fs::path DirectPath() {
 #endif
 }
 
-std::string DirectContent() {
 #ifdef _WIN32
-    HRSRC found = FindResourceW(nullptr, MAKEINTRESOURCEW(200), MAKEINTRESOURCEW(10));   // RT_RCDATA
-    HGLOBAL loaded = found ? LoadResource(nullptr, found) : nullptr;
-    const void* bytes = loaded ? LockResource(loaded) : nullptr;
-    return bytes ? std::string(static_cast<const char*>(bytes), SizeofResource(nullptr, found)) : std::string{};
-#elif defined(__APPLE__)
+void WriteDirect() {   // (nothing to write: only its name, for the launcher's note on it)
+    std::error_code e;
+    if (!fs::is_regular_file(DirectPath(), e)) return;
+    std::scoped_lock lock{S.lock};
+    S.direct = Utf8(DirectPath().filename());
+    S.dirty = true;
+}
+#else
+std::string DirectContent() {
+#ifdef __APPLE__
     // 3dnewland.app by its name, from the direct app's own folder (both can move together)
     const fs::path bundle = AppBundle();
     if (bundle.empty()) return {};
@@ -3366,21 +3369,11 @@ void WriteDirect() {
             std::fprintf(stderr, "launcher: could not write %s\n", Utf8(path).c_str());
             return;
         }
-        fs::path old;
-#ifdef _WIN32
-        if (fs::exists(path, e)) {   // it may be running: renamed aside (CleanUpdate deletes it)
-            old = OldName(path);
-            fs::rename(path, old, e);
-            if (e) old.clear();
-        }
-#else
         chmod(temp.c_str(), 0755);
-#endif
         fs::rename(temp, path, e);
         if (e) {
             std::error_code ignored;
             fs::remove(temp, ignored);
-            if (!old.empty()) fs::rename(old, path, ignored);
             std::fprintf(stderr, "launcher: could not write %s (%s)\n", Utf8(path).c_str(), e.message().c_str());
             return;
         }
@@ -3394,6 +3387,7 @@ void WriteDirect() {
 #endif
     S.dirty = true;
 }
+#endif   // (_WIN32)
 
 // ---- Save sync (save_sync.cpp): the menus' Save sync row, and the hand-over to the game around Play ----
 // The launcher asks the server when it opens (Launcher) and again when the game ends back in it (resume); the game's

@@ -1,5 +1,4 @@
-/* 3dnewland-direct.exe: the game without the launcher. The launcher writes it beside 3dnewland.exe once the native
- * code is built (launcher.cpp, the direct start: this program is in 3dnewland.exe as resource 200). It starts
+/* 3dnewland-direct.exe: the game without the launcher, beside 3dnewland.exe in the release's zip. It starts
  * 3dnewland.exe --direct from its own folder and waits for it, so a shortcut, Steam or a frontend sees the game run
  * until it ends; 3dnewland.exe --direct plays (the launcher's Play, its Restart too) or, while the game cannot start
  * yet, opens the launcher. Windows' libraries only (linked statically), so a copy left by an older version still works

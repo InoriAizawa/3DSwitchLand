@@ -17,11 +17,14 @@ uint8_t *g_mem;
 #ifdef _WIN32
 /* Windows: the 4 GiB are only reserved; a page is committed (zero-filled) the first time anything touches it, as Linux's
    MAP_NORESERVE does, so the commit charge stays near what the game uses */
+static int stray_log;
 static LONG CALLBACK commit_on_touch(EXCEPTION_POINTERS *e) {
     EXCEPTION_RECORD *r = e->ExceptionRecord;
     if (r->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || r->NumberParameters < 2) return EXCEPTION_CONTINUE_SEARCH;
     uint8_t *a = (uint8_t *)r->ExceptionInformation[1];
     if (a < g_mem || a >= g_mem + ((size_t)1 << 32)) return EXCEPTION_CONTINUE_SEARCH;
+    if (a - g_mem >= 0x20000000 && stray_log)   /* PWR_STRAY=1: memory no game was given, zeros here and a crash on the Switch (#50) */
+        fprintf(stderr, "stray: %s %08llx from %p\n", r->ExceptionInformation[0] ? "write" : "read", (unsigned long long)(a - g_mem), r->ExceptionAddress);
     uint8_t *chunk = g_mem + (((size_t)(a - g_mem)) & ~(size_t)0xffff);
     return VirtualAlloc(chunk, 0x10000, MEM_COMMIT, PAGE_READWRITE) ? EXCEPTION_CONTINUE_EXECUTION : EXCEPTION_CONTINUE_SEARCH;
 }
@@ -31,6 +34,7 @@ int rt_mem_init(void) {
 #ifdef _WIN32
     g_mem = VirtualAlloc(NULL, (SIZE_T)1 << 32, MEM_RESERVE, PAGE_READWRITE);
     if (!g_mem) return -1;
+    stray_log = getenv("PWR_STRAY") != NULL;
     AddVectoredExceptionHandler(1, commit_on_touch);
     return 0;
 #elif defined(__SWITCH__)

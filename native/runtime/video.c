@@ -1753,31 +1753,33 @@ static int SDLCALL test_pad_rumble(void *user, Uint16 lo, Uint16 hi) {   /* PWR_
    sleft sright sup sdown the left stick pushed all the way): the pad's own events and state, for testing without one
    (the combos, 2026-11-14; the stick, 2026-11-17) */
 static double now_s(void);
-static void test_pad_frame(void) {
+static void test_pad_one(int which) {   /* (1: PWR_TEST_PADB, a second one, for two players) */
 #if SDL_VERSION_ATLEAST(2, 24, 0)
-    static int state = -1; static SDL_Joystick *joy_t; static const char *script; static double t0; static unsigned held;
-    if (state < 0) {
-        state = 0;
-        if (!(script = getenv("PWR_TEST_PAD"))) return;
+    static struct { int begun, state; SDL_Joystick *joy; const char *script; double began; unsigned held; } pads[2], *P;
+    P = &pads[which];
+    const char *const name = which ? "PWR_TEST_PADB" : "PWR_TEST_PAD";
+    if (!P->begun) {
+        P->begun = 1;
+        if (!(P->script = getenv(name))) return;
         SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");   /* (tests run the window in the background) */
         SDL_VirtualJoystickDesc d; SDL_zero(d);
-        d.version = SDL_VIRTUAL_JOYSTICK_DESC_VERSION; d.type = SDL_JOYSTICK_TYPE_GAMECONTROLLER; d.name = "PWR_TEST_PAD";
+        d.version = SDL_VIRTUAL_JOYSTICK_DESC_VERSION; d.type = SDL_JOYSTICK_TYPE_GAMECONTROLLER; d.name = name;
         d.naxes = SDL_CONTROLLER_AXIS_MAX; d.nbuttons = SDL_CONTROLLER_BUTTON_MAX;
         d.axis_mask = (1u << SDL_CONTROLLER_AXIS_MAX) - 1; d.button_mask = (1u << SDL_CONTROLLER_BUTTON_MAX) - 1;
 #if SDL_VERSION_ATLEAST(2, 26, 0)
         d.Rumble = test_pad_rumble;   /* (#17: the vibration it is asked for, logged) */
 #endif
         const int idx = SDL_JoystickAttachVirtualEx(&d);
-        if (idx < 0 || !(joy_t = SDL_JoystickOpen(idx))) { fprintf(stderr, "native: PWR_TEST_PAD: %s\n", SDL_GetError()); return; }
-        t0 = now_s(); state = 1;
+        if (idx < 0 || !(P->joy = SDL_JoystickOpen(idx))) { fprintf(stderr, "native: %s: %s\n", name, SDL_GetError()); return; }
+        P->began = now_s(); P->state = 1;
     }
-    if (state != 1) return;
+    if (P->state != 1) return;
     static const char *const names[] = { "a", "b", "x", "y", "back", "guide", "start", "l3", "r3", "lb", "rb", "up", "down", "left", "right" };
     static const char *const sticks[] = { "sright", "sleft", "sup", "sdown" };   /* (bits 26-29) */
     static const char *const rsticks[] = { "rright", "rleft", "rup", "rdown" };  /* the right stick (bits 16-19) */
-    extern double nl_test_clock(double t0);
-    unsigned want = held; const double t = nl_test_clock(t0);
-    for (const char *p = script; p && *p; ) {   /* the last entry whose time has come */
+    extern double nl_test_clock(double from);
+    unsigned want = P->held; const double t = nl_test_clock(P->began);
+    for (const char *p = P->script; p && *p; ) {   /* the last entry whose time has come */
         char *end; const double at = strtod(p, &end);
         if (end == p || *end != ':' || at > t) break;
         want = 0;
@@ -1792,24 +1794,25 @@ static void test_pad_frame(void) {
         }
         if (*p == ',') p++;
     }
-    if (want == held) return;
-    for (int b = 0; b < (int)(sizeof names / sizeof *names); b++) if ((want ^ held) >> b & 1) SDL_JoystickSetVirtualButton(joy_t, b, (want >> b & 1) ? SDL_PRESSED : SDL_RELEASED);
+    if (want == P->held) return;
+    for (int b = 0; b < (int)(sizeof names / sizeof *names); b++) if ((want ^ P->held) >> b & 1) SDL_JoystickSetVirtualButton(P->joy, b, (want >> b & 1) ? SDL_PRESSED : SDL_RELEASED);
     /* (a trigger at rest is the axis' bottom: SDL reads the virtual pad's full-range axis as 0-32767, so 0 was half pulled
        and a trigger never came up) */
-    if ((want ^ held) >> 24 & 1) SDL_JoystickSetVirtualAxis(joy_t, SDL_CONTROLLER_AXIS_TRIGGERLEFT, (want >> 24 & 1) ? 32767 : -32768);
-    if ((want ^ held) >> 25 & 1) SDL_JoystickSetVirtualAxis(joy_t, SDL_CONTROLLER_AXIS_TRIGGERRIGHT, (want >> 25 & 1) ? 32767 : -32768);
-    if ((want ^ held) >> 26 & 0xF) {   /* the left stick (SDL's y is down) */
-        SDL_JoystickSetVirtualAxis(joy_t, SDL_CONTROLLER_AXIS_LEFTX, (Sint16)((want >> 26 & 1 ? 32767 : 0) - (want >> 27 & 1 ? 32767 : 0)));
-        SDL_JoystickSetVirtualAxis(joy_t, SDL_CONTROLLER_AXIS_LEFTY, (Sint16)((want >> 29 & 1 ? 32767 : 0) - (want >> 28 & 1 ? 32767 : 0)));
+    if ((want ^ P->held) >> 24 & 1) SDL_JoystickSetVirtualAxis(P->joy, SDL_CONTROLLER_AXIS_TRIGGERLEFT, (want >> 24 & 1) ? 32767 : -32768);
+    if ((want ^ P->held) >> 25 & 1) SDL_JoystickSetVirtualAxis(P->joy, SDL_CONTROLLER_AXIS_TRIGGERRIGHT, (want >> 25 & 1) ? 32767 : -32768);
+    if ((want ^ P->held) >> 26 & 0xF) {   /* the left stick (SDL's y is down) */
+        SDL_JoystickSetVirtualAxis(P->joy, SDL_CONTROLLER_AXIS_LEFTX, (Sint16)((want >> 26 & 1 ? 32767 : 0) - (want >> 27 & 1 ? 32767 : 0)));
+        SDL_JoystickSetVirtualAxis(P->joy, SDL_CONTROLLER_AXIS_LEFTY, (Sint16)((want >> 29 & 1 ? 32767 : 0) - (want >> 28 & 1 ? 32767 : 0)));
     }
-    if ((want ^ held) >> 16 & 0xF) {   /* the right stick */
-        SDL_JoystickSetVirtualAxis(joy_t, SDL_CONTROLLER_AXIS_RIGHTX, (Sint16)((want >> 16 & 1 ? 32767 : 0) - (want >> 17 & 1 ? 32767 : 0)));
-        SDL_JoystickSetVirtualAxis(joy_t, SDL_CONTROLLER_AXIS_RIGHTY, (Sint16)((want >> 19 & 1 ? 32767 : 0) - (want >> 18 & 1 ? 32767 : 0)));
+    if ((want ^ P->held) >> 16 & 0xF) {   /* the right stick */
+        SDL_JoystickSetVirtualAxis(P->joy, SDL_CONTROLLER_AXIS_RIGHTX, (Sint16)((want >> 16 & 1 ? 32767 : 0) - (want >> 17 & 1 ? 32767 : 0)));
+        SDL_JoystickSetVirtualAxis(P->joy, SDL_CONTROLLER_AXIS_RIGHTY, (Sint16)((want >> 19 & 1 ? 32767 : 0) - (want >> 18 & 1 ? 32767 : 0)));
     }
-    fprintf(stderr, "native: PWR_TEST_PAD at %.1f s: %#x\n", t, want);
-    held = want;
+    fprintf(stderr, "native: %s at %.1f s: %#x\n", name, t, want);
+    P->held = want;
 #endif
 }
+static void test_pad_frame(void) { test_pad_one(0); test_pad_one(1); }
 /* Two players (nl/coop.cpp): the second player's controller is the one that is not the first player's (the one used last
    before the second came, gc); with a single one it is his, and the first player has the keyboard. (Online, each
    computer's pads are its own player's.) Its events go to
@@ -1828,6 +1831,13 @@ static int second_pad_event(const SDL_Event *e) {
         coop_on = on; input_second_release(); trig[0] = trig[1] = 0;
         if (on && (coop_map || pad_slot(coop_first) < 0)) { coop_first = gc; coop_map = 0; }
         else if (on && gc != coop_first) { input_pad_stick(0, 0); input_pad_release(); pad_used(coop_first); }
+        if (on) {   /* (whose is which, in the log when it changes) */
+            static const SDL_GameController *told[2]; const SDL_GameController *const now[2] = { gc, second_pad() };
+            if (now[0] != told[0] || now[1] != told[1])
+                fprintf(stderr, "[coop] controllers: player 1 %s (%d), player 2 %s (%d)\n", now[0] == now[1] ? "the keyboard" : gc ? SDL_GameControllerName(gc) : "none", pad_slot(now[0]) + 1,
+                        now[1] ? SDL_GameControllerName(second_pad()) : "none", pad_slot(now[1]) + 1);
+            told[0] = now[0]; told[1] = now[1];
+        }
     }
     if (!on) return 0;
     const int button = e->type == SDL_CONTROLLERBUTTONDOWN || e->type == SDL_CONTROLLERBUTTONUP;
@@ -1913,7 +1923,7 @@ static void pad_open(int idx) {
        pad plugged into this computer press buttons in the test's window too (2026-11-20). */
     if (getenv("PWR_TEST_PAD")) {
         const char *name = SDL_JoystickNameForIndex(idx);
-        if (!name || strcmp(name, "PWR_TEST_PAD")) return;
+        if (!name || strncmp(name, "PWR_TEST_PAD", 12)) return;
     }
     if (SDL_IsGameController(idx)) {
         SDL_JoystickID id = SDL_JoystickGetDeviceInstanceID(idx);

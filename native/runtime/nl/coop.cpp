@@ -318,7 +318,7 @@ void ScriptFrame() {
         for (int p = 0; p < 2; ++p) {
             Key now{p, 0, 0, 0.0f, 0.0f};
             for (const Key& k : keys) if (k.player == p + 1 && k.frame <= n && k.frame >= now.frame) now = k;
-            FillPad(S().p[p], from, now.hold, now.x, now.y);
+            FillPad(S().p[p], from, now.hold | PadBits(0, now.x, now.y), now.x, now.y);
         }
         return;
     }
@@ -600,8 +600,11 @@ void SensorHook(CPU* c) {
     Answered(c, 0);
 }
 void NerveHook(CPU* c) {   // an actor goes into another state in a player's code, or as he touches it: it deals with him
-    if (!On() || nearest || (!who && !moving && touching < 0) || Binds(c->r[0])) return;
-    Tie(c->r[0], touching >= 0 ? touching : who, TieAnswer);
+    if (!On() || nearest || (!who && !moving && touching < 0)) return;
+    const int p = touching >= 0 ? touching : who;
+    const bool binds = Valid(c->r[0]) && Binds(c->r[0]);   // (it takes hold of him by this: Held)
+    if (binds) S().p[p].from = c->r[0];
+    Tie(c->r[0], p, binds ? TieHeld : TieAnswer);
 }
 void ActorHook(CPU* c) {   // any other actor moves: it is the one asking until it is done
     const uint32_t self = c->r[0];
@@ -765,6 +768,10 @@ extern "C" void nl_coop_install(void) {
         const uint32_t luigi = Run(c, IsLuigi);
         who = 1;
         Answered(c, !(luigi & 0xff));
+    });
+    if (told) rt_add_call_hook(0x1980e0u, [](CPU* c) {   // (a test) a player's form set: which, and from where
+        const uint32_t v = Valid(c->r[1] & ~3u) ? rd32(c->r[1]) : c->r[1];
+        std::fprintf(stderr, "[coop] form set: %u from %08x (director %08x, whose code %d)\n", v, c->r[14], c->r[0], who + 1);
     });
     installed = ok;
     if (!ok) std::fprintf(stderr, "[coop] no room for its hooks: no second player\n");

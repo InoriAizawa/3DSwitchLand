@@ -34,8 +34,9 @@ shown: its menus are drawn over the game and its buttons are on your controller.
   anisotropic filtering, video presets, a camera zoom (out to 0.70 to see more around Mario,
   or in to 1.50), and the distance fog off if you like.
 - **HDR** (HDR10 or scRGB), with highlight and paper-white levels and a reset (the whites go to 2.5 times paper white by default).
-- **Texture packs** in Azahar's format. The left stick's click (or T) turns them off and on
-  in play, to compare with the game's own.
+- **Texture packs** in Azahar's format. Back and the left stick's click (or T) turn them off and
+  on in play, to compare with the game's own; the CONTROLS tab changes the buttons or turns the
+  shortcut off.
 - Stereoscopic 3D (side by side), V-Sync, an FPS counter.
 - **Controller vibration** (the 3DS has none): the controller shakes when the game's camera does
   (a ground pound's landing, Mario hurt, Thwomps, Bowser, explosions), as strongly as it does,

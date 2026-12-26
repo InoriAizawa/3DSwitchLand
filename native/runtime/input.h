@@ -28,7 +28,7 @@ void input_bind_pad(int c, int sdl_button);
 #define PAD_TRIGGER_RIGHT 101
 /* Gamepad combos for the settings' Quick save and Quick load: the buttons held together, a bit each (input_combo_bit),
    0 for none; video.c sets them off in play */
-enum { COMBO_SAVE, COMBO_LOAD, COMBO_COUNT };
+enum { COMBO_SAVE, COMBO_LOAD, COMBO_TEXTURES, COMBO_COUNT };
 unsigned input_combo_bit(int sdl_button);        /* an SDL_GameControllerButton or PAD_TRIGGER_*: its bit (0: none) */
 unsigned input_combo(int which);
 void input_set_combo(int which, unsigned mask);  /* taken from the other one if it had the same */

@@ -181,11 +181,14 @@ void input_bind_pad(int c, int button) {
    held when a 5 s count ends; settings.ini [native_controls] quick_save_combo, quick_load_combo): a bit per SDL
    button, the triggers (past their press point) bits 24 and 25. video.c sets them off. By default Select + R saves and
    Select + L loads (2026-12-06, the user: "change the default save state button to be select+R and load state to be
-   select+L"; Select is the pad's Back, L and R its shoulders). */
+   select+L"; Select is the pad's Back, L and R its shoulders). The texture packs off and on (textures_combo): Select and
+   the left stick's click; it was the click alone until 0.2.2, which players pressed by accident as they ran (#35, #63).
+   This one may be a single button the game doesn't use, or nothing (off). */
 #define COMBO_LT (1u << 24)
 #define COMBO_RT (1u << 25)
 static unsigned combo[COMBO_COUNT] = { 1u << SDL_CONTROLLER_BUTTON_BACK | 1u << SDL_CONTROLLER_BUTTON_RIGHTSHOULDER,
-                                       1u << SDL_CONTROLLER_BUTTON_BACK | 1u << SDL_CONTROLLER_BUTTON_LEFTSHOULDER };
+                                       1u << SDL_CONTROLLER_BUTTON_BACK | 1u << SDL_CONTROLLER_BUTTON_LEFTSHOULDER,
+                                       1u << SDL_CONTROLLER_BUTTON_BACK | 1u << SDL_CONTROLLER_BUTTON_LEFTSTICK };
 unsigned input_combo_bit(int b) {
     if (b == PAD_TRIGGER_LEFT) return COMBO_LT;
     if (b == PAD_TRIGGER_RIGHT) return COMBO_RT;

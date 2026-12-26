@@ -59,6 +59,7 @@ int second_display_offered(void);
 int video_pad_connected(void);
 int video_pad_any_held(void);
 unsigned video_pad_combo_held(void);
+int video_combo_single(unsigned mask);
 void dsp_set_volume(float volume);
 void main_set_frame_rate(int fps);
 void main_set_power_saving(int on);
@@ -109,6 +110,10 @@ void RefreshControls() {
     for (int i = 0; i < COMBO_COUNT; ++i) {
         input_combo_text(i, text, sizeof text);
         s.combos[i] = text;
+        if (i == COMBO_TEXTURES) {
+            s.rows.push_back({ComboRow + i, "Texture packs off, on", std::string("Key T, Gamepad ") + (text[0] ? text : "off")});
+            continue;
+        }
         s.rows.push_back({ComboRow + i, i == COMBO_SAVE ? "Quick save" : "Quick load",
                           std::string(i == COMBO_SAVE ? "Key F5" : "Key F8") + (text[0] ? std::string(", Gamepad ") + text : "")});
     }
@@ -138,6 +143,7 @@ void SaveControls() {
     file.SetNumber("native_controls", "stick_deadzone", input_stick_deadzone());
     file.SetNumber("native_controls", "quick_save_combo", input_combo(COMBO_SAVE));
     file.SetNumber("native_controls", "quick_load_combo", input_combo(COMBO_LOAD));
+    file.SetNumber("native_controls", "textures_combo", input_combo(COMBO_TEXTURES));
     file.SetBool("native_controls", "triggers_bound", true);   // the triggers are bindings (2.0.3); LoadControls
     if (!file.Save()) std::fprintf(stderr, "nl: could not save the controls\n");
 }
@@ -149,7 +155,7 @@ void LoadControls() {
     input_set_trigger_press(static_cast<int>(file.Number("native_controls", "trigger_press", input_trigger_press())));
     input_set_stick_deadzone(static_cast<int>(file.Number("native_controls", "stick_deadzone", input_stick_deadzone())));
     for (int i = 0; i < COMBO_COUNT; ++i) {   // (none saved: Back + RB and Back + LB)
-        const char* key = i == COMBO_SAVE ? "quick_save_combo" : "quick_load_combo";
+        const char* key = i == COMBO_SAVE ? "quick_save_combo" : i == COMBO_LOAD ? "quick_load_combo" : "textures_combo";
         if (file.Raw("native_controls", key)) {
             input_set_combo(i, static_cast<unsigned>(file.Number("native_controls", key, input_combo(i))));
         }
@@ -789,15 +795,15 @@ extern "C" void nl_overlay_frame(void) {
         // Two buttons or more: one alone would stop doing its own job in play (Back alone would no longer open these
         // settings from the pad)
         const unsigned held = video_pad_combo_held();
-        const bool taken = (held & (held - 1)) != 0;
+        const bool taken = (held & (held - 1)) != 0 || (combo_capturing == COMBO_TEXTURES && (!held || video_combo_single(held)));
         if (taken) {
             input_set_combo(combo_capturing, held);
             SaveControls();
         }
         char text[96];
         input_combo_text(combo_capturing, text, sizeof text);
-        std::fprintf(stderr, "nl: %s combo %s%s\n", combo_capturing == COMBO_SAVE ? "quick save" : "quick load",
-                     taken ? "set to " : "unchanged (not two buttons or more): ", text[0] ? text : "none");
+        std::fprintf(stderr, "nl: %s combo %s%s\n", combo_capturing == COMBO_SAVE ? "quick save" : combo_capturing == COMBO_LOAD ? "quick load" : "texture packs",
+                     taken ? "set to " : combo_capturing == COMBO_TEXTURES ? "unchanged (a button in use): " : "unchanged (not two buttons or more): ", text[0] ? text : "none");
         combo_capturing = -1;
         RefreshControls();
     }

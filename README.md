@@ -101,8 +101,8 @@ Both can also be put in place by hand over USB, after the app's first start: the
 
 ### On Switch (homebrew)
 
-**Very experimental:** it has only been run in an emulator so far, never on a real Switch, and it was slow there in
-courses. It needs a Switch that already runs Atmosphère and the homebrew menu, and a game to start the menu from.
+**Very experimental:** it has been tested only in an emulator. On a real Switch, a player reported crashes at the start
+([#50](https://github.com/gminustwo/3DNewLand/issues/50)), which are not fixed yet. It needs a Switch that already runs Atmosphère and the homebrew menu, and a game to start the menu from.
 
 1. Unzip `3dnewland-<version>-switch.zip` to the top of the SD card: it makes `switch/3dnewland/3dnewland.nro`.
 2. On a PC, with your game file chosen: GAME tab, **Build for Android** (a few minutes). The Switch runs the same code.

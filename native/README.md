@@ -415,7 +415,7 @@ tests). Tested on Windows with an RTX 5090 at 1x-10x internal resolution (4K = 9
   (a failure leaves them as they were). An emulator's `00000001.metadata` (the save's format, beside the folder)
   becomes `savedata/.format`; saves without one get the game's own format from `fs.c` when the game first asks (#31:
   without it the game took them as never formatted and started a new save over them). Open saves folder shows
-  `user/native-save/savedata`.
+  `user/native-save/3dnewland/savedata`.
 - Code the module lacks (reached only through pointers computed at run time): `interp_full.c` interprets it (ARMv6K
   ARM and Thumb, VFPv2) until the module's code is reached, where the emulator build uses its JIT. Each such address
   is logged once and added to `user/nl/recomp-jit-entries-core-native.txt` (`-europe-` for the European and Japanese games, `-korea-` for the
@@ -639,7 +639,7 @@ presenter run on Vulkan 1.1 (`g_vk_rp`, `vk_rp.h`). On a PC `--renderer=auto` st
 start `3dnewland` (beside the exe) with `--layout=single --scale=3 --resolution=<the launcher's> --filter=fsr`, plus
 `--fullscreen=borderless`, `--fps=60`, `--preload-shaders=off`, `--vsync=off` and `--volume=<0-100>` as set there; the
 game mods and texture packs it finds itself (`--texture-pack <folder>` instead, for tests). It runs in
-`user/native/` (log: `3dnewland.log`) with saves in `user/native-save/`, a copy of the emulator's on the first start.
+`user/native/` (log: `3dnewland.log`) with saves in `user/native-save/3dnewland/`, a copy of the emulator's on the first start.
 
 - The Android app (2026-11-04, README.md Android): the program as `libmain.so` in SDL's activity. AArch64 builds take aot_runtime.h's SSE intrinsics from `src/core/arm/nl_aot/a64/` (MXCSR on FPCR: rounding, flush-to-zero; fsqrt, frinti/fcvtzs), which is part of their runtime hash; the native code is built on a PC (`build_module.py --target android-arm64`, Zig, no imports, 16 KB pages) and copied to the app's private folder before `dlopen` (`android.c`). Vulkan's functions are loaded at run time there (volk, `vk_load.c`; Vulkan 1.3's from the device, under their extensions' names where needed, as `vk13_load.c` does on Windows, where `vulkan-1.dll` may be older than 1.3), push descriptors from descriptor sets where the device has none (`vk_push.c`, the emulator's gfxstream), the swapchain is identity-transformed at the window's size (SUBOPTIMAL is expected), and the window's surface is made again after the background (`recreate_surface`). Back is F1 in play, Escape in the launcher.
 

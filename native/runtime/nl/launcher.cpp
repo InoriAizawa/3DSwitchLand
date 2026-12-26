@@ -1657,7 +1657,7 @@ void OpenFolder(const fs::path& dir) {
 // the game's own file, kept as it is everywhere: Azahar, Citra and Lime3DS in
 // sdmc/Nintendo 3DS/<0...>/<0...>/title/00040000/00054000/data/00000001/ (beside a 00000001.metadata, the archive's
 // format, which becomes the .format here: ImportSaves), Checkpoint and JKSM in their backups' folders, and the game here in
-// <user>/native-save/savedata/ (fs.c, $PWR_SAVE_DIR). Import saves... looks under the folder the player chooses for one
+// <user>/native-save/3dnewland/savedata/ (fs.c, $PWR_SAVE_DIR). Import saves... looks under the folder the player chooses for one
 // holding GameData.bin, 12 folders deep at most (a worker thread), and offers the first: this game's title folder
 // first, then an installation's saves before its save-backups, then the newest; when there are none there, the user
 // folder it is in is searched. Once the player confirms, a copy of that folder takes the place of the saves here,
@@ -1675,7 +1675,7 @@ struct FoundSave {
 fs::path SaveFolder() {   // where the game keeps its saves, from the same working folder (main.c, fs.c)
     const char* dir = std::getenv("PWR_SAVE_DIR");
     std::error_code e;
-    return fs::absolute((dir && *dir ? FromUtf8(dir) : fs::path("user") / "native-save") / "savedata", e);
+    return fs::absolute((dir && *dir ? FromUtf8(dir) : fs::path(nl_save_default())) / "savedata", e);
 }
 
 // A path to compare: whole, with the system's separators (and in lower case on Windows), no separator at the end
@@ -1729,7 +1729,7 @@ FoundSave SaveAt(const fs::path& folder) {
 // cannot take long): this game's title first, then saves in use before backups, then the newest. Never the saves here.
 std::vector<FoundSave> FindSaves(const fs::path& start) {
     constexpr int MaxFolders = 20000, MaxDepth = 12;
-    const fs::path own = SaveFolder().parent_path();   // native-save: the saves here, and an import's leftovers there
+    const fs::path own = SaveFolder().parent_path();   // native-save/3dnewland: the saves here, and an import's leftovers there
     std::vector<FoundSave> found;
     const auto add = [&](FoundSave save) {
         if (Inside(save.folder, own)) return;
@@ -1970,7 +1970,7 @@ void ConfirmSaves() {
 
 // ---- the saves folder (#38): the saves kept where the player wants them ----
 // A folder that Dropbox, Google Drive, OneDrive or Syncthing keeps the same on the player's computers: the saves are in
-// its 3DNewLand folder (savedata/, as in user/native-save), and user/nl/save-folder.txt names that. Both the launcher and the
+// its 3DNewLand folder (savedata/, as in user/native-save/3dnewland), and user/nl/save-folder.txt names that. Both the launcher and the
 // game take it as $PWR_SAVE_DIR (nl_save_folder_apply), so everything that asks where the saves are gets it. Choosing a
 // folder without saves copies this computer's there; with saves, the player is asked, and they are used as they are. The
 // user folder's own stay where they are, and going back copies the folder's over them (they go to nl/save-backups first).
@@ -4196,6 +4196,62 @@ bool SkipLauncher() {
 
 } // namespace
 
+// (#62) This game's saves have a folder of their own, native-save/3dnewland. They were in native-save itself, as the other
+// 3DS ports' are: with two of them in one folder (the AppImages, whose user/ is beside them) both had the same savedata, and
+// a game that finds a save format there that is not its own formats it, which removes every file in it.
+// The saves of before are copied over once, and stay where they were; until that has worked they are used there.
+extern "C" const char* nl_save_default(void) {
+    std::error_code e;
+    if (!fs::exists("user/native-save/3dnewland", e) && SaveAt("user/native-save/savedata").files > 0) return "user/native-save";
+    return "user/native-save/3dnewland";
+}
+static void OwnSaves(const fs::path& user) {
+    const fs::path shared = user / "native-save", own = shared / "3dnewland", made = shared / "3dnewland.new";
+    std::error_code e;
+    if (fs::exists(own, e) || SaveAt(shared / "savedata").files == 0) return;
+    fs::remove_all(made, e);
+    e.clear();
+    fs::create_directories(made / "savedata", e);
+    for (fs::directory_iterator it(shared / "savedata", e), end; !e && it != end; it.increment(e)) {
+        if (Lower(Utf8(it->path().filename())) != "gamedata.bin") continue;   // (the rest are other games')
+        const fs::path to = made / "savedata" / it->path().filename();
+        fs::copy_file(it->path(), to, e);
+        if (e) break;
+        std::error_code t;
+        if (const auto when = fs::last_write_time(it->path(), t); !t) fs::last_write_time(to, when, t);
+    }
+    if (!e) {   // the game's own format (fs.c save_format_missing): the one there can be another game's
+        const std::uint32_t format[4] = {512 * 0x200u, 0, 1, 1};
+        std::ofstream out(made / "savedata" / ".format", std::ios::binary);
+        out.write(reinterpret_cast<const char*>(format), sizeof format);
+        out.close();
+        if (!out) e = std::make_error_code(std::errc::io_error);
+    }
+    std::error_code x;
+    if (!e && fs::is_directory(shared / "extdata", x)) fs::copy(shared / "extdata", made / "extdata", fs::copy_options::recursive, e);   // (the Miis)
+    if (!e) fs::rename(made, own, e);
+    if (e) {
+        std::fprintf(stderr, "saves: they could not be copied to a folder of this game's own (%s): used where they are, in user/native-save\n", e.message().c_str());
+        fs::remove_all(made, x);
+        return;
+    }
+    std::fprintf(stderr, "saves: copied from user/native-save/savedata to this game's own folder, user/native-save/3dnewland (the old copy stays)\n");
+}
+// The game formats its save, which empties it (fs.c): the files there go to user/nl/save-backups first
+extern "C" void nl_save_backup(const char* savedata) {
+    const fs::path from = FromUtf8(savedata), backups = fs::path("user") / "nl" / "save-backups";
+    if (SaveAt(from).files == 0) return;
+    const std::string stamp = LocalTime(std::time(nullptr), "%Y-%m-%d_%H-%M-%S") + "_formatted";
+    std::error_code e;
+    fs::path to = backups / stamp;
+    for (int n = 2; fs::exists(to, e); ++n) to = backups / (stamp + "_" + std::to_string(n));
+    e.clear();
+    fs::create_directories(to, e);
+    if (!e) fs::copy(from, to / "savedata", fs::copy_options::recursive, e);
+    std::fprintf(stderr, "saves: the game formats its save: the one there %s user/nl/save-backups/%s%s%s\n", e ? "could not be copied to" : "copied to",
+                 Utf8(to.filename()).c_str(), e ? ": " : "", e ? e.message().c_str() : "");
+}
+
 // (#38) the folder the player keeps the saves in (<user>/nl/save-folder.txt), as $PWR_SAVE_DIR for this process and the game
 // it starts: 1 when there is one, 0 when not (or PWR_SAVE_DIR was given from outside), -1 when it isn't there now
 extern "C" int nl_save_folder_apply(const char* user) {
@@ -4205,8 +4261,8 @@ extern "C" int nl_save_folder_apply(const char* user) {
     const std::string to = Trim(ReadText(FromUtf8(user) / "nl" / "save-folder.txt"));
     SetVariable("PWR_SAVE_DIR", to);
     SetVariable("PWR_SAVE_CHOSEN", to.empty() ? "" : "1");
-    SetVariable("PWR_SAVE_ONLINE", to.empty() ? "" : "user/native-save-online");
-    if (to.empty()) return 0;
+    SetVariable("PWR_SAVE_ONLINE", "user/native-save-online");
+    if (to.empty()) { OwnSaves(FromUtf8(user)); return 0; }
     std::error_code e;
     return fs::is_directory(FromUtf8(to) / "savedata", e) ? 1 : -1;
 }

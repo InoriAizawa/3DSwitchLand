@@ -672,17 +672,6 @@ void NerveHook(CPU* c) {   // an actor goes into another state in a player's cod
     if (binds) S().hold[p].from = c->r[0];
     Tie(c->r[0], p, binds ? TieHeld : TieAnswer);
 }
-// PWR_NL_COOP_TELL: code that asks for the player while no object is known to ask, once for each way there
-void ToldNobody(CPU* c) {
-    static std::vector<uint32_t> seen;
-    uint32_t way[6] = {c->r[14]}, key = c->r[14];
-    int n = 1;
-    for (uint32_t a = c->r[13]; a < c->r[13] + 0x180 && n < 6; a += 4)
-        if (const uint32_t w = rd32(a); Code(w & ~1u) && (rd32((w & ~3u) - 4) >> 24 & 0xF) >= 0xA) { way[n++] = w; key = key * 31 + w; }
-    if (std::find(seen.begin(), seen.end(), key) != seen.end() || seen.size() > 400) return;
-    seen.push_back(key);
-    std::fprintf(stderr, "[coop] frame %u: nobody asks: %06x %06x %06x %06x %06x %06x\n", S().frames, way[0], way[1], way[2], way[3], way[4], way[5]);
-}
 void ActorHook(CPU* c) {   // any other actor moves: it is the one asking until it is done
     const uint32_t self = c->r[0];
     if (told && On() && S().frames % 10 == 0) {   // PWR_NL_COOP_WATCH=<class table, hex>: where its actors are (a test)
@@ -864,7 +853,6 @@ extern "C" void nl_coop_install(void) {
     for (const uint32_t f : {Rel(Control.usa), Rel(AttackSensor.usa), Rel(ReceiveMsg.usa)}) ok = ok && rt_add_call_hook(f, PlayerHook);
     ok = ok && rt_add_call_hook(GetPlayer, [](CPU* c) {
         if (!On()) return;
-        if (told && !who && !moving && !asking && touching < 0) ToldNobody(c);
         Answered(c, Meant());
     });
     ok = ok && rt_add_call_hook(GetPlayerPos, [](CPU* c) {

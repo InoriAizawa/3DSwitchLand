@@ -1639,9 +1639,15 @@ static SDL_GameController *pad_of(SDL_JoystickID id) {
     for (int i = 0; i < MAX_PADS; i++) if (gcs[i] && gcs_id[i] == id) return gcs[i];
     return NULL;
 }
+/* Two players: the first one's pad, the one used last as the course began, his until the players are back on the map. In a
+   pause menu every pad is the game's, and the one used last there became the first player's: with the second's touched, the
+   two were swapped when play went on (#55). */
+static SDL_GameController *coop_first; static int coop_on, coop_map = 1;
+void video_coop_first_pad(void) { coop_map = 1; }   /* (nl/coop.cpp: a map or the title; the next course asks again) */
 static void pad_used(SDL_GameController *c) {   /* this pad was used: its sticks are read, its type names the buttons */
     const int i = pad_slot(c);
     if (i < 0) return;
+    if (coop_on && c != coop_first && pad_slot(coop_first) >= 0) return;   /* (the second player's Start or Select in play) */
     gc = c;
     nl_input_device(1, gcs_type[i]);
 }
@@ -1817,9 +1823,12 @@ static SDL_GameController *second_pad(void) {
 }
 static int second_pad_event(const SDL_Event *e) {
     static int trig[2];
-    static int playing;
     const int on = !coop_net_busy() && nl_coop_playing() && nl_course_shown() && !nl_overlay_visible() && !g_input_none;   /* (in a course being played: on the maps and in the menus every pad is the game's) */
-    if (on != playing) { playing = on; input_second_release(); trig[0] = trig[1] = 0; }
+    if (on != coop_on) {
+        coop_on = on; input_second_release(); trig[0] = trig[1] = 0;
+        if (on && (coop_map || pad_slot(coop_first) < 0)) { coop_first = gc; coop_map = 0; }
+        else if (on && gc != coop_first) { input_pad_stick(0, 0); input_pad_release(); pad_used(coop_first); }
+    }
     if (!on) return 0;
     const int button = e->type == SDL_CONTROLLERBUTTONDOWN || e->type == SDL_CONTROLLERBUTTONUP;
     if (!button && e->type != SDL_CONTROLLERAXISMOTION) return 0;

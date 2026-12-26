@@ -47,6 +47,16 @@ GameAddrOnce ActorMovement{0x26df3c};   // what 258 of the 268 actor classes mov
 GameAddrOnce Movement{0x132a58}, Control{0x1326fc}, AttackSensor{0x130430}, ReceiveMsg{0x1302c4};
 GameAddrOnce SensorPass{0x1ccde0};      // an actor's sensors: its attackSensor called for each sensor of another that touches one
 GameAddrOnce SetNerve{0x280608};        // (an actor, its new state)
+GameAddrOnce MayHold{0x1d2d08}, BeginHold{0x1cd818};   // (an object's sensor, the player's): may it take hold of him; it does
+constexpr uint32_t MsgStand = 0x1b, MsgMayHold = 0x37;
+constexpr uint32_t Stands[] = {0x127254, 0x13a478, 0x147d40, 0x14a870, 0x2f5668};   // the receiveMsg that count who stands on them
+// The form a player keeps from course to course (small, fire, the tail, ...). The game has it twice, for its one player: in
+// a running record (KeepForm notes his form as a course ends; ForgetForms, which the first of the two runs into, empties
+// the record as a course begins: filled from the file again) and in his file, where a course that was cleared puts it
+// (FileForm; FileNone: none). GiveForm gives it to him in the next course: the record's, while it says it holds (+0x20),
+// else the file's.
+GameAddrOnce KeepForm{0x257368}, NoteForm{0x176be8}, FileForm{0x25b390}, FileNone{0x25b5c8}, ForgetForms{0x25b5f8}, ForgetForms2{0x25b608};
+GameAddrOnce GiveForm{0x27380c}, SetForm{0x27381c}, FormRecord{0x25bb58};
 GameAddrOnce TakeLife{0x138c38}, FatalHitTable{0x3cd9a8};
 // A port's pad: GetPad answers with the recording the title's demo plays, and with none (0) in play, where the pad is the
 // controllers' first (+4). Its fields: pressed now, let go now, held, the left stick (two floats, up to 1).
@@ -76,7 +86,6 @@ struct Player {
     uint32_t actor, pad, held;   // his object, his pad's (like the game's own), the buttons it held the frame before
     uint32_t normal;             // the action he is in when nothing happens: what a bubble puts him back to
     uint32_t bubble, dying, since, back;   // (back: the frame he last came out of a bubble)
-    uint32_t from, holder;       // the last actor whose message he took; the one that holds him now (a pole, a warp box)
 };
 struct State {
     uint32_t magic;
@@ -88,11 +97,22 @@ struct State {
     float last[2][3];            // where each player was as the frame before began (a pipe or a warp moves one far at once)
     uint32_t seen;               // last holds them
     uint32_t brothers;           // 1: the first player is Mario, 2: he is Luigi, 3: both the same (a test); 0: not known
+    // (from here on since 0.2.2: zeros in a save state made before)
     struct { uint32_t actor, player, until; } ties[12];   // which player an actor deals with, until that frame (Tie)
+    // for each player: the last actor whose message he took; the one that holds him now (a pole, a warp box); the frame
+    // one last took hold of him
+    struct { uint32_t from, holder, began; } hold[2];
+    struct { uint32_t actor, at[2]; } stood[6];           // a trampoline or a note block, and when each last stood on it
 };
 // (every release's constants end before StateAt, in that same last page)
 constexpr uint32_t StateAt = 0x3e0e60, StateEnd = 0x3e1000, Magic = 0x504F4F43;   // "COOP"
 static_assert(StateAt + sizeof(State) <= StateEnd);
+// The second player's form, from course to course (#48), as the game keeps the first's: not in State, which ends with the
+// course. (The file's is for this session: the title forgets it.)
+struct Kept { uint32_t magic; uint16_t record, file; };
+constexpr uint32_t KeptAt = StateEnd - sizeof(Kept), KeptMagic = 0x4D524F46;   // "FORM"
+static_assert(StateAt + sizeof(State) <= KeptAt);
+Kept& K() { return *reinterpret_cast<Kept*>(g_mem + KeptAt); }
 State& S() { return *reinterpret_cast<State*>(g_mem + StateAt); }
 bool On() { return S().magic == Magic; }   // a course with two players
 
@@ -289,6 +309,7 @@ void ScriptStart() {
     static int attempt;
     std::fprintf(stderr, "[coop] attempt %d\n", ++attempt);
 }
+void GiveSecond(CPU* c, uint32_t form);
 void Tell() {   // where both are, every 30 frames, with a running hash of every frame (PWR_NL_COOP_TELL=1 without a script)
     const uint32_t a = Trans(S().p[0].actor), b = Trans(S().p[1].actor), n = S().frames;
     if (!a || !b) return;
@@ -378,6 +399,7 @@ void ToBubble(CPU* c, int p, const char* why, bool died) {
         if (Valid(part) && rd32(part) == FatalHitTable) g_mem[part + 0x10] = 0;
     }
     me.bubble = 1; me.dying = 0; me.since = S().frames;
+    S().hold[p] = {};
     if (died) Run(c, TakeLife);
     std::fprintf(stderr, "[coop] frame %u: %s in a bubble (%s)\n", S().frames, Name(p), why);
 }
@@ -456,7 +478,7 @@ void SecondPad() {   // his buttons and circle pad (input.c's second pad, or wha
 }
 // (a test) PWR_NL_COOP_WARP=<frame>:<x>,<y>,<z>[:<player>]/...: both players put there as that frame of the course comes
 // (with a player, 1 or 2, him alone)
-void Warp() {
+void Warp(CPU* c) {
     struct Spot { uint32_t frame; float at[3]; int only; };
     static const std::vector<Spot> spots = [] {
         std::vector<Spot> all;
@@ -466,6 +488,15 @@ void Warp() {
         }
         return all;
     }();
+    static const std::vector<std::array<uint32_t, 3>> forms = [] {   // PWR_NL_COOP_FORM=<player>@<frame>:<form>/...
+        std::vector<std::array<uint32_t, 3>> all;
+        for (const char* e = std::getenv("PWR_NL_COOP_FORM"); e && *e; e = std::strchr(e, '/') ? std::strchr(e, '/') + 1 : nullptr) {
+            std::array<uint32_t, 3> f{};
+            if (std::sscanf(e, "%u@%u:%u", &f[0], &f[1], &f[2]) == 3) all.push_back(f);
+        }
+        return all;
+    }();
+    for (const auto& f : forms) if (S().frames == f[1]) f[0] == 2 ? GiveSecond(c, f[2]) : static_cast<void>(Run(c, SetForm, f[2]));
     for (const Spot& t : spots) {
         if (S().frames != t.frame) continue;
         const float second[3] = {t.at[0] + 100.0f, t.at[1], t.at[2]};
@@ -505,7 +536,7 @@ void MovementHook(CPU* c) {
         if (tell) Tell();
         if (script) ScriptFrame();
         FrameStart(c);
-        Warp();
+        Warp(c);
     } else if (!script) {
         SecondPad();
     }
@@ -522,9 +553,9 @@ void MovementHook(CPU* c) {
     if (!nearest) {   // held by the one whose message he took last, until he is let go
         const uint32_t graph = Graph(p), node = Valid(graph) ? rd32(graph) : 0, act = Valid(node) ? rd32(node + 4) : 0;
         const bool held = Valid(act) && rd32(act) == Held;
-        if (held && !me.holder) me.holder = me.from;
-        if (!held) me.holder = 0;
-        if (me.holder) Tie(me.holder, p, TieHeld);
+        if (held && !S().hold[p].holder) S().hold[p].holder = S().hold[p].from;
+        if (!held) S().hold[p].holder = 0;
+        if (S().hold[p].holder) Tie(S().hold[p].holder, p, TieHeld);
     }
     const bool dying = Answer(c, p, Dying);
     // Dead as he comes back: the bubble, above the other one, was in a ceiling (1-2's cave), which crushed him. He comes
@@ -559,7 +590,7 @@ void PlayerHook(CPU* c) {
     RunThis(c);
     who = before; moving = own;
     if (message && !nearest && asking && !who && !moving && (c->r[0] & 0xff)) {
-        S().p[p].from = asking;
+        S().hold[p].from = asking;
         Tie(asking, p, Binds(asking) ? TieHeld : TieAnswer);
     }
 }
@@ -599,12 +630,58 @@ void SensorHook(CPU* c) {
     }
     Answered(c, 0);
 }
+// A warp box or a pole that holds one player already doesn't take the other: World 1-3's pink box took both, knew only the
+// one who came in last, and the first never came out again (#49).
+bool HoldsOther(uint32_t actor, int p) {
+    const auto& other = S().hold[1 - p];
+    return actor && (other.holder == actor || (other.from == actor && other.began && S().frames - other.began < 4));
+}
+void HoldHook(CPU* c) {   // a player's sensor (r1) asks an object's (r0) to take hold of him, or tells it to begin
+    if (!On() || nearest) return;
+    const uint32_t actor = Valid(c->r[0]) ? rd32(c->r[0] + 0x28) : 0;
+    const int p = Valid(c->r[1]) ? PlayerOf(rd32(c->r[1] + 0x28)) : -1;
+    if (p < 0) return;
+    if (HoldsOther(actor, p)) return Answered(c, 0);
+    if (c->r[15] == BeginHold) { S().hold[p].from = actor; S().hold[p].began = S().frames; }
+}
+// A trampoline or a note block counts that someone stands on it, not who, and then throws up whoever touches it: the one
+// beside or under it jumped as the other landed (#46).
+void StandHook(CPU* c) {   // its receiveMsg: r1 the message, r2 the sender's sensor
+    if (!On() || nearest || (c->r[1] != MsgStand && c->r[1] != MsgMayHold)) return;
+    const int p = Valid(c->r[2]) ? PlayerOf(rd32(c->r[2] + 0x28)) : -1;
+    if (p < 0) return;
+    State& s = S();
+    auto* at = &s.stood[0];
+    for (auto& t : s.stood) {
+        if (t.actor == c->r[0]) { at = &t; break; }
+        if (std::max(t.at[0], t.at[1]) < std::max(at->at[0], at->at[1])) at = &t;   // (else the one longest ago)
+    }
+    const bool known = at->actor == c->r[0];
+    if (c->r[1] == MsgStand) {
+        if (!known) *at = {c->r[0], {0, 0}};
+        at->at[p] = s.frames;
+        return;
+    }
+    const auto lately = [&](int q) { return known && at->at[q] && s.frames - at->at[q] < 4; };   // (it counts three frames)
+    if (lately(1 - p) && !lately(p)) Answered(c, 0);
+}
 void NerveHook(CPU* c) {   // an actor goes into another state in a player's code, or as he touches it: it deals with him
     if (!On() || nearest || (!who && !moving && touching < 0)) return;
     const int p = touching >= 0 ? touching : who;
     const bool binds = Valid(c->r[0]) && Binds(c->r[0]);   // (it takes hold of him by this: Held)
-    if (binds) S().p[p].from = c->r[0];
+    if (binds) S().hold[p].from = c->r[0];
     Tie(c->r[0], p, binds ? TieHeld : TieAnswer);
+}
+// PWR_NL_COOP_TELL: code that asks for the player while no object is known to ask, once for each way there
+void ToldNobody(CPU* c) {
+    static std::vector<uint32_t> seen;
+    uint32_t way[6] = {c->r[14]}, key = c->r[14];
+    int n = 1;
+    for (uint32_t a = c->r[13]; a < c->r[13] + 0x180 && n < 6; a += 4)
+        if (const uint32_t w = rd32(a); Code(w & ~1u) && (rd32((w & ~3u) - 4) >> 24 & 0xF) >= 0xA) { way[n++] = w; key = key * 31 + w; }
+    if (std::find(seen.begin(), seen.end(), key) != seen.end() || seen.size() > 400) return;
+    seen.push_back(key);
+    std::fprintf(stderr, "[coop] frame %u: nobody asks: %06x %06x %06x %06x %06x %06x\n", S().frames, way[0], way[1], way[2], way[3], way[4], way[5]);
 }
 void ActorHook(CPU* c) {   // any other actor moves: it is the one asking until it is done
     const uint32_t self = c->r[0];
@@ -617,6 +694,35 @@ void ActorHook(CPU* c) {   // any other actor moves: it is the one asking until 
     asking = self;
     RunThis(c);
     asking = 0;
+}
+
+uint32_t Form(int p) {   // 0 as he starts, 1 small, 2 fire, 3 the tail, 4 boomerang, 5 the statue, 6 the white suit
+    const uint32_t own = rd32(S().p[p].actor + 0x74), director = Valid(own) ? rd32(own + 0x40) : 0;
+    return Valid(director) ? rd32(director + 4) : 0;
+}
+void GiveSecond(CPU* c, uint32_t form) {
+    const int before = who;
+    who = 1;
+    Run(c, SetForm, form);
+    who = before;
+}
+void KeepFormHook(CPU* c) {   // each his own: the first's was the one's still in play, with him in a bubble
+    if (!On()) return;
+    const uint32_t form = Form(1);
+    const uint16_t file = K().magic == KeptMagic ? K().file : 0;
+    K() = {KeptMagic, static_cast<uint16_t>(form == 6 ? 3 : form > 6 ? 0 : form), file};   // (the white suit as the plain one)
+    Run(c, NoteForm, Form(0));
+    std::fprintf(stderr, "[coop] the forms they keep: %u, %u\n", Form(0), K().record);
+    Answered(c, 0);
+}
+void FileFormHook(CPU*) { if (K().magic == KeptMagic) K().file = K().record; }
+void FileNoneHook(CPU*) { if (K().magic == KeptMagic) K().file = 0; }
+void ForgetFormsHook(CPU*) { if (K().magic == KeptMagic) K().record = K().file; }
+void GiveFormHook(CPU* c) {   // (the first player's follows, in the game's own call)
+    if (!On() || who || K().magic != KeptMagic) return;
+    const uint32_t record = Run(c, FormRecord);
+    const uint32_t form = Valid(record) && rd32(record + 0x20) ? K().record : K().file;
+    if (form <= 5) GiveSecond(c, form);
 }
 
 // The heap a course's files are in has a size of its own for each course (GameSystemDataTable, 7 to 11.5 MB), made for one
@@ -712,6 +818,7 @@ extern "C" int nl_coop_holding(void) { return session.load(); }   // an online s
 extern "C" int nl_coop_wanted(void) { return wanted.load(); }
 extern "C" void nl_coop_scene(int kind) {
     if (kind == NL_SCENE_MAP || kind == NL_SCENE_TITLE) video_coop_first_pad();
+    if (installed && kind == NL_SCENE_TITLE) K() = {};   // (another file may be chosen there)
     if (!installed || !On() || (kind != NL_SCENE_MAP && kind != NL_SCENE_TITLE)) return;
     std::memset(&S(), 0, sizeof(State));   // (the course's objects are gone, the players with them)
     std::fprintf(stderr, "[coop] the course is over\n");
@@ -750,8 +857,16 @@ extern "C" void nl_coop_install(void) {
     }
     bool ok = rt_add_call_hook(MakeHeap, HeapHook) && rt_add_call_hook(Register, RegisterHook) && rt_add_call_hook(Movement, MovementHook) && rt_add_call_hook(ActorMovement, ActorHook);
     ok = ok && rt_add_call_hook(SensorPass, SensorHook) && rt_add_call_hook(SetNerve, NerveHook);
+    ok = ok && rt_add_call_hook(MayHold, HoldHook) && rt_add_call_hook(BeginHold, HoldHook);
+    ok = ok && rt_add_call_hook(KeepForm, KeepFormHook) && rt_add_call_hook(GiveForm, GiveFormHook) && rt_add_call_hook(FileForm, FileFormHook) && rt_add_call_hook(FileNone, FileNoneHook) &&
+         rt_add_call_hook(ForgetForms, ForgetFormsHook) && rt_add_call_hook(ForgetForms2, ForgetFormsHook);
+    for (const uint32_t f : Stands) ok = ok && Rel(f) && rt_add_call_hook(Rel(f), StandHook);
     for (const uint32_t f : {Rel(Control.usa), Rel(AttackSensor.usa), Rel(ReceiveMsg.usa)}) ok = ok && rt_add_call_hook(f, PlayerHook);
-    ok = ok && rt_add_call_hook(GetPlayer, [](CPU* c) { if (On()) Answered(c, Meant()); });
+    ok = ok && rt_add_call_hook(GetPlayer, [](CPU* c) {
+        if (!On()) return;
+        if (told && !who && !moving && !asking && touching < 0) ToldNobody(c);
+        Answered(c, Meant());
+    });
     ok = ok && rt_add_call_hook(GetPlayerPos, [](CPU* c) {
         if (On() && S().frames && !who && !moving && !asking && CameraAsks(c->r[14])) Answered(c, S().between);
     });
@@ -768,10 +883,6 @@ extern "C" void nl_coop_install(void) {
         const uint32_t luigi = Run(c, IsLuigi);
         who = 1;
         Answered(c, !(luigi & 0xff));
-    });
-    if (told) rt_add_call_hook(0x1980e0u, [](CPU* c) {   // (a test) a player's form set: which, and from where
-        const uint32_t v = Valid(c->r[1] & ~3u) ? rd32(c->r[1]) : c->r[1];
-        std::fprintf(stderr, "[coop] form set: %u from %08x (director %08x, whose code %d)\n", v, c->r[14], c->r[0], who + 1);
     });
     installed = ok;
     if (!ok) std::fprintf(stderr, "[coop] no room for its hooks: no second player\n");

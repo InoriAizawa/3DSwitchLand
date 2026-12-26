@@ -98,9 +98,9 @@
             "defaults": { "General/show_fps": "false" }
         }
     ],
-    "saves": ["{data}/user/native-save/savedata"],
+    "saves": ["{data}/user/native-save/3dnewland/savedata", "{data}/user/native-save/savedata"],
     "folders": {
-        "saves": [{ "path": "{data}/user/native-save/savedata" }],
+        "saves": [{ "path": "{data}/user/native-save/3dnewland/savedata" }, { "path": "{data}/user/native-save/savedata" }],
         "logs": [{ "path": "{data}/user/logs" }],
         "mods": [{ "path": "{data}/user/mods" }],
         "states": [{ "path": "{data}/user/states" }]

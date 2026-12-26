@@ -219,8 +219,9 @@ The settings menu (F1, Back + Start) has these tabs:
 
 ## Saves
 
-Saves are in `user/native-save/savedata/GameData.bin` (the game's own file: its three files
-and its settings). **Import saves...** in the launcher brings them from a 3DS backup
+Saves are in `user/native-save/3dnewland/savedata/GameData.bin` (the game's own file: its three files
+and its settings). Up to 0.2.1 they were in `user/native-save/savedata`, which the other 3DS ports use too when they
+are in the same folder; they are copied to the new place on the first start, and the old copy stays. **Import saves...** in the launcher brings them from a 3DS backup
 (Checkpoint, JKSM) or a 3DS emulator's folder (Azahar, Citra, Lime3DS); the saves it replaces
 go to `user/nl/save-backups/` first.
 

@@ -370,6 +370,7 @@ uint32_t input_buttons(void) { pthread_mutex_lock(&I); uint32_t b = keys | keys_
 /* PWR_TEST_FROM_LOAD=1: the test pad's and touches' times count from PWR_QUICK_LOAD_AT's load (main.c), nothing
    before it; else from their first frame */
 static double test_loaded_at;
+int nl_test_loaded(void) { return test_loaded_at > 0; }   /* (tests that begin at the quick load) */
 void nl_test_mark_loaded(void) { test_loaded_at = (double)SDL_GetPerformanceCounter() / (double)SDL_GetPerformanceFrequency(); }
 double nl_test_clock(double t0) {
     const double now = (double)SDL_GetPerformanceCounter() / (double)SDL_GetPerformanceFrequency();

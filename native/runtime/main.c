@@ -1288,6 +1288,7 @@ int main(int argc, char **argv) {
             fi_stats(fi_asked, fi_missed, fi_missed_begun, fi_missed_behind); fi_asked = fi_missed = fi_missed_begun = fi_missed_behind = 0;
             missed_line();
             if (!video_gl()) gx_line(g_gsp_top_swaps - block_swaps);
+            { extern void pica_vk_pipes_line(void); if (!video_gl()) pica_vk_pipes_line(); }
             {   /* the main thread's waits in presenting, per presented frame (video.c) */
                 extern double g_vid_wait_fence, g_vid_wait_acquire, g_vid_wait_present, g_vid_wait_queue_gx, g_vid_gap_min, g_vid_gap_max; extern unsigned g_vid_gx_kept;
                 static unsigned last_presented, last_kept;

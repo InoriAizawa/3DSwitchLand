@@ -604,7 +604,7 @@ private:
     void DrawHint(float height);
     void DrawPreload(float width, float height);   ///< (#32) the start's pipeline preload, with a bar
     void DrawCoopState(float width, bool menu);
-    void DrawFps(float width);
+    void DrawFps(float width, float height, bool menu);
     void LoadFonts();
     void FitFonts(float settings, float start);
     /// One frame of the menu up to ImGui::Render, after the backend's `new_frame`; the backend then draws it.

@@ -686,7 +686,7 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
     }
     if (!launching) DrawCoopState(w, show);
     if (GetPlayerSettings().show_fps && !launching) {
-        DrawFps(w);
+        DrawFps(w, h, show);
     }
     if (!show && !launching) {   // (#1) phones and tablets: the touch controls (nl/touch_controls.cpp), under the menu
         nl_touchpad_draw(w, h);
@@ -925,10 +925,12 @@ void Overlay::DrawCoopState(float width, bool menu) {
     Plate(ImGui::GetForegroundDrawList(), width * .5f, (GetPlayerSettings().show_fps ? 38.f : 10.f) * Look::k, Look::Bold, 20.f * Look::k, text.c_str(), .85f);
 }
 
-void Overlay::DrawFps(float width) {
+/// At the top; while the menu shows, at the bottom left, where nothing is under it (the top is the tabs')
+void Overlay::DrawFps(float width, float height, bool menu) {
     char label[32];
     std::snprintf(label, sizeof(label), "%.0f FPS", fps);
-    Plate(ImGui::GetForegroundDrawList(), width * .5f, 8.f * Look::k, Look::SemiBold, 14.f * Look::k, label, .7f);
+    Plate(ImGui::GetForegroundDrawList(), menu ? 72.f * Look::k : width * .5f, menu ? height - 36.f * Look::k : 8.f * Look::k,
+          Look::SemiBold, 14.f * Look::k, label, .7f);
 }
 
 /// The page's rows as they are now, for a finger on them (OnPage, TouchScroll; the step is ImGui's own, UpdateMouseWheel)

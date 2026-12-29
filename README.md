@@ -11,7 +11,7 @@ and the touch screen is never shown: its menus are drawn over the game and its b
 
 The game's code is in [`decomp/`](decomp) as C++, written from the original function by function, and
 runs on a native runtime that stands in for the console's hardware. That is the **USA release** (revision 1):
-16,777 of its 17,670 functions run from the decompiled source, and the launcher recompiles the rest
+16,778 of its 17,670 functions run from the decompiled source, and the launcher recompiles the rest
 from your copy. The **European, Japanese, Korean and
 Taiwanese releases** still run recompiled code: all of it is translated from your copy's machine code.
 

@@ -448,10 +448,12 @@ u32 strlen(const char* string)
     return (s32)length;
 }
 
-s32 nn::dbg::callResultPanicHandler(s32 result, const char* file, s32 line, const char* format)
+s32 nn::dbg::callResultPanicHandler(s32 result, const char* file, s32 line, const char* format, ...)
 {
-    s32 args[] = { 0 };
-    ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))sResultPanicHandler)(result, (s32)file, line, (s32)format, (s32)args, 0, result, (s32)file, line, (s32)format);
+    va_list args;
+    va_start(args, format);
+    ((void (*)(s32, const char*, s32, const char*, va_list))sResultPanicHandler)(result, file, line, format, args);
+    va_end(args);
     return 0;
 }
 

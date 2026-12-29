@@ -152,7 +152,7 @@ s32 _printf_percent_end(); // 00100100
 void nnMain(); // 00100108
 void nninitCallStaticInitializers(); // 0010015C
 s32 nninitLocale(); // 00100190
-s32 nninitSetup(); // 001001DC
+void nninitSetup(); // 001001DC
 namespace nn { namespace applet { s32 initialize(s32 attributes); } } // 001001FC
 Application* createInstance(sead::Heap* a1); // 0010025C
 void initializeFramework(); // 00100714
@@ -172,7 +172,7 @@ void nninitSetupServices(); // 00101278
 namespace nn { namespace os { void initializeSharedMemoryAddressSpace(); } } // 001012A0
 namespace nn { namespace os { void initializeMemoryBlockAddressSpace(); } } // 001012B4
 namespace nn { namespace cfg { void initialize(); } } // 001012C8
-s32 nninitSetupDaemons(); // 00101398
+void nninitSetupDaemons(); // 00101398
 namespace nn { namespace ndm { void setupDaemonsDefault(); } } // 0010139C
 namespace nn { namespace ndm { s32 suspendScheduler(bool isInBackground); } } // 00101414
 namespace nn { namespace srv { s32 startNotificationThread(); } } // 00101454

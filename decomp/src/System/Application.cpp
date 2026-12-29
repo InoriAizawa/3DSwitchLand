@@ -190,12 +190,12 @@ s32 nninitLocale()
     return v2;
 }
 
-s32 nninitSetup()
+void nninitSetup()
 {
     nninitSetupServices();
     func_001008B0(0);
     nn::applet::initialize(0);
-    return nninitSetupDaemons();
+    nninitSetupDaemons();
 }
 
 s32 nn::applet::initialize(s32 attributes)
@@ -735,10 +735,9 @@ void nn::cfg::initialize()
     sCfgInitializeCount++;
 }
 
-s32 nninitSetupDaemons()
+void nninitSetupDaemons()
 {
     nn::ndm::setupDaemonsDefault();
-    return 0;
 }
 
 void nn::ndm::setupDaemonsDefault()

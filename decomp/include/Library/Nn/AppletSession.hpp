@@ -87,6 +87,6 @@ namespace nn { namespace applet { s32 getAppletType(); } } // 002920F0
 namespace nn { namespace applet { bool isInitialized(); } } // 00292104
 namespace nn { namespace srv { s32 GetServiceHandle(nn::Handle* session, const char* name, s32 nameLength, u32 flags); } } // 00292114
 u32 strlen(const char* string); // 00292150
-namespace nn { namespace dbg { s32 callResultPanicHandler(s32 result, const char* file, s32 line, const char* format); } } // 002921B4
+namespace nn { namespace dbg { s32 callResultPanicHandler(s32 result, const char* file, s32 line, const char* format, ...); } } // 002921B4
 void initializeExceptionGlobals(); // 002921E4
 namespace nn { namespace os { void clearTlsSlots(); } } // 0029223C

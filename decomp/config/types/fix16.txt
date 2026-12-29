@@ -37,7 +37,7 @@ func 0010A0C4 ExceptionGlobals** getExceptionGlobalsAddress()
 func 0028DB58 bool nn::applet::cancelParameter(bool checksSender, s32 senderId, bool checksReceiver, s32 receiverId)
 var 003E240C bool sCancelsPreload
 func 00291CC0 s32 nn::applet::cancelLibraryApplet(bool isApplicationEnd, u8* wakeupState)
-func 002921B4 s32 nn::dbg::callResultPanicHandler(s32 result, const char* file, s32 line, const char* format)
+func 002921B4 s32 nn::dbg::callResultPanicHandler(s32 result, const char* file, s32 line, const char* format, ...)
 func 002298D0 void nn::os::BlockingQueue::finalizeQueue()
 func 002298B8 void nw::snd::internal::DriverCommandManager::finalize()
 func 001F8E94 bool nn::snd::DspInterface::setVoiceSyncCount(s32 voice, s16 count)

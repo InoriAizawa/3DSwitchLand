@@ -2,7 +2,7 @@
 
 C++ that does what the code of *Super Mario 3D Land* (Nintendo 3DS, USA, revision 1, `CTR-P-AREE`) does, for
 [3DNewLand](../README.md), the PC port. Every function of the game is written, with classes, names and comments, and checked
-against the game's own code. The port runs 16,777 of the 17,670 functions from here (`../tools/nl/decomp.py`); the rest is
+against the game's own code. The port runs 16,778 of the 17,670 functions from here (`../tools/nl/decomp.py`); the rest is
 recompiled from the player's copy.
 
 It includes no assets from the game: working on it takes your own copy, which building the port doesn't. The port's license
@@ -37,12 +37,12 @@ what they write, what they return, which functions they call, in which order and
 
 | | Functions | Bytes of code |
 |---|---:|---:|
-| The same in all runs | 15,478 | 2,046,804 (74.5%) |
+| The same in all runs | 15,480 | 2,046,856 (74.5%) |
 | The same, with made-up answers from the functions they call | 1,832 | 502,356 (18.3%) |
 | The same up to rounding | 19 | 11,380 (0.4%) |
 | Made by a macro, a template or the compiler | 141 | 11,412 (0.4%) |
 | Not fully reached | 165 | 156,292 (5.7%) |
-| No clear result | 31 | 16,180 (0.6%) |
+| No clear result | 29 | 16,128 (0.6%) |
 | Pieces of the compiler's library, in assembly | 4 | 1,916 (0.1%) |
 | All | 17,670 | 2,746,340 |
 
@@ -51,14 +51,13 @@ what they write, what they return, which functions they call, in which order and
 - **Not fully reached** had no difference either, but the made-up memory didn't lead into every part of the function.
 - **Made by a macro, a template or the compiler** have no text of their own and no result: mostly the type checks of the classes,
   copies of a template's functions, and what the compiler puts into the callers here.
-- **No clear result** are 31 functions that keep a difference, or that never come to an end in the made-up memory: the program's
-  start and end (`start`, `nninitSetupDaemons`, `abortWithi`, `abortProgrami`, `callTerminateHandler`, `nn::os::freeAutoStack`,
-  `nn::dbg::callResultPanicHandler`), constructors that take a finished world for granted (`BunbunStateBattle`, `BunbunStateBattleVs2`,
+- **No clear result** are 29 functions that keep a difference, or that never come to an end in the made-up memory: the program's
+  start and end (`start`, `abortWithi`, `abortProgrami`, `callTerminateHandler`, `nn::os::freeAutoStack`), constructors that take a finished world for granted (`BunbunStateBattle`, `BunbunStateBattleVs2`,
   `al::AnimPlayerSkl`, `SeVolumeModifierHolder`, `nw::eft::Editor`, `nw::eft::Renderer`, `nw::lyt::Drawer`), three destructors of
   `nw::gfx`'s projection updaters and one of `al::SceneAudio`, `glCreateShader`, `glCreateProgram`, `glBindAttribLocation`,
   `cfl::setShader`, `nw::snd::internal::processDriverCommands`, `al::Collider::collide`, `al::ModelKeeper::getParentJointIndex`,
   `al::showPaneRecursive`, `al::hidePaneRecursive`, `al::initMapPartsActorByPlacementName`, `PlayerCollision::recordWallHit`,
-  `rp::blendPlayerFrontToInput` and `Dokan::init`. The ten that keep a difference were read against the game's code
+  `rp::blendPlayerFrontToInput` and `Dokan::init`. The eight that keep a difference were read against the game's code
   and no mistake was found, which is less than a passed check; the others couldn't be tried.
 
 Pieces of assembly in the compiler's library aren't functions of the source, and some functions there jump into the middle of

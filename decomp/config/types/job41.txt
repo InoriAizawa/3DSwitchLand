@@ -1,0 +1,241 @@
+class S_00236950 nn::jpeg::BitWriter
+class 003BF288 RotateMapPartsNrvRotate
+same S_001E9994_ sead::Vector3f
+same S_002BB2D4_ nw::snd::SoundStartInfo
+same S_00240FA0 sead::Vector3f
+same S_0033427C al::ClippingActorInfo
+same S_00331704 al::ActionAnimCtrl
+same S_001D844C_ nw::snd::internal::StreamSound
+same S_0024E384 nw::gfx::TransformAnimEvaluator
+same S_002A63D0_ nw::gfx::TransformAnimEvaluator
+same S_C_003D62A0_10 nw::gfx::TransformAnimEvaluator
+same S_002BE944 nw::snd::internal::Task
+same S_002E08BC sead::AudioDataMgr
+same S_002BB2D4 nw::snd::SoundArchivePlayer
+enum Library/Nw/SoundPauseState u8 { cSoundPauseState_Normal = 0, cSoundPauseState_Pausing = 1, cSoundPauseState_Paused = 2, cSoundPauseState_Unpausing = 3 }
+size WidePrintBuffer 8
+file F_002365A0 Library/Nn/JpegEncoderMcu
+file F_00238158 Library/Nn/JpegEncoder
+file F_0023A84C Library/Nn/Dsp
+file F_0023AFA4 Library/Nn/SndSoundThreadInstance
+file F_0023B700 Library/Nn/GyroscopeReaderAxis
+file F_0023BE8C Library/Nn/CecMessageSize
+file F_0023CE2C Library/Nn/MessageBoxFindMessage
+file F_0023D3C4 Library/Nn/MessageBoxHeader
+file F_0023D534 Library/Nn/SharedMemoryBlock
+file F_0023D858 Library/Nn/FsFindArchive
+file F_0023E8EC System/HiddenMiiReaderDestructor
+file F_0023F024 Library/Effect/EffectEmitEmitter
+file F_0023F95C Library/Collision/CollisionPolygon
+file F_0023FED8 Library/Area/AreaObjEdgePos
+file F_00240334 Library/Shadow/ShadowVolumeDraw
+file F_00240E28 Library/Math/TurnQuatDirectionH
+file C_003D6BF0 Library/Sound/SoundListenerPoser
+file F_00241BC0 Library/Sound/SoundPlayerCtrlId
+file F_00242A3C Library/Rail/RailRiderNearest
+file F_00242BB4 Library/Math/QuatLocalAxis
+file F_00242D0C Library/Nw/BasicSoundFxSend
+file F_00242D20 Library/Nw/SequenceSoundHandle
+file F_00242E14 Library/Collision/TriangleFaceNormal
+file F_00242ED4 Library/Sound/AudioSystemModule
+file F_00242FCC Library/Switch/StageSwitchListenerOn
+file F_0024389C Library/LiveActor/HitReactionStopScene
+file F_00243B24 Library/LiveActor/ActorRotateY
+file F_00243C64 Library/Clipping/ClippingActorInfoList
+file F_00243E80 Library/Layout/PaneMessage
+file F_00244018 Library/Message/MessageTagReplacer
+file F_00244B84 Library/Nw/StreamSoundHandle
+file F_00244C64 Library/Sound/BgmTrackCtrlMute
+file F_00244CEC Library/Message/MessageSystemAccess
+file F_00244D78 Library/Layout/WipeSimpleOpen
+note nn::jpeg::BitWriter Where the encoder's bit stream stands: it lies in the encoder at 34C.
+note nn::dsp::registerInterruptEvent One bit for each event that is registered.
+note 0023BE8C The innermost heap that an address lies in.
+note 0023BEE0 The first one for NULL.
+note nn::os::AddressSpaceManager Hands out addresses where memory blocks can be mapped; the blocks form a ring.
+note 0023D858 Waits as long as a game card would take, in milliseconds.
+note 0023F234 False only while an effect that never ends is still there.
+note 0024035C Draws a quad beside the screen with depth test, which leaves the settings behind.
+note al::SoundListenerPoser Puts the listener for 3D sound where the camera, or something else, is. Its table's first two places are empty: they were for destructors that nothing calls.
+note nw::snd::internal::MoveValue A value on its way from mOrigin to mTarget.
+note al::WipeSimple mFrameNum: how many frames the animation is to take; its own speed if that isn't above 0.
+note al::SaveDataDirector::getLastResult While mIsInvalid is set, nothing is read or written and the result is always getInvalidResult's.
+field nn::jpeg::BitWriter 0 s32 mBitCount
+field nn::jpeg::BitWriter 4 u32 mBits
+field nn::jpeg::BitWriter 8 u8* mPosition
+field nn::jpeg::BitWriter C u8* mOutputLast
+field nn::os::AddressSpaceManager 8 nn::os::SharedMemoryBlock* mBlocks
+field nw::eft::System 87C sead::Matrix34f mTransMtx
+field al::SoundListenerPoser 4 sead::SafeString mName
+field nw::snd::internal::MoveValue 0 f32 mOrigin
+field nw::snd::internal::MoveValue 4 f32 mTarget
+field nw::snd::internal::MoveValue 8 s32 mFrame
+field nw::snd::internal::MoveValue C s32 mCounter
+field nw::snd::internal::BasicSound 8B SoundPauseState mPauseState
+field al::EffectInfo 42 bool mIsSetFollowPosPtr
+field al::WipeSimple 30 s32 mFrameNum
+field al::SaveDataDirector 10 bool mIsInvalid
+slot nw::snd::internal::BasicSound 00 const nw::ut::internal::RuntimeTypeInfo* getRuntimeTypeInfo()
+slot RotateMapPartsNrvRotate 08 const char* getActionName()
+func 0023AA88 u64 nn::cfg::getTransferableId(s32 uniqueId)
+func 0023AA80 u64 nn::cfg::getTransferableIdWithoutUniqueId()
+func 0023AAAC nn::fnd::IAllocator* nn::init::getAllocator()
+func 0023ABA8 void nn::snd::AdpcmContext::copy(const nn::snd::AdpcmContext& other)
+func 0023BE8C nn::fnd::ExpHeapHead* nn::fnd::findContainHeap(nn::fnd::List* heaps, const void* address)
+func 0023BEE0 void* nn::fnd::List::getNext(const void* object)
+func 0023D5BC void nn::os::SharedMemoryBlock::finalize()
+func 0023D624 void nn::os::SharedMemoryBlock::finalizeMapped()
+func 0023D69C void nn::os::AddressSpaceManager::free(nn::os::SharedMemoryBlock* block)
+func 0023F234 bool al::EffectEmitter::isNeedEmit()
+func 0023F28C void al::setEmitterMtx(al::EffectEmitter* emitter, const al::EffectInfo* info, const sead::Matrix34f* mtx)
+func 0023F48C void al::EffectEmitter::emit(const sead::Matrix34f* mtx, const sead::Vector3f* trans, s32 drawGroup)
+func 0023F548 bool al::tryGetRailPointTrans(sead::Vector3f* trans, const al::ByamlIter& pointIter)
+func 0023F7A4 bool al::BgmLinePlayer::startCurrent(s32 startOffset, s32 startOffsetType)
+func 00240FA0 bool al::tryGetScale(sead::Vector3f* scale, const al::ByamlIter& iter)
+func 0024096C f32 al::getRandomDegree()
+func 002409A4 bool al::isMsgTrample11(u32 msg)
+func 002409B4 f32 nw::font::WideTextWriter::getFontWidth()
+func 00240F88 s32 al::SaveDataDirector::getLastResult()
+func 00240F74 s32 al::getSaveDataLastResult()
+func 002416DC void al::rotateQuatLocalAxisDegree(al::LiveActor* actor, s32 axis, f32 degree)
+func 0024389C void al::requestStopScene(s32 frames)
+func 002438CC void al::startCameraShakeByName(const char* name)
+func 00243D84 void al::ClippingActorHolder::validateClipping(al::LiveActor* actor)
+func 00243E80 void rp::setPaneMessageRecursive(nw::lyt::Pane* pane, const al::MessageHolder* messageHolder, const char* messageName)
+func 00244028 f32 al::getActionFrameRate(const al::LiveActor* actor)
+func 002441B0 s32 swprintf(char16* buffer, s32 size, const char16* format, ...)
+func 002448B4 nn::cec::MessageId nn::cec::MessageBox::getMessageId(s32 boxType, s32 index)
+func 002BE57C void nw::snd::internal::StreamSound::setTrackVolume(u32 trackFlags, s32 fadeFrames, f32 volume)
+func 00244DA0 void al::WipeSimple::startOpen(s32 frameNum)
+func 00242A3C void al::RailRider::moveToNearestRail(const sead::Vector3f& pos)
+func 00244CBC al::LiveActor* al::initActorPoseTFGSV(al::LiveActor* actor)
+var 003B43E0 u8 sQuantTablePositions[64]
+var 003B87A2 u16 sExifResolutionUnitInch
+var 003B87A4 u16 sExifYCbCrPositioningCentered
+var 003B87A6 u16 sExifColorSpaceSrgb
+var 003B87A8 u16 sExifCompressionJpeg
+var 003B87B0 char sExifVersion[4]
+var 003B87B4 char sFlashpixVersion[4]
+var 003B87B8 char sInteroperabilityVersion[4]
+var 003B87BC u8 sComponentsConfiguration[4]
+var 003B87D0 u32 sExifResolution72Dpi[2]
+var 003E2598 nn::fnd::IAllocator* sSystemAllocator
+var 003E2680 s32 sRegisteredInterrupts
+var 003E2380 bool sIsLatencyEmulationRandom
+var 003E2398 s32 sEmulatedLatency
+var 003E2E28 sead::Vector2f sShadowVolumeQuadSize
+var 00420130 sead::Vector3f sShadowVolumeQuadCenter
+var 003E24FA bool sIsWakeupToJumpHome
+var 003F0984 nw::ut::internal::RuntimeTypeInfo sSequenceSoundTypeInfo
+var 003F098C nw::ut::internal::RuntimeTypeInfo sStreamSoundTypeInfo
+var 003EF840 nw::ut::internal::RuntimeTypeInfo sTextBoxTypeInfo
+local 002365A0 offset=0,0.2.r4 tagNum=0,0.3.r5 ifdStart=0,0.4.r8 ifdIndex=0,0.6.r7 tagIndex=0,0.7.r6 ifdEnd=0,0.9.r9 endedTagNum=11,0.1.F0
+local 00236668 tagId=4,0.0.r2 dataSize=1a,0.0.F0 checkedSize=1a,0.0.F1 offset=1a,0.1.r2 keptIndex=34,0.5.r1 keptTag=c,0.2.r5
+local 0023677C highByte=0,0.5.r12 tagId=0,0.10.r2 elementNum=11,1.1.r12 dataOffset=19,1.2.r2 dataSize=25,0.2.r3 data=2a,1.0.r1
+local 0023686C outputLast=0,0.7.r2
+local 002368D4 dc=0,0.3.r7 lastDc=0,0.4.F1 coef=e,0.9.r10 zigzag=e,0.10.r11 zeroNum=e,0.11.r12 coefOffset=31,0.1.r1
+local 00236AE4 pixels=0,0.4.r3 lumaEnd=0,0.7.k-8 chroma=0,0.8.r1 pixels1=b,0.1.r3 pixels2=b,0.3.r3 pixels3=b,0.5.r3 pixels4=b,0.7.r3 pixels5=b,0.9.r3 pixels6=b,0.11.r3 pixels7=b,0.31.r3 row0=b,0.0.r8 row1=b,0.2.r9 row2=b,0.4.r11 row3=b,0.6.r10 row4=b,0.8.r6 row5=b,0.10.r4 row6=b,0.30.r8 row7=b,0.32.r9 yCb23=b,0.12.r7 yCr23=b,0.13.r11 yCr45=b,0.14.r10 yCb45=b,0.15.r6 cr45=b,0.16.r4 cr23=b,0.17.r5 cb45=b,0.22.r4 cb23=b,0.23.r5 yCr01=b,0.28.r4 yCb01=b,0.29.r5 yLeft45=b,0.34.r6 yLeft23=b,0.35.r7 yCb67=b,0.36.r14 yCr67=b,0.37.r2 cr01=b,0.38.r8 cr67=b,0.39.r9 cb01=b,0.44.r8 cb67=b,0.45.r9 yRight01=b,0.52.r8 yLeft01=b,0.53.r4 yLeft67=b,0.54.r5 yRight67=b,0.56.r9 yRight45=b,0.57.r10 yRight23=b,0.58.r11
+local 00236BD0 pixels=0,0.4.r3 chroma=0,0.6.r1 pixels1=9,0.1.r3 pixels2=9,0.3.r3 pixels3=9,0.5.r3 pixels4=9,0.7.r3 pixels5=9,0.9.r3 pixels6=9,0.11.r3 pixels7=9,0.13.r3 pixels8=9,0.15.r3 pixels9=9,0.62.r3 pixels10=9,0.64.r3 pixels11=9,0.66.r3 pixels12=9,0.68.r3 pixels13=9,0.70.r3 pixels14=9,0.72.r3 pixels15=9,0.74.r3 row0=9,0.0.r6 row1=9,0.2.r7 row2=9,0.4.r8 row3=9,0.6.r9 row4=9,0.8.r10 row5=9,0.10.r11 row6=9,0.12.r14 row7=9,0.14.r2 row8=9,0.61.r6 row9=9,0.63.r7 row10=9,0.65.r8 row11=9,0.67.r9 row12=9,0.69.r10 row13=9,0.71.r11 row14=9,0.73.r14 row15=9,0.75.r2 yLeft01=9,0.18.r4 yRight01=9,0.19.r5 yLeft67=9,0.26.r4 yRight67=9,0.27.r5 yLeft45=9,0.32.r4 yRight45=9,0.33.r5 yLeft23=9,0.38.r4 yRight23=9,0.39.r5 yCb4To7=9,0.50.r14 yCr4To7=9,0.51.r2 yCb0To3=9,0.52.r10 yCr0To3=9,0.53.r11 cb4To7=9,0.54.r14 cr4To7=9,0.56.r2 cr0To3=9,0.58.r11 cb0To3=9,0.60.r5 yLeft89=9,0.81.r4 yRight89=9,0.82.r5 yLeft1415=9,0.87.r4 yRight1415=9,0.88.r5 yLeft1213=9,0.93.r4 yRight1213=9,0.94.r5 yLeft1011=9,0.99.r4 yRight1011=9,0.100.r5 yCb12To15=9,0.111.r14 yCr12To15=9,0.112.r2 yCb8To11=9,0.113.r10 yCr8To11=9,0.114.r11 cb12To15=9,0.115.r14 cr12To15=9,0.117.r2 cr8To11=9,0.119.r11 cb8To11=9,0.121.r10
+local 00236DB0 pixels=0,0.4.r3 chroma=0,0.6.r1 pixels1=9,0.1.r3 pixels2=9,0.3.r3 pixels3=9,0.5.r3 pixels4=9,0.7.r3 pixels5=9,0.9.r3 pixels6=9,0.11.r3 pixels7=9,0.27.r3 row0=9,0.0.r8 row1=9,0.2.r9 row2=9,0.4.r11 row3=9,0.6.r10 row4=9,0.8.r6 row5=9,0.10.r4 row6=9,0.26.r8 row7=9,0.28.r9 yCb23=9,0.12.r7 yCr23=9,0.13.r11 yCr45=9,0.14.r10 yCb45=9,0.15.r6 cr45=9,0.16.r4 cr23=9,0.17.r5 cb45=9,0.20.r4 cb23=9,0.21.r5 yCr01=9,0.24.r4 yCb01=9,0.25.r5 yLeft45=9,0.30.r6 yLeft23=9,0.31.r7 yCb67=9,0.32.r14 yCr67=9,0.33.r2 cr01=9,0.34.r8 cr67=9,0.35.r9 cb01=9,0.38.r8 cb67=9,0.39.r9 yRight01=9,0.43.r8 yLeft01=9,0.44.r4 yLeft67=9,0.45.r5 yRight67=9,0.46.r9 yRight45=9,0.47.r10 yRight23=9,0.48.r11
+local 00236E84 pixels=0,0.7.r3 counter=0,0.6.r4 pixelPair=0,0.9.r1 nextPixels=0,0.10.r3 greenMask=0,0.11.r10 redGreenToY=0,0.11.r11 yRound=0,0.11.r12 blueToYCr=0,0.11.r14 greens=c,0.0.r8 redBlueMask=c,0.1.r10 reds=c,0.2.r9 redGreen0=c,0.3.r7 redGreen1=c,0.4.r8 blues=c,0.5.r9 redGreenToCb=c,0.8.r10 chromaRound=c,0.8.r11 redGreenToCr=c,0.8.r12 cbOffset=c,0.25.r2 cr1=c,0.29.r9 lastCounter=c,0.31.F0 skipIndex=30,0.1.r2
+local 00236F98 pixels=0,0.7.r3 counter=0,0.6.r4 greenMask=0,0.12.r10 redGreenToY=0,0.12.r11 yRound=0,0.12.r12 blueToYCr=0,0.12.r14 chroma=0,0.13.r0 luma=0,0.15.k-48 lumaNextLine=0,0.16.k-44 lowerPixels=0,0.17.r1 lowerGreens=10,0.1.r8 redBlueMask=10,0.2.r2 lowerReds=10,0.3.r9 lowerRedGreen0=10,0.4.r7 lowerRedGreen1=10,0.5.r8 lowerBlues=10,0.6.r9 upperPixels=10,0.12.r6 upperGreens=10,0.22.r8 redBlueMask2=10,0.23.r10 upperReds=10,0.24.r2 upperBlues=10,0.25.r10 upperRedGreen0=10,0.26.r6 upperRedGreen1=10,0.27.r8 chromaRound=10,0.34.r11 redGreenToCr=10,0.34.r12 redGreenToCb=10,0.34.r6 redGreenSum=10,0.37.r7 blueSum=10,0.44.r9 currentChroma=10,0.49.r0 lastCounter=10,0.52.F0 skips=49,0.2.r2 nextLuma=49,0.6.r6
+local 00237124 pixels=0,0.6.r3 counter=0,0.8.r4 chroma=0,0.9.r6 pixelPair=0,0.10.r1 nextPixels=0,0.11.r3 greenMask=0,0.12.r10 redGreenToY=0,0.12.r11 yRound=0,0.12.r12 blueToYCr=0,0.12.r14 greens=d,0.0.r8 redBlueMask=d,0.1.r10 reds=d,0.2.r9 redGreen0=d,0.3.r7 redGreen1=d,0.4.r8 blues=d,0.5.r9 redGreenToCb=d,0.8.r10 chromaRound=d,0.8.r11 redGreenToCr=d,0.8.r12 blueSum=d,0.12.r9 skipTable=d,0.23.r2 lastCounter=d,0.25.F0 skip=2b,0.1.r6
+local 00237228 pixels=0,0.4.r3 counter=0,0.6.r4 pixelPair=0,0.7.r1 greenMask=0,0.8.r10 redGreenToY=0,0.8.r11 yRound=0,0.8.r12 blueToYCr=0,0.8.r14 greens=b,0.0.r8 redBlueMask=b,0.1.r10 reds=b,0.2.r9 redGreen0=b,0.3.r7 redGreen1=b,0.4.r8 blues=b,0.5.r9 redGreenToCb=b,0.8.r10 chromaRound=b,0.8.r11 redGreenToCr=b,0.8.r12 cbOffset=b,0.26.r2 nextOffset=b,0.34.F0 isLineEnd=b,0.34.F1 skipTable=32,0.0.r2
+local 00237540 pixels=0,0.4.r3 counter=0,0.6.r4 chroma=0,0.7.r6 pixelPair=0,0.8.r1 greenMask=0,0.9.r10 redGreenToY=0,0.9.r11 yRound=0,0.9.r12 blueToYCr=0,0.9.r14 greens=c,0.0.r8 redBlueMask=c,0.1.r10 reds=c,0.2.r9 redGreen0=c,0.3.r7 redGreen1=c,0.4.r8 blues=c,0.5.r9 redGreenToCb=c,0.8.r10 chromaRound=c,0.8.r11 redGreenToCr=c,0.8.r12 blueSum=c,0.12.r9 nextOffset=c,0.28.F0 isLineEnd=c,0.28.F1 skipTable=2c,0.0.r2 skip=2c,0.3.r6
+local 00237678 pixels=0,0.7.r3 counter=0,0.9.r4 firstWord=0,0.10.r1 secondWord=0,0.12.r10 nextPixels=0,0.13.r3 redGreenToY=0,0.14.r11 yRound=0,0.14.r12 blueToYCr=0,0.14.r14 redGreen0=e,0.3.r7 redGreen1=e,0.4.r8 blues=e,0.5.r9 chromaRound=e,0.8.r11 redGreenToCr=e,0.8.r12 cbOffset=e,0.25.r2 cb0=e,0.26.r6 cb1=e,0.28.r8 cr1=e,0.29.r9 lastCounter=e,0.31.F0 skipIndex=33,0.1.r2
+local 00237798 pixels=0,0.8.r3 counter=0,0.10.r4 lowerPixels=0,0.11.r8 firstWord=0,0.13.r10 secondWord=0,0.14.r8 redGreenToY=0,0.15.r11 yRound=0,0.15.r12 blueToYCr=0,0.15.r14 chroma=0,0.16.r0 luma=0,0.18.k-48 lumaNextLine=0,0.19.k-44 lowerRedGreen0=12,0.4.r7 lowerRedGreen1=12,0.5.r8 lowerBlues=12,0.6.r9 upperFirstWord=12,0.12.r10 upperSecondWord=12,0.15.r8 upperRedGreen0=12,0.27.r6 chromaRound=12,0.36.r11 redGreenToCr=12,0.36.r12 redGreenToCb=12,0.36.r6 redGreenSum=12,0.39.r7 blueSum=12,0.46.r9 currentChroma=12,0.51.r0 nextLine=12,0.51.r1 lastCounter=12,0.54.F0 skips=4d,0.2.r2 nextLuma=4d,0.8.r6
+local 00237934 pixels=0,0.7.r3 counter=0,0.9.r4 chroma=0,0.10.r6 firstWord=0,0.11.r1 secondWord=0,0.13.r10 nextPixels=0,0.14.r3 redGreenToY=0,0.15.r11 yRound=0,0.15.r12 blueToYCr=0,0.15.r14 redGreen0=f,0.3.r7 redGreen1=f,0.4.r8 blues=f,0.5.r9 chromaRound=f,0.8.r11 redGreenToCr=f,0.8.r12 blueSum=f,0.12.r9 cbSum=f,0.21.r8 skipTable=f,0.23.r2 lastCounter=f,0.25.F0 skip=2e,0.1.r6
+local 00237A44 pixels=0,0.5.r3 counter=0,0.7.r4 firstWord=0,0.8.r10 secondWord=0,0.9.r1 redGreenToY=0,0.10.r11 yRound=0,0.10.r12 blueToYCr=0,0.10.r14 redGreen0=d,0.3.r7 redGreen1=d,0.4.r8 blues=d,0.5.r9 chromaRound=d,0.8.r11 redGreenToCr=d,0.8.r12 cbOffset=d,0.26.r2 cb0=d,0.27.r6 cb1=d,0.30.r8 nextOffset=d,0.34.F0 isLineEnd=d,0.34.F1 skipTable=34,0.0.r2
+local 00237B78 pixels=0,0.5.r3 counter=0,0.6.r4 firstWord=0,0.13.r10 blockPixels=0,0.18.k-52 luma=0,0.19.k-48 lumaNextLine=0,0.20.k-44 chroma=0,0.21.r0 currentChroma=14,0.51.r0 redGreenToY=0,0.15.r11 yRound=0,0.15.r12 blueToYCr=0,0.15.r14 lowerRedGreen0=14,0.4.r7 lowerRedGreen1=14,0.5.r8 lowerBlues=14,0.6.r9 upperFirstWord=14,0.12.r10 upperSecondWord=14,0.13.r6 upperRedGreen0=14,0.27.r6 upperRedGreen1=14,0.28.r8 chromaRound=14,0.36.r11 redGreenToCr=14,0.36.r12 redGreenToCb=14,0.36.r6 redGreenSum=14,0.39.r7 blueSum=14,0.46.r9 nextOffset=14,0.56.F0 isLineEnd=14,0.56.F1 skips=50,1.2.r2 nextLuma=50,1.5.r6 lowerBlocks=5b,0.0.r3
+local 00237D70 pixels=0,0.5.r3 counter=0,0.7.r4 chroma=0,0.8.r6 firstWord=0,0.9.r10 secondWord=0,0.10.r1 redGreenToY=0,0.11.r11 yRound=0,0.11.r12 blueToYCr=0,0.11.r14 redGreen0=e,0.3.r7 redGreen1=e,0.4.r8 blues=e,0.5.r9 chromaRound=e,0.8.r11 redGreenToCr=e,0.8.r12 blueSum=e,0.12.r9 nextPair=e,0.22.r1 cbSum=e,0.23.r8 nextOffset=e,0.29.F0 isLineEnd=e,0.29.F1 skipTable=30,0.0.r2 skip=30,0.3.r6
+local 00237EB4 pixels=0,0.6.r3 counter=0,0.8.r4 pixel0=0,0.9.r1 pixel1=0,0.9.r10 nextPixels=0,0.10.r3 redGreenToY=0,0.11.r11 yRound=0,0.11.r12 blueToYCr=0,0.11.r14 redGreen0=c,0.3.r7 redGreen1=c,0.4.r8 blues=c,0.5.r9 chromaRound=c,0.8.r11 redGreenToCr=c,0.8.r12 cbOffset=c,0.25.r2 cb0=c,0.26.r6 cb1=c,0.28.r8 cr1=c,0.29.r9 lastCounter=c,0.31.F0 skipIndex=30,0.1.r2
+local 00237FC8 pixels=0,0.7.r3 counter=0,0.9.r4 lowerPixels=0,0.10.r8 pixel0=0,0.12.r8 pixel1=0,0.12.r10 redGreenToY=0,0.13.r11 yRound=0,0.13.r12 blueToYCr=0,0.13.r14 chroma=0,0.14.r0 luma=0,0.16.k-48 lumaNextLine=0,0.17.k-44 lowerRedGreen0=10,0.4.r7 lowerRedGreen1=10,0.5.r8 lowerBlues=10,0.6.r9 upperPixel0=10,0.13.r8 upperPixel1=10,0.13.r10 upperRedGreen0=10,0.25.r6 chromaRound=10,0.34.r11 redGreenToCr=10,0.34.r12 redGreenToCb=10,0.34.r6 redGreenSum=10,0.37.r7 blueSum=10,0.44.r9 currentChroma=10,0.49.r0 lastCounter=10,0.52.F0 nextLowerPixels=41,1.0.r8 nextLowerLine=4a,0.3.r8 skips=4a,0.2.r2 nextLuma=4a,0.7.r6
+local 00238158 pixels=0,0.6.r3 counter=0,0.8.r4 chroma=0,0.9.r6 pixel0=0,0.10.r1 pixel1=0,0.10.r10 nextPixels=0,0.11.r3 redGreenToY=0,0.12.r11 yRound=0,0.12.r12 blueToYCr=0,0.12.r14 redGreen0=d,0.3.r7 redGreen1=d,0.4.r8 blues=d,0.5.r9 chromaRound=d,0.8.r11 redGreenToCr=d,0.8.r12 blueSum=d,0.12.r9 cbSum=d,0.21.r8 skipTable=d,0.23.r2 lastCounter=d,0.25.F0 skip=2b,0.1.r6
+local 0023825C pixels=0,0.4.r3 counter=0,0.6.r4 pixel0=0,0.7.r1 redGreenToY=0,0.8.r11 yRound=0,0.8.r12 blueToYCr=0,0.8.r14 redGreen0=b,0.3.r7 redGreen1=b,0.4.r8 blues=b,0.5.r9 redGreenToCb=b,0.8.r10 chromaRound=b,0.8.r11 redGreenToCr=b,0.8.r12 cbOffset=b,0.26.r2 nextOffset=b,0.35.F0 isLineEnd=b,0.35.F1 skipTable=32,0.0.r2
+local 00238388 pixels=0,0.4.r3 counter=0,0.5.r4 pixelPair=0,0.11.r3 pixel1=0,0.12.r10 redGreenToY=0,0.13.r11 yRound=0,0.13.r12 blueToYCr=0,0.13.r14 blockPixels=0,0.16.k-52 luma=0,0.17.k-48 lumaNextLine=0,0.18.k-44 chroma=0,0.19.r0 lowerRedGreen0=13,0.4.r7 lowerRedGreen1=13,0.5.r8 lowerBlues=13,0.6.r9 upperPixel0=13,0.12.r6 upperPixel1=13,0.12.r10 nextPair=13,0.15.r3 upperRedGreen0=13,0.26.r6 upperRedGreen1=13,0.27.r8 chromaRound=13,0.35.r11 redGreenToCr=13,0.35.r12 redGreenToCb=13,0.35.r6 redGreenSum=13,0.38.r7 blueSum=13,0.45.r9 currentChroma=13,0.50.r0 nextOffset=13,0.55.F0 isLineEnd=13,0.55.F1 skips=4d,1.2.r2 nextLuma=4d,1.5.r6 lowerBlocks=58,0.0.r1
+local 00238574 pixels=0,0.4.r3 counter=0,0.6.r4 chroma=0,0.7.r6 pixel1=0,0.8.r10 redGreenToY=0,0.9.r11 yRound=0,0.9.r12 blueToYCr=0,0.9.r14 redGreen0=c,0.3.r7 redGreen1=c,0.4.r8 blues=c,0.5.r9 chromaRound=c,0.8.r11 redGreenToCr=c,0.8.r12 blueSum=c,0.12.r9 nextPair=c,0.22.r1 cbSum=c,0.23.r8 nextOffset=c,0.29.F0 isLineEnd=c,0.29.F1 skipTable=2d,0.0.r2 skip=2d,0.3.r6
+local 002386AC pixels=0,0.7.r3 counter=0,0.9.r4 firstWord=0,0.10.r1 secondWord=0,0.12.r10 nextPixels=0,0.13.r3 redGreenToY=0,0.14.r11 yRound=0,0.14.r12 blueToYCr=0,0.14.r14 redGreen0=e,0.3.r7 redGreen1=e,0.4.r8 blues=e,0.5.r9 chromaRound=e,0.8.r11 redGreenToCr=e,0.8.r12 cbOffset=e,0.25.r2 cb0=e,0.26.r6 cb1=e,0.28.r8 cr1=e,0.29.r9 lastCounter=e,0.31.F0 skipIndex=33,0.1.r2
+local 002387CC pixels=0,0.8.r3 counter=0,0.10.r4 lowerPixels=0,0.11.r8 firstWord=0,0.13.r10 secondWord=0,0.14.r8 redGreenToY=0,0.15.r11 yRound=0,0.15.r12 blueToYCr=0,0.15.r14 chroma=0,0.16.r0 luma=0,0.18.k-48 lumaNextLine=0,0.19.k-44 lowerRedGreen0=12,0.4.r7 lowerRedGreen1=12,0.5.r8 lowerBlues=12,0.6.r9 upperFirstWord=12,0.12.r10 upperSecondWord=12,0.15.r8 upperRedGreen0=12,0.27.r6 chromaRound=12,0.36.r11 redGreenToCr=12,0.36.r12 redGreenToCb=12,0.36.r6 redGreenSum=12,0.39.r7 blueSum=12,0.46.r9 currentChroma=12,0.51.r0 nextLine=12,0.51.r1 lastCounter=12,0.54.F0 skips=4d,0.2.r2 nextLuma=4d,0.8.r6
+local 00238968 pixels=0,0.7.r3 counter=0,0.9.r4 chroma=0,0.10.r6 firstWord=0,0.11.r1 secondWord=0,0.13.r10 nextPixels=0,0.14.r3 redGreenToY=0,0.15.r11 yRound=0,0.15.r12 blueToYCr=0,0.15.r14 redGreen0=f,0.3.r7 redGreen1=f,0.4.r8 blues=f,0.5.r9 chromaRound=f,0.8.r11 redGreenToCr=f,0.8.r12 blueSum=f,0.12.r9 cbSum=f,0.21.r8 skipTable=f,0.23.r2 lastCounter=f,0.25.F0 skip=2e,0.1.r6
+local 00238A78 pixels=0,0.6.r3 counter=0,0.8.r4 pixel0=0,0.9.r1 pixel1=0,0.9.r10 nextPixels=0,0.10.r3 redGreenToY=0,0.11.r11 yRound=0,0.11.r12 blueToYCr=0,0.11.r14 redGreen0=c,0.3.r7 redGreen1=c,0.4.r8 blues=c,0.5.r9 chromaRound=c,0.8.r11 redGreenToCr=c,0.8.r12 cbOffset=c,0.25.r2 cb0=c,0.26.r6 cb1=c,0.28.r8 cr1=c,0.29.r9 lastCounter=c,0.31.F0 skipIndex=30,0.1.r2
+local 00238B8C pixels=0,0.7.r3 counter=0,0.9.r4 lowerPixels=0,0.10.r8 pixel0=0,0.12.r8 pixel1=0,0.12.r10 redGreenToY=0,0.13.r11 yRound=0,0.13.r12 blueToYCr=0,0.13.r14 chroma=0,0.14.r0 luma=0,0.16.k-48 lumaNextLine=0,0.17.k-44 lowerRedGreen0=10,0.4.r7 lowerRedGreen1=10,0.5.r8 lowerBlues=10,0.6.r9 upperPixel0=10,0.13.r8 upperPixel1=10,0.13.r10 upperRedGreen0=10,0.25.r6 chromaRound=10,0.34.r11 redGreenToCr=10,0.34.r12 redGreenToCb=10,0.34.r6 redGreenSum=10,0.37.r7 blueSum=10,0.44.r9 currentChroma=10,0.49.r0 lastCounter=10,0.52.F0 nextLowerPixels=41,1.0.r8 nextLowerLine=4a,0.3.r8 skips=4a,0.2.r2 nextLuma=4a,0.7.r6
+local 00238D1C pixels=0,0.6.r3 counter=0,0.8.r4 chroma=0,0.9.r6 pixel0=0,0.10.r1 pixel1=0,0.10.r10 nextPixels=0,0.11.r3 redGreenToY=0,0.12.r11 yRound=0,0.12.r12 blueToYCr=0,0.12.r14 redGreen0=d,0.3.r7 redGreen1=d,0.4.r8 blues=d,0.5.r9 chromaRound=d,0.8.r11 redGreenToCr=d,0.8.r12 blueSum=d,0.12.r9 cbSum=d,0.21.r8 skipTable=d,0.23.r2 lastCounter=d,0.25.F0 skip=2b,0.1.r6
+local 00238E20 work=b130 blockEnd=0,0.0.r3 nextLines=0,0.1.r4 line=0,0.5.r1 cos4=0,0.6.r11 levelShift=0,0.6.r5 samples01=8,0.0.r6 samples76=8,0.0.r7 samples45=8,0.0.r8 samples32=8,0.0.r9 sums0716=8,0.4.r10 diffs0716=8,0.5.r7 sums3425=8,0.6.r14 diffs3425=8,0.7.r8 evenDiffs=8,0.8.r6 evenSums=8,0.9.r10 evenTerms=8,0.10.r14 oddSums=8,0.15.r6 oddPair=8,0.22.r7 oddScales2=8,0.24.r10 oddScales3=8,0.24.r12 oddScales4=8,0.24.r14 oddScales1=8,0.24.r9 oddTerms=8,0.25.r8 oddPlusLine=8,0.26.r6 oddMinusLine=8,0.27.r7 nextLine=8,0.32.r8 value0=28,0.0.r6 value7=28,0.1.r7 value1=28,0.2.r8 value6=28,0.3.r9 value2=28,0.4.r10 value5=28,0.5.r11 value3=28,0.6.r12 value4=28,0.7.r14 evenDiff=28,0.19.r11 sum1625=28,0.21.r7 evenTerm=28,0.22.r9 sum0734=28,0.23.r5 coefs04=28,0.27.r14 cos4Single=28,0.28.r0 negativeCos4=28,0.28.r1 oddMiddle=28,0.30.r10 oddOuter=28,0.31.r8 oddSum=28,0.32.r12 oddPlus=28,0.40.r11 oddMinus=28,0.41.r10 currentScales=28,0.44.r0 coefs=28,0.44.r1 oddTerm17=28,0.45.r6 oddTerm35=28,0.46.r8 scales01=28,0.47.r2 scales23=28,0.47.r3 scales45=28,0.58.r2 scales67=28,0.58.r3 nextColumn=28,0.68.r10
+local 00239038 huffmanSize=0,0.2.r4 header=0,0.9.r6 lumaOut=17,0.23.r0 lumaZigzag=17,0.24.r1 lumaPosition=31,0.7.r6 lumaOut2=31,0.1.r2 out=3a,0.1.r6 chromaZigzag=3a,0.4.r0 chromaPosition=41,0.7.r12 out2=41,0.1.r1 mcuY=9a,0.1.r8 mcuX=68,0.1.r6 blockIndex=6c,0.6.r4 padBits=a3,0.0.r0 freeBits=a4,0.2.r1 error=b5,0.1.r0 endPosition=d0,0.0.r0 finalSize=d5,0.9.r0
+local 00239444 yResolutionTag=0,0.23.r11 pixelYDimensionTag=0,0.86.r9
+local 002396E8 bytesPerPixel=0,0.0.r3 paddedWidth=0,0.1.r12 paddedHeight=0,0.2.r4 rowSize=22,0.0.r2 size=22,0.1.r4
+local 002393EC dateTime0=0,0.3.k-36 dateTime1=0,0.4.k-32 dateTime2=0,0.5.k-28 dateTime3=0,0.6.k-24 dateTime4=0,0.7.k-20
+local 002397A0 isThumbnailFound=0,0.4.k-76 isInThumbnail=4e,0.4.r3 data=0,0.7.k-68 markerPosition=37,0.0.r1 marker=3e,0.3.r0 segmentSize=4e,0.3.r5 isMpfRead=77,0.2.r0 nextPosition=400,0.0.r0 newError=3f2,1.0.r0 isExifRead=68,0.4.r0 quantPosition=378,0.0.r0 quantEnd=378,0.1.r1 quantInfo=37f,0.1.r3 quantOffset=38a,0.0.r2 coefIndex=3c8,0.0.r1 coefIndex2=398,0.0.r1 newRestartInterval=3f6,0.4.r0 huffmanEnd=194,0.1.r0 huffmanPosition=194,0.2.k-64 valuesOffset=1a4,0.1.r10 tableOffset=1a4,0.2.r9 codeNumPosition=1a4,0.3.r11 huffmanInfo=1a4,0.4.r0 evenLengthCodes=1a4,0.5.r6 oddLengthCodes=1b4,0.5.r7 huffmanTable=1b2,0.0.r0 huffmanValues=1b4,0.4.r14 codeNumOut=1b4,0.7.r1 codeNumIn=1b4,0.10.r0 codeNum=1c7,0.1.r2 tableEnd=1c7,0.2.r7 symbolIn=1d4,0.4.r0 symbolOut=1d4,0.5.r1 symbolPairNum=1dd,0.1.r2 sizeIndex=1e7,0.0.r0 codeLength=1e7,0.1.r6 codeOfLength=1e9,0.1.r1 lengthCodeNum=1e9,0.2.r5 lengthValue=1e9,0.3.r2 sizeOut=1ee,0.1.r7 code=202,0.2.r1 codeSize=202,0.5.r2 codeIndex=202,0.6.r0 codeOut=210,0.1.r5 firstCodeIndex=229,0.0.r1 codeLength2=229,0.1.r0 lengthCodeNum2=22c,0.1.r2 nextLength=24b,0.2.r0 shortCodeIndex=24b,0.3.r3 shortLength=24b,0.4.k-60 lengthCodeNum3=250,0.1.r14 codeOfLength2=250,0.2.r5 unusedBits=256,0.2.r11 lookupLength=256,0.3.r8 lookupIndex=263,0.4.r0 lookupNum=274,0.0.r1 symbol=276,0.1.r6 lookupOffset=278,0.0.r2 foundPart=29a,1.0.r0 sampling=9b,0.11.r0 roundUp=dc,0.3.r12 shrunkWidth=1a4,0.8.k-72 shrunkHeight=dc,0.8.r12 alignedWidth=dc,0.9.r0 alignedHeight=110,0.0.r3 pictureSize=135,0.1.r0 scanPosition=2f5,0.2.r0 mcuY=30b,0.1.r8 mcuX=310,0.1.r6 restartCounter=317,0.1.r1 blockIndex=332,0.1.r5 shrunkWidth=dc,0.5.r1
+local 0023A84C alignedHeight=51,0.0.r1 pictureSize=62,0.1.r0 newError=6d,0.0.r0
+local 0023AA80 idLow=0,0.1.r0 idHigh=0,0.1.r1
+local 0023AA88 transferableId=b10 result=0,0.1.r0
+local 0023AABC lockCount=0,0.3.r0 lockValue=a,0.0.r0 isStoreFailed=a,0.2.r12 result=12,0.4.r0
+local 0023AB24 isLocked=13,0.1.r12 lockValue=b,0.0.r0 isStoreFailed=e,0.1.r1
+local 0023AC00 result=0,0.2.r0
+local 0023ACC0 result=0,0.2.r3 interruptBit=7,0.4.r4 isRegistered=7,0.6.r12 newInterrupts=11,0.6.r0
+local 0023AD78 isLoaded=0,0.3.r0 dirtyFlags=10,1.1.r1 config=7,0.5.r0
+local 0023B040 signaledIndex=b18 isLocked=0,0.4.r3 lockValue=b,0.0.r0 isStoreFailed=e,0.1.r2 waitResult=1c,0.12.r0 clearResult=2c,0.1.r0 lockCount=31,0.2.r0 lockValue2=38,0.0.r0 isStoreFailed2=38,0.2.r12
+local 0023B168 busSettings=0,0.0.r0
+local 0023B700 rawRadius=0,0.10.s2 steadyRate=2f,0.10.s2 steadyRate4=2f,0.14.s2 steadyRate16=2f,0.19.s2 calibratedSpeed=4f,0.3.s0 playEffect=68,1.0.s0
+local 0023BE8C heap=0,0.2.r4 foundHeap=f,0.2.r0
+local 0023BEF8 i=12,0.2.r1 wordOffset=12,0.1.r3 exHeaderPair=12,0.3.r3 headerSize=12,0.4.r2 firstSize=12,0.6.r12 headerSize2=12,0.12.r2 secondSize=12,0.14.r3 messageSize=27,0.3.r1
+local 0023CE2C messageNum=3,1.0.r5 difference=1a,0.3.r0
+local 0023D3C4 headerSlot=0,0.2.r0 header=22,1.1.r0
+local 0023D534 lockValue=8,0.0.r0 isLocked=f,0.0.r0 isStoreFailed=b,0.1.r2 result=15,0.4.r0
+local 0023D5BC result=e,0.0.r0
+local 0023D624 result=e,0.0.r0
+local 0023D69C isLocked=0,0.6.r2 lockValue=b,0.0.r0 isStoreFailed=e,0.1.r3 lockCount=2b,0.6.r0 lockValue2=36,0.0.r0 isStoreFailed2=36,0.2.r12
+local 0023D858 milliseconds=2,1.0.r4 randomMilliseconds=11,0.5.r5 tick=d,0.0.r0 shiftedMilliseconds=16,0.2.r0
+local 0023D8E8 wantedNameLow=0,0.0.r6 nextNameLow=26,0.0.r2
+local 0023F024 offsetPos=b58 offsetMtx=b48 emitterIndex=69,0.3.r1 wordIndex=71,0.0.r12 particleScaleY=5d,0.6.s0
+local 0023F28C normalizedMtx=b48
+local 0023F48C emitterMtx=14,0.16.r2 emitterSetId=0,0.2.r3 firstResourceId=14,0.15.k-32 groupId=14,0.17.k-28 emitterMask=14,0.18.k-24
+local 0023F548 readTrans=b20 isRead=0,0.5.r0
+local 0023F5E0 resumeFrames=4e,0.6.r2 pauseFrames=1c,0.5.r2 currentVolume=42,1.0.s0 fadeOrigin=58,1.0.s0 currentVolume2=10,1.0.s0 fadeOrigin2=25,1.0.s0
+local 0023F7A4 startInfo=b50 offset=0,0.1.r5 offsetType=0,0.3.r6 soundLabel=17,1.0.r7 isStarted=49,0.6.r5
+local 0023F934 isAttached=0,0.0.r0
+local 0023F970 difference=b58 direction=b28 moveDirection=b40 gravity=0,0.11.r0 upX=0,0.14.s16 upY=0,0.15.s17 upZ=0,0.16.s18 upSpeed=1e,0.11.s16 absUpSpeed=2d,0.0.s0 isTrample=3b,1.0.r0
+local 0023FA84 normalDotGravity=7,0.1.s5 isWall=17,1.0.r0 normalDotGravity=14,1.0.s0
+local 0023FAFC normalDotGravity=7,0.10.s0 absDot=15,1.0.s1
+local 0023FED8 scale=b64 center=b4c sideOffset=b88 upOffset=b70 frontOffset=b94 halfUp=b58 halfUp2=b7c centerOffset=b1058 centerOffset2=bb0 relativePos=b2058 relativeX=0,0.54.s21 relativeY=0,0.68.G0 relativeZ=0,0.58.s20 sideDot=0,0.63.s0 sideDistance=0,0.64.s16 absSide=48,1.0.s1 sideLimit=4a,0.1.s0 isOutside=0,0.3.r5 upDot=52,0.6.s0 upDistance=88,1.0.s17 absUp=60,1.0.s1 upLimit=62,0.1.s0 frontDot=6a,0.6.s0 frontDistance=6a,0.7.s18 absFront=77,1.0.s1 edgeLength=79,0.1.s0 nearestOffset=7e,0.0.r0 sideUpOffset=ba4 offsetSum=b10a4 edgeOffset=b40 edgePos=b20a0 edgeY=9f,0.22.k-172 edgeZ=9f,0.23.k-168 sideUpOffset2=b107c relativeY=0,0.58.s19
+local 0024035C work=b18c unitSize=b10d4 zeroCenter=b10e0 red=0,0.75.r1 green=0,0.75.r2 renderer=0,0.9.r6
+local 002405E0 work=b150 unitSize=b117c quadArg=b188 red=6c,0.49.r1 green=6c,0.49.r2 graphicsArg=6c,0.58.r1 graphicsFunction=6c,0.59.r2 renderer=0,0.12.r6
+local 002408B0 shadowVolume=0,0.3.r0
+local 002409B4 fontWidth=0,0.4.r0
+local 00240E28 dirH=b5c front=b70 side=b2c sideOffset=b38 sideOffset2=b50 up=b44 isEnd=e,1.0.r0 isReached=37,0.6.r0
+local 00240FA0 readScale=b20 isRead=0,0.3.r0
+local 002415D4 newExecutors=0,0.11.r0 clearedNum=12,0.0.r0 index=15,0.1.r1
+local 00336684 executor=6,0.1.r0
+local 002416DC quat=0,0.2.r0
+local 00242A3C nearestCoord=0,0.3.s0 coord=0,0.6.s0
+local 00242A88 isPressed=3,1.0.r0
+local 002BFA20 priority=0,0.6.r5 isEnd=d,1.0.r0 isEnd2=1a,1.0.r0
+local 002BFAB0 isAttached=0,0.0.r0
+local 002BFAC0 fileReader=b2c sequenceBody=d,0.4.r10 prepareCommand=d,0.10.r1 startOffsetCommand=31,0.5.r1 heapCommand=40,0.3.r0 commandManager=d,0.6.r0 commandManager2=31,0.1.r0 taskCommandManager=40,0.0.r0
+local 00242D54 typeInfo=10,0.0.r0 sequenceSound=e,1.0.r0
+local 00242ED4 module=0,0.0.r1
+local 00243B4C result=0,0.3.r0
+local 00243C64 foundIndex=bc info=e,0.1.r2 currentInfos=15,0.1.r1
+local 00243D44 index=0,0.1.r2
+local 00243D84 info=0,0.6.r6
+local 00243E10 argName=b40
+local 00243E80 text=e,0.4.r8
+local 00243F40 localPos=b6c screenPos=b60 inverseMtx=b54 localX=0,0.18.s1 localY=0,0.19.s0 positionY=0,0.6.s1
+local 0024415C colorSource=c,0.1.r2
+local 00244224 fontHeight=0,0.4.r0
+local 00244250 currentString=b84 writer=b80 lineRect=b94 restLength=0,0.17.r3
+local 00244354 messageTag=b8 letter=2,0.0.r1
+local 002443A0 messageTag=b20 input=0,0.1.r4 output=0,0.3.r5 outputStart=0,0.5.r6 letter=0,0.4.r0 plainLetter=56,0.0.r0 groupName=17,0.5.r9 tagData=17,0.6.r0 tagName=17,0.10.r8 labelLength=3d,0.5.r0 isPlayerIcon=29,0.2.r0 iconLength=2f,0.5.r0
+local 00244544 cecMessage=b188 result=0,0.43.r0
+local 00244694 scopedLock=b2c dateTime=b28 metaResult=0,0.14.r0 inboxResult=33,0.12.r0 result=33,0.13.r8 outboxResult=4f,0.6.r0
+local 0024492C node=0,0.1.r6 keyString=6,0.10.r8 nodeKey=6,0.14.r3 keyLetters=16,1.0.r2 keyLetter=19,0.0.r1 nodeLetter=20,0.0.r12 foundValue=2a,1.0.r0
+local 002BE3F8 player=0,0.5.r5 trackIndex=12,0.6.r1
+local 002BE4A8 trackIndex=0,0.5.r4 restFlags=0,0.8.r5 command=d,0.2.r0 isFinished=1c,1.0.r12 volume=1f,1.0.s0
+local 002BE57C trackIndex=0,0.3.r12 zeroCounter=0,0.5.r8 restFlags=0,0.7.r4 isFinished=13,1.0.r7 currentVolume=16,1.0.s1
+local 002BE640 flagsFromTrack1=e,0.0.r1 flagsFromTrack2=18,0.0.r1
+local 002BE6F8 priority=0,0.7.r5 isEnd=e,1.0.r0 isEnd2=1b,1.0.r0
+local 002BE790 isAttached=0,0.1.r0
+local 00244BBC typeInfo=10,0.0.r0 streamSound=e,1.0.r0
+local 00244C64 handle=b18
+local 00244CBC poseKeeper=0,0.2.r0
+local 002441B0 args=b4 result=11,0.4.r0 length=9,0.6.r5 output=b28

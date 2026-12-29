@@ -1,0 +1,1053 @@
+class S_001EFFEC nn::cec::MessageHeader
+class S_001EFE6C nn::fnd::IAllocator
+class 003D7D50 nn::fs::RomFsArchiveBase
+class 003D7E14 nn::fs::RomFsArchive
+class 003D7D04 nn::fs::RomFsFile
+class 003D7D38 nn::fs::RomFsDirectory
+class 003D7DD8 nn::fs::ServerArchive
+class 003D7D8C nn::fs::ServerFile
+class 003D7DC0 nn::fs::ServerDirectory
+class 003DAD70 PhotoArchiveSdmc
+class 003DAE28 PhotoArchiveTwl
+class S_001F2B64_ nn::fs::RomFsPathParser
+class S_002051AC____ nn::fs::RomFsEntryName
+class S_002051AC_____ nn::fs::RomFsEntryKey
+class S_002051AC___ nn::fs::RomFsTables
+class S_0023DCEC_ nn::fs::RomFsTable
+class S_0023D9B8 nn::fs::RomFsSubStorage
+class S_0023DCEC nn::fs::RomFsFileInfo
+class S_0023DA34__ nn::fs::DirectoryEntry
+class S_001ED5C8 nn::fs::Path
+class S_001ECA00 nn::fs::FileInputStream
+class S_001ED3B0 nn::fs::ContentInfo
+class S_001EE1F8 nn::fs::ArchiveResource
+class S_001EFD9C nn::os::Mutex
+class S_001EFDC4 nn::os::Event
+class S_001EFE44 nn::os::Semaphore
+class S_001F3438 nn::fnd::MemRegion
+class S_001F3554 nn::fnd::List
+class C_003D8F88 nw::snd::internal::driver::StreamDataLoadTask
+class S_00297690 nn::hid::PadLifoRing
+class S_00297828 nn::hid::TouchPanelLifoRing
+class S_00297B40 nn::hid::AccelerometerLifoRing
+class S_002979B0 nn::hid::GyroscopeLowLifoRing
+class S_001F52E8 nn::hid::PadReader
+class S_001F47AC nn::hid::TouchPanelReader
+class C_003D95DC sead::CtrDevice
+class S_002DCB50 sead::ControllerBase
+parent C_003D7E14 C_003D7D50
+same S_001F28CC nn::cec::Message
+same S_0023CAA4 nn::cec::MessageBox
+same S_00338640 nn::fs::RomFsEntryName
+same S_002052F0 nn::fs::RomFsEntryName
+same S_001ED638 nn::fs::Path
+same S_001ED6CC_ nn::fs::Path
+same S_001ED79C nn::fs::Path
+same S_001ED808 nn::fs::Path
+same S_001ECE08_ nn::fs::Path
+same S_001ECC48_ nn::fs::Path
+same S_001ECA28 nn::fs::FileInputStream
+same S_001ED5B4 nn::fs::Path
+same S_003F3694 PhotoArchiveSdmc
+same S_003F36A4 PhotoArchiveTwl
+same S_001F3318 nn::fnd::ExpHeap
+same S_001F3344 nn::fnd::ExpHeapHead
+same S_001F3344_18 nn::fnd::ExpMemBlock
+same S_001F33D8 nn::fnd::ExpHeapHead
+same S_001F33D8_2C nn::fnd::ExpMemBlock
+same S_001F33D8_30 nn::fnd::ExpMemBlock
+same S_001F3438_ nn::fnd::ExpHeapInfo
+same S_001F3438_0 nn::fnd::ExpMemBlock
+same S_0023BE8C nn::fnd::ExpHeapHead
+same S_001F52E8_ nn::hid::PadStatus
+same S_001F47AC_ nn::hid::TouchPanelStatus
+same S_001F482C_ nn::hid::AccelerometerStatus
+same S_001F52E8_0 nn::hid::Pad
+same S_001F47AC_0 nn::hid::TouchPanel
+same S_001F482C_0 nn::hid::Accelerometer
+same S_001F54C0 nn::hid::PadReader
+same S_001F482C nn::hid::AccelerometerReader
+same S_001F407C_ nn::hid::Direction
+enum Library/Nn/CecCommand s32 { cCecCommand_None = 0, cCecCommand_Start = 1, cCecCommand_ResetStart = 2, cCecCommand_ReadyScan = 3, cCecCommand_ReadyScanWait = 4, cCecCommand_StartScan = 5, cCecCommand_Rescan = 6, cCecCommand_NdmResume = 7, cCecCommand_NdmSuspend = 8, cCecCommand_NdmSuspendImmediate = 9, cCecCommand_StopWait = 10, cCecCommand_Stop = 11, cCecCommand_StopForce = 12, cCecCommand_StopForceWait = 13, cCecCommand_ResetFilter = 14 }
+enum Library/Nn/CecPathType s32 { cCecPathType_BoxList = 1, cCecPathType_BoxInfo = 2, cCecPathType_InboxInfo = 3, cCecPathType_OutboxInfo = 4, cCecPathType_OutboxIndex = 5, cCecPathType_InboxMessage = 6, cCecPathType_OutboxMessage = 7, cCecPathType_RootDirectory = 10, cCecPathType_BoxDirectory = 11, cCecPathType_InboxDirectory = 12, cCecPathType_OutboxDirectory = 13, cCecPathType_BoxData = 100, cCecPathType_BoxIcon = 101, cCecPathType_BoxTitle = 110, cCecPathType_BoxProgramId = 150 }
+enum Library/Nn/FsPathType s32 { cFsPathType_Empty = 1, cFsPathType_Binary = 2, cFsPathType_Char16 = 4 }
+enum Library/Nn/PadStickClampMode u8 { cPadStickClampMode_Circle = 0, cPadStickClampMode_Cross = 1, cPadStickClampMode_Minimum = 2 }
+struct nn::cec::BoxInfo 20
+struct nn::cec::BoxName 10
+struct nn::cec::MessageExHeader C
+struct nn::cfg::ApplicationIcon 36C0
+struct nn::cec::BoxList 18C
+struct nn::cec::MetaInfo 60
+struct nn::cec::OutboxIndex 320
+struct nn::fs::RomFsDirectoryInfo C
+struct nn::fs::ExtSaveDataPath C
+struct nn::hid::PadStatus 10
+struct nn::hid::TouchPanelStatus 8
+struct nn::hid::AccelerometerStatus 6
+struct nn::hid::GyroscopeLowStatus 6
+struct nn::hid::PadLifoRingEntry 10
+struct nn::hid::Pad 8
+struct nn::hid::TouchPanel 8
+struct nn::hid::Accelerometer 8
+struct nn::hid::GyroscopeLowCalibrateParam 12
+struct nn::hid::Gyroscope C
+struct sead::BoundBox2f 10
+size nn::cec::MessageHeader 70
+size nn::cec::MessageId 8
+size nn::cec::Message 168
+size nn::fs::RomFsArchiveBase 118
+size nn::fs::RomFsArchive 118
+size nn::fs::RomFsFile 10
+size nn::fs::RomFsDirectory 10
+size nn::fs::ServerArchive 10
+size nn::fs::ServerFile 8
+size nn::fs::ServerDirectory 8
+size nn::fs::RomFsTable 28
+size nn::fs::RomFsTables 50
+size nn::fs::RomFsSubStorage 10
+size nn::fs::Path C
+size nn::fs::FileInputStream 18
+size PhotoArchiveSdmc C
+size PhotoArchiveTwl C
+size nw::snd::internal::Task 18
+size nn::hid::PadLifoRing A8
+size nn::hid::TouchPanelLifoRing 60
+size nn::hid::AccelerometerLifoRing 50
+size nn::hid::GyroscopeLowLifoRing E0
+size nn::hid::PadReader 38
+size nn::hid::TouchPanelReader 10
+size sead::CtrDevice 1630
+size sead::ControllerBase 130
+file nn::cec::MessageBox Library/Nn/MessageBox
+file F_001EFFEC Library/Nn/MessageBoxMessages
+file F_001F2524 Library/Nn/CecMessage
+file F_001F2A24 Library/Nn/CfgCommands
+file F_001F2B44 Library/Nn/CfgRegion
+file F_001F5F04 Library/Nn/NdmResumeScheduler
+file F_001EC998 Library/Nn/FsSdmc
+file F_001EC9CC Library/Nn/FileInputStream
+file F_001ECBC8 Library/Nn/FsArchiveSize
+file C_003D7D50 Library/Nn/RomFsArchiveBase
+file C_003D7E14 Library/Nn/RomFsArchive
+file C_003D7D04 Library/Nn/RomFsFile
+file C_003D7D38 Library/Nn/RomFsDirectory
+file F_001ED2BC Library/Nn/FsFileAccess
+file C_003D7DD8 Library/Nn/ServerArchive
+file C_003D7D8C Library/Nn/ServerFile
+file C_003D7DC0 Library/Nn/ServerDirectory
+file F_001EDD3C Library/Nn/FsExtSaveData
+file F_001EE484 Library/Nn/FileBaseSetPosition
+file C_003D7E50 Library/Nn/FsDirectory
+file C_003DAD70 System/PhotoArchiveSdmc
+file C_003DAE28 System/PhotoArchiveTwl
+file F_001EEA6C Library/Nn/GrInitialCommands
+file F_001EFAC8 Library/Nn/SharedMemoryBlockDestructor
+file F_001EFBCC Library/Nn/OsHandleObjects
+file F_001F32E4 Library/Nn/FndExpHeap
+file C_003D8F88 Library/Nw/StreamDataLoadTask
+file C_003D95DC Library/Sead/CtrDevice
+file F_001F3C0C Library/Nn/GyroscopeReaderDirection
+file F_001F4EFC Library/Nn/NormalizeDirection
+file sead::CtrController Library/Sead/CtrController
+file F_001F5C14 Library/Nn/MicStartSampling
+file F_001F5CA8 Library/Nn/MicIirFilter
+file F_001F5CF4 Library/Nn/MicGain
+file F_001F5F58 Library/Nn/SndAllocVoice
+file F_001F6D98 Library/Nn/SndMasterSettingsDestructor
+file F_001F6FB0 Library/Nn/SndSoundThreadTick
+file F_001F7580 Library/Nn/SndWaitForDspSync
+file F_001F7F18 Library/Nn/SndSendParameter
+file F_001F8088 Library/Nn/SndSleep
+note nn::cec::MessageBox A program's StreetPass box on the console: what it wants to send and what it has received.
+note nn::cec::BoxInfo The head of an inbox or outbox file; the headers of its messages follow.
+note nn::cec::MessageId Eight characters that are different for each message.
+note nn::cec::Message One StreetPass message: header, up to 16 extra headers and the body.
+note nn::cec::BoxName The box's title id in hexadecimal.
+note 001F10D4 Deletes the box's whole folder of received or waiting messages and makes it anew.
+note 001F153C Is StreetPass allowed: the parental controls, the user's agreement (once for each program) and the console's own box list.
+note 001EFF00 Keeps the console from looking for other consoles while the box is open.
+note nn::cfg::ApplicationIcon The file "icon" of a program: its titles, settings and pictures.
+note 0023BEF8 Works out the sizes of the headers and of the whole message, with everything on a multiple of 4 bytes.
+note 0023C420 Asks the console's StreetPass program to stop and waits for up to a minute until it has.
+note 0023C788 Lets the console look for other consoles again.
+note 0023BFF8 Reads the program's own icon file.
+note nn::cec::BoxList The names of all StreetPass boxes on the console, 24 at most.
+note nn::cec::MetaInfo What the box is and how its messages are signed.
+note nn::cec::OutboxIndex The outbox's messages in the order in which they go out.
+note nn::fs::Path A path inside an archive, as the system wants it: its kind, its bytes and how many there are.
+note nn::fs::RomFsArchiveBase What a RomFS image can do as an archive; its files can only be read.
+note nn::fs::RomFsArchive The files inside a RomFS image, found by the hash tables at its start.
+note nn::fs::RomFsFile A file inside a RomFS image: a stretch of the archive's own file.
+note nn::fs::RomFsDirectory An open directory inside a RomFS image.
+note nn::fs::RomFsPathParser Takes a path apart, one directory after the other.
+note nn::fs::RomFsEntryName One name out of a path; it isn't ended by a zero.
+note nn::fs::RomFsEntryKey What an entry is looked up by: the directory it is in and its name.
+note nn::fs::RomFsDirectoryInfo Where the next directory beside this one is, and the first directory and the first file inside it.
+note nn::fs::RomFsFileInfo Where the next file beside this one is, and where this one's bytes are.
+note nn::fs::RomFsSubStorage One part of the image: in memory if it was cached, otherwise read from the archive.
+note nn::fs::RomFsTable Entries that are found by the hash of their name and their parent directory.
+note nn::fs::RomFsTables The tables at the start of a RomFS image: one of all directories and one of all files, each with its hash buckets.
+note nn::fs::ServerArchive An archive that the system's file server has opened; everything is asked of it.
+note nn::fs::ServerFile A file that the system's file server has opened.
+note nn::fs::ServerDirectory A directory that the system's file server has opened.
+note nn::fs::ArchiveResource How big a medium is and how much of it is free, in clusters.
+note PhotoArchiveSdmc The SD card, where the photos are kept.
+note PhotoArchiveTwl The photos in the console's own memory, shared with the Nintendo DSi software.
+note 001EC998 The same as IsSdmcInserted.
+note 0023E748 How big a medium is and how much is free: 2 is the SD card, 3 the photos in the console's own memory.
+note 001ED3B0 Opens the files that belong to a program, its own or another one's, as an archive.
+note 002052F0 The name of the directory that a directory is in, by going back in the path; "." and ".." count.
+note 0023E03C Follows a path from the root down and says which directory and which name are at its end.
+note 001ECBC8 How much memory an archive needs for so many open files and directories.
+note 001EEAC8 Turns off everything that a drawer might have left on: vertex attributes, lighting, textures.
+note nn::os::Mutex A lock of the system, by its handle.
+note nn::os::Event An event of the system, by its handle.
+note nn::os::Semaphore A semaphore of the system, by its handle.
+note 001EFD44 The destructor of a static object with a table and a handle; nothing else in the game uses the object.
+note nn::fnd::MemRegion A piece of memory that goes back to the heap.
+note 001F3438 Joins the region with the free blocks right before and behind it and puts it into the list of free blocks.
+note nn::fnd::List A list whose links lie in its members, mNodeOffset bytes in.
+note 001F3618 Takes the heap out of the list of the heap that it lies in, or of the list of all heaps.
+note nw::snd::internal::driver::StreamDataLoadTask Fills one block of a stream's ring buffer, in the task thread.
+note 002C5180 Reads the block of every channel, two channels at a time, copies them to their buffers and tells the player.
+note nw::snd::internal::Task.mId Who asked for it; all tasks of one player can be canceled by it.
+note nn::hid::PadStatus The buttons: held, just pressed and just let go, as bits, and the Circle Pad.
+note nn::hid::AccelerometerStatus 512 is one g.
+note nn::hid::GyroscopeLowStatus What the chip measured, before zero offset and scale.
+note nn::hid::PadLifoRing In the shared memory of the system's hid module, which writes the newest status over the oldest. The ticks are those of the last two rounds' starts.
+note 00297690 Gives the statuses that are newer than the reader's tick and index, newest first, seven at most, and moves both on.
+note nn::hid::PadReader.mStickClampMode How the middle of the Circle Pad is cut off: a circle, a cross, or the least of both.
+note nn::hid::PadReader.mStickRange How far the stick has to go for a full 1; it follows the stick out to mThreshold times mScale.
+note nn::hid::AccelerometerReader.mPlay Changes up to this are left out.
+note nn::hid::AccelerometerReader.mSensitivity How much of a change gets through, of 128.
+note nn::hid::GyroscopeLowCalibrateParam What the chip measures at rest and while turning both ways at a known speed, for each axis.
+note 002975C0 The Select button counts as Start unless somebody wants to tell them apart.
+note 001F407C Pulls the direction slowly to where the accelerometer says down is, if it measures about one g. Gives how far it still is from there.
+note 001F4EFC Makes the three axes one long and at right angles to each other, again and again until they are nearly so.
+note 001F54C0 The scale makes the stick's edge reachable only slowly, so that small moves near it count.
+note sead::CtrDevice The console's own buttons, touch screen and accelerometer, read once a frame. The gyroscope could be read, too, but nothing makes its reader.
+note sead::CtrDevice.mReadFlags What was read this frame: 1 the buttons, 2 the touch screen, 4 the accelerometer, 8 the gyroscope.
+note sead::CtrController The console's own buttons, Circle Pad and touch screen as a sead controller.
+note 002DB000 Puts the console's buttons where sead's pads have them. Bits 28 to 31 are the Circle Pad's four directions.
+note sead::ControllerBase The buttons of a pad, one bit each, its sticks and its pointer.
+note sead::ControllerBase.mPointerFlag 1 while the screen is touched; 8 asks to put the pointer back when it isn't.
+note sead::Controller Nintendo's sead::Controller: a controller with its addons (like the accelerometer) and the wrappers that read it.
+note 001F7F18 Every 32nd time it also asks whether headphones are plugged in.
+note 001F4538 The chip needs 150 ms before the first reader gets anything.
+note 0023B700 Turns one axis' measurement into turns per second: the steadier the last ones were, the more it averages them, and the more it takes them for the chip's drift at rest.
+field nn::cec::BoxInfo 0 u16 mMagic
+field nn::cec::BoxInfo 4 s32 mInfoSize
+field nn::cec::BoxInfo 8 s32 mBoxSizeMax
+field nn::cec::BoxInfo C s32 mBoxSize
+field nn::cec::BoxInfo 10 s32 mMessageNumMax
+field nn::cec::BoxInfo 14 s32 mMessageNum
+field nn::cec::BoxInfo 18 s32 mBatchNumMax
+field nn::cec::BoxInfo 1C s32 mMessageSizeMax
+field nn::cec::BoxName 0 char mCharacters[16]
+field nn::cec::MessageExHeader 0 s32 mType
+field nn::cec::MessageExHeader 4 s32 mSize
+field nn::cec::MessageExHeader 8 void* mData
+field nn::cec::MessageId 0 char mCharacters[8]
+field nn::cec::MessageHeader 0 u16 mMagic
+field nn::cec::MessageHeader 4 s32 mMessageSize
+field nn::cec::MessageHeader 8 s32 mHeaderSize
+field nn::cec::MessageHeader C s32 mBodySize
+field nn::cec::MessageHeader 10 s32 mTitleId
+field nn::cec::MessageHeader 14 s32 mTitleId2
+field nn::cec::MessageHeader 18 s32 mBatchId
+field nn::cec::MessageHeader 20 nn::cec::MessageId mMessageId
+field nn::cec::MessageHeader 28 s32 mVersion
+field nn::cec::MessageHeader 2C nn::cec::MessageId mMessageId2
+field nn::cec::MessageHeader 34 u8 mTypeFlag
+field nn::cec::MessageHeader 35 u8 mSendMode
+field nn::cec::MessageHeader 36 bool mIsUnopened
+field nn::cec::MessageHeader 37 bool mIsNew
+field nn::cec::MessageHeader 6C u8 mSendCount
+field nn::cec::MessageHeader 6D u8 mPropagationCount
+field nn::cec::MessageHeader 6E u16 mTag
+field nn::cec::Message 0 nn::cec::MessageHeader mHeader
+field nn::cec::Message 70 nn::cec::MessageExHeader mExHeaders[16]
+field nn::cec::Message 130 s8 mExHeaderNum
+field nn::cec::Message 132 bool mIsReceived
+field nn::cec::Message 134 void* mReceivedBody
+field nn::cec::Message 138 s32 mBodySize
+field nn::cec::Message 13C void* mBody
+field nn::cec::Message 140 void* mHmac
+field nn::cec::Message 144 s32 mHmacSize
+field nn::cec::MessageBox 4 s32 mTitleId
+field nn::cec::MessageBox 8 bool mIsInitialized
+field nn::cec::MessageBox 9 bool mIsEulaCheckSkipped
+field nn::cec::MessageBox A bool mIsInboxInfoCached
+field nn::cec::MessageBox B bool mIsOutboxInfoCached
+field nn::cec::MessageBox 1FC nn::cec::BoxInfo mInboxInfo
+field nn::cec::MessageBox 21C nn::cec::MessageHeader* mInboxHeaders[99]
+field nn::cec::MessageBox 3A8 void* mInboxBuffer
+field nn::cec::MessageBox 3AC nn::cec::BoxInfo mOutboxInfo
+field nn::cec::MessageBox 3CC nn::cec::MessageHeader* mOutboxHeaders[99]
+field nn::cec::MessageBox 558 void* mOutboxBuffer
+field nn::cec::MessageBox 87C nn::cec::BoxInfo mCachedInboxInfo
+field nn::cec::MessageBox 89C nn::cec::BoxInfo mCachedOutboxInfo
+field nn::cfg::ApplicationIcon 202C u8 mEulaVersionLow
+field nn::cfg::ApplicationIcon 202D u8 mEulaVersionHigh
+field nn::cec::BoxList 0 u16 mMagic
+field nn::cec::BoxList 8 s32 mBoxNum
+field nn::cec::BoxList C nn::cec::BoxName mBoxNames[24]
+field nn::cec::MetaInfo 0 u16 mMagic
+field nn::cec::MetaInfo 4 s32 mTitleId
+field nn::cec::MetaInfo 8 s32 mPrivateId
+field nn::cec::MetaInfo C u8 mFlags
+field nn::cec::MetaInfo 10 u8 mHmacKey[32]
+field nn::cec::MetaInfo 34 nn::fnd::DateTimeParameters mLastAccessTime
+field nn::cec::OutboxIndex 0 u16 mMagic
+field nn::cec::OutboxIndex 4 s32 mMessageNum
+field nn::cec::OutboxIndex 8 nn::cec::MessageId mMessageIds[99]
+field nn::cec::MessageBox 10 nn::cec::BoxList mBoxList
+field nn::cec::MessageBox 19C nn::cec::MetaInfo mMetaInfo
+field nn::cec::MessageBox 55C nn::cec::OutboxIndex mOutboxIndex
+field nn::fs::Path 0 FsPathType mType
+field nn::fs::Path 4 const void* mData
+field nn::fs::Path 8 s32 mSize
+field nn::fs::RomFsPathParser 0 const char16* mNameStart
+field nn::fs::RomFsPathParser 4 const char16* mNameEnd
+field nn::fs::RomFsPathParser 8 const char16* mNext
+field nn::fs::RomFsPathParser C bool mIsFinished
+field nn::fs::RomFsEntryName 0 s32 mLength
+field nn::fs::RomFsEntryName 4 const char16* mName
+field nn::fs::RomFsEntryKey 0 s32 mParent
+field nn::fs::RomFsEntryKey 4 nn::fs::RomFsEntryName mName
+field nn::fs::RomFsDirectoryInfo 0 s32 mNext
+field nn::fs::RomFsDirectoryInfo 4 s32 mFirstDirectory
+field nn::fs::RomFsDirectoryInfo 8 s32 mFirstFile
+field nn::fs::RomFsFileInfo 0 s32 mNext
+field nn::fs::RomFsFileInfo 4 s32 mOffset[2]
+field nn::fs::RomFsFileInfo C s32 mSize[2]
+field nn::fs::RomFsSubStorage 0 u8* mMemory
+field nn::fs::RomFsSubStorage 4 s32 mSize
+field nn::fs::RomFsSubStorage 8 nn::fs::ServerFile* mStorage
+field nn::fs::RomFsSubStorage C s32 mOffset
+field nn::fs::RomFsTable 0 s32 mBucketOffset[2]
+field nn::fs::RomFsTable 8 u32 mBucketNum
+field nn::fs::RomFsTable C nn::fs::RomFsSubStorage* mBucketStorage
+field nn::fs::RomFsTable 10 s32 mEntryOffset[2]
+field nn::fs::RomFsTable 18 s32 mEntrySize
+field nn::fs::RomFsTable 1C nn::fs::RomFsSubStorage* mEntryStorage
+field nn::fs::RomFsTables 0 nn::fs::RomFsTable mDirectories
+field nn::fs::RomFsTables 28 nn::fs::RomFsTable mFiles
+field nn::fs::RomFsArchiveBase 4 nn::fs::ServerFile* mStorage
+field nn::fs::RomFsArchiveBase 8 nn::fs::RomFsTables mTables
+field nn::fs::RomFsArchiveBase 58 nn::fs::RomFsSubStorage mDirectoryBuckets
+field nn::fs::RomFsArchiveBase 68 nn::fs::RomFsSubStorage mDirectoryEntries
+field nn::fs::RomFsArchiveBase 78 nn::fs::RomFsSubStorage mFileBuckets
+field nn::fs::RomFsArchiveBase 88 nn::fs::RomFsSubStorage mFileEntries
+field nn::fs::RomFsArchiveBase 98 s32 mBodyOffset
+field nn::fs::RomFsArchiveBase A0 nn::fnd::UnitHeap mFileHeap
+field nn::fs::RomFsArchiveBase DC nn::fnd::UnitHeap mDirectoryHeap
+field nn::fs::RomFsFile 4 nn::fs::RomFsArchiveBase* mArchive
+field nn::fs::RomFsFile 8 s32 mStart
+field nn::fs::RomFsFile C s32 mEnd
+field nn::fs::RomFsDirectory 4 nn::fs::RomFsArchiveBase* mArchive
+field nn::fs::RomFsDirectory 8 s32 mNextDirectory
+field nn::fs::RomFsDirectory C s32 mNextFile
+field nn::fs::ServerArchive 4 s32 mSession
+field nn::fs::ServerArchive 8 s32 mArchiveLow
+field nn::fs::ServerArchive C s32 mArchiveHigh
+field nn::fs::ServerFile 4 s32 mHandle
+field nn::fs::ServerDirectory 4 s32 mHandle
+field nn::fs::FileInputStream 4 nn::fs::FileBase mFile
+field nn::fs::DirectoryEntry 0 char16 mName[262]
+field nn::fs::DirectoryEntry 21A bool mHasShortName
+field nn::fs::DirectoryEntry 21C bool mIsDirectory
+field nn::fs::DirectoryEntry 220 s32 mSize[2]
+field nn::fs::ContentInfo 0 u32 mProgramIdLow
+field nn::fs::ContentInfo 4 u32 mProgramIdHigh
+field nn::fs::ContentInfo 8 u8 mMediaType
+field nn::fs::ContentInfo C s32 mContentIndex
+field nn::fs::ArchiveResource 0 u32 mSectorSize
+field nn::fs::ArchiveResource 4 u32 mClusterSize
+field nn::fs::ArchiveResource 8 u32 mClusterNum
+field nn::fs::ArchiveResource C u32 mFreeClusterNum
+field nn::fs::ExtSaveDataPath 0 u8 mMediaType
+field nn::fs::ExtSaveDataPath 4 s32 mIdLow
+field nn::fs::ExtSaveDataPath 8 s32 mIdHigh
+field PhotoArchiveSdmc 8 bool mIsMounted
+field PhotoArchiveSdmc 9 bool mIsSdmcInserted
+field PhotoArchiveTwl 8 bool mIsMounted
+field nn::os::Mutex 0 s32 mHandle
+field nn::os::Event 0 s32 mHandle
+field nn::os::Semaphore 0 s32 mHandle
+field S_001EFD44 4 s32 mHandle
+field nn::fnd::MemRegion 0 nn::fnd::ExpMemBlock* mStart
+field nn::fnd::MemRegion 4 s32 mEnd
+field nn::fnd::List 0 void* mHead
+field nn::fnd::List 4 void* mTail
+field nn::fnd::List 8 u16 mCount
+field nn::fnd::List A u16 mNodeOffset
+field nn::fnd::ExpHeapHead 0 s32 mSignature
+field nn::fnd::ExpHeapHead C nn::fnd::List mChildren
+field nn::fnd::ExpHeapHead 18 void* mStart
+field nn::fnd::ExpHeapHead 1C void* mEnd
+field nn::fnd::ExpHeapHead 20 s32 mOptions
+field nw::snd::internal::driver::StreamDataLoadTask 18 nw::snd::internal::driver::StreamSoundPlayer* mPlayer
+field nw::snd::internal::driver::StreamDataLoadTask 1C S_C_003D8F88_1C* mStream
+field nw::snd::internal::driver::StreamDataLoadTask 20 void* mBuffers[8]
+field nw::snd::internal::driver::StreamDataLoadTask 40 s32 mChannelCount
+field nw::snd::internal::driver::StreamDataLoadTask 44 s32 mFilePosition
+field nw::snd::internal::driver::StreamDataLoadTask 48 s32 mBlockSize
+field nw::snd::internal::driver::StreamDataLoadTask 4C s32 mBufferBlockIndex
+field nw::snd::internal::driver::StreamDataLoadTask 50 s32 mSampleCount
+field nw::snd::internal::driver::StreamDataLoadTask 54 s32 mBufferBlockSize
+field nw::snd::internal::driver::StreamDataLoadTask 58 s32 mBlockIndex
+field nw::snd::internal::driver::StreamDataLoadTask 60 nw::ut::internal::LinkListNode mPlayerLink
+field nw::snd::internal::Task 14 u32 mId
+field nw::snd::internal::driver::StreamDataLoadTask C nn::os::LightEvent mFinishedEvent
+field nw::snd::internal::driver::StreamDataLoadTask 10 u8 mState
+field nw::snd::internal::driver::StreamDataLoadTask 14 u32 mId
+field nw::snd::internal::driver::StreamDataLoadTask 5C bool mIsLoopStart
+field nw::snd::internal::driver::StreamDataLoadTask 5D bool mIsLastBlock
+field nn::hid::PadStatus 0 u32 mHold
+field nn::hid::PadStatus 4 u32 mTrigger
+field nn::hid::PadStatus 8 u32 mRelease
+field nn::hid::PadStatus C s16 mStickX
+field nn::hid::PadStatus E s16 mStickY
+field nn::hid::TouchPanelStatus 0 u16 mX
+field nn::hid::TouchPanelStatus 2 u16 mY
+field nn::hid::TouchPanelStatus 4 u8 mIsTouched
+field nn::hid::AccelerometerStatus 0 s16 mX
+field nn::hid::AccelerometerStatus 2 s16 mY
+field nn::hid::AccelerometerStatus 4 s16 mZ
+field nn::hid::GyroscopeLowStatus 0 s16 mX
+field nn::hid::GyroscopeLowStatus 2 s16 mY
+field nn::hid::GyroscopeLowStatus 4 s16 mZ
+field nn::hid::PadLifoRingEntry 0 u32 mHold
+field nn::hid::PadLifoRingEntry 4 u32 mTrigger
+field nn::hid::PadLifoRingEntry 8 u32 mRelease
+field nn::hid::PadLifoRingEntry C s16 mStickX
+field nn::hid::PadLifoRingEntry E s16 mStickY
+field nn::hid::PadLifoRing 0 s32 mTickLow
+field nn::hid::PadLifoRing 4 s32 mTickHigh
+field nn::hid::PadLifoRing 8 s32 mPreviousTickLow
+field nn::hid::PadLifoRing C s32 mPreviousTickHigh
+field nn::hid::PadLifoRing 10 s32 mIndex
+field nn::hid::PadLifoRing 28 nn::hid::PadStatus mStatuses[8]
+field nn::hid::TouchPanelLifoRing 0 s32 mTickLow
+field nn::hid::TouchPanelLifoRing 4 s32 mTickHigh
+field nn::hid::TouchPanelLifoRing 8 s32 mPreviousTickLow
+field nn::hid::TouchPanelLifoRing C s32 mPreviousTickHigh
+field nn::hid::TouchPanelLifoRing 10 s32 mIndex
+field nn::hid::TouchPanelLifoRing 20 nn::hid::TouchPanelStatus mStatuses[8]
+field nn::hid::AccelerometerLifoRing 0 s32 mTickLow
+field nn::hid::AccelerometerLifoRing 4 s32 mTickHigh
+field nn::hid::AccelerometerLifoRing 8 s32 mPreviousTickLow
+field nn::hid::AccelerometerLifoRing C s32 mPreviousTickHigh
+field nn::hid::AccelerometerLifoRing 10 s32 mIndex
+field nn::hid::AccelerometerLifoRing 20 nn::hid::AccelerometerStatus mStatuses[8]
+field nn::hid::GyroscopeLowLifoRing 0 s32 mTickLow
+field nn::hid::GyroscopeLowLifoRing 4 s32 mTickHigh
+field nn::hid::GyroscopeLowLifoRing 8 s32 mPreviousTickLow
+field nn::hid::GyroscopeLowLifoRing C s32 mPreviousTickHigh
+field nn::hid::GyroscopeLowLifoRing 10 s32 mIndex
+field nn::hid::GyroscopeLowLifoRing 20 nn::hid::GyroscopeLowStatus mStatuses[32]
+field nn::hid::Pad 0 s32 mEvent
+field nn::hid::Pad 4 nn::hid::PadLifoRing* mRing
+field nn::hid::TouchPanel 0 s32 mEvent
+field nn::hid::TouchPanel 4 nn::hid::TouchPanelLifoRing* mRing
+field nn::hid::Accelerometer 0 s32 mEvent
+field nn::hid::Accelerometer 4 nn::hid::AccelerometerLifoRing* mRing
+field nn::hid::PadReader 0 nn::hid::Pad* mPad
+field nn::hid::PadReader 4 s32 mIndex
+field nn::hid::PadReader 8 s32 mLatestHold
+field nn::hid::PadReader C s16 mMinOfStickClampCircle
+field nn::hid::PadReader E s16 mMinOfStickClampCross
+field nn::hid::PadReader 10 s16 mMinOfStickClampMinimum
+field nn::hid::PadReader 12 s16 mMaxOfStickClampCircle
+field nn::hid::PadReader 14 s16 mMaxOfStickClampCross
+field nn::hid::PadReader 16 s16 mMaxOfStickClampMinimum
+field nn::hid::PadReader 18 bool mIsFirstRead
+field nn::hid::PadReader 1A s16 mThreshold
+field nn::hid::PadReader 1C f32 mScale
+field nn::hid::PadReader 20 f32 mStickRange
+field nn::hid::PadReader 24 f32 mStickRangeChange
+field nn::hid::PadReader 28 f32 mPreviousStickLength
+field nn::hid::PadReader 2C f32 mPreviousStickLengthChange
+field nn::hid::PadReader 30 s32 mTick[2]
+field nn::hid::TouchPanelReader 0 nn::hid::TouchPanel* mTouchPanel
+field nn::hid::TouchPanelReader 4 s32 mIndex
+field nn::hid::TouchPanelReader 8 s32 mTick[2]
+field nn::hid::AccelerometerReader 0 nn::hid::Accelerometer* mAccelerometer
+field nn::hid::AccelerometerReader 4 s16 mPlay
+field nn::hid::AccelerometerReader 6 s16 mSensitivity
+field nn::hid::AccelerometerReader 8 nn::hid::AccelerometerStatus mLatest
+field nn::hid::AccelerometerReader E nn::hid::AccelerometerStatus mOffset
+field nn::hid::AccelerometerReader 18 sead::Matrix34f mAxisRotationMtx
+field nn::hid::AccelerometerReader 48 bool mIsEnableOffset
+field nn::hid::AccelerometerReader 49 bool mIsEnableAxisRotation
+field nn::hid::AccelerometerReader 4C s32 mIndex
+field nn::hid::AccelerometerReader 50 s32 mTick[2]
+field nn::hid::GyroscopeLowCalibrateParam 0 s16 mZeroX
+field nn::hid::GyroscopeLowCalibrateParam 2 s16 mPlusX
+field nn::hid::GyroscopeLowCalibrateParam 4 s16 mMinusX
+field nn::hid::GyroscopeLowCalibrateParam 6 s16 mZeroY
+field nn::hid::GyroscopeLowCalibrateParam 8 s16 mPlusY
+field nn::hid::GyroscopeLowCalibrateParam A s16 mMinusY
+field nn::hid::GyroscopeLowCalibrateParam C s16 mZeroZ
+field nn::hid::GyroscopeLowCalibrateParam E s16 mPlusZ
+field nn::hid::GyroscopeLowCalibrateParam 10 s16 mMinusZ
+field nn::hid::GyroscopeReader 820 sead::Vector3f mPreviousSpeed
+field nn::hid::GyroscopeReader 82C sead::Vector3f mSpeedChange
+field nn::hid::GyroscopeReader 838 sead::Vector3f mSpeedScale
+field nn::hid::GyroscopeReader 848 f32 mAngleStep
+field nn::hid::GyroscopeReader 85C f32 mZeroDriftRadius
+field nn::hid::GyroscopeReader 860 s32 mZeroDriftCount
+field nn::hid::GyroscopeReader 868 f32 mAccReviseWeight
+field nn::hid::GyroscopeReader 86C f32 mAccReviseRange
+field nn::hid::GyroscopeReader 870 f32 mZeroPlayEffect
+field nn::hid::GyroscopeReader 874 f32 mZeroDriftEffect
+field nn::hid::GyroscopeReader 878 f32 mAccReviseEffect
+field nn::hid::GyroscopeReader 87C sead::Vector3f mZeroOffset
+field nn::hid::GyroscopeReader 888 f64 mRawScale[3]
+field nn::hid::GyroscopeReader 8A0 f32 mZeroDrift[3]
+field nn::hid::GyroscopeReader 8AC s32 mHistoryIndex
+field nn::hid::GyroscopeReader 14B0 f32 mAxisFactor[3]
+field nn::hid::GyroscopeReader 14C4 s32 mIndex
+field nn::hid::GyroscopeReader 14C8 s32 mTick[2]
+field nn::hid::PadReader 19 PadStickClampMode mStickClampMode
+field nn::hid::Gyroscope 4 s32 mEvent
+field nn::hid::Gyroscope 8 nn::hid::GyroscopeLowLifoRing* mRing
+field nn::hid::GyroscopeReader 14C0 nn::hid::Gyroscope* mGyroscope
+field nn::hid::GyroscopeReader 864 f32 mZeroDriftPower
+field nn::hid::GyroscopeReader 8B0 s32 mHistoryX[256]
+field nn::hid::GyroscopeReader CB0 s32 mHistoryY[256]
+field nn::hid::GyroscopeReader 10B0 s32 mHistoryZ[256]
+field nn::hid::HidDevices 4 nn::hid::PadLifoRing* mPad
+field nn::hid::HidDevices C nn::hid::TouchPanelLifoRing* mTouchPanel
+field nn::hid::HidDevices 14 nn::hid::AccelerometerLifoRing* mAccelerometer
+field nn::hid::HidDevices 20 nn::hid::GyroscopeLowLifoRing* mGyroscope
+field sead::CtrDevice C u8 mId
+field sead::CtrDevice 10 sead::ControllerMgr* mMgr
+field sead::CtrDevice B4 u8 mGyroscopeReaderBuffer[5376]
+field sead::CtrDevice 15B4 nn::hid::PadReader* mPadReader
+field sead::CtrDevice 15B8 nn::hid::PadStatus mPadStatus
+field sead::CtrDevice 15C8 nn::hid::TouchPanelReader* mTouchPanelReader
+field sead::CtrDevice 15CC nn::hid::TouchPanelStatus mTouchPanelStatus
+field sead::CtrDevice 15D4 nn::hid::AccelerometerReader* mAccelerometerReader
+field sead::CtrDevice 15D8 nn::hid::AccelerometerStatus mAccelerometerStatus
+field sead::CtrDevice 15E0 sead::Vector3f mAcceleration
+field sead::CtrDevice 15EC nn::hid::GyroscopeReader* mGyroscopeReader
+field sead::CtrDevice 15F0 nn::hid::GyroscopeStatus mGyroscopeStatus
+field sead::CtrDevice 162C u32 mReadFlags
+field C_003F3908 4 sead::ListNode mListNode
+field nn::hid::GyroscopeReader 84C f32 mDegreePerStep
+field nn::hid::GyroscopeReader 850 f32 mRadianPerStep
+field sead::ControllerBase 0 u32 mPadTrig
+field sead::ControllerBase 4 u32 mPadRelease
+field sead::ControllerBase 8 u32 mPadRepeat
+field sead::ControllerBase C u32 mPointerFlag
+field sead::ControllerBase 10 s32 mPointerInt[2]
+field sead::ControllerBase 28 s32 mPadHoldFrames[32]
+field sead::ControllerBase A8 u8 mRepeatDelays[32]
+field sead::ControllerBase C8 u8 mRepeatIntervals[32]
+field sead::ControllerBase E8 f32 mLeftStickCrossThresholdHold
+field sead::ControllerBase EC f32 mRightStickCrossThresholdHold
+field sead::ControllerBase F0 f32 mLeftStickCrossThresholdRelease
+field sead::ControllerBase F4 f32 mRightStickCrossThresholdRelease
+field sead::ControllerBase F8 s32 mPadBitNum
+field sead::ControllerBase FC s32 mLeftStickCrossStartBit
+field sead::ControllerBase 100 s32 mRightStickCrossStartBit
+field sead::ControllerBase 104 s32 mTouchKeyBit
+field sead::ControllerBase 108 s32 mIdleFrame
+field sead::ControllerBase 10C u32 mPadHold
+field sead::ControllerBase 110 sead::Vector2f mPointer
+field sead::ControllerBase 118 sead::Vector2f mLeftStick
+field sead::ControllerBase 120 sead::Vector2f mRightStick
+field sead::ControllerBase 128 f32 mLeftAnalogTrigger
+field sead::ControllerBase 12C f32 mRightAnalogTrigger
+field sead::Controller 4 sead::ControllerBase mBase
+field sead::Controller 134 u8 mId
+field sead::Controller 138 sead::ControllerMgr* mMgr
+field sead::BoundBox2f 0 sead::Vector2f mMin
+field sead::BoundBox2f 8 sead::Vector2f mMax
+field sead::ControllerBase 18 sead::BoundBox2f mPointerBound
+field sead::Controller 13C sead::ListImpl mAddons
+field sead::Controller 148 s32 mAddonsOffset
+field sead::Controller 14C sead::ListImpl mWrappers
+field sead::Controller 158 s32 mWrappersOffset
+slot nn::cec::MessageBox 08 s32 openFile(s32 titleId, CecPathType pathType, s32 openFlags, s32* outSize)
+slot nn::cec::MessageBox 0C s32 readFile(void* buffer, s32 size, s32* outReadSize)
+slot nn::cec::MessageBox 10 s32 writeFile(const void* buffer, s32 size)
+slot nn::cec::MessageBox 14 s32 readMessageFile(s32 titleId, s32 boxType, const nn::cec::MessageId* messageId, s32 idSize, s32* outReadSize, void* buffer, s32 bufferSize)
+slot nn::cec::MessageBox 20 s32 writeMessageFile(s32 titleId, s32 boxType, nn::cec::MessageId* messageId, s32 idSize, const void* message, s32 messageSize, const u8* hmacKey)
+slot nn::cec::MessageBox 24 s32 deleteFile(s32 titleId, CecPathType pathType, s32 boxType, const nn::cec::MessageId* messageId, s32 idSize)
+slot nn::cec::MessageBox 28 s32 setServiceData(s32 titleId, const void* data, s32 size, s32 option)
+slot nn::cec::MessageBox 2C s32 getSystemInfo(void* outInfo, s32 outSize, s32 infoType, const void* param, s32 paramSize)
+slot nn::fs::RomFsArchiveBase 00 s32 openFile(nn::fs::RomFsFile** outFile, const nn::fs::Path* path, s32 openMode)
+slot nn::fs::RomFsArchiveBase 04 s32 openDirectory(nn::fs::RomFsDirectory** outDirectory, const nn::fs::Path* path)
+slot nn::fs::RomFsArchiveBase 08 s32 deleteFile(const nn::fs::Path* path)
+slot nn::fs::RomFsArchiveBase 10 s32 deleteDirectory(const nn::fs::Path* path)
+slot nn::fs::RomFsArchiveBase 18 s32 createFile(const nn::fs::Path* path, s32 sizeLow, s32 sizeHigh)
+slot nn::fs::RomFsArchiveBase 1C s32 createDirectory(const nn::fs::Path* path)
+slot nn::fs::RomFsArchiveBase 28 void destroy()
+slot nn::fs::RomFsFile 00 s32 read(s32* outSize, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+slot nn::fs::RomFsFile 04 s32 write(s32* outSize, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, bool isFlushed)
+slot nn::fs::RomFsFile 08 s32 getSize(s64* outSize)
+slot nn::fs::RomFsFile 10 s32 flush()
+slot nn::fs::RomFsFile 20 void destroy()
+slot nn::fs::RomFsFile 24 void close()
+slot nn::fs::RomFsDirectory 00 s32 read(s32* outNum, nn::fs::DirectoryEntry* entries, s32 num)
+slot nn::fs::RomFsDirectory 04 void destroy()
+slot nn::fs::RomFsDirectory 08 void close()
+slot nn::fs::ServerArchive 00 s32 openFile(nn::fs::ServerFile** outFile, const nn::fs::Path* path, s32 openMode)
+slot nn::fs::ServerArchive 04 s32 openDirectory(nn::fs::ServerDirectory** outDirectory, const nn::fs::Path* path)
+slot nn::fs::ServerArchive 08 s32 deleteFile(const nn::fs::Path* path)
+slot nn::fs::ServerArchive 10 s32 deleteDirectory(const nn::fs::Path* path)
+slot nn::fs::ServerArchive 18 s32 createFile(const nn::fs::Path* path, s32 sizeLow, s32 sizeHigh)
+slot nn::fs::ServerArchive 1C s32 createDirectory(const nn::fs::Path* path)
+slot nn::fs::ServerArchive 28 void destroy()
+slot nn::fs::ServerFile 00 s32 read(s32* outSize, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+slot nn::fs::ServerFile 04 s32 write(s32* outSize, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, bool isFlushed)
+slot nn::fs::ServerFile 08 s32 getSize(s64* outSize)
+slot nn::fs::ServerFile 10 s32 flush()
+slot nn::fs::ServerFile 20 void destroy()
+slot nn::fs::ServerFile 24 void close()
+slot nn::fs::ServerDirectory 00 s32 read(s32* outNum, nn::fs::DirectoryEntry* entries, s32 num)
+slot nn::fs::ServerDirectory 04 void destroy()
+slot nn::fs::ServerDirectory 08 void close()
+slot C_003D7E50 00 nn::fs::Directory* destroy()
+slot PhotoArchiveSdmc 08 bool mount()
+slot PhotoArchiveSdmc 0C void unmount()
+slot PhotoArchiveSdmc 10 bool isMounted()
+slot PhotoArchiveSdmc 14 s64 getFreeSize()
+slot PhotoArchiveTwl 08 bool mount()
+slot PhotoArchiveTwl 0C void unmount()
+slot PhotoArchiveTwl 10 bool isMounted()
+slot PhotoArchiveTwl 14 s64 getFreeSize()
+slot nw::snd::internal::driver::StreamDataLoadTask 08 void execute()
+slot sead::CtrDevice 0C void calc()
+slot sead::CtrController 14 void calcImpl()
+slot sead::Controller 0C void calc()
+slot sead::Controller 10 bool isConnected()
+slot sead::Controller 14 void calcImpl()
+slot sead::Controller 18 bool isIdle()
+func 001F18C8 nn::cec::MessageBox::MessageBox(bool isEulaCheckSkipped)
+func 001F0FC4 s32 nn::cec::MessageBox::getBoxNum(s32 flags)
+func 001F10D4 s32 nn::cec::MessageBox::deleteAllMessages(s32 boxType)
+func 001F1278 s32 nn::cec::MessageBox::setData(CecPathType pathType, const u8* data, s32 size)
+func 001F13EC s32 nn::cec::MessageBox::readBoxList()
+func 001F153C s32 nn::cec::MessageBox::checkIsAllowed()
+func 0023C2D0 s32 nn::cec::MessageBox::writeBoxList()
+func 0023C394 s32 nn::cec::BoxName::parseTitleId()
+func 0023C71C s32 nn::cec::MessageBox::writeMetaInfo()
+func 0023C8B8 void nn::cec::MessageBox::close(bool isDiscarded)
+func 0023CAA4 s32 nn::cec::MessageBox::readOutboxIndex()
+func 0023CD08 s32 nn::cec::MessageBox::writeBoxInfo(s32 boxType, nn::cec::BoxInfo* info)
+func 0023CED8 bool nn::cec::MessageId::isEmpty()
+func 0023CF10 s32 nn::cec::MessageBox::readBoxInfo(nn::cec::BoxInfo* outInfo, nn::cec::MessageHeader** outHeaders, void* buffer, s32 boxType)
+func 001EFFEC s32 nn::cec::MessageBox::readMessage(nn::cec::MessageHeader* buffer, s32 size, s32 boxType, const nn::cec::MessageId* messageId)
+func 001F0104 s32 nn::cec::MessageBox::getMessageId(nn::cec::MessageId* out, s32 boxType, s32 index)
+func 001F0148 s32 nn::cec::MessageBox::writeMessage(nn::cec::Message* message, s32 boxType, nn::cec::MessageId* outMessageId)
+func 001F0164 s32 nn::cec::MessageBox::writeMessage(nn::cec::Message* message, s32 boxType, nn::cec::MessageId* outMessageId, bool isInfoWritten)
+func 001F072C s32 nn::cec::MessageBox::deleteMessage(s32 boxType, const nn::cec::MessageId* messageId, bool isInfoWritten)
+func 001F0AC4 s32 nn::cec::MessageBox::getMessageSize(s32 boxType, s32 index)
+func 001F2524 s32 nn::cec::Message::create(s32 titleId, s32 batchId, u8 typeFlag, u8 sendMode, u8 sendCount, u8 propagationCount)
+func 001F25A8 s32 nn::cec::Message::setExHeader(s32 type, s32 size, const void* data)
+func 001F2640 void nn::cec::Message::clear()
+func 001F26C8 s32 nn::cec::Message::readFrom(nn::cec::MessageHeader* buffer, s32 size)
+func 001F2800 s32 nn::cec::Message::setBody(const void* body, s32 size)
+func 001F28CC s32 nn::cec::Message::setExHeaderData(s32 type, s32 size, const void* data)
+func 001EC764 bool nn::fs::isInitialized()
+func 001EFF00 s32 nn::cec::suspendDaemon()
+func 0023C420 s32 nn::cec::stopDaemon(bool isForced, bool isAsync)
+func 0023C788 s32 nn::cec::startDaemon(bool isFilterReset)
+func 0023D3A8 nn::cec::MessageId* nn::cec::copyMessageId(nn::cec::MessageId* out, const nn::cec::MessageId* in)
+func 0023D480 void* nn::cec::allocate(s32 size, s32 alignment)
+func 0023D4A4 void nn::cec::free(void* buffer)
+func 0023D504 s32 nn::ndm::suspend(s32 daemon)
+func 001F5F38 s32 nn::ndm::resume(s32 daemon)
+func 0023C66C s32 memcmp(const void* a, const void* b, u32 size)
+func 001F1998 void nn::cec::setAllocator(nn::fnd::IAllocator* allocator)
+func 001F1A6C s32 nn::cec::waitForConnection()
+func 001F19A8 s32 nn::cec::ipcReadMessage(s32 titleId, s32 boxType, const void* messageId, s32 idSize, s32* outReadSize, void* buffer, s32 bufferSize)
+func 001F1A38 s32 nn::cec::ipcGetState(s32* outState)
+func 001F1AF4 s32 nn::cec::ipcWriteMessageWithHmac(s32 titleId, s32 boxType, void* messageId, s32 idSize, const void* message, s32 messageSize, const void* hmacKey)
+func 001F1B84 s32 nn::cec::ipcGetChangeStateEvent(s32* outEvent)
+func 001F1F8C s32 nn::cec::ipcOpen(s32 titleId, CecPathType pathType, s32 openFlags, s32* outSize)
+func 001F1FC0 s32 nn::cec::ipcRead(s32* outReadSize, void* buffer, s32 size)
+func 001F1FF4 s32 nn::cec::ipcStart(CecCommand command)
+func 001F2028 s32 nn::cec::ipcWrite(const void* buffer, s32 size)
+func 001F2430 s32 nn::cec::ipcDelete(s32 titleId, CecPathType pathType, s32 boxType, const void* messageId, s32 idSize)
+func 001F2490 s32 nn::cec::ipcSetData(s32 titleId, const void* data, s32 size, s32 option)
+func 001F24C4 s32 nn::cec::ipcReadData(void* outData, s32 outSize, s32 infoType, const void* param, s32 paramSize)
+func 0023D4D0 s32 nn::cec::ipcStop(CecCommand command)
+func 001F1BB8 s32 nn::cec::cmdReadMessage(s32 titleId, s32 boxType, const void* messageId, s32 idSize, s32* outReadSize, void* buffer, s32 bufferSize)
+func 001F1C38 s32 nn::cec::cmdGetState(s32* outState)
+func 001F1C78 s32 nn::cec::cmdWriteMessageWithHmac(s32 titleId, s32 boxType, void* messageId, s32 idSize, const void* message, s32 messageSize, const void* hmacKey)
+func 001F1D00 s32 nn::cec::cmdGetChangeStateEvent(s32* outEvent)
+func 001F1D3C s32 nn::cec::cmdOpen(s32 titleId, CecPathType pathType, s32 openFlags, s32* outSize)
+func 001F1D8C s32 nn::cec::cmdRead(s32* outReadSize, void* buffer, s32 size)
+func 001F1DDC s32 nn::cec::cmdStop(CecCommand command)
+func 001F1E14 s32 nn::cec::cmdStart(CecCommand command)
+func 001F1E4C s32 nn::cec::cmdWrite(const void* buffer, s32 size)
+func 001F1E94 s32 nn::cec::cmdDelete(s32 titleId, CecPathType pathType, s32 boxType, const void* messageId, s32 idSize)
+func 001F1EF0 s32 nn::cec::cmdSetData(s32 titleId, const void* data, s32 size, s32 option)
+func 001F1F34 s32 nn::cec::cmdReadData(void* outData, s32 outSize, s32 infoType, const void* param, s32 paramSize)
+func 001F205C s32 nn::cec::cmdSystemReadMessage(s32 titleId, s32 boxType, const void* messageId, s32 idSize, s32* outReadSize, void* buffer, s32 bufferSize)
+func 001F20DC s32 nn::cec::cmdSystemGetState(s32* outState)
+func 001F211C s32 nn::cec::cmdSystemWriteMessageWithHmac(s32 titleId, s32 boxType, void* messageId, s32 idSize, const void* message, s32 messageSize, const void* hmacKey)
+func 001F21A4 s32 nn::cec::cmdSystemGetChangeStateEvent(s32* outEvent)
+func 001F21E0 s32 nn::cec::cmdSystemOpen(s32 titleId, CecPathType pathType, s32 openFlags, s32* outSize)
+func 001F2230 s32 nn::cec::cmdSystemRead(s32* outReadSize, void* buffer, s32 size)
+func 001F2280 s32 nn::cec::cmdSystemStop(CecCommand command)
+func 001F22B8 s32 nn::cec::cmdSystemStart(CecCommand command)
+func 001F22F0 s32 nn::cec::cmdSystemWrite(const void* buffer, s32 size)
+func 001F2338 s32 nn::cec::cmdSystemDelete(s32 titleId, CecPathType pathType, s32 boxType, const void* messageId, s32 idSize)
+func 001F2394 s32 nn::cec::cmdSystemSetData(s32 titleId, const void* data, s32 size, s32 option)
+func 001F23D8 s32 nn::cec::cmdSystemReadData(void* outData, s32 outSize, s32 infoType, const void* param, s32 paramSize)
+func 0023D3C4 nn::cec::MessageHeader* nn::cec::MessageBox::getMessageHeader(s32 boxType, s32 index)
+func 0023CE2C s32 nn::cec::MessageBox::findMessage(s32 boxType, const nn::cec::MessageId* messageId)
+func 00338414 s32 nn::cec::Message::getExHeader(s32 type, s32* outSize, void** outData)
+func 003384CC s32 nn::cec::Message::writeTo(nn::cec::MessageHeader* buffer)
+func 00292338 void nn::cec::Message::copyHeaderTo(nn::cec::MessageHeader* outHeader)
+func 0023BFB4 void nn::cec::getMessageId(nn::cec::MessageId* out, const nn::cec::Message* message, nn::cec::MessageId* out2)
+func 0023BFDC nn::cec::MessageId::MessageId(const nn::cec::MessageId& other)
+func 0023BEF8 s32 nn::cec::Message::updateSize()
+func 00377CF0 void nn::cec::MessageId::clear()
+func 00338584 bool nn::cec::MessageId::equals(const nn::cec::MessageId* other)
+func 0023BFF8 s32 nn::cfg::readApplicationIcon(nn::cfg::ApplicationIcon* out)
+func 001F2A24 s32 nn::cfg::ipcGetTransferableId(s32 uniqueId, s32* outId)
+func 001F2A70 s32 nn::cfg::ipcGetRegion(u8* outRegion)
+func 001F2B44 u8 nn::cfg::getRegion()
+func 001F5F04 s32 nn::ndm::ipcResumeScheduler()
+func 00338234 s32 nn::cec::MessageBox::readMetaInfo(nn::cec::MetaInfo* outInfo, s32 titleId)
+func 002FF6A0 PhotoArchiveSdmc::~PhotoArchiveSdmc()
+func 002FFC0C PhotoArchiveTwl::~PhotoArchiveTwl()
+func 002FF67C PhotoArchiveSdmc::PhotoArchiveSdmc()
+func 002FFBEC PhotoArchiveTwl::PhotoArchiveTwl()
+func 001EC998 bool nn::fs::isSdmcAvailable()
+func 001EC99C bool nn::fs::IsSdmcInserted()
+func 001EC9CC bool nn::fs::IsSdmcWritable()
+func 001EE0BC s32 nn::fs::ipcIsSdmcInserted(s32* session, bool* outIsInserted)
+func 001EE0F8 s32 nn::fs::ipcIsSdmcWritable(s32* session, bool* outIsWritable)
+func 001EE548 s32 nn::fs::MountSdmc(const char* archiveName)
+func 0023E420 s32 nn::fs::ipcOpenArchive(s32* session, s32* outArchive, s32 archiveId, s32 pathType, const void* path, s32 pathSize)
+func 0023E3CC s32 nn::fs::ipcCloseArchive(s32* session, s32 unused, s32 archiveLow, s32 archiveHigh)
+func 0023E480 s32 nn::fs::FileBase::trySetPosition(s32 unused, s32 positionLow, s32 positionHigh, s32 origin)
+func 0023E530 s32 nn::fs::getUserSession()
+func 0023E740 s32 nn::fs::GetSdmcSize(s64* outTotalSize, s64* outFreeSize)
+func 0023E748 s32 nn::fs::getArchiveSize(s64* outTotalSize, s64* outFreeSize, s32 mediaType)
+func 001ECA58 s32 nn::fs::getTwlPhotoSize(s64* outTotalSize, s64* outFreeSize)
+func 001ECA60 s32 nn::fs::mountArchive(const char* archiveName, s32 archiveId)
+func 001EE1F8 s32 nn::fs::ipcGetArchiveResource(s32* session, nn::fs::ArchiveResource* outResource, s32 mediaType)
+func 001ECA00 s32 nn::fs::FileInputStream::read(void* buffer, s32 size, s32 a3)
+func 001ECA28 void nn::fs::FileInputStream::setPosition(s32 unused, s32 positionLow, s32 positionHigh, s32 origin)
+func 001ECBC8 s32 nn::fs::getContentArchiveWorkSize(s32 mediaType, s32 unused, u32 programIdLow, u32 programIdHigh, s32 contentIndex, s32 maxFileNum, s32 maxDirectoryNum)
+func 001ECBE0 s32 nn::fs::getSharedExtSaveDataSize(s64* outTotalBlockNum, s64* outFreeBlockNum, s32* outBlockSize, s32 id)
+func 001EE244 s32 nn::fs::ipcGetExtDataBlockSize(s32* session, s64* outTotalBlockNum, s64* outFreeBlockNum, s32* outBlockSize, s32 mediaType, s32 unused, s32 idLow, s32 idHigh)
+func 001ED2BC s32 nn::fs::readFile(s32* outSize, void* file, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+func 001ED320 s32 nn::fs::writeFile(s32* outSize, void* file, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, bool isFlushed)
+func 001ED390 s32 nn::fs::FileBase::tryFlush()
+func 001ED3B0 s32 nn::fs::openContentArchive(void** outArchive, const nn::fs::ContentInfo* info, s32 maxFileNum, s32 maxDirectoryNum, void* buffer, u32 bufferSize, bool usesCache)
+func 001ED5B4 void nn::fs::Path::clear()
+func 0023DECC void nn::fnd::UnitHeap::free(void* memory)
+func 0023E3F8 s32 nn::fs::ServerArchive::getSession()
+func 001EDE1C s32 nn::fs::ipcCreateFile(s32* session, s32 transaction, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize, s32 attributes, s32 sizeLow, s32 sizeHigh)
+func 001EDEA0 s32 nn::fs::ipcDeleteFile(s32* session, s32 transaction, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize)
+func 001EDF80 s32 nn::fs::ipcOpenDirectory(s32* session, s32* outDirectory, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize)
+func 001EE134 s32 nn::fs::ipcCreateDirectory(s32* session, s32 transaction, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize, s32 attributes)
+func 001EE1A8 s32 nn::fs::ipcDeleteDirectory(s32* session, s32 transaction, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize)
+func 001EE2A8 s32 nn::fs::ipcOpenFile(s32* session, s32* outFile, s32 transaction, s32 unused, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize, s32 openMode, s32 attributes)
+func 001EE340 s32 nn::fs::ipcReadFile(s32* file, s32* outSize, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+func 001EE39C s32 nn::fs::ipcCloseFile(s32* file)
+func 001EE3C8 s32 nn::fs::ipcGetFileSize(s32* file, s64* outSize)
+func 0023D7DC s32 nn::fs::ipcWriteFile(s32* file, s32* outSize, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, s32 flags)
+func 001EE404 s32 nn::fs::ipcReadDirectory(s32* directory, s32* outNum, nn::fs::DirectoryEntry* entries, s32 num)
+func 001EE458 s32 nn::fs::ipcCloseDirectory(s32* directory)
+func 001EDD3C s32 nn::fs::openSharedExtSaveData(void** outArchive, const nn::fs::ExtSaveDataPath* path)
+func 0023D7B0 s32 nn::fs::getFileSize(s64* outSize, void* file)
+func 0028BC84 s32 nn::fs::RomFsArchive::initialize(nn::fs::ServerFile* storage, s32 maxFileNum, s32 maxDirectoryNum, void* buffer, u32 bufferSize, bool usesCache)
+func 0028C148 static nn::fs::RomFsArchive* nn::fs::RomFsArchive::allocate()
+func 0028C07C nn::fs::RomFsArchive::RomFsArchive()
+func 001F2B64 s32 nn::fs::RomFsPathParser::initialize(const char16* path)
+func 001F2BB8 void nn::fs::RomFsPathParser::clear()
+func 00205230 s32 nn::fs::RomFsPathParser::getNextDirectoryName(nn::fs::RomFsEntryName* out)
+func 003385B8 s32 nn::fs::RomFsPathParser::getAsFileName(nn::fs::RomFsEntryName* out)
+func 003385F0 bool nn::fs::RomFsPathParser::isDirectoryPath()
+func 00338640 s32 nn::fs::RomFsPathParser::getAsDirectoryName(nn::fs::RomFsEntryName* out)
+func 002052F0 s32 nn::fs::getParentDirectoryName(nn::fs::RomFsEntryName* out, const nn::fs::RomFsEntryName* name, const char16* path)
+func 0023D9B8 s32 nn::fs::RomFsSubStorage::read(s32 unused, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+func 0023DA34 s32 nn::fs::RomFsTable::getDirectoryEntry(s32* outParent, nn::fs::RomFsDirectoryInfo* outInfo, void* nameBuffer, s32* outNameSize, s32 position)
+func 0023DB0C s32 nn::fs::RomFsTable::findDirectoryEntry(s32* outPosition, nn::fs::RomFsDirectoryInfo* outInfo, const nn::fs::RomFsEntryKey* key)
+func 0023DCEC s32 nn::fs::RomFsTable::findFileEntry(s32* outPosition, nn::fs::RomFsFileInfo* outInfo, const nn::fs::RomFsEntryKey* key)
+func 0023DFB0 s32 nn::fs::RomFsTables::getDirectory(s32* outPosition, nn::fs::RomFsDirectoryInfo* outInfo, const nn::fs::RomFsEntryKey* key)
+func 0023E03C s32 nn::fs::RomFsTables::findPath(nn::fs::RomFsEntryKey* outParentKey, nn::fs::RomFsDirectoryInfo* outParentInfo, nn::fs::RomFsEntryKey* outKey, bool isDirectory, const char16* path)
+func 002051AC s32 nn::fs::RomFsTables::getParentDirectory(s32* outPosition, nn::fs::RomFsEntryKey* outKey, nn::fs::RomFsDirectoryInfo* outInfo, s32 parent, s32 nameLength, const char16* name, const char16* path)
+func 0023D858 void nn::fs::emulateLatency(bool isRead)
+func 001EEA6C u32* nn::gr::makeLightingOffCommand(u32* command, bool addsDummy)
+func 001EEAC8 u32* nn::gr::makeInitialStateCommand(u32* command)
+func 001EFAC8 nn::os::CriticalSection::~CriticalSection()
+func 001EFACC nn::os::SharedMemoryBlock* nn::os::SharedMemoryBlock::destructMapped()
+func 001EFBCC s32 nn::os::SharedMemoryBlock::attachAndMap(s32 handle, s32 size, s32 otherPermission, s32 permission)
+func 001EFC60 nn::os::SharedMemoryBlock::~SharedMemoryBlock()
+func 001EFD9C nn::os::Mutex::~Mutex()
+func 001EFDC4 nn::os::Event::~Event()
+func 001EFE44 nn::os::Semaphore::~Semaphore()
+func 001EFDEC nn::os::Thread::~Thread()
+func 001EFE18 void nn::os::SharedMemoryBlock::freeAddress()
+func 001EFE28 s32 nn::os::SharedMemoryBlock::allocateAddress(s32 size)
+func 001F3318 void nn::fnd::ExpHeap::finalize()
+func 001F3344 nn::fnd::ExpHeapHead* nn::fnd::createExpHeap(nn::fnd::ExpHeapHead* head, s32 address, s32 size, s32 options)
+func 001F33D8 void nn::fnd::freeToExpHeap(nn::fnd::ExpHeapHead* heap, void* memory)
+func 001F3438 bool nn::fnd::ExpHeapInfo::recycleRegion(nn::fnd::MemRegion* region)
+func 001F3740 void nn::fnd::List::initialize(u16 nodeOffset)
+func 001F3618 void nn::fnd::ExpHeapHead::finalize()
+func 001F3758 bool nn::fnd::isValidDate(s32 year, s32 month, s32 day)
+func 001F2D4C s32 nn::dsp::invalidateDataCache(void* address, s32 size)
+func 0022A2D4 nw::snd::internal::Task::Task()
+func 002C16D0 nw::snd::internal::Task::~Task()
+func 002C52FC nw::snd::internal::driver::StreamDataLoadTask::StreamDataLoadTask()
+func 002C5180 bool nw::snd::internal::driver::StreamDataLoadTask::loadBlocks()
+func 00297690 void nn::hid::PadLifoRing::ReadData(nn::hid::PadStatus* statuses, s32 bufferNum, s32* readNum, s32* tick, s32* index)
+func 00297828 void nn::hid::TouchPanelLifoRing::ReadData(nn::hid::TouchPanelStatus* statuses, s32 bufferNum, s32* readNum, s32* tick, s32* index)
+func 002979B0 void nn::hid::GyroscopeLowLifoRing::ReadData(nn::hid::GyroscopeLowStatus* statuses, s32 bufferNum, s32* readNum, s32* tick, s32* index)
+func 00297B40 void nn::hid::AccelerometerLifoRing::ReadData(nn::hid::AccelerometerStatus* statuses, s32 bufferNum, s32* readNum, s32* tick, s32* index)
+func 001F3AE8 nn::hid::TouchPanel* nn::hid::GetTouchPanel()
+func 001F5118 nn::hid::Pad* nn::hid::GetPad()
+func 001F47AC bool nn::hid::TouchPanelReader::ReadLatest(nn::hid::TouchPanelStatus* status)
+func 001F482C bool nn::hid::AccelerometerReader::ReadLatest(nn::hid::AccelerometerStatus* status)
+func 001F491C void nn::hid::AccelerometerReader::ConvertToAcceleration(sead::Vector3f* accelerations, s32 num, const nn::hid::AccelerometerStatus* statuses)
+func 001F4A04 void nn::hid::AccelerometerReader::ResetAxisRotationMatrix()
+func 001F4ACC void nn::hid::AccelerometerReader::Read(nn::hid::AccelerometerStatus* statuses, s32* readNum, s32 bufferNum)
+func 001F4CF0 void nn::hid::AccelerometerReader::OffsetAndRotate(nn::hid::AccelerometerStatus* status)
+func 001F52A8 s32 nn::hid::Ipc::GetGyroscopeLowRawToDpsCoefficient(f32* coefficient)
+func 001F52E8 bool nn::hid::PadReader::ReadLatest(nn::hid::PadStatus* status)
+func 001F572C nn::hid::PadReader::PadReader(nn::hid::Pad* pad)
+func 0023B67C s32 nn::hid::filterAccelerometerAxis(s32 value, s32 previous, s32 play, s32 sensitivity)
+func 0023B6C4 void nn::math::VEC3Transform(sead::Vector3f* out, const sead::Matrix34f* mtx, const sead::Vector3f* vec)
+func 00297238 s32 nn::hid::ClampStickCross(s16* outX, s16* outY, s32 x, s32 y, s32 min, s32 max)
+func 0029733C s32 nn::hid::ClampStickCircle(s16* outX, s16* outY, s32 x, s32 y, s32 min, s32 max)
+func 0029741C void nn::hid::ClampStickMinimum(s16* outX, s16* outY, s32 x, s32 y, s32 min, s32 max)
+func 002975C0 void nn::hid::replaceSelectWithStart(nn::hid::PadStatus* status)
+func 001F3C58 f32 nn::hid::GyroscopeReader::UpdateDirection()
+func 001F407C f32 nn::hid::GyroscopeReader::ReviseDirectionByAcceleration(nn::hid::Direction* direction, const sead::Vector3f* acceleration)
+func 001F4EFC void nn::hid::normalizeDirection(nn::hid::Direction* direction, f32 threshold)
+func 001F54C0 void nn::hid::PadReader::NormalizeStickWithScale(f32* outX, f32* outY, s32 x, s32 y)
+func 002DA604 sead::CtrDevice::CtrDevice(sead::ControllerMgr* mgr)
+func 0039A6DC sead::CtrDevice* sead::castToCtrDevice(sead::ControlDevice* device)
+func 002DCE9C void sead::ControllerBase::setPointerWithBound(bool isOn, bool isTouchKeyHold, const sead::Vector2f& position)
+func 002DD174 sead::ControllerBase::ControllerBase(s32 padBitNum, s32 leftStickCrossStartBit, s32 rightStickCrossStartBit, s32 touchKeyBit)
+func 002DCFAC void sead::ControllerBase::updateDerivativeParams(u32 prevHold, bool wasPointerOn)
+func 002DCCBC u32 sead::ControllerBase::createStickCrossMask(u32 prevHold, const sead::Vector2f& stick, s32 startBit, f32 thresholdHold, f32 thresholdRelease)
+func 0023B700 void nn::hid::GyroscopeReader::UpdateAxisSpeed(f32* speed, s32* steadyNum, f32* zeroDrift, f32 scale, s32 rawSpeed, s32* history)
+var 003E3194 bool sIsCecInitialized
+var 003E3195 bool sIsCecDaemonSuspended
+var 003E3199 bool sIsCecDaemonStopped
+var 003E3198 bool sIsCecBoxDataChanged
+var 003E319A bool sIsCecEulaChecked
+var 003E319B bool sIsCecInboxBufferAllocated
+var 003E319C bool sIsCecOutboxBufferAllocated
+var 003F036C s32 sCecSession
+var 003F0370 s32 sCecSystemSession
+var 003EF674 nn::fnd::IAllocator* sCecAllocator
+var 003E3197 bool sIsCecDebugMode
+var 003F3694 PhotoArchiveSdmc* sPhotoArchiveSdmc
+var 003F36A4 PhotoArchiveTwl* sPhotoArchiveTwl
+var 003F038C const char* sPhotoSdmcArchiveName
+var 003F0394 const char* sPhotoTwlArchiveName
+var 003F70E4 nn::fnd::UnitHeap sServerArchiveHeap
+var 003F7120 nn::fnd::UnitHeap sServerFileHeap
+var 003F715C nn::fnd::UnitHeap sServerDirectoryHeap
+var 003F70A8 nn::fnd::UnitHeap sRomFsArchiveUnitHeap
+var 003E2384 nn::fnd::UnitHeap* sRomFsArchiveHeap
+var 003EF679 bool sIsTopExpHeapsInitialized
+var 0042B040 u8 sStreamLoadBuffer[0x4000]
+var 00424FBC nn::fnd::List sTopExpHeaps
+var 003EF698 bool sIsSelectEnabled
+var 00424FC8 nn::hid::HidDevices sHidDevices
+var 00430C68 sead::Matrix34f sIdentityMtx34
+var 00425014 sead::Vector3f sZeroVector3
+var 00425020 nn::hid::Direction sIdentityDirection
+var 003EF6AC s32 sSndHeadphoneCheckCounter
+var 00421288 nn::os::CriticalSection sCecDaemonLock
+var 00421294 nn::os::CriticalSection sCecBoxLock
+var 004212A0 nn::os::CriticalSection sCecBufferLock
+var 003EF688 s32 sGyroscopeReaderNum
+var 003EF690 s32 sGyroscopeReadyTickLow
+var 003EF694 s32 sGyroscopeReadyTickHigh
+local 001EFEC8 isInitialized=5,0.0.r0
+local 001EFF00 lock=b18 result=0,0.2.r4 count=e,0.0.r0 isLocked=15,0.0.r0 suspendResult=1c,0.4.r0
+local 001F0AD8 result=0,0.12.r0
+local 001F0B60 directorySize=b48 now=b40 ownTitleId=56,0.16.r0 metaResult=8d,0.22.r0 result=8d,0.23.r6 listResult=bf,0.1.r0 titleResult=d8,1.0.r0 iconResult=f4,0.3.r0 createResult=d,0.0.r0
+local 001F0FC4 infoSize=b8c readSize=b88 metaInfo=b84 boxNum=0,0.3.r0 titleId=10,0.2.r0 result=14,1.0.r0
+local 001F10D4 directorySize=b14 lock=b10 result=2a,0.3.r5 inboxResult=4c,0.2.r0 outboxResult=2a,0.2.r0 section=a,0.0.r1 lockCount=a,0.3.r0 count=13,0.0.r0 isFailed=13,0.2.r3
+local 001F1278 result=a,0.0.r0 fileSize=b14
+local 001F13EC directorySize=b14 readSize=b10 titleId=36,0.2.r0 openResult=36,0.11.r0 writeResult=44,0.1.r0
+local 001F153C answer=b1c icon=36,0.3.r4 neededVersion=4a,0.3.r8 isAgreed=45,0.2.r1
+local 001F16C0 result=0,0.12.r0
+local 001F1748 result=0,0.9.r0
+local 001F184C result=0,0.9.r0
+local 001F1BB8 result=0,0.23.r0
+local 001F1C38 result=0,0.7.r0
+local 001F1C78 result=0,0.26.r0
+local 001F1D00 result=0,0.7.r0
+local 001F1D3C result=0,0.12.r0
+local 001F1D8C result=0,0.12.r0
+local 001F1DDC result=0,0.7.r0
+local 001F1E14 result=0,0.7.r0
+local 001F1E4C result=0,0.11.r0
+local 001F1E94 result=0,0.17.r0
+local 001F1EF0 result=0,0.13.r0
+local 001F1F34 result=0,0.18.r0
+local 001F205C result=0,0.23.r0
+local 001F20DC result=0,0.7.r0
+local 001F211C result=0,0.26.r0
+local 001F21A4 result=0,0.7.r0
+local 001F21E0 result=0,0.12.r0
+local 001F2230 result=0,0.12.r0
+local 001F2280 result=0,0.7.r0
+local 001F22B8 result=0,0.7.r0
+local 001F22F0 result=0,0.11.r0
+local 001F2338 result=0,0.17.r0
+local 001F2394 result=0,0.13.r0
+local 001F23D8 result=0,0.18.r0
+local 0023BFF8 work=b70 archivePath=0,0.12.r2 archiveResult=0,0.20.r0 openResult=29,0.24.r0 file=58,0.1.r0 readResult=58,0.9.r0 result=17,0.0.r7
+local 0023C2D0 fileSize=bc ownTitleId=0,0.8.r0 result=0,0.16.r0
+local 0023C394 characters=b18 titleId=0,0.15.r0 character=11,0.0.r2 digit=16,1.0.r2
+local 0023C420 event=b30 state=b2c lock=b28 result=b,1.0.r10 count=14,0.0.r0 isLocked=1b,0.0.r0 isFailed=17,0.1.r2 suspendResult=28,0.1.r0 waitNum=77,0.1.r4 changeEvent=4c,0.1.r5 waitResult=5e,0.10.r0 retryResult=77,0.10.r0
+local 0023C71C result=12,0.5.r0 fileSize=bc
+local 0023C788 lock=b20 result=0,0.4.r5 isLocked=12,0.0.r2 count=13,0.0.r0 isFailed=16,0.1.r3 resumeResult=32,0.1.r0
+local 0023C8B8 lock=b18 bufferLock=b1c
+local 0023CAA4 fileSize=b24 readSize=b20 buffer=6,0.6.r7 outFileSize=39,0.1.k-40 openResult=6,0.13.r0 source=84,0.1.r6
+local 0023CD08 fileSize=b14 openResult=13,0.2.r0 result=18,0.6.r6 outboxResult=30,0.5.r0 inboxResult=18,0.5.r0 readOutboxResult=3e,0.6.r0 readInboxResult=21,0.6.r0
+local 0023CED8 isZero=0,0.0.r1
+local 0023CF10 lock=b28 header=b1098 newOutboxBuffer=97,0.2.r0 newInboxBuffer=6f,0.2.r0 result=0,0.8.r8 errorResult=d4,0.0.r10 outboxResult=9d,0.3.r11 inboxResult=75,0.3.r11 readResult=83,0.6.r0 boxBuffer=83,0.7.r11 readSize=b3,0.0.r0 boxInfoSize=d7,0.5.r1 headerPosition=ea,0.1.r9 section=d,0.0.r1 lockCount=d,0.3.r0 count=15,0.0.r0 isFailed=15,0.2.r3 section2=f9,0.0.r1 lockCount2=f9,0.2.r0 count2=100,0.0.r0 isFailed2=100,0.2.r3 sizes=ba0 outboxLock=ba4 outboxLock2=ba8 inboxLock=b10a4 inboxLock2=b10a8 bufferLock=b20a4
+local 0028EBC8 result=0,0.7.r0
+local 003382E0 result=9,0.4.r0
+local 001EC99C isInserted=b8 session=bc result=0,0.4.r0
+local 001EE0BC result=0,0.6.r0
+local 001EE548 archive=b10 result=0,0.4.r0 registerResult=7,0.2.r0
+local 0023E420 result=0,0.16.r0
+local 0023E480 fileSize=b20 newLow=0,0.2.r5 newHigh=0,0.3.r6 result=c,0.3.r0
+local 0023E674 closeSession=b1034 session=b34 archiveHandle=b30 emptyPath=b24 pathData=0,0.8.r2 serverArchive=14,0.4.r0 result=0,0.16.r0 handleLow=14,0.0.r7 handleHigh=14,0.1.r8 allocResult=20,1.0.r4
+local 002FF5F8 isMounted=5,0.4.r0 isInserted=b,1.0.r0
+local 001EC9CC isWritable=b8 session=bc result=0,0.4.r0
+local 001ECA00 readSize=b8
+local 001ECA28 result=0,0.5.r0
+local 001ECA60 archive=b10 result=0,0.3.r0 registerResult=6,0.2.r0
+local 0023E748 session=b24 result=0,0.12.r0
+local 002FFB70 isMounted=5,0.5.r0
+local 001ECBE0 session=b1c
+local 001ECC48 directoryInfo=b50 position=b44 key=b40 parentInfo=b34 parentKey=b28 firstDirectory=in.0.r6 firstFile=in.0.r7 result=1b,1.1.r4 pathString=8,1.0.r3 findResult=a,0.6.r0 newDirectory=24,0.1.r0
+local 001ECE08 work=b78 pathString=8,1.0.r3 findResult=a,0.6.r0 result=34,0.0.r5 newFile=3f,0.1.r0 bodyStart=44,0.4.r2
+local 001F2B64 nameStart=f,1.0.r1
+local 002052F0 nameLength=0,0.1.r1 nameLast=0,0.5.r5 character=f,0.0.r1 previousCharacter=26,0.0.r3 upNum=0,0.2.r12 charNum=f,0.2.r3 nameStart=0,0.1.r4
+local 0023D9B8 result=10,0.9.r0
+local 0023DA34 entry=b3c positionHigh=0,0.13.r11 readResult=0,0.18.r0 result=28,0.0.r4 finalResult=2b,0.2.r0 nameHigh=1e,0.2.r1
+local 0023DB0C work=b154 hash=0,0.6.r0 nameSize=0,0.8.r2 character=c,0.0.r1 pairNum=10,0.1.r2 oddCharacter=e,1.0.r3 bucketPosition=19,0.8.r2 bucketHigh=19,0.15.r1 result=69,0.0.r0 position=66,0.0.r5 entryNameSize=32,0.8.r6 entryHigh=32,0.9.r11 entryLow=32,0.13.k-352 isFailed=32,0.18.r1 difference=5d,0.2.r0 isSameName=5d,0.3.r0 evenCharacter=10,0.0.r3 nextCharacter=13,0.0.r12 halfHash=13,0.2.r0
+local 0023DCEC entryName=b15c bucket=b5c entry=b58 hash=0,0.6.r0 nameSize=0,0.8.r2 character=c,0.0.r1 pairNum=10,0.1.r2 oddCharacter=e,1.0.r3 bucketPosition=19,0.8.r2 bucketHigh=19,0.15.r1 result=69,0.0.r0 position=66,0.0.r5 entryNameSize=32,0.8.r6 entryHigh=32,0.9.r11 entryLow=32,0.13.k-360 isFailed=32,0.18.r1 difference=5d,0.2.r0 isSameName=5d,0.3.r0 evenCharacter=10,0.0.r3 nextCharacter=13,0.0.r12 halfHash=13,0.2.r0
+local 0023DFB0 result=0,0.2.r0
+local 0023E03C work=b88 result=0,0.9.r0 parentPosition=76,0.1.r7 isCurrentDirectory=33,1.0.r0 isParentDirectory=42,1.0.r0 currentPosition=45,0.1.r0 endsWithSlash=d1,0.1.r0
+local 003385B8 nameLength=0,0.3.r2
+local 00338640 nameLength=0,0.3.r2
+local 001ECD58 readSize=0,0.2.r5
+local 001ECF98 work=b8c fileResult=7a,0.15.r0 directoryResult=11,1.0.r0 entryResult=6a,1.0.r11 entryHigh=43,0.5.r1 nameSize=43,0.13.r8 readResult=64,0.2.r0 fileEntry=39,0.6.r7 filePosition=7a,0.1.r11 fileHigh=7a,0.11.r1
+local 001ED390 file=0,0.1.r1
+local 001ED3B0 session=b88 filePath=b78 archivePath=b58 fileHandle=b3c openedArchive=0,0.5.r6 allocated=0,0.6.r0 memory=0,0.7.r4 result=69,0.0.r11 newArchive=d,0.1.r4 openResult=64,0.4.r0 serverFile=49,0.2.r0 initResult=58,0.9.r0
+local 001ED5C8 session=b28
+local 001ED638 session=b20
+local 001ED6CC session=b1c handle=b18 result=b,0.16.r0 serverDirectory=1c,0.1.r0
+local 001ED79C session=b20
+local 001ED808 session=b20
+local 001EDA98 session=b20 handle=b1c result=c,0.18.r0 serverFile=22,0.1.r0
+local 001EDC34 sessionHandle=b18
+local 001EDE1C result=0,0.32.r0
+local 001EDEA0 result=0,0.18.r0
+local 001EDEF0 result=0,0.21.r0
+local 001EDF80 result=0,0.18.r0
+local 001EDFE0 result=0,0.23.r0
+local 001EE0F8 result=0,0.6.r0
+local 001EE134 result=0,0.28.r0
+local 001EE1A8 result=0,0.18.r0
+local 001EE1F8 result=0,0.9.r0
+local 001EE244 result=0,0.13.r0
+local 001EE2A8 result=0,0.32.r0
+local 0023DECC isLocked=0,0.6.r3 count=b,0.0.r0 isFailed=e,0.1.r2 lockCount=1b,0.11.r0
+local 0023E3CC result=0,0.7.r0
+local 001ED870 file=b10
+local 001ED8B0 file=b20
+local 001ED910 file=b10
+local 001ED99C file=b24
+local 001EE340 result=0,0.15.r0
+local 001EE39C result=0,0.5.r0
+local 001EE3C8 result=0,0.6.r0
+local 0023D7DC result=0,0.25.r0
+local 00337750 file=b10
+local 001EDB80 directory=b10
+local 001EDBC0 directory=b18
+local 001EE404 result=0,0.13.r0
+local 001EE458 result=0,0.5.r0
+local 001EDD3C closeSession=b1034 session=b34 archiveHandle=b30 result=0,0.20.r0 serverArchive=19,0.4.r0 handleLow=19,0.0.r7 handleHigh=19,0.1.r8 allocResult=25,1.0.r4
+local 001EE484 fileSize=b28 sizeLow=in.0.r7 newSizeHigh=in.0.r10 result=e,0.3.r0
+local 001EEAC8 commands=0,0.0.r0 attribute=0,0.17.r0 rest=1b,0.7.r0
+local 001EFBCC address=e,0.2.r0 result=16,0.8.r0
+local 001EFC8C count=6,0.0.r0 isAcquired=d,0.0.r0 isFailed=9,0.1.r2 waitingNum=16,0.0.r0 isWaitFailed=16,0.3.r1 waitingNum2=23,0.0.r0 isLeaveFailed=23,0.3.r2
+local 001EFFEC readSize=b18 result=1d,0.3.r0
+local 001F0164 work=bd8 isReplaced=0,0.7.r7 allowedResult=10,0.1.r0 result=10,0.2.r6 foundIndex=53,0.2.r0 oldIndex=a0,0.3.r0 data=ce,0.3.r6 writeResult=eb,0.13.r5 infoResult=fc,0.3.r0 failedResult=109,0.0.r8 addedSize=0,0.10.r11 oldSize=a7,0.3.r0
+local 001F072C lock=b28 messageSize=97,1.0.r8 inboxIndex=8d,0.0.r0 outboxIndex=2b,0.0.r0 inboxResult=99,0.8.r0 outboxResult=36,0.8.r0 result=99,0.11.r7 inboxInfoResult=ba,0.3.r0 outboxInfoResult=57,0.3.r0 serviceResult=7f,0.7.r0 section3=e,0.0.r1 lockCount3=e,0.3.r0 count3=16,0.0.r0 isFailed3=16,0.2.r3 section=c2,0.0.r1 lockCount=c2,0.2.r0 count=c9,0.0.r0 isFailed=c9,0.2.r0 lockCount2=5f,0.2.r0 count2=66,0.0.r0 isFailed2=7f,0.1.k-48
+local 001F2524 result=f,1.0.r1
+local 001F25A8 result=15,0.0.r0
+local 001F2640 data=b,0.1.r1 size=b,0.3.r2 pairNum=d,0.1.r3
+local 001F26C8 result=0,0.6.r0 restSize=15,0.5.r5 exHeader=1c,0.0.r4 dataSize=26,0.0.r2 paddingSize=26,0.6.r0
+local 001F2800 result=b,0.0.r0
+local 001F28CC exHeader=13,0.1.r0
+local 001F2A24 result=0,0.8.r0
+local 001F2A70 result=0,0.7.r0
+local 0022A2D4 isFailed=9,0.1.r2
+local 002C5180 readChannelNum=b,0.2.r7 readSize=f,0.2.r5 loadedSize=f,0.13.r0 destination=25,0.5.r9 command=39,0.3.r0
+local 001F3344 alignedEnd=0,0.1.r12 alignedStart=0,0.3.r2 block=c,0.9.r1 heapEnd=c,0.11.r0
+local 001F33D8 prev=0,0.10.r2 next=0,0.11.r1 region=bc
+local 001F3438 blockStart=0,0.0.r4 blockEnd=0,0.0.r5 nextBlock=0,0.1.r2 previousBlock=0,0.2.r3 previousEnd=1d,0.4.F0 following=3b,1.0.r1
+local 001F3618 parentList=0,0.1.r6 parentHeap=0,0.2.r4 innerHeap=10,0.2.r0
+local 001F3688 parentList=14,0.0.r6 parentHeap=14,0.1.r5 innerHeap=21,0.2.r0
+local 001F3758 limitYear=b5c monthDays=b58 firstYear=0,0.29.r6 lastYear=0,0.36.r8 dayNum=28,1.1.r0 leapDay=33,0.5.r0
+local 001F3AF4 restNum=d,0.16.r1
+local 001F47AC readNum=b18 index=b14 tick=b10 isInitialized=0,0.15.r0
+local 001F482C readNum=b20 index=b1c tick=b18 newX=13,0.4.r0 newY=13,0.11.r0 newZ=13,0.18.r0
+local 001F491C y=2,0.0.r0 outY=2,0.1.r12 z=2,0.3.r4 outZ=2,0.4.r5
+local 001F4ACC newX=15,0.6.r0 newY=15,0.13.r0 newZ=15,0.20.r0 index=0,0.15.r6
+local 001F5200 result=0,0.6.r0
+local 001F5260 result=0,0.7.r0
+local 001F52A8 result=0,0.7.r0
+local 001F52E8 readNum=b20 index=b1c tick=b18 hold=3b,0.1.r0
+local 0023B67C filtered=0,0.1.r0
+local 0023B8D0 lowReadNum=b128 wantedNum=0,0.3.r4 lowStatuses=b124 lowStatus=66,0.2.r8 index=13f,0.0.r7 acceleration=b148 axisValues=b13c newNum=33,0.13.r0 resultNum=141,0.0.r0 sampleNum=a,0.32.r7 tickLow=a,0.0.r0 tickHigh=a,0.0.r1 steadyNumY=f5,0.13.r1 steadyNumX=f5,0.12.r0 driftEffect=49,0.23.s20
+local 00297238 clampedX=c,1.0.r7 clampedY=13,1.0.r6 squaredLength=1a,0.2.r0 length=22,1.0.r5 root=24,0.1.r4 range=34,0.0.r4
+local 0029733C squaredLength=0,0.9.r7 length=13,1.0.r5 root=15,0.1.r4 scaledLength=28,1.0.r4 clampedLength=28,1.1.r6
+local 0029741C squaredLength=0,0.5.s2 edgeY=12,0.2.s3 edgeX=36,0.6.s4 squaredMin=36,0.5.s5 overLength=36,0.10.s3 range=36,0.12.s1 edgeY=b,0.1.s0 edgeX=b,0.2.s1 squaredMin=29,0.2.s1 wholeRange=36,0.8.s5 scaledX=36,0.16.s2 divisor=55,0.0.s0
+local 00297690 num=0,0.2.r9 newNum=20,1.1.r0 entry=4b,0.6.r1 latestIndex=46,0.0.r3
+local 00297828 num=0,0.2.r9 newNum=20,1.1.r0 entry=4b,0.6.r2 latestIndex=46,0.0.r3
+local 002979B0 num=0,0.2.r9 newNum=20,1.1.r0 entry=4b,0.7.r2 latestIndex=46,0.0.r3
+local 00297B40 num=0,0.2.r9 newNum=20,1.1.r0 entry=4b,0.7.r2 latestIndex=46,0.0.r3
+local 002DA4FC isPadRead=0,0.6.r0 isTouchPanelRead=10,0.3.r0 newFlags=39,1.1.r0
+local 001F3C58 old=b30 angleX=0,0.34.s0 angleY=0,0.68.s0 angleZ=0,0.102.s0
+local 001F3F30 paramResult=0,0.2.r0 coefficientResult=e,0.23.r0 coefficient=30,0.3.D0 scale=30,0.9.s2
+local 001F407C rotation2=b48 rotation=b5c rotated=b80 length=0,0.6.s1 distance=0,0.7.s0 closeness=1b,0.2.s2 weight=26,0.4.s3 inverseLength=26,0.5.s2 downX=26,0.15.s16 downY=26,0.21.s17 downZ=26,0.27.s18 targetX=26,0.30.s4 targetY=26,0.31.s1 targetZ=26,0.34.s2 axisX=26,0.23.s18 axisY=68,0.16.s1 axisZ=68,0.15.s2 inverseAxisLength=8a,0.5.s4 axisX=68,0.14.s8 highest=1f,0.0.s3 lowest=17,0.0.s3 squaredTargetLength=26,0.39.s3 inverseTargetLength=53,0.1.s3 newDownX=5b,0.0.s3 newDownY=68,0.2.s6 newDownZ=68,0.1.s5 newDown=b38 rotatedZ=b68 differenceX=cb,0.91.s2 differenceZ=cb,0.93.s1 differenceY=cb,0.94.s0
+local 001F4EFC lengthX=6,0.86.s21 lengthY=6,0.100.s9 lengthZ=6,0.115.s2
+local 001F54C0 range=in.0.s0 lengthChange=0,0.1.s2 length=10,0.4.s1 directionX=17,1.0.s6 directionY=17,1.1.s4 rangeStep=in.0.s5 rangeMax=51,1.0.s3 newRange=6a,0.2.s7 ratio=77,0.0.s0 normalizedX=77,0.1.s3 normalizedY=77,0.2.s0 squaredLength=77,0.4.s4
+local 002DB000 position=b18 newHold=6d,1.0.r2
+local 0039A6DC casted=f,0.1000.r0
+local 001F5C14 result=0,0.16.r0
+local 001F5CA8 result=0,0.11.r0
+local 001F5CF4 result=0,0.7.r0
+local 001F5F04 result=0,0.6.r0
+local 001F7580 startTickLow=f,0.0.r0 startTickHigh=f,0.0.r1 endTickLow=f,0.6.r0 endTickHigh=f,0.6.r1
+local 001F7718 nibbles=b58 input=0,0.0.k-52 output=0,0.1.k-48 header=b,0.3.r0 frame=b,0.4.r7 coefPair=b,0.9.r0 byte=b,0.10.r1 out=29,0.0.r1 pair=19,0.0.r3 coef1=b,0.11.r8 coef2=b,0.12.r5 restNum=0,0.5.r9 nibble=b,0.13.r0 frameNum=21,0.1.r10 nibble2=29,0.1.r0 loopNum=29,0.2.r3 sample=2d,0.8.r4
+local 001F7F18 counter=9,0.6.r0
+local 001F8088 isFailed=9,0.1.r2
+local 0023B700 sum=0,0.4.r5 radius=e,1.2.r12 latest=15,0.0.s2 lowest=18,0.0.r7 highest=18,0.1.r8 index=18,0.8.r12 lastIndex=18,0.9.r9 older=22,0.0.r4 average=2f,0.21.s3
+local 002975C0 newTrigger=12,0.0.r3
+local 001F2B44 region=b8
+local 002051AC parentPosition=b1c pathString=0,0.3.r8 result=0,0.12.r0
+local 00205230 character=c,0.1.r3 isSlash=f,1.0.r2 end=28,0.0.r1 nameEnd=18,0.0.r1 nextName=18,0.2.r1
+local 00374570 totalSize=b18 freeSize=b10
+local 003746EC totalSize=b18 freeSize=b10
+local 001F0AC4 messageHeader=0,0.0.r0
+local 001F00B8 result=0,0.9.r0
+local 001F4E64 readNum=b18 firstStatus=b14

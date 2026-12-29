@@ -1,0 +1,723 @@
+class C_003D21D4 Rope
+class 003BF20C RopeNrvStandBy
+class 003BF21C RopeNrvStart
+class 003BF22C RopeNrvWalk
+class 003BF23C RopeNrvWait
+class 003BF24C RopeNrvJump
+class 003BF25C RopeNrvFall
+class 003C11E8 SnowCoverNrvWait
+class 003C11F8 SnowCoverNrvThaw
+class 003C1208 SnowCoverNrvBreak
+class C_003C95C4 SnowCoverGrass
+class 003C1228 SnowCoverGrassNrvWait
+class 003C1238 SnowCoverGrassNrvThaw
+class 003C1248 SnowCoverGrassNrvBreak
+class C_003D239C Grass
+class 003BDE64 GrassNrvWait
+class 003BDE74 GrassNrvReaction
+class 003BDE84 GrassNrvFireReaction
+class C_003D3278 BombHei
+class C_003BA670 BombHeiNrvFall
+class C_003BA680 BombHeiNrvLand
+class 003B9080 StartEventBattleShipNrvStandBy
+class 003B9090 StartEventBattleShipNrvDemo
+class 003B90A0 StartEventBattleShipNrvWipeClose
+class 003B90B0 StartEventBattleShipNrvEnd
+class C_003CB524 TelescopeTarget
+class 003BF790 TelescopeTargetNrvWait
+class 003BF7A0 TelescopeTargetNrvEnd
+class C_003D58D4 WalkerStateWanderNrvWait
+class C_003D58E4 WalkerStateWanderNrvWalk
+class C_003C9804 PlayerTrampleCombo
+class C_003C98AC WindowInterval
+class 003AE15C WindowIntervalNrvAppear
+class 003AE16C WindowIntervalNrvWait
+class 003AE17C WindowIntervalNrvEnd
+class C_003C98FC WobbleMapParts
+class 003BFDA8 WobbleMapPartsNrvWait
+class C_003CB954 CollapseMapParts
+class C_003CEBB0 BlockDragon
+class C_003C9A2C BlockDragonBody
+class 003C056C BlockDragonBodyNrvBefore
+class 003C057C BlockDragonBodyNrvAfter
+class 003C058C BlockDragonBodyNrvDown
+class C_003C9AD0 BlockDragonHead
+class 003C05BC BlockDragonHeadNrvWait
+class 003C05CC BlockDragonHeadNrvDamage
+class 003C05DC BlockDragonHeadNrvDown
+class C_003C9B78 BlockDragonTail
+class 003C0654 BlockDragonTailNrvWait
+class 003C0664 BlockDragonTailNrvDamage
+class 003C0674 BlockDragonTailNrvDown
+class C_003C9C1C BoomerangFlower
+class 003B6C38 BoomerangFlowerNrvWait
+class 003B6C48 BoomerangFlowerNrvAppearOnSpot
+class 003B6C58 BoomerangFlowerNrvPopUpAbove
+class 003B6C68 BoomerangFlowerNrvPopUpFront
+class 003B6C78 BoomerangFlowerNrvTakeOut
+class 003B6C88 BoomerangFlowerNrvOnGround
+class C_003C9D0C BunbunStateBattleVs2
+class 003C0338 BunbunStateBattleVs2NrvWait
+class 003C0348 BunbunStateBattleVs2NrvSpinAttack
+class 003C0358 BunbunStateBattleVs2NrvTired
+class 003C0368 BunbunStateBattleVs2NrvRecoverSign
+class 003C0378 BunbunStateBattleVs2NrvRecover
+class 003C0388 BunbunStateBattleVs2NrvPressDown
+class 003C0398 BunbunStateBattleVs2NrvFireBallDown
+class 003C03A8 BunbunStateBattleVs2NrvTailDown
+class 003C03C8 BunbunStateBattleVs2NrvDie
+class 003C03D8 BunbunStateBattleVs2NrvDiePressDown
+class C_003C9D48 ButtonItemStock
+class 003B2158 ButtonItemStockNrvNoItem
+class 003B2168 ButtonItemStockNrvGetWait
+class 003B2178 ButtonItemStockNrvGet
+class 003B2188 ButtonItemStockNrvWait
+class 003B2198 ButtonItemStockNrvUse
+class 003B21A8 ButtonItemStockNrvConfirm
+class 003B21B8 ButtonItemStockNrvInvalid
+class 003B21C8 ButtonItemStockNrvOff
+class 003ADF14 ItemStockDirectorNrvWait
+class 003ADF64 ItemStockDirectorNrvIntroduceWait
+class 003ADF74 ItemStockDirectorNrvIntroduce
+class C_003ADF84 ItemStockDirectorNrvConfirm
+class C_003ADF94 ItemStockDirectorNrvStartWarp
+class C_003C9D98 al::AnimCamera
+class C_003C9DE8 CandlestandFire
+class 003BD390 CandlestandFireNrvWait
+class C_003C9E80 ChangeCoverArea
+class C_003C9E98 GameCountUpCoin
+class C_003C9EF4 GameCountUpTime
+class C_003C9F50 CourseSelectMap
+class 003B7DB8 CourseSelectMapNrvAppear
+class C_003C9FA0 CourseSelectObj
+class C_003CA06C DemoSwitch
+class 003B8BD4 DemoSwitchNrvWait
+class 003B8BE4 DemoSwitchNrvOnDelay
+class 003B8BF4 DemoSwitchNrvOn
+class 003B8C04 DemoSwitchNrvOffDelay
+class 003B8C14 DemoSwitchNrvOff
+class C_003CA12C EffectObjReEmit
+class C_003CA1C4 EffectObjSensor
+class 003BD97C EffectObjSensorNrvWait
+class 003BD98C EffectObjSensorNrvEmit
+class C_003CA25C EffectObjStream
+class 003BD9AC EffectObjStreamNrvWait
+class C_003CA2F4 EffectObjSwitch
+class 003BD9C4 EffectObjSwitchNrvOff
+class 003BD9D4 EffectObjSwitchNrvOn
+class C_003CA38C FloaterMapParts
+class C_003CA424 FrameOutChecker
+class S_001C0084 al::ViewFrustum
+class 003BDB0C FrameOutCheckerNrvStart
+class 003BDB1C FrameOutCheckerNrvCheck
+class 003BDB2C FrameOutCheckerNrvEnd
+class 003B789C StageSceneStateGameOverNrvStandBy
+class 003B78AC StageSceneStateGameOverNrvWait
+class 003B78BC StageSceneStateGameOverNrvDemo
+class 003B78CC StageSceneStateGameOverNrvMenu
+class 003B78DC StageSceneStateGameOverNrvContinue
+class 003B78EC StageSceneStateGameOverNrvEnd
+class C_003CA508 GeneratorBoxHop
+class 003BDC74 GeneratorBoxHopNrvWait
+class 003BDC84 GeneratorBoxHopNrvReaction
+class 003BDC94 GeneratorBoxHopNrvTimeUp
+class 003BDCA4 GeneratorBoxHopNrvEmpty
+class 003BDCB4 GeneratorBoxHopNrvRecover
+class C_003CEE68 GeneratorBoxHopChild
+class 003BDCE0 GeneratorBoxHopChildNrvAppear
+class 003BDCF0 GeneratorBoxHopChildNrvDisappear
+class 003BDD00 GeneratorBoxHopChildNrvWait
+class C_003CA5A0 GororiGenerator
+class 003BB1EC GororiGeneratorNrvStandBy
+class 003BB1FC GororiGeneratorNrvStop
+class 003BB20C GororiGeneratorNrvReload
+class 003BB21C GororiGeneratorNrvWait
+class 003BB22C GororiGeneratorNrvLoad
+class 003BB23C GororiGeneratorNrvSearch
+class 003BDAC0 FloaterMapPartsNrvWait
+class 003BDAD4 FloaterMapPartsNrvAdvance
+class 003BDAE8 FloaterMapPartsNrvBack
+class 003BD8A4 CollapseMapPartsNrvBreak
+class 003B7DC8 CourseSelectMapNrvWait
+class 003BA690 BombHeiNrvWander
+class 003BA6A0 BombHeiNrvFindPlayer
+class 003BA6B0 BombHeiNrvChase
+class 003A2AB0 al::BgmDirectorNrvPlay
+class 003A2AC0 al::BgmDirectorNrvPause
+class C_003D8398 nw::gfx::WorldMatrixUpdater
+class C_003D7FF8 nw::gfx::AnimBinding
+parent WalkerStateWanderNrvWait al::Nerve
+parent WalkerStateWanderNrvWalk al::Nerve
+same S_0015406C SeesawMapParts
+same S_00154D54 WalkerWanderArea
+same S_00331788 al::ActionAnimCtrl
+same S_00331788_10_0 al::ActionAnimInfo
+same S_00331788_10 al::ActionAnimInfo
+same S_001DB338 al::LiveActor
+same S_00216E34 al::AnimResourceTable
+same S_00216E34_ al::AnimResource
+same S_002624E4 C_003D62A0
+same S_002624FC C_003D62A0
+same S_00192C20 BlockDragon
+same S_00192AC4 BlockDragon
+same S_0021353C BunbunStateBattleVs2
+same S_C_003C9D0C_24 BunbunBattleParam
+same S_00158550 al::LiveActorGroup
+same S_0015890C ButtonItemStock
+same S_001589EC_C ButtonItemStock
+same S_0015890C_ ItemStockDirector
+same S_001589EC ItemStockDirector
+same S_00159050 al::AnimCamera
+same S_002B12C4 nw::gfx::Camera
+same S_00159050_3C al::CameraParamVision
+same S_0015A2B8 CourseSelectMap
+same S_0015B460 GameDataCommon
+same S_00327C9C GameDataCommon
+same S_00327C9C_8 CourseRecordTable
+same S_00329710 CourseList
+same S_0015B4FC FloaterMapParts
+same S_0021347C FloaterMapParts
+same S_003302C0 al::ViewFrustum
+same S_00330344 al::ViewFrustum
+same S_003303C0 al::ViewFrustum
+same S_001BD3F4 al::BgmPlayerBase
+same S_00266B84 al::BgmPlayerBase
+same S_003273CC GameOverMenu
+same S_001C8100 al::IUseStageSwitch
+same S_001EB7B4 al::RailSection
+same S_0032FB68 al::RailSection
+same S_0032C914 al::NerveKeeper
+same S_003286D0 WalkerWanderArea
+same S_00271DC4 nw::gfx::AnimBinding
+enum MapObj/GrassItemType s32 { cGrassItemType_None = 0, cGrassItemType_Coin = 1, cGrassItemType_OneUp = 2 }
+enum Item/StockItem s32 { cStockItem_None = 0, cStockItem_KinokoSuper = 1, cStockItem_FireFlower = 2, cStockItem_SuperLeaf = 3, cStockItem_SuperStar = 4, cStockItem_BoomerangFlower = 5, cStockItem_PatapataWing = 6 }
+struct StartEventBattleShipInfo 24
+file C_003D21D4 MapObj/Rope
+file C_003C9494 MapObj/SeesawMapParts
+file F_0015406C MapObj/SeesawMapPartsWait
+file C_003C952C MapObj/SnowCover
+file C_003C95C4 MapObj/SnowCoverGrass
+file C_003D239C MapObj/Grass
+file C_003C965C Demo/StartEventBattleShip
+file F_001546C4 Layout/CounterHolderEndHide
+file F_00154760 Layout/CounterHolderForceShow
+file C_003C9708 Layout/CounterHolder
+file C_003C971C Enemy/SwingSpikeHead
+file C_003CB524 MapObj/TelescopeTarget
+file C_003C9804 Player/PlayerTrampleCombo
+file TrickHintPanel MapObj/TrickHintPanel
+file C_003C98AC Layout/WindowInterval
+file C_003C98FC MapObj/WobbleMapParts
+file F_001556AC MapObj/WobbleMapPartsWait
+file F_001559BC Library/LiveActor/ActorPlayingAnimName
+file C_003CB954 MapObj/CollapseMapParts
+file F_00155C94 MapObj/BeatBlockHolderSwitch
+file F_001560CC MapObj/BeatBlockHolderAppear
+file C_003C9A2C Enemy/BlockDragonBody
+file F_00156DF4 Enemy/BlockDragonBodyDown
+file C_003C9AD0 Enemy/BlockDragonHead
+file F_001572B4 Enemy/BlockDragonHeadDown
+file C_003C9B78 Enemy/BlockDragonTail
+file F_0015778C Enemy/BlockDragonTailDown
+file C_003C9C1C Item/BoomerangFlower
+file F_00157C48 Boss/PunpunBoomerangKill
+file C_003C9CE4 Enemy/BrosStateAppear
+file C_003C9D0C Boss/BunbunStateBattleVs2
+file C_003C9D48 Layout/ButtonItemStock
+file F_0015890C Item/ItemStockDirectorInvalidateInput
+file F_00158960 Item/ItemStockDirectorDraw
+file C_003C9D98 Library/Camera/AnimCamera
+file F_00159050 Library/Camera/AnimCameraInit
+file F_00159CB4 Library/Camera/CameraWaverUpdate
+file C_003C9DE8 MapObj/CandlestandFire
+file C_003C9E80 Area/ChangeCoverArea
+file C_003C9E98 Layout/GameCountUpCoin
+file C_003C9EF4 Layout/GameCountUpTime
+file C_003C9F50 Layout/CourseSelectMap
+file C_003C9FA0 MapObj/CourseSelectObj
+file C_003CA038 Demo/DemoCamera
+file C_003CA06C Demo/DemoSwitch
+file C_003CA12C MapObj/EffectObjReEmit
+file C_003CA1C4 MapObj/EffectObjSensor
+file C_003CA25C MapObj/EffectObjStream
+file C_003CA2F4 MapObj/EffectObjSwitch
+file F_0015B460 Save/GameDataCommonFlag
+file C_003CA38C MapObj/FloaterMapParts
+file C_003CA424 MapObj/FrameOutChecker
+file C_003CA4F4 Library/Audio/BgmPlayer
+file F_0015C9CC Sound/BgmResume
+file C_003D0A94 Scene/StageSceneStateGameOver
+file C_003CA508 MapObj/GeneratorBoxHop
+file C_003CA5A0 Enemy/GororiGenerator
+note Rope A rope between two points that the player walks along or slides down.
+note StartEventBattleShip The short scenes on and around the airships: a demo between two wipes, chosen by the object's name.
+note TelescopeTarget Turns stage switch B on once the telescope has been pointed at it long enough.
+note PlayerTrampleCombo How many enemies the player has trampled without landing; from the fifth on, each gives a life.
+note WindowInterval Suggests a break to the player.
+note WobbleMapParts Ground that tilts to where the player stands on it.
+note CollapseMapParts Ground that falls some time after the player has stepped on it, and breaks.
+note BlockDragonBody One of the pieces between a block dragon's head and its tail; it breaks when it is hit from below or by a tail.
+note BunbunStateBattleVs2 One round of the second fight against a Bunbun, whose shell leaves a track behind.
+note ButtonItemStock The button on the bottom screen that holds the item in stock and takes it out.
+note al::AnimCamera A camera that plays a camera animation of a model's archive, relative to a matrix.
+note CourseSelectMap The world's map on the bottom screen, with a button for each course.
+note DemoCamera The camera of a demo: one camera animation for each of its cuts.
+note DemoSwitch Turns stage switch A on or off at a cut of a demo, at once or after the number of frames in an argument.
+note EffectObjReEmit An effect in the stage that starts anew each time it comes back into view.
+note EffectObjSensor An effect that is emitted when an enemy's attack touches it, at most once a second.
+note EffectObjSwitch An effect that starts when stage switch A is turned on.
+note FloaterMapParts Ground that moves along its key poses while the player stands on it and goes back when they are gone.
+note FrameOutChecker Kills the player who has been outside of the picture's chosen edges for 30 frames.
+note StageSceneStateGameOver The scene after the last life is lost: a demo with the player's puppet and the question whether to go on.
+note GeneratorBoxHop A box that sends out one of its small boxes to its place each time it is hit; they all vanish when the time is up.
+note GororiGenerator Lets out rolling rocks, straight ahead, from above or (the searching kind) toward the player.
+note 001CB6BC The other actor is clipped, moved and animated along with this one, but appears and dies on its own.
+field Rope 60 sead::Vector3f mRopeDir
+field Rope 6C sead::Vector3f mEndPos
+field Rope 78 sead::Vector3f mEndJointTrans
+field Rope 84 sead::Vector3f mCenterJointTrans
+field Rope 90 sead::Vector3f mSensorPos
+field Rope 9C sead::Vector3f mCenterPos
+field Rope A8 f32 mStartMargin
+field Rope AC f32 mEndMargin
+field Rope B0 sead::Matrix34f mShadowMtx
+field Rope E0 sead::Vector3f mBindOffset
+field Rope EC s32 mSwayFrame
+field Rope F0 sead::Vector3f mSwayVelocity
+field Rope FC sead::Vector3f mSwayOffset
+field Rope 108 f32 mSwayRate
+field Rope 10C f32 mSwayVelocityMax
+field Rope 110 al::HitSensor* mPlayerSensor
+field Rope 114 PlayerBindPuppet* mPuppet
+field Rope 118 sead::Quatf mPuppetQuat
+field Rope 128 sead::Vector3f mPuppetTrans
+field Rope 134 f32 mSlideSpeed
+field Rope 138 bool mIsFaceEnd
+field Rope 139 bool mIsStop
+field SeesawMapParts 60 sead::Quatf mInitQuat
+field SeesawMapParts 70 sead::Vector3f mSideDir
+field SeesawMapParts 7C sead::Vector3f mFrontDir
+field SeesawMapParts 88 f32 mAngleDegree
+field SeesawMapParts 8C f32 mAngleVelocity
+field SeesawMapParts 90 f32 mAngleMax
+field SeesawMapParts 94 s32 mRideSide
+field SeesawMapParts 98 s32 mRidePower
+field Grass 60 GrassItemType mItemType
+field Grass 64 s32 mAppearedItemNum
+field Grass 68 s32 mItemNum
+field Grass 6C bool mIsTouched
+field Grass 6D bool mIsUsePot
+field Grass 74 SnowCoverGrass* mSnowCover
+field Grass 78 sead::Quatf mInitQuat
+field StartEventBattleShip 60 DemoSceneObjHolder* mDemoObjHolder
+field StartEventBattleShip 64 al::WipeSimple* mWipeUpper
+field StartEventBattleShip 68 al::WipeSimple* mWipeLower
+field StartEventBattleShip 6C SoundListenerChanger* mSoundListenerChanger
+field StartEventBattleShip 70 s32 mBgmType
+field StartEventBattleShip 74 s32 mStageSeType
+field StartEventBattleShip 78 const char* mSoundListenerName
+field StartEventBattleShip 7D bool mIsUseFog
+field CounterHolder 1C CameraMenu* mCameraMenu
+field WalkerWanderArea 10 sead::Vector3f mTarget
+field WalkerStateWanderParam 0 s32 mWaitTime
+field WalkerStateWanderParam 40 sead::SafeString mWaitActionName
+field PlayerTrampleCombo 4 s32 mCount
+field PlayerTrampleCombo 8 PlayerSound* mSound
+field TrickHintPanel 60 al::CameraTicket* mCamera
+field TrickHintPanel 64 bool mIsStarted
+field WindowInterval 30 al::SimpleLayoutAppearWaitEnd* mGuideAButton
+field WindowInterval 34 al::WipeSimple* mWipeDark
+field WobbleMapParts 60 sead::Quatf mInitQuat
+field WobbleMapParts 70 sead::Vector3f mInitUpDir
+field WobbleMapParts 7C sead::Quatf mTiltQuat
+field WobbleMapParts 8C sead::Vector3f mAngleVelocity
+field WobbleMapParts 98 sead::Vector3f mTargetUpDir
+field WobbleMapParts B0 f32 mAngleMax
+field WobbleMapParts B4 bool mIsAtLimit
+field CollapseMapParts 60 sead::Vector3f mInitTrans
+field CollapseMapParts 6C s32 mFallTime
+field CollapseMapParts 70 s32 mFallDelay
+field CollapseMapParts 74 s32 mFallSignTime
+field CollapseMapParts 7C bool mIsExistFallSign
+field CollapseMapParts 7D bool mIsExistBreak
+field CollapseMapParts 7E bool mIsBreakable
+field CollapseMapParts 7F bool mIsFallByTouch
+field CollapseMapParts 80 sead::Vector3f mClippingCenter
+field BlockDragon 64 al::LiveActorGroup* mBodyParts
+field BlockDragon 68 BlockDragonHead* mHead
+field BlockDragon 6C BlockDragonTail* mTail
+field BlockDragonBody 60 BlockDragon* mBlockDragon
+field BlockDragonBody 64 al::BreakModel* mBreakModel
+field BlockDragonBody 68 s32 mFireBallHitInterval
+field BlockDragonHead 60 BlockDragon* mBlockDragon
+field BlockDragonHead 64 s32 mFireBallHitInterval
+field BlockDragonTail 60 BlockDragon* mBlockDragon
+field BlockDragonTail 64 s32 mFireBallHitInterval
+field BoomerangFlower 64 ItemMoveParam* mMoveParam
+field BoomerangFlower 68 al::NerveStateBase* mScaleState
+field BunbunStateBattleVs2 14 s32 mLife
+field BunbunStateBattleVs2 18 s32 mFireBallDamageCount
+field BunbunStateBattleVs2 1C BunbunStateSpinAttack* mStateSpinAttack
+field BunbunStateBattleVs2 20 BunbunStateKouraAttack* mStateKouraAttack
+field BunbunStateBattleVs2 24 BunbunBattleParam* mParam
+field BunbunStateBattleVs2 28 bool mIsSecondRound
+field BunbunStateBattleVs2 2C al::JointLookAtController* mJointLookAtController
+field BunbunStateBattleVs2 30 al::LiveActorGroup* mShellTracks
+field Grass 70 FlowerPot* mFlowerPot
+field ButtonItemStock 30 ButtonGroup* mButtonGroup
+field ButtonItemStock 34 al::LiveActor** mItemModels
+field ButtonItemStock 38 al::LiveActor* mCurrentItemModel
+field ButtonItemStock 3C bool mIsValidInput
+field ButtonItemStock 3D bool mIsInvalidPatapataWing
+field ItemStockDirector C ButtonItemStock* mButton
+field ItemStockDirector 10 CoinCharger* mCoinCharger
+field ItemStockDirector 20 WindowConfirm* mConfirmWindow
+field ItemStockDirector 24 al::WipeSimple* mWipeUpper
+field ItemStockDirector 28 al::WipeSimple* mWipeLower
+field ItemStockDirector 2C PlayerPuppet* mPuppet
+field al::AnimCamera 4C al::Resource* mResource
+field al::AnimCamera 50 nw::gfx::Camera* mGfxCamera
+field al::AnimCamera 58 const sead::Matrix34f* mBaseMtx
+field CourseSelectMap 30 f32 mPointTransX[8]
+field CourseSelectMap 50 ButtonGroup* mButtonGroup
+field CourseSelectMap 5C bool mIsActive
+field CourseSelectMap 5D bool mIsCourseReachable[8]
+field DemoCamera 3C al::CameraTicket** mCutCameras
+field DemoCamera 40 s32 mCutNum
+field DemoCamera 44 sead::Matrix34f mCameraMtx
+field DemoSceneObj 4 const char** mActionNames
+field DemoSceneObj 8 s32 mActionNum
+field DemoSwitch 9C s32 mDelay
+field DemoSwitch A0 s32 mDelay0
+field DemoSwitch A4 s32 mDelay1
+field DemoSwitch B0 s32 mStateAfterDemo
+field EffectObjReEmit 60 sead::Matrix34f mBaseMtx
+field EffectObjSensor 60 sead::Matrix34f mBaseMtx
+field EffectObjStream 60 sead::Matrix34f mEffectMtx
+field EffectObjSwitch 60 sead::Matrix34f mBaseMtx
+field EffectObjSwitch 90 sead::Vector3f mClippingCenter
+field FloaterMapParts 60 al::KeyPoseKeeper* mKeyPoseKeeper
+field FloaterMapParts 64 f32 mMoveDistance
+field FloaterMapParts 68 f32 mCoord
+field FloaterMapParts 6C f32 mSpeed
+field FloaterMapParts 70 f32 mAdvanceSpeedMax
+field FloaterMapParts 74 f32 mAdvanceAccel
+field FloaterMapParts 78 f32 mBackSpeedMax
+field FloaterMapParts 7C f32 mBackAccel
+field FloaterMapParts 80 bool mIsAlwaysInvalidClipping
+field FloaterMapParts 84 s32 mRideTimer
+field FloaterMapParts 88 s32 mBackDelay
+field FloaterMapParts 8C s32 mTimeSinceRide
+field al::ViewFrustum 0 sead::Vector3f mSideDir
+field al::ViewFrustum C sead::Vector3f mUpDir
+field al::ViewFrustum 18 sead::Vector3f mFrontDir
+field al::ViewFrustum 24 sead::Vector3f mPosition
+field al::ViewFrustum 30 f32 mTanX
+field al::ViewFrustum 34 f32 mSecantX
+field al::ViewFrustum 38 f32 mTanY
+field al::ViewFrustum 3C f32 mSecantY
+field al::ViewFrustum 54 f32 mNear
+field al::ViewFrustum 58 f32 mFar
+field FrameOutChecker 60 al::ViewFrustum* mFrustum
+field FrameOutChecker 64 s32 mFrameOutCount
+field FrameOutChecker 68 bool mIsCheckLeft
+field FrameOutChecker 69 bool mIsCheckRight
+field FrameOutChecker 6A bool mIsCheckBottom
+field al::BgmPlayerBase 4 bool mIsPaused
+field al::BgmPlayerBase 8 al::BgmLinePlayer* mLinePlayer
+field al::BgmPlayerBase C f32 mVolumeRate
+field StageSceneStateGameOver 14 al::SimpleLayoutAppearWaitEnd* mHeader
+field StageSceneStateGameOver 18 al::SimpleLayoutAppearWaitEnd* mBottomPicture
+field StageSceneStateGameOver 1C GameOverMenu* mMenu
+field StageSceneStateGameOver 20 DemoSceneObjHolder* mDemoObjHolder
+field StageSceneStateGameOver 24 bool mIsStarted
+field GeneratorBoxHop 60 al::LiveActorGroup* mChildGroup
+field GeneratorBoxHop 64 s32 mChildNum
+field GeneratorBoxHop 68 s32 mAppearNum
+field GeneratorBoxHop 6C s32 mLimitTime
+field GeneratorBoxHop 70 s32 mTimer
+field GeneratorBoxHop 78 sead::Vector3f mClippingCenter
+field GeneratorBoxHopChild 60 sead::Vector3f mInitTrans
+field GororiGenerator 60 GororiHolder* mGororiHolder
+field GororiGenerator 64 Gorori* mGorori
+field GororiGenerator 68 s32 mInterval
+field GororiGenerator 6C s32 mSearchTime
+field GororiGenerator 70 f32 mGororiSpeed
+field GororiGenerator 74 f32 mGororiRadius
+field GororiGenerator 80 bool mIsRequestStart
+field GororiGenerator 81 bool mIsRequestStop
+field GororiGenerator 82 bool mIsAlwaysInvalidClipping
+field CourseSelectMap 54 s32 mDecidedIndex
+field GororiGenerator 5D s8 mType
+field C_003D0758 4 s32 mWorldIndex
+field al::BgmLinePlayer 18 f32 mVolumeRate
+field al::BgmDirector C bool mIsPaused
+field al::StageSe 48 s32 mType
+field StartEventBattleShipInfo 0 const char* mObjectName
+field StartEventBattleShipInfo 4 const char* mDemoStageName
+field StartEventBattleShipInfo 8 const char* mActorName
+field StartEventBattleShipInfo C s32 mIsUseWipeUpper
+field StartEventBattleShipInfo 10 s32 mBgmType
+field StartEventBattleShipInfo 14 s32 mStageSeType
+field StartEventBattleShipInfo 18 const char* mSoundListenerName
+field StartEventBattleShipInfo 20 s32 mIsUseFog
+field WalkerStateParam 0 f32 mGravity
+field WalkerStateParam 4 f32 mAirFriction
+field WalkerStateParam 8 f32 mGroundFriction
+field WalkerStateWanderParam 4 s32 mWalkTime
+field WalkerStateWanderParam 8 f32 mWalkAccel
+field WalkerStateWanderParam C f32 mTurnSpeedDegree
+field WalkerStateWanderParam 10 f32 mNearTargetDistance
+field WalkerStateWanderParam 14 sead::FixedSafeString<32> mWalkActionName
+field al::AnimCamera 54 nw::gfx::WorldMatrixUpdater* mWorldMatrixUpdater
+slot PlayerTrampleCombo 00 void countUp(const sead::Vector3f& position)
+slot PlayerTrampleCombo 04 void reset()
+slot BlockDragonBody 60 void startDown()
+slot BlockDragonBody 64 bool isDown()
+slot BlockDragonBody 68 bool isBroken()
+slot BlockDragonHead 60 void startDown()
+slot BlockDragonHead 64 bool isDown()
+slot BlockDragonHead 68 bool isBroken()
+slot BlockDragonHead 6C void startDamage()
+slot BlockDragonTail 60 void startDown()
+slot BlockDragonTail 64 bool isDown()
+slot BlockDragonTail 68 bool isBroken()
+slot DemoSceneObj 00 void setBaseMtx(const sead::Matrix34f* mtx)
+slot DemoSceneObj 04 void end()
+slot DemoSceneObj 0C void init(const al::ActorInitInfo& info, const al::ActorInitInfo& parentInfo)
+slot al::BgmPlayerBase 08 void update()
+slot PlayerBindPuppet 34 void validateAttack()
+func 002D86DC void Rope::exeWait()
+func 00223F2C bool Rope::tryJump()
+func 00224210 bool Rope::movePuppet()
+func 002244F8 void Rope::endBind(const sead::Vector3f& moveDir, const sead::Vector3f& jumpDir, bool isAtEdge)
+func 002D8978 void Rope::initRopeBase(const al::ActorInitInfo& info)
+func 002D8B68 void Rope::updateSway()
+func 002D8DFC void Rope::updatePuppetQuat(f32 input)
+func 002D9244 void Rope::startBind(al::HitSensor* playerSensor, al::HitSensor* self)
+func 0036D99C f32 Rope::calcFrontRate()
+func 001CD874 void al::setShadowBaseMtxPtr(al::LiveActor* actor, const sead::Matrix34f* mtx, s32 index)
+func 0027F360 void al::setSyncRailToEnd(al::LiveActor* actor)
+func 00260E60 bool al::moveRail(al::LiveActor* actor, f32 speed)
+func 00154330 bool SnowCoverGrass::startThaw()
+func 00154378 bool SnowCoverGrass::startBreak()
+func 002F74D4 void Grass::exeFireReaction()
+func 001D7AC0 void al::validateFog()
+func 001DD474 void al::invalidateFog()
+func 002CFCD0 bool rp::tryStartDemoWithPuppet(DemoSceneObjHolder* demoObjHolder)
+func 002136F4 bool DemoSceneObjHolder::isExistPlayer()
+func 001546C4 void rp::endHideCounterCoin()
+func 00154760 bool rp::forceShowCounterCoin()
+func 00154794 void CounterHolder::killCounterCoin()
+func 0018C6D8 void CounterCoinController::forceShow()
+func 00154D54 void WalkerWanderArea::updateTarget(const al::LiveActor* actor)
+func 0015510C PlayerTrampleCombo::PlayerTrampleCombo(PlayerSound* sound)
+func 001552F4 WindowInterval::WindowInterval(const al::LayoutInitInfo& info)
+func 001556AC void WobbleMapParts::exeWait()
+func 001559BC const char* al::getPlayingAnimName(const al::LiveActor* actor)
+func 00169E1C void CollapseMapParts::exeBreak()
+func 00155A20 f32 al::getActionFrameMax(const al::LiveActor* actor, const char* actionName)
+func 00155A44 f32 al::getAnimFrameMax(const al::LiveActor* actor, const char* animName, ActionAnimType animType)
+func 00331788 f32 al::ActionAnimCtrl::getActionFrameMax(const char* actionName)
+func 002624D4 f32 al::getSklAnimFrameMax(const al::LiveActor* actor, const char* animName)
+func 00262494 f32 al::getMclAnimFrameMax(const al::LiveActor* actor, const char* animName)
+func 001DB338 f32 al::getMtpAnimFrameMax(const al::LiveActor* actor, const char* animName)
+func 001DB348 f32 al::getMtsAnimFrameMax(const al::LiveActor* actor, const char* animName)
+func 00262454 f32 al::getMatAnimFrameMax(const al::LiveActor* actor, const char* animName)
+func 001DB544 f32 al::getVisAnimFrameMax(const al::LiveActor* actor, const char* animName)
+func 002624A4 f32 al::AnimPlayerSimple::getAnimFrameMax(const char* animName)
+func 002624BC bool al::AnimPlayerSimple::isAnimExist(const char* animName)
+func 00262464 f32 al::AnimPlayerMat::getAnimFrameMax(const char* animName)
+func 0026247C bool al::AnimPlayerMat::isAnimExist(const char* animName)
+func 00216E34 al::AnimResource* al::AnimResourceTable::tryFind(const char* name)
+func 0024E5D8 al::AnimResource* al::AnimResourceTable::find(const char* name)
+func 002624E4 f32 C_003D62A0::getAnimFrameMax(const char* animName)
+func 002624FC bool C_003D62A0::isAnimExist(const char* animName)
+func 00156DF4 void BlockDragonBody::exeDown()
+func 001572B4 void BlockDragonHead::exeDown()
+func 0015778C void BlockDragonTail::exeDown()
+func 00157694 void BlockDragonTail::startDamage()
+func 00192C00 void BlockDragon::startDown()
+func 00192C20 void BlockDragon::startDamage()
+func 00192AC4 bool BlockDragon::isAllBodyBroken()
+func 002620A0 bool BlockDragon::isDown()
+func 00261FF4 void BlockDragon::appearCoin(al::LiveActor* part)
+func 002620BC bool rp::reflectFireBall(al::HitSensor* fireBall, al::HitSensor* self)
+func 002CF72C void rp::changePlayerFigureByBoomerangFlower(al::HitSensor* playerSensor)
+func 002CFA0C bool rp::addItemStockBoomerangFlower(const sead::Vector3f& position)
+func 00157C48 void rp::killBoomerangs(sead::PtrArrayImpl* boomerangs)
+func 0021353C void BunbunStateBattleVs2::exeDown()
+func 00261DDC void BunbunStateBattleVs2::damage(u32 msg)
+func 00158550 BunbunStateBattleVs2::BunbunStateBattleVs2(Bunbun* bunbun, al::LiveActorGroup* shellTracks, sead::Matrix34f* wallHitMtx1, sead::Matrix34f* wallHitMtx2, const char* roundName)
+func 003037A4 void Bunbun::startKouraAttackCamera()
+func 003037E4 void Bunbun::endKouraAttackCamera()
+func 00186274 void WalkerStateWander::exeWalk()
+func 00158A00 ButtonItemStock::ButtonItemStock(const al::LayoutInitInfo& info, const al::ActorInitInfo& actorInfo)
+func 0015897C void ButtonItemStock::startGet(StockItem item)
+func 001589E0 void ButtonItemStock::startGetWait()
+func 00158920 void ButtonItemStock::cancelUse()
+func 00158954 void ButtonItemStock::startUse()
+func 0015890C void ItemStockDirector::invalidateInput()
+func 001589EC void ItemStockDirector::validateInput()
+func 00158960 void ItemStockDirector::drawBottom(const sead::Matrix34f* viewMtx)
+func 0018A894 void ItemStockDirector::init(const al::ActorInitInfo& info, const al::LayoutInitInfo& layoutInfo)
+func 0018AB1C bool rp::tryUseStockItem()
+func 001718CC void rp::startPatapataWingWarp(PlayerPuppet* puppet)
+func 001718F4 void PatapataWingWarper::start(PlayerPuppet* puppet)
+func 002CE84C void rp::hideSpotLight()
+func 002CF3D8 void rp::takeOutItemKinokoSuper(const al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002CF084 void rp::takeOutItemFireFlower(const al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002CFB74 void rp::takeOutItemSuperLeaf(const al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002D0490 void rp::takeOutItemSuperStar(const al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002CFA74 void rp::takeOutItemBoomerangFlower(const al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0022671C FireFlower* ItemDirector::getFireFlower(const al::LiveActor* actor)
+func 00226434 BoomerangFlower* ItemDirector::getBoomerangFlower(const al::LiveActor* actor)
+func 002D18E4 void rp::calcPlayerQuat(sead::Quatf* quat)
+func 00159050 void al::AnimCamera::initAnim(al::Resource* resource, const char* animName, const sead::Matrix34f* baseMtx, f32 stereovisionDistance, f32 stereovisionDepth, f32 nearClipDistance, f32 farClipDistance)
+func 002CD89C al::CameraTicket* rp::initDemoAnimCamera(const char* name, const char* archiveName, const char* animName, const sead::Matrix34f* baseMtx, f32 stereovisionDistance, f32 stereovisionDepth, f32 nearClipDistance, f32 farClipDistance)
+func 00159F80 ChangeCoverArea::ChangeCoverArea(const char* name)
+func 002CE888 void rp::useGameChangeCover()
+func 002CE75C void setShortTimeText(al::LayoutActor* actor, const char* paneName, s32 time)
+func 00159FE4 void CourseSelectMap::updateCourseIcons()
+func 0015A2B8 void CourseSelectMap::setActive(bool isActive)
+func 00265634 bool rp::isGetAnyStar()
+func 0026566C bool rp::tryGetOtherBestTime(s32 courseIndex, u16* bestTime, cfl::StoreData* mii)
+func 003270E8 bool rp::isGetAllCollectCoin(s32 courseIndex)
+func 00327104 bool GameDataFile::isGetAllCollectCoin(s32 courseIndex)
+func 002607DC void ButtonBase::invalidateTouch()
+func 0026068C const char* DemoSceneObj::getActionName(s32 index)
+func 00256BE0 void al::onStageSwitchA(al::IUseStageSwitch* user)
+func 0015B3C4 void EffectObjSwitch::onSwitchOn()
+func 0015B460 void GameDataCommon::setFlag(const char* name, bool isOn)
+func 00327C9C bool GameDataCommon::tryGetBestTime(s32 courseIndex, u16* bestTime, cfl::StoreData* mii)
+func 00329710 s32 CourseList::calcStageIndex(s32 serialIndex)
+func 0015B4FC void FloaterMapParts::updateMove()
+func 0021347C void FloaterMapParts::updateRide()
+func 00260448 al::ViewFrustum::ViewFrustum()
+func 0024DDF8 void al::ViewFrustum::set(const sead::Matrix34f* viewMtx, f32 fovyDegree, f32 aspect, f32 near, f32 far)
+func 003302C0 bool al::ViewFrustum::isInsideLeft(const sead::Vector3f& position, f32 radius)
+func 00330344 bool al::ViewFrustum::isInsideRight(const sead::Vector3f& position, f32 radius)
+func 003303C0 bool al::ViewFrustum::isInsideBottom(const sead::Vector3f& position, f32 radius)
+func 0027254C const sead::Matrix34f* al::getSceneCameraViewMtxPtr()
+func 001BD3C8 void pauseBgm(s32 fadeFrames)
+func 001BD3F4 void al::BgmPlayerBase::pause(s32 fadeFrames)
+func 00266B84 void al::BgmPlayerBase::resume(s32 fadeFrames)
+func 001D5830 void al::BgmDirector::pause(s32 fadeFrames)
+func 003273CC bool GameOverMenu::isDecideTitle() const
+func 003273FC bool GameOverMenu::isDecideContinue() const
+func 0015C964 void rp::startGameOverBgm()
+func 002D1194 bool rp::tryStartGameOverDemo(DemoSceneObjHolder* demoObjHolder)
+func 00195810 void GeneratorBoxHopChild::startTimeUp()
+func 00195820 void GeneratorBoxHopChild::startDisappear()
+func 0019582C void GeneratorBoxHopChild::startAppear(const sead::Vector3f& startTrans)
+func 001DE7C4 s32 rp::getGenerateChildArg0(const al::ActorInitInfo& info, s32 index)
+func 0025F9DC Gorori* GororiHolder::getFreeGorori()
+func 00305EC4 void Gorori::setSpeed(s32 speed)
+func 00305EFC void Gorori::startMove()
+func 00375204 bool Gorori::isPrepare()
+func 002CD2CC GororiHolder* rp::createGororiHolder(const al::ActorInitInfo& info)
+func 002CE8B0 GororiHolder* rp::createGororiBigHolder(const al::ActorInitInfo& info)
+func 002CCB0C void rp::registerPopCoin(al::LiveActor* actor, const char* name, const al::ActorInitInfo& info, s32 num)
+func 002CD330 void rp::registerCountUpCoin(al::LiveActor* actor, const char* name, const al::ActorInitInfo& info, s32 num)
+func 002748EC StockItem rp::getStockItem()
+func 00176B54 void rp::setPlaySessionStockItem(StockItem stockItem)
+func 002D1948 const sead::Vector3f* rp::getPlayerVelocity()
+func 00255C2C const sead::Vector3f* rp::getPlayerUp()
+func 0026271C const sead::Vector3f& al::getSceneCameraUp()
+func 001B948C s32 rp::getCourseSelectWorldIndex()
+func 002625A8 S_00278B90* al::holdSeByNameWithPitchAndVolume(const al::IUseAudioKeeper* user, const sead::SafeString& name, f32 pitch, f32 volume)
+func 00262808 void al::tryHoldSeWithParam(const al::IUseAudioKeeper* user, const sead::SafeString& actionName, s32 param)
+func 00262854 f32 al::isSameSign(f32 a, f32 b)
+func 0026CB64 void rp::walkAndTurnToPlayer(al::LiveActor* actor, bool isAlongGround, f32 moveAccel, f32 gravity, f32 moveFriction, f32 turnSpeedDegree)
+func 0032F3C0 bool al::isExistFile(const sead::SafeString& path)
+func 002640A0 void al::initStageSwitchWriteB(al::IUseStageSwitch* user, const al::ActorInitInfo& info)
+func 002640F4 void al::initStageSwitchWriteA(al::IUseStageSwitch* user, const al::ActorInitInfo& info)
+func 001E8CE8 void al::BgmLinePlayer::setVolumeRate(s32 fadeFrames, f32 volumeRate)
+func 0023F92C bool al::BgmLinePlayer::isPlaying()
+func 001E91DC void al::BgmLinePlayer::update()
+func 001E9260 void al::BgmLinePlayer::resume(s32 fadeFrames)
+func 001D58B0 void al::BgmDirector::resume(s32 fadeFrames)
+func 001D3DC8 void al::BgmLineDirector::pause(s32 fadeFrames)
+func 001D3DF8 void al::BgmLineDirector::resume(s32 fadeFrames)
+func 00274590 void rp::resumeAllBgm(s32 fadeFrames)
+func 00217F60 void BombHei::updateVelocity()
+func 0021E118 void rp::appearCountUpCoinAbove(al::LiveActor* actor, f32 height)
+func 00252194 bool rp::setStageSeType(s32 type)
+func 0021740C WindowConfirm* rp::startSystemConfirm(const char* label)
+func 0027BE24 void ButtonBase::setWaitAnim(const char* animName)
+func 002CF3CC void rp::validatePuppetAttack(PlayerBindPuppet* puppet)
+func 001CB6BC void al::registerSubActorSyncUpdate(al::LiveActor* actor, al::LiveActor* subActor)
+func 0023E7BC void al::RailRider::moveToRailEnd()
+func 0023E7F0 void al::Rail::calcPosDir(sead::Vector3f* pos, sead::Vector3f* dir, f32 coord) const
+func 0023E85C f32 al::Rail::normalizeLength(f32 coord) const
+func 0021677C s32 al::Rail::getIncludedSection(al::RailSection** section, f32* sectionDistance, f32 coord) const
+func 0023F530 f32 al::RailSection::getLength() const
+func 0032FB68 f32 al::RailSection::calcRate(f32 distance) const
+func 0032FCB8 void al::RailSection::calcPos(sead::Vector3f* pos, f32 rate) const
+func 003372A4 void al::RailSection::calcDir(sead::Vector3f* dir, f32 rate) const
+func 003286D0 bool WalkerWanderArea::isNearTarget(const al::LiveActor* actor, f32 distance) const
+func 0025876C void rp::updateWalkerVelocity(al::LiveActor* actor, const WalkerStateParam* param)
+func 002610E4 sead::Vector3f* nw::gfx::Camera::getUpwardVector()
+func 00261114 sead::Vector3f* nw::gfx::Camera::getTargetPosition()
+func 0033CA24 void nw::gfx::Camera::getPerspective(f32* fovy, f32* aspect, f32* near, f32* far)
+func 0026158C void nw::gfx::Camera::updateWorldMatrix(nw::gfx::WorldMatrixUpdater* updater)
+func 00271DC4 void nw::gfx::AnimBinding::evaluate(s32 timing)
+func 001D3888 bool al::BgmDirector::isPlayingStarBgm()
+func 00262320 bool rp::isPlayingStarBgm()
+func 002D1998 void rp::killPlayer()
+var 003F1850 const char* sCourseButtonPaneNames[8]
+var 003F1870 const char* sCourseButtonAnimNames[16]
+var 0042FDD4 PlayerBindEndParam sRopeBindEndParams[8]
+var 003B8F24 StartEventBattleShipInfo sStartEventBattleShipInfos[9]
+var 003F10E8 const char* sItemStockModelNames[6]
+var 003F30E4 WalkerStateWanderNrvWait sWalkerStateWanderNrvWait
+var 003F30E8 WalkerStateWanderNrvWalk sWalkerStateWanderNrvWalk
+local 002D9244 puppet=0,0.3.r0 playerVelocity=0,0.6.r0 swaySpeed=0,0.25.s0 railCoord=29,0.2.s17 railRate=29,0.5.s1 railDirH=b48 slideVelocity=b24 puppetTrans=3f,0.34.r6 bindOffset=b1024 puppetFront=3f,0.46.r0 gravity=7d,0.2.r0 upDir=b30 frontDir=b3c
+local 002D8978 startType=b44 endType=b40 sideDir=b24 endMtx=0,0.15.r5 startMtx=0,0.17.r0 gravity=0,0.22.r0 upDir=b30 backDir=b3c startModelName=35,1.0.r3 endModelName=45,1.0.r3 startModel=3b,0.5.r6 endModel=4b,0.5.r5 startMargin=58,1.0.s3 endMargin=66,1.0.s0
+local 002D8F34 endTrans=0,0.10.r0 ropeLength=0,0.38.s17 jointLength=0,0.54.s0 startTrans=0,0.72.r0 trans=0,0.91.r6 shadowSize=0,0.136.r0 shadowWidth=0,0.137.s18 shadowHeight=0,0.137.s19
+local 002D8DFC frontDir=b40 gravity=14,0.1.r0 upDir=b34 inputAbs=14,0.13.s0 turnRate=24,0.0.s16 isNoInput=2a,0.0.r0 puppetQuat=b28
+local 00224210 inputDir=0,0.3.r5 inputDirH=b58 ropeDirH=b44 inputRate=39,0.0.s21 isInput=0,0.30.r6 frontRate=0,0.32.s0 frontRate2=2e,0.2.s0 speedRate=2e,0.1.s16 moveSpeed=39,0.2.s17 turnInput=39,0.4.s20 coordToEnd=5e,0.4.s16 railLength=5e,0.6.s0 slideMove=81,0.1.s17 coordToEnd2=81,0.3.s16 railLength2=81,0.5.s0 puppetPos=b38 speedMax=47,1.0.s0
+local 002D8B68 blendRate=30,0.7.s16 restRate=30,0.9.s17 railLength=6f,0.5.s17 bindCoord=6f,0.11.s16 swayDown=6f,0.24.s1 gravity=6f,0.12.r0
+local 002244F8 puppetVelocity=bf4 frontDir=b114 upDir=b100 isLargeSway=0,0.26.r6 gravity=4d,0.1.r0 downDir=b8c arrow=b68 arrowStart=b74 backOffset=b80 sideDir=b5c edgeTrans=b2044 hitPos=b50
+local 00154A84 fovyRate=14,1.0.s16 layoutPos=b1040 lookDir=b1024 targetDir=b80 cameraMtx=b1070 targetDirX=19,0.41.s2 targetDirY=19,0.48.s0
+local 001556AC isAtLimit=0,0.37.r6 angleSpeed=46,0.6.s2 volume=54,0.0.s17 pitch=58,0.0.s16
+local 0015541C isFloorTouch=0,0.4.r0 distance=20,0.22.s17 angleRate=20,0.25.s16
+local 0015CCA4 objectName=b20 shadowLength=b30 shadowSize=b202c modelShadowSize=36,0.2.r0 trans=36,0.17.r0 group=59,0.4.r0 child=75,0.1.r0
+local 0015A664 archiveName=b1c stereovisionDistance=b6c nearClipDistance=b74 farClipDistance=b78 stereovisionDepth=b70 depthRate=0,0.41.k-112 actionName=31,0.3.r6 archivePath=b68
+local 0015406C rideSide=0,0.2.F0 ridePower=0,0.3.r0 accel=14,0.2.s2 newVelocity=6d,0.0.s0 dampedVelocity=22,0.2.s0 angleAbs=22,0.8.s2
+local 00159CB4 posX=d,0.4.s16 posY=d,0.4.s17 posZ=d,0.4.s18 atX=d,0.4.s19 atY=d,0.4.s20 atZ=d,0.4.s21 waveSin=d,0.8.s0 waveHeight=d,0.11.s0 nextFrame=b,1.0.r0
+local 0015B4FC isAdvance=0,0.2.r0 newSpeed=11,1.0.s0 speedMin=b,0.3.s1 newCoord=16,0.3.s1 poseRate=24,0.2.s16 trans=24,0.3.r0 quat=24,0.8.r0
+local 0015D31C objectName=b84 frontDir=b30 gororiRadius=51,0.7.s16 frontOffset=b70 muzzleTrans=b48 trans=51,0.11.r5
+local 0015D070 isStart=0,0.2.r0 trans=9,0.5.r0 jointScale=b38 sensorRadius=3f,0.10.s16 playerDir=b24 playerTrans=5f,0.1.r5 gororiQuat=9,0.12.r5 quat=9,0.15.r1 type=5c,0.0.r0
+local 0035F210 playerTrans=f,0.1.r5 playerOffset=b24 playerDirH=b30 pitch=f,0.23.s16
+local 0015D708 isStart=0,0.2.r0 trans=7,0.5.r0 gororiQuat=7,0.12.r5 quat=7,0.15.r1
+local 0035E730 stockItem=d,0.0.r0 isPatapataWing=11,1.0.r5 button=22,0.4.r0 releasedButton=3a,0.2.r0
+local 0018AB1C stockItem=f,0.0.r0 itemPos=b1030 playerQuat=b60 itemQuat=b1060 director=6,0.1.r5 downOffset=b4c
+local 00327C9C stageIndex=0,0.6.r0 fileBestTime=a,0.2.r0 record=f,0.2.r1 recordTime=f,0.3.r2 timeLimit=18,0.0.r0
+local 0026566C otherBestTime=b28 myBestTime=0,0.15.r7 fileBestTime=1b,0.6.r5 myMii=0,0.18.r11 oldBestTime=2d,0.0.r0 foundTime=3a,0.0.r0 otherMii=b88
+local 0021E2C8 trans=0,0.3.r4 otherTrans=0,0.5.r0 distX=0,0.11.s0 distY=0,0.13.s3 distZ=0,0.14.s2
+local 00155C94 nextTimer=18,0.1.r0 nextOrder=2a,0.3.r0 nextBeat=61,0.4.r0
+local 00159FE4 worldIndex=0,0.5.r6 buttonNum=in.0.r10 hiddenIndex=in.0.r5 firstSerialIndex=1d,0.5.r9 serialIndex=25,0.0.r7 isGetAllMedal=25,0.1.r8 courseType=b54 animIndex=36,0.3.r5 isRoadOpen=48,0.1.r0 isReachable=6d,0.1.r7 courseNumber=74,0.1.r2 paneName=b50 button=4d,0.1.r0
+local 00329710 restNum=0,0.0.r4 worldIndex=0,0.3.r8 stageNum=0,0.1.r7 courseIndex=18,0.0.r5 isStage=13,0.1.r0 world=6,0.2.r6 course=c,0.3.r0
+local 0036D99C puppetFrontDir=b20 ropeDirX=a,0.2.s16 ropeDirY=f,0.13.G0 ropeDirZ=a,0.4.s17 frontRate=f,0.11.s0
+local 0035EE6C aspect=0,0.2.s16 fovyDegree=0,0.4.s17 viewMtx=0,0.5.r0
+local 00261DDC velocity=0,0.3.r0 shellTrack=11,0.2.r0 cameraPos=4a,0.3.r0
+local 00159E0C isUseSensor=b10 sensorOffset=b24
+local 0015778C sideSpeed=8,0.10.s0 sideVelocity=b20
+local 00156DF4 sideSpeed=7,0.7.s0 sideVelocity=b20
+local 001572B4 sideSpeed=8,0.10.s0 sideVelocity=b20
+local 001569B8 playerVelocity=35,0.0.r0
+local 00155068 nextCount=0,0.2.r0 seParam=c,0.0.r5 seName=b18
+local 0016989C trans=28,0.2.r0
+local 003302C0 offset=b20 offsetX=0,0.6.s1 offsetY=0,0.8.s3 offsetZ=0,0.11.s0
+local 00330344 offset=b20 offsetX=0,0.5.s2 offsetY=0,0.5.s3 offsetZ=0,0.10.s0
+local 003303C0 offset=b20 offsetX=0,0.6.s1 offsetY=0,0.8.s3 offsetZ=0,0.11.s0
+local 00158264 otherDir=b30 gravity=5a,0.11.r0 otherDirX=5a,0.9.s16 otherDirY=5a,0.9.s17 otherDirZ=5a,0.9.s18
+local 00153ED4 isFloorTouch=0,0.4.r0 ridePos=b20 rideOffset=b2c
+local 00157CF8 trans=0,0.28.r0 param=27,0.0.r5
+local 001579E8 stateAppearOnSpot=1a,0.2.r0 statePopUpFront=21,0.6.r0 statePopUpAbove=30,0.6.r0 stateTakeOut=40,0.6.r0 stateOnGround=4e,0.6.r0
+local 00154438 objectName=b1c infoIndex=0,0.8.r4 info=12,0.1.r4
+local 0015A514 colorFrame=b20 courseId=b18 isHideByDokan=b1c
+local 0032C914 actionName=11,0.5.r0
+local 00186274 actionName=10,0.5.r0 velocity=28,0.1.r0
+local 0015943C fovyRadian=b1c

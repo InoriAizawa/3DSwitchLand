@@ -1,0 +1,15 @@
+class 003D58AC PlayerRollingParam
+file C_003D58AC Player/PlayerRollingParam
+slot C_003D58AC 00 f32 getStartSpeed()
+slot C_003D58AC 04 f32 getBrakeStartFrame()
+slot C_003D58AC 08 f32 getFrontBrakeRate()
+slot C_003D58AC 0C f32 getSideBrakeRate()
+slot C_003D58AC 10 f32 getSideAccel()
+slot C_003D58AC 14 f32 getSideSpeedMax()
+slot C_003D58AC 18 const char* getActionName()
+slot C_003D58AC 1C const char* getWearBoxActionName()
+class 003D595C PlayerRollingJumpParam
+file C_003D595C Player/PlayerRollingJumpParam
+slot C_003D595C 00 f32 getFrontSpeed(f32 speed)
+slot C_003D595C 08 f32 getGravityAccel(f32 upSpeed)
+slot C_003D595C 0C const char* getActionName()

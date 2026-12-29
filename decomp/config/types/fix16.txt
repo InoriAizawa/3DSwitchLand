@@ -1,0 +1,308 @@
+enum Library/PrintfFlag u32 { cPrintfFlag_Left = 0x1, cPrintfFlag_Plus = 0x2, cPrintfFlag_Space = 0x4, cPrintfFlag_Alternate = 0x8, cPrintfFlag_Zero = 0x10, cPrintfFlag_Precision = 0x20, cPrintfFlag_Long = 0x40, cPrintfFlag_LongLong = 0x80, cPrintfFlag_Short = 0x100, cPrintfFlag_Char = 0x400, cPrintfFlag_UpperCase = 0x800 }
+inside PrintfState void put(s32 letter) { ((void (*)(s32, void*))mPutLetter)(letter, mPutLetterArg); }
+inside PrintfState s32 get() { return ((s32 (*)(PrintfState*))mGetLetter)(this); }
+field CLocale C const s32* mNumeric
+same S_0010B188 MbState
+func 0010B188 s32 wcrtomb(char* text, s32 letter, MbState* state)
+func 0010AED4 s32 __printf(PrintfState* state, va_list args)
+func 00100048 s32 _printf_percent(PrintfState* state, s32 conversion, void** args)
+func 0029349C s32 _printf_longlong_dec(PrintfState* state, s32 conversion, va_list args)
+func 00288FCC s32 _printf_fp_dec_real(PrintfState* state, s32 conversion, va_list args)
+func 0010C930 void _printf_mbs_to_wide(PrintfState* state, const char* text, s32 length)
+func 0010B574 ExtendedFloat _btod_etento(s32 exponent, s32 roundingMode)
+func 00288D54 FpDigits _fp_digits(char* digits, const DoubleBits* value, s32 digitNum, bool isFixed)
+func 0010A31C void _printf_str(PrintfState* state, const char* text, u32 length)
+func 0010C5C0 void _printf_wide_string(PrintfState* state, const char16* text, u32 length)
+func 0028844C void memmove(void* dst, const void* src, u32 size)
+func 0028BA3C void __aeabi_memcpy(void* dst, const void* src, u32 size)
+func 0029234C void copyMemory(void* dst, const void* src, u32 size)
+func 002926D4 void moveMemory(void* dst, const void* src, u32 size)
+func 003A0D30 u64 _ll_ufrom_f(s32 value, s32 unused)
+func 003A0D90 u64 _ll_ufrom_f_saturate(s32 value)
+field ExtendedFloat 0 u32 mExponent
+field ExtendedFloat 4 u32 mHigh
+field ExtendedFloat 8 u32 mLow
+struct ExceptionGlobals 20
+note ExceptionGlobals What the compiler's exception handling keeps for each thread.
+field ExceptionGlobals 0 u32 mUncaughtNum
+field ExceptionGlobals 4 void* mUnexpectedHandler
+field ExceptionGlobals 8 void* mTerminateHandler
+field ExceptionGlobals C bool mIsTerminateCalled
+field ExceptionGlobals 10 void* mCallHook
+field ExceptionGlobals 14 void* mCaughtExceptions
+field ExceptionGlobals 18 void* mPropagatingExceptions
+field ExceptionGlobals 1C u8* mEmergencyBuffer
+func 0010748C ExceptionGlobals* __cxa_get_globals()
+func 0010A0C4 ExceptionGlobals** getExceptionGlobalsAddress()
+func 0028DB58 bool nn::applet::cancelParameter(bool checksSender, s32 senderId, bool checksReceiver, s32 receiverId)
+var 003E240C bool sCancelsPreload
+func 00291CC0 s32 nn::applet::cancelLibraryApplet(bool isApplicationEnd, u8* wakeupState)
+func 002921B4 s32 nn::dbg::callResultPanicHandler(s32 result, const char* file, s32 line, const char* format)
+func 002298D0 void nn::os::BlockingQueue::finalizeQueue()
+func 002298B8 void nw::snd::internal::DriverCommandManager::finalize()
+func 001F8E94 bool nn::snd::DspInterface::setVoiceSyncCount(s32 voice, s16 count)
+func 001F92C0 bool nn::snd::DspInterface::setVoiceLowPass(s32 voice, s16 b0, s16 a1)
+func 001F9320 bool nn::snd::DspInterface::setVoiceBiquad(s32 voice, s16 b0, s16 b1, s16 b2, s16 a1, s16 a2)
+var 003B64E0 s32 sSndCyclesPerRate[3][2]
+var 003B64F8 s32 sSndInterpolationCycles[3][2]
+var 003B6510 s32 sSndFilterCycles[4][2]
+enum Library/Sead/TreeMapNodeColor u8 { cTreeMapNodeColor_Black = 0, cTreeMapNodeColor_Red = 1 }
+field sead::StrTreeMapNode C TreeMapNodeColor mColor
+func 001054BC s32 nn::fs::openRomArchive(nn::fs::RomFsArchive** outArchive, s32 maxFile, s32 maxDirectory, void* buffer, u32 bufferSize, bool usesCache)
+func 001F3F30 void nn::hid::GyroscopeReader::ReadCalibration()
+field sead::AudioDataMgr 220 sead::SoundArchive* mSoundArchive
+field sead::SoundArchive 4 u8 mType
+var 003B895E u8 sMpfSegmentHeadBigEndian[12]
+var 003B8952 u8 sMpfSegmentHeadLittleEndian[12]
+var 003B87C0 char sMpfVersion[4]
+func 002397A0 void nn::jpeg::JpegDecoder::decode()
+enum Library/Nn/JpegError s8 { cJpegError_None = 0, cJpegError_InvalidArgument = -2, cJpegError_Misaligned = -3, cJpegError_MpfTooLarge = -5, cJpegError_InvalidPictureNum = -6, cJpegError_InvalidMpType = -7, cJpegError_NoPictureLeft = -8, cJpegError_OutputFull = -9, cJpegError_BrokenBlock = -10, cJpegError_PictureTooLarge = -20, cJpegError_WrongSize = -21, cJpegError_BrokenExif = -30, cJpegError_NoThumbnail = -31, cJpegError_BrokenMpf = -32, cJpegError_MissingPart = -50, cJpegError_NoJpeg = -60, cJpegError_BrokenFrame = -61, cJpegError_UnsupportedSampling = -62, cJpegError_BrokenHuffmanTable = -63, cJpegError_BrokenScan = -64, cJpegError_BrokenQuantTable = -65, cJpegError_BrokenRestartInterval = -66, cJpegError_NoScan = -67, cJpegError_NoFrame = -68, cJpegError_NoQuantTable = -69, cJpegError_NoHuffmanTable = -70, cJpegError_SegmentCutOff = -90, cJpegError_PictureCutOff = -91, cJpegError_QuantTableCutOff = -96, cJpegError_Internal = -127 }
+var 003B49A0 s16 sIdctScales[64]
+func 0017C03C void CourseSelectLayout::setActive(bool isActive)
+func 0017D760 void CourseSelectScene::drawUpperLayout(sead::Camera* camera, sead::Projection* projection, bool isLeftEye)
+func 001547A4 CounterHolder::CounterHolder(al::LayoutInitInfo* info, const CourseId& courseId)
+func 001B9264 KinopioHousePresentMessage::KinopioHousePresentMessage(const al::LayoutInitInfo& info)
+func 00257994 static bool sead::isMatchPattern(const char* text, const char** pattern)
+inside CourseId CourseId() {}
+func 00255890 bool rp::isMuteBgm()
+func 00279924 bool al::tryEmitEffect(al::IUseEffectKeeper* user, const char* effectName, const sead::Vector3f* position)
+func 002CD794 void rp::getPuppetWallNormal(sead::Vector3f* outNormal, PlayerBindPuppet* puppet)
+func 002CEC04 void rp::getPuppetCeilingNormal(sead::Vector3f* outNormal, PlayerBindPuppet* puppet)
+field PauseMenuMap 34 al::LayoutAppearWait* mUpperLayout
+var 003ADD10 const s32 sWaterSoundPlayerIds[7]
+field al::WaterSoundModifier 4 al::SoundVolumeControlHolder* mAboveWaterControls
+field al::WaterSoundModifier 8 al::SoundVolumeControlHolder* mUnderWaterControls
+slot al::WaterSoundModifier 08 void modify(al::Se* se)
+class C_003D0BD0 PlayerActionConditionStored
+func 001A9558 PlayerActionConditionStored::PlayerActionConditionStored(PlayerActionConditionStore* store)
+slot PlayerActionConditionStored 08 bool isMet()
+slot PlayerActionConditionStored 0C void setup()
+field PlayerActionConditionStored 4 PlayerActionConditionStore* mStore
+struct PlayerActionCondition 4
+slot PlayerActionCondition 08 bool isMet()
+slot PlayerActionCondition 0C void setup()
+under PlayerActionConditionActionCancel PlayerActionCondition
+under PlayerActionConditionActionCancelMove PlayerActionCondition
+under PlayerActionConditionActionEnd PlayerActionCondition
+under PlayerActionConditionActionEndFall PlayerActionCondition
+under PlayerActionConditionActionEndSquat PlayerActionCondition
+under PlayerActionConditionActionEndStandUp PlayerActionCondition
+under PlayerActionConditionAnimEnd PlayerActionCondition
+under PlayerActionConditionAttack PlayerActionCondition
+under PlayerActionConditionBindDead PlayerActionCondition
+under PlayerActionConditionBindEndFall PlayerActionCondition
+under PlayerActionConditionBindEndJump PlayerActionCondition
+under PlayerActionConditionBindEndSquat PlayerActionCondition
+under PlayerActionConditionBrake PlayerActionCondition
+under PlayerActionConditionBrakeEndInputBack PlayerActionCondition
+under PlayerActionConditionCeilingHitFrame PlayerActionCondition
+under PlayerActionConditionCountdown PlayerActionCondition
+under PlayerActionConditionDamage PlayerActionCondition
+under PlayerActionConditionDamageSmallCancel PlayerActionCondition
+under PlayerActionConditionDamageSmallEnd PlayerActionCondition
+under PlayerActionConditionDashFront PlayerActionCondition
+under PlayerActionConditionDashSquat PlayerActionCondition
+under PlayerActionConditionEnableStandUp PlayerActionCondition
+under PlayerActionConditionEnterWater PlayerActionCondition
+under PlayerActionConditionFaceWall PlayerActionCondition
+under PlayerActionConditionFall PlayerActionCondition
+under PlayerActionConditionFallFar PlayerActionCondition
+under PlayerActionConditionFigure PlayerActionCondition
+under PlayerActionConditionFlag PlayerActionCondition
+under PlayerActionConditionFloorCode PlayerActionCondition
+under PlayerActionConditionFrame PlayerActionCondition
+under PlayerActionConditionHipDrop PlayerActionCondition
+under PlayerActionConditionHipDropLandJump PlayerActionCondition
+under PlayerActionConditionHoldJump PlayerActionCondition
+under PlayerActionConditionHoldLR PlayerActionCondition
+under PlayerActionConditionHoldSquat PlayerActionCondition
+under PlayerActionConditionInDeathArea PlayerActionCondition
+under PlayerActionConditionInWater PlayerActionCondition
+under PlayerActionConditionInWaterFlow PlayerActionCondition
+under PlayerActionConditionInputFront PlayerActionCondition
+under PlayerActionConditionInputMove PlayerActionCondition
+under PlayerActionConditionInputSquat PlayerActionCondition
+under PlayerActionConditionInputTurn PlayerActionCondition
+under PlayerActionConditionJumpAtBackWall PlayerActionCondition
+under PlayerActionConditionJumpInputBack PlayerActionCondition
+under PlayerActionConditionJumpOnGround PlayerActionCondition
+under PlayerActionConditionLand PlayerActionCondition
+under PlayerActionConditionLandSquat PlayerActionCondition
+under PlayerActionConditionLastDamage PlayerActionCondition
+under PlayerActionConditionLeaveBackWall PlayerActionCondition
+under PlayerActionConditionMiniEnd PlayerActionCondition
+under PlayerActionConditionNearWaterSurface PlayerActionCondition
+under PlayerActionConditionNoWaterSurface PlayerActionCondition
+under PlayerActionConditionNot PlayerActionCondition
+under PlayerActionConditionNotNearWaterSurface PlayerActionCondition
+under PlayerActionConditionOnGround PlayerActionCondition
+under PlayerActionConditionRaccoonDogSpecial PlayerActionCondition
+under PlayerActionConditionRise PlayerActionCondition
+under PlayerActionConditionSlowerThan PlayerActionCondition
+under PlayerActionConditionSquatAtSpeed PlayerActionCondition
+under PlayerActionConditionSquatJumpCharged PlayerActionCondition
+under PlayerActionConditionSquatOnGround PlayerActionCondition
+under PlayerActionConditionStop PlayerActionCondition
+under PlayerActionConditionStopOnGround PlayerActionCondition
+under PlayerActionConditionStore PlayerActionCondition
+under PlayerActionConditionSuperStar PlayerActionCondition
+under PlayerActionConditionTouchCeiling PlayerActionCondition
+under PlayerActionConditionTouchFrontWall PlayerActionCondition
+under PlayerActionConditionTouchUpperFrontWall PlayerActionCondition
+under PlayerActionConditionTrample PlayerActionCondition
+under PlayerActionConditionTrigger PlayerActionCondition
+under PlayerActionConditionTriggerAction PlayerActionCondition
+under PlayerActionConditionTriggerJump PlayerActionCondition
+under PlayerActionConditionTriggerLR PlayerActionCondition
+under PlayerActionConditionTriggerPaddle PlayerActionCondition
+under PlayerActionConditionUpperPunch PlayerActionCondition
+under PlayerActionConditionWallCode PlayerActionCondition
+under PlayerActionConditionWallSlide PlayerActionCondition
+under PlayerActionConditionWallSlideLand PlayerActionCondition
+under PlayerActionConditionWaterSurface PlayerActionCondition
+under PlayerActionConditionWearBox PlayerActionCondition
+under PlayerActionConditionWearPropeller PlayerActionCondition
+under PlayerActionMultiCondition PlayerActionCondition
+under PlayerActionMultiConditionOr PlayerActionCondition
+under PlayerActionConditionStored PlayerActionCondition
+func 003769E4 bool PlayerActionSwimTrample::isEnd()
+func 00251F24 PlayerActionConditionActionEnd::PlayerActionConditionActionEnd(IUsePlayerActionEnd* action)
+field PlayerActionConditionActionEnd 4 IUsePlayerActionEnd* mAction
+func 00251F38 PlayerActionConditionActionCancel::PlayerActionConditionActionCancel(IUsePlayerActionCancel* action)
+field PlayerActionConditionActionCancel 4 IUsePlayerActionCancel* mAction
+same S_00181D98_4 PlayerActionBind_8
+func 00181EB8 PlayerBinder::PlayerBinder(IUsePlayerBind* bindable, PlayerActionBind_8* bindEndListener, PlayerActionGraph* actionGraph, PlayerActionNode* bindNode)
+field PlayerBinder 4 PlayerActionBind_8* mBindEndListener
+field PlayerActionGraphBuilder 10 PlayerActionBind_8* mBindEndListener
+field PlayerActionGraphBuilder 14 PlayerActionMove_4* mMoveDash
+field PlayerActionGraphBuilder 18 PlayerActionPropeller_5C* mPropeller
+field PlayerParts D8 PlayerActionPropeller_5C* mPropeller
+func 00173B54 PlayerActionJump::PlayerActionJump(PlayerActionParts* parts, PlayerActionFlag_4* flag, PlayerJumpCounter* jumpCounter, PlayerGroundSpeedAverage* groundSpeedAverage, PlayerActionMove_8* moveFrameResetter, PlayerMoveDistance* moveDistance)
+func 001BAE80 PlayerActionRollingEndJump::PlayerActionRollingEndJump(PlayerActionParts* parts, PlayerActionFlag_4* flag, PlayerJumpCounter* jumpCounter, PlayerGroundSpeedAverage* groundSpeedAverage, PlayerActionMove_8* moveFrameResetter, PlayerMoveDistance* moveDistance)
+func 0019DC40 PlayerActionJumpBack::PlayerActionJumpBack(PlayerActionParts* parts, PlayerActionFlag_4* flag, PlayerTrigger* trigger, PlayerCollisionSizeChanger* collisionSizeChanger, PlayerActionSquat_4* jumpCharge)
+func 00251FE4 PlayerActionConditionFigure::PlayerActionConditionFigure(PlayerFigureStatus* figureStatus, const PlayerFigure& figure)
+func 00308FC0 PlayerActionFlag_4* PlayerParts::getActionFlag()
+slot PlayerConst 108 f32 getSquatSlideEndSpeed()
+slot PlayerConst 17C s32 getWallSlideCeilingHitFrame()
+slot PlayerConst 1A4 s32 getJumpBroadFallSlowlyFrame()
+inside PlayerActionParts PlayerActionParts(PlayerProperty* property, IUsePlayerAnimator* animator, PlayerEffect* effect, PlayerSound* sound, PlayerCollision* collision, PlayerInput* input, IUsePlayerInputFrame* inputTriggerResetter, PlayerAttack* attack, f32 a9) : mProperty(property), mAnimator(animator), mEffect(effect), mSound(sound), mCollision(collision), mInput(input), mInputTriggerResetter(inputTriggerResetter), mAttack(attack), unk20(a9) {}
+inside PlayerActionConditionFall PlayerActionConditionFall(PlayerProperty* property) : mProperty(property) {}
+inside PlayerActionConditionOnGround PlayerActionConditionOnGround(PlayerCollision* collision) : mCollision(collision) {}
+inside PlayerActionConditionTouchCeiling PlayerActionConditionTouchCeiling(PlayerCollision* collision) : mCollision(collision) {}
+inside PlayerActionConditionHoldJump PlayerActionConditionHoldJump(PlayerInput* input) : mInput(input) {}
+inside PlayerActionConditionTrample PlayerActionConditionTrample(PlayerTrigger* trigger) : mTrigger(trigger) {}
+inside PlayerActionConditionTriggerPaddle PlayerActionConditionTriggerPaddle(PlayerInput* input) : mInput(input) {}
+struct PlayerActionEdgeList 10
+field PlayerActionEdgeList 0 PlayerActionCondition** mConditions
+field PlayerActionEdgeList 4 PlayerActionNode** mNextNodes
+field PlayerActionEdgeList 8 s32 mCapacity
+field PlayerActionEdgeList C u32 mNum
+inside PlayerActionEdgeList PlayerActionEdgeList(s32 capacity) { mConditions = new PlayerActionCondition*[capacity]; mNextNodes = new PlayerActionNode*[capacity]; mCapacity = capacity; mNum = 0; }
+inside PlayerActionEdgeList void append(PlayerActionCondition* condition, PlayerActionNode* nextNode) { mConditions[mNum] = condition; mNextNodes[mNum] = nextNode; mNum++; }
+field PlayerActionHipDrop 1C IUsePlayerHipDropLand* mHipDropListener
+field PlayerActionSwimHipDrop 20 IUsePlayerHipDropLand* mHipDropListener
+field PlayerActionStatue 1C IUsePlayerHipDropLand* mHipDropListener
+slot IUsePlayerAnimator 38 f32 getSubAnimFrame()
+slot IUsePlayerAnimator 1C f32 getAnimFrame()
+slot IUsePlayerAnimator 08 void startAnim(const sead::SafeString& name)
+slot IUsePlayerAnimator 0C void setAnimRate(f32 rate)
+slot IUsePlayerAnimator 10 void setAnimFrame(f32 frame)
+slot IUsePlayerAnimator 14 bool isAnimEnd()
+slot IUsePlayerAnimator 18 bool isAnim(const sead::SafeString& name)
+slot IUsePlayerAnimator 20 f32 getAnimFrameMax()
+slot IUsePlayerAnimator 28 void startSubAnim(const sead::SafeString& name)
+slot IUsePlayerAnimator 2C void endSubAnim()
+slot IUsePlayerAnimator 30 bool isSubAnimEnd()
+slot IUsePlayerAnimator 34 bool isSubAnim(const sead::SafeString& name)
+slot IUsePlayerAnimator 3C f32 getAnimFrameMaxByName(const sead::SafeString& name)
+slot IUsePlayerAnimator 40 void startMclAnim(const sead::SafeString& name)
+slot IUsePlayerAnimator 44 bool isMclAnimEnd()
+slot IUsePlayerAnimator 48 void setBlendWeight(f32 weight0, f32 weight1, f32 weight2, f32 weight3, f32 weight4)
+slot IUsePlayerAnimator 4C f32 getBlendWeight(s32 index)
+slot IUsePlayerAnimator 24 void cancelInterp()
+size IUsePlayerAnimator 4
+func 001E43E4 void al::LayoutStereoCamera::calcLeftMatrix(sead::Matrix44f* mtx) const
+func 001E4438 void al::LayoutStereoCamera::calcRightMatrix(sead::Matrix44f* mtx) const
+inside al::JointChainDelegate JointChainDelegate(al::JointChain* object, bool (al::JointChain::*function)(sead::Matrix34f*, s32)) : mObject(object) { *(bool (al::JointChain::**)(sead::Matrix34f*, s32))&mFunction = function; }
+inside al::JointLocalTransControllerDelegate JointLocalTransControllerDelegate(al::JointLocalTransController* object, bool (al::JointLocalTransController::*function)(sead::Matrix34f*, s32)) : mObject(object) { *(bool (al::JointLocalTransController::**)(sead::Matrix34f*, s32))&mFunction = function; }
+inside al::JointLocalTransController JointLocalTransController(sead::Vector3f* trans, s32 jointIndex) : mTrans(trans), mJointIndex(jointIndex) {}
+inside al::SphereInterpolator SphereInterpolator() : mStartRadius(0.0f), mEndRadius(0.0f), mStepRate(0.0f), mRate(0.0f), mPreviousRate(0.0f) { mStartPosition.x = mStartPosition.y = mStartPosition.z = 0.0f; mMove.x = mMove.y = mMove.z = 0.0f; }
+func 00204948 void al::adjustAreaLightHeap(al::AreaLight* lights, s32 hole, s32 num, al::AreaLight value, void* isLess)
+func 00204714 void al::adjustMapLightHeap(al::MapLight* lights, s32 hole, s32 num, al::MapLight value, void* isLess)
+func 00301E00 s32 rp::calcPhotoNumLeftInSize(s32 archiveType, s64 freeSize, u32 photoSize, bool isTwl)
+func 002CED44 bool rp::tryRemovePlayerBlock(al::HitSensor* playerSensor, bool isAtGoal, bool isBlowLow)
+slot al::LayoutActor 18 al::EffectKeeper* getEffectKeeper()
+func 0032FA78 al::EffectKeeper* al::LayoutActor::getEffectKeeper()
+func 0027A5C4 const sead::Vector3f& rp::getPlayerPos()
+func 0027A5C0 const sead::Vector3f& rp::getPlayerTrans()
+field PunpunStateMoveParam 8 f32* mTurnSpeed
+func 002FFC1C bool PhotoFileProperty::readMpo(void* data, u32 dataSize, s64 fileSize)
+func 002FFDFC bool PhotoFileProperty::readJpg(void* data, u32 dataSize, s64 fileSize)
+inside nn::fnd::DateTime DateTime() : mMilliseconds(0) {}
+field al::AudioKeeper 2C s32 unk2C
+field al::AudioKeeper 38 s32 unk38
+field al::AudioKeeper 3C al::SoundVolumeControl* mVolumeControl
+func 002691E8 static al::LayoutAppearWait* al::createLayoutAppearWait(const char* name, const char* archiveName, const al::LayoutInitInfo& info)
+func 0026ACE4 ButtonGroup* rp::createButtonGroupUseCursor(const al::LayoutInitInfo& info)
+var 003F3894 s32 sHidVectorZeroGuard
+var 003F3898 s32 sHidDirectionIdentityGuard
+var 00430C38 sead::Vector3f sHidVectorZero
+var 00430C44 nn::hid::Direction sHidDirectionIdentity
+field sead::Audio3DActor 88 sead::IDisposer mDisposer
+slot sead::BinaryStreamFormat 00 u8 readU8(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 04 u16 readU16(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 10 s8 readS8(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 14 s16 readS16(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 18 s32 readS32(sead::StreamSrc* src, s32 endian)
+func 00244354 bool al::isPageBreakTag(const u16* string)
+func 002CDA3C bool rp::isEnableShadowByArg5(const al::ActorInitInfo& info)
+func 00381C3C void initTogeMetboStatics()
+func 002986B8 static nw::ut::FrameHeap* nw::ut::FrameHeap::create(void* start, u32 size, s32 options)
+func 00107740 s32 nn::ipcSendParameterBlock(s32* session, void* parameter)
+slot sead::GraphicsCtr 10 void setViewportImpl_(f32 x, f32 y, f32 width, f32 height)
+func 002D9D90 void sead::GraphicsCtr::setViewportImpl_(f32 x, f32 y, f32 width, f32 height)
+func 001F9E18 void nn::snd::SoftwareReverb::initialize()
+func 001F5260 s32 nn::hid::Ipc::GetGyroscopeLowCalibrateParam(nn::hid::GyroscopeLowCalibrateParam* param)
+field al::AudioSystemBase 8 void* mModules[3]
+under PlayerActionBrake_4 IUsePlayerActionEnd
+under PlayerActionPropeller_58 IUsePlayerActionCancel
+slot sead::SoundArchive 0C bool open(const char* path)
+slot nw::snd::internal::Task 08 void execute()
+inside nn::fnd::UnitHeap UnitHeap() {}
+slot al::ISceneObj 04 void initAfterPlacementSceneObj(const al::ActorInitInfo& info)
+func 003774B8 void al::SwitchAreaDirector::initAfterPlacementSceneObj(const al::ActorInitInfo& info)
+func 00391068 s32 sqrtBits(s32 value)
+local 0028D184 format=0,0.1.r1 size=0,0.2.r2 registerIndex=0,0.4.r0
+func 002673A8 s32 al::checkStrikeSphere(const sead::Vector3f& position, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter, f32 radius)
+func 0025C9F0 s32 al::checkStrikeSphereMovingReaction(const sead::Vector3f& position, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter, f32 radius)
+func 00244A34 f32 nw::font::WideTextWriter::print(const u16* string, s32 length)
+func 00243684 bool al::isInvalidParts(const al::CollisionParts* parts, const al::CheckInfoBase* info)
+func 002910F0 s32 al::ByamlIter::getSize() const
+func 00285158 s32 strlcpy(char* dst, const char* src, s32 size)
+func 0010C8B8 void al::copyString(char* dst, const char* src, u32 size)
+field sead::CtrDevice 14 u8 mPadReaderBuffer[56]
+field sead::CtrDevice 4C u8 mTouchPanelReaderBuffer[16]
+field sead::CtrDevice 5C u8 mAccelerometerReaderBuffer[88]
+passes al::ExecutorListIUseExecutorBase 00243B8C
+passes al::ExecutorListLayoutDrawBase 00243B8C
+passes al::ShadowVolume 001D21F4
+inside PhotoFileReader PhotoFileReader(PhotoAllocator* allocator, u32 maxSize, bool isTruncateEnabled) { mGivenBuffer = NULL; mMaxSize = maxSize; mAllocator = allocator; mIsTruncateEnabled = isTruncateEnabled; mData = NULL; mSize = 0; field<s32>(this, 0x20) = 0; field<s32>(this, 0x24) = 0; mError = cPhotoError_NotDone; mResult = 0; }
+func 0011A168 void FireFlower::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0013D9F0 void PatapataWing::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0013C4EC void KinokoPoison::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 00323538 void SuperLeaf::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 001177D4 void AssistItem::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0017700C void SuperLeafSpecial::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 001579DC void BoomerangFlower::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 00323868 void SuperStar::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0012D77C void KinokoSuper::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0012D35C void KinokoOneUp::appearPopUpForward(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 00216ED0 bool MysteryBoxRuleObj::isCaught()
+func 0028D184 void nn::gr::VertexStream::reset()
+func 00328994 bool ButtonBase_14::isDecided()
+func 003289A4 bool ButtonBase_14::isWait()
+func 0032897C bool ButtonBase_14::isDeciding()
+func 003289AC bool ButtonBase_14::isReleased()
+func 0032898C bool ButtonBase_14::isPushed()
+func 0032899C bool ButtonBase_14::isPushOut()
+func 00225814 WindowConfirm* rp::createWindowConfirm(const char* name, const char* messageLabel, const al::LayoutInitInfo& info)

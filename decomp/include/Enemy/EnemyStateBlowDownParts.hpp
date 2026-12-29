@@ -1,0 +1,9 @@
+#pragma once
+
+
+class EnemyStateBlowDownNrvBlowDown;
+class EnemyStateBlowDownParam;
+
+extern EnemyStateBlowDownNrvBlowDown sEnemyStateBlowDownNrvBlowDown;
+extern EnemyStateBlowDownParam sEnemyStateBlowDownParamDefault;
+extern EnemyStateBlowDownParam sEnemyStateBlowDownParamStrong;

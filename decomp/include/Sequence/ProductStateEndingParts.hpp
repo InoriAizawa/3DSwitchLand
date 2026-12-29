@@ -1,0 +1,20 @@
+#pragma once
+
+#include "Types.hpp"
+
+class ProductStateEndingNrvDestroyEndRoll;
+class ProductStateEndingNrvDestroyLetter;
+class ProductStateEndingNrvLoadEndRoll;
+class ProductStateEndingNrvLoadLetter;
+class ProductStateEndingNrvPlayLetter;
+class ProductStateEndingNrvSave;
+
+extern u8 data_003AE2A0[];
+extern u8 data_003D5E3C[];
+extern ProductStateEndingNrvLoadEndRoll sProductStateEndingNrvLoadEndRoll;
+extern ProductStateEndingNrvDestroyEndRoll sProductStateEndingNrvDestroyEndRoll;
+extern ProductStateEndingNrvLoadLetter sProductStateEndingNrvLoadLetter;
+extern ProductStateEndingNrvPlayLetter sProductStateEndingNrvPlayLetter;
+extern ProductStateEndingNrvDestroyLetter sProductStateEndingNrvDestroyLetter;
+extern ProductStateEndingNrvSave sProductStateEndingNrvSave;
+extern s32 sProductStateEndingThreadPriorities[7];

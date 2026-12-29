@@ -1,0 +1,362 @@
+class C_003D2BB4 Kameck
+class 003BB728 KameckNrvPressDown
+class 003BB738 KameckNrvHipDropDown
+class 003BB748 KameckNrvBlowDown
+class 003BB708 KameckNrvMove
+class 003BB6B8 KameckNrvAppear
+class 003BB718 KameckNrvHit
+class 003BB6C8 KameckNrvWait
+class 003BB6F8 KameckNrvHide
+class 003BB6D8 KameckNrvAttackStart
+class 003BB6E8 KameckNrvAttack
+class 003B73AC SuperLeafNrvWait
+class 003B73BC SuperLeafNrvAppearOnSpot
+class 003B73CC SuperLeafNrvPopUpAbove
+class 003B73DC SuperLeafNrvPopUpFront
+class 003B73EC SuperLeafNrvTakeOut
+class 003B73FC SuperLeafNrvFallLeaf
+class 003B740C SuperLeafNrvOnGround
+class 003B7CE0 CourseSelectBGNrvEmpty
+class 003A2D94 al::SimpleLayoutAppearWaitEndNrvEnd
+class S_0027A7BC sead::FreeList
+class S_00283D68 nn::fnd::ExpHeapAllocator
+class C_003B1280 CoinChargerNrvWait
+same S_002D3FD4 nn::fnd::ExpHeapAllocator
+same S_00283A3C_0 cfl::Texture
+same S_00278C28_0 al::ByamlHeader
+same S_00105274 al::ByamlHeader
+same S_002806C8 nn::fnd::ExpHeap
+enum Scene/SceneObjId s32 { cSceneObjId_CameraDirector = 0, cSceneObjId_CameraShaker = 1, cSceneObjId_PlayerHolder = 2, cSceneObjId_SwitchAreaDirector = 3, cSceneObjId_SceneAudio = 4, cSceneObjId_SoundEmitAreaHolder = 5, cSceneObjId_AudioVolumeSettingAreaHolder = 6, cSceneObjId_CoinRotater = 7, cSceneObjId_CommonLayoutHolder = 8, cSceneObjId_CounterHolder = 9, cSceneObjId_ItemDirector = 0xA, cSceneObjId_GororiHolder = 0xB, cSceneObjId_GororiBigHolder = 0xC, cSceneObjId_CounterTimeLimit = 0xD, cSceneObjId_TimerSePlayer = 0xE, cSceneObjId_StageInfo = 0xF, cSceneObjId_BlockRailHolder = 0x10, cSceneObjId_PatapataWingWarper = 0x11, cSceneObjId_ItemStockDirector = 0x12, cSceneObjId_WaterFlowHolder = 0x13, cSceneObjId_GhostPlayerRecorder = 0x14, cSceneObjId_CourseSelectWorldIndex = 0x15, cSceneObjId_GyroInput = 0x16 }
+enum Library/Cfl/CflTextureFormat s32 { cCflTextureFormat_L4 = 0, cCflTextureFormat_L8 = 1, cCflTextureFormat_A4 = 2, cCflTextureFormat_A8 = 3, cCflTextureFormat_LA4 = 4, cCflTextureFormat_LA8 = 5, cCflTextureFormat_HILO8 = 6, cCflTextureFormat_RGB565 = 7, cCflTextureFormat_RGB8 = 8, cCflTextureFormat_RGB5A1 = 9, cCflTextureFormat_RGBA4 = 0xA, cCflTextureFormat_RGBA8 = 0xB, cCflTextureFormat_ETC1 = 0xC, cCflTextureFormat_ETC1A4 = 0xD }
+enum Library/Cfl/CflCombiner s32 { cCflCombiner_Constant = 0, cCflCombiner_Texture = 1, cCflCombiner_TextureModulate = 2, cCflCombiner_TextureAlpha = 3 }
+struct sead::Matrix33f 24
+struct sead::Matrix22f 10
+struct al::ByamlHeader 10
+struct RailPointQueue 10
+file C_003C48A8 Enemy/KillerBase
+file C_003C5AF0 Item/CoinCharger
+file C_003CFA14 Layout/CommonLayoutHolder
+file C_003D2BB4 Enemy/Kameck
+file C_003D5474 Item/SuperLeaf
+file C_003D7EE0 Library/Nn/ExpHeap
+file C_003DA4C0 Library/Sead/FormatFixedSafeString16
+file F_002744DC Scene/SceneUtil
+file F_00275730 Sound/SoundListenerChangerInit
+file F_002757F8 Item/ItemDirectorCoinCharger
+file F_0027652C Sequence/CourseIdUtil
+file F_0027676C Library/Screen/TopScreenAspect
+file F_00276850 Player/PlayerActorInitInfo
+file F_00276A90 Library/Placement/PlacementUtil
+file F_00276E98 Layout/CounterTimeLimitStop
+file F_00277258 Scene/SceneUpdate
+file F_002779BC Library/Math/LerpValue
+file F_00277B50 Library/Placement/PlacementArg7ToArg5
+file F_00277D8C Library/LiveActor/InitActorWithPlacementInfo
+file F_00278318 Library/Resource/ObjectDataByml
+file F_00278604 Player/PlayerPuppetMsg
+file F_00278924 Library/Math/QuatDir
+file F_00278BEC Library/Layout/PaneLocalTrans
+file F_00278C28 Layout/PaneMovementSound
+file F_002791B4 Library/LiveActor/ActorTransXYZ
+file F_0027931C Library/HitSensor/SensorPlayerOnly
+file F_002794C8 Library/Placement/PlacementArg4Bool
+file F_002796B8 Library/HitSensor/HitCylinderSensor
+file F_0027994C Enemy/RailPointListNext
+file F_002799E4 Library/Nerve/NerveGreaterStep
+file F_00279BC4 Enemy/EnemyAttackUnlessTrampled
+file F_00279C84 Library/Nerve/NerveRate
+file F_00279E44 Library/LiveActor/ActorVelocityScale
+file F_00279F98 Library/Movement/AddVelocityAgainstGravity
+file F_0027A1F4 Enemy/EnemyAttackCylinder
+file F_0027A6F8 Library/Math/ParallelDirection
+file F_0027A9CC Library/Placement/LinksActorInit
+file F_0027AAE4 Library/Placement/LinksActorInfo
+file F_0027ACBC Library/Nn/AppletSleep
+file F_0027ADA0 Library/Thread/AsyncFunctorThreadStart
+file F_0027AFDC Library/Placement/PlacementArg7Bool
+file F_0027B0F8 Enemy/EnemyStateBlowDownDir
+file F_0027B1B8 Library/Layout/LayoutKitUpdate
+file F_0027B284 Library/Layout/LayoutKit
+file F_0027B6FC Enemy/EnemyBlowDownMsg
+file F_0027B8F4 Layout/ButtonInvalidate
+file F_0027BA6C Save/GameDataFileStarNum
+file F_0027BE98 Library/Effect/EffectEmitAtPos
+file F_0027BFF8 Library/Movement/TurnFrontToDirH
+file F_0027C190 Library/Math/MatrixMake
+file F_0027C1DC Library/Math/MatrixCalc
+file F_0027C8D4 Library/Math/MatrixIdentity
+file F_0027CA28 Library/Math/Matrix44AndVector
+file F_0027CC5C Library/Math/VectorCalc
+file F_0027CF64 Library/Rail/RailClippingInit
+file F_0027D540 Library/HitSensor/SensorMsg41
+file F_0027DB44 Player/PlayerTrampleMsg
+file F_0027DB90 Library/HitSensor/SensorMsgPlayerAttack
+file F_0027DCD8 Player/PlayerPropertyFront
+file F_0027DF30 Input/PadHoldLeft
+file F_0027DFE0 Layout/ButtonGroupUtil
+file F_0027E280 Layout/ButtonGroupCreate
+file F_0027E734 Layout/ButtonGroupStartFromFirst
+file F_0027E894 Layout/ButtonGroupReset
+file F_0027EBF4 Library/Switch/StageSwitchDeadOn
+file F_0027EE08 Library/Placement/PlacementArg3Bool
+file F_0027EF68 Library/Placement/PlacementObjectName
+file F_0027F114 Player/PlayerAttackMsg
+file F_0027F23C Library/LiveActor/ActorActionStart
+file F_0027F338 Library/Nerve/NerveGreaterEqualStep
+file F_0027F434 Library/KeyPose/KeyPoseMove
+file F_0027F50C Library/Nerve/NerveFirstStep
+file F_0027FBD8 Library/Switch/StageSwitchA
+file F_00280164 Item/ItemMoveParam
+file F_002805B0 Item/ItemAppear
+file F_00280654 Library/Cfl/CflShape
+file F_00282B7C Library/Cfl/CflMaskPart
+file C_003C4894 Item/ItemDirectorInit
+note nn::fnd::ExpHeapAllocator Lets the photo writer's JPEG library take its memory from a heap in the writer's work buffer.
+note 00276DB8 The stage stands still while an item from the bottom screen is introduced or confirmed, or while a warp starts.
+note 00274710 Something, such as a warp pipe or a flag pole, holds the player.
+note 0028208C Writes the vertices as fixed attributes into the command list: mode 5 is a strip, 6 a fan and anything else triangles.
+note 002823B0 The last three arguments receive where in the written commands the texture's address, its filter and the texture switches lie.
+note 00283A3C The two flags pass on to drawBackground.
+note Kameck Follows its rail from point to point: it hides, moves unseen, appears again and throws magic balls at the player.
+note CourseSelectBGNrvEmpty Does nothing, and nothing switches to it.
+note al::ByamlHeader What a file of keys and values starts with; its places are counted from here, and 0 stands for none.
+note 0027C148 Tells whether the actor goes toward the rail's end, not whether the rail is a loop.
+note C_003D7EE0 The table of an nn::fnd::ExpHeap without a lock; the struct is ExpHeap.
+field sead::Matrix33f 0 f32 m[9]
+field sead::Matrix22f 0 f32 m[4]
+field Kameck 60 sead::PtrArray<C_003D4F10> mMagicBalls
+field Kameck 80 sead::Vector3f mRailPointPos
+field Kameck 8C s32 mRailPointIndex
+field Kameck 90 sead::Vector3f mMoveOffset
+field Kameck 9C EnemyStateBlowDown* mStateBlowDown
+field Kameck A0 EnemyStatePressDown* mStateHipDropDown
+field Kameck A4 sead::Vector3f mClippingTrans
+field Kameck B0 sead::Vector3f mAttackTarget
+field SuperLeaf 64 ItemMoveParam* mMoveParam
+field SuperLeaf 68 al::NerveStateBase* mScaleState
+field sead::FreeList 0 void* mFree
+field sead::FreeList 4 void* mWork
+field cfl::Texture 0 s32 mId
+field cfl::Texture 24 CflTextureFormat mFormat
+field cfl::CharModelWork 710 s32 mMipFilterCommandNum
+field cfl::CharModelWork 714 u32* mMipFilterCommands[8]
+field cfl::CharModelWork 738 s32 mTextureEnableCommandNum
+field cfl::CharModelWork 73C u32* mTextureEnableCommands[13]
+field cfl::Shader 48 s32 mAttributeMapLow
+field cfl::Shader 4C s32 mAttributeMapHigh
+field al::ByamlHeader 0 u16 mTag
+field al::ByamlHeader 2 u16 mVersion
+field al::ByamlHeader 4 s32 mKeyTableOffset
+field al::ByamlHeader 8 s32 mStringTableOffset
+field al::ByamlHeader C s32 mRootOffset
+field al::ByamlIter 0 const al::ByamlHeader* mHeader
+field al::ByamlIter 4 const u8* mRootNode
+field nn::fnd::ExpHeapAllocator 4 nn::fnd::ExpHeap mHeap
+field RailPointQueue 0 sead::Vector3f* mPoints
+field RailPointQueue 4 s32 mCapacity
+field RailPointQueue 8 s32 mFirst
+field RailPointQueue C s32 mNum
+field RailPointList 4 RailPointQueue* mQueue
+field RailPointList 8 s32 mPointIndex
+field CounterTimeLimit 38 s32 mTimeUpWaitStep
+func 003074E0 Kameck::Kameck(const sead::SafeString& name)
+func 00306F48 void Kameck::nextRailPoint(sead::Vector3f* pos)
+func 003072AC void Kameck::exeAttack()
+func 0027A944 SuperLeaf::SuperLeaf(const sead::SafeString& name)
+func 002CF858 void rp::changePlayerFigureBySuperLeaf(al::HitSensor* playerSensor)
+func 002CFA40 bool rp::addItemStockSuperLeaf(const sead::Vector3f& position)
+func 00275820 ItemDirector::ItemDirector(bool isLeafSpecial, bool isOneUpDouble, s32 createNum)
+func 0027A7BC void sead::FreeList::setWork(void* work, s32 elemSize, s32 num)
+func 00274710 bool rp::isPlayerBind()
+func 0027472C bool rp::isPadTriggerStartOrSelect(s32 port)
+func 00276AA8 bool al::tryGetRotate(sead::Vector3f* rotate, const al::ActorInitInfo& info)
+func 00276DB8 bool ItemStockDirector::isStopStage() const
+func 002775A4 void ItemStockDirector::update()
+func 0027B26C void PatapataWingWarper::update()
+func 0027DC8C bool rp::tryAppear(al::LayoutActor* layout)
+func 0027A834 CoinCharger::CoinCharger(const al::LayoutInitInfo& info)
+func 0027C1DC void sead::Matrix44f::setRotationTranslation(const sead::Matrix33f& rotation, const sead::Vector3f& translation, const sead::Vector4f& lastRow)
+func 0027C200 void sead::Matrix22f::setMultiply(const sead::Matrix22f& a, const sead::Matrix22f& b)
+func 0027C234 void sead::Matrix33f::setInverse(const sead::Matrix33f& matrix)
+func 0027C338 void sead::Matrix33f::setInverseTranspose(const sead::Matrix33f& matrix)
+func 0027C434 void sead::Matrix33f::setMultiply(const sead::Matrix33f& a, const sead::Matrix33f& b)
+func 0027C4DC void sead::Matrix33f::setTranspose(const sead::Matrix33f& matrix)
+func 0027C508 void sead::Matrix33f::makeZero()
+func 0027CA28 void sead::Matrix44f::transpose()
+func 0027CA60 void sead::Matrix44f::setTranspose(const sead::Matrix44f& matrix)
+func 0027CAAC void sead::Matrix44f::makeZero()
+func 0027CAD4 void sead::Matrix44f::makeIdentity()
+func 00281CF0 void nn::math::MTX34Mult(sead::Matrix34f* out, const sead::Matrix34f* a, const sead::Matrix34f* b)
+func 0027C190 void makeMatrix(sead::Matrix34f* out, const sead::Matrix33f* rotation, const sead::Vector3f* translation)
+func 0027C1B0 void sead::copyMatrix(sead::Matrix34f* out, const sead::Matrix34f* matrix)
+func 0027CBD0 void rotateVector(sead::Vector3f* out, const sead::Matrix33f* matrix, const sead::Vector3f* vector)
+func 00332864 al::ISceneObj* al::tryGetSceneObj(SceneObjId index)
+func 002775B8 al::ISceneObj* al::getSceneObj(SceneObjId index)
+func 00276588 al::ISceneObj* al::createSceneObj(SceneObjId index)
+func 001CB484 void al::setSceneObj(al::ISceneObj* sceneObj, SceneObjId index)
+func 00332838 bool al::isExistSceneObj(SceneObjId index)
+func 0015DF28 al::ISceneObj* createSceneObjByIndex(SceneObjId index)
+func 00283D68 void nn::fnd::ExpHeapAllocator::free(void* memory)
+func 002D3FD4 void* nn::fnd::ExpHeapAllocator::alloc(u32 size, s32 alignment)
+func 0028208C void cfl::drawPrimitive(const cfl::Shader* shader, s32 mode, s32 indexNum, const u8* indices, const f32* positions, const f32* normals, const f32* texCoords)
+func 002823B0 void cfl::setTexture(const cfl::Texture* texture, const cfl::Shader* shader, s32 filter, s32* addressOffset, s32* filterOffset, s32* enableOffset)
+func 00282B7C void glCopyTexImage2D(s32 target, s32 level, s32 internalFormat, s32 x, s32 y, s32 width, s32 height)
+func 002836F8 void cfl::drawMaskPart(const cfl::MaskPart* part)
+func 00283958 void cfl::setCombiner(const cfl::Shader* shader, CflCombiner combiner, bool isResetOthers)
+func 00283A3C void cfl::setRenderTarget(cfl::Texture* const* target, s32 width, s32 height, bool isClear, u32 clearColor, bool isClearBehind)
+func 002812E8 s32 nn::fs::createDirectory(const char16* path)
+func 00278318 const u8* al::getObjectDataByml(const sead::SafeString& archiveName, const sead::SafeString& bymlName)
+func 0027A814 void sead::PtrArrayImpl::setBuffer(s32 ptrNumMax, void* buffer)
+func 00276A90 bool al::isPlaced(const al::ActorInitInfo& info)
+func 00276B4C bool al::tryGetTrans(sead::Vector3f* trans, const al::ByamlIter& iter)
+func 00276BE8 bool al::tryGetObjectName(const char** objectName, const al::ByamlIter& iter)
+func 00276C00 void al::initActorInitInfo(al::ActorInitInfo* info, const al::ByamlIter* placementInfo, const al::ActorInitInfo& baseInfo)
+func 00276C58 bool al::tryGetPlacementInfo(al::ByamlIter* placementInfo, const al::Resource* resource, const char* listName)
+func 00277C80 bool al::isMsgKickKouraBreak(u32 msg)
+func 00277D8C void al::initCreateActorWithPlacementInfo(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00278658 void al::calcFrontDir(sead::Vector3f* frontDir, const al::LiveActor* actor)
+func 00278718 bool al::isMsgPlayerBoomerangBreak(u32 msg)
+func 00278C28 bool al::ByamlIter::tryGetFloatByKey(f32* value, const char* key) const
+func 0027C148 bool al::isLoopRail(const al::LiveActor* actor)
+func 00279D0C bool al::isStep(const al::IUseNerve* user, s32 step)
+func 00279E44 void al::startHitReactionOnGround(al::LiveActor* actor)
+func 0027AAE4 const char* al::getLinksActorObjectName(const al::ActorInitInfo& info, s32 index)
+func 0027AB5C s32 al::calcLinkChildNum(const al::ActorInitInfo& info)
+func 0027B0F8 bool al::isSensorPlayer(const al::HitSensor* sensor)
+func 0027BA6C void MiiIconDrawer::drawStoreData(const cfl::StoreData* mii, MiiTexture* texture, s32 expression)
+func 0027DB90 bool al::isMsgPlayerFireBallAttack(u32 msg)
+func 0027DBA0 bool al::isMsgPlayerTailAttack(u32 msg)
+func 0027DBB0 bool al::isMsgPlayerBoomerangReflect(u32 msg)
+func 0027DC10 bool al::isMsgPlayerStatueTouch(u32 msg)
+func 0027DC30 bool al::isSensorName(const al::HitSensor* sensor, const char* name)
+func 0027DC38 bool al::isMsgPlayerInvincibleAttack(u32 msg)
+func 0027DC48 bool al::isMsgPlayerInvincibleTouch(u32 msg)
+func 0027DCD8 void PlayerProperty::setFrontVec(const sead::Vector3f& frontVec)
+func 0027EF68 bool al::isObjectName(const al::ActorInitInfo& info, const char* objectName)
+func 0027F1B0 bool al::isMsgPlayerRollingAttack(u32 msg)
+func 0027F338 bool al::isGreaterEqualStep(const al::IUseNerve* user, s32 step)
+func 0027F50C bool al::isFirstStep(const al::IUseNerve* user)
+func 0027FBD8 void al::startNerveAction(al::LiveActor* actor, const char* actionName)
+func 00280654 void al::invalidateClipping(al::LiveActor* actor)
+func 00281A4C void nngxStopCmdlist()
+func 002806C8 void nn::fnd::ExpHeap::initialize(s32 address, s32 size, s32 options)
+func 00283E48 void nn::fnd::ExpHeap::finalizeHead()
+func 00283D70 void nn::fnd::ExpHeap::free(void* memory)
+func 00153C54 RailPointList::RailPointList(al::LiveActor* host, s32 pointIndex)
+template 0027BA00 sead::FormatFixedSafeString<16>::FormatFixedSafeString(const char* format, ...)
+var 003A8570 u8 cCflTextureHwFormats[14]
+var 003A7A68 u8 cCflHwWrapModes[3]
+var 003A7A74 u8 cCflMaskPartIndices[4]
+var 003A8120 s32 cCflAttributeSizes[3]
+var 003A812C s32 cCflDrawBeginCommand[22]
+var 003A8184 s32 cCflDefaultAttribute[4]
+var 003A8194 s32 cCflDrawEndCommand[14]
+var 003A8580 s32 cCflTextureEnableCommand[6]
+var 003A7E40 s32 cCflDisableTextureCommand[4]
+var 003A7EF0 s32 cCflConstantCombinerCommand[4]
+var 003A7F00 s32 cCflTextureAlphaCombinerCommand[4]
+var 003A7F10 s32 cCflTextureCombinerCommand[4]
+var 003A7F20 s32 cCflPassCombinerCommand[20]
+var 003A85F8 s32 cCflDrawShapeCommands[48]
+var 003A8100 s32 cCflRenderTargetCommand[8]
+var 0042F644 EnemyStateBlowDownParam sKameckBlowDownParam
+var 0042F660 EnemyStatePressDownParam sKameckHipDropDownParam
+var 0041CFB3 bool sIsCommandListSaving
+var 0041D108 s32 sCommandListSaveOffset
+var 0041D10C s32 sCommandListSaveRequest
+var 003A8334 sead::Vector3f cCflDefaultHeadVector
+var 003A8340 s32 cCflShapeAttributeSizes[3]
+var 003A81CC s32 cCflFixedAttributeCommand[6]
+var 003A8598 s32 cCflDrawIndexedCommands[24]
+var 003F0EFC CoinChargerNrvWait sCoinChargerNrvWait
+var 0042F29C ItemStateScaleParam sItemScaleParam
+local 002745BC givenFarClip=c,0.5.G0 aspect=17,0.0.s0 stereoLevel=2b,0.2.s16
+local 002746F4 stateInfo=0,0.1.r0
+local 00274710 stateInfo=0,0.1.r0
+local 0027472C isTrigger=5,0.1.r0
+local 00275820 oneUpCreateNum=0,0.9.r1 popCoinPool=21,0.1.r0 newPopCoinPool=26,0.2.r5 countUpCoinPool=66,0.5.r0 newCountUpCoinPool=4c,0.2.r5 fireFlowerPool=6d,0.3.r0 newFireFlowerPool=75,0.2.r5 oneUpPool=94,0.2.r0 newOneUpPool=9b,0.2.r5 oneUpFastPool=bc,0.3.r0 newOneUpFastPool=c4,0.0.r5 poisonPool=e7,0.2.r0 poolBuffer=ee,0.4.r2 poolSize=ee,0.5.r1
+local 0027A7BC elemWords=0,0.4.r12 wordIndex=a,0.5.r2 restNum=a,0.1.r3
+local 00276AB0 value=b20 isFound=0,0.3.r0
+local 00276B4C value=b20 isFound=0,0.3.r0
+local 00276C58 result=0,0.1.r0 allInfos=b1030 stageData=b20
+local 0027768C cameraUp=b20
+local 002778A8 segment=b28 rate=0,0.28.s0
+local 002779BC clampedRate=0,0.0.s3
+local 00277A00 actorMtx=b40
+local 00277BBC stateInfo=0,0.1.r0
+local 00277BD8 isBody=0,0.1.r0
+local 00278658 actorMtx=b38
+local 002786A4 puppet=0,0.3.r0
+local 002786EC stateInfo=0,0.1.r0
+local 00278A1C productX=0,0.15.s0 productY=0,0.17.s1 productZ=0,0.25.s6 productW=0,0.16.s3
+local 00278AB4 isKilled=0,0.1.r0
+local 00278AE8 isBlowDown=21,0.1.r0
+local 00278C64 isFound=0,0.8.r0 vecIter=b1020 vecX=b28 vecY=b24 isAnyFound=e,0.4.r4
+local 00278D04 inputFunctionName=b20 functionName=0,0.24.r6 volumeIter=b1030 pitchIter=b1028
+local 00278E6C volume=0,0.11.r0 pitch=17,0.2.r0
+local 00278F3C input=15,1.0.s0 volumeInput=23,0.2.s0 volumeRate=27,1.0.s19 pitchInput=3d,0.1.s0 pitchRate=40,1.0.s0
+local 002796F4 distX=0,0.15.s0 distY=0,0.17.s1 distZ=0,0.17.s2
+local 0027994C isClosed=0,0.4.r0 isGoingToEnd=11,0.0.r0 nextIndex=15,1.0.r0 pointNum=1a,0.1.r0 closedPointNum=9,0.0.r0
+local 00306CD4 trampleNerve=2f,1.0.r0 isReceived=38,1.0.r0
+local 00306F48 offset=b20 isClosed=0,0.2.r0 isGoingToEnd=10,0.0.r0 nextIndex=14,1.0.r0 pointNum=19,0.1.r0 closedPointNum=8,0.0.r0
+local 00307008 i=0,0.5.r4 magicBall=b,0.1.r0 newMagicBall=b,0.2.r2 addedMagicBall=16,0.0.r6 blowDownState=26,0.5.r0 hipDropDownState=35,0.7.r0
+local 00348090 restRate=1a,0.6.s16 offset=b20 newTrans=b1020
+local 00348184 isInvincible=f,0.0.r0
+local 00348210 isPlayerNear=11,0.5.r0 isEnd=20,0.1.r0 isInvincible=25,0.0.r0
+local 002799E4 nerveKeeper=0,0.3.r0
+local 00279D0C nerveKeeper=0,0.3.r0
+local 00279C84 nerveKeeper=0,0.4.r0 rate=0,0.11.s0
+local 00279A0C rotation=b20
+local 00279D4C isAppeared=5,1.0.r0
+local 00279E54 velocity=0,0.4.r0
+local 00279F98 accelVec=b24 velocity=0,0.15.r0
+local 0027A210 diff=b20 verticalDiff=b38
+local 0027A290 innerRadius=0,0.7.s17 isHit=67,1.0.r0 upX=13,0.14.s18 upY=13,0.15.s19 upZ=13,0.16.s20 upRate=2f,0.12.s17 absUpRate=3f,0.0.s0 gravity=13,0.9.r0
+local 0027A71C crossX=0,0.6.s1 crossY=d,0.3.s1 crossZ=17,0.1.s1 isParallel=1e,1.0.r0
+local 0027A834 gameCountUp=0,0.15.r0
+local 00323544 onSpotState=17,0.4.r0 popUpForwardState=21,0.6.r0 popUpAboveState=30,0.6.r0 takeOutState=40,0.6.r0 fallLeafState=4e,0.6.r0 onGroundState=67,0.4.r0
+local 002CF858 figure=b10
+local 0027A9CC linkIter=b18 linkInfo=b30
+local 0027AAE4 childrenIter=b1020 childIter=b28 objectName=b18
+local 0027AB5C childrenIter=b1010 childNum=0,0.6.r0
+local 0027ACE8 isPressed=4,0.0.r0
+local 0027B110 front=b1018 sensorTrans=0,0.2.r0
+local 0027B1B8 playerPos=b18 cameraPos=6,0.0.r0 limitParallax=6,0.20.s0
+local 0027B760 isReceived=26,0.1.r0
+local 0027B924 physicalAddress=1b,1.10.r5
+local 0027BB08 isAllGoalTop=0,0.2.r11 isAllCleared=0,0.3.k-132 isAllClearedByBoth=0,0.4.r10 isAllCollectCoinGot=0,0.5.k-152 isNormalEnding=0,0.9.k-112 isCompleteEnding=0,0.13.k-148 courseId=b80 isStage=14,0.4.r0 isSpecialWorld=22,0.1.r0 coinCourseId=b30 collectCoinNum=30,0.4.r8 coinIndex=30,0.5.r4 flagName=b6c isGot=44,0.1.r0 isMarioCleared=5c,0.3.r0 isLuigiCleared=69,0.1.r0 isAllComplete=73,0.2.r0 starNum=78,1.0.r0
+local 0027BFF8 cosDegree=0,0.6.s16
+local 0027C234 determinant=0,0.15.s10 inverseDeterminant=1f,0.0.s15
+local 0027C338 determinant=0,0.15.s10 inverseDeterminant=1f,0.0.s15
+local 0027C524 determinant=0,0.19.s10 inverseDeterminant=26,0.0.s15
+local 0027C66C determinant=0,0.19.s10 inverseDeterminant=26,0.0.s15
+local 0027CB00 length=0,0.3.s0 inverseLength=8,0.1.s6
+local 0027CC74 inverseDivisor=0,0.1.s2
+local 0027CCB4 length=0,0.4.s0 inverseLength=9,0.1.s6
+local 0027CD34 isTurned=0,0.1.r5 absSpeed=d,0.0.s0
+local 0027CF64 clippingRadius=b10
+local 0027CF9C absEndHeight=b,0.3.s3 endRate=19,0.3.s0 otherRate=19,0.5.s3 quad=2c,0.3.s1 linear=19,0.2.s6
+local 0027DBC0 velocity=0,0.4.r0
+local 0027DC58 layoutPos=b18
+local 0027DCEC sinX=0,0.4.s16 sinY=0,0.7.s17 sinZ=0,0.10.s18 cosX=0,0.15.s20 cosY=0,0.19.s19 cosZ=0,0.20.s0
+local 0027DDBC frameRatio=d,0.3.s17
+local 0027E734 center=b20 size=b18
+local 0027EF68 name=b10 isEqual=b,0.2.r0
+local 0027F434 distX=0,0.10.s1 distY=0,0.11.s0 distZ=0,0.9.s3
+local 0027F480 speedArg=b10 speed=0,0.6.s0
+local 0027F4CC moveTimeArg=b8 moveTime=0,0.7.r0
+local 0027FC00 listener=1b,1.0.r5
+local 0027F1C0 isBelow=0,0.3.r0
+local 0028186C command=b34 commandSize=b28 commandStart=0,0.22.r5 addressOffset=b1c filterOffset=b20 enableOffset=b24 addressPlace=0,0.35.r0
+local 002823B0 textureCommand=b3c physicalAddress=22,0.3.r0 texCoordCommand=b6c enableCommand=b54
+local 00282B7C memoryArea=0,0.10.r3 texture2D=4f,1.2.r12 textureCube=30,1.2.r12 dirtyBit=41,0.2.r1
+local 00283958 command=b20
+local 00283A3C texture=0,0.3.r4 dataSize=1b,0.7.r1 glFormat=43,0.5.r1 physicalAddress=62,0.3.r0 sizeWord=62,0.23.r0
+local 0028208C arrays=b40 sizes=b4c beginCommand=bac endCommand=be8 array=55,0.0.r14 arraySize=58,0.1.r11 element=58,0.8.r1 commandPointer=9e,0.12.r0
+local 002836F8 posX=0,0.5.s19 posY=0,0.6.s20 modelMtx=b58 rotationMtx=bd8 aspectMtx=b10d8 translationMtx=b20d8 positions=b88 texCoords=ba8 left=0,0.52.s16 texRight=0,0.53.s0 texLeft=0,0.54.s1 right=43,0.1.s2 widthRate=43,0.34.s2 heightRate=43,0.42.s3
+local 00280790 resourceSize=0,0.18.r0 resource=13,1.0.r8 data=94,0.0.r0 vertexData=95,0.0.r1 indexInfo=95,0.1.r2 positionNum=95,0.2.r8 normalNum=95,0.3.r9 texCoordNum=95,0.4.r10 scaleZ=ab,0.0.s0 vertexNum=f0,1.0.r0 attributeSizes=b64 attributeData=b70 attributeOffsets=b7c position=108,0.3.r0 normal=147,0.4.r0 normalIndex=147,0.5.r2 restData=f4,0.2.r6 vertexBufferSize=1dd,0.4.r9 primitive=228,0.1.r0 indexSize=247,1.0.r0 triangleIndex=249,0.4.r4 triangleCells=249,0.5.k-144 triangleSize=249,0.7.k-140 triangleNum=249,0.9.r0 triangle=249,0.0.r7 keptTriangles=249,0.3.r8 columnRange=256,0.3.r0 rowRange=256,0.4.r1 row=256,0.6.r12 rowEnd=256,0.8.r11 columnEnd=262,0.0.r3 cellIndex=263,0.1.r1 column=263,0.2.r0 indexBufferSize=285,0.1.r7
+local 002812E8 archive=0,0.1.r0 letter=a,0.0.r0 pathInfo=b18
+local 00281404 vertexAddress=8,0.2.r4 lowAddress=13,1.0.r0 baseAddress=14,0.0.r7 formatCommand=b44 attributeMap=b4c setupCommands=b118 fixedValue=b128 packedValue=b134 attributeIndex=69,0.13.r4 fixedIndex=c4,0.29.r8 indexOffset=e4,0.2.r9 primitive=e7,0.0.r0 primitiveMode=e7,0.2.r7
+local 00281E44 path=b240 deleteResult=a,0.7.r0
+local 00282D18 isLutChanged=13d,0.1.r2 lutIndex=13d,0.2.r1 lut=142,1.2.r0 collection=134,0.0.r9 newCollection=11a,0.0.r9 lutObject=1fb,0.0.r7 newLutObject=1df,0.0.r10
+local 0028358C node=a,1.0.r0 bucket=18,0.2.r1 prevNode=18,0.3.r11 prevId=25,0.1.F0 nextNode=33,0.0.r1 isUsed=33,0.2.r12

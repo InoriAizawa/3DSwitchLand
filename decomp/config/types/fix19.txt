@@ -1,0 +1,13 @@
+# What the calls through tables, the results and the arguments that are only handed on showed (2026-12-28).
+slot al::SeadAudioPlayer 08 bool loadItem(s32 itemId, s32 loadFlag)
+slot al::CollisionPartsKeeperBase 00 void endInit()
+slot al::CollisionPartsKeeperBase 04 void addCollisionParts(al::CollisionParts* parts)
+slot al::CollisionPartsKeeperBase 08 void connectToCollisionPartsList(al::CollisionParts* parts)
+slot al::CollisionPartsKeeperBase 0C void disconnectToCollisionPartsList(al::CollisionParts* parts)
+slot al::CollisionPartsKeeperBase 14 s32 checkStrikeSphere(al::SphereHitInfoPool* pool, const al::SphereCheckInfo& info, bool isMovingReaction)
+slot al::CollisionPartsKeeperBase 18 s32 checkStrikeArrow(al::ArrowHitInfoPool* pool, const al::ArrowCheckInfo& info)
+slot al::CollisionPartsKeeperBase 1C s32 checkStrikeSphereForPlayer(al::SphereHitInfoPool* pool, const al::SphereCheckInfo& info)
+slot al::CollisionPartsKeeperBase 20 void movement()
+func 001E4C64 al::ActionPadAndCameraInfo::ActionPadAndCameraInfo()
+struct PhotoInfoEntry 98 PhotoInfo
+note PhotoInfoEntry One photo in the file phtcache.bin: what is known about it, and the faces in it.

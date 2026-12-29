@@ -1,0 +1,1017 @@
+class 003D9F7C sead::TextStreamFormat
+class S_00221D18 sead::StreamSrc
+class 003BB498 IndyNrvWalk
+class 003BB4A8 IndyNrvWait
+class 003BB4B8 IndyNrvTurn
+class 003BB4C8 IndyNrvAttackSuccess
+class 003BB4D8 IndyNrvPanicStart
+class 003BB4E8 IndyNrvPanicStartReaction
+class 003BB4F8 IndyNrvPanic
+class 003BB508 IndyNrvPanicTurn
+class 003BB518 IndyNrvPanicEnd
+class 003BB528 IndyNrvPressDown
+class 003BB538 IndyNrvBlowDown
+class 003D2304 Gesso
+class 003BAFDC GessoNrvWait
+class 003BAFEC GessoNrvChase
+class 003BAFFC GessoNrvAttackSign
+class 003BB00C GessoNrvAttack
+class 003BB01C GessoNrvAttackHitCeiling
+class 003BB02C GessoNrvAttackEnd
+class 003BB03C GessoNrvRecover
+class 003BB04C GessoNrvReaction
+class 003BB05C GessoNrvPressDown
+class 003BB06C GessoNrvBlowDown
+class 003DA0B0 sead::ControllerWrapper
+class S_C_003D9944_4C sead::NarcFileEntry
+class S_C_003D9944_50 sead::NarcDirectoryEntry
+class S_0028E30C sead::ThreadDelegate
+class S_C_003D9BD8_48 sead::PauseFlagCallback
+class S_0021D154 PhotoArchiveCache
+class C_003DACFC PhotoDatabase
+same S_0021D330 PhotoDatabase
+class S_0021D4AC PhotoKeyArray
+class C_003DAD58 PhotoRef
+same S_0021D2B8 PhotoRef
+class S_002FF934_ PhotoStateTable
+class S_002FF934 PhotoStates
+class S_0021DCF0 PhotoCrc16
+class S_0030115C PhotoFileAttributes
+class C_003DA820 nw::eft::EmitterSimpleCalc
+class C_003DA82C nw::eft::EmitterComplexCalc
+class C_003DA838 nw::eft::EmitterCompactCalc
+class S_0021F980 nw::eft::EmitterData
+class S_002EB55C nw::eft::ResTexture
+class C_003DA810 nw::eft::Resource
+class S_002E4AB8 nw::eft::ResHeader
+class S_002EB288 nw::eft::ResEmitter
+class S_002EB288_ nw::eft::EmitterSetBackup
+class S_002EF5C0 nw::eft::EditorEmitterSet
+class S_0021F7EC nw::eft::FieldMagnetData
+class S_0021F71C nw::eft::FieldSpinData
+class S_0021F5B0 nw::eft::FieldCollisionData
+class S_0021F574 nw::eft::FieldConvergenceData
+class S_0021F53C nw::eft::FieldPosAddData
+class S_002EF934 nw::eft::CompactRenderer
+class C_003DA61C sead::CtrFileDevice
+class C_003D980C sead::CtrRomFileDevice
+class C_003DA1B4 sead::CtrDataFileDevice
+parent C_003DA82C C_003DA820
+parent C_003D980C C_003DA61C
+parent C_003DA1B4 C_003DA61C
+same S_002DE604 sead::StreamSrc
+same S_002DE8FC sead::StreamSrc
+same S_002DEB4C sead::StreamSrc
+same S_002DEC1C sead::StreamSrc
+same S_002DECEC sead::StreamSrc
+same S_002DEDBC sead::StreamSrc
+same S_002DEE8C sead::StreamSrc
+same S_002DEF5C sead::StreamSrc
+same S_0021E3C4 Gesso
+same S_001D15EC sead::Controller
+same S_0021ED88 sead::TaskBase
+same S_002F2B0C sead::TreeNode
+same S_00223B50 sead::ResourceMgr
+same S_0021D984 PhotoDatabase
+same S_00373D5C PhotoDatabase
+same S_002FB754 PhotoDatabase
+same S_00373CD0 PhotoRef
+same S_002FE560 PhotoAllocator
+same S_002FE560_0 nn::fnd::IAllocator
+same S_0021DCE4 PhotoCrc16
+same S_0021D11C PhotoIndexEntry
+same S_0021DDF0 PhotoMakerNote
+same S_002FF918 PhotoInfoCacheHeader
+same S_0021F3C4 nw::eft::EmitterData
+same S_0021F5B0_ nw::eft::PtclInstance
+same S_0021F3C4_ nw::eft::PtclInstance
+same S_0021FFC4 nw::eft::PtclInstance
+same S_002ECBC8 nw::eft::PtclInstance
+same S_0021FA04 nw::eft::EmitterInstance
+same S_002E3CC4 nw::eft::Resource
+same S_002EB680 nw::eft::Resource
+same S_002EB680_ nw::eft::EmitterSetBackup
+same S_002EF63C nw::eft::EditorEmitterSet
+same S_002EFC3C_______ sead::Vector4f
+same S_002E4438 nw::eft::PtclStripe
+same S_002E2CA0 nn::fs::Directory
+struct PhotoAttribute 6C
+struct nw::eft::EmitterController 18
+struct nw::eft::ResEmitterSetData 1C
+struct nw::eft::ResEmitterSet 28
+struct nw::eft::FieldRandomData 10
+struct nw::eft::FluctuationData C
+struct nn::math::SinCosSample 10
+struct nw::eft::StripeHistory 4C
+struct sead::AtanSample 8
+struct nw::eft::CompactCombinerCommand 28
+struct nn::fs::ArchiveEntry 10
+size sead::NarcDirectoryEntry 8
+size sead::NarcFileEntry 8
+size PhotoArchiveCache 48
+size PhotoDatabase B0
+size PhotoKeyArray 18
+size PhotoRef C
+size PhotoStates 8
+size PhotoCrc16 8
+size PhotoFileAttributes 4
+size nw::eft::EmitterData 2F4
+size nw::eft::ResTexture 10
+size nw::eft::ResEmitter 8
+size nw::eft::EmitterSetBackup 1C
+size nw::eft::FieldMagnetData 14
+size nw::eft::FieldSpinData 8
+size nw::eft::FieldCollisionData C
+size nw::eft::FieldConvergenceData 10
+size nw::eft::FieldPosAddData C
+size nw::eft::CompactRenderer 39AA8
+size sead::CtrFileDevice 54
+size nn::fs::Directory 8
+size sead::MethodTreeNodeDelegate 10
+file C_003D208C Enemy/Indy
+file F_0021E330 Enemy/GessoUpdateVelocity
+file C_003DA754 Library/Sead/Heap
+file C_003D9F7C Library/Sead/TextStreamFormat
+file C_003DA0B0 Library/Sead/ControllerWrapper
+file C_003D9F44 Library/Sead/DirectProjection
+file F_0021ED88 Library/Sead/TaskDestroyable
+file F_00221B54 Library/Sead/MatrixScale
+file F_00222488 Library/Sead/MatrixSwapRows
+file F_0022287C Library/Sead/TreeNode
+file F_0022292C Library/Sead/MethodTreeLock
+file C_003DA678 Library/Sead/MethodTreeMgrCtr
+file C_003D9BD8 Library/Sead/MethodTreeNode
+file F_00222CDC Library/Sead/ResourceMgrAdd
+file C_003D9C74 Library/Sead/CriticalSection
+file F_00222DCC Library/Sead/DirectProjectionSet
+file C_003D9944 Library/Sead/NarcArchiveRes
+file C_003D9AE4 Library/Sead/DirectResource
+file F_00223544 Library/Sead/ResourceMgrPath
+file C_003D9A98 Library/Sead/DelegateThread
+file F_00223F2C MapObj/RopeTryJump
+file C_003DA838 Library/Eft/EmitterCompactCalc
+file F_0021F2A4 Library/Eft/ParticleCalc
+file F_0021CDDC System/PhotoDatabase
+file C_003D93D0 Library/Sead/FileDevice
+note C_003D208C A mummy that walks on a rail and runs in panic without its head after a hit; Indy is the name the game gives it.
+note sead::Heap The parent of all heaps: a heap has child heaps, and destroys what was made in it when it goes.
+note sead::TextStreamFormat Reads and writes values as text with a delimiter between them.
+note sead::StreamSrc Where the bytes of a stream come from or go to.
+note sead::ControllerWrapper Gives a controller's buttons an order of its own; each of its buttons is one of the controller's.
+note C_003DA754 sead::Heap, the parent of all heaps: it has child heaps, and destroys what was made in it when it goes.
+note sead::NarcFileEntry Where a file starts and ends, counted from the start of the archive's file data.
+note sead::NarcDirectoryEntry Where a directory's names start in the name table, and the number of its first file.
+note 00222B20 Methods 2 to 4 go to the front of the screen that the system or the game draws on, 5 to 10 to the back of a given screen.
+note 0021ED88 A task goes only after all of its children.
+note 0028B810 A pause flag of 1 stops the node itself, 2 its children.
+note PhotoDatabase All photos of the console's own memory (0) and the SD card (1), and one list of them sorted by day.
+note PhotoArchiveCache What is known about the photos of one archive: the caches phtcache.bin and pit.bin in memory.
+note PhotoRef One photo of an archive; mIndex is its place in both caches.
+note PhotoKeyArray A growing array of keys, sorted by day.
+note PhotoStateTable One byte for each photo of an archive, 0 after a photo has been removed.
+note PhotoCrc16 The checksum in the header of both caches (CRC-16 with the polynomial A001).
+note PhotoAttribute What a maker note says about a photo, as the database takes it over.
+note 0021D154 Returns a PhotoError. An invalidated cache gets a wrong checksum, so that the next start reads the photos again.
+note 0021DFBC Returns a PhotoError.
+note 0021E074 A failure that has nothing to do with a missing or full medium goes to the system's error screen.
+note 0021CF98 With isTwl unset only the number of the directory changes, its five letters stay.
+note 0021D670 0 none, 1 JPG, 2 MPO, 3 AVI.
+note 0021D11C The DcfNumber as one word.
+note 0021D61C The DcfNumber as one word: directory in the lower half, file in the upper.
+note 0021E330 Swims in strokes: the scale is highest around peakStep of each period.
+note 0021E48C Falls faster out of water; in water each action has its own drag.
+note nw::eft::EmitterSimpleCalc Moves an emitter and its particles on by a frame and writes the commands that draw them; for particles without children, fields or stripes.
+note nw::eft::EmitterComplexCalc For emitters whose particles have children, fields, fluctuation or a stripe.
+note nw::eft::EmitterCompactCalc For emitters whose particles are never kept: the shader works out each one from random vertices and the time.
+note 002EE870 Also works out the emitter's matrices; only what differs from the last emitter is sent.
+note nw::eft::EmitterData How an emitter and its particles look and behave, from the effect file; percents count parts of a particle's life.
+note nw::eft::EmitterData.mCalcType 0 simple, 1 complex, 2 compact.
+note nw::eft::EmitterData.mFlags 1 one of the three colors at random, 80h fog, 100h the color changes over a particle's life.
+note nw::eft::EmitterData.mRandomSeed 0 to be different each time.
+note nw::eft::EmitterData.mParticleLife 0x7FFFFFFF for particles that stay until the effect is killed.
+note nw::eft::EmitterData.mBillboardType 3 and 4 along the direction of movement, 5 a stripe.
+note nw::eft::EmitterData.mFollowType Particles 0 move along with the emitter, 1 stay where they are, 2 take over its position but not its rotation.
+note nw::eft::EmitterData.mChildFlags 1 particles have children, which take over 2 color, 4 alpha, 8 scale, 10h rotation, 20h velocity; 40h they follow the emitter, 80h the parents are drawn, 100h gravity in the world, 200h and 400h send the particle's or the emitter's matrix, 800h fields act on them, 1000h they are drawn before the parents.
+note nw::eft::EmitterData.mFieldFlags 1 random, 2 magnet, 4 spin, 8 collision, 10h convergence, 20h position; their data follow one another in this order from mFieldOffset on.
+note nw::eft::EmitterData.mFluctuationFlags 1 fluctuates, 2 alpha, 4 scale.
+note nw::eft::PtclInstance.mData NULL while the particle is free.
+note nw::eft::EmitterController What the game can change of a running emitter; the ratios count in 256ths.
+note nw::eft::EmitterInstance.mStopFrame Compact emitters only: the frame it stopped emitting at, -1 before that.
+note nw::eft::Resource A loaded effect file: its emitter sets and textures.
+note nw::eft::ResEmitterSet One effect of a file; the second set of values is what the file itself says while the effect editor's data are in use.
+note nw::eft::EmitterSetBackup What an emitter set of a resource was before the effect editor's data replaced it.
+note nw::eft::EditorEmitterSet An emitter set sent by the effect editor on the PC, which takes the place of the loaded one with the same name.
+note 002EB288 Puts the effect editor's emitters in the place of the loaded ones and starts the running effects again.
+note nw::eft::FieldCollisionData.mType What happens at a height: 0 the particle ends, 1 it bounces.
+note 0021F18C A random number from 0 to 1.
+note 0021F2A4 Starts all effects again that use one of the given emitters, or ends them.
+note 0021F53C Each of these six returns where the next field's data start.
+note 0021FA04 Gives a new particle its speed, life, size, rotation and pattern, partly at random, and adds it to the emitter's list.
+note nw::eft::CompactRenderer Draws compact emitters: 1024 random points per set, which its shader turns into particles.
+note nw::eft::Renderer.mShaderType The shader in use: 1 for particles, 2 for compact emitters, 0 none yet.
+note 003EF978 These six give the register values for each blend type and depth test type.
+note nn::math::SinCosSample The sine and cosine at one of 256 angles, and how far it is to those at the next.
+note nw::eft::PtclStripe.mData NULL while the stripe is free.
+note sead::CtrFileDevice Reads and writes files through nn::fs, in the archive that its child class names.
+note 002452E0 An error if there is no directory.
+note sead::MethodTreeNodeDelegate A function of an object to call; mFunction and mFunctionAdjustment are the compiler's pointer to a member function.
+note 002499EC A copyLength below 0 stands for the whole text; returns how many characters were copied.
+note 0039D134 -1 if the token isn't in the text.
+note nn::fs::ArchiveEntry A mounted archive; its name, up to 8 letters, is one 64-bit number.
+note 0023D8E8 Looks up what stands before the colon of the path.
+note 00222D74 The angle, a full circle being 2^32, for a ratio from 0 to 1.
+field Indy 64 EnemyStateBlowDown* mBlowDownState
+field Indy 68 EnemyCounter* mEnemyCounter
+field Indy 6C sead::Vector3f mClippingCenter
+field Indy 78 s32 mPanicStep
+field Gesso 60 sead::Vector3f mUp
+field Gesso 6C sead::Vector3f mInitTrans
+field Gesso 78 sead::Vector3f mFront
+field Gesso 84 al::AreaObjGroup* mAreaObjGroup
+field Gesso 88 al::AreaObj* mAreaObj
+field Gesso A4 EnemyStateBlowDown* mBlowDownState
+field Gesso A8 bool mIsInAir
+field sead::TextStreamFormat 4 sead::FixedSafeString<128> mDelimiter
+field C_003DA754 24 sead::ListImpl mChildren
+field C_003DA754 30 s32 mChildrenOffset
+field C_003DA754 34 sead::ListNode mListNode
+field C_003DA754 3C sead::ListImpl mDisposers
+field C_003DA754 48 s32 mDisposersOffset
+field sead::ControllerWrapper 10 sead::ControllerBase mBase
+field sead::ControllerWrapper 140 sead::Controller* mController
+field sead::ControllerWrapper 144 bool mIsEnabled
+field sead::ControllerWrapper 148 sead::ListNode mListNode
+field sead::ControllerWrapper 150 u8 mPadBits[28]
+field sead::DirectProjection 94 sead::Matrix44f mDirectProjectionMatrix
+field sead::NarcArchiveRes 48 u32 mFileEntryNum
+field sead::NarcArchiveRes 4C sead::NarcFileEntry* mFileEntries
+field sead::NarcArchiveRes 50 u8* mNameTable
+field sead::NarcArchiveRes 54 u32 mDirectoryEntryNum
+field sead::NarcArchiveRes 58 sead::NarcDirectoryEntry* mDirectoryEntries
+field sead::NarcFileEntry 0 u32 mStart
+field sead::NarcFileEntry 4 u32 mEnd
+field sead::NarcDirectoryEntry 0 u32 mNameOffset
+field sead::NarcDirectoryEntry 4 u16 mFirstFileId
+field sead::NarcDirectoryEntry 6 u16 mParentId
+field sead::NarcDirectoryHandle 4 u8* mPosition
+field sead::Resource 10 sead::ListNode mListNode
+field sead::Resource 18 sead::Resource* mListData
+field sead::Resource 1C sead::ListImpl* mList
+field sead::DelegateThread 84 sead::ThreadDelegate* mDelegate
+field PhotoArchiveCache 0 PhotoAllocator* mAllocator
+field PhotoArchiveCache 4 u8 mArchiveType
+field PhotoArchiveCache 8 s32 mMaxPhotoNum
+field PhotoArchiveCache C PhotoRef* mRefs
+field PhotoArchiveCache 10 PhotoStateTable* mStateTable
+field PhotoArchiveCache 14 s32 mStateTableSize
+field PhotoArchiveCache 18 PhotoStates mStates
+field PhotoArchiveCache 20 PhotoInfoCacheHeader* mInfoData
+field PhotoArchiveCache 24 s32 mInfoDataSize
+field PhotoArchiveCache 28 s32 mInfoDataCapacity
+field PhotoArchiveCache 2C PhotoInfoCache mInfoCache
+field PhotoArchiveCache 34 PhotoIndexCacheHeader* mIndexData
+field PhotoArchiveCache 38 s32 mIndexDataSize
+field PhotoArchiveCache 3C s32 mIndexDataCapacity
+field PhotoArchiveCache 40 PhotoIndexCache mIndexCache
+field PhotoDatabase 6 bool mIsBroken[2]
+field PhotoDatabase 8 PhotoArchiveCache mCaches[2]
+field PhotoDatabase 98 PhotoKeyArray mKeys
+field PhotoKeyArray 4 s32 mGrowNum
+field PhotoKeyArray 8 s32 mCapacity
+field PhotoKeyArray C s32 mMinCapacity
+field PhotoKeyArray 10 PhotoKey* mBegin
+field PhotoKeyArray 14 PhotoKey* mEnd
+field PhotoRef 4 PhotoArchiveCache* mCache
+field PhotoRef 8 s32 mIndex
+field PhotoStateTable 0 u16 mPhotoNum
+field PhotoStateTable 4 u8 mStates[1]
+field PhotoStates 0 PhotoStateTable* mTable
+field PhotoStates 4 u32 mSize
+field PhotoCrc16 4 bool mIsValid
+field PhotoCrc16 6 u16 mValue
+field PhotoAttribute 0 PhotoTime mTakenTime
+field PhotoAttribute 8 u32 mUniqueId
+field PhotoAttribute C u8 mType
+field PhotoAttribute D u8 mFlags
+field PhotoAttribute E u8 mCategory
+field PhotoAttribute F u8 mParamMask
+field PhotoAttribute 10 s32 mParams[4]
+field PhotoInfoCacheHeader E u8 mArchiveType
+field PhotoInfoCacheHeader 14 u16 mCrc
+field PhotoIndexCacheHeader 14 u16 mCrc
+field PhotoFileAttributes 0 bool mIsDirectory
+field PhotoFileAttributes 1 bool mIsHidden
+field PhotoFileAttributes 2 bool mIsArchive
+field PhotoFileAttributes 3 bool mIsReadOnly
+field nw::eft::EmitterData 0 s32 mCalcType
+field nw::eft::EmitterData 4 u32 mFlags
+field nw::eft::EmitterData 8 s32 mRandomSeed
+field nw::eft::EmitterData C s32 mNameOffset
+field nw::eft::EmitterData 10 const char* mName
+field nw::eft::ResTexture 0 u16 mWidth
+field nw::eft::ResTexture 2 u16 mHeight
+field nw::eft::ResTexture 4 u16 mFormat
+field nw::eft::ResTexture 6 u8 mMipmapNum
+field nw::eft::ResTexture 7 u8 mWrapModes
+field nw::eft::ResTexture 8 u8 mFilterType
+field nw::eft::EmitterData 14 nw::eft::ResTexture mTextureInfo
+field nw::eft::EmitterData 24 s32 mTextureOffset
+field nw::eft::EmitterData 28 nn::gr::Texture* mTexture
+field nw::eft::EmitterData 2D bool mFollowsEmitter
+field nw::eft::EmitterData 2E bool mSendsEmitterMatrix
+field nw::eft::EmitterData 2F bool mIsGravityInWorld
+field nw::eft::EmitterData 30 bool mHasTextureAnim
+field nw::eft::EmitterData 31 bool mSendsMoveDirection
+field nw::eft::EmitterData 33 bool mStopsEmittingInFade
+field nw::eft::EmitterData 34 s32 mVolumeType
+field nw::eft::EmitterData 38 sead::Vector3f mVolumeSize
+field nw::eft::EmitterData 44 s32 mSweepStart
+field nw::eft::EmitterData 48 s32 mSweepAngle
+field nw::eft::EmitterData 4C f32 mOutwardSpeed
+field nw::eft::EmitterData 50 sead::Vector3f mDirection
+field nw::eft::EmitterData 5C f32 mDirectionSpeed
+field nw::eft::EmitterData 60 f32 mRandomSpeedRatio
+field nw::eft::EmitterData 64 sead::Vector3f mRandomVelocity
+field nw::eft::EmitterData 70 s32 mEmissionStartFrame
+field nw::eft::EmitterData 74 s32 mEmissionEndFrame
+field nw::eft::EmitterData 78 s32 mInterval
+field nw::eft::EmitterData 7C s32 mRandomInterval
+field nw::eft::EmitterData 80 s32 mEmissionNum
+field nw::eft::EmitterData 84 s32 mParticleLife
+field nw::eft::EmitterData 88 s32 mRandomParticleLife
+field nw::eft::EmitterData 8C f32 mVelocityResistance
+field nw::eft::EmitterData 90 s32 mBlendType
+field nw::eft::EmitterData 94 s32 mBillboardType
+field nw::eft::EmitterData 98 s32 mDepthTestType
+field nw::eft::EmitterData 9C sead::Vector3f mGravity
+field nw::eft::EmitterData A8 sead::Color4f mColors[3]
+field nw::eft::EmitterData D8 sead::Vector3f mConstantColor
+field nw::eft::EmitterData E4 s32 mColorStartPercent
+field nw::eft::EmitterData E8 s32 mColorPeakPercent
+field nw::eft::EmitterData EC s32 mColorEndPercent
+field nw::eft::EmitterData F0 s32 mColorRepeatNum
+field nw::eft::EmitterData F4 f32 mAlpha
+field nw::eft::EmitterData F8 f32 mAlphaStartChange
+field nw::eft::EmitterData FC f32 mAlphaEndChange
+field nw::eft::EmitterData 100 s32 mAlphaStartPercent
+field nw::eft::EmitterData 104 s32 mAlphaEndPercent
+field nw::eft::EmitterData 108 sead::Vector2f mParticleScale
+field nw::eft::EmitterData 110 sead::Vector2f mScaleStartChange
+field nw::eft::EmitterData 118 sead::Vector2f mScaleEndChange
+field nw::eft::EmitterData 120 s32 mScaleStartPercent
+field nw::eft::EmitterData 124 s32 mScaleEndPercent
+field nw::eft::EmitterData 128 f32 mRandomScaleRatio
+field nw::eft::EmitterData 12C s32 mRotationType
+field nw::eft::EmitterData 130 s32 mFollowType
+field nw::eft::EmitterData 134 s32 mCombinerType
+field nw::eft::EmitterData 138 s32 mParticleRotation[3]
+field nw::eft::EmitterData 144 s32 mRandomParticleRotation[3]
+field nw::eft::EmitterData 150 s32 mAngularVelocity[3]
+field nw::eft::EmitterData 15C s32 mRandomAngularVelocity[3]
+field nw::eft::EmitterData 168 sead::Vector2f mRotationCenter
+field nw::eft::EmitterData 170 sead::Matrix34f mMatrixSRT
+field nw::eft::EmitterData 1A0 sead::Matrix34f mMatrixRT
+field nw::eft::EmitterData 1D0 f32 mFadeSpeed
+field nw::eft::EmitterData 1D4 u16 mRandomPatternNum
+field nw::eft::EmitterData 1D6 u8 mPatternColumnNum
+field nw::eft::EmitterData 1D8 sead::Vector2f mPatternSize
+field nw::eft::EmitterData 1E0 u8 mPatterns[16]
+field nw::eft::EmitterData 1F0 s16 mPatternInterval
+field nw::eft::EmitterData 1F2 s16 mPatternNum
+field nw::eft::EmitterData 1F4 u16 mChildFlags
+field nw::eft::EmitterData 1F6 u16 mFieldFlags
+field nw::eft::EmitterData 1F8 u16 mFluctuationFlags
+field nw::eft::EmitterData 1FA u16 mStripeFlags
+field nw::eft::EmitterData 1FE u16 mFieldOffset
+field nw::eft::EmitterData 200 u16 mFluctuationOffset
+field nw::eft::EmitterData 202 u16 mStripeOffset
+field nw::eft::EmitterData 208 s32 mChildEmissionNum
+field nw::eft::EmitterData 20C s32 mChildStartPercent
+field nw::eft::EmitterData 210 s32 mChildLife
+field nw::eft::EmitterData 214 s32 mChildInterval
+field nw::eft::EmitterData 218 f32 mChildVelocityInheritance
+field nw::eft::EmitterData 21C f32 mChildOutwardSpeed
+field nw::eft::EmitterData 220 sead::Vector3f mChildRandomVelocity
+field nw::eft::EmitterData 22C f32 mChildRandomOffset
+field nw::eft::EmitterData 230 s32 mChildBlendType
+field nw::eft::EmitterData 234 s32 mChildBillboardType
+field nw::eft::EmitterData 238 s32 mChildDepthTestType
+field nw::eft::EmitterData 23C nw::eft::ResTexture mChildTextureInfo
+field nw::eft::EmitterData 24C s32 mChildTextureOffset
+field nw::eft::EmitterData 250 nn::gr::Texture* mChildTexture
+field nw::eft::EmitterData 254 sead::Color4f mChildColor
+field nw::eft::EmitterData 264 sead::Vector3f mChildConstantColor
+field nw::eft::EmitterData 270 f32 mChildAlpha
+field nw::eft::EmitterData 274 f32 mChildEndAlpha
+field nw::eft::EmitterData 278 f32 mChildStartAlpha
+field nw::eft::EmitterData 27C f32 mChildScaleInheritance
+field nw::eft::EmitterData 280 sead::Vector2f mChildScale
+field nw::eft::EmitterData 288 s32 mChildRotationType
+field nw::eft::EmitterData 28C s32 mChildRotation[3]
+field nw::eft::EmitterData 298 s32 mChildRandomRotation[3]
+field nw::eft::EmitterData 2A4 s32 mChildAngularVelocity[3]
+field nw::eft::EmitterData 2B0 s32 mChildRandomAngularVelocity[3]
+field nw::eft::EmitterData 2BC sead::Vector2f mChildRotationCenter
+field nw::eft::EmitterData 2C4 sead::Vector3f mChildGravity
+field nw::eft::EmitterData 2D0 s32 mChildFadeOutStartFrame
+field nw::eft::EmitterData 2D4 s32 mChildFadeInFrameNum
+field nw::eft::EmitterData 2D8 s32 mChildScaleStartFrame
+field nw::eft::EmitterData 2DC sead::Vector2f mChildEndScale
+field nw::eft::EmitterData 2E4 sead::Vector2f mChildTextureScale
+field nw::eft::EmitterData 2EC s32 mChildCombinerType
+field nw::eft::EmitterData 2F0 f32 mChildVelocityResistance
+field nw::eft::PtclInstance 0 sead::Vector3f mPosition
+field nw::eft::PtclInstance C sead::Vector3f mWorldPosition
+field nw::eft::PtclInstance 18 sead::Vector3f mVelocity
+field nw::eft::PtclInstance 24 s32 mRotation[3]
+field nw::eft::PtclInstance 30 s32 mAngularVelocity[3]
+field nw::eft::PtclInstance 3C sead::Matrix34f mMatrixRT
+field nw::eft::PtclInstance 6C sead::Matrix34f mMatrixSRT
+field nw::eft::PtclInstance 9C f32 mAlpha
+field nw::eft::PtclInstance A0 f32 mAlphaStartVelocity
+field nw::eft::PtclInstance A4 f32 mAlphaEndVelocity
+field nw::eft::PtclInstance A8 s32 mAlphaStartFrame
+field nw::eft::PtclInstance AC s32 mAlphaEndFrame
+field nw::eft::PtclInstance B0 sead::Vector2f mScale
+field nw::eft::PtclInstance B8 sead::Vector2f mScaleStartVelocity
+field nw::eft::PtclInstance C0 sead::Vector2f mScaleEndVelocity
+field nw::eft::PtclInstance C8 s32 mScaleStartFrame
+field nw::eft::PtclInstance CC s32 mScaleEndFrame
+field nw::eft::PtclInstance D0 sead::Vector2f mTextureOffset
+field nw::eft::PtclInstance D8 sead::Vector2f mTextureScale
+field nw::eft::PtclInstance E0 sead::Color4f mColor
+field nw::eft::PtclInstance F0 s32 mAge
+field nw::eft::PtclInstance F4 s32 mLife
+field nw::eft::PtclInstance F8 s32 mRandom
+field nw::eft::PtclInstance FC s32 mChildEmissionTimer
+field nw::eft::PtclInstance 100 f32 mAlphaFluctuation
+field nw::eft::PtclInstance 104 f32 mScaleFluctuation
+field nw::eft::PtclInstance 108 sead::Vector3f mMoveDistance
+field nw::eft::PtclInstance 114 nw::eft::EmitterData* mData
+field nw::eft::PtclInstance 118 nw::eft::PtclInstance* mPrev
+field nw::eft::PtclInstance 11C nw::eft::PtclInstance* mNext
+field nw::eft::PtclInstance 120 nw::eft::PtclStripe* mStripe
+field nw::eft::EmitterController 0 s32 mEmissionRatio
+field nw::eft::EmitterController 4 s32 mIntervalRatio
+field nw::eft::EmitterController 8 s32 mLifeRatio
+field nw::eft::EmitterController C void* mPreCalcCallback
+field nw::eft::EmitterController 10 void* mParticleCallback
+field nw::eft::EmitterController 14 void* mChildCallback
+field nw::eft::EmitterInstance 0 s32 mFrame
+field nw::eft::EmitterInstance 4 s32 mIntervalTimer
+field nw::eft::EmitterInstance 10 nw::eft::EmitterController* mController
+field nw::eft::EmitterInstance 18 sead::Matrix34f mMatrixRT
+field nw::eft::EmitterInstance 48 sead::Matrix34f mMatrixSRT
+field nw::eft::EmitterInstance 78 u16 mVelocityRandomIndex
+field nw::eft::EmitterInstance 7A u16 mPositionRandomIndex
+field nw::eft::EmitterInstance 7C s32 mRandom
+field nw::eft::EmitterInstance 80 s32 mInterval
+field nw::eft::EmitterInstance 84 f32 mFade
+field nw::eft::EmitterInstance 88 s32 mStopFrame
+field nw::eft::EmitterInstance 8C s32 mStopState
+field nw::eft::EmitterInstance 90 s32 mRestLife
+field nw::eft::EmitterInstance 94 s32 mLoopFrame
+field nw::eft::EmitterInstance 98 s32 mVertexSetIndex
+field nw::eft::EmitterInstance A4 void* mCalc
+field nw::eft::EmitterInstance A8 nw::eft::EmitterData* mData
+field nw::eft::EmitterInstance AC nw::eft::PtclInstance* mParticles
+field nw::eft::EmitterInstance B0 nw::eft::PtclInstance* mChildren
+field nw::eft::ResHeader 8 s32 mEmitterSetNum
+field nw::eft::ResHeader 10 s32 mNameTableOffset
+field nw::eft::ResHeader 14 s32 mTextureTableOffset
+field nw::eft::ResHeader 18 s32 mTextureTableSize
+field nw::eft::ResEmitterSetData 0 s32 mUserData
+field nw::eft::ResEmitterSetData 8 s32 mNameOffset
+field nw::eft::ResEmitterSetData C const char* mName
+field nw::eft::ResEmitterSetData 10 s32 mEmitterNum
+field nw::eft::ResEmitterSetData 14 s32 mEmitterTableOffset
+field nw::eft::ResEmitter 0 s32 mDataOffset
+field nw::eft::ResEmitter 4 nw::eft::EmitterData* mData
+field nw::eft::ResEmitterSet 0 nw::eft::ResEmitterSetData* mData
+field nw::eft::ResEmitterSet 4 nw::eft::ResEmitter* mEmitters
+field nw::eft::ResEmitterSet 8 s32 mEmitterNum
+field nw::eft::ResEmitterSet C s32 mUserData
+field nw::eft::ResEmitterSet 10 nw::eft::ResEmitterSetData* mOriginalData
+field nw::eft::ResEmitterSet 14 nw::eft::ResEmitter* mOriginalEmitters
+field nw::eft::ResEmitterSet 18 s32 mOriginalEmitterNum
+field nw::eft::ResEmitterSet 1C s32 mOriginalUserData
+field nw::eft::ResEmitterSet 20 const char* mName
+field nw::eft::Resource 4 nw::eft::System* mSystem
+field nw::eft::Resource 8 s32 mResourceId
+field nw::eft::Resource C nw::eft::ResHeader* mHeader
+field nw::eft::Resource 10 const char* mNameTable
+field nw::eft::Resource 14 u8* mTextureTable
+field nw::eft::Resource 18 nw::eft::ResEmitterSet* mEmitterSets
+field nw::eft::Resource 1C sead::FixedSafeString<128> mEditorText
+field nw::eft::EmitterSetBackup 0 nw::eft::ResEmitterSetData* mData
+field nw::eft::EmitterSetBackup 4 s32 mResourceId
+field nw::eft::EmitterSetBackup 8 s32 mEmitterSetId
+field nw::eft::EmitterSetBackup C const char* mName
+field nw::eft::EmitterSetBackup 10 s32 mEmitterNum
+field nw::eft::EmitterSetBackup 14 nw::eft::ResEmitter* mEmitters
+field nw::eft::EmitterSetBackup 18 s32 mUserData
+field nw::eft::EditorEmitterSet 114 sead::FixedSafeString<64> mName
+field nw::eft::EditorEmitterSet 160 sead::FixedSafeString<128> mEditorText
+field nw::eft::EditorEmitterSet 1EC s32 mOrder
+field nw::eft::EditorEmitterSet 1F0 void* mEmitters[32]
+field nw::eft::EditorEmitterSet 270 nw::eft::EmitterSetBackup mBackups[2]
+field nw::eft::EditorEmitterSet 2A8 nw::eft::System* mSystem
+field nw::eft::EditorEmitterSet 2AC nw::eft::ResEmitter mResEmitters[32]
+field nw::eft::EditorEmitterSet 3C0 s32 mUserData
+field nw::eft::FieldRandomData 0 s32 mInterval
+field nw::eft::FieldRandomData 4 sead::Vector3f mVelocity
+field nw::eft::FieldMagnetData 0 f32 mPower
+field nw::eft::FieldMagnetData 4 sead::Vector3f mPosition
+field nw::eft::FieldMagnetData 10 s32 mAxisFlags
+field nw::eft::FieldSpinData 0 s32 mRotation
+field nw::eft::FieldSpinData 4 s32 mAxis
+field nw::eft::FieldCollisionData 0 u16 mType
+field nw::eft::FieldCollisionData 2 u16 mIsWorld
+field nw::eft::FieldCollisionData 4 f32 mHeight
+field nw::eft::FieldCollisionData 8 f32 mBounceRatio
+field nw::eft::FieldConvergenceData 0 sead::Vector3f mPosition
+field nw::eft::FieldConvergenceData C f32 mRate
+field nw::eft::FieldPosAddData 0 sead::Vector3f mAdd
+field nw::eft::FluctuationData 0 f32 mScale
+field nw::eft::FluctuationData 4 f32 mFrequency
+field nw::eft::FluctuationData 8 s32 mRandomPhase
+field nw::eft::System 4 nw::eft::Resource** mResources
+field nw::eft::System 8 s32 mResourceNum
+field nw::eft::System 830 s32 mLastParticleIndex
+field nw::eft::System 84C s32 mParticleNumMask
+field nw::eft::System 86C s32 mCreatedParticleNum
+field nw::eft::System 8B8 sead::TickTime mLastWarnTime
+field nw::eft::System 8C0 void* mEmitterCalcs[3]
+field nw::eft::CompactRenderer 0 nw::eft::Renderer* mRenderer
+field nw::eft::CompactRenderer 4 nn::gr::Shader mShader
+field nw::eft::CompactRenderer 1295C nn::gr::BindSymbol mUserSymbol
+field nw::eft::CompactRenderer 12964 nn::gr::BindSymbol mProjSymbol
+field nw::eft::CompactRenderer 1296C nn::gr::BindSymbol mViewSymbol
+field nw::eft::CompactRenderer 12974 nn::gr::BindSymbol mTimeSymbol
+field nw::eft::CompactRenderer 1297C nn::gr::BindSymbol mScaleParamSymbol
+field nw::eft::CompactRenderer 12984 nn::gr::BindSymbol mScaleAnimSymbol
+field nw::eft::CompactRenderer 1298C nn::gr::BindSymbol mEmitterVelocitySymbol
+field nw::eft::CompactRenderer 12994 nn::gr::BindSymbol mSpreadVectorSymbol
+field nw::eft::CompactRenderer 1299C nn::gr::BindSymbol mGravitySymbol
+field nw::eft::CompactRenderer 129A4 nn::gr::BindSymbol mColorSymbol
+field nw::eft::CompactRenderer 129AC nn::gr::BindSymbol mAlphaAnimSymbol
+field nw::eft::CompactRenderer 129B4 nn::gr::BindSymbol mRotateZSymbol
+field nw::eft::CompactRenderer 129BC nn::gr::BindSymbol mPeakColorSymbol
+field nw::eft::CompactRenderer 129C4 nn::gr::BindSymbol mEndColorSymbol
+field nw::eft::CompactRenderer 129CC nn::gr::BindSymbol mColorAnimSymbol
+field nw::eft::CompactRenderer 129D4 nn::gr::BindSymbol mPointViewportSymbol
+field nw::eft::CompactRenderer 129DC nn::gr::BindSymbol mPointDistanceAttenuationSymbol
+field nw::eft::CompactRenderer 129E4 sead::Vector4f mPositions[3072]
+field nw::eft::CompactRenderer 1E9E4 sead::Vector4f mFirstRandoms[3072]
+field nw::eft::CompactRenderer 2A9E4 sead::Vector4f mSecondRandoms[3072]
+field nw::eft::CompactRenderer 369E4 u16 mIndices[1024]
+field nw::eft::CompactRenderer 371E4 nn::gr::Vertex mVertices[3]
+field nw::eft::CompactRenderer 38894 nn::gr::IndexStream mIndexStream
+field nw::eft::CompactRenderer 388A0 u32 mShaderCommand[1024]
+field nw::eft::CompactRenderer 398A0 s32 mShaderCommandSize
+field nw::eft::CompactRenderer 398A4 u32 mResetCommand[128]
+field nw::eft::CompactRenderer 39AA4 s32 mResetCommandSize
+field nw::eft::Renderer 0 nw::eft::CompactRenderer mCompactRenderer
+field nw::eft::Renderer 39AA8 sead::Heap* mHeap
+field nw::eft::Renderer 39AAC nn::gr::Vertex mVertex
+field nw::eft::Renderer 3A23C nn::gr::IndexStream mIndexStream
+field nw::eft::Renderer 3A24C nn::gr::Shader mShader
+field nw::eft::Renderer 4CB34 nn::gr::BindSymbol mProjSymbol
+field nw::eft::Renderer 4CB3C nn::gr::BindSymbol mViewSymbol
+field nw::eft::Renderer 4CB44 nw::eft::System* mSystem
+field nw::eft::Renderer 5FC00 u32 mParticleCommand[600]
+field nw::eft::Renderer 60560 s32 mParticleCommandNum
+field nw::eft::Renderer 60564 u32 mEndCommand[128]
+field nw::eft::Renderer 60764 s32 mEndCommandNum
+field nw::eft::Renderer 60768 s32 mShaderType
+field nw::eft::Renderer 60770 void* mQuadVertices
+field nn::math::SinCosSample 0 f32 mSin
+field nn::math::SinCosSample 4 f32 mSinDelta
+field nn::math::SinCosSample 8 f32 mCos
+field nn::math::SinCosSample C f32 mCosDelta
+field nw::eft::StripeHistory 0 sead::Vector3f mPosition
+field nw::eft::StripeHistory C f32 mScale
+field nw::eft::StripeHistory 10 sead::Matrix34f mEmitterMatrixSRT
+field nw::eft::StripeHistory 40 sead::Vector3f mDirection
+field nw::eft::PtclStripe 4 s32 mFront
+field nw::eft::PtclStripe 8 s32 mRear
+field nw::eft::PtclStripe C nw::eft::StripeHistory mHistory[128]
+field nw::eft::PtclStripe 260C s32 mHistoryNum
+field nw::eft::PtclStripe 2614 nw::eft::EmitterData* mData
+field nw::eft::PtclStripe 261C sead::Color4f mColor
+field nw::eft::PtclStripe 262C sead::Vector2f mTextureOffset
+field nw::eft::PtclStripe 2634 sead::Vector2f mTextureScale
+field nw::eft::PtclStripe 2644 sead::Matrix34f mEmitterMatrixSRT
+field nw::eft::PtclStripe 2674 sead::Vector3f mSmoothedDirection
+field nw::eft::Renderer 60774 nn::gr::Texture* mLastTexture
+field nw::eft::Renderer 60778 u8 mLastCombinerType
+field nw::eft::Renderer 60779 u8 mLastBlendType
+field nw::eft::Renderer 6077A u8 mLastDepthTestType
+field sead::CtrFileDevice 50 s32 mLastRawError
+field nn::fs::Directory 4 nn::fs::DirectoryBase mDirectory
+field sead::MethodTreeNodeDelegate 4 void* mObject
+field sead::MethodTreeNodeDelegate 8 s32 mFunction
+field sead::MethodTreeNodeDelegate C s32 mFunctionAdjustment
+field sead::AtanSample 0 s32 mAngle
+field sead::AtanSample 4 f32 mDelta
+field nw::eft::CompactCombinerCommand 0 u32 mCommand[10]
+field Rope 13B bool mCanJumpOffAtEnd
+field nn::fs::ArchiveEntry 0 u32 mNameLow
+field nn::fs::ArchiveEntry 4 u32 mNameHigh
+field nn::fs::ArchiveEntry 8 void* mArchive
+field nn::fs::DirectoryBase 0 s32 mDirectory
+slot Indy 60 void setEnemyCounter(EnemyCounter* counter)
+slot sead::TextStreamFormat 00 u8 readU8(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 04 u16 readU16(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 08 u32 readU32(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 0C u64 readU64(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 10 s8 readS8(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 14 s16 readS16(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 18 s32 readS32(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 1C s64 readS64(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 20 f32 readF32(sead::StreamSrc* src, s32 endian)
+slot sead::TextStreamFormat 2C u32 readMemBlock(sead::StreamSrc* src, u8* buffer, u32 size)
+slot sead::TextStreamFormat 30 void writeU8(sead::StreamSrc* src, s32 endian, u8 value)
+slot sead::TextStreamFormat 34 void writeU16(sead::StreamSrc* src, s32 endian, u16 value)
+slot sead::TextStreamFormat 38 void writeU32(sead::StreamSrc* src, s32 endian, u32 value)
+slot sead::TextStreamFormat 3C void writeU64(sead::StreamSrc* src, s32 endian, u64 value)
+slot sead::TextStreamFormat 40 void writeS8(sead::StreamSrc* src, s32 endian, s8 value)
+slot sead::TextStreamFormat 44 void writeS16(sead::StreamSrc* src, s32 endian, s16 value)
+slot sead::TextStreamFormat 48 void writeS32(sead::StreamSrc* src, s32 endian, s32 value)
+slot sead::TextStreamFormat 4C void writeS64(sead::StreamSrc* src, s32 endian, s64 value)
+slot sead::TextStreamFormat 50 void writeF32(sead::StreamSrc* src, s32 endian, f32 value)
+slot sead::TextStreamFormat 5C void writeMemBlock(sead::StreamSrc* src, const u8* buffer, u32 size)
+slot sead::TextStreamFormat 68 void skip(sead::StreamSrc* src, u32 size)
+slot sead::TextStreamFormat 6C void flush(sead::StreamSrc* src)
+slot sead::TextStreamFormat 70 void rewind(sead::StreamSrc* src)
+slot sead::ControllerWrapper 10 void setIdle_()
+slot sead::ControllerWrapper 14 bool isIdle()
+slot C_003DA820 00 u32* calcAndDraw(u32* command, nw::eft::EmitterInstance* emitter, s32* outParticleNum)
+slot C_003DA82C 00 u32* calcAndDraw(u32* command, nw::eft::EmitterInstance* emitter, s32* outParticleNum)
+slot C_003DA838 00 u32* calcAndDraw(u32* command, nw::eft::EmitterInstance* emitter, s32* outParticleNum)
+slot sead::CtrFileDevice 50 const char* getArchiveName()
+slot sead::MethodTreeNodeDelegate 00 void invoke()
+func 00221D18 void sead::TextStreamFormat::readText_(sead::StreamSrc* src)
+func 002DF0D0 void sead::TextStreamFormat::destruct_()
+func 00224924 void Indy::turnToRailDir()
+func 00224990 bool rp::tryReceiveMsgBlowDown(u32 msg, const al::HitSensor* other, const al::HitSensor* self, EnemyStateBlowDown* state)
+func 002CF334 bool rp::tryAppearCountUpCoinThreeAtStep7(al::LiveActor* actor)
+func 0021E330 f32 Gesso::calcVelocityScale(s32 step, s32 period, s32 peakStep, f32 minScale, f32 maxScale, s32 width)
+func 0021E3C4 bool Gesso::isPlayerInAttackRange()
+func 0021E48C void Gesso::updateVelocity()
+func 0021E72C void al::calcTransOffsetFront(sead::Vector3f* out, const al::LiveActor* actor, f32 distance)
+func 0021E758 void rp::validatePuppetItemGet(PlayerBindPuppet* puppet)
+func 0021E764 bool al::isMsgPlayerWallTouch(u32 msg)
+func 00221CF8 void sead::Mutex::unlock()
+func 00222444 void sead::Mutex::lock()
+func 002F04BC void sead::Base64::decode(u8* dst, u32 dstSize, const char* src, u32 srcSize, u32* outSize)
+func 002F06B0 void sead::Base64::encode(char* dst, const u8* src, u32 size, bool isUrlSafe)
+func 003995F8 bool sead::StringUtil::tryParseS8(s8* value, const sead::SafeString& string, s32 base)
+func 003998A4 bool sead::StringUtil::tryParseU8(u8* value, const sead::SafeString& string, s32 base)
+func 00399B4C bool sead::StringUtil::tryParseS32(s32* value, const sead::SafeString& string, s32 base)
+func 00399DF0 bool sead::StringUtil::tryParseS16(s16* value, const sead::SafeString& string, s32 base)
+func 0039A0AC bool sead::StringUtil::tryParseU16(u16* value, const sead::SafeString& string, s32 base)
+func 0039A35C bool sead::StringUtil::tryParseU64(u64* value, const sead::SafeString& string, s32 base)
+func 0021ED88 bool sead::TaskMgr::isDestroyable_(sead::TaskBase* task)
+func 0022287C void sead::TreeNode::detachAll()
+func 002F2B0C void sead::TreeNode::clearChildLinksRecursively_()
+func 00222488 void sead::Matrix44f::swapXYRows()
+func 002229D4 static void LMS_SetMemFuncs(void* allocFunc, void* freeFunc)
+func 0028E30C sead::DelegateThread::DelegateThread(const sead::SafeString& name, sead::ThreadDelegate* delegate, sead::Heap* heap, s32 priority, s32 blockType, s32 quitMessage, s32 stackSize, s32 messageQueueSize)
+func 002E3A08 bool sead::Path::getDriveName(sead::BufferedSafeString* driveName, const sead::SafeString& path)
+func 002E3AC4 void sead::Path::getPathExceptDrive(sead::BufferedSafeString* pathNoDrive, const sead::SafeString& path)
+func 002DBC84 sead::FileDevice* sead::FileDeviceMgr::findDevice(const sead::SafeString& driveName)
+func 002CED04 bool rp::isPuppetJumpTriggered(const PlayerBindPuppet* puppet)
+func 002CF9A0 const sead::Vector3f& rp::getPuppetMoveInput(const PlayerBindPuppet* puppet)
+func 0039A0A8 bool sead::StringUtil::tryParseU16_(u16* value, const sead::SafeString& string, s32 base)
+func 0039A358 bool sead::StringUtil::tryParseU64_(u64* value, const sead::SafeString& string, s32 base)
+func 0038382C static void initStreamFormats()
+func 0021CDDC static PhotoAllocator* rp::getPhotoFileAllocator()
+func 0021DFB0 static PhotoAllocator* rp::getPhotoAllocator()
+func 0021CDE8 s64 rp::getPhotoFileSize(s32 archiveType, const char16* path, bool* outIsSuccess)
+func 0021CEF0 s32 rp::makePhotoPathByNumber(char16* outPath, s32 maxLength, s32 archiveType, s32 fileType, const DcfNumber* number, bool isTwl)
+func 0021CF98 static void PhotoInfo::copyForType(PhotoInfo* outInfo, const PhotoInfo* photoInfo, s32 fileType, bool isTwl)
+func 0021D000 void PhotoInfo::setExtensionByType(s32 fileType)
+func 0021D020 void PhotoInfo::setFileName(const char16* name)
+func 0021D030 void PhotoInfo::setUsed(bool isUsed)
+func 0021D048 void PhotoInfo::setAttribute(const PhotoAttribute* attribute)
+func 0021D0F0 bool DcfNumber::isEqual(const DcfNumber* number) const
+func 0021D11C s32 PhotoIndexEntry::getNumber() const
+func 0021D154 s32 PhotoArchiveCache::saveInfoCache(s32 archiveType, const char16* path, bool isInvalidated)
+func 002FEE04 s32 PhotoArchiveCache::saveIndexCache(s32 archiveType, const char16* path, bool isInvalidated)
+func 0021D290 void PhotoIndexEntry::clear()
+func 0021D2B8 PhotoIndexEntry* PhotoRef::getIndexEntry()
+func 0021D2E8 void PhotoInfo::clearAll()
+func 0021D318 static void rp::clearPhotoState(u8* state)
+func 0021D330 s32 PhotoDatabase::save(s32 archiveType)
+func 0021D384 bool rp::isPhotoInfoCacheReadOnly(s32 archiveType)
+func 0021D44C s32 PhotoDatabase::saveCache(s32 archiveType, bool isIndexCache, bool isInvalidated)
+func 0021D4AC void PhotoDatabase::insertKey(PhotoKeyArray* keys, const PhotoKey* key)
+func 00373D5C s32 PhotoDatabase::findInsertIndex(PhotoKeyArray* keys, const PhotoKey* key)
+func 0021D61C s32 PhotoInfo::getNumber() const
+func 0021D670 s32 PhotoInfo::getFileType() const
+func 0021D758 bool PhotoInfo::isUsed() const
+func 0021D764 PhotoInfoEntry* PhotoRef::calcInfo()
+func 0021D788 PhotoRef* PhotoArchiveCache::getRef(s32 index)
+func 0021D798 const char16* rp::getPhotoIndexCachePath(s32 archiveType)
+func 0021D84C const char16* rp::getPhotoInfoCachePath(s32 archiveType)
+func 0021D900 void PhotoArchiveCache::initStates()
+func 0021D968 bool PhotoArchiveCache::isInitialized() const
+func 002FF934 bool PhotoStates::init(PhotoStateTable* table, u32 size, s32 photoNum)
+func 002FF1CC void PhotoArchiveCache::initInfoCache()
+func 002FF148 void PhotoArchiveCache::initIndexCache()
+func 002FE560 void PhotoArchiveCache::init(PhotoAllocator* allocator, s32 maxPhotoNum, s32 archiveType)
+func 0021D984 void PhotoDatabase::clearArchive(s32 archiveType)
+func 0021DB00 void PhotoKeyArray::shrink()
+func 0021DB9C void PhotoKeyArray::reallocate(s32 num)
+func 0021DCC8 void PhotoAttribute::clear()
+func 00374654 bool PhotoAttribute::isParamSet(s32 index) const
+func 00374668 s32 PhotoAttribute::getParam(s32 index) const
+func 002FF8D8 void PhotoAttribute::clearParam(s32 index)
+func 002FF8FC void PhotoAttribute::setParam(s32 index, s32 param)
+func 0030290C void PhotoInfo::clearParam(s32 index)
+func 00302838 void PhotoFace::clear()
+func 0021DCE4 PhotoCrc16::~PhotoCrc16()
+func 0021DCF0 PhotoCrc16::PhotoCrc16(const void* data, u32 size)
+func 002FAC1C void PhotoInfoCache::updateCrc()
+func 002FAA38 void PhotoIndexCache::updateCrc()
+func 002FF918 void PhotoInfoCacheHeader::setArchiveType(s32 archiveType)
+func 0021DDF0 void PhotoMakerNote::init()
+func 0021DE78 void PhotoTime::setByDateTime(const nn::fnd::DateTime* dateTime)
+func 0021DEB8 s32 PhotoJpegReader::getOriginalHeight() const
+func 0021DEEC s32 PhotoJpegReader::getOriginalWidth() const
+func 0021DFBC s32 rp::deletePhotoFile(s32 archiveType, const char16* path)
+func 0021E074 s32 rp::handlePhotoResult(s32 result)
+func 002FE324 void PhotoTime::setNowByDateTime()
+func 002D6DF8 Indy::Indy(const sead::SafeString& name)
+func 002FF928 static s32 PhotoStates::calcSize(s32 photoNum)
+func 00301978 const char16* rp::getPhotoIndexDirectoryPath(s32 archiveType)
+func 00285854 static s32 nn::fs::checkInitialized()
+func 002857E4 s32 nn::fs::deleteFile(const char16* path)
+func 0030115C bool rp::findPhotoFileAttributes(PhotoFileAttributes* outAttributes, s32 archiveType, const char16* path, bool isDirectory)
+func 002EBC98 u32* nw::eft::EmitterSimpleCalc::makeRenderStateCommand(u32* command, nw::eft::EmitterInstance* emitter)
+func 002EE870 u32* nw::eft::EmitterCompactCalc::makeRenderStateCommand(u32* command, nw::eft::EmitterInstance* emitter)
+func 002EEB68 u32* nw::eft::EmitterCompactCalc::calcAndDrawBody(u32* command, nw::eft::EmitterInstance* emitter, s32* outParticleNum)
+func 002EF5C0 void nw::eft::EditorEmitterSet::bind(s32 backupIndex, nw::eft::Resource* resource, s32 emitterSetId)
+func 002EF63C void nw::eft::EditorEmitterSet::unbind(nw::eft::Resource* resource)
+func 002EF704 void nw::eft::EditorEmitterSet::setOrder(s32 order)
+func 002EB288 void nw::eft::Resource::bindEmitterSet(s32 emitterSetId, nw::eft::EmitterSetBackup* backup, nw::eft::ResEmitter* emitters, s32 emitterNum, const sead::SafeString& name, s32 userData)
+func 002EB680 void nw::eft::Resource::unbindEmitterSet(nw::eft::EmitterSetBackup* backup, bool isRecreated, bool isKilled)
+func 0021F18C static f32 nw::eft::getRandomRate()
+func 0021F2A4 void nw::eft::System::recreateEmitterSets(nw::eft::EmitterData** emitters, s32 emitterNum, s32 resourceId, s32 emitterSetId, bool isKillOnly)
+func 0021F3C4 void nw::eft::calcColorAnim(nw::eft::EmitterData* data, nw::eft::PtclInstance* particle)
+func 0021F53C void* nw::eft::applyFieldPosAdd(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle, nw::eft::FieldPosAddData* data)
+func 0021F574 void* nw::eft::applyFieldConvergence(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle, nw::eft::FieldConvergenceData* data)
+func 0021F5B0 void* nw::eft::applyFieldCollision(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle, nw::eft::FieldCollisionData* data)
+func 0021F71C void* nw::eft::applyFieldSpin(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle, nw::eft::FieldSpinData* data)
+func 0021F7EC void* nw::eft::applyFieldMagnet(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle, nw::eft::FieldMagnetData* data)
+func 0021F878 void* nw::eft::applyFieldRandom(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle, nw::eft::FieldRandomData* data)
+func 0021F8FC void nw::eft::applyFluctuation(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 0021F980 void nw::eft::calcTexturePattern(nw::eft::EmitterData* data, nw::eft::PtclInstance* particle)
+func 0021FA04 void nw::eft::initializeParticle(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 0021FFC4 nw::eft::PtclInstance* nw::eft::System::allocParticle()
+func 002201BC void nw::eft::System::killEmitter(nw::eft::EmitterInstance* emitter)
+func 002E49F4 void nw::eft::System::freeStripe(nw::eft::PtclStripe* stripe)
+func 00220060 u32* nw::eft::Renderer::useParticleShader(u32* command)
+func 002F0108 nw::eft::CompactRenderer::CompactRenderer()
+func 002EFF20 void nw::eft::CompactRenderer::init(nw::eft::Renderer* renderer, nn::gr::ShaderBinary* shaderBinary, s32 vertexShaderIndex, s32 geometryShaderIndex)
+func 002EF934 void nw::eft::CompactRenderer::initShader(nn::gr::ShaderBinary* shaderBinary, s32 vertexShaderIndex, s32 geometryShaderIndex)
+func 002EFAE8 void nw::eft::CompactRenderer::initVertices()
+func 002EF778 void nw::eft::fillRandomVertices(sead::Vector4f* vertices)
+func 002F0010 u32* nw::eft::CompactRenderer::begin(u32* command)
+func 002F00D4 u32* nw::eft::CompactRenderer::end(u32* command)
+func 002EFC3C u32* nw::eft::CompactRenderer::draw(u32* command, const sead::Matrix34f& emitterMatrix, const sead::Vector4f& time, const sead::Vector4f& scaleParam, const sead::Vector4f& scaleAnim, const sead::Vector4f& emitterVelocity, const sead::Vector4f& spreadVector, const sead::Vector4f& gravity, const sead::Vector4f& color, const sead::Vector4f& peakColor, const sead::Vector4f& endColor, const sead::Vector4f& colorAnim, const sead::Vector4f& alphaAnim, const sead::Vector4f& rotateZ, s32 endVertex, s32 startVertex, s32 vertexSetIndex)
+func 002E2D4C sead::FileDevice* sead::CtrFileDevice::doOpen_(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag)
+func 002E2EE4 bool sead::CtrFileDevice::doClose_(sead::FileHandle* handle)
+func 002E2E6C bool sead::CtrFileDevice::doRead_(u32* readSize, sead::FileHandle* handle, u8* buffer, u32 size)
+func 002E2F2C bool sead::CtrFileDevice::doWrite_(u32* writtenSize, sead::FileHandle* handle, u8* buffer, u32 size)
+func 002E27E0 bool sead::CtrFileDevice::doGetFileSize_(u32* size, const sead::SafeString& path)
+func 002E2788 bool sead::CtrFileDevice::doGetOpenFileSize_(u32* size, sead::FileHandle* handle)
+func 002E28E0 bool sead::CtrFileDevice::doIsExistFile_(bool* exists, const sead::SafeString& path)
+func 002E2A5C sead::FileDevice* sead::CtrFileDevice::doOpenDirectory_(sead::DirectoryHandle* handle, const sead::SafeString& path)
+func 002E2C64 bool sead::CtrFileDevice::doCloseDirectory_(sead::DirectoryHandle* handle)
+func 002E2AD4 bool sead::CtrFileDevice::doReadDirectory_(u32* readNum, sead::DirectoryHandle* handle, sead::DirectoryEntry* entries, u32 num)
+func 0036E928 s32 sead::CtrFileDevice::doGetLastRawError_()
+func 002203BC s32 sead::openCtrFile(nn::fs::FileStream* file, const sead::SafeString& archiveName, const sead::SafeString& path, s32 mode)
+func 002E2CA0 s32 sead::openCtrDirectory(nn::fs::Directory* directory, const sead::SafeString& archiveName, const sead::SafeString& path)
+func 00223E9C void sead::FileDeviceMgr::unmount(sead::FileDevice* device)
+func 002452E0 static s32 nn::fs::readDirectory(s32* outNum, void* directory, nn::fs::DirectoryEntry* entries, s32 num)
+func 002884E4 s32 tolower(s32 c)
+func 00288D3C const u8** __rt_ctype_table()
+func 00287C44 void nn::fs::closeFile(void* file)
+func 002499EC s32 copyString(sead::BufferedSafeString* dst, const sead::SafeString& src, s32 copyLength)
+func 0039D134 s32 findStringIndex(const sead::SafeString& string, const sead::SafeString& token)
+func 00288930 s32 copyStringAt(sead::BufferedSafeString* dst, s32 at, const sead::SafeString& src, s32 copyLength)
+func 002F3694 void calcTickSpan(sead::TickSpan* out, s32 unused, u32 endLow, s32 endHigh, u32 startLow, s32 startHigh)
+func 0023D8E8 void* nn::fs::findArchive(const char16* path)
+var 0042601C sead::FixedSafeString<1024> sTextWorkBuffer
+var 00426428 sead::Mutex sTextWorkMutex
+var 003EF1AC u8 sHostEndian
+var 003A87AC void* cEndianConvertU16[2]
+var 003A87B4 void* cEndianConvertU32[2]
+var 003EF8A4 sead::Vector2f cInvalidPointer
+var 003EF8AC s32 cInvalidPointerInt[2]
+var 003F09AC void* sMessageAllocFunc
+var 003F09B0 void* sMessageFreeFunc
+var 004247E8 sead::TextStreamFormat sTextStreamFormat
+var 003F13C4 const char16* sPhotoExtensions[4]
+var 003B6538 s32 cPhotoExtensionLengths[4]
+var 003F13A0 const char16* sPhotoIndexCacheName
+var 003F13A4 const char16* sPhotoInfoCacheName
+var 004297CA char16 sPhotoIndexCachePathTwl[59]
+var 00429840 char16 sPhotoIndexCachePathSdmc[59]
+var 004298B6 char16 sPhotoInfoCachePathTwl[59]
+var 0042992C char16 sPhotoInfoCachePathSdmc[59]
+var 003F03CA bool sIsPhotoIndexCachePathMade
+var 003F03CB bool sIsPhotoInfoCachePathMade
+var 0042F040 u16 sPhotoCrcTable[256]
+var 003F1A80 bool sIsPhotoCrcTableMade
+var 003F368C PhotoDatabase* sPhotoDatabase
+var 003EF914 nw::eft::System* sEmitterCalcSystem
+var 003EF918 nw::eft::Renderer* sEmitterCalcRenderer
+var 003EF91C nn::gr::Texture* sEmitterLastTexture
+var 003EF920 u8 sEmitterLastCombinerType
+var 003EF921 u8 sEmitterLastBlendType
+var 003EF922 u8 sEmitterLastDepthTestType
+var 003EFA14 sead::Vector3f* sEmitterRandomVectors
+var 003EFA18 sead::Vector3f* sEmitterRandomDirections
+var 003EF974 f32* sEmitterCosineTable
+var 003EF8C4 s32 sEmitterFogMode
+var 003EF9C4 f32 sCompactGravityScale
+var 003F0E80 void* sEmissionFunctions[14]
+var 003F0E68 void* sSimpleMoveFunctions[3]
+var 003F0E74 void* sComplexMoveFunctions[3]
+var 003F0E2C void* sRotationColorFunctions[15]
+var 003F0E18 void* sChildRotationFunctions[5]
+var 003EF978 u32 sParticleBlendFuncs[4]
+var 003EF988 u32 sParticleDepthColorMasks[3]
+var 003EF994 u32 sParticleAlphaTests[3]
+var 003EF9A0 u32 sParticleDepthBufferReads[3]
+var 003EF9AC u32 sParticleDepthBufferWrites[3]
+var 003EF9B8 u32 sParticleColorBufferReads[3]
+var 003EF928 u32 sChildBlendFuncs[4]
+var 003EF938 u32 sChildDepthColorMasks[3]
+var 003EF944 u32 sChildAlphaTests[3]
+var 003EF950 u32 sChildDepthBufferReads[3]
+var 003EF95C u32 sChildDepthBufferWrites[3]
+var 003EF968 u32 sChildColorBufferReads[3]
+var 003EF9C8 u32 sCompactBlendFuncs[4]
+var 003EF9D8 u32 sCompactDepthColorMasks[3]
+var 003EF9E4 u32 sCompactAlphaTests[3]
+var 003EF9F0 u32 sCompactDepthBufferReads[3]
+var 003EF9FC u32 sCompactDepthBufferWrites[3]
+var 003EFA08 u32 sCompactColorBufferReads[3]
+var 0042AAF0 sead::Vector4f sPointViewport
+var 003F0E14 s32 sCompactRandomSeed
+var 003C2D5C nn::math::SinCosSample sSinCosTable[256]
+var 003EF8C8 u32 sStripeBlendFuncs[4]
+var 003EF8D8 u32 sStripeDepthColorMasks[3]
+var 003EF8E4 u32 sStripeAlphaTests[3]
+var 003EF8F0 u32 sStripeDepthBufferReads[3]
+var 003EF8FC u32 sStripeDepthBufferWrites[3]
+var 003EF908 u32 sStripeColorBufferReads[3]
+var 003C3D6C sead::AtanSample cAtanTable[129]
+var 003B69BD u8 cDefaultPadBits[28]
+var 003C4174 char cEmptyString[1]
+var 003F09B4 nw::eft::CompactCombinerCommand sCompactCombinerCommands[28]
+var 0042487C sead::ListImpl sWarningSlots
+var 003F71A8 nn::fs::ArchiveEntry sArchiveEntries[32]
+local 0021CDE8 size=b28 isSuccess=0,0.12.r6 openResult=0,0.24.r0 result=0,0.25.r5 failedResult=2a,0.2.r0 sizeLow=34,0.1.r5 sizeHigh=34,0.2.r6 fileStream=b40
+local 0021CEF0 directoryLength=0,0.7.r0 fileName=0,0.14.r7 fileNameLength=0,0.18.r5
+local 0021CF98 number=b18
+local 0021D000 extension=0,0.1.r2
+local 0021D11C number=b10
+local 0021D154 writer=b28 error=0,0.6.r5 pathLength=19,0.2.r5 directoryPath=19,0.9.r0
+local 0021D330 error=0,0.5.r4 indexError=c,0.4.r0
+local 0021D384 attributes=b18
+local 0021D44C cache=0,0.4.r5
+local 0021D4AC insertIndex=0,0.2.r0 index=0,0.6.r5 num=0,0.10.r0 size=12,0.2.r0 moveNum=12,0.3.r3 offset=17,0.0.r0 toIndex=19,0.5.r2 to=19,0.7.r12 from=19,0.9.r1
+local 0021D588 secondsLow=0,0.8.r0 secondsHigh=0,0.8.r1
+local 0021D61C number=b10
+local 0021D670 ownExtension=b1c character=e,0.0.r2 outCharacter=8,0.0.r12 type=11,0.3.r4 fileType=16,0.0.r5 typeExtension=16,0.1.r1
+local 0021D764 photoIndex=0,0.1.r0
+local 0021D900 stateTableSize=5,0.0.r0
+local 0021D968 isInitialized=0,0.0.r0
+local 0021D984 keyArchiveType=9,0.1.r0 removedKey=e,0.2.r7 to=e,0.4.r2 from=e,0.5.r1 saveCount=56,1.1.r5 isTwlInitialized=2f,0.2.r0 twlSaveCount=39,1.1.r5 isTwlMounted=3c,0.8.r0
+local 0021DB00 size=0,0.4.r2
+local 0021DB9C copyNum=0,0.0.r4 capacity=0,0.4.r7 newBegin=f,0.0.r8 copiedNum=f,0.2.r9 oldNum=13,0.11.r0 newEnd=c,1.1.r0 to=23,0.0.r4 from=26,0.3.r2 restNum=23,0.2.r5 oldSize=33,0.2.r0
+local 0021DCF0 crc=0,0.0.r7 value=e,0.0.r3 halfValue=11,1.0.r3 bytes=23,0.1.r1 pairNum=29,0.1.r2
+local 0021DDF0 attribute=b74
+local 0021DE78 parameters=b14
+local 0021DFBC result=0,0.4.r0 module=c,0.1.r0
+local 0021E074 module=4,0.1.r2
+local 00224924 railDir=b10
+local 00224990 isReceived=24,0.1.r0
+local 002CF334 isAppearStep=0,0.2.r0
+local 002D681C result=ba,0.1.r0
+local 002D6CA8 blowDownState=0,0.24.r0
+local 002D6D84 quat=8,0.2.r5
+local 0021E330 cycleStep=0,0.5.r1 wrappedDistance=0,0.10.r1 difference=0,0.11.s2 distance=13,0.1.r0 rate=17,0.2.s2
+local 0021E3C4 isInRange=2a,1.0.r0 playerTransForArea=9,0.0.r0 isNearPlayer=10,0.4.r0 playerTrans=19,0.0.r0 trans=19,0.3.r0 playerTransForHeight=23,0.0.r0
+local 0021E48C centerPos=b3c gravityVelocity=b30 scaledGravity=b24 velocityScale=66,0.9.s0 gravityScale=13,1.0.s16 isInWater=13,1.1.r4 trans=0,0.1.r0 quat=83,0.4.r4
+local 0021E72C offset=b10
+local 0021EE18 lock=0,0.4.r6 parentLock=18,0.1.r5 needsLock=0,0.5.r1 parentNeedsLock=13,0.3.r1
+local 0022031C disposer=0,0.9.r0
+local 0028B69C lock=28,0.2.r6 parentLock=37,0.2.r5 needsLock=28,0.3.r1 parentNeedsLock=37,0.3.r1
+local 002436F0 partReadSize=b2c restSize=0,0.4.r5 dst=0,0.5.r9 partDst=1a,0.1.r3 totalSize=17,1.0.r7 partSize=27,0.0.r0 lastRestSize=2b,0.0.F0 isSuccess=0,0.3.r0
+local 002D9800 size=b60 readSize=b5c isAllocated=35,0.1.r6 alignmentSign=3c,1.0.r2
+local 002D99F0 isSuccess=0,0.3.r0
+local 002E3A08 index=17,0.6.r0 hasDrive=1f,1.0.r0
+local 002DBC84 node=0,0.2.r5 device=5,0.0.r4 mountedName=5,0.11.r8 wantedName=5,0.15.r1 mountedChars=15,1.0.r2 character=18,0.0.r3
+local 002E3AC4 index=17,0.6.r0 pathTop=21,0.5.r1 length=21,0.6.r0
+local 00223E9C node=3,1.0.r0
+local 002F04BC character1=8,0.0.r4 rest=8,0.1.r2 value1=e,1.0.r7 sextet1=1c,0.2.r7 character2=1c,0.0.r4 value2=1c,0.3.r8 sextet2=31,0.2.r8 character3=31,0.0.r4 value3=31,0.3.r9 sextet3=46,0.2.r9 character4=46,0.0.r4 value4=4a,1.0.r4 sextet4=5c,0.1.r4 outIndex=0,0.1.r12 srcIndex=75,0.0.r6
+local 002F06B0 alphabet=3,1.0.r3 groupNum=5,0.1.r12 wholeGroupSize=5,0.2.r7 srcGroup=b,0.1.r12 dstGroup=b,0.2.r4 restGroupNum=b,0.3.r5 doneGroupNum=b,0.4.r6 lastByte=10,0.21.r8
+local 002DE604 workSize=0,0.12.r1 groupNum=0,0.14.r0 restGroupNum=0,0.16.r2 wholeGroupNum=1b,0.11.r3 encoded=1b,0.7.r0 length=2a,0.10.r7 encodedText=3f,0.10.r0 delimiter=3f,0.28.r0
+local 002DE538 outSize=b1c length=0,0.17.r6 text=0,0.15.r0
+local 002DE7E4 value=b20 result=0,0.24.r5
+local 002DE870 value=b20 result=0,0.24.r5
+local 002DE90C value=b20 result=0,0.24.r5
+local 002DE998 value=b20 result=0,0.24.r5
+local 002DEA24 value=b20 result=0,0.24.r5
+local 002DEAB0 value=b20 result=0,0.27.r5
+local 002DEB4C text=b40 length=0,0.14.r5 textTop=0,0.13.r0 writtenText=1b,0.3.r0 delimiter=1b,0.15.r0
+local 002DEC1C text=b40 length=0,0.14.r5 textTop=0,0.13.r0 writtenText=1b,0.3.r0 delimiter=1b,0.15.r0
+local 002DECEC text=b40 length=0,0.14.r5 textTop=0,0.13.r0 writtenText=1b,0.3.r0 delimiter=1b,0.15.r0
+local 002DEDBC text=b40 length=0,0.14.r5 textTop=0,0.13.r0 writtenText=1b,0.3.r0 delimiter=1b,0.15.r0
+local 002DEE8C text=b40 length=0,0.14.r5 textTop=0,0.13.r0 writtenText=1b,0.3.r0 delimiter=1b,0.15.r0
+local 002DEF5C text=b40 length=0,0.15.r5 textTop=0,0.14.r0 writtenText=1d,0.3.r0 delimiter=1d,0.15.r0
+local 00222444 index=bc result=0,0.10.r0
+local 00221CF8 result=0,0.1.r0
+local 003995F8 sign=b50 iterator=b4c detectedBase=b28 result=73,0.0.r0 usedBase=15,0.0.r6 isParsed=70,0.1.r11 magnitude=93,0.4.r7 hasDigits=93,0.2.r8 digitCharacter=7e,0.2.r0 digit=82,1.0.r0 shiftedMagnitude=8d,0.3.r1 out=2f,0.1.r8 number=67,0.5.r6 hasDecimalDigits=67,0.1.r9 character=50,0.0.r0 shiftedNumber=58,0.4.r1 newNumber=67,0.2.r0 length=3a,0.6.r0 digitLength=78,0.0.r0
+local 003998A4 sign=b50 iterator=b4c detectedBase=b28 result=72,0.0.r0 usedBase=15,0.0.r6 isParsed=6f,0.1.r11 magnitude=92,0.4.r7 hasDigits=92,0.2.r8 digitCharacter=7d,0.2.r0 digit=81,1.0.r0 shiftedMagnitude=8c,0.3.r1 number=66,0.5.r6 out=2f,0.2.r8 hasDecimalDigits=66,0.1.r9 minimum=2f,0.6.r7 character=4f,0.0.r0 shiftedNumber=57,0.4.r1 newNumber=66,0.2.r0 length=39,0.6.r0 digitLength=77,0.0.r0
+local 00399B4C sign=b58 iterator=b48 detectedBase=b28 result=72,0.0.r0 usedBase=16,0.0.r6 isParsed=6f,0.1.r10 number=66,0.3.r6 decimalSign=30,0.3.k-108 hasDecimalDigits=66,0.2.r9 character=50,0.0.r0 shiftedNumber=58,0.3.r1 magnitude=92,0.1.r7 hasDigits=92,0.2.r9 digitCharacter=7d,0.2.r0 digit=81,1.0.r0 shiftedMagnitude=8d,0.1.r1 length=3a,0.6.r0 digitLength=77,0.0.r0
+local 00399DF0 sign=b60 iterator=b58 detectedBase=b28 result=73,0.0.r0 usedBase=15,0.0.r6 isParsed=70,0.1.r11 number=66,0.6.r6 hasDecimalDigits=66,0.2.r9 character=4f,0.0.r0 shiftedNumber=57,0.4.r1 newNumber=66,0.3.r0 magnitude=93,0.4.r7 hasDigits=93,0.2.r8 digitCharacter=7e,0.2.r0 digit=82,1.0.r0 shiftedMagnitude=8d,0.3.r1 length=39,0.6.r0 digitLength=78,0.0.r0
+local 0039A0AC sign=b60 iterator=b58 detectedBase=b28 result=71,0.0.r0 usedBase=14,0.0.r6 isParsed=6e,0.1.r11 number=64,0.6.r6 hasDecimalDigits=64,0.2.r9 minimum=2e,0.5.r7 character=4d,0.0.r0 shiftedNumber=55,0.4.r1 newNumber=64,0.3.r0 magnitude=91,0.4.r7 hasDigits=91,0.2.r8 digitCharacter=7c,0.2.r0 digit=80,1.0.r0 shiftedMagnitude=8b,0.3.r1 length=37,0.6.r0 digitLength=76,0.0.r0
+local 00221D18 length=0,0.3.r6 commentEnd=0,0.5.r5 isQuoted=0,0.6.r7 isMultiByte=0,0.7.r9 readCharacter=b44 readNum=d,0.5.r0 commentCharacter=17,0.0.r1 quotedCharacter=3c,0.0.r0 character=dc,0.6.r1 trailByte=be,0.1.r9 workLength=be,0.7.r0 delimiters=dc,0.5.r0 delimiter=e4,0.0.r3 isDelimiter=e9,0.0.r0 cutPosition=91,0.13.r0
+local 00222488 x1=0,0.0.s1 x2=0,0.0.s2 x3=0,0.0.s3 y0=0,0.0.s4 y1=0,0.0.s5 y2=0,0.0.s6 y3=0,0.0.s7
+local 0022287C detached=7,0.0.r4
+local 0022292C current=1,0.0.r4 childNode=6,1.0.r0 lock=1,0.3.r5
+local 00222C3C grandchild=6,0.4.r0 grandchildNode=c,1.0.r6 greatGrandchild=f,0.2.r0 grandchildSibling=17,0.0.r0 greatGrandchildNode=13,1.0.r0 siblingNode=19,1.0.r0
+local 002E2FE0 pauseFlag=1f,0.4.r5 lastNode=1f,0.3.r4 lastCallback=1f,0.7.r0
+local 002E313C sysCalcCallback=0,0.125.r0 appCalcCallback=6e,0.7.r0 topSysDrawCallback=7d,0.7.r0 topAppDrawCallback=8c,0.7.r0 topAppDrawFinalCallback=9b,0.7.r0 bottomSysDrawCallback=aa,0.7.r0 bottomAppDrawCallback=b9,0.7.r0 bottomAppDrawFinalCallback=c8,0.7.r0 rootCalcCallback=d7,0.7.r0 topRootDrawCallback=e6,0.7.r0 bottomRootDrawCallback=f5,0.7.r0
+local 00222CDC node=3,1.0.r0
+local 00222D18 node=2,1.0.r4 oldList=4,0.1.r6
+local 00223B50 node=3,1.0.r0
+local 00222D74 position=0,0.2.s1 sample=0,0.6.r1
+local 002DCBF0 clearedNum=c,0.0.r2 index=c,0.2.r3
+local 002DCCBC length=0,0.4.s4 downMask=9,0.5.r6 leftMask=9,0.7.r7 rightMask=9,0.8.r4 angle=28,0.1.r0 mask=64,1.0.r0
+local 002DCE9C minX=2,0.0.s0 maxX=2,0.1.s4 minY=7,0.0.s1 maxY=7,0.1.s3 positionX=c,0.0.s2 positionY=12,0.0.s4 newPointerFlag=25,1.1.r3
+local 002DCFAC stickMask=0,0.4.r5 crossBits=17,0.4.r0 hold=2f,0.1.r1 bit=3b,0.1.r6 repeatEntry=41,0.0.r0 interval=41,0.1.r1 delay=45,0.1.r0 holdFrame=45,0.2.r2 holdFrameEntry=53,0.0.r0 newPointerFlag=5f,1.0.r0
+local 002DF5D4 hold=f,0.2.r6 controllerHold=f,0.4.r1 isTouchKeyHold=33,1.0.r2 pointer=36,0.1.r3 isPointerOn=39,1.0.r1 prevWrapperHold=3b,0.3.r1 base=1e,0.2.r0
+local 00223004 token=b84 endToken=b58 depth=0,0.4.r10 pathLength=0,0.33.r0 position=71,0.1.r5 length=3f,0.8.r0 name=b118 nameLength=71,0.2.r7 nameTop=55,0.5.r9 characterPointer=5b,0.2.r4 delimiters=61,0.4.r0 character=61,0.5.r1 delimiterIndex=6e,0.0.r0 delimiter=69,0.0.r3 isParent=75,0.0.r4 isCurrent=9d,0.0.r0 currentName=b68 parentName=b60 directory=fc,1.1.r5 nameOffset=102,0.10.r0 entryName=102,0.14.r4 entryId=102,0.23.r8 nameInfo=102,0.24.r0 wantedLength=102,0.25.r6 entryLength=11e,0.0.r5 directoryIndex=d4,0.0.r0
+local 002DBF28 entryId=0,0.5.r0
+local 002DBF6C fileTableSize=33,0.9.r7 fileNum=33,0.14.r0 nameTableBlock=48,0.1.r5 rawNameTableSize=51,0.2.r1 nameTableSize=51,0.8.r1 directoryNum=51,0.11.r2 dataBlock=62,0.1.r5
+local 002DC144 file=6,1.0.r0 startOffset=12,0.8.r7 endOffset=20,0.8.r10 convertIndex=38,0.5.r0 fileOffset=3f,0.4.r0
+local 002DC268 directoryId=0,0.3.r0 nameOffset=11,0.9.r0
+local 002DC2F8 entryName=b48 readNum=74,0.0.r0 nameInfo=70,0.0.r0 copyLength=f,0.0.r6 nameLength=f,0.3.r7 name=f,0.9.r1 dstTop=1c,0.6.k-76 oldLength=1c,0.12.r0 oldTextLength=33,0.1.k-60 endIndex=51,0.11.r1
+local 002DC4E4 entryId=0,0.0.r0
+local 00223544 driveName=b40 device=15,0.3.r4 result=1c,1.0.r0
+local 00223A18 childNode=7,1.0.r0 nextNode=d,1.0.r0
+local 00221BA8 sinX=0,0.6.s16 sinY=0,0.9.s17 sinZ=0,0.28.s12 cosX=0,0.15.s19 cosY=0,0.18.s20 cosZ=0,0.21.s1 scaleX=0,0.26.s4 scaleY=0,0.33.s2 scaleZ=0,0.36.s5
+local 002203BC pathTop=0,0.18.r8 fullPath=b228 fullPathTop=0,0.32.r1
+local 002E2CA0 pathTop=0,0.17.r7 fullPath=b220
+local 002E2788 fileSize=b18 sizeLow=0,0.12.r0 sizeHigh=0,0.13.F0
+local 002E27E0 file=b48 result=0,0.30.r0 sizeLow=24,0.8.r0 isSuccess=34,0.3.r4
+local 002E28E0 file=b60 directoryResult=0,0.18.r0 fileResult=22,1.26.r0
+local 002E2A5C result=0,0.19.r0
+local 002E2AD4 entry=b270 outEntry=20,0.2.r10 name=b40 num=b38 result=e,0.5.r0 entryNum=0,0.7.r5 length=20,0.14.r4 nameTop=20,0.13.r0 src=48,0.1.r0 dst=48,0.2.r1 pairNum=4e,0.0.r2
+local 002E2D4C exists=b20 mode=0,0.5.r5 result=10,0.6.r0 openResult=1e,0.30.r0
+local 002E2E6C actualSize=b18 openFlag=0,0.7.r1 doneSize=b,0.8.r0
+local 002E2EE4 file=0,0.3.r0
+local 002E2F2C actualSize=b1c doneSize=b,0.10.r0
+local 002EB288 oldEmitters=b50 oldEmitterNum=0,0.8.r5 readNum=e,0.0.r0 index=e,0.2.r1
+local 002EE870 red=0,0.27.s0 green=0,0.28.s1 blue=0,0.29.s2 next=0,0.20.r0 combinerCommand=76,0.6.r0 result=7f,0.23.r0 constantColor=4f,0.3.r12 combinerTable=7f,0.3.r1 depthColorMask=56,0.3.r14 alphaTest=56,0.9.r6 colorBufferRead=56,0.14.r14
+local 002EEB68 time=be8 scaleParam=bc8 scaleAnim=bb8 emitterVelocity=b100 spreadVector=b68 gravity=b78 color=b88 peakColor=b58 endColor=ba8 colorAnim=b98 alphaAnim=b110 rotateZ=bd8 cycleLength=75,0.8.r0 endFrame=65,0.0.r8 lastEmissionFrame=67,1.0.r0 lastFrame=68,0.2.r9 emissionInterval=89,0.1.r10 currentFrame=8f,0.4.s0 emissionCount=97,0.6.r1 startVertex=a4,0.9.r7 nextStopState=203,1.0.r0 particleNum=210,0.1.r0 drawnParticleNum=52,0.10.k-236 next=288,0.3.k-48 drawCommand=214,0.5.k-48 result=6d,0.6.r0 endVertex=25c,0.1.r4
+local 002EF5C0 emitterNum=0,0.2.r4 index=0,0.5.r0 emitter=9,0.2.r2
+local 002EF63C backup=4,0.1.r0 iconName=17,1.0.r8 boundResource=b,0.2.r12
+local 002EF704 iconName=a,1.0.r6
+local 002EF778 vertexSet=7,0.1.r7 vertex=9,0.0.r4 index=5d,0.1.r3 indexEntry=5d,0.2.r2
+local 002EFAE8 positionSymbol=b30 uv0Symbol=b40 uv1Symbol=b38 vertexSet=19,0.4.r6
+local 002EFF20 stateCommand=0,0.39.r0
+local 002F0010 next=0,0.1.r0 resetCommand=8,0.33.r5
+local 0021F18C seed=0,0.6.r1 rate=0,0.11.s0
+local 0021F2A4 usesEmitter=f,0.3.r11 groupId=f,0.5.r14 index=f,0.7.r1 emitterSet=f,0.4.r9 emitter=19,0.1.r2
+local 0021F3C4 cycleLength=10,0.5.r6 cycleFrame=17,0.2.r1 startFrame=17,0.9.r2 peakFrame=23,0.4.r0 endFrame=3d,0.4.r2 peakRate=2a,0.14.s3 endRate=45,0.14.s3 color=21,1.0.r4 randomColor=6,0.7.r0
+local 0021F53C newY=0,0.7.s2 newZ=0,0.8.s0
+local 0021F574 newY=0,0.12.s1 newZ=0,0.10.s2
+local 0021F5B0 worldPosition=b60 worldVelocity=b54 inverseMatrix=b48 emitterMatrix=d,1.0.r6
+local 0021F71C sample=0,0.6.r0 rate=0,0.10.s2 sin=0,0.15.s0 cos=0,0.9.s3
+local 0021F878 randomVector=9,0.9.r0 newY=9,0.16.s2 newZ=9,0.17.s1
+local 0021F8FC fluctuation=0,0.8.r0 ratio=0,0.23.s0
+local 0021F980 pattern=a,0.5.r0 offsetY=a,0.15.s1
+local 0021FA04 speedRatio=0,0.41.s2 directionSpeed=0,0.42.s0 velocityX=34,0.5.s0 velocityY=34,0.6.s1 velocityZ=34,0.7.s2 randomVector=45,0.13.r0 lastFrame=7e,0.15.r0 scaleRatio=7e,0.18.s1 scaleX=7e,0.19.s0 scaleY=7e,0.20.s1 scaleStartFrame=93,0.13.r2 scaleEndFrame=93,0.22.r1 alphaStartFrame=93,0.17.r3 alphaEndFrame=93,0.26.r12 scaleStartRate=93,0.27.s3 scaleEndRate=93,0.40.s2 scaleStartVelocityX=93,0.57.s2 scaleStartVelocityY=93,0.43.s3 alphaStartVelocity=93,0.46.s6 followsEmitter=d5,0.61.F0 pattern=148,0.10.r0
+local 0021FFC4 index=6,0.2.r4
+local 00220060 next=6,1.0.r0
+local 002201BC particle=0,0.1.r12 child=2c,0.0.r2 stripeGroupEntry=9,0.4.r4 groupEntry=41,0.4.r2
+local 00223F2C inputDot=3c,0.22.s16 edgeCoord=61,0.2.s17 railLength=61,0.4.s0 inputDir=3c,0.2.r6 gravity=86,0.1.r0 moveInput=8,0.1.r0 jumpGravity=8,0.15.r0 swayGravity=8,0.33.r0
+local 0021D048 index=14,0.0.r5
+local 0021D5DC flags=0,0.6.r2
+local 0021DF20 isSuccess=b,0.16.r4
+local 0021E118 coin=10,0.4.r5 offset=b2c raisedTrans=b20 coinTrans=b38
+local 002200F4 secondsHigh=1a,0.13.r1 seconds=1a,0.15.F1 slotNode=13,0.0.r0 nextNode=14,0.1.r4 callback=b,0.1.r0
+local 00220480 output=b18 length=9,0.5.r5 result=11,0.1.r0
+local 0023D8E8 readLow=0,0.1.r2 readHigh=0,0.2.r12 letterNum=0,0.3.r1 letter=5,0.1.r3 nameHigh=15,0.0.r7 shiftedHigh=b,0.1.r4 index=1c,0.1.r4 archive=23,1.1.r0
+local 00245334 pathParam=b20 directory=b14 archive=0,0.3.r0 letter=c,0.0.r0 result=f,0.13.r0 isFailed=f,0.15.F0
+local 002453C0 args=b8 length=0,0.10.r0
+local 00291238 lockValue=7,0.0.r2 isStoreFailed=7,0.1.r14

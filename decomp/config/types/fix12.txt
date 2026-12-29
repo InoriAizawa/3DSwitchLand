@@ -1,0 +1,7 @@
+func 0037641C bool PlayerActionBind::isEnd()
+func 0037642C bool PlayerActionLand::isEnd()
+func 003764B0 bool PlayerActionHipDrop::isEnd()
+func 003764F4 bool PlayerActionSwimHipDrop::isEnd()
+func 00376554 bool PlayerActionStatue::isEnd()
+func 003769F8 bool PlayerActionStatue::isEnableCancel()
+func 00376840 void PlayerActionBind::onBindEnd()

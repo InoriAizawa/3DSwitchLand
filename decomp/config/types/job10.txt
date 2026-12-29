@@ -1,0 +1,1090 @@
+class 003C4560 DokanGuide
+class 003C45B0 DossunTail
+class 003BACC8 DossunTailNrvWait
+class 003BACD8 DossunTailNrvJumpSign
+class 003BACE8 DossunTailNrvJump
+class 003BACF8 DossunTailNrvFallSign
+class 003BAD08 DossunTailNrvFall
+class 003BAD18 DossunTailNrvLand
+class 003BAD28 DossunTailNrvTurn
+class 003C4648 FireFlower
+class 003B6CFC FireFlowerNrvWait
+class 003C47D0 HammerBros
+class 003BB284 HammerBrosNrvAppear
+class 003BB294 HammerBrosNrvMove
+class 003BB2A4 HammerBrosNrvMoveFar
+class 003BB2B4 HammerBrosNrvAttack
+class 003BB2C4 HammerBrosNrvPressDown
+class 003BB2D4 HammerBrosNrvPressDownBlow
+class 003BB2E4 HammerBrosNrvBlowDown
+class 003BB2F4 HammerBrosNrvHipDropDown
+class 003BB304 HammerBrosNrvDead
+class 003CBBE4 HammerBrosHammer
+class 003C08B8 HammerBrosHammerNrvHold
+class 003C08C8 HammerBrosHammerNrvMove
+class 003CFAC0 HammerBrosStateAttack
+class 003C08E8 HammerBrosStateAttackNrvAttack
+class 003CAF98 PhotoAlbumScene
+class 003B1BE4 PhotoAlbumSceneNrvAppear
+class 003B1BF4 PhotoAlbumSceneNrvSelect
+class 003B1C04 PhotoAlbumSceneNrvSave
+class 003B1C14 PhotoAlbumSceneNrvSaveEnd
+class 003B1C24 PhotoAlbumSceneNrvSaveFail
+class 003B1C34 PhotoAlbumSceneNrvEnd
+class 003C9154 PhotoAlbumMenu
+class 003C67D8 PhotoLayout
+class 003B8328 PhotoLayoutNrvAppear
+class 003B8338 PhotoLayoutNrvWait
+class 003C7514 PaneMovement
+class 003C4D08 PaneMovementShake
+class 003C4D2C PaneMovementSquash
+class 003D51C4 PaneMovementBound
+class 003D51E8 PaneMovementSwing
+class 003B99C8 PaneMovementShakeNrvShake
+class 003B99D8 PaneMovementSquashNrvSquash
+class 003D2CE8 Kuribo
+class 003BBAC0 KuriboNrvWait
+class 003BBAD0 KuriboNrvFall
+class 003BBAE0 KuriboNrvWander
+class 003BBAF0 KuriboNrvJumpOut
+class 003BBB00 KuriboNrvAttack
+class 003BBB10 KuriboNrvFind
+class 003BBB20 KuriboNrvChase
+class 003BBB30 KuriboNrvPressDown
+class 003BBB40 KuriboNrvBlowDown
+class 003CDDC0 WalkerStateAttack
+class 003CDDE8 WalkerStateWander
+class 003CB6EC WalkerStateFall
+class 003D015C WalkerStateFind
+class 003CE420 EnemyStateJumpOut
+class 003D274C TreeA
+class 003BF8B0 TreeANrvWait
+class 003BF8C0 TreeANrvRollingAttack
+class 003BF8D0 TreeANrvJump
+class 003BF8E0 TreeANrvShake
+class 003BF8F0 TreeANrvRollingAttackCoin
+class 003CCC40 TreeAPlayerBinder
+class 003C48A8 KillerBase
+class 003CA808 KillerGenerator
+class 003BB9BC KillerGeneratorNrvFirstGenerate
+class 003BB9CC KillerGeneratorNrvGenerate
+class 003C4944 KillerTail
+class 003C09D8 KillerTailNrvAppear
+class 003C09E8 KillerTailNrvFly
+class 003C09F8 KillerTailNrvPressDown
+class 003C0A08 KillerTailNrvExplosion
+class 003C0A18 KillerTailNrvHipDropDown
+class 003C0A28 KillerTailNrvBlowDown
+class 003C0A38 KillerTailNrvSpin
+class 003C0A48 KillerTailNrvReflect
+class 003C49E0 KuriboTail
+class 003BBBAC KuriboTailNrvSwitchWait
+class 003BBBBC KuriboTailNrvWalk
+class 003BBBCC KuriboTailNrvJumpSign
+class 003BBBDC KuriboTailNrvJump
+class 003BBBEC KuriboTailNrvJumpWait
+class 003BBBFC KuriboTailNrvLand
+class 003BBC0C KuriboTailNrvFall
+class 003BBC1C KuriboTailNrvAttack
+class 003BBC2C KuriboTailNrvTurn
+class 003BBC3C KuriboTailNrvPressDown
+class 003BBC4C KuriboTailNrvHipDropDown
+class 003BBC5C KuriboTailNrvBlowDown
+class 003C6E10 EnemyCounter
+class 003C4A90 LavaGeyser
+class 003BE698 LavaGeyserNrvSwitchWait
+class 003BE6A8 LavaGeyserNrvDelay
+class 003BE6B8 LavaGeyserNrvUnderLava
+class 003BE6C8 LavaGeyserNrvAppearSign
+class 003BE6D8 LavaGeyserNrvAppear
+class 003BE6E8 LavaGeyserNrvTopLava
+class 003BE6F8 LavaGeyserNrvDisappear
+class 003C4B28 LiftGeyser
+class 003BE738 LiftGeyserNrvSwitchWait
+class 003BE748 LiftGeyserNrvWait
+class 003BE758 LiftGeyserNrvEmitSign
+class 003BE768 LiftGeyserNrvEmit
+class 003BE778 LiftGeyserNrvFall
+class 003C4BC0 NeedleTrap
+class 003BEA5C NeedleTrapNrvSwitchWait
+class 003BEA6C NeedleTrapNrvDelay
+class 003BEA7C NeedleTrapNrvWait
+class 003BEA8C NeedleTrapNrvAttackSign
+class 003BEA9C NeedleTrapNrvAttack
+class 003BEAAC NeedleTrapNrvAttackEnd
+class 003C73E4 NeedleRoller
+class 003BEA08 NeedleRollerNrvWait
+class 003BEA18 NeedleRollerNrvMove
+class 003BEA28 NeedleRollerNrvFreeMove
+class 003C4C58 PackunFire
+class 003BBF64 PackunFireNrvWait
+class 003BBF74 PackunFireNrvTurn
+class 003BBF84 PackunFireNrvAttackSign
+class 003BBF94 PackunFireNrvAttack
+class 003BBFA4 PackunFireNrvPressDown
+class 003BBFB4 PackunFireNrvBlowDown
+class 003CD798 PackunTrace
+class 003C4D50 PataKuribo
+class 003BC124 PataKuriboNrvMove
+class 003BC134 PataKuriboNrvTurn
+class 003BC144 PataKuriboNrvPressDown
+class 003BC154 PataKuriboNrvHipDropDown
+class 003BC164 PataKuriboNrvBlowDown
+class 003C4DE8 PatanBoard
+class 003BEC24 PatanBoardNrvHide
+class 003BEC34 PatanBoardNrvOpenStart
+class 003BEC44 PatanBoardNrvOpen
+class 003BEC54 PatanBoardNrvWait
+class 003BEC64 PatanBoardNrvClose
+class 003D3868 NutLift
+class 003BEBB4 NutLiftNrvSwitchWait
+class 003BEBC4 NutLiftNrvMove
+class 003C4E80 PhotoAlbum
+class 003B71E4 PhotoAlbumNrvAppear
+class 003B71F4 PhotoAlbumNrvReaction
+class 003B7204 PhotoAlbumNrvTrampled
+class 003B7214 PhotoAlbumNrvWait
+class 003B7224 PhotoAlbumNrvOpen
+class 003B7234 PhotoAlbumNrvOpenEnd
+class 003C4F18 PooSpanner
+class 003CE090 EnemyStateBlowDown
+class 003CF9EC EnemyStatePressDown
+class 003C9CE4 BrosStateAppear
+class 003C7C58 BrosStateMove
+class 003D6124 al::CollisionObj
+class S_00119EA4 FileSelectFile
+class 003CA6A4 ItemStateAppearOnSpot
+class 003CE79C ItemStateAppearPopUpForward
+class 003CE774 ItemStateAppearPopUpAbove
+class 003CBCEC ItemStateAppearTakeOut
+class 003C7FD4 ItemStateOnGround
+class 003D6EE0 ItemStateScale
+class 003BADA8 FugumannenGeneratorNrvGenerate
+class 003BAD88 FugumannenGeneratorNrvSwitchWait
+class 003D7508 al::SimpleLayoutAppearWaitEnd
+class 003A2D74 al::SimpleLayoutAppearWaitEndNrvAppear
+class 003A2D84 al::SimpleLayoutAppearWaitEndNrvWait
+class C_003CEAC8 WindowConfirmSingle
+same S_0022554C WindowConfirmSingle
+class 003D2C4C Killer
+class 003C0DD0 WalkerStateAttackNrvStart
+class 003C0DE0 WalkerStateAttackNrvLoop
+class 003C0DF0 WalkerStateAttackNrvEnd
+class 003C0E00 WalkerStateAttackNrvWait
+class 003C0E24 WalkerStateFallNrvFall
+class 003C0E34 WalkerStateFallNrvLand
+class 003C0E90 EnemyStateJumpOutNrvStart
+class 003C0EA0 EnemyStateJumpOutNrvLoop
+class 003C0EB0 EnemyStateJumpOutNrvEnd
+class 003BBA40 KillerBaseNrvFly
+class 003BBA60 KillerBaseNrvExplosion
+class 003CE6C8 FugumannenGenerator
+class 003CC010 KuriboTailSearch
+class 003C90BC LiftGeyserStep
+class 003CD830 PatanBoardStarter
+class 003D40B0 PatanBox
+class 003BECA0 PatanBoardStarterNrvOffWait
+class 003BECB0 PatanBoardStarterNrvReaction
+class 003BECC0 PatanBoardStarterNrvOnWait
+class 003BECD0 PatanBoardStarterNrvOnToOff
+class 003BED00 PatanBoxNrvWait
+class 003BED10 PatanBoxNrvOpen
+class 003BED20 PatanBoxNrvOpenWait
+class 003BED30 PatanBoxNrvClose
+class 003B6D0C FireFlowerNrvAppearOnSpot
+class 003B6D1C FireFlowerNrvPopUpAbove
+class 003B6D2C FireFlowerNrvPopUpFront
+class 003B6D3C FireFlowerNrvTakeOut
+class 003B6D4C FireFlowerNrvOnGround
+class 003BAD98 FugumannenGeneratorNrvWait
+class 003C1344 TreeAPlayerBinderNrvWait
+class 003C1354 TreeAPlayerBinderNrvCatch
+class 003C1364 TreeAPlayerBinderNrvHang
+class 003C1374 TreeAPlayerBinderNrvClimb
+class 003C1384 TreeAPlayerBinderNrvSlideDown
+class 003C1394 TreeAPlayerBinderNrvTurn
+class 003C13A4 TreeAPlayerBinderNrvJump
+class 003C13B4 TreeAPlayerBinderNrvLand
+class 003C13C4 TreeAPlayerBinderNrvHandStandStart
+class 003C13D4 TreeAPlayerBinderNrvHandStandWait
+class 003C13E4 TreeAPlayerBinderNrvHandStandTurn
+class 003C13F4 TreeAPlayerBinderNrvHandStandEnd
+class 003C1404 TreeAPlayerBinderNrvHandStandJump
+class 003C1414 TreeAPlayerBinderNrvEnd
+class 003B82A0 PhotoAlbumMenuNrvAppear
+class 003B82B0 PhotoAlbumMenuNrvSelect
+class 003B82C0 PhotoAlbumMenuNrvBack
+class 003B82D0 PhotoAlbumMenuNrvBackEnd
+class 003B82E0 PhotoAlbumMenuNrvSave
+class 003B8348 PhotoLayoutNrvSave
+class 003B8358 PhotoLayoutNrvEnd
+class 003B9694 DokanGuideNrvAppear
+class 003B96A4 DokanGuideNrvWait
+class 003B96B4 DokanGuideNrvEnd
+class 003BB264 HammerBrosNrvSwitchWait
+class 003BB274 HammerBrosNrvWait
+class 003BBCD4 KuriboTailSearchNrvFall
+class 003D6BE0 al::AsyncFunctorThread
+class 003C0790 BrosStateAppearNrvJump
+class 003C07A0 BrosStateAppearNrvJumpEnd
+same S_0014ACA8 EnemyStateBlowDown
+same S_0023F970 al::HitSensor
+same S_0027A1F4 al::HitSensor
+same S_0027A210 al::HitSensor
+same S_0026D93C al::HitSensor
+same S_002786A4 PlayerBindPuppet
+same S_00278BA4 sead::Vector2f
+same S_003262FC DossunTail
+same S_003262FC_ al::HitSensor
+same S_0011A0D0 al::HitSensor
+same S_0013FCCC EnemyCounter
+same S_0011AEB4 HammerBros
+same S_001354AC HammerBrosHammer
+same S_0013FE84 BrosStateMove
+same S_0014EED4 PhotoAlbumMenu
+same S_0026B6C4 WalkerStateWander
+same S_002F9698 TreeA
+same S_0011CAB4 KillerBase
+same S_0011CB5C KillerBase
+same S_0015E800 KillerGenerator
+same S_0011E228 EnemyCounter
+same S_0011F1B4 EnemyCounter
+same S_00278D04 PaneMovementSound
+same S_002CEA48 PaneMovementSound
+same S_00120750 PatanBoard
+same S_00278738 PatanBoard
+same S_0027ADA0 al::AsyncFunctorThread
+same S_00225E14 PlayerFigureStatus
+same S_0028EF30 al::FunctorBase
+enum Layout/FileSelectFileState u8 { cFileSelectFileState_New = 0, cFileSelectFileState_Play = 1, cFileSelectFileState_CopyOverNew = 2, cFileSelectFileState_CopyOverPlay = 3, cFileSelectFileState_CopySource = 4, cFileSelectFileState_Disable = 5 }
+enum MapObj/TreeAItemKind s32 { cTreeAItemKind_PatapataWing = -2, cTreeAItemKind_None = 0, cTreeAItemKind_OneUp = 1, cTreeAItemKind_FireFlower = 2, cTreeAItemKind_SuperLeaf = 3, cTreeAItemKind_SuperStar = 4, cTreeAItemKind_Poison = 5, cTreeAItemKind_BoomerangFlower = 6 }
+enum Enemy/KillerKind s32 { cKillerKind_None = -1, cKillerKind_Killer = 0, cKillerKind_Tail = 1, cKillerKind_Magnum = 2 }
+enum Layout/PaneMovementInputFunction s32 { cPaneMovementInputFunction_None = 0, cPaneMovementInputFunction_Minus = 1, cPaneMovementInputFunction_Abs = 2, cPaneMovementInputFunction_Square = 3 }
+struct BrosWeaponHolder 14
+struct HammerBrosParam 8
+struct HammerBrosHammerParam 28
+struct HammerBrosStateAttackParam 10
+struct WalkerStateAttackParam 34
+struct WalkerWanderArea 1C
+struct PaneMovementSpeedHistory 10
+struct PaneMovementSoundCurve 10
+struct PaneMovementSound 1C
+struct CoinCollectPool A38
+struct PlayerBindEndParam 1C
+struct BrosStateAppearParam 4
+struct WalkerStateFindParam 38
+struct WalkerStateChaseParam 70
+size HammerBrosHammer 90
+size PhotoAlbumMenu 40
+file C_003C4560 Layout/DokanGuide
+file C_003C45B0 Enemy/DossunTail
+file F_00119EA4 Layout/FileSelectStarCounter
+file C_003C4648 Item/FireFlower
+file Fugumannen Enemy/Fugumannen
+file C_003C47D0 Enemy/HammerBros
+file C_003CBBE4 Enemy/HammerBrosHammer
+file F_0011B5B4 System/PhotoWriter
+file C_003CAF98 Scene/PhotoAlbumScene
+file al::ISceneObj Library/Scene/ISceneObj
+file F_0011BA14 Item/ItemDirector
+file C_003D2CE8 Enemy/Kuribo
+file C_003D274C MapObj/TreeA
+file C_003CA808 Enemy/KillerGenerator
+file C_003C4944 Enemy/KillerTail
+file C_003C49E0 Enemy/KuriboTail
+file C_003C4A90 MapObj/LavaGeyser
+file C_003C4B28 MapObj/LiftGeyser
+file C_003C4BC0 MapObj/NeedleTrap
+file C_003C73E4 MapObj/NeedleRoller
+file C_003C4C58 Enemy/PackunFire
+file C_003C4D08 Layout/PaneMovementShake
+file C_003C4D2C Layout/PaneMovementSquash
+file C_003C4D50 Enemy/PataKuribo
+file C_003C4DE8 MapObj/PatanBoard
+file C_003D3868 MapObj/NutLift
+file C_003C4E80 MapObj/PhotoAlbum
+file C_003C4F18 Enemy/PooSpanner
+file F_00119C54 Enemy/DossunTailTurn
+file F_0011B7F8 System/PhotoWriterWrite
+file F_0011F0D4 Enemy/PackunFireBlowDown
+file F_0011F5F4 Layout/PaneMovementShakeUpdate
+file F_0011FB9C Layout/PaneMovementSquashUpdate
+note EnemyStatePressDown Goes down together with the player who lands on the enemy from above, until the player is on the ground.
+note EnemyStateBlowDown The enemy flies off, away from what hit it, and is gone after some frames.
+note BrosWeaponHolder The two hammers or boomerangs of a brother; it is also the owner of the coins they let out.
+note DokanGuide The hint above a pipe to press crouch.
+note DossunTail A Dossun on the rail that jumps from one rail point to the next; its tail is an actor of its own.
+note FileSelectFile One of the three save files as the file selection shows it.
+note 00119EA4 Shows one star character for each star.
+note 0027ADCC Those in flight stay.
+note FugumannenNrvMove2 Turns toward the rail for some frames after the end of the rail.
+note EnemyCounter Creates the enemies that are linked to it and counts the dead ones; the enemy that dies as number mItemMemberCount lets out the item.
+note 0011AEB4 Broken hammers let out no more than three coins.
+note 0025ACC8 Sets the speed that brings the hammer to the target, or as far as it reaches.
+note PhotoAlbumScene Shows the photos that the player has opened, twelve at most, and saves them to the SD card.
+note 003264EC Opens the console's error message that fits what the SD card answered.
+note 001ECB0C The console sends notification 0x209 when an SD card is pushed in or pulled out.
+note Kuribo Drops a coin, or a clock, an extra life or a star medal if it carries one.
+note TreeAPlayerBinder Holds the player on the trunk of a TreeA; the place is a height and an angle around it.
+note KillerGenerator Shoots a Killer every mInterval frames; every few shots it may be one of a second kind.
+note KillerTail A Killer with a tail that it spins; the player's own tail sends it back.
+note KuriboTail Walks its rail in jumps of about 300 units and swings its tail after each; KuriboTailBig is the large one.
+note PaneMovementSound A sound of a photo's moving pane: its volume and pitch follow how fast the pane moves.
+note PaneMovementShake Shakes a pane in the photo around its place, on a spring.
+note PaneMovementSquash Squashes a pane in the photo; the Kuribo of the world 5 photo counts its squashes with sounds.
+note PatanBoard Boards linked in a row: each one that has flipped open makes the next one flip open from it, then folds away.
+note NutLift A nut on a screw: running on it turns it, and turning moves it along the screw.
+note PhotoAlbum The album of photos on the course map: the player who touches it turns to it and opens it.
+note PooSpanner The wrench a Poo throws: it grows while it flies and breaks on anything it meets.
+note 00278614 Turns off what the player can do besides moving: the camera, the pause menu and the stocked item.
+field EnemyStateBlowDown C al::LiveActor* mActor
+field EnemyStateBlowDown 10 const EnemyStateBlowDownParam* mParam
+field EnemyStateBlowDown 14 sead::Vector3f mBlowDir
+field EnemyStateBlowDown 20 const char* mActionName
+field EnemyStateBlowDown 24 u32 mMsg
+field EnemyStatePressDown C al::LiveActor* mActor
+field EnemyStatePressDown 10 const EnemyStatePressDownParam* mParam
+field EnemyStatePressDown 14 sead::Vector3f mDir
+field EnemyStatePressDown 20 const char* mActionName
+field EnemyStatePressDown 24 bool mIsOnGround
+field EnemyStatePressDown 28 s32 mOnGroundStep
+field BrosWeaponHolder 0 s32 mWeaponNum
+field BrosWeaponHolder 4 s32 mMaxWeaponNum
+field BrosWeaponHolder 8 al::LiveActor** mWeapons
+field BrosWeaponHolder C al::LiveActor* mWeaponBuffer[2]
+field DokanGuide 30 const sead::Vector3f* mDokanTrans
+field DossunTail 60 f32 mMoveSpeed
+field DossunTail 64 s32 unk64
+field DossunTail 68 s32 mRailSectionIndex
+field DossunTail 6C sead::Vector3f mClippingTrans
+field DossunTail 78 sead::Vector3f mSideDir
+field DossunTail 84 sead::Vector3f mUpDir
+field DossunTail 90 f32 mJumpQuadCoef
+field DossunTail 94 f32 mJumpLinearCoef
+field DossunTail 98 al::CollisionObj* mRoofCollision
+field DossunTail 9C f32 mFallStartY
+field DossunTail A0 sead::Matrix34f mCollisionMtx
+field DossunTail D0 al::LiveActor* mTail
+field DossunTail D4 ItemType mItemType
+field DossunTail DC al::BreakModel* mBreakModel
+field FileSelectFile 0 GameDataFile* mGameDataFile
+field FileSelectFile 4 FileSelectMenu* mMenu
+field FileSelectFile 8 s32 mFileIndex
+field FileSelectFile C FileSelectFileState mState
+field FileSelectFile 10 s32 mStarNum
+field FireFlower 68 al::NerveStateBase* mScaleState
+field Fugumannen 60 f32 mMoveSpeed
+field Fugumannen 64 EnemyStateBlowDown* mBlowDownState
+field FireFlower 64 ItemMoveParam* mMoveParam
+field HammerBrosParam 0 const f32* mHammerReach
+field HammerBrosParam 4 const f32* mAppearHeight
+field HammerBrosHammerParam 0 const f32* mAirResistance
+field HammerBrosHammerParam 4 const f32* mGravity
+field HammerBrosHammerParam 8 const f32* mGravityMiddle
+field HammerBrosHammerParam C const f32* mGravityNear
+field HammerBrosHammerParam 10 const f32* mSpeedNear
+field HammerBrosHammerParam 14 const f32* mMaxHeight
+field HammerBrosHammerParam 18 const f32* mMaxHeightMiddle
+field HammerBrosHammerParam 1C const f32* mNearDistance
+field HammerBrosHammerParam 20 const f32* mMiddleDistance
+field HammerBrosHammerParam 24 const s32* mSensorInvalidStep
+field HammerBrosStateAttackParam 0 const s32* mAttackInterval
+field HammerBrosStateAttackParam 4 const s32* mReleaseStep
+field HammerBrosStateAttackParam 8 const f32* mTurnSpeed
+field HammerBrosStateAttackParam C const s32* mAttackEndStep
+field EnemyCounter 60 s32 mMemberNum
+field EnemyCounter 68 s32 mItemMemberCount
+field EnemyCounter 6C bool mIsItemMemberNext
+field HammerBros 64 HammerBrosParam* mParam
+field HammerBros 68 HammerBrosStateAttack* mAttackState
+field HammerBros 6C BrosStateAppear* mAppearState
+field HammerBros 70 BrosStateMove* mMoveState
+field HammerBros 74 EnemyStateBlowDown* mBlowDownState
+field HammerBros 78 EnemyStateBlowDown* mPressDownBlowState
+field HammerBros 7C EnemyStatePressDown* mHipDropDownState
+field HammerBros 80 BrosWeaponHolder* mHammerHolder
+field HammerBros 84 EnemyCounter* mEnemyCounter
+field HammerBros 88 sead::Vector3f unk88
+field HammerBros 98 bool mIsDropTimer
+field HammerBros 9C s32 mHammerCoinNum
+field HammerBrosHammer 64 HammerBros* mHost
+field HammerBrosHammer 68 HammerBrosHammerParam* mParam
+field HammerBrosHammer 6C BrosWeaponHolder* mHolder
+field HammerBrosHammer 70 HammerBros* mCoinHost
+field HammerBrosHammer 74 f32 mReach
+field HammerBrosHammer 78 sead::Vector3f mLandTrans
+field HammerBrosHammer 84 sead::Vector3f mTargetTrans
+field HammerBrosStateAttack C al::LiveActor* mActor
+field HammerBrosStateAttack 10 HammerBrosStateAttackParam* mParam
+field HammerBrosStateAttack 14 BrosWeaponHolder* mHammerHolder
+field HammerBrosStateAttack 18 bool mIsInvalidClipping
+field WindowConfirmSingle 30 ButtonGroup* mButtonGroup
+field PhotoAlbumScene 34 PhotoAlbumMenu* mMenu
+field PhotoAlbumScene 38 PhotoLayout** mPhotoLayouts
+field PhotoAlbumScene 3C al::WipeSimple* mFade
+field PhotoAlbumScene 40 WindowConfirmSingle* mSavedWindow
+field PhotoAlbumScene 48 al::SimpleLayoutAppearWaitEnd* mSavingWindow
+field PhotoAlbumScene 4C s32 mPhotoNum
+field PhotoAlbumScene 50 s32 mPhotoIndex
+field PhotoAlbumMenu 30 ButtonGroup* mButtonGroup
+field PhotoAlbumMenu 34 s32 mPhotoNum
+field PhotoAlbumMenu 38 s32 mSelectIndex
+field PhotoAlbumMenu 3C bool* mIsSavable
+field WalkerStateAttackParam 0 f32 mJumpPower
+field WalkerStateAttackParam 4 s32 mEndStep
+field WalkerStateAttack C al::LiveActor* mActor
+field WalkerStateAttack 10 sead::Vector3f* mFront
+field WalkerStateAttack 14 const WalkerStateParam* mParam
+field WalkerStateAttack 18 const WalkerStateAttackParam* mAttackParam
+field WalkerWanderArea 0 f32 mRadius
+field WalkerWanderArea 4 sead::Vector3f mCenter
+field WalkerStateWander C al::LiveActor* mActor
+field WalkerStateWander 10 sead::Vector3f* mFront
+field WalkerStateWander 14 WalkerWanderArea* mWanderArea
+field WalkerStateWander 18 const WalkerStateParam* mParam
+field WalkerStateFall C al::LiveActor* mActor
+field WalkerStateFall 10 const WalkerStateParam* mParam
+field WalkerStateFind C al::LiveActor* mActor
+field WalkerStateFind 10 sead::Vector3f* mFront
+field WalkerStateFind 14 const WalkerStateParam* mParam
+field EnemyStateJumpOut C al::LiveActor* mActor
+field EnemyStateJumpOut 10 f32 mGravityAccel
+field Kuribo 64 WalkerStateAttack* mAttackState
+field Kuribo 68 WalkerStateChase* mChaseState
+field Kuribo 6C WalkerStateFall* mFallState
+field Kuribo 70 WalkerStateFind* mFindState
+field Kuribo 74 EnemyStateJumpOut* mJumpOutState
+field Kuribo 78 WalkerStateWander* mWanderState
+field Kuribo 7C EnemyStateBlowDown* mBlowDownState
+field Kuribo 80 bool mIsDropTimer
+field Kuribo 81 bool mIsDropOneUp
+field Kuribo 82 bool mIsDropCoinCollect
+field TreeAPlayerBinder C TreeA* mTree
+field TreeAPlayerBinder 10 PlayerBindPuppet* mPuppet
+field TreeAPlayerBinder 14 f32 mCatchHeight
+field TreeAPlayerBinder 18 f32 mHeight
+field TreeAPlayerBinder 1C f32 mAngle
+field TreeA 60 TreeAPlayerBinder* mPlayerBinder
+field TreeA 64 al::MtxConnector* mMtxConnector
+field TreeA 68 sead::Vector3f unk68
+field TreeA 74 sead::Vector3f mInitTrans
+field TreeA 80 sead::Quatf mInitQuat
+field TreeA 90 sead::Vector3f mBindSensorPos
+field TreeA A0 al::CameraTicket* mCameraTicket
+field TreeA A8 TreeAItemKind mItemKind
+field TreeA AC s32 unkAC
+field TreeA B0 s32 mCoinNum
+field TreeA B4 s32 mAppearedCoinNum
+field KillerBase 60 KillerGenerator* mGenerator
+field KillerBase 64 sead::Vector3f mInitTrans
+field KillerBase 70 sead::Vector3f mInitFront
+field KillerBase 7C s32 mPrepareStep
+field KillerBase 80 s32 mShakeStep
+field KillerBase 84 s32 mShotWaitStep
+field KillerBase 88 s32 mLifeStep
+field KillerBase 8C f32 mSpeed
+field KillerBase 90 bool mIsCollide
+field KillerGenerator 60 al::LiveActorGroup* mKillerGroup
+field KillerGenerator 64 al::LiveActorGroup* mSubKillerGroup
+field KillerGenerator 68 s32 mFirstInterval
+field KillerGenerator 6C s32 mInterval
+field KillerGenerator 70 s32 mKillerLifeStep
+field KillerGenerator 74 f32 mKillerSpeed
+field KillerGenerator 78 s32 mFirstPrepareStep
+field KillerGenerator 7C s32 mPrepareStep
+field KillerGenerator 80 s32 mSubKillerInterval
+field KillerGenerator 84 s32 mGenerateCount
+field KillerGenerator 88 s32 mSuperLeafCount
+field KillerGenerator 8C KillerKind mKillerKind
+field KillerGenerator 90 KillerKind mSubKillerKind
+field KillerGenerator 94 bool mIsKillerCollide
+field KillerGenerator 98 s32 mSuperLeafInterval
+field KillerGenerator 9C s32 mAppearedSuperLeafNum
+field KillerGenerator A0 s32 mMaxSuperLeafNum
+field KillerGenerator A4 s32 mAppearedCoinNum
+field KillerGenerator A8 s32 mMaxCoinNum
+field KillerTail 94 sead::Vector3f mReflectDir
+field KillerTail A0 EnemyStateBlowDown* mBlowDownState
+field KillerTail A4 EnemyStatePressDown* mHipDropDownState
+field KillerTail A8 s32 mFlyStep
+field KillerTail AC s32 mTailAttackTimer
+field KuriboTail 64 sead::Vector3f mStartTrans
+field KuriboTail 70 s32 mWalkStep
+field KuriboTail 74 s32 mTurnStep
+field KuriboTail 78 f32 mTurnSpeed
+field KuriboTail 7C s32 mJumpNum
+field KuriboTail 80 s32 mJumpCount
+field KuriboTail 88 sead::Vector3f mJumpTarget
+field KuriboTail 94 bool mIsBig
+field KuriboTail 98 EnemyStateBlowDown* mBlowDownState
+field KuriboTail 9C EnemyStateBlowDownParam* mBlowDownParam
+field KuriboTail A0 EnemyStatePressDown* mHipDropDownState
+field KuriboTail A4 EnemyStatePressDownParam* mHipDropDownParam
+field KuriboTail A8 EnemyCounter* mEnemyCounter
+field LavaGeyser 60 f32 mDecel
+field LavaGeyser 64 s32 mUnderLavaStep
+field LavaGeyser 68 s32 mMoveStep
+field LavaGeyser 6C s32 mTopLavaStep
+field LavaGeyser 70 f32 mHeight
+field LavaGeyser 74 s32 mDelayStep
+field LavaGeyser 78 sead::Vector3f mInitTrans
+field LavaGeyser 84 sead::Vector3f mCenterTrans
+field LavaGeyser 90 bool mIsConstantSpeed
+field LavaGeyser 94 f32 mSensorRadius
+field LavaGeyser 98 f32 mSpeed
+field LiftGeyser 60 sead::Vector3f mTopTrans
+field LiftGeyser 6C sead::Vector3f mUpDir
+field LiftGeyser 78 s32 mWaitStep
+field LiftGeyser 7C s32 mEmitStep
+field LiftGeyser 80 f32 mHeight
+field LiftGeyser 84 f32 mMaxHeight
+field LiftGeyser 88 f32 mFallSpeed
+field LiftGeyser 8C bool mIsHit
+field NeedleTrap 60 al::CollisionObj* mNeedleCollision
+field NeedleTrap 64 s32 mDelayStep
+field NeedleTrap 68 s32 mWaitStep
+field NeedleTrap 6C s32 mAttackStep
+field NeedleRoller 60 al::MtxConnector* mMtxConnector
+field NeedleRoller 64 al::KeyPoseKeeper* mKeyPoseKeeper
+field NeedleRoller 68 sead::Quatf mInitQuat
+field NeedleRoller 78 sead::Vector3f mInitTrans
+field NeedleRoller 84 sead::Vector3f mMoveDir
+field NeedleRoller 90 sead::Vector3f mSideDir
+field NeedleRoller 9C f32 mMoveDistance
+field NeedleRoller A0 f32 mMinDistance
+field NeedleRoller A4 f32 mMaxDistance
+field NeedleRoller A8 f32 mSpeed
+field NeedleRoller AC f32 mRotateX
+field PackunFire 64 FireBall* mFireBall
+field PackunFire 68 al::MtxConnector* mMtxConnector
+field PackunFire 6C PackunTrace* mTraceModel
+field PackunFire 70 sead::Vector3f mInitTrans
+field PackunFire 7C bool mIsUseTrace
+field PackunFire 80 EnemyStateBlowDown* mBlowDownState
+field PackunFire 84 EnemyCounter* mEnemyCounter
+field PackunTrace 60 al::MtxConnector* mMtxConnector
+field PackunTrace 64 sead::Vector3f mInitTrans
+field PaneMovementShake C const char* mPaneName
+field PaneMovementShake 10 PaneMovementSound* mSoundTrigger
+field PaneMovementShake 14 PaneMovementSound* mSoundShake
+field PaneMovementShake 1C sead::Vector3f mPaneTrans
+field PaneMovementShake 28 sead::Vector3f mOffset
+field PaneMovementShake 34 sead::Vector3f mVelocity
+field PaneMovementShake 40 sead::Vector2f mShakeAxis
+field PaneMovementShake 48 f32 mAccel
+field PaneMovementShake 4C f32 mMaxRadius
+field PaneMovementShake 50 f32 mReboundRate
+field PaneMovementShake 54 f32 mFriction
+field PaneMovementShake 58 bool mIsRandom
+field PaneMovementShake 59 bool mIsUseAccel
+field PaneMovementShake 5A bool mIsSoundHeld
+field PaneMovementSpeedHistory 0 f32* mSpeeds
+field PaneMovementSpeedHistory 4 s32 mMaxNum
+field PaneMovementSpeedHistory 8 s32 mHead
+field PaneMovementSpeedHistory C s32 mNum
+field PaneMovementShake 18 PaneMovementSpeedHistory* mSpeedHistory
+field PaneMovementSoundCurve 0 f32 mInMin
+field PaneMovementSoundCurve 4 f32 mInMax
+field PaneMovementSoundCurve 8 f32 mOutMin
+field PaneMovementSoundCurve C f32 mOutMax
+field PaneMovementSound 0 const char* mLabel
+field PaneMovementSound 4 f32 mInputMin
+field PaneMovementSound 8 f32 mInputHoldStart
+field PaneMovementSound C f32 mInputHoldEnd
+field PaneMovementSound 10 PaneMovementInputFunction mInputFunction
+field PaneMovementSound 14 PaneMovementSoundCurve* mVolume
+field PaneMovementSound 18 PaneMovementSoundCurve* mPitch
+field PaneMovementSquash C const char* mPaneName
+field PaneMovementSquash 10 PaneMovementSound* mSoundTrigger
+field PaneMovementSquash 14 PaneMovementSound* mSoundSquash
+field PaneMovementSquash 18 sead::Vector2f mPaneScale
+field PaneMovementSquash 20 sead::Vector2f mScaleRate
+field PaneMovementSquash 28 f32 mVelocity
+field PaneMovementSquash 2C f32 mAccel
+field PaneMovementSquash 30 f32 mMinScale
+field PaneMovementSquash 34 f32 mMaxScale
+field PaneMovementSquash 38 f32 mReboundRate
+field PaneMovementSquash 3C f32 mFriction
+field PaneMovementSquash 40 bool mIsSameScaleXY
+field PaneMovementSquash 44 s32 mSquashCount
+field PaneMovementSquash 48 s8 mSquashCountTimer
+field PataKuribo 60 al::KeyPoseKeeper* mKeyPoseKeeper
+field PataKuribo 64 EnemyStateBlowDown* mBlowDownState
+field PataKuribo 68 EnemyStatePressDown* mHipDropDownState
+field PataKuribo 6C s32 mMoveStep
+field PatanBoard 60 sead::Quatf mInitQuat
+field PatanBoard 70 sead::Vector3f mInitTrans
+field PatanBoard 7C sead::Vector3f mOpenAxis
+field PatanBoard 88 sead::Vector3f mOpenPivot
+field PatanBoard 94 sead::Vector3f mCloseAxis
+field PatanBoard A0 sead::Vector3f mClosePivot
+field PatanBoard AC f32 mOpenAngle
+field PatanBoard B0 f32 mCloseAngle
+field PatanBoard B4 s32 mWaitStep
+field PatanBoard B8 s32 mRotateStep
+field PatanBoard BC PatanBoard* mPrevBoard
+field PatanBoard C0 PatanBoard* mNextBoard
+field NutLift 60 sead::Quatf mInitQuat
+field NutLift 70 sead::Vector3f mInitTrans
+field NutLift 7C sead::Vector3f mUpDir
+field NutLift 88 sead::Vector3f mPrevTouchPos
+field NutLift 94 sead::Vector3f mTouchPos
+field NutLift A0 bool mIsPlayerOn
+field NutLift A1 bool mIsPlayerOnPrev
+field NutLift A4 f32 mRotateDegree
+field NutLift A8 f32 mRotateSpeed
+field NutLift AC f32 mMoveDistance
+field NutLift B0 f32 mMaxRotateDegree
+field PhotoAlbum 60 PlayerBindPuppet* mPlayerPuppet
+field PhotoAlbum 64 sead::Quatf mPuppetQuat
+field PhotoAlbum 74 sead::Vector3f mPuppetFront
+field PhotoAlbum 80 f32 mRotateY
+field PooSpanner 64 s32 mLifeTimer
+field PhotoWriter 24 s32* mSdCardEvent
+field TreeA 5F bool mIsInvalidClippingBeforeBind
+field CoinCollectPool 0 s32 mItemNum
+field CoinCollectPool 4 s32 mMaxItemNum
+field CoinCollectPool 8 CoinCollect** mItems
+field CoinCollectPool 18 s32 mEntryNum
+field CoinCollectPool 1C s32 mMaxEntryNum
+field CoinCollectPool 20 ItemPoolEntry** mEntries
+field CoinCollectPool 24 ItemPoolEntry* mFreeEntry
+field ItemDirector 44 CoinCollectPool* mCoinCollectPool
+field TreeA 5E bool mIsAppearedItem
+field PlayerBindPuppet 30 const PlayerBindEndParam* mBindEndParam
+field al::AsyncFunctorThread C bool mIsDone
+field BrosStateAppearParam 0 const f32* mFallSpeed
+field BrosStateAppear C al::LiveActor* mActor
+field BrosStateAppear 10 BrosStateAppearParam* mParam
+field BrosStateAppear 14 al::LiveActor* mWeapon
+field BrosStateAppear 18 sead::Vector3f* mConnectedTrans
+field BrosStateAppear 1C sead::Vector3f mInitTrans
+field BrosStateAppear 2C bool mIsConnected
+field BrosStateAppear 2D bool mIsInvalidClipping
+field FugumannenGenerator 60 al::LiveActorGroup* mFugumannenGroup
+field FugumannenGenerator 68 f32 mMoveSpeed
+field WalkerStateWander 1C const WalkerStateWanderParam* mWanderParam
+field WalkerStateFind 18 const WalkerStateFindParam* mFindParam
+field al::AsyncFunctorThread 4 sead::DelegateThread* mThread
+field al::AsyncFunctorThread 8 al::FunctorBase* mFunctor
+slot HammerBrosHammer 64 void startThrow(const sead::Vector3f& trans, const sead::Quatf& quat, const sead::Vector3f& velocity)
+slot HammerBrosHammer 68 bool isThrown() const
+slot HammerBrosHammer 78 void attachToHand()
+slot al::ISceneObj 00 const char* getSceneObjName()
+slot KillerBase 60 bool appearFromGenerator()
+slot HammerBros 60 void setEnemyCounter(EnemyCounter* counter)
+slot KuriboTail 60 void setEnemyCounter(EnemyCounter* counter)
+slot PackunFire 60 void setEnemyCounter(EnemyCounter* counter)
+slot PlayerBindPuppet 88 void setBindEndParam(const PlayerBindEndParam* param)
+func 002796D8 bool al::sendMsg50(al::HitSensor* receiver, al::HitSensor* sender)
+func 0027DB64 bool al::isSklAnimPlaying(const al::LiveActor* actor, const char* name, s32 index)
+func 0024AC64 void al::setSklAnimFrame(al::LiveActor* actor, s32 index, f32 frame)
+func 00262530 f32 al::getSklAnimFrame(const al::LiveActor* actor, s32 index)
+func 00244008 f32 al::getSklAnimFrameMax(const al::LiveActor* actor, s32 index)
+func 0027D230 bool al::tryGetArg0(f32* arg, const al::ActorInitInfo& info)
+func 0027928C bool al::tryGetArg0(bool* arg, const al::ActorInitInfo& info)
+func 002794DC bool al::tryGetArg2(f32* arg, const al::ActorInitInfo& info)
+func 002794C8 bool al::tryGetArg4(bool* arg, const al::ActorInitInfo& info)
+func 002671CC bool al::tryGetArg5(s32* arg, const al::ActorInitInfo& info)
+func 00266140 bool al::tryGetArg6(s32* arg, const al::ActorInitInfo& info)
+func 0027AFDC bool al::tryGetArg7(bool* arg, const al::ActorInitInfo& info)
+func 001BD078 bool al::tryGetArg8(s32* arg, const al::ActorInitInfo& info)
+func 0025F29C al::LiveActor* al::LiveActorGroup::getDeadActor()
+func 00278AE8 bool rp::isMsgBlowDown(u32 msg)
+func 0027B760 bool rp::tryReceiveMsgBlowDown(u32 msg, const al::HitSensor* other, const al::HitSensor* self, EnemyStateBlowDown* state, al::Nerve* nerve)
+func 0027B6FC void rp::startBlowDownByMsg(u32 msg, const al::HitSensor* other, const al::HitSensor* self, EnemyStateBlowDown* state)
+func 0027B110 void EnemyStateBlowDown::setBlowDirFromSensor(const al::HitSensor* sensor)
+func 0027B178 bool rp::isMsgPlayerHipDropAll(u32 msg)
+func 0027DC20 bool al::isMsg8(u32 msg)
+func 00278B84 bool al::isMsgPlayerTrample(u32 msg)
+func 0027DB44 bool rp::isMsgPlayerTrample(u32 msg, const al::HitSensor* other, const al::HitSensor* self)
+func 0014AC28 bool rp::tryReceiveMsgPressDown(u32 msg, const al::HitSensor* other, const al::HitSensor* self)
+func 0014AC6C bool rp::trySendMsgPush(al::HitSensor* sender, al::HitSensor* receiver)
+func 00279BC4 bool rp::sendMsgEnemyAttackUnlessTrampled(al::HitSensor* receiver, al::HitSensor* sender)
+func 00278AB4 bool rp::tryKillByMsg(u32 msg, al::LiveActor* actor)
+func 002787E0 bool al::listenStageSwitchOnB(al::IUseStageSwitch* user, const al::FunctorBase& onSwitchOn)
+func 0025856C bool al::isOnStageSwitchA(const al::IUseStageSwitch* user)
+func 002788B0 void al::tryOffStageSwitchA(al::IUseStageSwitch* user)
+func 00279F98 void al::addVelocityAgainstGravity(al::LiveActor* actor, f32 accel)
+func 001DEB94 void al::setVelocityToGravity(al::LiveActor* actor, f32 speed)
+func 00218B60 void al::setVelocityY(al::LiveActor* actor, f32 y)
+func 0027DBC0 bool al::isVelocitySlow(const al::LiveActor* actor, f32 speed)
+func 0026EF80 bool al::isVelocityFast(const al::LiveActor* actor, f32 speed)
+func 0026A918 s32 al::getNerveStep(const al::IUseNerve* user)
+func 00279CE8 f32 al::calcNerveValue(const al::IUseNerve* user, s32 stepNum, f32 start, f32 end)
+func 0026EEA8 void al::startActionAtRandomFrame(al::LiveActor* actor, const char* actionName)
+func 0027CD34 bool al::moveRailTurn(al::LiveActor* actor, f32 speed, f32 edgeMargin)
+func 0027CD24 void al::syncRailTrans(al::LiveActor* actor)
+func 00273E20 bool al::moveSyncRailTurn(al::LiveActor* actor, f32 speed)
+func 001EC0E0 void al::setRailPosToStart(al::LiveActor* actor)
+func 001D24FC f32 al::calcRailSectionRate(const al::LiveActor* actor)
+func 00273E54 bool al::turnToTarget(al::LiveActor* actor, const sead::Vector3f& target, f32 degree)
+func 00240E28 bool al::turnQuatToDirectionH(sead::Quatf* quat, const sead::Vector3f& dir, f32 degree)
+func 00279220 al::MtxConnector::MtxConnector()
+func 002792A0 bool al::attachMtxConnectorToCollision(al::MtxConnector* connector, const al::LiveActor* actor, const sead::Vector3f& start, const sead::Vector3f& arrow)
+func 0032BB40 void al::MtxConnector::multVec(sead::Vector3f* out, const sead::Vector3f& vec) const
+func 002789A0 void al::calcUpDirByQuat(sead::Vector3f* upDir, const al::LiveActor* actor)
+func 00278924 void al::calcSideDirByQuat(sead::Vector3f* sideDir, const al::LiveActor* actor)
+func 00278944 void al::calcSideDirByQuat(sead::Vector3f* sideDir, const sead::Quatf& quat)
+func 00278A1C void al::rotateVecByQuat(sead::Vector3f* out, const sead::Quatf& quat, const sead::Vector3f& vec)
+func 00279A0C void al::rotateQuatRadian(sead::Quatf* outQuat, const sead::Quatf& quat, const sead::Vector3f& axis, f32 radian)
+func 00273EA4 void al::calcTransLocalOffset(sead::Vector3f* offset, const al::LiveActor* actor, const sead::Vector3f& trans)
+func 002791B4 void al::setTrans(al::LiveActor* actor, f32 x, f32 y, f32 z)
+func 0026D93C bool al::isMySensor(const al::HitSensor* sensor, const al::LiveActor* actor)
+func 0027A210 bool al::isHitCylinderSensor(const al::HitSensor* self, const sead::Vector3f& pos, const sead::Vector3f& axis, f32 radius)
+func 00278554 bool al::isHitPlaneSensor(const al::HitSensor* self, const al::HitSensor* other, const sead::Vector3f& normal)
+func 0024E9F0 S_00278B90* al::holdSeByName(const al::IUseAudioKeeper* user, const sead::SafeString& name, s32 step)
+func 001EA35C void al::setEffectFollowPosPtr(al::IUseEffectKeeper* user, const char* name, const sead::Vector3f* pos)
+func 00278BEC void al::setPaneLocalTrans(al::LayoutActor* actor, const sead::SafeString& paneName, const sead::Vector3f& trans)
+func 00278BA4 void al::setPaneLocalScale(al::LayoutActor* actor, const sead::SafeString& paneName, const sead::Vector2f& scale)
+func 00278C14 F3 al::getPaneLocalTrans(const al::LayoutActor* actor, const sead::SafeString& paneName)
+func 001C2D80 F2 al::getPaneLocalScale(const al::LayoutActor* actor, const sead::SafeString& paneName)
+func 00278F10 bool al::isExistPane(const al::LayoutActor* actor, const char* paneName)
+func 00278708 bool rp::isMsgBindStart(u32 msg)
+func 002786DC bool rp::isMsgBindInit(u32 msg)
+func 00278604 bool rp::isMsgBindCancel(u32 msg)
+func 0026AAE0 bool al::isMsg59(u32 msg)
+func 002786A4 PlayerBindPuppet* rp::startPlayerPuppet(const al::HitSensor* self, const al::HitSensor* other)
+func 0027910C f32 al::getRandom(f32 min, f32 max)
+func 002778A8 f32 al::calcClosestSegmentPoint(sead::Vector3f* out, const sead::Vector3f& pos, const sead::Vector3f& start, const sead::Vector3f& end)
+func 0027CB94 void transformVector(sead::Vector3f* out, const sead::Matrix34f* matrix, const sead::Vector3f* vector)
+func 0027CF9C void al::calcJumpArcCoef(f32* quadCoef, f32* linearCoef, f32 maxHeight, f32 endHeight)
+func 00279150 void rp::appearCoinByBlowDown(al::LiveActor* actor, const EnemyStateBlowDown* state)
+func 002CD420 void rp::appearCountUpCoinThreeByBlowDown(al::LiveActor* actor, const EnemyStateBlowDown* state)
+func 0025F430 void rp::appearCountUpCoinAbove(al::LiveActor* actor, const sead::Vector3f& trans)
+func 0025F414 void rp::appearCountUpCoinAbove(al::LiveActor* actor)
+func 0027D34C void rp::appearCountUpCoinThreeAbove(al::LiveActor* actor)
+func 00214678 bool rp::tryAppearCountUpCoinAtStep7(al::LiveActor* actor)
+func 00214294 bool rp::tryAppearCountUpTimerAtStep7(al::LiveActor* actor)
+func 002CF368 bool rp::tryAppearCountUpCoinThreeAtStep(al::LiveActor* actor, s32 step)
+func 0025CB8C void rp::tryAppearPopCoin(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Vector3f& dir)
+func 00214304 bool rp::isNearPlayerTrans(const al::LiveActor* actor, f32 distance)
+func 002786EC bool rp::isPlayerOnGround()
+func 002CD444 void rp::appearCountUpCoinThreeByMsg(al::LiveActor* actor, const sead::Vector3f& trans, u32 msg)
+func 002CD1F8 void rp::appearCoinByBlowDown(al::LiveActor* actor, const sead::Vector3f& trans, const EnemyStateBlowDown* state)
+func 0023F970 bool rp::isTrampleSensor(const al::HitSensor* attacker, const al::HitSensor* target)
+func 00265034 bool al::isMsg50(u32 msg)
+func 0026BDB4 bool al::isMsg61(u32 msg)
+func 0027B544 EnemyStateBlowDown::EnemyStateBlowDown(al::LiveActor* actor, const EnemyStateBlowDownParam* param, const char* actionName, bool isStrong)
+func 0027AF20 EnemyStatePressDown::EnemyStatePressDown(al::LiveActor* actor, const EnemyStatePressDownParam* param, const char* actionName)
+func 00269954 DokanGuide::DokanGuide(const al::LayoutInitInfo& info, const sead::Vector3f* dokanTrans)
+func 00119DE0 DossunTail::DossunTail(const sead::SafeString& name)
+func 001194DC void DossunTail::breakByMsg(u32 msg, const al::HitSensor* other, const al::HitSensor* self)
+func 003261A0 bool DossunTail::isSensorBesideBody(const al::HitSensor* sensor) const
+func 003262FC bool DossunTail::isSensorUnderBody(const al::HitSensor* sensor) const
+func 00119C54 void DossunTail::exeTurn()
+func 002CDE9C void rp::appearItemOnSpot(ItemType itemType, al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0027CF64 void al::initRailClippingInfo(sead::Vector3f* clippingTrans, al::LiveActor* actor, f32 margin, f32 interval)
+func 0027BFF8 bool al::turnFrontToDirDegreeH(const al::LiveActor* actor, sead::Vector3f* front, const sead::Vector3f& dir, f32 degree)
+func 00119EA4 void FileSelectFile::setStarNum(s32 starNum)
+func 00264954 void FileSelectFile::updateView()
+func 0027ABA8 FireFlower::FireFlower(const sead::SafeString& name)
+func 002CE7F0 void rp::changePlayerFigureByFireFlower(al::HitSensor* playerSensor)
+func 002CEFA4 bool rp::addItemStockFireFlower(const sead::Vector3f& position)
+func 0027ADCC void BrosWeaponHolder::killHeldWeapons()
+func 00214194 void BrosWeaponHolder::killWeapons()
+func 0027B0B0 void BrosWeaponHolder::addWeapon(al::LiveActor* weapon)
+func 00168C20 BrosWeaponHolder::BrosWeaponHolder()
+func 0011A5B4 Fugumannen::Fugumannen(const sead::SafeString& name)
+func 00136F1C EnemyCounter::EnemyCounter(const sead::SafeString& name)
+func 0011B52C HammerBros::HammerBros(const sead::SafeString& name)
+func 001354AC HammerBrosHammer* HammerBros::createHammer(const al::ActorInitInfo& info, const char* name, BrosWeaponHolder* holder, f32 reach)
+func 0011AEB4 bool HammerBros::tryCountHammerCoin()
+func 00326480 bool HammerBros::isDown() const
+func 0013FE84 void BrosStateMove::selectFarthestPoint()
+func 0025ACC8 void HammerBrosHammer::startParabola(f32 maxHeight, f32 gravity, f32 shortDistance)
+func 0019D568 HammerBrosStateAttack::HammerBrosStateAttack(HammerBros* actor, BrosWeaponHolder* hammerHolder)
+func 0019D404 void HammerBrosStateAttack::exeAttack()
+func 00275694 al::SimpleLayoutAppearWaitEnd::SimpleLayoutAppearWaitEnd(const char* name, const char* archiveName, const al::LayoutInitInfo& info, const char* suffix)
+func 002744F4 void al::SimpleLayoutAppearWaitEnd::end()
+func 0022554C WindowConfirmSingle* rp::createWindowConfirmSingle(const char* name, const char* messageLabel, const al::LayoutInitInfo& info)
+func 002D17DC WindowConfirmSingle* rp::createWindowPhotoSaved(const al::LayoutInitInfo& info)
+func 0032C8B4 bool WindowConfirmSingle::isEnd() const
+func 00242AA8 al::MessageHolder* rp::getSystemMessage(const char* messageName)
+func 002D1680 void rp::setPaneSystemMessage(al::LayoutActor* actor, const char* paneName, const char* messageName, const char* label)
+func 0014EF34 PhotoAlbumMenu::PhotoAlbumMenu(s32 photoNum)
+func 002638B0 void PhotoAlbumMenu::updatePage()
+func 0014EB10 void PhotoAlbumMenu::startSelect()
+func 0014EED4 void PhotoAlbumMenu::restartSelect()
+func 0014EB44 void PhotoAlbumMenu::invalidateSave(s32 index)
+func 00327EA4 bool PhotoAlbumMenu::isDecidedSave() const
+func 00327EB0 bool PhotoAlbumMenu::isDecidedBack() const
+func 001301D8 void PhotoLayout::startSave()
+func 00130290 void PhotoLayout::startWait()
+func 00213704 void PhotoLayout::startEnd()
+func 00138D64 bool rp::isPhotoOpened(s32 index)
+func 00140F04 const char** rp::getPhotoFileNames()
+func 0025EB80 const char* rp::getPhotoLayoutName(s32 index)
+func 0014CB74 void rp::startWritePhoto(s32 index)
+func 0014CB98 void rp::loadPhotos(const char** names, s32 num)
+func 0014CBF4 PhotoWriteState rp::updatePhotoWrite()
+func 0014CC10 bool rp::isPhotosLoaded()
+func 0014CB58 bool rp::isWritingPhoto()
+func 00264160 PhotoWriter* rp::getPhotoWriter()
+func 001891CC void rp::destroySdCardAccess(al::IUseAudioKeeper* a0)
+func 001891E8 void rp::createSdCardAccess(bool isInit)
+func 0028D1C0 void PhotoWriter::createPhotos(s32 num)
+func 0011B5FC void PhotoWriter::createThread()
+func 003264EC void PhotoWriter::showError(const u8& error)
+func 001ECB0C void setSdCardNotificationEvent(s32* event)
+func 001FB53C s32 nn::srv::subscribe(s32 notificationId)
+func 001861D8 WalkerStateAttack::WalkerStateAttack(al::LiveActor* actor, sead::Vector3f* front, const WalkerStateParam* param, const WalkerStateAttackParam* attackParam)
+func 0026B6C4 void WalkerStateWander::setWanderCenter(const sead::Vector3f& center)
+func 001675D4 WalkerStateFall::WalkerStateFall(al::LiveActor* actor, const WalkerStateParam* param)
+func 0018B5C4 EnemyStateJumpOut::EnemyStateJumpOut(al::LiveActor* actor, f32 gravityAccel)
+func 00259750 bool rp::isFindPlayer(const al::LiveActor* actor, const sead::Vector3f& front, const WalkerStateParam* param)
+func 00264178 Kuribo::Kuribo(const sead::SafeString& name)
+func 0011C21C void rp::initItemCoinCollect(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002CF754 bool rp::isExistLinkCoinCollect(const al::ActorInitInfo& info)
+func 00177D90 TreeAPlayerBinder::TreeAPlayerBinder(TreeA* tree)
+func 00177238 bool TreeAPlayerBinder::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 0032AF30 bool TreeAPlayerBinder::isClimbing() const
+func 002F9ED4 TreeA::TreeA(const sead::SafeString& name)
+func 0011C518 void rp::initItemPatapataWing(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002D0D24 void rp::initItemFireFlowerAndKinokoSuper(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002D1378 void rp::initItemBoomerangFlowerAndKinokoSuper(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002F9698 void TreeA::startBind()
+func 002F9EA4 void TreeA::endBind()
+func 002F9864 void TreeA::calcClimbPose(sead::Vector3f* trans, sead::Vector3f* front, f32 height, f32 degree) const
+func 00214400 void TreeA::exeReaction()
+func 002F96DC void TreeA::exeRollingAttackCoin()
+func 00279C04 KillerBase::KillerBase(const sead::SafeString& name)
+func 0011CAB4 void KillerBase::setInitFront(const sead::Vector3f& front)
+func 0011CB5C void KillerBase::setInitTrans(const sead::Vector3f& trans)
+func 0015E9B8 KillerGenerator::KillerGenerator(const sead::SafeString& name)
+func 00279D90 bool KillerGenerator::tryAppearSuperLeaf(const al::LiveActor* killer)
+func 00279D4C bool KillerGenerator::tryAppearCountUpCoin(const al::LiveActor* killer)
+func 0015E800 bool KillerGenerator::tryAppearCoin(const al::LiveActor* killer, const EnemyStateBlowDown* blowDownState)
+func 0025F384 static f32 ceilF(f32 x)
+func 0027A290 bool rp::sendMsgEnemyAttackCylinder(al::HitSensor* receiver, al::HitSensor* sender, const sead::Vector3f& pos, const sead::Vector3f& axis, f32 radius)
+func 0027A708 bool al::isSensorEnemyBody(const al::HitSensor* sensor)
+func 0011D90C KillerTail::KillerTail(const sead::SafeString& name)
+func 0026C2DC KuriboTail::KuriboTail(const sead::SafeString& name)
+func 001CD850 void al::setSensorRadius(al::LiveActor* actor, f32 radius)
+func 001E3F2C void al::setSensorFollowPosOffset(al::LiveActor* actor, const sead::Vector3f& offset)
+func 002799D8 al::RailRider* al::reverseRail(al::LiveActor* actor)
+func 0011E858 LavaGeyser::LavaGeyser(const sead::SafeString& name)
+func 00214080 void LiftGeyser::updateHit(bool isPush)
+func 0011E9F0 LiftGeyser::LiftGeyser(const sead::SafeString& name)
+func 0011EC3C NeedleTrap::NeedleTrap(const sead::SafeString& name)
+func 0013D0F4 NeedleRoller::NeedleRoller(const sead::SafeString& name)
+func 0011F0D4 void PackunFire::exeBlowDown()
+func 0011F1BC PackunFire::PackunFire(const sead::SafeString& name)
+func 001CD7EC sead::Vector3f* al::calcJointOffsetPos(sead::Vector3f* pos, const sead::Vector3f& offset, const al::LiveActor* actor, const char* jointName)
+func 00278E6C PaneMovementSound::PaneMovementSound()
+func 00278D04 void PaneMovementSound::load(const al::ByamlIter& iter)
+func 001BBE04 void PaneMovementSoundCurve::load(const al::ByamlIter& iter)
+func 001EC558 f32 PaneMovementSoundCurve::calc(f32 value) const
+func 00278F3C bool rp::tryStartPaneMovementSound(const al::IUseAudioKeeper* user, const PaneMovementSound* sound, f32 value)
+func 00278C64 bool al::tryGetByamlV2f(sead::Vector2f* vec, const al::ByamlIter& iter, const char* key)
+func 0011F5F4 void PaneMovementShake::exeShake()
+func 0011F888 PaneMovementShake::PaneMovementShake(PhotoLayout* layout)
+func 0011FB9C void PaneMovementSquash::exeSquash()
+func 0011FEC8 PaneMovementSquash::PaneMovementSquash(PhotoLayout* layout)
+func 001E0F38 s32 al::calcKeyMoveTime(const al::KeyPoseKeeper* keeper, f32 speed)
+func 001202E8 PataKuribo::PataKuribo(const sead::SafeString& name)
+func 0012091C PatanBoard::PatanBoard(const sead::SafeString& name)
+func 0012032C void PatanBoard::calcCloseRotate()
+func 00120750 void PatanBoard::appearFrom(const sead::Vector3f& prevTrans)
+func 00278738 void PatanBoard::updatePose(const sead::Vector3f& axis, const sead::Vector3f& pivot, f32 degree)
+func 00278894 void PatanBoard::offStartSwitch()
+func 00120884 void PatanBoard::startBySwitch()
+func 001208DC void PatanBoard::killAll()
+func 00312C5C void NutLift::exeMove()
+func 00312DE8 NutLift::NutLift(const sead::SafeString& name)
+func 00120DC0 PhotoAlbum::PhotoAlbum(const sead::SafeString& name)
+func 002702A0 void rp::calcPuppetQuat(sead::Quatf* quat, const PlayerBindPuppet* puppet)
+func 00278698 const sead::Vector3f& rp::getPuppetTrans(const PlayerBindPuppet* puppet)
+func 0026AA80 void rp::setPuppetQuat(PlayerBindPuppet* puppet, const sead::Quatf& quat)
+func 001211B0 PooSpanner::PooSpanner(const sead::SafeString& name)
+func 002CEA48 bool rp::tryHoldPaneMovementSound(const al::IUseAudioKeeper* user, const PaneMovementSound* sound, f32 value, f32 isHeld)
+func 00266C34 void al::WipeSimple::startClose(s32 step)
+func 00244DA0 void al::WipeSimple::startOpen(s32 step)
+func 00314F44 void FireBall::shoot(const sead::Vector3f& trans, const sead::Vector3f& dir, f32 speed)
+func 00279174 void rp::appearItemFireFlower(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0025CBF0 void rp::appearCountUpCoinAt(al::LiveActor* actor, const sead::Vector3f& trans)
+func 00279AB4 void al::normalize(sead::Vector3f* vec)
+func 00273000 void rp::endPuppetAndNull(PlayerBindPuppet** puppet, const PlayerBindEndParam* param)
+func 00217170 void rp::showErrorMessage(const char* label)
+func 0027ACBC void nn::applet::disableSleep(bool isReply)
+func 002F995C void TreeA::calcCatchPose(f32* height, f32* degree, const sead::Vector3f& trans) const
+func 0017753C void TreeAPlayerBinder::exeCatch()
+func 0027931C bool al::isSensorPlayerOnly(const al::HitSensor* sensor)
+func 00269364 bool al::isSensorCollisionParts(const al::HitSensor* sensor)
+func 0018D07C void FugumannenGenerator::stopBySwitch()
+func 0018D320 void FugumannenGenerator::startBySwitch()
+func 0016FC28 void KuriboTailSearch::startBySwitch()
+func 0014DF24 void LiftGeyserStep::startBySwitch()
+func 00181014 void PatanBoardStarter::offBySwitch()
+func 003166FC void PatanBox::closeBySwitch()
+func 0011EC08 void NeedleTrap::startBySwitch()
+func 0011E9D8 void LiftGeyser::startBySwitch()
+func 002F9318 void TreeA::appearItem()
+func 002F9AC4 void TreeA::startJump()
+func 002587D4 f32 rp::getPuppetAnimFrameMax(const PlayerBindPuppet* puppet)
+func 002587E0 f32 rp::getPuppetAnimFrame(const PlayerBindPuppet* puppet)
+func 001776B4 void TreeAPlayerBinder::exeTurn(const char* actionName, al::Nerve* waitNerve, al::Nerve* jumpNerve)
+func 001779F0 void TreeAPlayerBinder::endBindByJump(const PlayerBindEndParam* param, bool isBack)
+func 00332864 al::ISceneObj* al::tryGetSceneObj(s32 index)
+func 001DCD80 bool al::StageSwitchAccesser::isOnSwitch() const
+func 00250E7C void al::StageSwitchAccesser::offSwitch()
+func 00242A88 bool nn::applet::isHomeButtonPressed()
+func 0027ACE8 bool rp::isHomeOrPowerButtonPressed()
+func 002519A8 sead::Matrix34f* al::ModelKeeper::getJointMtxPtr(const char* jointName) const
+func 002495C8 f32 al::Rail::getIncludedSectionLength(f32* partDistance, f32* restDistance, f32 coord) const
+func 002790C0 bool al::normalizeOrZero(sead::Vector2f* vec)
+func 0027ADA0 void al::AsyncFunctorThread::start()
+func 00225E14 void PlayerFigureStatus::changeByItem(const s32& item)
+func 002259C8 bool ItemStockDirector::tryStockItem(s32 item, const sead::Vector3f& trans)
+func 00278614 void rp::invalidateStageOperation()
+func 00157CF8 BrosStateAppear::BrosStateAppear(al::LiveActor* actor, const al::ActorInitInfo& info, al::LiveActor* weapon, sead::Vector3f* connectedTrans, bool isConnected)
+func 00249610 al::KeyPose* al::KeyPoseKeeper::getCurrentKeyPose() const
+func 0024B0E0 al::KeyPose* al::KeyPoseKeeper::getNextKeyPose() const
+func 0026B9D0 WalkerStateWander::WalkerStateWander(al::LiveActor* actor, sead::Vector3f* front, const WalkerStateParam* param, const WalkerStateWanderParam* wanderParam)
+func 001A1608 WalkerStateFind::WalkerStateFind(al::LiveActor* actor, sead::Vector3f* front, const WalkerStateParam* param, const WalkerStateFindParam* findParam)
+func 00259360 WalkerStateChase::WalkerStateChase(al::LiveActor* actor, sead::Vector3f* front, const WalkerStateParam* param, const WalkerStateChaseParam* chaseParam, bool a5)
+func 0028EF30 al::AsyncFunctorThread::AsyncFunctorThread(const sead::SafeString& name, const al::FunctorBase& functor, s32 priority)
+func 002799E4 bool al::isGreaterStep(const al::IUseNerve* user, s32 step)
+func 0027B750 bool al::isMsg9(u32 msg)
+func 002D3FB8 void writePhotoOnThread(s32 a0)
+var 0042F7CC WalkerStateParam sKuriboWalkerStateParam
+var 0042F7EC WalkerStateFindParam sKuriboWalkerStateFindParam
+var 0042F824 WalkerStateChaseParam sKuriboWalkerStateChaseParam
+var 0042F894 WalkerStateWanderParam sKuriboWalkerStateWanderParam
+var 0043009C EnemyStateBlowDownParam sKillerTailBlowDownParam
+var 004300B8 EnemyStatePressDownParam sKillerTailHipDropDownParam
+var 0042F504 sead::Vector3f sDossunTailItemOffset
+var 00430090 sead::Vector3f sHammerBrosHammerHandOffset
+var 0042F980 sead::Vector3f sPackunFireHeadOffset
+var 003E2998 const char* sPhotoFileNames[12]
+var 003E2968 const char* sPhotoLayoutNames[12]
+var 003F2A64 bool sPatanBoardIsOpenPlus
+var 003F2A65 bool sPatanBoardIsClosePlus
+var 003F2298 f32 sPackunFireBlowDownOffsetY
+var 004212F8 s32* sSdCardEvent
+local 00118E48 layoutPos=b14 worldPos=b20
+local 00119204 toOther=b20 gravity=4c,0.1.r0
+local 001194DC railPos=0,0.11.r0 traceTrans=b40 coinTrans=b34 itemTrans=b1034 itemQuat=b1028
+local 00119644 fixedItemType=1c,0.1.r0 roofCollision=26,0.1.r0 dossunMtx=2b,0.3.r6 breakModel=38,0.8.r0 traceModel=4e,0.6.r0 railStart=b3c
+local 00119954 animName=2c,0.2.r0 animFrame=2c,0.9.s0
+local 00119A70 sectionIndex=17,1.0.r5 sectionRate=3d,0.1.s0 jumpHeight=3d,0.8.s16 trans=3d,0.11.r5 trans2=21,0.2.r6 jumpTrans=b48 fallTrans=b30 shadowRate=64,1.0.s0 shadowScale=b3c newTrans=65,0.4.r0
+local 001D24FC partDistance=b10 restDistance=bc sectionLength=0,0.6.s0
+local 003261A0 offset=b38 downDistance=0,0.22.s0 downDir=b2c sideDistance=21,0.20.s0 front=3b,0.1.r0 frontDistance=3b,0.11.s0 isBeside=4c,1.0.r0
+local 003262FC offset=b38 downDistance=0,0.22.s0 downDir=b2c sideDistance=21,0.20.s0 front=3b,0.1.r0 frontDistance=3b,0.11.s0 isUnder=4c,1.0.r0
+local 00350DE0 trans=b,0.10.r0 shadowRate=b,0.6.s17 shadowScale=b20
+local 00119C54 targetDir=b20 targetX=17,0.1.s0 targetZ=17,0.2.s1 front=21,0.8.r0 frontDot=21,0.18.s16
+local 00119EA4 star=b68 starLength=0,0.22.r10 pos=68,0.2.r6 restNum=68,0.1.r7 copyPos=26,0.1.r5 currentText=26,0.6.r0 textLength=26,0.7.r8 copyNum=26,0.3.r4 starTop=41,0.4.r0 copyEnd=5a,0.10.r0 message=6c,0.5.r5 paneName=bf8
+local 0011A174 appearOnSpotState=17,0.4.r0 popUpFrontState=21,0.6.r0 popUpAboveState=30,0.6.r0 takeOutState=40,0.6.r0 onGroundState=4e,0.6.r0
+local 002CE7F0 item=b10
+local 002CEFA4 stockDirector=0,0.2.r0
+local 0011A38C isReceived=e,0.0.r0
+local 0011A498 blowDownState=10,0.5.r0
+local 003510A8 moveDir=b18 railDir=0,0.2.r0
+local 00351170 moveDir=b18 railDir=0,0.5.r0
+local 0011AC90 isReceived=18,0.0.r0
+local 0011AED0 param=0,0.13.r0 newParam=13,0.0.r5 newHolder=1e,0.2.r0 hammer1=25,0.8.r0 hammer2=25,0.20.r0 hammerRadius=4a,0.0.s0 arg1=b24 arg3=b18 appearState=79,0.2.r0 moveState=8c,0.2.r0 weaponNum=9c,0.3.k-40 weaponNum2=93,0.4.F0
+local 001354AC hammer=0,0.6.r0
+local 0035122C hammer=a,1.0.r0 deadHammer=11,1.1.r0
+local 0016C4C8 isReceived=0,0.7.r0 reactionName=1a,0.0.r5 isCountUpCoin=3b,0.5.r5 up=b20 gravity=5c,0.0.r0 trans=5c,0.11.r0 trans2=54,0.0.r0 trans3=14,0.1.r0
+local 0016C6DC trans=0,0.1.r0 diffX=0,0.6.s0 diffZ=0,0.8.s1 trans2=1c,0.2.r1 diffX2=1c,0.7.s0 diffZ2=1c,0.9.s1 transPtr=3f,0.1.r0
+local 0016C930 param=0,0.10.r0 newParam=10,0.1.r4
+local 0025ACC8 work=b58 targetDiffX=0,0.10.r0 targetDiffZ=0,0.11.r1 distanceSq=0,0.28.s1 limitRate=26,0.0.s1 moveX=0,0.21.s5 moveY=0,0.22.s0 moveZ=0,0.23.s2 jumpSpeed=2d,0.24.s16 landDiffX=2d,0.11.s0 landDiffY=2d,0.13.s1 landDiffZ=2d,0.13.s2
+local 00326480 isDownState=10,0.2.r0
+local 00362484 handPos=b18 startTrans=b30
+local 0011B5FC functor=b10 thread=0,0.2.r0
+local 0011B688 path=b68
+local 0011B750 result=13,1.0.r0 error=b18
+local 00160164 menu=0,0.35.r0 savingWindow=74,0.2.r0 photoLayout=3e,0.0.r0 layoutName=42,0.2.r6
+local 0024F47C effectSystem=0,0.2.r0
+local 0028D1C0 photos=0,0.3.r0
+local 002D1680 text=0,0.9.r2
+local 0035FE9C writeState=13,0.0.r0
+local 0011B7F8 heap=bc0 writer=b60 right=11,0.21.k-100 error=11,0.42.r5
+local 0011B990 event=0,0.17.r0 isFailed=18,0.1.r3
+local 001ECB0C result=0,0.5.r0 subscribeResult=9,0.1.r0
+local 001FB53C result=0,0.7.r0
+local 0011C21C itemDirector=0,0.7.r0 coinIndex=0,0.19.r5 coinCollect=32,0.1.r0 coinPool=3d,0.9.r0 remainingNum=3d,0.10.r2 coinNum=3d,0.11.r1 entry=54,0.0.r1 entryNum=5c,0.0.r2
+local 001DEB94 velocity=0,0.6.r5
+local 0030833C attackState=0,0.17.r0 wanderState=1f,0.2.r0 chaseState=2f,0.2.r0 findState=4b,0.2.r0 isExistCoinCollect=a1,0.4.r0
+local 003487F0 trans=b,0.1.r0
+local 00348870 isOnGround=26,0.2.r0
+local 00348984 itemQuat=b18
+local 00348B3C itemQuat=b18
+local 00177B58 climbTrans=b20 climbFront=b14
+local 002F9864 up=b38 treeFront=b44 offset=b58 treeTrans=0,0.16.r7 climbTrans=b102c
+local 002F9B10 up=b50 arrow=b28 trans=0,0.19.r5 startOffset=b40 arrowStart=b34 initTrans=0,0.43.r0 initQuat=0,0.51.r0
+local 002F9BFC isDropCoin=b18 trans=0,0.6.r0
+local 002F9DE4 up=b28 topTrans=b1c trans=0,0.11.r0 bottomTrans=0,0.23.r0
+local 0032AF30 isClimbState=1f,0.2.r0
+local 0011CAB4 up=b18 gravity=0,0.10.r0
+local 0015E890 killer=10,0.1.r0 killerPrepareStep=1b,0.7.r7 killerShakeStep=1b,0.16.r8
+local 001BD078 isExist=10,1.0.r0
+local 0027F530 firstInterval=21,0.23.r1 killerStep=21,0.30.s0 killerNum=41,0.6.r8 newGroup=41,0.7.r0 newSubGroup=cd,0.1.r0 killer=85,0.0.r6 subKiller=f8,1.0.r6 newKiller=6d,0.1.r0 newSubKiller=12f,0.1.r0 newMagnum=87,0.1.r0 groupKiller=a7,0.3.r6 groupSubKiller=10c,0.3.r6
+local 0035F718 killer=6,0.1.r0 killerPrepareStep=9,1.7.r7 killerShakeStep=9,1.16.r8
+local 0011CB78 front=b24 toPlayer=b30 playerTrans=96,0.5.r0 trans=96,0.20.r0 isReceived=e,0.1.r0 pressNerve=e8,1.0.r0 isTrampled=ea,0.5.r0
+local 0011CF4C front=b28
+local 0011D254 velocity=b20 up=b1020 gravity=0,0.25.r0
+local 0011D330 trans=0,0.14.r0 blowDownState=0,0.32.r0 hipDropDownState=2b,0.7.r0
+local 0011D4C0 front=b44 arrow=b2c trans=1b,0.14.r5 startOffset=b50 arrowStart=b38 isHit=11,0.7.r0 filter=b20
+local 0011D798 appearValue=1a,0.4.s0 appearOffset=1a,0.7.s17 shakeRate=1a,0.11.s16 shakeOffset=1a,0.22.s16
+local 0035185C velocity=b20
+local 0011DB18 objectName=b1c isNameBig=0,0.8.r0 isSwitchA=f,0.1.r0 isExistRail=1b,0.1.r0 railLength=20,0.12.s0 jumpNumBits=3a,0.0.s1 jumpDistance=3a,0.3.s16 trans=3a,0.4.r0 railDir=3a,0.12.r0 blowDownState=68,0.6.r0 blowDownParam=53,0.1.r0 hipDropDownState=89,0.4.r0 hipDropDownParam=83,0.1.r0
+local 0011DE7C down=b24 accel=b30
+local 0011DF28 trans=b34 toTarget=b1c dir=b40 velocityH=b201c velocity=b28 transPtr=9,0.1.r0
+local 0011E060 moveDir=b1c railDir=0,0.2.r0 trans=18,0.2.r0 railLength=18,0.10.s0 up=b28 quatPtr=18,0.26.r5 quat=18,0.30.r1
+local 0011E230 railDir=1c,0.1.r0 moveDir=b18 railLength=2b,0.1.s0 nextJumpCount=2b,0.6.s2
+local 001D7AFC trans=0,0.1.r0 arrowStart=b20 arrow=b14
+local 00351998 quat=b,0.2.r5
+local 00351B38 isFirstStep=0,0.2.r0 isOnGround=e,0.2.r0 isWalkEnd=14,0.2.r0
+local 00351C7C quat=27,0.2.r5
+local 00351D68 quat=1a,0.2.r5
+local 0011E384 axis=b20 isReceived=18,1.0.r0
+local 0011E404 axis=b20
+local 0011E4A8 objectName=b20 up=b44 down=b6c sensorOffset=b2c trans=2c,0.65.r0 trans2=2c,0.75.r6 heightOffset=b106c halfHeightOffset=b5c
+local 0011E7B0 up=b28 heightOffset=b34 halfHeightOffset=b40 trans=7,0.4.r6
+local 00351E1C moveStepBits=e,0.10.s0 nerveStep=28,0.1.r0
+local 00351FB4 nerveStep=16,0.1.r0
+local 0011E900 functor=b20
+local 00352178 newHeight=b,0.5.s0
+local 00352270 fallSpeed=7,0.7.s1
+local 0011EAB0 functor=b20 needleCollision=21,0.10.r0
+local 0013C944 isReceived=42,0.1.r0
+local 0013CAA0 moveDir=b40 absSpeed=0,0.14.s1 isSlowBefore=1b,1.0.r6 newSpeed=25,0.0.s0 reboundSpeed=31,0.0.s0 hitVolume=31,0.2.s16 reboundSpeed2=4c,0.0.s0 hitVolume2=4c,0.2.s16 isSlow=64,1.0.r0 absSpeed2=78,0.3.s0 rollVolume=7f,0.0.s16 rollPitch=7f,0.2.s18 rollSound=85,0.6.r0
+local 0013CD9C up=b40 arrow=b28 trans=7,0.14.r5 startOffset=b50 arrowStart=b34
+local 0013CE54 quat=0,0.13.r0 trans=0,0.28.r0 nextKeyTrans=0,0.47.r7 toNextKey=b38 keyDistance=0,0.63.s0 shadowLength=b2c currentShadowSize=63,0.2.r0 shadowSize=b20
+local 0013D088 transPtr=0,0.11.r0
+local 0032BB40 worldMtx=b40
+local 00359838 newDistance=a,0.13.s0 limitDistance=1d,0.0.s1
+local 0011EE00 up=b50 arrow=b28 trans=0,0.19.r5 startOffset=b40 arrowStart=b34 initTrans=0,0.43.r0
+local 0011EED8 fireBall=0,0.16.r0 traceModel=26,0.1.r0 blowDownState=3b,0.2.r0
+local 003525CC headPos=b20 front=b14
+local 003526E0 quat=23,0.2.r5
+local 003527BC turnDegree=a,0.6.s16
+local 0011F0D4 trans=5,0.1.r0 newY=5,0.6.s1 quat=1e,0.2.r5
+local 0011F228 shakeDir=b20 velocityX=1b,0.2.s1
+local 0011F2F0 soundTriggerIter=b1030 soundShakeIter=b1028 soundTrigger=14,0.1.r0 soundShake=24,0.1.r0 speedHistory=2c,0.7.r0 speeds=43,0.1.r0
+local 0011F5F4 reboundAccel=b50 speedSum=0,0.24.s16 newPaneTrans=b30 newHead=96,0.1.r1 newNum=64,0.1.r1 newHead2=64,0.2.r3 speed=79,1.0.r12 speedIndex=7b,0.2.r12
+local 0011F97C soundTriggerIter=b1020 soundSquashIter=b1018 soundTrigger=14,0.1.r0 soundSquash=24,0.1.r0
+local 001C2D80 scale=0,0.1.r0
+local 0011FB9C prevScaleY=0,0.2.s16 newVelocity=0,0.9.s3 scaleY=0,0.11.s0 newPaneScale=b38 newScaleY=1f,0.15.r0 counterValue=54,0.3.r6 countTimer=9d,0.2.r0
+local 001201D0 blowDownState=0,0.18.r0 hipDropDownState=1d,0.7.r0
+local 001E0F38 nextTrans=0,0.6.r0 diffX=0,0.11.s1 diffY=0,0.12.s0 diffZ=0,0.13.s2 moveTime=0,0.20.r0
+local 00352858 moveRate=c,0.9.s16 transPtr=c,0.11.r0
+local 0012032C nextPivotTrans=b24 toNextPivot=b30 up=b48 nextPivotToTrans=b3c angle=7,0.80.s0 closeAngle=7,0.23.s5
+local 0012050C switchBFunctor=b28 switchAFunctor=b1028 quat=0,0.9.r0 trans=0,0.20.r0 newBoard=2d,0.1.r0
+local 00120750 pivotTrans=b1c toPrevTrans=b34 front=b28 up=b40 openAngle=0,0.38.s0
+local 00278738 pivotTrans=b48 rotatedPivot=b30 trans=b3c
+local 002787E0 listener=1b,1.0.r5
+local 00352A34 rotateRate=11,0.2.s0
+local 00352B90 rotateRate=e,0.2.s0
+local 00352C80 trans=12,0.6.r0
+local 003128FC isFloorTouch=0,0.4.r0 touchTrans=b20 actorTrans=17,0.1.r0
+local 00312998 quat=0,0.8.r0 trans=0,0.17.r0 trans2=0,0.25.r0 trans3=0,0.33.r0 functor=b20
+local 00312B24 rotateSpeed=0,0.17.s2 dampedSpeed=0,0.18.s0
+local 001209F4 isBindStart=77,0.1.r0 isReceived=be,0.1.r0 trans=99,0.10.r6 puppet=99,0.2.r0
+local 00120E28 up=b20 isReceived=a,0.4.r0 breakModel=53,0.2.r0
+local 00120FBC up=b20
+local 00121094 breakModel=0,0.4.r0
+local 001210EC breakModel=5,0.4.r0 scale=1d,0.4.s0
+local 0025F430 isMini=0,0.2.r0 coinY=0,0.8.s2 coinHeight=d,1.0.s17 coinTrans=b54 playerTrans=f,0.2.r0 playerHeight=f,0.6.s19 playerTransH=b44 toPlayerH=b38 isNearPlayer=f,0.23.r0 itemDirector=2e,0.0.r0 itemDirector2=38,0.17.r0 appearTrans=b68
+local 00278554 work=b38

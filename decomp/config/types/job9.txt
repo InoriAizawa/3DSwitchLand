@@ -1,0 +1,1002 @@
+class C_003C8BC0 al::CameraDirector
+class S_00187978_ al::CameraTicketHolder
+class S_0019AA50 al::CameraSwitcher
+class S_00158F74 al::CameraInterpole
+class S_001B63C0 al::ExceptionCamera
+class S_001809BC al::CameraAreaUpdater
+class 003D9608 sead::DirectCamera
+class C_003CED1C al::PropellerCamera
+class C_003CECE0 al::CameraDashAngleTuner
+class S_00140364 al::CameraRotator
+class S_00159D68 al::CameraWaver
+class S_001BF8AC al::SceneCameraInfo
+class S_0024103C nn::ulcd::StereoCamera
+class S_001CC4C0 al::AreaObjDirector
+class C_003D5FF4 al::FogDirector
+class C_003D8660 nw::gfx::Camera
+same S_001BD900 nw::gfx::Camera
+class C_003D6EF4 al::ExecutorListFunctor
+class C_003D7760 al::ExecutorListIUseExecutorUpdate
+class C_003D7638 al::ExecutorListIUseExecutorDraw
+class C_003D789C al::ExecutorListActorMovementCalcAnim
+class C_003D74CC al::ExecutorListActorMovement
+class C_003D74B0 al::ExecutorListActorCalcAnim
+class C_003D766C al::ExecutorListLayoutDraw
+class C_003D7650 al::ExecutorListLayoutDrawBottom
+class C_003D7850 al::ExecutorListActorModelDraw
+class C_003D78DC al::ExecutorListActorModelDrawModelCache
+class S_00242CBC al::ExecuteOrder
+class S_001C74B8 al::ModelRenderer
+class C_003D61C8 al::ShaderSetter
+class S_0021F2A4 nw::eft::System
+class S_002E5C8C nw::eft::Config
+class S_00220060 nw::eft::Renderer
+class C_003D6A58 al::EffectDrawer
+class C_003CE344 al::SceneAudio
+class S_001BAB58 al::SoundListenerUpdater
+class S_001E4268_ al::SoundListenerTarget
+class C_003D6A68 al::BgmDirector
+class C_003D6A14 al::BgmLineDirector
+class C_003D7950 al::BgmLine
+class C_003D5FDC al::BgmLineFanfare
+class C_003D6090 al::BgmLineNoteObj
+class S_001C520C al::StageBgmInfo
+class S_001BD48C al::BgmPlayParamList
+class S_001D836C al::BgmPlayParam
+class S_001C520C_14 al::BgmKindIndex
+class C_003D6D74 al::SeList
+class S_001C21AC_ al::SeEmitter
+class S_001492A0 al::LayoutCameraInfo
+class C_003CFA14 CommonLayoutHolder
+class C_003C6D64 PlayerHolder
+class S_00118E38 PlayerHolderEntry
+class C_003D0E58 al::StageSe
+class C_003CE448 al::WaterSoundModifier
+class C_003C7028 MicLevelInput
+class S_001C94B0 al::BgmChangeAreaChecker
+class S_001D5B78 al::BgmTrackState
+class S_001D4A78 al::EffectDrawerParam
+class S_001CB640 al::ShadowVolumeColor
+class C_003D9F60 nw::gfx::RenderTarget
+class C_003D81F0 nw::gfx::TransformNode
+class S_0024D4E8 nw::gfx::ResShader
+class S_0024D320_ nw::gfx::ResShaderProgram
+class C_003D74E8 al::LayoutStereoCamera
+class C_003D61D8 al::Se
+class C_003D7130 al::JointMtxFinder
+class C_003D6DD8 al::SeEmitterSourceFactory
+class C_003D7008 al::AudioEffect
+class C_003CA4F4 al::BgmPlayer
+class C_003C864C TimerSePlayer
+class C_003D5FC8 al::BgmPlayerBase
+same S_00148CD0 al::CameraDirector
+same S_001879D8 al::CameraTicketHolder
+same S_001879F0 al::CameraTicketHolder
+same S_0019A958 al::CameraSwitcher
+same S_00253458 al::CameraSwitcher
+same S_00158D58 al::CameraInterpole
+same S_001363E4 al::CameraTicket
+same S_00187978 al::CameraTicket
+same S_00148CC0 al::CameraTicket
+same S_00253574 al::CameraTicket
+same S_00327AC8 al::CameraTicketId
+same S_00158C3C al::Camera
+same S_00265C24 al::CameraParamVision
+same S_001493B4 al::CameraParamVision
+same S_001403FC al::CameraRotator
+same S_00140558 al::CameraRotator
+same S_001CC440 al::AreaObjDirector
+same S_001CC394 al::AreaObjDirector
+same S_001CC30C al::AreaObjDirector
+same S_001CC1D8 al::AreaObjDirector
+same S_001CC074 al::AreaObjDirector
+same S_001BF840 al::AreaObjGroup
+same S_001BD5A0 al::FogDirector
+same S_00190DA0 al::FogDirector
+same S_001BFD68 al::EffectSystem
+same S_001C609C al::LightDirector
+same S_001C6408 al::LightDirector
+same S_001C509C al::LightParam
+same S_00216C54 al::LightParam
+same S_00204948 al::AreaLight
+same S_00204948_ al::AreaLight
+same S_002D5910 al::AreaLight
+same S_002D5910_ al::AreaLight
+same S_00204714 al::MapLight
+same S_002D592C al::MapLight
+same S_001D4BD8 al::MapLight
+same S_0039E158 al::MapLightObject
+same S_0039E168 al::AreaLightId
+same S_001DC868 al::ExecutorListFunctor
+same S_00242CC4 al::ExecuteOrder
+same S_001E36E4 al::ExecuteTableHolderUpdate
+same S_003360F0 al::ExecuteTableHolderUpdate
+same S_00336154 al::ExecuteTableHolderUpdate
+same S_001E203C al::ExecuteTableHolderDraw
+same S_001E2180 al::ExecuteTableHolderDraw
+same S_001E1FD0 al::ExecuteTableHolderDraw
+same S_00332950 al::ExecuteDirector
+same S_001E5A60 al::ExecutorListActorExecuteBase
+same S_001E7320 al::ExecutorListActorModelDrawBase
+same S_001DDAC0 al::ExecuteRequestKeeper
+same S_001DD9E0 al::ExecuteRequestKeeper
+same S_001DD8F0 al::ExecuteRequestKeeper
+same S_001DDA50 al::ExecuteRequestKeeper
+same S_0033290C al::LiveActorKit
+same S_001C760C al::ModelRenderer
+same S_001E4368 al::CommandListCacheWork
+same S_001E42D8 al::CommandListCacheWork
+same S_00268EA8 al::ActorFactory
+same S_00266F54 al::SoundDirector
+same S_001DDFC4 al::SoundDirector
+same S_001DA0E8 al::SoundDirector
+same S_002E4998 nw::eft::System
+same S_002E4BDC nw::eft::System
+same S_001D4808 al::EffectDrawer
+same S_001BAB30 al::SoundListenerUpdater
+same S_001D5BC0 al::BgmDirector
+same S_001D3AFC al::BgmLineDirector
+same S_001D9F08 al::SeList
+same S_001D9F70 al::SeList
+same S_001DA06C al::SeList
+same S_001E448C al::LayoutSystem
+same S_00274EAC PlayerHolder
+same S_001EBFA8 al::MiiSystem
+same S_001C2BB8 al::ClippingDirector
+same S_001D44D8 al::CollisionDirector
+same S_00166AC0 al::SceneObjHolder
+same S_002281D0 MicLevelInput
+same S_001C9664 al::BgmChangeAreaChecker
+same S_00331250 al::StageBgmInfo
+same S_00331250_14 al::BgmKindIndex
+same S_001D32C8 al::BgmLineDirector
+same S_001D34D8 al::BgmLineDirector
+same S_001BEEA0 al::BgmLine
+same S_001D3888 al::BgmDirector
+same S_0039EC94 al::SphereMoveHitInfo
+same S_0039E178_ al::SphereMoveHitInfo
+same S_0039E178 al::SphereMoveHitInfo
+same S_00269A58 al::SphereMoveHitInfo
+same S_002715E0 al::EffectDataTable
+same S_001BD548 al::FogAreaParam
+same S_0026F3FC al::AreaObjGroup
+same S_0023E8EC HiddenMiiReader
+same S_001C74B8_10 al::ViewMatrixUpdater
+same S_001C74B8_C al::ProjectionMatrixUpdater
+same S_001E4438 al::LayoutStereoCamera
+same S_001E43E4 al::LayoutStereoCamera
+same S_001BF47C al::Se
+same S_001C25E4 al::Se
+same S_001C25D0 al::Se
+same S_00244908 al::Se
+same S_001DE020 al::Se
+same S_001DDFC4_ al::Se
+same S_001C21AC__ al::SeEmitterInfo
+same S_00268E70 TimerSePlayer
+same S_001E3678 al::ExecuteTableHolderUpdate
+enum Effect/FogType s32 { cFogType_Linear = 1, cFogType_Exponent = 2, cFogType_ExponentSquare = 3 }
+struct sead::StereoCamera 2D0
+struct al::AreaObjCreatorEntry 8
+struct al::FogParam 20
+struct al::CommandListCacheBuffer C
+struct al::BgmLineLabel 8
+struct al::BgmLineInfo 8
+struct al::SeEmitterInfo 1C
+struct al::SphereMoveHitInfo 6C
+struct al::FogAreaParam 24
+size al::ExecuteOrder 10
+size al::ModelRenderer 38
+size al::BgmPlayParam 30
+size al::LayoutCameraInfo 34
+file al::Scene Library/Scene/Scene
+note al::CameraSwitcher Cameras of a lower priority than the running one wait in a list of 5 until it ends.
+note 001B63C0 The camera shown while no other one is active.
+note 00158C3C While an interpolation is already running, the new one starts from the picture shown last.
+note al::PropellerCamera Looks at the player from farther away during a flight with the propeller box.
+note al::CameraDashAngleTuner Tilts and moves the camera back while the player dashes.
+note al::CameraRotator Turns the camera to one side while the player asks for it.
+note al::CameraWaver Rocks the camera up and down inside a CameraWaveArea.
+note 00265C48 Replaces the up vector when the camera looks almost straight along it.
+note al::Scene A stop (hit stop) freezes the picture for some frames; the counter runs in movement().
+note 0013E1A0 The sky and the fixed terrain look the same for both eyes, so their commands are recorded once and played twice.
+note al::AreaObjDirector The groups are counted first, then given their buffers and sorted by name, so that a search can halve its way through them.
+note 0039F3F4 A copy of std::sort (quicksort that ends in a heap sort) for the lights of the areas.
+note 0039FE34 A copy of std::sort (quicksort that ends in a heap sort) for the lights of the terrain.
+note 001C6408 Loads every light of ObjectData/LightDataArea and LightDataMap and sorts them by name.
+note al::ExecuteOrder One line of the tables that say in which order everything in a scene is updated and drawn.
+note al::ExecuteRequestKeeper Actors that appear or go away are added to the lists or taken off them between two updates only.
+note al::ModelRenderer Draws models with the common shader of ObjectData/Shader; what both eyes see alike comes from one of two recorded command lists, used by turns.
+note al::EffectSystem The groups 0 and 1 are drawn with the 3D models, 2 and 3 with the layouts of the upper screen, 4 and 5 with those of the lower one.
+note 001D5BC0 The beat block stages are told apart by their names.
+note al::BgmLineDirector Music plays on lines (the stage, minigames, the star, fanfares, note objects) that a stage can set by itself in SoundData/BgmTable; the rest comes from the entry "Default".
+note MicLevelInput How loud the microphone is, from 0 to 1; what is under 0.06 counts as silence.
+note al::SphereMoveHitInfo Where a moving sphere touches a collision triangle; mMoveRate is the part of the way it has gone by then.
+note 0039EC94 A copy of std::sort (quicksort that ends in a heap sort).
+note al::ShadowVolumeColor What the ground under the shadow volumes is multiplied with.
+note al::Se A sound effect that is being played.
+field al::CameraDirector 4 sead::LookAtCamera* mLookAtCamera
+field al::CameraDirector 8 sead::LookAtCamera* mBaseLookAtCamera
+field al::CameraDirector C sead::PerspectiveProjection* mProjection
+field al::CameraDirector 14 f32 mStereoLevel
+field al::CameraDirector 18 al::CameraParamVision* mDefaultVisionParam
+field al::CameraDirector 1C al::CameraTicketHolder* mTicketHolder
+field al::CameraDirector 20 al::ExceptionCamera* mExceptionCamera
+field al::CameraDirector 24 al::CameraSwitcher* mSwitcher
+field al::CameraDirector 28 al::CameraInterpole* mInterpole
+field al::CameraDirector 3C al::CameraAreaUpdater* mCameraAreaUpdater
+field al::CameraDirector 40 bool mIsCameraStarted
+field al::CameraDirector 41 bool mIsRequestReset
+field al::CameraTicket 4 al::Camera* mCamera
+field al::CameraTicketHolder 0 al::CameraTicket** mTickets
+field al::CameraTicketHolder 4 s32 mTicketNum
+field al::CameraTicketHolder 8 s32 mMaxTicketNum
+field al::CameraSwitcher 0 al::CameraTicket* mCurrentTicket
+field al::CameraSwitcher 4 al::CameraTicket** mWaitTickets
+field al::CameraInterpole 0 s32 mFrameNum
+field al::CameraInterpole 4 s32 mFrame
+field al::CameraInterpole 8 al::CameraParamVision* mVisionParam
+field al::CameraInterpole C sead::LookAtCamera* mStartLookAtCamera
+field al::CameraInterpole 10 al::CameraParamVision* mStartVisionParam
+field al::ExceptionCamera 0 al::CameraTicket* mTicket
+field al::CameraAreaUpdater 0 al::AreaObj* mCurrentArea
+field sead::StereoCamera 0 sead::DirectProjection mLeftProjection
+field sead::StereoCamera D4 sead::DirectProjection mRightProjection
+field sead::StereoCamera 1A8 sead::DirectCamera mLeftCamera
+field sead::StereoCamera 20C sead::DirectCamera mRightCamera
+field sead::LookAtCamera 34 sead::Vector3f mPos
+field sead::LookAtCamera 40 sead::Vector3f mAt
+field sead::LookAtCamera 4C sead::Vector3f mUp
+field al::CameraDirector 10 sead::StereoCamera* mStereoCamera
+field al::CameraDirector 2C al::PropellerCamera* mPropellerCamera
+field al::CameraDirector 30 al::CameraDashAngleTuner* mDashAngleTuner
+field al::CameraDirector 34 al::CameraRotator* mRotator
+field al::CameraDirector 38 al::CameraWaver* mWaver
+field al::PropellerCamera 8 const bool* mIsEnable
+field al::PropellerCamera C sead::LookAtCamera* mLookAtCamera
+field al::PropellerCamera 10 sead::LookAtCamera* mStartLookAtCamera
+field al::CameraDashAngleTuner 8 f32 mAddAngle
+field al::CameraDashAngleTuner C f32 mZoomOutOffset
+field al::CameraDashAngleTuner 10 bool mIsEnable
+field al::CameraRotator 0 const al::CameraRotatorParam* mParam
+field al::CameraRotator 4 s32 mDirection
+field al::CameraRotator 8 f32 mAngle
+field al::CameraRotator C bool mIsEnable
+field al::CameraWaver 0 s32 mFrame
+field al::CameraWaver 4 bool mIsEnable
+field al::CameraParamVision 0 f32 mFovyDegree
+field al::CameraParamVision 4 f32 mStereovisionDistance
+field al::CameraParamVision 8 f32 mStereovisionDepth
+field al::CameraParamVision C f32 mNearClipDistance
+field al::CameraParamVision 10 f32 mFarClipDistance
+field al::SceneCameraInfo 0 sead::LookAtCamera* mLookAtCamera
+field al::SceneCameraInfo 4 sead::PerspectiveProjection* mProjection
+field al::SceneCameraInfo 10 sead::StereoCamera* mStereoCamera
+field al::LiveActorKit 20 al::SceneCameraInfo* mSceneCameraInfo
+field sead::StereoCamera 270 nn::ulcd::StereoCamera mStereoCamera
+field al::Scene C al::AudioKeeper* mAudioKeeper
+field al::Scene 10 al::LiveActorKit* mLiveActorKit
+field al::Scene 14 al::LayoutKit* mLayoutKit
+field al::Scene 18 al::SceneObjHolder* mSceneObjHolder
+field al::Scene 1C al::ActorFactory* mActorFactory
+field al::Scene 20 al::CameraDirector* mCameraDirector
+field al::Scene 24 al::StageResourceKeeper* mStageResourceKeeper
+field al::Scene 28 s32 mStopFrame
+field al::Scene 2C s32 mStopCounter
+field al::Scene 30 bool mIsAlive
+field al::AreaObjCreatorEntry 0 const char* mName
+field al::AreaObjCreatorEntry 4 void* mCreator
+field al::AreaObjDirector 0 const al::AreaObjCreatorEntry* mCreatorEntries
+field al::AreaObjDirector 4 s32 mCreatorEntryNum
+field al::AreaObjDirector 8 al::AreaObjGroup** mGroups
+field al::AreaObjDirector C s32 mGroupNum
+field al::FogParam 0 sead::Color4f mColor
+field al::FogParam 10 f32 mDensity
+field al::FogParam 14 f32 mMinDepth
+field al::FogParam 18 f32 mMaxDepth
+field al::FogParam 1C s32 mInterpoleFrame
+field al::FogDirector 8 al::FogParam mCurrentParam
+field al::FogDirector 48 al::FogParam mDefaultParam
+field al::FogDirector 74 FogType mFogType
+field al::FogDirector 78 bool mIsSuspended
+field al::FogDirector 79 bool mIsInvalid
+field al::FogDirector 7A bool mIsStopUpdate
+field al::FogDirector 7C al::ByamlIter mFogAreas
+field al::LiveActorKit 0 s32 mMaxActorNum
+field al::LiveActorKit 4 al::ExecuteDirector* mExecuteDirector
+field al::LiveActorKit 8 al::EffectSystem* mEffectSystem
+field al::LiveActorKit C al::EffectDataTable* mEffectDataTable
+field al::LiveActorKit 14 al::FogDirector* mFogDirector
+field al::LiveActorKit 2C al::HitSensorDirector* mHitSensorDirector
+field al::LiveActorKit 38 al::AreaObjDirector* mAreaObjDirector
+field al::LiveActorKit 3C al::LiveActorGroup* mAllActors
+field al::LightParam 5C bool mIsCameraFollow
+field al::LightDirector 38 const al::ByamlIter* mAreaLightNameIter
+field al::LightDirector 450 const al::LightParam* mActiveLight
+field al::LightDirector 454 sead::Vector3f mActiveDirection
+field al::LightDirector 470 sead::Color4u8 mActiveConstantColor5
+field al::LightDirector 474 al::LightParam* mBlackLight
+field al::LightDirector 478 al::LightParam* mGameOverLight
+field al::LightDirector 47C const char* mSpecialLightName
+field al::ExecuteOrder 0 const char* mListName
+field al::ExecuteOrder 4 const char* mTypeName
+field al::ExecuteOrder 8 s32 mMaxExecutorNum
+field al::ExecuteDirector 0 s32 mMaxActorNum
+field al::ExecuteDirector 10 al::ExecuteRequestKeeper* mRequestKeeper
+field al::ExecuteDirector 14 nw::gfx::RenderContext* mRenderContext
+field al::ExecuteDirector 18 al::LayoutSystem* mLayoutSystem
+field al::ExecuteTableHolderUpdate 0 s32 mActiveListNum
+field al::ExecuteTableHolderUpdate 4 al::ExecutorListBase** mActiveLists
+field al::ExecuteTableHolderUpdate 8 s32 mListNum
+field al::ExecuteTableHolderUpdate C s32 mMaxListNum
+field al::ExecuteTableHolderUpdate 10 al::ExecutorListBase** mLists
+field al::ExecuteTableHolderUpdate 14 s32 mMaxActorListNum
+field al::ExecuteTableHolderUpdate 20 s32 mMaxLayoutListNum
+field al::ExecuteTableHolderUpdate 2C s32 mMaxExecuteListNum
+field al::ExecuteTableHolderUpdate 30 s32 mExecuteListNum
+field al::ExecuteTableHolderUpdate 34 al::ExecutorListIUseExecutorUpdate** mExecuteLists
+field al::ExecuteTableHolderUpdate 38 s32 mMaxFunctorListNum
+field al::ExecuteTableHolderUpdate 3C s32 mFunctorListNum
+field al::ExecuteTableHolderUpdate 40 al::ExecutorListFunctor** mFunctorLists
+field al::ExecuteTableHolderDraw 0 const char* mName
+field al::ExecuteTableHolderDraw 4 s32 mActiveListNum
+field al::ExecuteTableHolderDraw 8 al::ExecutorListBase** mActiveLists
+field al::ExecuteTableHolderDraw C s32 mListNum
+field al::ExecuteTableHolderDraw 10 s32 mMaxListNum
+field al::ExecuteTableHolderDraw 14 al::ExecutorListBase** mLists
+field al::ExecuteTableHolderDraw 18 s32 mMaxActorListNum
+field al::ExecuteTableHolderDraw 24 s32 mMaxLayoutListNum
+field al::ExecuteTableHolderDraw 30 s32 mMaxDrawListNum
+field al::ExecuteTableHolderDraw 34 s32 mDrawListNum
+field al::ExecuteTableHolderDraw 38 al::ExecutorListIUseExecutorDraw** mDrawLists
+field al::ExecuteTableHolderDraw 3C s32 mMaxFunctorListNum
+field al::ExecuteTableHolderDraw 40 s32 mFunctorListNum
+field al::ExecuteTableHolderDraw 44 al::ExecutorListFunctor** mFunctorLists
+field al::ExecuteTableHolderDraw 48 nw::gfx::RenderContext* mRenderContext
+field al::ExecuteTableHolderDraw 4C al::LayoutSystem* mLayoutSystem
+field al::ModelRenderer 0 nw::gfx::RenderContext* mRenderContext
+field al::ModelRenderer 8 nw::gfx::Camera* mCamera
+field al::ModelRenderer 1C s32 mCacheIndex
+field al::ModelRenderer 20 al::CommandListCache* mCommandListCaches[2]
+field al::ModelRenderer 2C al::ShaderSetter* mShaderSetterAfterShadow
+field al::ModelRenderer 30 al::ShaderSetter* mShaderSetterAfterPlayerShadow
+field al::LiveActorKit 10 al::ModelRenderer* mModelRenderer
+field al::LiveActorKit 40 al::LayoutSystem* mLayoutSystem
+field al::CommandListCacheBuffer 0 void* mMemory
+field al::CommandListCacheBuffer 4 u32 mSize
+field al::CommandListCacheBuffer 8 void* mVideoMemory
+field al::CommandListCacheWork 0 s32 mCommandList
+field al::CommandListCacheWork 4 s32 mBufferOffset
+field al::CommandListCacheWork 8 s32 mBufferSize
+field al::CommandListCacheWork C s32 mRequestIndex
+field al::CommandListCacheWork 10 s32 mRequestNum
+field al::CommandListCacheWork 14 s32 mBufferTop
+field al::CommandListCache 19 bool mIsUseBuffer
+field al::CommandListCache 1C al::CommandListSection* mSection
+field al::CommandListCache 20 al::CommandListCacheBuffer* mBuffer
+field al::CommandListCache 24 al::CommandListCacheWork* mWork
+field al::StageResourceKeeper 0 al::Resource** mResources
+field al::ActorFactory 0 al::Resource* mResource
+field al::ActorFactory 4 al::ByamlIter* mObjectClassIter
+field nw::eft::Config 0 sead::Heap* mHeap
+field nw::eft::Config 4 sead::Heap* mDynamicHeap
+field nw::eft::System 0 sead::Heap* mHeap
+field nw::eft::System 878 nw::eft::Renderer* mRenderer
+field al::EffectSystem 0 nw::eft::System* mSystem
+field al::EffectSystem 8 s32 mGroupNum
+field al::EffectSystem C al::EffectDrawer** mDrawers
+field al::EffectDrawer 4 al::EffectSystem* mEffectSystem
+field al::EffectDrawer 8 s32 mGroupIndex
+field al::EffectDrawer 10 bool mIsNeedDraw
+field al::BgmLineLabel 0 const char* mKind
+field al::BgmLineLabel 4 const char* mLabel
+field al::BgmLineInfo 0 al::BgmLineLabel* mLabels
+field al::BgmLineInfo 4 s32 mLabelNum
+field al::SceneAudio 14 al::SoundListenerUpdater* mListenerUpdater
+field al::SceneAudio 18 C_003D0E58* mStageSe
+field al::SceneAudio 1C C_003CE448* mSoundModifier
+field al::SceneAudio 20 al::BgmDirector* mBgmDirector
+field al::SoundListenerUpdater 0 al::SoundListenerList* mListenerList
+field al::SoundListenerUpdater 4 al::SoundListenerTarget* mTarget
+field al::BgmDirector 8 al::BgmLineDirector* mLineDirector
+field al::BgmDirector E bool mIsBeatStage
+field al::BgmLineDirector 18 al::BgmLine* mStageLine
+field al::BgmLineDirector 1C al::BgmLine* mMiniGameLine
+field al::BgmLineDirector 20 al::BgmLine* mStarLine
+field al::BgmLineDirector 24 al::BgmLineFanfare* mFanfareLine
+field al::BgmLineDirector 28 al::BgmLineNoteObj* mNoteObjLine
+field al::BgmLineDirector 2C al::StageBgmInfo* mStageBgmInfo
+field al::BgmLineDirector 30 al::BgmPlayParamList* mPlayParamList
+field al::StageBgmInfo 0 al::BgmLineInfo* mStageLine
+field al::StageBgmInfo 4 al::BgmLineInfo* mMiniGameLine
+field al::StageBgmInfo 8 al::BgmLineInfo* mStarLine
+field al::StageBgmInfo C al::BgmLineInfo* mFanfareLine
+field al::StageBgmInfo 10 al::BgmLineInfo* mNoteObjLine
+field al::StageBgmInfo 14 al::BgmKindIndex* mKindIndices
+field al::StageBgmInfo 18 s32 mKindIndexNum
+field al::StageBgmInfo 1C bool mIsAlwaysHurryUp
+field al::StageBgmInfo 1D bool mIsNoPlayStageAuto
+field al::BgmKindIndex 0 const char* mKind
+field al::BgmKindIndex 4 s32 mIndex
+field al::BgmPlayParamList 0 al::BgmPlayParam* mParams
+field al::BgmPlayParamList 4 s32 mParamNum
+field al::BgmPlayParam 0 const char* mLabel
+field al::BgmPlayParam 4 f32 mVolume
+field al::BgmPlayParam 8 s32 mBeatNum
+field al::BgmPlayParam C s32 mStartSample
+field al::BgmPlayParam 10 s32 mOneMeasureSample
+field al::BgmPlayParam 14 const char* mLabelHurry
+field al::BgmPlayParam 18 f32 mVolumeHurry
+field al::BgmPlayParam 1C s32 mBeatNumHurry
+field al::BgmPlayParam 20 s32 mStartSampleHurry
+field al::BgmPlayParam 24 s32 mOneMeasureSampleHurry
+field al::BgmPlayParam 28 s32 mKeyNumber
+field al::BgmPlayParam 2C bool mIsUseHeadPhoneSwap
+field al::BgmPlayParam 2D bool mIsUseWaterSwap
+field al::LayoutCameraInfo 0 sead::Vector3f mCameraPos
+field al::LayoutCameraInfo C sead::Vector3f mCameraFrontDir
+field al::LayoutCameraInfo 18 sead::Vector3f mPlayerPos
+field al::LayoutCameraInfo 24 f32 mDistance
+field al::LayoutCameraInfo 28 f32 mLimitParallax
+field al::LayoutCameraInfo 2C f32 mStereoLevel
+field al::LayoutCameraInfo 30 f32 mFovyDegree
+field al::LayoutKit 0 al::LayoutCameraInfo* mLayoutCameraInfo
+field al::LayoutKit 8 al::ExecuteDirector* mExecuteDirector
+field al::LayoutKit C al::EffectSystem* mEffectSystem
+field al::LayoutKit 14 al::LayoutSystem* mLayoutSystem
+field CommonLayoutHolder 4 C_003D50D8* m1UpLayout
+field CommonLayoutHolder 8 GameCountUp* mCountUp
+field CommonLayoutHolder C C_003D5424* mSpotLight
+field CommonLayoutHolder 10 GameCannonScope* mCannonScope
+field CommonLayoutHolder 14 al::WipeSimple* mWhiteFadeUpper
+field CommonLayoutHolder 18 al::WipeSimple* mWhiteFadeLower
+field CommonLayoutHolder 1C C_003C88F4* mConfirmWindow
+field CommonLayoutHolder 20 C_003C8944* mMessageWindow
+field CommonLayoutHolder 24 C_003D721C* mLetterWindow
+field CommonLayoutHolder 30 GuideView3D* mGuideView3D
+field CommonLayoutHolder 34 bool mIsUseSpotLight
+field CommonLayoutHolder 35 bool mIsUseCannonScope
+field CommonLayoutHolder 36 bool mIsUseMessageWindow
+field CommonLayoutHolder 37 bool mIsUseLetterWindow
+field CommonLayoutHolder 38 bool mIsUseChangeCover
+field CommonLayoutHolder 3A bool mIsUseGuideView3D
+field PlayerHolder 4 PlayerHolderEntry* mEntry
+field PlayerHolderEntry 0 al::LiveActor* mPlayer
+field al::ActorInitInfo 4 const al::LayoutInitInfo* mLayoutInitInfo
+field al::SceneObjHolder 4 al::ISceneObj** mSceneObjs
+field al::SceneObjHolder 8 s32 mSceneObjNum
+field al::SeList 10 al::SoundDirector* mSoundDirector
+field al::SeList 14 sead::PtrArrayImpl mFreeNodes
+field al::SeList 20 sead::ListNode mPlayingList
+field al::SeList 28 s32 mPlayingNum
+field al::SeList 2C al::Se* mDummySe
+field al::SeEmitterInfo 0 const char* mName
+field MicLevelInput 28 f32 mLevel
+field al::BgmTrackState 0 s32 mTracks[4]
+field al::BgmChangeAreaChecker 0 al::AreaObj* mArea
+field al::BgmChangeAreaChecker 4 al::AreaObj* mPrevArea
+field al::BgmChangeAreaChecker 8 bool mIsChanged
+field al::BgmChangeAreaChecker C al::BgmTrackState* mTrackState
+field al::BgmLineDirector 34 al::BgmChangeAreaChecker* mChangeAreaChecker
+field al::SphereMoveHitInfo 0 f32 mMoveRate
+field al::SphereMoveHitInfo 4 sead::Vector3f mHitPosition
+field al::SphereMoveHitInfo 10 al::Triangle mTriangle
+field al::EffectDrawerParam 0 s32 mBufferSizeShift
+field al::EffectDrawerParam 4 s32 mRequestNum
+field al::EffectDrawer C al::EffectDrawerParam* mParam
+field al::EffectDrawer 20 s32 mBufferSize
+field al::EffectDrawer 34 al::CommandListCacheBuffer* mCacheBuffer
+field al::ShadowVolumeColor 0 sead::Vector3f mColor
+field al::LiveActorKit 30 al::ShadowVolumeColor* mShadowVolumeColor
+field al::FogAreaParam 0 s32 mAreaId
+field al::FogAreaParam 4 al::FogParam mParam
+field al::FogDirector 84 al::FogAreaParam* mAreaParams
+field al::FogDirector 88 s32 mMaxAreaParamNum
+field al::FogDirector 8C s32 mFirstAreaParamIndex
+field al::FogDirector 90 s32 mAreaParamNum
+field al::ViewMatrixUpdater C const sead::Camera* mCamera
+field al::ModelRenderer C al::ProjectionMatrixUpdater* mProjectionUpdater
+field al::ModelRenderer 10 al::ViewMatrixUpdater* mViewUpdater
+field al::ModelRenderer 4 nw::gfx::RenderTarget* mRenderTarget
+field al::LayoutStereoCamera 4 f32 mFovyDegree
+field al::LayoutStereoCamera 8 nn::ulcd::StereoCamera mStereoCamera
+field al::LayoutStereoCamera 68 sead::Matrix44f mProjectionLeft
+field al::LayoutStereoCamera A8 sead::Matrix44f mProjectionRight
+field al::LayoutStereoCamera E8 sead::Matrix34f mViewLeft
+field al::LayoutStereoCamera 118 sead::Matrix34f mViewRight
+field al::Se 4 sead::ListNode mListNode
+field al::Se 2C s32 mSeId
+field al::Se 34 const al::SoundProperty* mProperty
+field al::Se 3C s32 mHoldFrames
+field al::Se 40 bool mIsHold
+field al::Se 38 bool mIsStarted
+field al::Se 20 S_001E176C* mSoundHandle
+field al::Se 44 C_003D5974* mVolumeControl
+field al::AudioEffect 14 nn::snd::SoftwareDelay* mDelay
+field al::AudioEffect 18 nn::snd::SoftwareReverb* mReverb
+field al::AudioEffect 20 nn::snd::ReverbParam* mReverbParam
+field al::LiveActorGroup 4 const char* mName
+field al::LiveActorGroup 8 s32 mMaxActorNum
+field al::LiveActorGroup C s32 mActorNum
+field al::LiveActorGroup 10 al::LiveActor** mActors
+field al::LayoutSystem 10 sead::Matrix44f mProjection
+field al::LayoutSystem 50 al::LayoutStereoCamera* mUpperCamera
+field al::LayoutSystem 54 al::LayoutStereoCamera* mWorldCamera
+field al::SeEmitterInfo 8 const char* mJointName
+field al::SeEmitterInfo C sead::Vector3f mOffset
+field al::SeEmitter 0 void* mSource
+field al::SeEmitter 4 const al::SeEmitterInfo* mInfo
+field al::CommandListPatcher 14 bool mIsPatching
+field TimerSePlayer 8 al::AudioKeeper* mAudioKeeper
+field al::BgmPlayerBase 14 al::BgmPlayParamList* mPlayParamList
+field al::SceneObjHolder 0 void* mCreator
+field al::LayoutKit 4 al::FontHolder* mFontHolder
+slot al::Scene 30 void requestStop(s32 frame)
+slot al::Scene 34 bool isFirstStepStop() const
+slot al::Scene 38 bool isStop() const
+slot al::Scene 40 void drawTopScreen(const sead::Camera* camera, sead::Projection* projection, bool isLeftEye)
+slot al::Scene 44 void drawCachedModel()
+slot al::Scene 48 void drawEffect(const sead::Camera* camera, sead::Projection* projection)
+slot al::SoundListenerPoser 08 void calcPose(sead::Matrix34f* matrix, sead::Vector3f* center, al::SoundListenerTarget* target)
+slot al::Se 08 void updateVolume()
+slot al::Se 18 C_003D5974* getVolumeControl()
+slot al::Se 1C void reset()
+slot al::Se 20 bool isFree()
+slot al::Se 24 bool isFinished()
+slot al::Se 28 bool isPlaying()
+slot al::Se 2C void startSound()
+slot al::Se 30 void updateSound()
+slot al::Se 3C bool isStarted()
+slot al::Se 40 bool isWaitingForStart()
+slot al::Se 44 const al::SoundProperty* getProperty()
+slot al::Se 48 S_001E176C* getSoundHandle()
+slot al::Se 4C bool isHold()
+slot al::Se 58 s32 getSeId()
+slot al::AudioEffect 08 void init(const char* stageName)
+slot al::AudioEffect 0C void finalize()
+slot al::AudioEffect 10 void update()
+slot TimerSePlayer 08 al::AudioKeeper* getAudioKeeper()
+func 00148FE8 void al::CameraDirector::createParts()
+func 00148CD0 void al::CameraDirector::init(const al::ByamlIter& cameraParam, const al::ByamlIter& railInfos)
+func 00148F94 al::CameraTicket* al::CameraDirector::createTicket(const al::CameraTicketId& id)
+func 0027768C void al::CameraDirector::update()
+func 002745BC void al::CameraDirector::updateProjection()
+func 002281C8 al::CameraDirector* al::getCameraDirector()
+func 001493B4 al::CameraParamVision* al::getDefaultCameraParamVision()
+func 00148EBC void al::startCameraInterpole(al::CameraTicket* ticket)
+func 00265E78 al::Camera* al::getCurrentCamera()
+func 00225CC8 al::CameraTicket* al::getCurrentCameraTicket()
+func 00265C24 al::CameraParamVision* al::getCameraParamVision(const al::Camera* camera)
+func 00265D3C void al::calcLookAtCamera(const al::Camera* camera, sead::LookAtCamera* lookAtCamera)
+func 0026598C void al::setCameraInterpoleFrame(al::Camera* camera, s32 frame)
+func 00265E04 al::Camera* al::createCamera(al::CameraTicket* ticket, const char* className, s32 interpoleFrame)
+func 00251C0C al::CameraTicket* al::initCameraTicket(const char* name, s32 placementCameraId, s32 kind, const sead::Vector3f* trans)
+func 0026A9B0 void al::startCamera(al::CameraTicket* ticket)
+func 0026AA58 void al::endCamera(al::CameraTicket* ticket)
+func 0026A9CC bool al::isActiveCamera(const al::CameraTicket* ticket)
+func 0019A930 void al::startCameraWithReset(al::CameraTicket* ticket)
+func 0019A958 void al::CameraSwitcher::start(al::CameraTicket* ticket)
+func 002534B0 void al::CameraSwitcher::end(al::CameraTicket* ticket)
+func 00253458 void al::CameraSwitcher::removeWaitTicket(al::CameraTicket* ticket)
+func 0019AA50 al::CameraSwitcher::CameraSwitcher()
+func 00253574 s32 al::getCameraTicketKind(const al::CameraTicket* ticket)
+func 00253558 void al::endCameraTicket(al::CameraTicket* ticket)
+func 00148CC0 void al::CameraDirector::endTicketCamera(al::CameraTicket* ticket)
+func 00136430 al::CameraTicket::CameraTicket(const al::CameraTicketId* id)
+func 001363E4 void al::CameraTicket::setCamera(al::Camera* camera)
+func 001492D0 void al::CameraTicket::initCamera(const al::ByamlIter& param, const al::ByamlIter& railInfos)
+func 001493C8 al::CameraTicketId::CameraTicketId(const al::CameraTicketId& other)
+func 001493EC al::CameraTicketId::CameraTicketId(const char* name, s32 placementCameraId, s32 kind, const sead::Vector3f* trans)
+func 001493F8 al::CameraTicketId::CameraTicketId(const al::ByamlIter& iter)
+func 00327AC8 bool al::CameraTicketId::isEqual(const al::CameraTicketId& other) const
+func 00148C74 s32 al::getCameraTicketKind(const char* categoryName)
+func 00187978 al::CameraTicket* al::CameraTicketHolder::find(const al::CameraTicketId& id) const
+func 001879D8 void al::CameraTicketHolder::add(al::CameraTicket* ticket)
+func 001879F0 al::CameraTicketHolder::CameraTicketHolder(s32 maxTicketNum)
+func 0032B988 al::CameraTicket* al::CameraTicketHolder::getTicket(s32 index) const
+func 00158F74 al::CameraInterpole::CameraInterpole()
+func 00158D58 void al::CameraInterpole::reset()
+func 00158C3C void al::CameraInterpole::start(s32 frameNum, const al::Camera* camera, const sead::LookAtCamera* startLookAtCamera, const al::CameraParamVision* startVisionParam)
+func 00158D68 void al::CameraInterpole::update(sead::LookAtCamera* lookAtCamera)
+func 001B63C0 void al::ExceptionCamera::init()
+func 001B6410 al::ExceptionCamera::ExceptionCamera()
+func 001809BC void al::CameraAreaUpdater::init()
+func 00180A08 void al::CameraAreaUpdater::update()
+func 00180A5C al::CameraAreaUpdater::CameraAreaUpdater()
+func 002E0530 sead::StereoCamera::StereoCamera()
+func 00295758 void sead::StereoCamera::initialize()
+func 00241548 void sead::StereoCamera::setLimitParallax(f32 limitParallax)
+func 00265B88 void sead::StereoCamera::calcMatrices(const sead::PerspectiveProjection* projection, const sead::LookAtCamera* camera, f32 depthLevel, f32 factor)
+func 00222DCC void sead::DirectProjection::setDirectProjectionMatrix(const sead::Matrix44f& mtx, s32 devicePosture)
+func 001941E8 void al::PropellerCamera::reset()
+func 00194828 void al::PropellerCamera::update(sead::LookAtCamera* lookAtCamera, const bool* isEnable)
+func 00193CBC void al::CameraDashAngleTuner::reset()
+func 00193CD8 void al::CameraDashAngleTuner::update(sead::LookAtCamera* lookAtCamera, const al::CameraDashAngleTunerParam* param)
+func 00140558 al::CameraRotator::CameraRotator()
+func 00140364 void al::CameraRotator::reset()
+func 001403FC void al::CameraRotator::resetDirection()
+func 00140408 void al::CameraRotator::update(sead::LookAtCamera* lookAtCamera, const al::CameraRotatorParam* param)
+func 00159D68 al::CameraWaver::CameraWaver()
+func 00159CB4 void al::CameraWaver::update(sead::LookAtCamera* lookAtCamera)
+func 00214068 void al::invalidateCameraWave()
+func 001491A8 void al::resetCurrentCamera()
+func 002CF120 bool al::isCameraRotatorNeutral()
+func 00327618 bool al::isEnableRotateCamera()
+func 00265C38 bool al::CameraInterpole::isActive() const
+func 0026599C void* al::findCameraCreator(const char* className)
+func 00265C48 bool al::correctCameraUp(sead::Vector3f* up, const sead::Vector3f* pos, const sead::Vector3f* at)
+func 0027766C void al::finishCameraUpdate()
+func 0017A3D4 bool al::CameraParamVision::init(const al::ByamlIter* iter)
+func 001BF8AC al::SceneCameraInfo::SceneCameraInfo()
+func 002684B0 f32 al::getSceneCameraFovyDegree()
+func 00295E40 nn::ulcd::StereoCamera::StereoCamera()
+func 00295760 void nn::ulcd::StereoCamera::Initialize()
+func 00338824 f32 nn::ulcd::StereoCamera::GetCoefficientForParallax()
+func 00241550 void nn::ulcd::StereoCamera::SetLimitParallax(f32 limitParallax)
+func 00268FE0 void setSceneCamera(sead::LookAtCamera* camera, sead::PerspectiveProjection* projection, sead::StereoCamera* stereoCamera)
+func 00268FB0 void al::Scene::initCameraDirector()
+func 00274D80 void al::Scene::initCamera(const al::Resource* stageResource)
+func 0027504C void al::Scene::initLight(const al::Resource* stageResource, s32 scenario)
+func 002753E0 void al::Scene::initFog(const al::Resource* stageResource, s32 scenario)
+func 00275518 void al::Scene::initAreaObj()
+func 00275740 void al::Scene::initSound(const char* stageName, s32 scenario, al::SoundListenerTarget* listenerTarget, const sead::SafeString& listenerPoserName, const char* seUserName, s32 maxSeNum)
+func 00276658 void al::Scene::initLayoutKit()
+func 00276798 void al::Scene::initLiveActorKit()
+func 002770C8 void al::Scene::drawModel(const sead::Camera* camera, sead::Projection* projection, bool isLeftEye)
+func 00276EE8 void al::Scene::drawTopScreenLayout(bool isLeftEye)
+func 00274928 void al::Scene::drawBottomScreenBaseLayout()
+func 00274770 void al::Scene::drawBottomScreenLayout()
+func 0021798C void al::stopScene(s32 frame)
+func 001CC4C0 al::AreaObjDirector::AreaObjDirector()
+func 001CC1D8 void al::AreaObjDirector::createGroups(const al::ByamlIter& placementInfos)
+func 001CC394 void al::AreaObjDirector::createGroupBuffers()
+func 001CC074 void al::AreaObjDirector::placeAreaObjs(const al::ByamlIter& placementInfos)
+func 001CC30C bool al::AreaObjDirector::isExistGroup(const char* name) const
+func 003328A4 al::AreaObjGroup* al::AreaObjDirector::getGroup(const char* name) const
+func 0024C8F4 al::AreaObj* al::AreaObjDirector::findAreaObj(const char* name, const sead::Vector3f& position) const
+func 0024C970 al::AreaObj* al::AreaObjGroup::findAreaObj(const sead::Vector3f& position) const
+func 001CC2F0 bool al::isExistAreaObjGroup(const char* name)
+func 00332888 al::AreaObjGroup* al::getAreaObjGroup(const char* name)
+func 0026DD6C al::AreaObj* al::findAreaObj(const char* name, const sead::Vector3f& position)
+func 001CC380 void al::createAreaObjGroupBuffers()
+func 00146944 void al::createAreaObjGroups(const al::ByamlIter& allInfos)
+func 001469C0 void al::placeAreaObjs(const al::ByamlIter& allInfos)
+func 001BF840 void al::AreaObjGroup::createCountedBuffer()
+func 001BF864 void al::AreaObjGroup::addMaxAreaObjNum()
+func 001BD5A0 void al::FogDirector::init(const al::ByamlIter& fogParam)
+func 002690E4 bool al::Resource::isExistFile(const sead::SafeString& path) const
+func 001C0B40 void al::LiveActorKit::init()
+func 001C0D54 al::LiveActorKit::~LiveActorKit()
+func 001CC440 void al::AreaObjDirector::init(const al::AreaObjCreatorEntry* entries, s32 entryNum, s32 unused)
+func 00146A3C void al::Scene::initAreaObjDirector(s32 a1, s32 a2, s32 a3)
+func 001C6408 al::LightDirector::LightDirector()
+func 001C609C void al::LightDirector::initStageLight(const al::ByamlIter& lightParam)
+func 001C6124 void al::LightDirector::initAreaLightNameTable(const al::ByamlIter& iter)
+func 001C6184 void al::LightDirector::initMapLightNameTable(const al::ByamlIter& iter)
+func 001C61EC void al::LightDirector::initAreaLightIds()
+func 0024DC00 void al::LightDirector::setLight(const al::LightParam* light)
+func 0024D660 void al::LightDirector::setBlackLight()
+func 001E1678 void al::setSpecialLight(const char* name)
+func 0024E0B0 void al::LightParam::load(const al::ByamlIter& iter)
+func 0024E04C al::LightParam::LightParam(const al::LightParam& other)
+func 0024DAF4 void al::LightParam::copy(const al::LightParam& other)
+func 0024DA78 void al::LightParam::init(const sead::Color4f& ambient, const sead::Color4f& diffuse, const sead::Color4f& specular0, const sead::Color4f& specular1, const sead::Color4f& constantColor5, const sead::Vector3f& direction, bool isCameraFollow)
+func 001C5058 al::AreaLight::AreaLight(const char* name)
+func 001C509C al::AreaLight::AreaLight()
+func 001C4F5C void al::AreaLight::load(const al::ByamlIter& iter)
+func 001D4BBC al::MapLight::MapLight(const char* name)
+func 001D4BD8 al::MapLight::MapLight()
+func 001D4B54 void al::MapLight::load(const al::ByamlIter& iter)
+func 0039E158 al::MapLightObject::MapLightObject()
+func 0039E168 al::AreaLightId::AreaLightId()
+func 002D5910 bool al::isLessAreaLightName(const al::AreaLight& left, const al::AreaLight& right)
+func 002D592C bool al::isLessMapLightName(const al::MapLight& left, const al::MapLight& right)
+func 0039F3F4 void al::sortAreaLight(al::AreaLight* begin, al::AreaLight* end, s32 depthLimit, void* isLess)
+func 0039E5B4 void al::insertionSortAreaLight(al::AreaLight* begin, al::AreaLight* end, void* isLess)
+func 0039FE34 void al::sortMapLight(al::MapLight* begin, al::MapLight* end, s32 depthLimit, void* isLess)
+func 0039EA04 void al::insertionSortMapLight(al::MapLight* begin, al::MapLight* end, void* isLess)
+func 003A0900 void al::insertAreaLight(al::AreaLight* last, const al::AreaLight& value, void* isLess)
+func 00242CBC bool al::ExecuteOrder::isType(const char* typeName) const
+func 00242CC4 s32 al::countExecuteOrder(const al::ExecuteOrder* orders, s32 orderNum, const char* typeName)
+func 001CCD58 al::ExecuteDirector::~ExecuteDirector()
+func 001DD950 void al::ExecuteDirector::execute()
+func 00332950 void al::ExecuteDirector::draw(const char* tableName)
+func 003329CC void al::ExecuteDirector::drawList(const char* tableName, const char* listName)
+func 001E37D0 void al::ExecuteTableHolderUpdate::init(const al::ExecuteOrder* orders, s32 orderNum)
+func 001E36E4 void al::ExecuteTableHolderUpdate::createExecutorListTable()
+func 00336154 void al::ExecuteTableHolderUpdate::execute()
+func 003360F0 void al::ExecuteTableHolderUpdate::executeList(const char* listName)
+func 0024B160 void al::ExecuteTableHolderDraw::init(const char* name, const al::ExecuteOrder* orders, s32 orderNum)
+func 001E203C void al::ExecuteTableHolderDraw::createExecutorListTable()
+func 001E2180 al::ExecuteTableHolderDraw::~ExecuteTableHolderDraw()
+func 001E1FD0 bool al::ExecuteTableHolderDraw::tryRegisterFunctor(const al::FunctorBase& functor, const char* listName)
+func 00335AAC void al::ExecuteTableHolderDraw::execute()
+func 00335A48 void al::ExecuteTableHolderDraw::executeList(const char* listName)
+func 001E5A60 void al::ExecutorListActorExecuteBase::createExecutorTable()
+func 001DDAC0 al::ExecuteRequestKeeper::ExecuteRequestKeeper(s32 maxActorNum)
+func 001DD9E0 void al::ExecuteRequestKeeper::executeAddMovement()
+func 001DD8F0 void al::ExecuteRequestKeeper::executeAddDraw()
+func 001DDA50 void al::ExecuteRequestKeeper::executeRemoveMovement()
+func 001DD984 void al::ExecuteRequestKeeper::executeRemoveDraw()
+func 0033290C void al::updateKitList(al::LiveActorKit* kit, const char* listName)
+func 00276CE8 void al::drawKit(al::LiveActorKit* kit, const char* tableName)
+func 002770B0 void al::drawKitList(al::LiveActorKit* kit, const char* tableName, const char* listName)
+func 001C79F4 al::ModelRenderer::ModelRenderer()
+func 001C7658 void al::ModelRenderer::init()
+func 001C760C void al::ModelRenderer::reset()
+func 001C7570 void al::ModelRenderer::createShaderSetters()
+func 001C74B8 void al::ModelRenderer::startDraw(const sead::Camera* camera, sead::Projection* projection)
+func 00273534 void al::ModelRenderer::startRecord(const sead::Camera* camera, sead::Projection* projection)
+func 0024D0A4 void al::ModelRenderer::drawCache(const sead::Camera* camera, sead::Projection* projection)
+func 00251108 void al::ModelRenderer::beginRecordCache()
+func 00251010 void al::ModelRenderer::endRecordCache()
+func 001D46FC void al::CommandListCacheBuffer::store(const al::CommandListSection* section, bool isUseSectionMemory)
+func 001D4774 void al::CommandListCacheBuffer::copyToVideoMemory()
+func 001E1698 bool al::CommandListCacheBuffer::use()
+func 0028EC90 al::CommandListCacheBuffer::CommandListCacheBuffer()
+func 00103B48 void al::CommandListCacheBuffer::allocate(u32 size)
+func 001E4368 void al::CommandListCacheWork::setRange(s32 bufferOffset, s32 bufferSize, s32 requestIndex, s32 requestNum)
+func 001E43A0 void al::CommandListCacheWork::setCommandList(s32 commandList)
+func 001E42D8 bool al::CommandListCacheWork::use()
+func 002747B0 void nngxUpdateState(s32 stateMask)
+func 002511D8 void clearBoundTextures()
+func 001DCBDC void al::StageResourceKeeper::initAndLoadResource(const char* stageName, s32 scenario, sead::Heap* heap)
+func 001DCBA0 void al::Scene::initAndLoadStageResource(const char* stageName, s32 scenario, sead::Heap* heap)
+func 00268EA8 void* al::ActorFactory::findCreator(const char* objectName) const
+func 001C32A0 void al::ActorInitInfo::init(const al::ByamlIter& placementInfo, const al::LayoutInitInfo* layoutInitInfo, al::ExecuteDirector* executeDirector, al::EffectSystem* effectSystem)
+func 002765C8 void al::initActorInitInfo(al::ActorInitInfo* info, const al::ByamlIter& placementInfo, const al::LayoutInitInfo* layoutInitInfo, const al::LiveActorKit* kit)
+func 00266F54 void al::SoundDirector::removeModifier(al::SoundModifier* modifier)
+func 00276828 void al::initRandomSeed(u32 seed)
+func 0024F60C al::EffectSystem::EffectSystem()
+func 0024F4A0 void al::EffectSystem::init()
+func 001BFD68 void al::EffectSystem::registerExecutor()
+func 00277038 void al::EffectSystem::drawGroup(const sead::Matrix44f& projection, const sead::Matrix34f& view, s32 groupIndex)
+func 001D4808 void al::EffectDrawer::draw(const sead::Matrix44f& projection, const sead::Matrix34f& view)
+func 002E4BD4 void al::EffectSystem::finalize()
+func 002E5C8C nw::eft::System::System(const nw::eft::Config* config)
+func 002E4244 void nw::eft::initRandomTables(sead::Heap* heap)
+func 002E7374 void nw::eft::initCosineTable(sead::Heap* heap)
+func 002EA9E0 nw::eft::Renderer::Renderer(sead::Heap* heap, s32 particleNum, nw::eft::System* system, const nw::eft::Config* config)
+func 002E4998 u32* nw::eft::System::beginRender(u32* command, const sead::Matrix44f& projection, const sead::Matrix34f& view, const sead::Matrix34f& billboardView)
+func 002EA918 u32* nw::eft::System::endRender(u32* command)
+func 00189190 al::EffectDataTable* al::getEffectDataTable()
+func 001C5188 void al::SoundListenerList::update(al::SoundListenerTarget* target)
+func 00277684 al::SceneAudio* al::getSceneAudio()
+func 0026DD90 bool al::isExistSceneAudio()
+func 0018B290 void al::SceneAudio::init(const char* stageName, s32 scenario)
+func 0018B348 void al::SceneAudio::finalize()
+func 001BAAFC void al::SceneAudio::initListenerUpdater(al::SoundListenerTarget* target)
+func 001D5C9C void al::SceneAudio::update()
+func 001BAB58 al::SoundListenerUpdater::SoundListenerUpdater()
+func 001BAB30 void al::SoundListenerUpdater::update()
+func 001D5BC0 void al::BgmDirector::init(const char* stageName, s32 scenario, al::BgmPlayParamList* playParamList)
+func 001D3AFC void al::BgmLineDirector::init(const char* stageName, s32 scenario, al::BgmPlayParamList* playParamList)
+func 001C5930 al::StageBgmInfo::StageBgmInfo()
+func 001C55B0 void al::StageBgmInfo::init(const char* stageName, s32 scenario)
+func 001C520C void al::StageBgmInfo::initLineInfos(const char* stageName, s32 scenario, const al::ByamlIter& stageBgmList, const char* stageBgmLabel)
+func 0024DEE8 al::BgmLineInfo* al::StageBgmInfo::createLineInfo(const al::ByamlIter& lineList, const char* lineName, const char* stageBgmLabel)
+func 001D8384 al::BgmPlayParamList::BgmPlayParamList()
+func 001D7EC4 void al::BgmPlayParamList::init()
+func 0015C9B4 al::BgmPlayParamList* getBgmPlayParamList()
+func 00269120 const char* al::setSoundListenerPoser(const char* name)
+func 001D9F08 void al::SeList::stopAll(s32 fadeFrames)
+func 001DA06C void al::SeList::update()
+func 001D9DB8 void al::SeEmitterHolder::update()
+func 001C219C void al::SeEmitter::update()
+func 002765E0 void al::LayoutKit::createLayoutCameraInfo()
+func 0027B1B8 void al::LayoutKit::update()
+func 0027B284 void al::LayoutKit::draw(const char* listName)
+func 0027B2F4 void al::LayoutKit::createExecutorListTable()
+func 0027B308 void al::initLayoutInitInfo(al::LayoutInitInfo* info, const al::LayoutKit* kit)
+func 00243FF0 void al::initLayoutInitInfo(al::LayoutInitInfo* info, const al::LiveActorKit* kit)
+func 00243FFC void al::LayoutInitInfo::init(al::ExecuteDirector* executeDirector, al::EffectSystem* effectSystem)
+func 0027B314 al::LayoutInitInfo::LayoutInitInfo()
+func 0024F47C void al::LayoutKit::createEffectSystem()
+func 0026919C al::LayoutSystem* al::getLayoutSystem()
+func 002691B4 al::FontHolder* rp::getFontHolder()
+func 001492A0 f32 al::getCameraStereoLevel(const al::LayoutCameraInfo* a1)
+func 001E4588 void al::LayoutSystem::updateCameraInfo(const al::LayoutCameraInfo* cameraInfo)
+func 00274AA0 void CommonLayoutHolder::createLayouts(const al::LayoutInitInfo& info)
+func 00277650 CommonLayoutHolder* rp::getCommonLayoutHolder()
+func 0019C87C void CommonLayoutHolder::updateAreas()
+func 00118E38 PlayerHolderEntry::PlayerHolderEntry(al::LiveActor* player)
+func 00274EAC void PlayerHolder::setPlayer(al::LiveActor* player)
+func 0015DF28 al::ISceneObj* createSceneObjByIndex(s32 index)
+func 001EBFA8 void al::MiiSystem::finalize()
+func 001C2BB8 void al::ClippingDirector::endInit()
+func 001D44D8 void al::CollisionDirector::endInit()
+func 001D9F70 al::Se* al::SeList::start(void* emitterSource, s32 seId, const al::SoundProperty* property, s32 holdFrames, const sead::PtrArrayImpl* volumeControls)
+func 001DDFC4 void al::SoundDirector::addSound(al::Se* se)
+func 001DA0E8 al::SeList::SeList(al::SoundDirector* soundDirector, s32 maxNum)
+func 0025C1D8 s32 al::setSoundEnvironment(const char* name, s32 fadeFrames)
+func 001CB500 al::ISceneObj* al::SceneObjHolder::create(s32 index)
+func 001CB548 al::SceneObjHolder::SceneObjHolder(void* creator, s32 maxNum)
+func 00332850 bool al::SceneObjHolder::isExist(s32 index)
+func 0033287C al::ISceneObj* al::SceneObjHolder::getObj(s32 index)
+func 001CB4A4 void al::SceneObjHolder::setObj(al::ISceneObj* sceneObj, s32 index)
+func 001CB4B0 void al::SceneObjHolder::initAfterPlacementSceneObj(const al::ActorInitInfo& info)
+func 0026722C al::SceneObjHolder* al::getSceneObjHolder()
+func 00216BA8 s32 MicLevelInput::sumAmplitude(const s16* samples, s32 sampleNum)
+func 00332C88 f32 MicLevelInput::calcLevel()
+func 002281D0 MicLevelInput* getMicLevelInput()
+func 00138AD8 void rp::startMicLevelInput()
+func 00138AF4 void rp::endMicLevelInput()
+func 00326DCC f32 rp::getMicLevel()
+func 001C9664 al::BgmChangeAreaChecker::BgmChangeAreaChecker()
+func 001C95CC void al::BgmChangeAreaChecker::update()
+func 001C9518 s32 al::BgmChangeAreaChecker::getKindIndex() const
+func 001C9530 s32 al::BgmChangeAreaChecker::getFadeFrames() const
+func 001C94B0 s32 al::BgmChangeAreaChecker::getPrevKindIndex() const
+func 001C9500 s32 al::BgmChangeAreaChecker::getPrevFadeFrames() const
+func 001C94C8 bool al::BgmChangeAreaChecker::isPrevArea() const
+func 001C9548 al::BgmTrackState* al::BgmChangeAreaChecker::getTrackState()
+func 00331250 const char* al::StageBgmInfo::findKind(s32 index) const
+func 001D32C8 void al::BgmLineDirector::updateChangeArea()
+func 001D34D8 void al::BgmLineDirector::stopAll(s32 fadeFrames)
+func 0039EC94 void al::sortSphereMoveHitInfo(al::SphereMoveHitInfo* begin, al::SphereMoveHitInfo* end, s32 depthLimit, void* isLess)
+func 0039E178 void al::insertionSortSphereMoveHitInfo(al::SphereMoveHitInfo* begin, al::SphereMoveHitInfo* end, void* isLess)
+func 00204E20 void al::adjustSphereMoveHitInfoHeap(al::SphereMoveHitInfo* hitInfos, s32 hole, s32 num, al::SphereMoveHitInfo value, void* isLess)
+func 001676A8 bool al::isLessMoveRate(const al::SphereMoveHitInfo& a, const al::SphereMoveHitInfo& b)
+func 0026C1A8 s32 rp::getPlayerLeftNum()
+func 0026C1BC s32 rp::getPlayerLeftNum(const GameDataFile* file)
+func 0027721C s32 rp::getCurrentPlayerLeftNum()
+func 002770B8 sead::Viewport* al::getUpperViewport()
+func 00277220 bool rp::tryKill(al::LayoutActor* actor)
+func 00274478 void rp::finalizeMiiSystem()
+func 001EC464 void al::finalizeMiiSystem()
+func 00276FD0 C_003D74E8* rp::getUpperLayoutCamera(const al::LayoutKit* kit)
+func 00166AC0 al::SceneObjHolder* createSceneObjHolder()
+func 0015C9C8 void SoundSystem::resumeBgm()
+func 001D0B64 void rp::setLayoutProjection(const al::LayoutKit* kit, s32 isLeftEye, bool a3)
+func 002715E0 al::EffectDataTable::EffectDataTable()
+func 002E4AB8 void nw::eft::System::entryResource(sead::Heap* heap, const void* resource, s32 resourceIndex, s32 a4)
+func 001D4A78 al::EffectDrawer::EffectDrawer(al::EffectSystem* effectSystem, s32 groupIndex, const al::EffectDrawerParam* param)
+func 00149244 void rp::calcCameraOrigin(sead::Vector3f* origin, const sead::Vector3f& trans)
+func 00261D98 f32 al::easeByRate(f32 rate)
+func 002DAA28 void al::setSoundListenerMatrix(const sead::Matrix34f* matrix)
+func 00248DD8 void al::flushCommandList(const void* address, s32 size)
+func 0033530C s32 al::getVideoMemoryFreeSize(s32 area)
+func 00281DD4 void nngxAddVramDmaCommand(const void* source, void* destination, s32 size)
+func 0028827C void nngxAddCmdlist(const void* buffer, s32 size, bool isCopy)
+func 002819C8 void nngxStartCmdlistSave()
+func 00281358 void nngxStopCmdlistSave(s32* bufferOffset, s32* bufferSize, s32* requestIndex, s32* requestNum)
+func 0027B298 void al::LayoutKit::endInit()
+func 00249CB8 void al::LayoutSystem::resetProjection()
+func 00240348 void rp::fillPlayerShadowVolume()
+func 001E8A5C void rp::fillShadowVolume()
+func 0024035C void rp::drawShadowVolumeColor()
+func 002405E0 void rp::drawShadowVolumeFill(bool isClearStencil)
+func 001CB640 al::ShadowVolumeColor::ShadowVolumeColor()
+func 001BD914 void al::FogDirector::endInit()
+func 001BD778 void al::FogDirector::registerAreas(const char* areaName)
+func 001BD900 void al::FogDirector::setCamera(nw::gfx::Camera* camera)
+func 001913A0 void al::FogDirector::draw()
+func 00190DA0 void al::FogDirector::sendColor()
+func 002558F0 al::SoundDirector* al::getSoundDirector()
+func 0026F3FC al::AreaObj* al::AreaObjGroup::getAreaObj(s32 index) const
+func 00267C14 s32 al::getAreaObjArg0(const al::AreaObj* areaObj)
+func 00253418 s32 al::getAreaObjArg1(const al::AreaObj* areaObj)
+func 001DC868 void al::ExecutorListFunctor::registerFunctor(const al::FunctorBase& functor)
+func 0023E8EC HiddenMiiReader::~HiddenMiiReader()
+func 0024D320 void nw::gfx::ShaderContext::setShaderProgram(const nw::gfx::ResShaderProgram* shaderProgram)
+func 0024D528 void nw::gfx::RenderContext::setCamera(nw::gfx::Camera* camera, bool isForce)
+func 0024D60C void nw::gfx::RenderContext::reset()
+func 0025E7E4 void nw::gfx::RenderContext::setRenderTarget(nw::gfx::RenderTarget* renderTarget)
+func 00261188 void nw::gfx::Camera::updateMatrices()
+func 001E448C void al::LayoutSystem::update()
+func 001E4494 void al::LayoutStereoCamera::update()
+func 0024D1D8 void al::setScissorByViewport(const sead::Viewport& viewport)
+func 001C25E4 void al::Se::start(void* emitterSource, s32 seId, const al::SoundProperty* property, s32 holdFrames, const sead::PtrArrayImpl* volumeControls)
+func 001C25D0 void al::Se::update()
+func 00244908 void al::Se::stop(s32 fadeFrames)
+func 001DE020 void al::SoundDirector::removeSound(al::Se* se)
+func 0024D4E8 const nw::gfx::ResShader* nw::gfx::resolveShaderReference(const nw::gfx::ResShader* const* shader)
+func 0015C9CC void resumeBgm()
+func 0026B4C4 void copyMemory(void* destination, const void* source, s32 size)
+func 00248CBC bool al::isCommandListPatched()
+func 002DAA4C void al::resetSoundListenerMatrix()
+func 00267228 al::SceneObjHolder* al::getCurrentSceneObjHolder()
+func 001D9EB0 void al::AudioKeeper::stopAllSe(s32 fadeFrames)
+func 002E4BDC void nw::eft::System::reset()
+func 00334798 bool al::SeEmitterInfo::isExistOffset() const
+func 00268E70 void TimerSePlayer::update()
+func 0018917C void al::initLiveActorKit(al::LiveActorKit* kit)
+func 001C0CCC al::LiveActorKit::LiveActorKit(s32 maxActorNum)
+func 001C21AC al::SeEmitter::SeEmitter(const al::SeEmitterInfo* info, al::JointMtxFinder* jointMtxFinder, S_001C21AC* source, al::SeEmitterSourceFactory* sourceFactory)
+func 001D9DF0 al::SeEmitterHolder::SeEmitterHolder(const sead::SafeString& name, const sead::PtrArrayImpl* emitterInfos, al::JointMtxFinder* jointMtxFinder, S_001C21AC* source, al::SeEmitterSourceFactory* sourceFactory)
+func 001CB484 void al::setSceneObj(al::ISceneObj* sceneObj, s32 index)
+func 001CC9A8 void al::registerExecutorFunctorDraw(const char* listName, const al::FunctorBase& functor)
+func 001CC9CC void al::ExecuteDirector::registerFunctorDraw(const al::FunctorBase& functor, const char* listName)
+func 001CCA54 void al::LayoutKit::createExecuteDirector(s32 maxLayoutNum)
+func 001CCD38 al::ExecuteDirector::ExecuteDirector(s32 maxActorNum)
+func 00274A74 void al::Scene::endInit(const al::ActorInitInfo& info)
+func 00274EE8 void al::initPlacementMap(al::Scene* scene, const al::Resource* stageResource, const al::ActorInitInfo& info, const char* listName)
+func 00276588 al::ISceneObj* al::createSceneObj(s32 index)
+func 00274EDC al::Resource* al::StageResourceKeeper::getResourceSound() const
+func 001CC934 void al::registerExecutorFunctor(const char* listName, const al::FunctorBase& functor)
+func 001CC958 void al::ExecuteDirector::registerFunctor(const al::FunctorBase& functor, const char* listName)
+func 001E3678 bool al::ExecuteTableHolderUpdate::tryRegisterFunctor(const al::FunctorBase& functor, const char* listName)
+func 0027B328 void al::LayoutKit::LayoutKit(al::FontHolder* fontHolder)
+local 00146944 infoIters=b28
+local 001469C0 infoIters=b28
+local 00148F94 newTicket=b,1.0.r5
+local 00148FE8 stereoCamera=13,0.2.r0 defaultVisionParam=19,0.6.r0
+local 001492D0 className=b20 creator=0,0.14.r1
+local 001493F8 category=b18
+local 00158D68 up=b1050 pos=b1044 at=b38 cross=b2c rate=a,0.19.s0 cosine=a,0.44.s17 crossX=a,0.46.s0 angle=a,0.53.s0 fovyDegree=a,0.90.s18 stereovisionDistance=a,0.98.s17 stereovisionDepth=a,0.107.s1 nextFrame=a,0.114.r0
+local 00158F74 startLookAtCamera=d,0.2.r0 newLookAtCamera=13,0.1.r5
+local 001809BC isExist=0,0.3.r0
+local 0018B290 bgmStageName=0,0.1.r4
+local 0019A958 currentKind=6,0.1.r6
+local 0019AA50 waitTickets=0,0.5.r0
+local 001BAAFC listenerUpdater=0,0.3.r0
+local 001BD5A0 fogTypeName=b18
+local 001C0B40 modelRenderer=0,0.2.r0 executeDirector=6,0.3.r0 effectSystem=21,0.1.r0
+local 001C21AC mtxAddress=a,0.3.r0 typeInfo=20,0.3.r0 baseMtx=0,0.7.r6 mtxSource=29,1.0.r0 soundSource=35,1.0.r1 offsetSource=3d,0.1.r0 followSource=4a,0.1.r0 newSource=42,0.4.r0
+local 001C4F5C playerLightIter=b1018 objLightIter=b2018 mapObjLightIter=b3018
+local 001C511C isSame=c,0.4.r0
+local 001C5188 listener=0,0.1.r0
+local 001C55B0 indexOffset=a5,0.19.r0
+local 001C609C stageLightIter=b1018 mapLightIter=b2018
+local 001C6124 nameTableIter=7,0.1.r0
+local 001C6184 nameTableIter=7,0.1.r0
+local 001C61EC lightIdKey=bb8 areaId=1e,0.5.r8 key=43,0.3.r0 idIndex=2f,0.2.r2 lightIndex=58,0.2.r1 idsAddress=6c,0.3.r0 newIdIndex=6c,0.4.r1
+local 001C6408 areaLightBuffer=7d,0.4.r0 areaLightIndex=c0,0.4.r1 lastAreaLightIndex=15e,0.3.r0 mapLightBuffer=1b4,0.4.r0 mapLightIndex=1f7,0.5.r1 lastMapLightIndex=230,0.3.r0 blackLight=2a5,0.1.r0 gameOverLight=2e2,0.2.r0 blackDirection=b268 gameOverDirection=b1268 allocator=b58 areaLightIter=b1040 mapLightIter=b2140 areaLightFileNum=72,0.5.r0 mapLightFileNum=1a9,0.5.r0 areaLightResource=69,0.4.r0 mapLightResource=1a0,0.4.r0
+local 001C9664 trackState=0,0.7.r0
+local 001CB500 newSceneObj=7,0.2.r0
+local 001CB548 sceneObjs=0,0.6.r0 objIndex=10,0.1.r1
+local 001CC074 lowIndex=2a,0.10.r7 middleIndex=39,0.2.r4 order=39,0.8.F0 creatorOffset=26,0.1.r1
+local 001CC1D8 areaName=b3c infoIter=b1030 creatorOffset=27,0.1.r1
+local 001CC30C lowIndex=0,0.0.r6 middleIndex=7,0.2.r4 order=7,0.8.F0 highIndex=0,0.2.r5
+local 001CC394 groupIndex=0,0.3.r7 usedGroupNum=0,0.1.r8 sortIndex=b,0.3.r4 prevIndex=10,0.1.r5 prevGroup=10,0.2.r1 movedGroup=1c,0.2.r1 group=7,0.1.r0
+local 001CC440 groups=0,0.5.r0 groupIndex=c,0.0.r2 clearedNum=c,0.1.r0 empty=c,0.3.r1
+local 001CCA54 executeDirector=0,0.3.r0
+local 001CCA8C updateTable=0,0.2.r0 drawTable=15,0.1.r0
+local 001D3AFC stageBgmInfo=0,0.5.r0 ownParamList=62,0.1.r0
+local 001D46FC command=f,0.1.r0 commandEnd=16,0.1.r0 commandSize=16,0.3.r1
+local 001D4774 allocFunc=b20 freeFunc=b1c freeSizeA=0,0.6.r6 freeSizeB=0,0.8.r0 maxFreeSize=0,0.11.r5 videoMemory=19,0.2.r0
+local 001D4808 command=b1c drawCommand=28,0.3.r4 beginCommand=8,0.13.r0 endCommand=28,0.6.r0
+local 001D4B54 lightParamIter=b1018
+local 001D5BC0 isBeatStage=13,0.2.r0
+local 001D9DF0 emitter=15,0.1.r0
+local 001D9F70 node=0,0.5.r4 nodeEnd=0,0.8.r6 freeSe=f,0.1.r0 freeNode=16,0.0.r4 ownerList=19,0.11.r6
+local 001DA06C node=0,0.1.r4 nextNode=0,0.3.r5 finishedNode=e,0.0.r0 ownerList=e,0.1.r4
+local 001DCBA0 stageResourceKeeper=0,0.5.r0
+local 001DCBDC archivePath=b128 archivePathBuffer=b11c preLoadListName=b9c preLoadFileName=b6c empty=0,0.9.r9
+local 001DDAC0 requestList=6,0.1.r0 newList=b,0.2.r5 actors=b,0.5.r0 empty=0,0.3.r9
+local 001DDFC4 ownerList=4,0.1.r6
+local 001E1FD0 isRegistered=0,0.1.r7 listIndex=0,0.5.r4 functorList=9,0.2.r6
+local 001E3678 isRegistered=0,0.1.r7 listIndex=0,0.5.r4 functorList=9,0.2.r6
+local 001E203C listIndex=21,0.6.r5 list=13,0.1.r0 activeIndex=21,0.5.r7 activeList=2b,0.1.r6
+local 001E36E4 listIndex=21,0.6.r5 list=13,0.1.r0 activeIndex=21,0.5.r7 activeList=2b,0.1.r6
+local 001E37D0 actorListNum=0,0.6.r7 orderIndex=0,0.8.r5 layoutListNum=24,0.7.r0 executeListNum=24,0.15.r0 functorListNum=24,0.23.r0 list=69,0.1.r6 otherList=8c,0.1.r0 actorList=66,0.5.r0
+local 00242CC4 orderCount=0,0.0.r6 orderIndex=0,0.4.r4
+local 00248CE4 bufferOffset=b10 requestNum=bc
+local 0024B160 actorListNum=0,0.8.r7 orderIndex=0,0.10.r5 layoutListNum=1f,0.3.r7 layoutOrderIndex=1f,0.5.r5 drawListNum=39,0.7.r0 functorListNum=39,0.15.r0 list=64,0.1.r6 otherList=75,0.1.r0 actorList=5c,0.1.r0
+local 0024D0A4 programTableOffset=0,0.15.r2 programTable=13,1.0.r0 programOffset=15,0.0.r2
+local 0024F4A0 system=0,0.15.r0
+local 00251020 symbolName=b34
+local 00251108 nextCacheIndex=2,1.0.r1
+local 00251128 symbolName=b40 prevCommandList=b14
+local 002511FC directoryHandle=b54
+local 002512E8 entryNum=b18
+local 00266F54 checkedNum=4,1.0.r2 modifiers=9,1.0.r4 otherModifiers=13,1.0.r2
+local 00268EA8 entryIter=b1028 entryObjectName=b20 className=b1c entryIndex=0,0.6.r4 factoryEntry=2b,0.0.r5
+local 00269024 objectClassIter=0,0.13.r6
+local 002690E4 isExist=b8
+local 00269120 prevPoserName=10,1.0.r0
+local 002747B0 dirtyMask=0,0.3.r4
+local 00274988 functor=b18 actor=1e,0.1.r0
+local 00274A88 isResult=3,1.0.r0
+local 00274AA0 countUp=4e,0.2.r0
+local 00274D80 allRailInfos=b1028 cameraParam=b40 railInfo=b30 cameraParamByml=b18 stageData=b20
+local 00274EE8 stageData=b40 allInfos=b1048 placementInfos=b1030 placementInfo=b1028 actorInfo=b3048 objectName=b60 creator=3d,0.3.r6 actorInitInfo=b2048
+local 0027504C paramName=bd0 lightParamFile=b70 areaTableFile=b1078 mapTableFile=b2070 paramIter=b80
+local 00275518 stageData=b18 stageData2=b1018 allInfos=b1028 allInfos2=b3028 resource=7,0.1.r0 resource2=23,0.2.r0
+local 002765A0 cameraShaker=0,0.2.r0
+local 002765E0 cameraInfo=0,0.2.r0
+local 00276658 kitMemory=0,0.2.r0 layoutKit=0,0.3.r4
+local 00276798 newKit=0,0.2.r0
+local 00276808 actorFactory=0,0.2.r0
+local 002EA918 nextCommand=e,0.9.r1 vertexStreams=0,0.4.r2 empty=0,0.5.r12 registerOffset=8,0.4.r3
+local 00327AC8 isSameName=c,0.3.r0
+local 003A0900 prevLight=0,0.4.r4 currentLight=0,0.0.r5 destLight=a,0.1.r3

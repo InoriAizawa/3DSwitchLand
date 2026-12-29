@@ -1,0 +1,902 @@
+class 003DA460 sead::NarcArchiveResFactory
+same S_00239038_ nn::jpeg::JpegEncoder
+same S_001FBE74 nn::jpeg::ExifJpegEncoder
+same S_001FF41C nn::jpeg::ExifJpegEncoder
+same S_002954A8 nn::jpeg::ExifJpegEncoder
+same S_00295500 nn::jpeg::ExifJpegEncoder
+same S_001FD230 nn::jpeg::ThumbnailWork
+same S_001FC4B0 nn::jpeg::EncodeParam
+same S_001FF41C_ nn::jpeg::EncodeParam
+same S_001FBE74_ nn::jpeg::JpegMpoEncoder
+same S_001FBF78 nn::jpeg::JpegMpoEncoder
+same S_001FC030 nn::jpeg::JpegMpoEncoder
+same S_002368D4_ nn::jpeg::EncoderComponent
+same S_001FDCE0 nn::jpeg::JpegDecoder
+same S_001FE5D8 nn::jpeg::JpegDecoder
+same S_001FE580 nn::jpeg::JpegDecoder
+same S_001FFA38_ nn::jpeg::JpegDecoder
+same S_001FBC8C__0 nn::jpeg::JpegDecoder
+same S_00233614 nn::jpeg::JpegDecoder
+same S_002165D0_ nn::jpeg::JpegDecoder
+same S_00212160_0 nn::jpeg::JpegDecoder
+same S_003386B4_0 nn::jpeg::JpegDecoder
+same S_001FBC30 nn::jpeg::JpegMpoDecoder
+same S_001FBC8C_ nn::jpeg::JpegMpoDecoder
+same S_00212160 nn::jpeg::JpegMpoDecoder
+same S_003386B4 nn::jpeg::JpegMpoDecoder
+same S_00218BA4 nn::jpeg::JpegMpoDecoder
+same S_00218DA4 nn::jpeg::JpegMpoDecoder
+same S_00236054 nn::jpeg::Rational
+same S_00236054_ nn::jpeg::Rational
+same S_00236668_ nn::jpeg::DecodedTag
+same S_00236668 nn::jpeg::DecodedTag
+same S_0023677C nn::jpeg::DecodedTag
+same S_0023677C_ nn::jpeg::IfdEntry
+same S_00236668__ nn::jpeg::KnownTag
+same S_002165D0 nn::jpeg::TagData
+same S_001FFA38 nn::jpeg::TagData
+same S_00218DA4_ nn::jpeg::MpIndex
+same S_001FD0BC nn::jpeg::JpegEncoder
+same S_001FD554 nn::jpeg::JpegEncoder
+same S_001FDB08 nn::jpeg::JpegEncoder
+same S_001FCBA4 nn::jpeg::JpegEncoder
+same S_001FD6D8 nn::jpeg::JpegEncoder
+same S_001FCF10 nn::jpeg::JpegEncoder
+same S_001FD8F4 nn::jpeg::JpegEncoder
+same S_001FC9E8 nn::jpeg::JpegEncoder
+same S_001FCD5C nn::jpeg::JpegEncoder
+same S_00201510 nn::jpeg::JpegDecoder
+same S_00201B98 nn::jpeg::JpegDecoder
+same S_00201840 nn::jpeg::JpegDecoder
+same S_00201F98 nn::jpeg::JpegDecoder
+same S_002031F8 nn::jpeg::JpegDecoder
+same S_00203448 nn::jpeg::JpegDecoder
+same S_002032F4 nn::jpeg::JpegDecoder
+same S_00203580 nn::jpeg::JpegDecoder
+same S_001FFDC4 nn::jpeg::JpegDecoder
+same S_00200274 nn::jpeg::JpegDecoder
+same S_001FFFF4 nn::jpeg::JpegDecoder
+same S_00200534 nn::jpeg::JpegDecoder
+same S_00203D70 nn::jpeg::JpegDecoder
+same S_0020403C nn::jpeg::JpegDecoder
+same S_00203EA8 nn::jpeg::JpegDecoder
+same S_002041B0 nn::jpeg::JpegDecoder
+same S_00201418 nn::jpeg::JpegDecoder
+same S_00201A64 nn::jpeg::JpegDecoder
+same S_00201708 nn::jpeg::JpegDecoder
+same S_00201E0C nn::jpeg::JpegDecoder
+same S_001FFCC8 nn::jpeg::JpegDecoder
+same S_00200144 nn::jpeg::JpegDecoder
+same S_001FFEBC nn::jpeg::JpegDecoder
+same S_002003A8 nn::jpeg::JpegDecoder
+same S_00201320 nn::jpeg::JpegDecoder
+same S_00201930 nn::jpeg::JpegDecoder
+same S_002015D0 nn::jpeg::JpegDecoder
+same S_00201C80 nn::jpeg::JpegDecoder
+same S_00202364 nn::jpeg::JpegDecoder
+same S_00202BB0 nn::jpeg::JpegDecoder
+same S_0020276C nn::jpeg::JpegDecoder
+same S_0020308C nn::jpeg::JpegDecoder
+same S_00203718 nn::jpeg::JpegDecoder
+same S_00203A04 nn::jpeg::JpegDecoder
+same S_00203868 nn::jpeg::JpegDecoder
+same S_00203B94 nn::jpeg::JpegDecoder
+same S_002007FC nn::jpeg::JpegDecoder
+same S_00200DEC nn::jpeg::JpegDecoder
+same S_00200ACC nn::jpeg::JpegDecoder
+same S_00201148 nn::jpeg::JpegDecoder
+same S_0020439C nn::jpeg::JpegDecoder
+same S_00204538 nn::jpeg::JpegDecoder
+same S_00202218 nn::jpeg::JpegDecoder
+same S_00202A2C nn::jpeg::JpegDecoder
+same S_002025DC nn::jpeg::JpegDecoder
+same S_00202EBC nn::jpeg::JpegDecoder
+same S_002006C8 nn::jpeg::JpegDecoder
+same S_00200C68 nn::jpeg::JpegDecoder
+same S_00200948 nn::jpeg::JpegDecoder
+same S_00200F78 nn::jpeg::JpegDecoder
+same S_002020CC nn::jpeg::JpegDecoder
+same S_002028A8 nn::jpeg::JpegDecoder
+same S_0020244C nn::jpeg::JpegDecoder
+same S_00202CEC nn::jpeg::JpegDecoder
+same S_00218BA4_ nn::jpeg::MpfSegmentPlace
+same S_001FB4D4_0 nn::srv::NotificationHandlerLink
+same S_001FB4D4 nn::srv::NotificationHandlerList
+enum Library/Nn/JpegPixelFormat u8 { cJpegPixelFormat_Yuyv422 = 0, cJpegPixelFormat_Rgb565 = 1, cJpegPixelFormat_Rgb565Block8 = 2, cJpegPixelFormat_Rgb888 = 3, cJpegPixelFormat_Bgr888Block8 = 4, cJpegPixelFormat_Rgba8888 = 5, cJpegPixelFormat_Abgr8888Block8 = 6, cJpegPixelFormat_Bgr888 = 7, cJpegPixelFormat_Abgr8888 = 8 }
+enum Library/Nn/JpegSampling u8 { cJpegSampling_Yuv444 = 1, cJpegSampling_Yuv420 = 2, cJpegSampling_Yuv422 = 3 }
+enum Library/Nn/JpegMpType s32 { cJpegMpType_Undefined = 0, cJpegMpType_LargeThumbnailVga = 0x10001, cJpegMpType_LargeThumbnailFullHd = 0x10002, cJpegMpType_Panorama = 0x20001, cJpegMpType_Disparity = 0x20002, cJpegMpType_MultiAngle = 0x20003, cJpegMpType_BaselinePrimary = 0x30000 }
+enum Library/Nn/ExifType u8 { cExifType_Byte = 1, cExifType_Ascii = 2, cExifType_Short = 3, cExifType_Long = 4, cExifType_Rational = 5, cExifType_Undefined = 7, cExifType_SLong = 9, cExifType_SRational = 10 }
+enum Library/Nn/ExifTagId u16 { cExifTagId_Compression = 0x103, cExifTagId_Make = 0x10F, cExifTagId_Model = 0x110, cExifTagId_Orientation = 0x112, cExifTagId_XResolution = 0x11A, cExifTagId_YResolution = 0x11B, cExifTagId_ResolutionUnit = 0x128, cExifTagId_Software = 0x131, cExifTagId_DateTime = 0x132, cExifTagId_ThumbnailOffset = 0x201, cExifTagId_ThumbnailSize = 0x202, cExifTagId_YCbCrPositioning = 0x213, cExifTagId_DsiSignature = 0x1000, cExifTagId_DsiData = 0x1001, cExifTagId_UserData = 0x1100, cExifTagId_ExifIfd = 0x8769, cExifTagId_GpsIfd = 0x8825, cExifTagId_ExifVersion = 0x9000, cExifTagId_DateTimeOriginal = 0x9003, cExifTagId_DateTimeDigitized = 0x9004, cExifTagId_ComponentsConfiguration = 0x9101, cExifTagId_MakerNote = 0x927C, cExifTagId_FlashpixVersion = 0xA000, cExifTagId_ColorSpace = 0xA001, cExifTagId_PixelXDimension = 0xA002, cExifTagId_PixelYDimension = 0xA003, cExifTagId_InteroperabilityIfd = 0xA005, cExifTagId_ImageUniqueId = 0xA420, cExifTagId_MpfVersion = 0xB000, cExifTagId_NumberOfImages = 0xB001, cExifTagId_MpEntry = 0xB002, cExifTagId_ImageUidList = 0xB003, cExifTagId_TotalFrames = 0xB004, cExifTagId_IndividualImageNum = 0xB101, cExifTagId_PanOrientation = 0xB201, cExifTagId_PanOverlapH = 0xB202, cExifTagId_PanOverlapV = 0xB203, cExifTagId_BaseViewpointNum = 0xB204, cExifTagId_ConvergenceAngle = 0xB205, cExifTagId_BaselineLength = 0xB206, cExifTagId_VerticalDivergence = 0xB207, cExifTagId_AxisDistanceX = 0xB208, cExifTagId_AxisDistanceY = 0xB209, cExifTagId_AxisDistanceZ = 0xB20A, cExifTagId_YawAngle = 0xB20B, cExifTagId_PitchAngle = 0xB20C, cExifTagId_RollAngle = 0xB20D }
+struct nn::jpeg::Rational 8
+struct nn::jpeg::DecodedTag C
+struct nn::jpeg::EncodedTag C
+struct nn::jpeg::IfdEntry C
+struct nn::jpeg::KnownTag 4
+struct nn::jpeg::IfdInfo 10
+struct nn::jpeg::TagData 8
+struct nn::jpeg::DecodeParam 8
+struct nn::jpeg::MpIndex 30
+struct nn::jpeg::MpAttributes 78
+struct nn::jpeg::GpsInfo 100
+struct nn::jpeg::EncodeParam F8
+struct nn::jpeg::EncoderComponent 8C
+struct nn::jpeg::JpegDecoder 2370
+struct nn::jpeg::JpegMpoDecoder 10
+struct nn::jpeg::JpegEncoder 69C
+struct nn::jpeg::ExifJpegEncoder BD4 nn::jpeg::JpegEncoder
+struct nn::jpeg::ThumbnailWork 89C
+struct nn::jpeg::JpegMpoEncoder 100
+struct nn::jpeg::MpfSegmentPlace 10
+struct nn::ubl::ListEntry C
+struct nn::ubl::GlobalList 80
+struct nn::jpeg::GpsTagSource 8
+struct nn::srv::NotificationHandlerLink 8
+struct nn::srv::NotificationHandlerList 4
+struct nn::jpeg::HuffmanCodes 50C
+file C_003DA460 Library/Sead/NarcArchiveResFactory
+file F_001F81AC Library/Nn/SndVoice
+file F_001F84D8 Library/Nn/SndDspInterface
+file F_001F8ABC Library/Nn/SndDspInterfaceMasterParam
+file F_001F8BD0 Library/Nn/SndDspInterfaceSharedMemory
+file F_001F9010 Library/Nn/SndDspInterfaceVoice
+file C_003D7F6C Library/Nn/SndSoftwareReverb
+file F_001FA6D8 Library/Nn/SndAux
+file F_001FA844 Library/Nn/SndVoiceMix
+file F_001FACA8 Library/Nn/SndVoiceManager
+file F_001FB35C Library/Nn/SndVoiceImpl
+file F_001FB574 Library/Nn/Ubl
+file F_001FBB28 Library/Nn/JpegMpoEncoder
+file F_001FE368 Library/Nn/JpegExif
+file F_00200948 Library/Nn/JpegWriteMcu
+file F_00203580 Library/Nn/JpegWriteMcuRgb565
+file F_00204E20 Library/Collision/SphereMoveHitInfoHeap
+note nn::jpeg::Rational A fraction, as Exif has them.
+note nn::jpeg::DecodedTag A tag of a picture's Exif or MPF data that has been read: what it holds still lies in the file.
+note nn::jpeg::EncodedTag A tag that will be written into a picture's Exif or MPF data, if its size is not 0.
+note nn::jpeg::IfdEntry A tag as it lies in the file, in the byte order of its TIFF header.
+note nn::jpeg::KnownTag A tag that the decoder keeps, with its place in the list of read tags.
+note nn::jpeg::IfdInfo How one of the lists of tags will lie in the file.
+note nn::jpeg::DecodeParam What the caller may set before it decodes a picture. Bit 1 of mFlags: the picture must have exactly the size that is given; bit 0: the standard Huffman tables may be missing.
+note nn::jpeg::MpIndex The index of a file with several pictures (MPO), which its first picture has.
+note nn::jpeg::MpAttributes What a picture of an MPO file says about itself, such as how far apart the cameras were.
+note nn::jpeg::EncodeParam What the caller may set before it encodes a picture. Bit 31 of mFlags leaves out the Exif data, bit 30 the Huffman tables.
+note nn::jpeg::EncoderComponent One of the color channels while it is encoded: a quantized block, the last DC value and the Huffman tables.
+note nn::jpeg::JpegDecoder Reads a baseline JPEG picture and its Exif and MPF data. It lies in the work buffer that the caller gives. There is a function for every pixel format and sampling that writes the decoded blocks to the output: a plain one, one that stops at the picture's edge (Clipped) and one that leaves out pixels to make the picture smaller (Shrunk). mMpInfo holds an MpIndex or an MpAttributes.
+note nn::jpeg::JpegMpoDecoder What the program uses to decode JPEG and MPO pictures.
+note nn::jpeg::JpegEncoder Writes a baseline JPEG picture; for a thumbnail that is all it takes. A thumbnail's blocks are first shrunk from the full picture into mShrunkMcu, as RGB565, and then read from there.
+note nn::jpeg::ExifJpegEncoder Writes a picture with its Exif data and, in an MPO file, the MPF data. It lies in the work buffer that the caller gives, with the index entries and image IDs behind it. mDsiSignature is the place in the output where the signature of a DSi picture belongs.
+note nn::jpeg::ThumbnailWork The part of the output buffer where the thumbnail is made before anything else is written.
+note nn::jpeg::JpegMpoEncoder What the program uses to encode JPEG and MPO pictures.
+note nn::jpeg::MpfSegmentPlace Where a file's MPF segment lies, and how much follows it.
+note nn::ubl::ListEntry A blocked user, or an empty place if mKind is 7.
+note nn::ubl::GlobalList The head of the block list that comes from Nintendo. Its two groups of entries follow in the file and are read into buffers of their own.
+note nn::jpeg::GpsTagSource Where a GPS tag's value comes from: the flag and the data at these offsets in GpsInfo.
+note 001FB574 Mounts the shared extra data with the block lists and reads both lists; makes an empty local list if there is none.
+note 001FB9CC Writes the console's own list of blocked users back to its file.
+note 001FFC7C The size of everything in front of the thumbnail, which depends on the tags that are set.
+note 002365A0 Finds out how much space each list of tags and the data behind it take, and returns the sum.
+note 001FF76C Fills in the picture's entry in the index of the MPO file, which was only reserved until now.
+note 001FC0F0 The buffer holds an index entry and an ID for each picture behind the encoder.
+note 001FBD4C Decodes to a half, a quarter, an eighth or a sixteenth of the size.
+note 001FBC8C Returns the size of the decoded picture in bytes, or 0 if it failed.
+note nn::srv::NotificationHandlerLink Where a handler hangs in the ring of all handlers.
+note nn::jpeg::HuffmanCodes The code of every value for encoding, with how many bits it has.
+note sead::NarcArchiveResFactory Makes the archives (NARC files) that the resource manager loads.
+note 001FC060 Encodes a single picture and returns the size of the file, or 0 if it failed.
+note 001FC2D4 Starts a file of several pictures with its first one. The others follow with addMpoPicture.
+note 001FC4B0 The Exif data comes first, then the MPF data, then the image itself.
+note 001FF41C With an MPO picture that is only a large preview, all tags are left out that it doesn't need.
+note 001FFA8C Which value of GpsInfo belongs to which tag is in a table.
+note 001FBFB0 Writes the current time the way Exif wants it, with colons in the date, too.
+note 001FDCE0 Keeps the known tags of all lists. For a thumbnail it moves on to the JPEG picture inside the Exif data.
+note 001FE5D8 The first picture of a file has an index of all pictures; the others only have attributes of their own.
+field nn::jpeg::Rational 0 s32 mNumerator
+field nn::jpeg::Rational 4 s32 mDenominator
+field nn::jpeg::DecodedTag 0 u32 mSize
+field nn::jpeg::DecodedTag 4 const u8* mData
+field nn::jpeg::DecodedTag 8 ExifTagId mTag
+field nn::jpeg::DecodedTag A ExifType mType
+field nn::jpeg::DecodedTag B bool mIsFound
+field nn::jpeg::EncodedTag 0 u32 mSize
+field nn::jpeg::EncodedTag 4 const void* mData
+field nn::jpeg::EncodedTag 8 ExifTagId mTag
+field nn::jpeg::EncodedTag A ExifType mType
+field nn::jpeg::EncodedTag B bool mIsDataSeparate
+field nn::jpeg::IfdEntry 0 u16 mTag
+field nn::jpeg::IfdEntry 2 u16 mType
+field nn::jpeg::IfdEntry 4 u32 mCount
+field nn::jpeg::IfdEntry 8 u32 mValue
+field nn::jpeg::KnownTag 0 u8 mIndex
+field nn::jpeg::KnownTag 1 ExifType mType
+field nn::jpeg::KnownTag 2 ExifTagId mTag
+field nn::jpeg::IfdInfo 0 u16 mTagNum
+field nn::jpeg::IfdInfo 4 s32 mOffset
+field nn::jpeg::IfdInfo 8 s32 mSize
+field nn::jpeg::IfdInfo C s32 mNextOffset
+field nn::jpeg::TagData 0 const void* mData
+field nn::jpeg::TagData 4 s32 mSize
+field nn::jpeg::DecodeParam 0 s32 mStride
+field nn::jpeg::DecodeParam 4 u32 mFlags
+field nn::jpeg::MpIndex 0 const u8* mFile
+field nn::jpeg::MpIndex 4 u32 mFileSize
+field nn::jpeg::MpIndex 8 u32 mMpEntriesSize
+field nn::jpeg::MpIndex C u32 mImageUidsSize
+field nn::jpeg::MpIndex 10 s32 mMpEntriesOffset
+field nn::jpeg::MpIndex 14 s32 mImageUidsOffset
+field nn::jpeg::MpIndex 18 s32 mIfdOffset
+field nn::jpeg::MpIndex 1C s32 mTiffHeaderOffset
+field nn::jpeg::MpIndex 20 bool mIsLittleEndian
+field nn::jpeg::MpIndex 21 bool mHasVersion
+field nn::jpeg::MpIndex 22 bool mHasImageNum
+field nn::jpeg::MpIndex 23 bool mHasTotalFrameNum
+field nn::jpeg::MpIndex 24 char mVersion[4]
+field nn::jpeg::MpIndex 28 s32 mImageNum
+field nn::jpeg::MpIndex 2C s32 mTotalFrameNum
+field nn::jpeg::MpAttributes 0 bool mHasVersion
+field nn::jpeg::MpAttributes 1 bool mHasIndividualImageNum
+field nn::jpeg::MpAttributes 2 bool mHasPanOrientation
+field nn::jpeg::MpAttributes 3 bool mHasPanOverlapH
+field nn::jpeg::MpAttributes 4 bool mHasPanOverlapV
+field nn::jpeg::MpAttributes 5 bool mHasBaseViewpointNum
+field nn::jpeg::MpAttributes 6 bool mHasConvergenceAngle
+field nn::jpeg::MpAttributes 7 bool mHasBaselineLength
+field nn::jpeg::MpAttributes 8 bool mHasVerticalDivergence
+field nn::jpeg::MpAttributes 9 bool mHasAxisDistanceX
+field nn::jpeg::MpAttributes A bool mHasAxisDistanceY
+field nn::jpeg::MpAttributes B bool mHasAxisDistanceZ
+field nn::jpeg::MpAttributes C bool mHasYawAngle
+field nn::jpeg::MpAttributes D bool mHasPitchAngle
+field nn::jpeg::MpAttributes E bool mHasRollAngle
+field nn::jpeg::MpAttributes 10 char mVersion[4]
+field nn::jpeg::MpAttributes 14 s32 mIndividualImageNum
+field nn::jpeg::MpAttributes 18 s32 mPanOrientation
+field nn::jpeg::MpAttributes 1C nn::jpeg::Rational mPanOverlapH
+field nn::jpeg::MpAttributes 24 nn::jpeg::Rational mPanOverlapV
+field nn::jpeg::MpAttributes 2C s32 mBaseViewpointNum
+field nn::jpeg::MpAttributes 30 nn::jpeg::Rational mConvergenceAngle
+field nn::jpeg::MpAttributes 38 nn::jpeg::Rational mBaselineLength
+field nn::jpeg::MpAttributes 40 nn::jpeg::Rational mVerticalDivergence
+field nn::jpeg::MpAttributes 48 nn::jpeg::Rational mAxisDistanceX
+field nn::jpeg::MpAttributes 50 nn::jpeg::Rational mAxisDistanceY
+field nn::jpeg::MpAttributes 58 nn::jpeg::Rational mAxisDistanceZ
+field nn::jpeg::MpAttributes 60 nn::jpeg::Rational mYawAngle
+field nn::jpeg::MpAttributes 68 nn::jpeg::Rational mPitchAngle
+field nn::jpeg::MpAttributes 70 nn::jpeg::Rational mRollAngle
+field nn::jpeg::GpsInfo 0 bool mHasVersion
+field nn::jpeg::GpsInfo 1 bool mHasLatitude
+field nn::jpeg::GpsInfo 2 bool mHasLongitude
+field nn::jpeg::GpsInfo 3 bool mHasAltitudeRef
+field nn::jpeg::GpsInfo 4 bool mHasAltitude
+field nn::jpeg::GpsInfo 5 bool mHasTimeStamp
+field nn::jpeg::GpsInfo 6 bool mHasDop
+field nn::jpeg::GpsInfo 7 bool mHasSpeed
+field nn::jpeg::GpsInfo 8 bool mHasTrack
+field nn::jpeg::GpsInfo 9 bool mHasImageDirection
+field nn::jpeg::GpsInfo A bool mHasDestLatitude
+field nn::jpeg::GpsInfo B bool mHasDestLongitude
+field nn::jpeg::GpsInfo C bool mHasDestBearing
+field nn::jpeg::GpsInfo D bool mHasDestDistance
+field nn::jpeg::GpsInfo E bool mHasDifferential
+field nn::jpeg::GpsInfo F u8 mAltitudeRef
+field nn::jpeg::GpsInfo 10 u8 mVersion[4]
+field nn::jpeg::GpsInfo 14 char mLatitudeRef[2]
+field nn::jpeg::GpsInfo 16 char mLongitudeRef[2]
+field nn::jpeg::GpsInfo 18 char mStatus[2]
+field nn::jpeg::GpsInfo 1A char mMeasureMode[2]
+field nn::jpeg::GpsInfo 1C char mSpeedRef[2]
+field nn::jpeg::GpsInfo 1E char mTrackRef[2]
+field nn::jpeg::GpsInfo 20 char mImageDirectionRef[2]
+field nn::jpeg::GpsInfo 22 char mDestLatitudeRef[2]
+field nn::jpeg::GpsInfo 24 char mDestLongitudeRef[2]
+field nn::jpeg::GpsInfo 26 char mDestBearingRef[2]
+field nn::jpeg::GpsInfo 28 char mDestDistanceRef[2]
+field nn::jpeg::GpsInfo 2A u16 mDifferential
+field nn::jpeg::GpsInfo 2C nn::jpeg::Rational mLatitude[3]
+field nn::jpeg::GpsInfo 44 nn::jpeg::Rational mLongitude[3]
+field nn::jpeg::GpsInfo 5C nn::jpeg::Rational mAltitude
+field nn::jpeg::GpsInfo 64 nn::jpeg::Rational mTimeStamp[3]
+field nn::jpeg::GpsInfo 7C const char* mSatellites
+field nn::jpeg::GpsInfo 80 nn::jpeg::Rational mDop
+field nn::jpeg::GpsInfo 88 nn::jpeg::Rational mSpeed
+field nn::jpeg::GpsInfo 90 nn::jpeg::Rational mTrack
+field nn::jpeg::GpsInfo 98 nn::jpeg::Rational mImageDirection
+field nn::jpeg::GpsInfo A0 const char* mMapDatum
+field nn::jpeg::GpsInfo A4 nn::jpeg::Rational mDestLatitude[3]
+field nn::jpeg::GpsInfo BC nn::jpeg::Rational mDestLongitude[3]
+field nn::jpeg::GpsInfo D4 nn::jpeg::Rational mDestBearing
+field nn::jpeg::GpsInfo DC nn::jpeg::Rational mDestDistance
+field nn::jpeg::GpsInfo E4 const void* mProcessingMethod
+field nn::jpeg::GpsInfo E8 u32 mProcessingMethodSize
+field nn::jpeg::GpsInfo EC const void* mAreaInformation
+field nn::jpeg::GpsInfo F0 u32 mAreaInformationSize
+field nn::jpeg::GpsInfo F4 char mDateStamp[11]
+field nn::jpeg::EncodeParam 0 u16 mDependentImage1
+field nn::jpeg::EncodeParam 2 u16 mDependentImage2
+field nn::jpeg::EncodeParam 4 u16 mOrientation
+field nn::jpeg::EncodeParam 6 bool mHasOrientation
+field nn::jpeg::EncodeParam 8 s32 mThumbnailWidth
+field nn::jpeg::EncodeParam C s32 mThumbnailHeight
+field nn::jpeg::EncodeParam 10 s32 mStride
+field nn::jpeg::EncodeParam 14 u32 mFlags
+field nn::jpeg::EncodeParam 18 nn::jpeg::TagData mUserData[4]
+field nn::jpeg::EncodeParam 38 const void* mDsiData
+field nn::jpeg::EncodeParam 3C const char* mSoftware
+field nn::jpeg::EncodeParam 40 nn::jpeg::GpsInfo* mGpsInfo
+field nn::jpeg::EncodeParam 44 char mDateTime[20]
+field nn::jpeg::EncodeParam 58 char mImageUid[33]
+field nn::jpeg::EncodeParam 79 bool mHasImageUid
+field nn::jpeg::EncodeParam 7A bool mHasDateTime
+field nn::jpeg::EncodeParam 7B JpegSampling mThumbnailSampling
+field nn::jpeg::EncodeParam 7C bool mIsDependentParent
+field nn::jpeg::EncodeParam 7D bool mIsDependentChild
+field nn::jpeg::EncodeParam 7E bool mHasRepresentativeFlag
+field nn::jpeg::EncodeParam 7F bool mIsRepresentative
+field nn::jpeg::EncodeParam 81 bool mHasIndividualImageNum
+field nn::jpeg::EncodeParam 82 bool mHasPanOrientation
+field nn::jpeg::EncodeParam 83 bool mHasPanOverlapH
+field nn::jpeg::EncodeParam 84 bool mHasPanOverlapV
+field nn::jpeg::EncodeParam 85 bool mHasBaseViewpointNum
+field nn::jpeg::EncodeParam 86 bool mHasConvergenceAngle
+field nn::jpeg::EncodeParam 87 bool mHasBaselineLength
+field nn::jpeg::EncodeParam 88 bool mHasVerticalDivergence
+field nn::jpeg::EncodeParam 89 bool mHasAxisDistanceX
+field nn::jpeg::EncodeParam 8A bool mHasAxisDistanceY
+field nn::jpeg::EncodeParam 8B bool mHasAxisDistanceZ
+field nn::jpeg::EncodeParam 8C bool mHasYawAngle
+field nn::jpeg::EncodeParam 8D bool mHasPitchAngle
+field nn::jpeg::EncodeParam 8E bool mHasRollAngle
+field nn::jpeg::EncodeParam 94 s32 mIndividualImageNum
+field nn::jpeg::EncodeParam 98 s32 mPanOrientation
+field nn::jpeg::EncodeParam 9C nn::jpeg::Rational mPanOverlapH
+field nn::jpeg::EncodeParam A4 nn::jpeg::Rational mPanOverlapV
+field nn::jpeg::EncodeParam AC s32 mBaseViewpointNum
+field nn::jpeg::EncodeParam B0 nn::jpeg::Rational mConvergenceAngle
+field nn::jpeg::EncodeParam B8 nn::jpeg::Rational mBaselineLength
+field nn::jpeg::EncodeParam C0 nn::jpeg::Rational mVerticalDivergence
+field nn::jpeg::EncodeParam C8 nn::jpeg::Rational mAxisDistanceX
+field nn::jpeg::EncodeParam D0 nn::jpeg::Rational mAxisDistanceY
+field nn::jpeg::EncodeParam D8 nn::jpeg::Rational mAxisDistanceZ
+field nn::jpeg::EncodeParam E0 nn::jpeg::Rational mYawAngle
+field nn::jpeg::EncodeParam E8 nn::jpeg::Rational mPitchAngle
+field nn::jpeg::EncodeParam F0 nn::jpeg::Rational mRollAngle
+field nn::jpeg::EncoderComponent 0 s16 mCoefs[64]
+field nn::jpeg::EncoderComponent 80 s32 mLastDc
+field nn::jpeg::EncoderComponent 84 const nn::jpeg::HuffmanCodes* mDcTable
+field nn::jpeg::EncoderComponent 88 const nn::jpeg::HuffmanCodes* mAcTable
+field nn::jpeg::JpegDecoder 0 const u8* mData
+field nn::jpeg::JpegDecoder 4 u32 mDataSize
+field nn::jpeg::JpegDecoder 8 u32 mOutputSize
+field nn::jpeg::JpegDecoder C s32 mRestartCounter
+field nn::jpeg::JpegDecoder 10 s32 mRestartInterval
+field nn::jpeg::JpegDecoder 14 u8* mOutput
+field nn::jpeg::JpegDecoder 18 u16 mWidth
+field nn::jpeg::JpegDecoder 1A u16 mHeight
+field nn::jpeg::JpegDecoder 1C u16 mMaxWidth
+field nn::jpeg::JpegDecoder 1E u16 mMaxHeight
+field nn::jpeg::JpegDecoder 20 u16 mRequiredWidth
+field nn::jpeg::JpegDecoder 22 u16 mRequiredHeight
+field nn::jpeg::JpegDecoder 24 s16 mLastDcs[3]
+field nn::jpeg::JpegDecoder 2A s8 mFreeBits
+field nn::jpeg::JpegDecoder 2B u8 mLastByte
+field nn::jpeg::JpegDecoder 2C u8 mSamplingH
+field nn::jpeg::JpegDecoder 2D u8 mSamplingV
+field nn::jpeg::JpegDecoder 2E u8 mMcuWidth
+field nn::jpeg::JpegDecoder 2F u8 mMcuHeight
+field nn::jpeg::JpegDecoder 30 u8 mLumaBlockNum
+field nn::jpeg::JpegDecoder 32 bool mHasMpIndex
+field nn::jpeg::JpegDecoder 33 bool mHasMpAttributes
+field nn::jpeg::JpegDecoder 34 const u8* mMpfSegment
+field nn::jpeg::JpegDecoder 38 s32 mStride
+field nn::jpeg::JpegDecoder 3C s32 mOutputHeight
+field nn::jpeg::JpegDecoder 40 void* mWriteMcu
+field nn::jpeg::JpegDecoder 44 JpegError mError
+field nn::jpeg::JpegDecoder 45 u8 mMcuError
+field nn::jpeg::JpegDecoder 48 JpegPixelFormat mPixelFormat
+field nn::jpeg::JpegDecoder 49 bool mIsExifLittleEndian
+field nn::jpeg::JpegDecoder 4A bool mHasExif
+field nn::jpeg::JpegDecoder 4B bool mIsHeaderOnly
+field nn::jpeg::JpegDecoder 4C bool mIsThumbnail
+field nn::jpeg::JpegDecoder 4D u8 mShrinkShift
+field nn::jpeg::JpegDecoder 50 u32 mLeftBits
+field nn::jpeg::JpegDecoder 54 u32 mPosition
+field nn::jpeg::JpegDecoder 58 const u8* mDataLast
+field nn::jpeg::JpegDecoder 5C u32 mFoundParts
+field nn::jpeg::JpegDecoder 60 u32 mRequiredParts
+field nn::jpeg::JpegDecoder 64 u32 mFlags
+field nn::jpeg::JpegDecoder 68 const u8* mTiffHeader
+field nn::jpeg::JpegDecoder 6C const u8* mBitPosition
+field nn::jpeg::JpegDecoder 70 u32 mBits
+field nn::jpeg::JpegDecoder 74 s32 mRowSizes[3]
+field nn::jpeg::JpegDecoder 80 s16 mQuantTables[3][64]
+field nn::jpeg::JpegDecoder 200 s16 mCoefs[64]
+field nn::jpeg::JpegDecoder 380 u8 mCb[64]
+field nn::jpeg::JpegDecoder 3C0 u8 mCr[64]
+field nn::jpeg::JpegDecoder 400 u8 mLuma[4][64]
+field nn::jpeg::JpegDecoder 500 u8 mHuffmanTables[0x1800]
+field nn::jpeg::JpegDecoder 1D00 u16 mHuffmanCodes[0x101]
+field nn::jpeg::JpegDecoder 1F02 s8 mHuffmanSizes[0x101]
+field nn::jpeg::JpegDecoder 2004 nn::jpeg::DecodedTag mExifTags[48]
+field nn::jpeg::JpegDecoder 2244 nn::jpeg::DecodedTag mMpfTags[15]
+field nn::jpeg::JpegDecoder 22F8 u8 mMpInfo[0x78]
+field nn::jpeg::JpegMpoDecoder 0 nn::jpeg::JpegDecoder* mDecoder
+field nn::jpeg::JpegMpoDecoder 4 bool mIsInitialized
+field nn::jpeg::JpegMpoDecoder 8 nn::jpeg::DecodeParam mParam
+field nn::jpeg::JpegEncoder 0 s16 mLumaBlocks[4][64]
+field nn::jpeg::JpegEncoder 200 s16 mCbBlock[64]
+field nn::jpeg::JpegEncoder 280 s16 mCrBlock[64]
+field nn::jpeg::JpegEncoder 300 void* mReadMcu
+field nn::jpeg::JpegEncoder 304 u8 mLumaBlockNum
+field nn::jpeg::JpegEncoder 305 u8 mMcuNumX
+field nn::jpeg::JpegEncoder 306 u8 mMcuNumY
+field nn::jpeg::JpegEncoder 307 bool mIsHuffmanTableOmitted
+field nn::jpeg::JpegEncoder 308 const u8* mPicture
+field nn::jpeg::JpegEncoder 30C u16 mWidth
+field nn::jpeg::JpegEncoder 30E u16 mHeight
+field nn::jpeg::JpegEncoder 310 u8* mOutput
+field nn::jpeg::JpegEncoder 314 u32 mSize
+field nn::jpeg::JpegEncoder 318 u32 mOutputSize
+field nn::jpeg::JpegEncoder 31C s32 mLastBits
+field nn::jpeg::JpegEncoder 320 u8 mFreeBits
+field nn::jpeg::JpegEncoder 321 u8 mQuality
+field nn::jpeg::JpegEncoder 322 u8 mSamplingH
+field nn::jpeg::JpegEncoder 323 u8 mSamplingV
+field nn::jpeg::JpegEncoder 324 JpegError mError
+field nn::jpeg::JpegEncoder 325 JpegSampling mSampling
+field nn::jpeg::JpegEncoder 326 JpegPixelFormat mPixelFormat
+field nn::jpeg::JpegEncoder 328 s32 mStride
+field nn::jpeg::JpegEncoder 32C void* mReadShrunkMcu
+field nn::jpeg::JpegEncoder 330 u16* mShrunkMcu
+field nn::jpeg::JpegEncoder 334 const u8* mFullPicture
+field nn::jpeg::JpegEncoder 338 u16 mFullWidth
+field nn::jpeg::JpegEncoder 33A u16 mFullHeight
+field nn::jpeg::JpegEncoder 33C s32 mFullStride
+field nn::jpeg::JpegEncoder 34C s32 mBitCount
+field nn::jpeg::JpegEncoder 350 u32 mBits
+field nn::jpeg::JpegEncoder 354 u8* mBitPosition
+field nn::jpeg::JpegEncoder 358 u8* mOutputLast
+field nn::jpeg::JpegEncoder 35C s32 mRowSkips[3][2]
+field nn::jpeg::JpegEncoder 374 s32 mRowSize24Bit
+field nn::jpeg::JpegEncoder 378 nn::jpeg::EncoderComponent mLuma
+field nn::jpeg::JpegEncoder 404 nn::jpeg::EncoderComponent mCb
+field nn::jpeg::JpegEncoder 490 nn::jpeg::EncoderComponent mCr
+field nn::jpeg::JpegEncoder 51C u8 mLumaQuantTable[64]
+field nn::jpeg::JpegEncoder 55C u8 mChromaQuantTable[64]
+field nn::jpeg::JpegEncoder 59C u16 mLumaScales[64]
+field nn::jpeg::JpegEncoder 61C u16 mChromaScales[64]
+field nn::jpeg::ExifJpegEncoder 69C bool mIsMpo
+field nn::jpeg::ExifJpegEncoder 69D bool mHasThumbnail
+field nn::jpeg::ExifJpegEncoder 69E bool mIsExifLittleEndian
+field nn::jpeg::ExifJpegEncoder 69F bool mIsMpfLittleEndian
+field nn::jpeg::ExifJpegEncoder 6A0 s32 mThumbnailPosition
+field nn::jpeg::ExifJpegEncoder 6A4 s32 mExifIfdOffset
+field nn::jpeg::ExifJpegEncoder 6A8 s32 mInteroperabilityIfdOffset
+field nn::jpeg::ExifJpegEncoder 6AC s32 mGpsIfdOffset
+field nn::jpeg::ExifJpegEncoder 6B0 s32 mExifWidth
+field nn::jpeg::ExifJpegEncoder 6B4 s32 mExifHeight
+field nn::jpeg::ExifJpegEncoder 6B8 s32 mThumbnailOffset
+field nn::jpeg::ExifJpegEncoder 6BC s32 mThumbnailSize
+field nn::jpeg::ExifJpegEncoder 6C0 u8* mDsiSignature
+field nn::jpeg::ExifJpegEncoder 6C4 nn::jpeg::IfdInfo mExifIfds[6]
+field nn::jpeg::ExifJpegEncoder 724 nn::jpeg::EncodedTag mExifTags[69]
+field nn::jpeg::ExifJpegEncoder A60 u8* mMpEntries
+field nn::jpeg::ExifJpegEncoder A64 char* mImageUids
+field nn::jpeg::ExifJpegEncoder A68 s32 mMaxPictureNum
+field nn::jpeg::ExifJpegEncoder A6C JpegMpType mMpType
+field nn::jpeg::ExifJpegEncoder A70 JpegMpType mFirstMpType
+field nn::jpeg::ExifJpegEncoder A74 u32 mPictureNum
+field nn::jpeg::ExifJpegEncoder A78 u32 mWrittenPictureNum
+field nn::jpeg::ExifJpegEncoder A7C u8* mMpIndexSegment
+field nn::jpeg::ExifJpegEncoder A80 s32 mMpIndexSize
+field nn::jpeg::ExifJpegEncoder A88 u16 mDependentImage1
+field nn::jpeg::ExifJpegEncoder A8A u16 mDependentImage2
+field nn::jpeg::ExifJpegEncoder A8C bool mIsDependentParent
+field nn::jpeg::ExifJpegEncoder A8D bool mIsDependentChild
+field nn::jpeg::ExifJpegEncoder A8E bool mIsRepresentative
+field nn::jpeg::ExifJpegEncoder A8F bool mHasRepresentative
+field nn::jpeg::ExifJpegEncoder A90 bool mHasImageUids
+field nn::jpeg::ExifJpegEncoder A91 bool mHasTotalFrameNum
+field nn::jpeg::ExifJpegEncoder A92 bool mIsBaselinePrimary
+field nn::jpeg::ExifJpegEncoder A93 bool mHasLargeThumbnailSize
+field nn::jpeg::ExifJpegEncoder A94 s32 mNumberOfImages
+field nn::jpeg::ExifJpegEncoder A98 s32 mTotalFrameNum
+field nn::jpeg::ExifJpegEncoder A9C s32 mIndividualImageNum
+field nn::jpeg::ExifJpegEncoder AA0 s32 mBaseViewpointNum
+field nn::jpeg::ExifJpegEncoder AA4 nn::jpeg::IfdInfo mMpIndexIfds[2]
+field nn::jpeg::ExifJpegEncoder AC4 nn::jpeg::IfdInfo mMpAttributeIfd
+field nn::jpeg::ExifJpegEncoder AD4 nn::jpeg::EncodedTag mMpfTags[20]
+field nn::jpeg::ExifJpegEncoder BC4 u8* mPictureStart
+field nn::jpeg::ExifJpegEncoder BC8 s32 mExifEnd
+field nn::jpeg::ExifJpegEncoder BCC u8* mImageStart
+field nn::jpeg::ExifJpegEncoder BD0 s32 mImageSize
+field nn::jpeg::ThumbnailWork 0 u16 mMcu[256]
+field nn::jpeg::ThumbnailWork 200 nn::jpeg::JpegEncoder mEncoder
+field nn::jpeg::JpegMpoEncoder 0 nn::jpeg::ExifJpegEncoder* mEncoder
+field nn::jpeg::JpegMpoEncoder 4 bool mIsInitialized
+field nn::jpeg::JpegMpoEncoder 8 nn::jpeg::EncodeParam mParam
+field nn::jpeg::MpfSegmentPlace 0 const u8* mFile
+field nn::jpeg::MpfSegmentPlace 4 s32 mOffset
+field nn::jpeg::MpfSegmentPlace 8 const u8* mEnd
+field nn::jpeg::MpfSegmentPlace C u32 mRestSize
+field nn::ubl::ListEntry 0 s32 mIdLow
+field nn::ubl::ListEntry 4 s32 mIdHigh
+field nn::ubl::ListEntry 8 s32 mKind
+field nn::ubl::GlobalList 0 u32 mMagic
+field nn::ubl::GlobalList 4 u32 mFirstNum
+field nn::ubl::GlobalList 8 u32 mSecondNum
+field nn::ubl::GlobalList C u8 mRest[0x74]
+field nn::jpeg::GpsTagSource 0 u16 mTag
+field nn::jpeg::GpsTagSource 2 u8 mIndex
+field nn::jpeg::GpsTagSource 3 ExifType mType
+field nn::jpeg::GpsTagSource 4 u8 mCount
+field nn::jpeg::GpsTagSource 5 u8 mFlagOffset
+field nn::jpeg::GpsTagSource 6 u8 mDataOffset
+field nn::srv::NotificationHandlerLink 0 nn::srv::NotificationHandlerLink* mPrev
+field nn::srv::NotificationHandlerLink 4 nn::srv::NotificationHandlerLink* mNext
+field nn::srv::NotificationHandlerList 0 nn::srv::NotificationHandlerLink* mFirst
+field nn::srv::NotificationHandler 4 nn::srv::NotificationHandlerLink mLink
+field nn::jpeg::HuffmanCodes 0 u8 mSizes[0x101]
+field nn::jpeg::HuffmanCodes 104 u32 mCodes[0x101]
+field nn::jpeg::JpegEncoder 340 nn::jpeg::EncoderComponent* mComponent
+field nn::jpeg::JpegEncoder 344 const u8* mAcSizes
+field nn::jpeg::JpegEncoder 348 const u32* mAcCodes
+slot sead::NarcArchiveResFactory 14 sead::DirectResource* newResource(sead::Heap* heap, s32 alignment)
+func 00236AE4 void nn::jpeg::JpegEncoder::readYuyvMcu444(s32 mcuX, s32 mcuY)
+func 00236BD0 void nn::jpeg::JpegEncoder::readYuyvMcu420(s32 mcuX, s32 mcuY)
+func 00236DB0 void nn::jpeg::JpegEncoder::readYuyvMcu422(s32 mcuX, s32 mcuY)
+func 00236E84 void nn::jpeg::JpegEncoder::readRgb565Mcu444(s32 mcuX, s32 mcuY)
+func 00236F98 void nn::jpeg::JpegEncoder::readRgb565Mcu420(s32 mcuX, s32 mcuY)
+func 00237124 void nn::jpeg::JpegEncoder::readRgb565Mcu422(s32 mcuX, s32 mcuY)
+func 00237228 void nn::jpeg::JpegEncoder::readRgb565BlockMcu444(s32 mcuX, s32 mcuY)
+func 00237358 void nn::jpeg::JpegEncoder::readRgb565BlockMcu420(s32 mcuX, s32 mcuY)
+func 00237540 void nn::jpeg::JpegEncoder::readRgb565BlockMcu422(s32 mcuX, s32 mcuY)
+func 00237678 void nn::jpeg::JpegEncoder::readRgb888Mcu444(s32 mcuX, s32 mcuY)
+func 00237798 void nn::jpeg::JpegEncoder::readRgb888Mcu420(s32 mcuX, s32 mcuY)
+func 00237934 void nn::jpeg::JpegEncoder::readRgb888Mcu422(s32 mcuX, s32 mcuY)
+func 00237A44 void nn::jpeg::JpegEncoder::readBgr888BlockMcu444(s32 mcuX, s32 mcuY)
+func 00237B78 void nn::jpeg::JpegEncoder::readBgr888BlockMcu420(s32 mcuX, s32 mcuY)
+func 00237D70 void nn::jpeg::JpegEncoder::readBgr888BlockMcu422(s32 mcuX, s32 mcuY)
+func 00237EB4 void nn::jpeg::JpegEncoder::readRgba8888Mcu444(s32 mcuX, s32 mcuY)
+func 00237FC8 void nn::jpeg::JpegEncoder::readRgba8888Mcu420(s32 mcuX, s32 mcuY)
+func 00238158 void nn::jpeg::JpegEncoder::readRgba8888Mcu422(s32 mcuX, s32 mcuY)
+func 0023825C void nn::jpeg::JpegEncoder::readAbgr8888BlockMcu444(s32 mcuX, s32 mcuY)
+func 00238388 void nn::jpeg::JpegEncoder::readAbgr8888BlockMcu420(s32 mcuX, s32 mcuY)
+func 00238574 void nn::jpeg::JpegEncoder::readAbgr8888BlockMcu422(s32 mcuX, s32 mcuY)
+func 002386AC void nn::jpeg::JpegEncoder::readBgr888Mcu444(s32 mcuX, s32 mcuY)
+func 002387CC void nn::jpeg::JpegEncoder::readBgr888Mcu420(s32 mcuX, s32 mcuY)
+func 00238968 void nn::jpeg::JpegEncoder::readBgr888Mcu422(s32 mcuX, s32 mcuY)
+func 00238A78 void nn::jpeg::JpegEncoder::readAbgr8888Mcu444(s32 mcuX, s32 mcuY)
+func 00238B8C void nn::jpeg::JpegEncoder::readAbgr8888Mcu420(s32 mcuX, s32 mcuY)
+func 00238D1C void nn::jpeg::JpegEncoder::readAbgr8888Mcu422(s32 mcuX, s32 mcuY)
+func 001FD0BC void nn::jpeg::JpegEncoder::readShrunkYuyv(s32 mcuX, s32 mcuY)
+func 001FD554 void nn::jpeg::JpegEncoder::readShrunkRgb565(s32 mcuX, s32 mcuY)
+func 001FDB08 void nn::jpeg::JpegEncoder::readShrunkRgb565Block(s32 mcuX, s32 mcuY)
+func 001FCBA4 void nn::jpeg::JpegEncoder::readShrunkRgb888(s32 mcuX, s32 mcuY)
+func 001FD6D8 void nn::jpeg::JpegEncoder::readShrunkBgr888Block(s32 mcuX, s32 mcuY)
+func 001FCF10 void nn::jpeg::JpegEncoder::readShrunkRgba8888(s32 mcuX, s32 mcuY)
+func 001FD8F4 void nn::jpeg::JpegEncoder::readShrunkAbgr8888Block(s32 mcuX, s32 mcuY)
+func 001FC9E8 void nn::jpeg::JpegEncoder::readShrunkBgr888(s32 mcuX, s32 mcuY)
+func 001FCD5C void nn::jpeg::JpegEncoder::readShrunkAbgr8888(s32 mcuX, s32 mcuY)
+func 00233FA4 void nn::jpeg::JpegDecoder::writeYuyvMcu444(s32 x, s32 y)
+func 00234000 void nn::jpeg::JpegDecoder::writeYuyvMcu422(s32 x, s32 y)
+func 00234070 void nn::jpeg::JpegDecoder::writeYuyvMcu440(s32 x, s32 y)
+func 002340E4 void nn::jpeg::JpegDecoder::writeYuyvMcu420(s32 x, s32 y)
+func 0023416C void nn::jpeg::JpegDecoder::writeRgb565Mcu444(s32 x, s32 y)
+func 0023424C void nn::jpeg::JpegDecoder::writeRgb565Mcu422(s32 x, s32 y)
+func 00234324 void nn::jpeg::JpegDecoder::writeRgb565Mcu440(s32 x, s32 y)
+func 002343F8 void nn::jpeg::JpegDecoder::writeRgb565Mcu420(s32 x, s32 y)
+func 0023450C void nn::jpeg::JpegDecoder::writeRgb565BlockMcu444(s32 x, s32 y)
+func 00234604 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu422(s32 x, s32 y)
+func 00234718 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu440(s32 x, s32 y)
+func 0023481C void nn::jpeg::JpegDecoder::writeRgb565BlockMcu420(s32 x, s32 y)
+func 0023495C void nn::jpeg::JpegDecoder::writeRgb888Mcu444(s32 x, s32 y)
+func 00234A38 void nn::jpeg::JpegDecoder::writeRgb888Mcu422(s32 x, s32 y)
+func 00234B08 void nn::jpeg::JpegDecoder::writeRgb888Mcu440(s32 x, s32 y)
+func 00234BE0 void nn::jpeg::JpegDecoder::writeRgb888Mcu420(s32 x, s32 y)
+func 00234CF0 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu444(s32 x, s32 y)
+func 00234DE4 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu422(s32 x, s32 y)
+func 00234F34 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu440(s32 x, s32 y)
+func 0023503C void nn::jpeg::JpegDecoder::writeBgr888BlockMcu420(s32 x, s32 y)
+func 00235198 void nn::jpeg::JpegDecoder::writeRgba8888Mcu444(s32 x, s32 y)
+func 00235270 void nn::jpeg::JpegDecoder::writeRgba8888Mcu422(s32 x, s32 y)
+func 00235338 void nn::jpeg::JpegDecoder::writeRgba8888Mcu440(s32 x, s32 y)
+func 002353FC void nn::jpeg::JpegDecoder::writeRgba8888Mcu420(s32 x, s32 y)
+func 0023550C void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu444(s32 x, s32 y)
+func 00235608 void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu422(s32 x, s32 y)
+func 00235718 void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu440(s32 x, s32 y)
+func 0023580C void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu420(s32 x, s32 y)
+func 00235948 void nn::jpeg::JpegDecoder::writeBgr888Mcu444(s32 x, s32 y)
+func 00235A24 void nn::jpeg::JpegDecoder::writeBgr888Mcu422(s32 x, s32 y)
+func 00235AF4 void nn::jpeg::JpegDecoder::writeBgr888Mcu440(s32 x, s32 y)
+func 00235BCC void nn::jpeg::JpegDecoder::writeBgr888Mcu420(s32 x, s32 y)
+func 00235CDC void nn::jpeg::JpegDecoder::writeAbgr8888Mcu444(s32 x, s32 y)
+func 00235DBC void nn::jpeg::JpegDecoder::writeAbgr8888Mcu422(s32 x, s32 y)
+func 00235E84 void nn::jpeg::JpegDecoder::writeAbgr8888Mcu440(s32 x, s32 y)
+func 00235F48 void nn::jpeg::JpegDecoder::writeAbgr8888Mcu420(s32 x, s32 y)
+func 00201510 void nn::jpeg::JpegDecoder::writeYuyvMcu444Clipped(s32 x, s32 y)
+func 00201B98 void nn::jpeg::JpegDecoder::writeYuyvMcu422Clipped(s32 x, s32 y)
+func 00201840 void nn::jpeg::JpegDecoder::writeYuyvMcu440Clipped(s32 x, s32 y)
+func 00201F98 void nn::jpeg::JpegDecoder::writeYuyvMcu420Clipped(s32 x, s32 y)
+func 002031F8 void nn::jpeg::JpegDecoder::writeRgb565Mcu444Clipped(s32 x, s32 y)
+func 00203448 void nn::jpeg::JpegDecoder::writeRgb565Mcu422Clipped(s32 x, s32 y)
+func 002032F4 void nn::jpeg::JpegDecoder::writeRgb565Mcu440Clipped(s32 x, s32 y)
+func 00203580 void nn::jpeg::JpegDecoder::writeRgb565Mcu420Clipped(s32 x, s32 y)
+func 00294844 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu444Clipped(s32 x, s32 y)
+func 00294AC8 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu422Clipped(s32 x, s32 y)
+func 00294954 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu440Clipped(s32 x, s32 y)
+func 00294C0C void nn::jpeg::JpegDecoder::writeRgb565BlockMcu420Clipped(s32 x, s32 y)
+func 001FFDC4 void nn::jpeg::JpegDecoder::writeRgb888Mcu444Clipped(s32 x, s32 y)
+func 00200274 void nn::jpeg::JpegDecoder::writeRgb888Mcu422Clipped(s32 x, s32 y)
+func 001FFFF4 void nn::jpeg::JpegDecoder::writeRgb888Mcu440Clipped(s32 x, s32 y)
+func 00200534 void nn::jpeg::JpegDecoder::writeRgb888Mcu420Clipped(s32 x, s32 y)
+func 00203D70 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu444Clipped(s32 x, s32 y)
+func 0020403C void nn::jpeg::JpegDecoder::writeBgr888BlockMcu422Clipped(s32 x, s32 y)
+func 00203EA8 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu440Clipped(s32 x, s32 y)
+func 002041B0 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu420Clipped(s32 x, s32 y)
+func 00201418 void nn::jpeg::JpegDecoder::writeRgba8888Mcu444Clipped(s32 x, s32 y)
+func 00201A64 void nn::jpeg::JpegDecoder::writeRgba8888Mcu422Clipped(s32 x, s32 y)
+func 00201708 void nn::jpeg::JpegDecoder::writeRgba8888Mcu440Clipped(s32 x, s32 y)
+func 00201E0C void nn::jpeg::JpegDecoder::writeRgba8888Mcu420Clipped(s32 x, s32 y)
+func 002939F8 void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu444Clipped(s32 x, s32 y)
+func 00293CF4 void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu422Clipped(s32 x, s32 y)
+func 00293B48 void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu440Clipped(s32 x, s32 y)
+func 00293E70 void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu420Clipped(s32 x, s32 y)
+func 001FFCC8 void nn::jpeg::JpegDecoder::writeBgr888Mcu444Clipped(s32 x, s32 y)
+func 00200144 void nn::jpeg::JpegDecoder::writeBgr888Mcu422Clipped(s32 x, s32 y)
+func 001FFEBC void nn::jpeg::JpegDecoder::writeBgr888Mcu440Clipped(s32 x, s32 y)
+func 002003A8 void nn::jpeg::JpegDecoder::writeBgr888Mcu420Clipped(s32 x, s32 y)
+func 00201320 void nn::jpeg::JpegDecoder::writeAbgr8888Mcu444Clipped(s32 x, s32 y)
+func 00201930 void nn::jpeg::JpegDecoder::writeAbgr8888Mcu422Clipped(s32 x, s32 y)
+func 002015D0 void nn::jpeg::JpegDecoder::writeAbgr8888Mcu440Clipped(s32 x, s32 y)
+func 00201C80 void nn::jpeg::JpegDecoder::writeAbgr8888Mcu420Clipped(s32 x, s32 y)
+func 00202364 void nn::jpeg::JpegDecoder::writeYuyvMcu444Shrunk(s32 x, s32 y)
+func 00202BB0 void nn::jpeg::JpegDecoder::writeYuyvMcu422Shrunk(s32 x, s32 y)
+func 0020276C void nn::jpeg::JpegDecoder::writeYuyvMcu440Shrunk(s32 x, s32 y)
+func 0020308C void nn::jpeg::JpegDecoder::writeYuyvMcu420Shrunk(s32 x, s32 y)
+func 00203718 void nn::jpeg::JpegDecoder::writeRgb565Mcu444Shrunk(s32 x, s32 y)
+func 00203A04 void nn::jpeg::JpegDecoder::writeRgb565Mcu422Shrunk(s32 x, s32 y)
+func 00203868 void nn::jpeg::JpegDecoder::writeRgb565Mcu440Shrunk(s32 x, s32 y)
+func 00203B94 void nn::jpeg::JpegDecoder::writeRgb565Mcu420Shrunk(s32 x, s32 y)
+func 00294DC0 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu444Shrunk(s32 x, s32 y)
+func 002950F0 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu422Shrunk(s32 x, s32 y)
+func 00294F30 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu440Shrunk(s32 x, s32 y)
+func 002952A4 void nn::jpeg::JpegDecoder::writeRgb565BlockMcu420Shrunk(s32 x, s32 y)
+func 002007FC void nn::jpeg::JpegDecoder::writeRgb888Mcu444Shrunk(s32 x, s32 y)
+func 00200DEC void nn::jpeg::JpegDecoder::writeRgb888Mcu422Shrunk(s32 x, s32 y)
+func 00200ACC void nn::jpeg::JpegDecoder::writeRgb888Mcu440Shrunk(s32 x, s32 y)
+func 00201148 void nn::jpeg::JpegDecoder::writeRgb888Mcu420Shrunk(s32 x, s32 y)
+func 0020439C void nn::jpeg::JpegDecoder::writeBgr888BlockMcu444Shrunk(s32 x, s32 y)
+func 00293614 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu422Shrunk(s32 x, s32 y)
+func 00204538 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu440Shrunk(s32 x, s32 y)
+func 002937E0 void nn::jpeg::JpegDecoder::writeBgr888BlockMcu420Shrunk(s32 x, s32 y)
+func 00202218 void nn::jpeg::JpegDecoder::writeRgba8888Mcu444Shrunk(s32 x, s32 y)
+func 00202A2C void nn::jpeg::JpegDecoder::writeRgba8888Mcu422Shrunk(s32 x, s32 y)
+func 002025DC void nn::jpeg::JpegDecoder::writeRgba8888Mcu440Shrunk(s32 x, s32 y)
+func 00202EBC void nn::jpeg::JpegDecoder::writeRgba8888Mcu420Shrunk(s32 x, s32 y)
+func 0029406C void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu444Shrunk(s32 x, s32 y)
+func 0029441C void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu422Shrunk(s32 x, s32 y)
+func 0029421C void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu440Shrunk(s32 x, s32 y)
+func 0029460C void nn::jpeg::JpegDecoder::writeAbgr8888BlockMcu420Shrunk(s32 x, s32 y)
+func 002006C8 void nn::jpeg::JpegDecoder::writeBgr888Mcu444Shrunk(s32 x, s32 y)
+func 00200C68 void nn::jpeg::JpegDecoder::writeBgr888Mcu422Shrunk(s32 x, s32 y)
+func 00200948 void nn::jpeg::JpegDecoder::writeBgr888Mcu440Shrunk(s32 x, s32 y)
+func 00200F78 void nn::jpeg::JpegDecoder::writeBgr888Mcu420Shrunk(s32 x, s32 y)
+func 002020CC void nn::jpeg::JpegDecoder::writeAbgr8888Mcu444Shrunk(s32 x, s32 y)
+func 002028A8 void nn::jpeg::JpegDecoder::writeAbgr8888Mcu422Shrunk(s32 x, s32 y)
+func 0020244C void nn::jpeg::JpegDecoder::writeAbgr8888Mcu440Shrunk(s32 x, s32 y)
+func 00202CEC void nn::jpeg::JpegDecoder::writeAbgr8888Mcu420Shrunk(s32 x, s32 y)
+func 001F93F4 bool nn::snd::DspInterface::resetVoice(s32 voice)
+func 001FAE84 void nn::snd::VoiceImpl::sendWaveBuffers()
+func 001FB414 void nn::srv::unregisterNotificationHandler(u32 notificationId)
+func 001FB574 s32 nn::ubl::initialize()
+func 001FB9CC s32 nn::ubl::writeLocalList()
+func 001FBC30 bool nn::jpeg::JpegMpoDecoder::initialize(void* workBuffer, u32 size)
+func 001FBC8C s32 nn::jpeg::JpegMpoDecoder::startJpegDecoder(void* output, u32 outputSize, const void* data, u32 dataSize, s32 maxWidth, s32 maxHeight, JpegPixelFormat format, bool isThumbnail)
+func 001FBD40 static s32 nn::jpeg::JpegMpoDecoder::getWorkBufferSize()
+func 001FBD4C s32 nn::jpeg::JpegMpoDecoder::startJpegDecoderShrink(void* output, u32 outputSize, const void* data, u32 dataSize, s32 maxWidth, s32 maxHeight, JpegPixelFormat format, bool isThumbnail, s32 shrinkShift)
+func 001FBE74 bool nn::jpeg::JpegMpoEncoder::initialize(void* workBuffer, u32 size, s32 maxPictureNum)
+func 001FBF78 void nn::jpeg::JpegMpoEncoder::setUserData(const void* data, s32 size, s32 index)
+func 001FC030 void nn::jpeg::JpegMpoEncoder::setFirstUserData(const void* data, s32 size)
+func 001FC060 s32 nn::jpeg::JpegMpoEncoder::startJpegEncoder(void* output, u32 outputSize, const void* picture, u32 width, u32 height, u32 quality, JpegSampling sampling, JpegPixelFormat format, bool hasThumbnail)
+func 001FC0F0 static s32 nn::jpeg::JpegMpoEncoder::getWorkBufferSize(s32 maxPictureNum)
+func 001FC124 s32 nn::jpeg::JpegMpoEncoder::addMpoPicture(const void* picture, u32 width, u32 height, u32 quality, JpegSampling sampling, JpegPixelFormat format, bool hasThumbnail, JpegMpType mpType, bool hasLargeThumbnailSize)
+func 001FC2D4 s32 nn::jpeg::JpegMpoEncoder::startMpoEncoder(void* output, u32 outputSize, const void* picture, u32 width, u32 height, u32 quality, JpegSampling sampling, JpegPixelFormat format, bool hasThumbnail, s32 pictureNum, JpegMpType mpType, bool hasImageUids, bool hasTotalFrameNum)
+func 001FC4B0 bool nn::jpeg::ExifJpegEncoder::encodeMpoPicture(void* output, u32 outputSize, const void* picture, u32 width, u32 height, u32 quality, JpegSampling sampling, JpegPixelFormat format, bool hasThumbnail, nn::jpeg::EncodeParam* param)
+func 001FC5CC s32 nn::jpeg::ExifJpegEncoder::encodePicture(void* output, u32 outputSize, const void* picture, u32 width, u32 height, u32 quality, JpegSampling sampling, JpegPixelFormat format, bool hasThumbnail, nn::jpeg::EncodeParam* param)
+func 001FD230 bool nn::jpeg::JpegEncoder::setUp(void* output, u32 outputSize, const void* picture, u32 width, u32 height, u32 quality, JpegSampling sampling, JpegPixelFormat format, s32 stride, nn::jpeg::EncodeParam* param)
+func 001FE368 bool nn::jpeg::ExifJpegEncoder::writeExif()
+func 001FED60 bool nn::jpeg::ExifJpegEncoder::writeMpf(nn::jpeg::EncodeParam* param)
+func 001FF41C void nn::jpeg::ExifJpegEncoder::setExifTags(nn::jpeg::EncodeParam* param, bool hasThumbnail)
+func 001FF76C bool nn::jpeg::ExifJpegEncoder::finishMpoPicture(s32 index)
+func 001FFA8C bool nn::jpeg::setGpsTags(nn::jpeg::EncodedTag* tags, nn::jpeg::GpsInfo* gpsInfo)
+func 001FFC7C s32 nn::jpeg::ExifJpegEncoder::calcExifSize()
+func 001FDCE0 bool nn::jpeg::JpegDecoder::readExif(s32 size)
+func 001FE5D8 bool nn::jpeg::JpegDecoder::readMpf(s32 size)
+func 002365A0 s32 nn::jpeg::layOutIfds(nn::jpeg::EncodedTag* tags, nn::jpeg::IfdInfo* ifds, const u8* ifdEnds, s32 ifdNum, s32 firstTag, s32 lastTag)
+func 0023677C bool nn::jpeg::readIfdEntry(nn::jpeg::DecodedTag* tag, nn::jpeg::IfdEntry* entry, const u8* tiffHeader, const u8* end, bool isLittleEndian)
+func 00236668 bool nn::jpeg::keepTag(nn::jpeg::DecodedTag* tags, nn::jpeg::DecodedTag* tag, nn::jpeg::KnownTag* knownTags, s32 knownTagNum)
+func 00239444 void nn::jpeg::ExifJpegEncoder::clearExifTags()
+func 002954A8 void nn::jpeg::ExifJpegEncoder::clearMpIndexTags()
+func 00295500 void nn::jpeg::ExifJpegEncoder::clearMpAttributeTags()
+func 002393EC void nn::jpeg::JpegMpoEncoder::resetParam()
+func 0023686C void nn::jpeg::JpegEncoder::startBits()
+func 002368A8 void nn::jpeg::JpegEncoder::finishBits()
+func 00233590 void nn::jpeg::JpegDecoder::startBits()
+func 002335E0 void nn::jpeg::JpegDecoder::finishBits()
+func 0023A84C bool nn::jpeg::JpegDecoder::setUp(void* output, u32 outputSize, const void* data, u32 dataSize, s32 maxWidth, s32 maxHeight, JpegPixelFormat format, bool isThumbnail, bool isHeaderOnly, nn::jpeg::DecodeParam* param)
+func 002396E8 s32 nn::jpeg::calcPictureSize(s32 width, s32 height, JpegPixelFormat format)
+func 00233A74 void nn::jpeg::JpegDecoder::transformBlock(u8* output, s32 quantTableStart)
+func 0021DF20 bool nn::jpeg::JpegMpoDecoder::readHeader(const void* data, u32 dataSize, bool isThumbnail)
+func 0021DEF4 s32 nn::jpeg::JpegMpoDecoder::getWidth()
+func 0021DEC0 s32 nn::jpeg::JpegMpoDecoder::getHeight()
+func 00218BA4 bool nn::jpeg::JpegMpoDecoder::findMpfSegment(nn::jpeg::MpfSegmentPlace* place, const void* data, u32 dataSize)
+func 00218DA4 bool nn::jpeg::JpegMpoDecoder::readMpIndex(nn::jpeg::MpIndex* mpIndex, const void* data, u32 dataSize)
+func 002360A4 s32 nn::jpeg::writeIfds(u8* output, const u8* tiffHeader, bool isLittleEndian, nn::jpeg::EncodedTag* tags, nn::jpeg::IfdInfo* ifds, const u8* ifdEnds, s32 firstTag, s32 lastTag, nn::jpeg::ExifJpegEncoder* encoder)
+func 00238E20 void nn::jpeg::transformBlock(s16* block, const u16* scales, nn::jpeg::EncoderComponent* component)
+func 00233614 void nn::jpeg::JpegDecoder::decodeBlock(s32 tableId, s16* lastDc)
+func 00239038 s32 nn::jpeg::JpegEncoder::encode()
+func 002368D4 bool nn::jpeg::JpegEncoder::encodeBlock(nn::jpeg::EncoderComponent* component)
+func 002165D0 static bool nn::jpeg::JpegDecoder::getUserData(nn::jpeg::TagData* tagData, nn::jpeg::JpegDecoder* decoder, s32 index)
+func 00212160 const void* nn::jpeg::JpegMpoDecoder::getUserData(s32 index)
+func 003386B4 u32 nn::jpeg::JpegMpoDecoder::getUserDataSize(s32 index)
+func 001FFA38 bool nn::jpeg::getSoftware(nn::jpeg::TagData* software, nn::jpeg::JpegDecoder* decoder)
+func 001FBFB0 void nn::jpeg::writeDateTime(char* dateTime)
+func 001FE580 s32 nn::jpeg::copyDateTime(char* dateTime, nn::jpeg::JpegDecoder* decoder, s32 a2, s32 a3)
+func 00236054 void nn::jpeg::readRational(nn::jpeg::Rational* value, const nn::jpeg::Rational* source, bool isLittleEndian)
+func 001FB4D4 void nn::srv::NotificationHandlerList::clear()
+var 003EF018 bool sIsUblInitialized
+var 003EF01C const char* sUblArchiveName
+var 003EF020 const char16* sUblLocalListPath
+var 003EF024 s32 sUblLocalListSize
+var 003EF02C const char* sUblGlobalArchiveName
+var 003EF030 const char16* sUblGlobalListPath
+var 004212FC nn::ubl::ListEntry sUblLocalList[1000]
+var 004241DC nn::ubl::GlobalList sUblGlobalList
+var 003B62F0 u8 sStandardLumaQuantTable[64]
+var 003B6330 u8 sStandardChromaQuantTable[64]
+var 003B61F0 u32 sQuantScaleNumerators[64]
+var 003B64A0 u8 sBlock8PixelOrder[64]
+var 003B2B60 u8 sBlock8ByteOffsets[64]
+var 003B87C9 u8 sExifIfdEnds[6]
+var 003B87A0 u8 sMpAttributeIfdEnds[2]
+var 003B87AA u8 sMpIndexIfdEnds[3]
+var 003B884F u8 sEncodedTypeSizeShifts[11]
+var 003B860E u8 sDecodedTypeSizeShifts[11]
+var 003B861A nn::jpeg::KnownTag sKnownBaseTags[5]
+var 003B85EA nn::jpeg::KnownTag sKnownThumbnailTags[2]
+var 003B862E nn::jpeg::KnownTag sKnownExifTags[3]
+var 003B863A nn::jpeg::KnownTag sKnownMakerNoteTags[7]
+var 003B8656 nn::jpeg::KnownTag sKnownGpsTags[31]
+var 003B86D2 nn::jpeg::KnownTag sKnownMpIndexTags[5]
+var 003B86E6 nn::jpeg::KnownTag sKnownMpAttributeTags[15]
+var 003B4BE0 u8 sStandardHuffmanSegment[0x1A4]
+var 003B61C0 u8 sFrameHeaderTemplate[0x17]
+var 003B61E0 u8 sScanHeaderTemplate[0xE]
+var 003B2BE0 u8 sStandardHuffmanTables[0x1800]
+var 003B63AC void* sReadMcuFunctions[28]
+var 003B641C void* sReadShrunkMcuFunctions[9]
+var 003B4A24 void* sWriteMcuFunctions[36]
+var 003B4AB4 void* sWriteMcuClippedFunctions[36]
+var 003B4B44 void* sWriteMcuShrunkFunctions[39]
+var 003B85F2 u8 sExifHeaderLittleEndian[14]
+var 003B85E6 u8 sTiffHeaderBigEndian[4]
+var 0042425C nn::ubl::ListEntry* sUblGlobalFirstEntries
+var 00424260 nn::ubl::ListEntry* sUblGlobalSecondEntries
+var 003B885A nn::jpeg::GpsTagSource sGpsTagSources[31]
+var 003B8827 u8 sExifSegmentHeadLittleEndian[0x14]
+var 003B883B u8 sExifSegmentHeadBigEndian[0x14]
+var 003B880B u8 sEmptyDsiSignature[0x1C]
+var 003E25D0 nn::srv::NotificationHandlerLink* sSrvNotificationHandlers
+var 003B4D84 nn::jpeg::HuffmanCodes sLumaDcCodes
+var 003B5290 nn::jpeg::HuffmanCodes sChromaDcCodes
+var 003B579C nn::jpeg::HuffmanCodes sLumaAcCodes
+var 003B5CA8 nn::jpeg::HuffmanCodes sChromaAcCodes
+local 001FD0BC mcuWidth=0,0.7.r11 row=0,0.10.r7 pictureY=0,0.13.r9 stepX=0,0.19.r8 sourceRow=1d,0.12.r12 sourceX=2a,0.0.r1 rightPixel=0,0.2.r5 column=2a,0.7.r4 sourcePair=2a,0.8.r0 cb=2a,0.9.r3 cr=2a,0.10.r2 luma=36,0.1.r0
+local 001FD554 mcuWidth=0,0.5.k-64 row=0,0.7.r6 pictureY=0,0.10.r7 stepX=0,0.19.r5 sourceRow=20,0.11.r0 column=20,0.12.r1 sourceX=20,0.12.r2 rowOffset=3f,0.1.r14 rowOffset2=2e,0.1.r3
+local 001FDB08 mcuWidth=0,0.5.k-68 row=0,0.7.r7 pictureY=0,0.11.k-64 stepX=0,0.20.r6 sourceY=21,0.12.r1 tileRow=21,0.16.r0 tileStart=21,0.17.r5 column=21,0.18.r1 sourceX=21,0.19.r2 rowOffset=4d,0.1.r11 rowOffset2=36,0.1.r12
+local 001FCBA4 mcuWidth=0,0.5.k-64 row=0,0.7.r6 pictureY=0,0.10.r7 stepX=0,0.19.r5 sourceRow=20,0.11.r12 column=20,0.12.r1 sourceX=20,0.12.r2 rowOffset=45,0.0.r9 sourceIndex=46,0.2.r3 source=46,0.5.r3 rowOffset2=2e,0.0.r8 sourceIndex2=2f,0.2.r0 sourceOffset=2f,0.5.r0
+local 001FD6D8 mcuWidth=0,0.5.k-68 row=0,0.7.r7 pictureY=0,0.11.k-64 stepX=0,0.20.r6 sourceY=21,0.12.r0 sourceX=21,0.13.r2 tileRow=21,0.16.r12 tileStart=21,0.18.r5 column=21,0.19.r1 rowOffset=56,0.1.r11 sourceIndex=58,0.9.r0 source=58,0.13.r0 rowOffset2=36,0.1.r3 sourceIndex2=38,0.9.r0 source2=38,0.12.r0
+local 001FCF10 mcuWidth=0,0.5.k-64 row=0,0.7.r6 pictureY=0,0.10.r7 stepX=0,0.19.r5 sourceRow=20,0.11.r12 column=20,0.12.r1 sourceX=20,0.12.r2 rowOffset=44,0.0.r9 sourceIndex=45,0.3.r10 source=45,0.5.r3 rowOffset2=2e,0.0.r0 sourceIndex2=2f,0.4.r8 source2=2f,0.5.r3
+local 001FD8F4 mcuWidth=0,0.5.k-68 row=0,0.7.r7 pictureY=0,0.11.k-64 stepX=0,0.20.r6 sourceY=21,0.12.r0 sourceX=21,0.13.r2 tileRow=21,0.16.r12 tileStart=21,0.18.r5 column=21,0.19.r1 rowOffset=55,0.1.r11 source=57,0.12.r0 rowOffset2=36,0.1.r3 source2=38,0.11.r0
+local 001FC9E8 mcuWidth=0,0.5.k-64 row=0,0.7.r6 pictureY=0,0.10.r7 stepX=0,0.19.r5 sourceRow=20,0.11.r12 column=20,0.12.r1 sourceX=20,0.12.r2 rowOffset=46,0.0.r9 sourceIndex=47,0.2.r3 source=47,0.5.r3 rowOffset2=2e,0.0.r8 sourceIndex2=2f,0.2.r0 source2=2f,0.6.r3
+local 001FCD5C mcuWidth=0,0.5.k-64 row=0,0.7.r6 pictureY=0,0.10.r7 stepX=0,0.19.r5 sourceRow=20,0.11.r12 column=20,0.12.r1 sourceX=20,0.12.r2 rowOffset=45,0.0.r9 source=46,0.4.r3 rowOffset2=2e,0.0.r0 source2=2f,0.5.r3
+local 00201510 output=0,0.7.r7 sample=15,0.0.r5 luma=15,0.2.r6 cr=19,0.1.r10 pixelIndex=d,0.3.r3 pixel=21,0.0.r5 pixelPair=19,0.2.r5 sampleIndex=d,0.1.r4
+local 00201B98 output=0,0.7.r6 chroma=1d,0.3.r7 lumaIndex=f,0.2.r4 blockX=9,0.1.r11 pixelIndex=f,0.5.r3 pixel=29,0.0.r7 pixelPair=1d,0.7.r5 crByte=1d,0.8.r7
+local 00201840 output=0,0.9.r5 chroma=1f,0.2.r6 lumaIndex=11,0.3.r12 blockY=a,0.2.r14 chromaRow=11,0.5.r9 pixelIndex=11,0.4.r2 pixel=2a,0.0.r6 pixelPair=1f,0.6.r4 crByte=1f,0.7.r6 mcuRow=11,0.1.r2
+local 00201F98 output=0,0.11.r4 chroma=2b,0.4.r5 lumaIndex=1a,0.6.r3 blockY=c,0.3.k-52 blockX=10,0.4.r10 lumaBlock=10,0.1.k-56 chromaRow=1a,0.3.r9 pixelIndex=1a,0.8.r1 pixel=38,0.0.r5 pixelPair=2b,0.8.r12 crByte=2b,0.9.r5
+local 002031F8 output=0,0.6.r9 lumaIndex=c,0.1.r5 pixelIndex=c,0.3.r4 pixel=14,0.29.r6
+local 00203448 output=0,0.9.r10 chroma=1b,0.3.r5 cb=1b,0.5.r4 cr=1b,0.6.r5 lumaIndex=11,0.2.r12 blockX=9,0.2.r9 pixelIndex=11,0.5.r3 pixel=1b,0.32.r4
+local 002032F4 output=0,0.8.r10 chroma=20,0.2.r6 cb=20,0.4.r5 cr=20,0.5.r6 lumaIndex=14,0.5.r4 blockY=a,0.3.r2 row=a,0.1.k-56 chromaRow=14,0.7.r9 nextRow=46,0.2.F0 pixelIndex=14,0.4.r12 pixel=20,0.31.r5 blockTop=a,0.4.k-52 mcuRow=14,0.2.r3
+local 00203580 output=0,0.11.k-60 chroma=2c,0.4.r5 cb=2c,0.6.r4 cr=2c,0.7.r5 lumaIndex=1c,0.9.r12 blockY=c,0.3.k-52 row=10,0.1.k-64 blockX=10,0.5.r10 lumaBlock=10,0.3.k-56 chromaRow=1c,0.11.r9 nextRow=55,0.2.F0 pixelIndex=1c,0.7.r3 pixel=2c,0.36.r4
+local 001FFDC4 output=0,0.5.r8 start=0,0.3.r3 lumaIndex=b,0.1.r5 offset=13,0.15.r10 pixelIndex=b,0.3.r4
+local 00200274 output=0,0.8.r7 start=0,0.6.r1 chroma=1a,0.3.r5 cb=1a,0.5.r4 cr=1a,0.6.r5 lumaIndex=10,0.2.r12 blockX=8,0.2.r10 offset=1a,0.19.r6 pixelIndex=10,0.5.r3
+local 001FFFF4 output=0,0.7.r8 start=0,0.5.r2 chroma=1f,0.2.r6 cb=1f,0.4.r5 cr=1f,0.5.r6 lumaIndex=13,0.5.r4 blockY=49,1.0.r2 row=45,0.3.k-56 chromaRow=13,0.7.r10 nextRow=45,0.2.F0 offset=1f,0.18.r7 pixelIndex=13,0.4.r12 blockTop=9,0.4.k-52 mcuRow=13,0.2.r3
+local 00200534 output=0,0.9.r7 start=0,0.7.r1 chroma=2c,0.4.r5 cb=2c,0.6.r4 cr=2c,0.7.r5 lumaIndex=1b,0.9.r12 blockY=a,0.3.k-52 row=e,0.1.k-64 blockX=e,0.6.k-60 lumaBlock=e,0.3.k-56 chromaRow=1b,0.11.r10 nextRow=54,0.2.F0 offset=2c,0.20.r6 pixelIndex=1b,0.7.r3
+local 00203D70 output=0,0.10.r6 start=0,0.8.r2 lumaIndex=12,0.2.r12 row=0,0.6.k-52 nextRow=42,0.2.F0
+local 0020403C output=0,0.11.r5 start=0,0.9.r1 chroma=26,0.3.r4 cb=26,0.5.r12 cr=26,0.10.r4 lumaIndex=17,0.3.r3 blockX=c,0.5.k-56 rowOffset=17,0.4.r2
+local 00203EA8 output=0,0.11.r5 start=0,0.9.r1 chroma=2d,0.2.r4 cb=2d,0.4.r12 cr=2d,0.9.r4 lumaIndex=1a,0.7.r3 blockY=c,0.4.k-52 row=c,0.1.k-64 chromaRow=1a,0.12.r11 nextRow=56,0.2.F0
+local 002041B0 output=0,0.12.r5 start=0,0.10.r1 chroma=3b,0.5.r4 cb=3b,0.7.r12 cr=3b,0.12.r4 lumaIndex=23,0.15.r3 blockRow=0,0.9.k-76 blockY=d,0.4.k-52 row=67,0.3.k-72 blockX=15,0.7.k-64 lumaBlock=15,0.4.k-60 chromaRow=23,0.17.r11 nextRow=67,0.2.F0 rowOffset=23,0.10.r2 tileStart=23,0.7.r1
+local 00201418 output=0,0.5.r8 lumaIndex=b,0.1.r5 pixelIndex=b,0.3.r3 pixel=13,0.23.r7
+local 00201A64 output=0,0.8.r6 chroma=1a,0.3.r5 cb=1a,0.5.r4 cr=1a,0.6.r5 lumaIndex=10,0.2.r12 blockX=8,0.2.r10 pixelIndex=10,0.5.r2 pixel=1a,0.27.r5
+local 00201708 output=0,0.6.r7 chroma=1a,0.2.r5 cb=1a,0.4.r6 cr=1a,0.5.r5 lumaIndex=10,0.3.r4 blockY=43,1.0.r2 chromaRow=10,0.5.r9 pixelIndex=10,0.4.r3 pixel=1a,0.26.r5 blockTop=8,0.3.k-52 mcuRow=10,0.1.r3
+local 00201E0C output=0,0.8.r6 chroma=29,0.4.r4 cb=29,0.6.r5 cr=29,0.7.r4 lumaIndex=19,0.9.r12 blockY=9,0.3.k-52 row=d,0.1.k-60 blockX=d,0.5.r10 lumaBlock=d,0.3.k-56 chromaRow=19,0.11.r9 nextRow=52,0.2.F0 pixelIndex=19,0.8.r2 pixel=29,0.28.r4
+local 001FFCC8 output=0,0.5.r9 start=0,0.3.r3 lumaIndex=b,0.1.r5 offset=13,0.13.r8 pixelIndex=b,0.3.r4
+local 00200144 output=0,0.7.r8 start=0,0.5.r1 chroma=19,0.3.r6 cb=19,0.5.r5 cr=19,0.7.r6 lumaIndex=f,0.2.r4 blockX=8,0.2.r14 offset=19,0.17.r7 pixelIndex=f,0.5.r12
+local 001FFEBC output=0,0.7.r8 start=0,0.5.r2 chroma=1b,0.2.r6 cb=1b,0.4.r5 cr=1b,0.6.r6 lumaIndex=11,0.3.r4 blockY=43,1.0.r2 chromaRow=11,0.5.r11 offset=1b,0.16.r7 pixelIndex=11,0.4.r12 blockTop=9,0.3.k-52 mcuRow=11,0.1.r3
+local 002003A8 output=0,0.9.r7 start=0,0.7.r1 chroma=2a,0.4.r5 cb=2a,0.6.r4 cr=2a,0.8.r5 lumaIndex=1a,0.9.r12 blockY=a,0.3.k-52 row=e,0.1.k-60 blockX=e,0.5.r14 lumaBlock=e,0.3.k-56 chromaRow=1a,0.11.r11 nextRow=52,0.2.F0 offset=2a,0.18.r6 pixelIndex=1a,0.7.r3
+local 00201320 output=0,0.5.r8 lumaIndex=b,0.1.r5 pixelIndex=b,0.3.r3 pixel=13,0.14.r7
+local 00201930 output=0,0.8.r6 chroma=1a,0.3.r4 cb=1a,0.5.r7 cr=1a,0.7.r4 lumaIndex=10,0.2.r12 blockX=8,0.2.r11 pixelIndex=10,0.5.r2 pixel=1a,0.18.r5
+local 002015D0 output=0,0.6.r7 chroma=1a,0.2.r5 cb=1a,0.4.r8 cr=1a,0.6.r5 lumaIndex=10,0.3.r4 blockY=43,1.0.r2 chromaRow=10,0.5.r11 pixelIndex=10,0.4.r3 pixel=1a,0.18.r6 blockTop=8,0.3.k-52 mcuRow=10,0.1.r3
+local 00201C80 output=0,0.8.r6 chroma=29,0.4.r4 cb=29,0.6.r7 cr=29,0.8.r4 lumaIndex=19,0.9.r12 blockY=9,0.3.k-52 row=d,0.1.k-60 blockX=d,0.5.r14 lumaBlock=d,0.3.k-56 chromaRow=19,0.11.r11 nextRow=52,0.2.F0 pixelIndex=19,0.8.r2 pixel=29,0.20.r5
+local 00202364 output=b,0.5.r7 sample=20,0.0.r8 luma=20,0.2.r5 row=b,0.3.r10 column=15,0.6.r12 pixelIndex=15,0.4.r3 pixel=2c,0.0.r8 pixelPair=24,0.3.r5 crByte=24,0.4.r8 sampleIndex=15,0.5.r4
+local 00202BB0 output=e,0.5.r5 chroma=30,0.3.r6 lumaIndex=1c,0.9.r3 row=14,0.1.r8 blockX=14,0.2.r10 column=1c,0.10.r2 pixelIndex=1c,0.11.r1 pixel=3c,0.0.r6 pixelPair=30,0.7.r12 crByte=30,0.8.r6
+local 0020276C output=d,0.7.r6 chroma=2f,0.2.r7 lumaIndex=1d,0.6.r12 blockY=15,0.2.r2 row=15,0.1.r11 column=1d,0.8.r3 chromaRow=1d,0.9.r10 pixelIndex=1d,0.7.r2 pixel=3a,0.0.r7 pixelPair=2f,0.6.r4 crByte=2f,0.7.r7 blockTop=15,0.3.k-52 mcuRow=1d,0.3.r2
+local 0020308C output=0,0.15.r5 chroma=36,0.4.r6 cr=36,0.6.r6 lumaIndex=1e,0.13.r3 blockY=10,0.3.k-52 row=14,0.3.r14 blockX=14,0.4.r11 column=1e,0.14.r2 lumaBlock=14,0.1.k-56 chromaRow=1e,0.7.r10 pixelIndex=1e,0.15.r1 pixel=44,0.0.r6 pixelPair=36,0.8.r12
+local 00203718 output=12,0.6.r9 lumaIndex=1e,0.2.r4 row=12,0.2.r10 column=1e,0.5.r2 pixelIndex=1e,0.4.r12 pixel=28,0.29.r5
+local 00203A04 output=f,0.9.k-60 chroma=2e,0.3.r5 cb=2e,0.5.r4 cr=2e,0.6.r5 lumaIndex=21,0.7.r12 row=19,0.1.r8 blockX=19,0.2.r10 column=21,0.8.r1 pixelIndex=21,0.6.r3 pixel=2e,0.35.r4
+local 00203868 output=d,0.9.k-64 chroma=2f,0.2.r6 cb=2f,0.4.r5 cr=2f,0.5.r6 lumaIndex=21,0.7.r4 blockY=17,0.3.r2 row=17,0.1.k-68 column=21,0.8.r2 chromaRow=21,0.9.r10 nextRow=56,0.1.r2 pixelIndex=21,0.5.r12 pixel=2f,0.34.r5 blockTop=17,0.4.k-52 mcuRow=21,0.3.r2
+local 00203B94 output=0,0.20.k-72 chroma=3a,0.4.r5 cb=3a,0.6.r4 cr=3a,0.7.r5 lumaIndex=26,0.12.r12 blockY=15,0.3.k-52 row=19,0.1.k-76 blockX=19,0.6.k-60 column=26,0.13.r1 lumaBlock=19,0.3.k-56 chromaRow=26,0.14.r10 nextRow=63,0.1.r1 pixelIndex=26,0.9.r3 pixel=3a,0.36.r4
+local 002007FC output=12,0.5.r8 start=12,0.3.r2 lumaIndex=1d,0.2.r4 row=12,0.2.r9 column=1d,0.5.r2 offset=27,0.15.r10 pixelIndex=1d,0.4.r12
+local 00200DEC output=f,0.7.r8 start=f,0.5.r1 chroma=2e,0.3.r5 cb=2e,0.5.r4 cr=2e,0.6.r5 lumaIndex=20,0.7.r12 row=17,0.1.r9 blockX=17,0.3.k-52 column=20,0.8.r1 offset=2e,0.19.r6 pixelIndex=20,0.6.r3
+local 00200ACC output=f,0.7.r8 start=f,0.4.r1 chroma=30,0.2.r5 cb=30,0.4.r4 cr=30,0.5.r5 lumaIndex=21,0.7.r12 blockY=17,0.3.r1 row=17,0.1.k-64 column=21,0.8.r1 chromaRow=21,0.9.r10 nextRow=56,0.1.r1 offset=30,0.18.r6 pixelIndex=21,0.5.r3 blockTop=17,0.4.k-52 mcuRow=21,0.3.r1
+local 00201148 output=0,0.18.r8 start=0,0.16.r1 chroma=39,0.6.r5 cb=39,0.8.r4 cr=39,0.9.r5 lumaIndex=24,0.12.r12 blockY=13,0.3.k-52 row=17,0.1.k-76 blockX=17,0.6.k-60 column=24,0.14.r1 lumaBlock=17,0.3.k-56 chromaRow=24,0.15.k-64 nextRow=62,0.1.r1 offset=39,0.21.r6 pixelIndex=24,0.8.r3
+local 0020439C output=11,0.9.r10 start=11,0.7.r2 lumaIndex=28,0.8.r4 row=11,0.14.k-68 column=28,0.9.r3 nextRow=5b,0.1.r2 pixelInTile=28,0.6.r2
+local 00204538 output=11,0.10.r9 start=11,0.7.r1 chroma=3c,0.2.r5 cb=3c,0.4.r4 cr=3c,0.9.r5 lumaIndex=2c,0.4.r12 blockY=69,1.0.r1 row=65,0.3.k-80 column=2c,0.7.r2 chromaRow=2c,0.10.r14 nextRow=65,0.1.r1 pixelInTile=2c,0.8.r1 blockTop=22,0.4.k-60 mcuRow=2c,0.2.r2
+local 00202218 output=12,0.5.r8 lumaIndex=1d,0.2.r4 row=12,0.2.r10 column=1d,0.3.r3 pixelIndex=1d,0.5.r2 pixel=27,0.23.r6
+local 00202A2C output=f,0.6.r7 chroma=2b,0.3.r5 cb=2b,0.5.r4 cr=2b,0.6.r5 lumaIndex=1e,0.7.r12 row=16,0.1.r8 blockX=16,0.2.r10 column=1e,0.8.r1 pixelIndex=1e,0.6.r2 pixel=2b,0.27.r5
+local 002025DC output=d,0.6.r8 chroma=2c,0.2.r6 cb=2c,0.4.r5 cr=2c,0.5.r6 lumaIndex=1e,0.7.r4 blockY=14,0.3.r2 row=14,0.1.k-64 column=1e,0.8.r2 chromaRow=1e,0.9.r10 nextRow=53,0.1.r2 pixelIndex=1e,0.5.r3 pixel=2c,0.26.r6 blockTop=14,0.4.k-52 mcuRow=1e,0.3.r2
+local 00202EBC output=0,0.17.r7 chroma=37,0.4.r5 cb=37,0.6.r4 cr=37,0.7.r5 lumaIndex=23,0.12.r12 blockY=12,0.3.k-52 row=16,0.1.k-72 blockX=16,0.6.k-60 column=23,0.13.r1 lumaBlock=16,0.3.k-56 chromaRow=23,0.14.r10 nextRow=60,0.1.r1 pixelIndex=23,0.11.r2 pixel=37,0.28.r5
+local 002006C8 output=d,0.5.r9 start=d,0.3.r2 lumaIndex=18,0.2.r4 row=d,0.2.r11 column=18,0.4.r2 offset=21,0.13.r7 pixelIndex=18,0.3.r12
+local 00200C68 output=f,0.7.r8 start=f,0.5.r1 chroma=2c,0.3.r5 cb=2c,0.5.r4 cr=2c,0.7.r5 lumaIndex=1f,0.7.r12 row=17,0.1.r10 blockX=17,0.2.r14 column=1f,0.8.r1 offset=2c,0.17.r6 pixelIndex=1f,0.6.r3
+local 00200948 output=f,0.7.r8 start=f,0.4.r1 chroma=2c,0.2.r5 cb=2c,0.4.r4 cr=2c,0.6.r5 lumaIndex=1f,0.6.r12 blockY=17,0.2.r1 row=17,0.1.r14 column=1f,0.7.r1 chromaRow=1f,0.3.r11 offset=2c,0.16.r6 pixelIndex=1f,0.5.r3 blockTop=17,0.3.k-52 mcuRow=1f,0.2.r1
+local 00200F78 output=0,0.18.r8 start=0,0.16.r1 chroma=38,0.4.r5 cb=38,0.6.r4 cr=38,0.8.r5 lumaIndex=24,0.12.r12 blockY=13,0.3.k-52 row=17,0.1.k-72 blockX=17,0.6.k-60 column=24,0.13.r1 lumaBlock=17,0.3.k-56 chromaRow=24,0.14.r14 nextRow=60,0.1.r1 offset=38,0.18.r6 pixelIndex=24,0.9.r3
+local 002020CC output=12,0.5.r8 lumaIndex=1d,0.2.r4 row=12,0.2.r11 column=1d,0.3.r3 pixelIndex=1d,0.5.r2 pixel=27,0.14.r6
+local 002028A8 output=f,0.6.r7 chroma=2b,0.3.r4 cb=2b,0.5.r8 cr=2b,0.7.r4 lumaIndex=1e,0.7.r12 row=16,0.1.r10 blockX=16,0.2.r14 column=1e,0.8.r1 pixelIndex=1e,0.6.r2 pixel=2b,0.19.r5
+local 0020244C output=d,0.6.r8 chroma=2c,0.2.r5 cb=2c,0.4.r9 cr=2c,0.6.r5 lumaIndex=1e,0.7.r4 blockY=14,0.3.r2 row=14,0.1.k-64 column=1e,0.8.r2 chromaRow=1e,0.9.r14 nextRow=53,0.1.r2 pixelIndex=1e,0.5.r3 pixel=2c,0.18.r6 blockTop=14,0.4.k-52 mcuRow=1e,0.3.r2
+local 00202CEC output=0,0.17.r7 chroma=37,0.4.r4 cb=37,0.6.r8 cr=37,0.8.r4 lumaIndex=23,0.12.r12 blockY=12,0.3.k-52 row=16,0.1.k-72 blockX=16,0.6.k-60 column=23,0.13.r1 lumaBlock=16,0.3.k-56 chromaRow=23,0.14.r14 nextRow=60,0.1.r1 pixelIndex=23,0.11.r2 pixel=37,0.20.r5
+local 001FB414 handler=0,0.4.r0 link=c,0.0.r2 prevLink=1d,0.0.r2 handlerLink=1d,0.1.r1
+local 001FB574 stream=b40 mountResult=a,0.19.F0 allocator=2d,0.2.r6 listState=2d,0.3.r5 sizeResult=3e,0.2.r0 sizeLow=44,0.1.r9 sizeHigh=44,0.3.F0 readResult=4b,0.7.F0 entryIndex=5c,0.1.r2 readSize=b28 createResult=70,0.9.r0 writeResult=7d,0.2.F0 error=82,0.1.r5 hasGlobalList=89,0.1.r5 globalSizeResult=96,0.2.r0 globalSizeHigh=9c,0.0.r1 globalSizeLow=9c,0.2.F0 headResult=a0,0.7.F0 firstSize=af,0.3.r9 firstEntries=af,0.8.r0 secondSize=d3,0.2.r9 secondEntries=d3,0.7.r0 secondResult=df,0.6.F0
+local 001FB9CC writtenSize=b2c stream=b28 openResult=0,0.22.r0 result=0,0.23.r4 file=1d,0.10.F0
+local 001FBD4C pictureSize=0,0.12.r0 sizeMask=16,0.2.r2 mustMatchSize=32,0.6.F0
+local 001FBE74 imageUidsSize=7,0.1.r10 workSize=f,1.0.r1 fullSize=7,0.5.r0 neededSize=11,0.0.r8 clearedSize=15,0.3.r1 end=1f,0.4.r7 imageUids=25,0.1.r0 isInitialized=3b,1.0.r0
+local 001FBFB0 now=b10
+local 001FC124 error=68,0.0.r0
+local 001FC2D4 usesTotalFrameNum=0,0.8.r9 workSize=12,0.0.r1 error=67,1.0.r1 isEncoded=41,0.26.r0
+local 001FC4B0 exifEnd=15,0.14.r0
+local 001FC5CC thumbnailWork=46,0.1.r7 usedSampling=54,0.0.k-68 thumbnailFormat=6c,0.1.r1 isThumbnailSetUp=8a,0.9.r0 thumbnailEncoder=8a,0.15.k-56 encodedSize=a2,0.9.r0 thumbnailSize=af,0.0.r7 exifSize=ba,0.1.r0 isSetUp=c4,0.13.r0 errorCode=11,1.0.r0
+local 001FC060 fileSize=11,0.16.r5
+local 001FC0F0 size=0,0.0.r1
+local 001FBF78 entry=4,0.1.r0
+local 001FD230 quantScale=83,1.2.r6 lumaQuant=8e,0.4.r0 chromaQuant=97,0.14.r1 chromaScale=a9,0.2.r0 error=4d,0.0.r0
+local 0039A938 memory=0,0.1.r0 resource=5,0.0.r0
+local 001FDCE0 segment=0,0.7.r0 isLittleEndian=25,0.1.r9 entry=2b,0.0.r11 entryNum=2c,1.0.r4 ifdEnd=30,0.2.r0 thumbnailIfdOffset=52,1.2.r0 thumbnailIfd=5c,0.0.r0 thumbnailEntry=64,0.0.r11 thumbnailEntryNum=65,1.0.r4 thumbnailIfdEnd=69,0.2.r0 exifIfd=94,0.0.r0 exifEntry=9c,0.0.r11 exifEntryNum=9d,1.0.r4 exifIfdEnd=a1,0.2.r0 interoperabilityIfd=cc,0.0.r0 interoperabilityEntryNum=d2,0.0.r1 interoperabilityIfdEnd=d8,0.2.r0 makerNoteEnd=eb,0.0.k-52 makerNoteEntry=ef,0.0.r11 makerNoteEntryNum=f0,1.0.r4 makerNoteIfdEnd=f4,0.2.r0 gpsIfd=127,0.0.r0 gpsEntry=12f,0.0.r11 gpsEntryNum=130,1.0.r4 gpsIfdEnd=134,0.2.r0 thumbnailOffset=15f,1.2.r0 thumbnailPosition=16a,0.1.r1 thumbnailSize=174,1.2.r0 error=193,0.0.r0
+local 001FE368 segment=0,0.10.r6 segmentSize=10,0.5.r5 writtenSize=24,0.2.r7 error=6c,1.0.r0 end=65,1.1.r0
+local 001FE5D8 isLittleEndian=0,0.5.r9 segment=0,0.6.r2 ifdOffset=38,0.4.r0 indexIfd=4e,0.0.r0 entry=70,0.2.r6 entryNum=70,0.0.r5 nextIfdOffset=ce,1.2.r0 attributeIfd=7c,1.0.r5 attributeEntry=e5,0.0.r5
+local 001FED60 segment=0,0.7.r7 ifdsSize=126,0.7.r0 segmentSize=140,0.0.r0 writtenSize=14e,0.2.r8 newSize=14e,0.3.r1 writtenIfdsSize=176,0.11.r0 error=157,0.0.r0
+local 001FF41C hasMakerNote=0,0.4.r7 needsExifIfd=0,0.7.r5 softwareLength=51,0.0.r0 userDataEntry=5c,0.0.r12 userDataSize=5c,0.1.r3 userData=60,0.1.r12
+local 001FF76C tiffHeader=b,0.3.r7 attribute=1b,0.2.r1 entry=13,0.3.r0 pictureOffset=3d,0.1.r2 imageUid=64,0.4.r0 indexSize=7c,0.18.r0
+local 001FFA8C hasTag=0,0.3.r11 byteData=2c,0.5.r3 shortSize=37,0.6.r2 data=1e,0.5.r3 rationalSize=1e,0.7.r1 text=46,0.0.r7 length=4f,0.1.r0 undefinedData=63,0.2.r1 undefinedSize=63,0.3.r2
+local 001F81F4 newFlags=3,1.0.r2
+local 001F8218 cosTerm=2,0.8.s0 feedback=2,0.12.s0
+local 001F82A4 clampedPitch=0,0.1.s1
+local 001F8310 result=a,0.2.r0 semaphoreEvent=b18 createResult=f,0.4.r0 registerResult=1c,0.3.r0 newSemaphoreEvent=31,0.0.r1
+local 001F84D8 masterCycles=5,0.10.r4 samplesA=5,0.20.r7 samplesB=5,0.23.r8 signalResult=28,0.18.r0
+local 001F85EC isAvailable=0,0.3.r0 configIndex=7,0.2.r0
+local 001F866C isAvailable=0,0.4.r0 configIndex=8,0.3.r0
+local 001F87DC isAvailable=0,0.3.r0 configIndex=8,0.2.r0
+local 001F9010 isAvailable=0,0.2.r0 configIndex=6,0.2.r0
+local 001F91C4 isAvailable=0,0.3.r0 configIndex=7,0.2.r0
+local 001F921C isAvailable=0,0.3.r0 configIndex=7,0.4.r1
+local 001F92C0 isAvailable=0,0.4.r0 configIndex=8,0.2.r0
+local 001F9320 isAvailable=0,0.7.r0 configIndex=b,0.2.r0
+local 001F93F4 isAvailable=0,0.2.r0 configIndex=6,0.2.r0
+local 001F86D4 isSynced=10,1.0.r1
+local 001F8ABC isAvailable=0,0.3.r0 newBits=1a,1.0.r0 dirtyFlags=1a,1.1.r3 clearedBits=1d,0.1.r0 oldBits=22,0.1.r12 setBits=25,0.0.r5
+local 001F8BD0 addressTables=ba8 mixBuffers=b6c adpcmCoefs=b64 voiceStatuses=b5c voiceConfigs=b54 readSize=b4c addressNum=b48 dspAddresses=b44 command=b24 dspAddress=55,0.0.r8 signalResult=85,0.10.r0 side=93,0.1.r0
+local 001F9060 configIndex=e,0.2.r0 dataEnd=e,0.8.r0 format=e,0.10.r2
+local 001F95EC signaledIndex=b20 result=1e,0.11.r0 isSignaled=2e,1.0.r4 clearResult=32,0.1.r0 lockCount=37,0.2.r0
+local 001F972C channelNum=11,0.0.r3 pcm16ChannelNum=1a,0.0.r3 configIndex=32,0.3.r0 bufferFlags=52,1.1.r0
+local 001FACA8 doneBuffers=b2c lock=b18 isLastDone=33,1.0.r3 doneBuffer=44,0.0.r5 isPlaying=4c,0.1.r0
+local 001FAE84 lock=b20 bufferNum=78,0.0.r6 nextIndex=69,0.7.r0
+local 001FB0C8 lock=b18
+local 001FB154 lock=b10
+local 00204E20 index=0,0.13.r5 child=0,0.18.r4 childInfo=b,0.3.r0 source=13,0.3.r1 dest=13,0.6.r3 info=ba8 lastSource=63,0.4.r0 lastDest=63,0.5.r3 parent=7c,0.3.r7 parentInfo=81,0.3.r0 indexInfo=89,0.4.r0 foundInfo=d2,0.4.r0

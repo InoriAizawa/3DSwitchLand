@@ -1,0 +1,682 @@
+class 003C5B04 CoinCollect
+class 003CBDFC KinopioTelescope
+class 003C851C StreetPassObj
+class 003C5B9C CountUpCoin
+class 003C5D40 CounterCoin
+class 003C5F10 FireBarCore
+class 003C5FA8 FixMapParts
+class 003C60D8 GuideView3D
+class 003D4CA4 KickKoura
+class 003C6128 KinokoOneUp
+class 003C6210 KinokoSuper
+class 003C6398 KoopaPillar
+class 003C6430 KoopaSwitch
+class 003D24EC Koopa
+class 003C64C8 KuriboTower
+class 003CC0C0 KuriboTowerChild
+class 003C6560 MarinePlant
+class 003C65F8 MessageArea
+class 003C6610 NeedleBlock
+class 003C66A8 NeedleFloor
+class 003C6740 NeedlePlant
+class 003B133C CoinCollectNrvWait
+class 003B134C CoinCollectNrvMove
+class 003B135C CoinCollectNrvStop
+class 003B136C CoinCollectNrvThrow
+class 003B137C CoinCollectNrvAppearFromEnemy
+class 003B138C CoinCollectNrvBound
+class 003C154C KinopioTelescopeNrvWaitFound
+class 003C155C KinopioTelescopeNrvHelp
+class 003C156C KinopioTelescopeNrvTakeOutOneUp
+class 003C157C KinopioTelescopeNrvTakeOutCoinCollect
+class 003C158C KinopioTelescopeNrvTakeOutKinokoSuper
+class 003C159C KinopioTelescopeNrvTakeOutSuperStar
+class 003C15AC KinopioTelescopeNrvAppeal
+class 003C15BC KinopioTelescopeNrvWalk
+class 003C15CC KinopioTelescopeNrvJump
+class 003C15DC KinopioTelescopeNrvLand
+class 003C15EC KinopioTelescopeNrvRailAppeal
+class 003C15FC KinopioTelescopeNrvRailWait
+class 003C160C KinopioTelescopeNrvDisappear
+class 003C161C KinopioTelescopeNrvPropellerFly
+class 003C162C KinopioTelescopeNrvEnd
+class 003B13A8 CountUpCoinNrvDelay
+class 003B13B8 CountUpCoinNrvAppear
+class 003B13C8 CountUpCoinNrvCountUp
+class 003B7A28 CounterCoinNrvAppear
+class 003B7A38 CounterCoinNrvWait
+class 003B23C4 GuideView3DNrvInvalid
+class 003B23D4 GuideView3DNrvHide
+class 003B23E4 GuideView3DNrvAppear
+class 003B23F4 GuideView3DNrvWait
+class 003B2404 GuideView3DNrvEnd
+class 003B6DDC KickKouraNrvWait
+class 003B6DEC KickKouraNrvAppear
+class 003B6DFC KickKouraNrvMove
+class 003B6E0C KickKouraNrvBlow
+class 003B6E5C KinokoOneUpNrvWait
+class 003B6E6C KinokoOneUpNrvWaitFreeze
+class 003B6FE0 KinokoSuperNrvWait
+class 003BE524 KoopaPillarNrvWait
+class 003BE534 KoopaPillarNrvBreak
+class 003BE544 KoopaPillarNrvEnd
+class 003BE588 KoopaSwitchNrvWait
+class 003BE598 KoopaSwitchNrvPress
+class 003BE5A8 KoopaSwitchNrvPressHipDrop
+class 003BE5B8 KoopaSwitchNrvTurn
+class 003BE5C8 KoopaSwitchNrvEnd
+class 003C0B00 KuriboTowerChildNrvWalkRail
+class 003C0B10 KuriboTowerChildNrvWander
+class 003C0B20 KuriboTowerChildNrvStacked
+class 003C0B30 KuriboTowerChildNrvFindPlayer
+class 003C0B40 KuriboTowerChildNrvChase
+class 003C0B50 KuriboTowerChildNrvAttack
+class 003C0B60 KuriboTowerChildNrvFall
+class 003C0B70 KuriboTowerChildNrvLand
+class 003C0B80 KuriboTowerChildNrvSurprise
+class 003C0B90 KuriboTowerChildNrvPressDown
+class 003C0BA0 KuriboTowerChildNrvHipDropPressDown
+class 003C0BB0 KuriboTowerChildNrvBlowDown
+class 003BE860 MarinePlantNrvWait
+class 003BE870 MarinePlantNrvReaction
+class 003BE8C8 NeedleBlockNrvWait
+class 003BE8D8 NeedleBlockNrvMove
+class 003BE8E8 NeedleBlockNrvStop
+class 003BE92C NeedleFloorNrvStop
+class 003BE93C NeedleFloorNrvDelay
+class 003BE94C NeedleFloorNrvWait
+class 003BE95C NeedleFloorNrvSign
+class 003BE96C NeedleFloorNrvAttack
+class 003BE97C NeedleFloorNrvEnd
+class 003BE9A0 NeedlePlantNrvWait
+class 003BE9B0 NeedlePlantNrvBreak
+class 003BE9C0 NeedlePlantNrvReaction
+class 003BE9D0 NeedlePlantNrvBlowDown
+class 003B120C GhostPlayerNrvAppear
+class 003B122C GhostPlayerNrvDisappear
+class 003B123C GhostPlayerNrvWait
+class 003C5AF0 CoinCharger
+class 003B12B0 CoinChargerNrvEnd
+class 003B12A0 CoinChargerNrvAdd
+class 003B1290 CoinChargerNrvStart
+class 003C62D8 Barrel
+class 003C8F5C KoopaMovePoint
+class 003D4E78 KoopaFire
+class 003D3520 FireBar
+class 003D0FB4 CoinPopUpGatheringObserver
+class 003CB5BC TentenGenerator
+same S_0012AB6C CoinCollect
+same S_0016D254 KinopioPropeller
+same S_00270458 CoinCharger
+same S_0018C720 CounterCoin
+same S_0031CD20 KickKoura
+same S_00141628 ItemMoveParam
+same S_0012E64C KoopaSwitch
+same S_0026F96C KoopaSwitch
+same S_0017F910 KoopaCameras
+same S_0025A838 KoopaFires
+same S_0015ED1C KoopaMovePointKeeper
+same S_0015EB04 KoopaMovePointKeeper
+same S_00141D38 Koopa
+same S_00141DF8 Koopa
+same S_00141EC8 Koopa
+same S_002674A4 KoopaFires
+same S_0031F12C KoopaFire
+same S_00153C54 RailPointList
+same S_0025A28C KuriboTower
+same S_003269A4 KuriboTower
+same S_00326894 KuriboTower
+same S_00326894_64 KuriboTowerStack
+same S_002597E0 KuriboTower
+same S_00170A08 KuriboTowerChild
+same S_003269FC KuriboTower
+same S_00213A58 PhotoLayout
+same S_00166F34 TentenGenerator
+same S_001CF6C8 SeRepeater
+same S_C_003C851C_60_C StreetPassObjPattern
+same S_C_003C851C_60 StreetPassObjPatternList
+enum Npc/KinopioTelescopeType s32 { cKinopioTelescopeType_Help = 0, cKinopioTelescopeType_OneUp = 1, cKinopioTelescopeType_CoinCollect = 2, cKinopioTelescopeType_Rail = 3, cKinopioTelescopeType_KinokoSuper = 4, cKinopioTelescopeType_SuperStar = 5, cKinopioTelescopeType_Appeal = 6 }
+enum Layout/GuideView3DState s32 { cGuideView3DState_Disable = 0, cGuideView3DState_Front = 1, cGuideView3DState_Back = 2 }
+enum MapObj/KoopaPillarItem s32 { cKoopaPillarItem_None = 0, cKoopaPillarItem_PopCoin = 1, cKoopaPillarItem_OneUp = 2, cKoopaPillarItem_KinokoSuper = 3 }
+struct KinopioPropeller 70
+struct GhostPlayerFrame 24
+struct ItemMoveParam 20
+struct KoopaCameras 14
+struct KoopaFires 18
+struct KoopaParts 28
+struct KoopaMovePointKeeper 48
+struct KuriboTowerStack 2C
+struct RailPointList 1C
+struct SeRepeater C
+struct StreetPassObjInfo 8
+struct StreetPassObjPattern 14
+struct StreetPassObjPatternList 14
+file CoinCollect Item/CoinCollect
+file KinopioTelescope Npc/KinopioTelescope
+file StreetPassObj MapObj/StreetPassObj
+file CoinRotater Item/CoinRotater
+file F_0012B91C Layout/CounterCoinStartAppear
+file FireBarCore MapObj/FireBarCore
+file FixMapParts MapObj/FixMapParts
+file GhostPlayer Enemy/GhostPlayer
+file F_0012C668 Enemy/GhostPlayerRecorder
+file F_0012CC84 Layout/GuideView3DInvalidate
+file KickKoura Item/KickKoura
+file KinokoOneUp Item/KinokoOneUp
+file KinokoSuper Item/KinokoSuper
+file KoopaPillar MapObj/KoopaPillar
+file KoopaSwitch MapObj/KoopaSwitch
+file Koopa Boss/Koopa
+file KuriboTower Enemy/KuriboTower
+file KuriboTowerChild Enemy/KuriboTowerChild
+file MarinePlant MapObj/MarinePlant
+file MessageArea Area/MessageArea
+file NeedleBlock MapObj/NeedleBlock
+file NeedleFloor MapObj/NeedleFloor
+file NeedlePlant Enemy/NeedlePlant
+file C_003C67D8 Layout/PhotoLayout
+file CountUpCoin Item/CountUpCoin
+file F_0012ADDC Item/CoinCollectAppearBound
+file F_0012AE24 Item/CoinCollectExeBound
+file CounterCoin Layout/CounterCoin
+file GuideView3D Layout/GuideView3D
+file F_0012E01C MapObj/KoopaPillarExeBreak
+file F_0012E284 MapObj/KoopaSwitchExePress
+file F_0012E934 MapObj/KoopaSwitchExeTurn
+file F_00130290 Layout/PhotoLayoutWait
+file Barrel MapObj/Barrel
+note CoinCollect One of a course's three Star Medals.
+note KinopioTelescope A Toad far away who does something when he is found with the telescope.
+note KinopioPropeller The propeller block a Toad wears.
+note CoinRotater Turns all coins of a stage together.
+note GhostPlayer A ghost that repeats what the player did 30 steps ago.
+note GhostPlayerFrame What the player looked like in one step.
+note KickKoura An empty shell that slides away when it is kicked.
+note ItemMoveParam How an item falls and slides, on land and (from 10) in water.
+note Barrel Bowser holds it in his hand and throws it in the last battle.
+note KoopaPillar mBreakType: 0 for KoopaPillar, 1 for KoopaLavaBreakPillar, which leaves its base behind.
+note KoopaSwitch The switch behind Bowser: it breaks the bridge or the pillars linked to it.
+note KoopaParts The models and objects that belong to Bowser's battle.
+note KoopaMovePointKeeper The places Bowser jumps to, and the jump from one to the next.
+note Koopa Bowser; what he does in which battle is up to his KoopaSequence.
+note KuriboTowerStack The Goombas that still stand on each other, from the lowest up.
+note KuriboTower A tower of Goombas (up to ten).
+note MarinePlant A water plant that sways when it is touched and may hold a 1-Up Mushroom.
+note NeedleBlock A block with spikes that may move along a rail.
+note NeedleFloor A floor whose spikes come out again and again; stage switches start and stop it.
+note PhotoLayout A picture of the photo album or the end roll; its panes move when the console is shaken.
+note StreetPassObj The room of a mystery box: when all its enemies are beaten, coins and perhaps a Star Medal come out.
+note SeRepeater Plays a sound again and again, at mFirstStep for the first time.
+note 0012AE24 The medal of a mystery box or StreetPassObj drops and bounces until it is slow.
+note 0012BA04 The effect depends on the last digit of the time left: 1 crackers, 3 fireworks, 6 balloons.
+note StreetPassObjPattern What comes out of the four places of the room, for one kind of course.
+field CoinCollect 60 al::MtxConnector* mMtxConnector
+field CoinCollect 64 LifeTimer* mLifeTimer
+field CoinCollect 68 sead::Vector3f mInitTrans
+field CoinCollect 74 sead::Quatf mInitQuat
+field CoinCollect 84 s32 mCollectCoinIndex
+field CoinCollect 88 s32 mLifeTime
+field CoinCollect 8C f32 mRailSpeed
+field CoinCollect 90 sead::Vector3f mClippingCenter
+field CoinCollect 9C bool mIsConnect
+field CoinCollect 9D bool mIsMystery
+field CoinCollect 9E bool mIsStopAtRailEnd
+field CoinCollect A0 sead::Vector3f mCoinAppearOffset
+field CoinCollect AC sead::Vector3f mThrowStartTrans
+field KinopioTelescope 60 KinopioTelescopeType mType
+field KinopioTelescope 64 f32 mJudgeRadius
+field KinopioTelescope 68 CoinCollect* mCoinCollect
+field KinopioTelescope 6C s32 mRailPointNo
+field KinopioTelescope 74 bool mIsEmitLookAt
+field KinopioTelescope 78 const char* mHeySeName
+field KinopioTelescope 7C s32 mHeySeTimer
+field KinopioTelescope 70 KinopioPropeller* mPropeller
+field KinopioPropeller 0 al::LiveActor* mHost
+field KinopioPropeller 4 al::LiveActor* mBlockModel
+field KinopioPropeller 8 al::LiveActor* mPropellerModel
+field KinopioPropeller C sead::Matrix34f mBlockMtx
+field KinopioPropeller 3C sead::Matrix34f mPropellerMtx
+field StreetPassObj 64 sead::PtrArrayImpl* mTargets
+field StreetPassObj 68 s32 mPatternIndex
+field StreetPassObj 6C bool mIsOneUp
+field CoinCharger 8 GameCountUp* mGameCountUp
+field CoinCharger C s32 mCoinNum
+field CoinCharger 10 s32 mAddedCoinNum
+field CoinCharger 14 al::AudioKeeper* mAudioKeeper
+field CoinRotater 64 f32 mAngleFast
+field CoinRotater 68 sead::Matrix34f mMtxFast
+field CoinRotater 98 f32 mAngleSlow
+field CoinRotater 9C sead::Matrix34f mMtxSlow
+field C_003C5E78 60 const char* mArchiveName
+field FireBarCore 60 C_003D3520** mFireBars
+field FireBarCore 64 s32 mFireBarNum
+field FireBarCore 68 f32 mRotateSpeed
+field FireBarCore 6C f32 mAngle
+field GhostPlayer 60 CoinCharger* mCoinCharger
+field GhostPlayer 64 bool mIsRecordHidden
+field GhostPlayer 65 bool mIsOutsideArea
+field GhostPlayer 66 bool mIsRecorded
+field GhostPlayer 67 bool mIsActive
+field GhostPlayer 68 bool mIsStopped
+field GhostPlayer 69 bool mIsHide
+field GhostPlayer 6A bool mIsBig
+field GhostPlayer 6B bool mIsNeedResetPosition
+field GhostPlayer 6C bool mIsGoalDeath
+field GhostPlayer 70 s32 mReviveTimer
+field GhostPlayer 74 s32 mStopTimer
+field GhostPlayer 78 s32 mRestartTimer
+field GhostPlayerFrame 0 sead::Vector3f mTrans
+field GhostPlayerFrame C sead::Vector3f mRotate
+field GhostPlayerFrame 18 f32 mAnimFrame
+field GhostPlayerFrame 1C const char* mActionName
+field GhostPlayerFrame 20 bool mIsHidden
+field GhostPlayerRecorder 4 GhostPlayerFrame* mFrames
+field GhostPlayerRecorder 8 GhostPlayer* mGhostPlayer
+field GhostPlayerRecorder C s32 mFrameNum
+field GhostPlayerRecorder 10 s32 mWriteIndex
+field GhostPlayerRecorder 1C bool mIsFirstLap
+field GuideView3D 30 GuideView3DState mState
+field GameDataCommon 44 bool mIsView3DBack
+field GhostPlayerRecorder 1D bool mIsLastHidden
+field KickKoura 60 sead::Matrix34f mHitWallMtx
+field KickKoura 90 sead::Quatf mBaseQuat
+field KickKoura A0 sead::Vector3f mKickDir
+field KickKoura AC f32 mAngle
+field KickKoura B0 f32 mRotateSpeed
+field KickKoura B4 s32 mAttackNum
+field KickKoura BC s32 mReactionNum
+field KickKoura C0 s32 mOutOfViewStep
+field KickKoura C4 s32 mKickWaitTimer
+field KinokoOneUp 70 sead::Vector3f mClippingCenter
+field KinokoOneUp 68 ItemMoveParam* mMoveParam
+field KinokoOneUp 6C C_003D6EE0* mScaleState
+field KinokoSuper 64 ItemMoveParam* mMoveParam
+field KinokoSuper 68 C_003D6EE0* mScaleState
+field Barrel 64 f32 mSpeed
+field Barrel 68 s32 mThrownStep
+field Barrel 6C const sead::Matrix34f* mHoldMtx
+field Barrel 70 const sead::Vector3f* mHoldOffset
+field Barrel 74 al::BreakModel* mBreakModel
+field KoopaPillar 60 al::LiveActor* mBaseCollision
+field KoopaPillar 68 C_003CBE94* mBreakModel
+field KoopaPillar 6C KoopaPillarItem mItem
+field KoopaPillar 70 s32 mBreakType
+field KoopaPillar 74 bool mIsStayAfterBreak
+field KoopaSwitch 60 al::CollisionObj* mOffCollision
+field KoopaSwitch 64 PlayerBindPuppet* mPuppet
+field KoopaSwitch 68 bool mIsLast
+field KoopaSwitch 6C al::LiveActorGroup* mBreakPillarGroup
+field KoopaSwitch 70 f32 mTurnSpeed
+field KoopaCameras 0 al::CameraTicket* mBattleCamera
+field KoopaCameras 4 al::CameraTicket* mDashCamera
+field KoopaCameras 8 al::CameraTicket* mBattleEndCamera
+field KoopaCameras C al::CameraTicket* mLastDemoCamera
+field KoopaCameras 10 al::CameraTicket* mRoarCamera
+field KoopaFires 10 f32 mScaleRate
+field KoopaFires 14 f32 mSpeedRate
+field KoopaParts 0 al::LiveActor* mTrueFormModel
+field KoopaParts 4 al::LiveActor* mTrueFormLeafModel
+field KoopaParts 8 C_003D4DE0* mDoor
+field KoopaParts C KoopaSwitch* mSwitch
+field KoopaParts 10 KoopaSwitch* mLastSwitch
+field KoopaParts 14 KoopaFires* mFires
+field KoopaParts 18 KoopaFires* mLongFires
+field KoopaParts 20 KoopaBeam* mBeam
+field KoopaParts 24 al::JointLookAtController* mEyeController
+field KoopaMovePointKeeper 0 al::LiveActor* mHost
+field KoopaMovePointKeeper C s32 mPointIndex
+field KoopaMovePointKeeper 10 sead::Vector3f mStartTrans
+field KoopaMovePointKeeper 1C sead::Quatf mStartQuat
+field KoopaMovePointKeeper 2C sead::Vector3f mEndTrans
+field KoopaMovePointKeeper 38 sead::Quatf mEndQuat
+field Koopa 60 al::AreaObjGroup* mAreaGroup
+field Koopa 64 KoopaCameras* mCameras
+field Koopa 68 KoopaParts* mParts
+field Koopa 6C KoopaMovePointKeeper* mMovePointKeeper
+field Koopa 70 KoopaSequence* mSequence
+field KuriboTowerStack 0 KuriboTowerChild* mChildren[10]
+field KuriboTowerStack 28 s32 mTopIndex
+field KuriboTower 60 al::LiveActorGroup* mChildGroup
+field KuriboTower 64 KuriboTowerStack* mStack
+field KuriboTower 68 s32 mChildNum
+field KuriboTower 6C s32 mInvincibleTimer
+field KuriboTower 70 al::MtxConnector* mMtxConnector
+field RailPointList 0 al::LiveActor* mHost
+field RailPointList C bool mIsReturn
+field RailPointList 10 sead::Vector3f mReturnPos
+field KuriboTower 78 RailPointList* mRailPoints
+field KuriboTower 7C al::AreaObjGroup* mAreaGroup
+field KuriboTower 80 al::AreaObj* mAreaObj
+field KuriboTower 84 sead::Vector3f mAreaTrans
+field KuriboTower 90 sead::Vector3f mNearestPos
+field KuriboTower 9C s32 mMaxPressedNum
+field KuriboTower A0 bool mIsCheckWall
+field KuriboTowerChild 60 KuriboTower* mTower
+field KuriboTowerChild 64 WalkerStateAttack* mStateAttack
+field KuriboTowerChild 68 WalkerStateChase* mStateChase
+field KuriboTowerChild 6C WalkerStateFind* mStateFindPlayer
+field KuriboTowerChild 70 WalkerStateWander* mStateWander
+field KuriboTowerChild 74 EnemyStateBlowDown* mStateBlowDown
+field KuriboTowerChild 78 al::HitSensor* mKickStoneSensor
+field MarinePlant 60 s32 mItemType
+field MarinePlant 64 s32 mAppearedItemNum
+field MarinePlant 68 s32 mItemNum
+field MarinePlant 6C bool mIsPlayerTouching
+field MarinePlant 70 sead::Quatf mBaseQuat
+field NeedleBlock 60 f32 mRailSpeed
+field NeedleBlock 64 s32 mStopStep
+field NeedleBlock 68 sead::Vector3f mInitTrans
+field NeedleBlock 74 sead::Quatf mInitQuat
+field NeedleBlock 84 bool mIsConnect
+field NeedleBlock 88 al::MtxConnector* mMtxConnector
+field NeedleBlock 8C sead::Vector3f mClippingCenter
+field NeedleFloor 60 al::LiveActor* mNeedleCollision
+field NeedleFloor 64 s32 mStartDelay
+field NeedleFloor 68 s32 mWaitStep
+field NeedleFloor 6C s32 mAttackStep
+field NeedlePlant 60 EnemyStateBlowDown* mStateBlowDown
+field PhotoLayout 30 const char* mArchiveName
+field PhotoLayout 34 PaneMovement** mPaneMovements
+field PhotoLayout 38 s32 mPaneMovementNum
+field PhotoLayout 3C s32 mNoShakeStep
+field PhotoLayout 40 s32 mSkipStartFrame
+field PhotoLayout 44 bool mIsStopMovement
+field PhotoLayout 45 bool mIsIgnoreAccel
+field ItemDirector 4C CoinCharger* mCoinCharger
+field ItemDirector 50 bool mIsValidPopCoin
+field StreetPassObj 60 StreetPassObjPatternList* mPatterns
+field StreetPassObj 70 CoinPopUpGatheringObserver* mCoinObserver
+field CoinCollect 9F bool mIsFixCoinCount
+field SeRepeater 0 s32 mFirstStep
+field SeRepeater 4 s32 mInterval
+field SeRepeater 8 s32 mStep
+field KinopioTelescope 80 SeRepeater* mHelpSeRepeater
+field CountUpCoin 5E bool mIsDelayGetSe
+field StreetPassObjInfo 0 const char* mType
+field StreetPassObjInfo 4 s32 mReward
+field StreetPassObjPattern 0 s32 mPtrNum
+field StreetPassObjPattern 4 s32 mPtrNumMax
+field StreetPassObjPattern 8 StreetPassObjInfo** mPtrs
+field StreetPassObjPattern C StreetPassObjInfo* mFree
+field StreetPassObjPattern 10 void* mWork
+field StreetPassObjPatternList 0 s32 mPtrNum
+field StreetPassObjPatternList 4 s32 mPtrNumMax
+field StreetPassObjPatternList 8 StreetPassObjPattern** mPtrs
+field StreetPassObjPatternList C StreetPassObjPattern* mFree
+field StreetPassObjPatternList 10 void* mWork
+func 00332A40 bool al::isPaneGroupAnimEnd(const al::LayoutActor* layout, const char* groupName, s32 index)
+func 0027AA2C CoinCollect::CoinCollect(const sead::SafeString& name)
+func 0012AB30 void rp::appearCoinCollectFromEnemy(const al::LiveActor* actor)
+func 0012AB6C void CoinCollect::appearFromEnemy(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0012ABF0 void CoinCollect::appearThrow(const sead::Vector3f& startTrans)
+func 0012ADB4 void rp::appearCoinCollectBound(const al::LiveActor* actor, const sead::Vector3f& trans)
+func 0012ADDC void CoinCollect::appearBound(const sead::Vector3f& trans)
+func 0012AE24 void CoinCollect::exeBound()
+func 0012B3AC void CoinCollect::startMove()
+func 0011BA14 CoinCollect* ItemDirector::getCoinCollect(const al::LiveActor* actor)
+func 00176C3C void rp::setGotCollectCoin(s32 index)
+func 0025B7E4 bool rp::isGotCollectCoin(s32 index)
+func 002CCC88 void rp::getCollectCoin(s32 index)
+func 0016E148 KinopioTelescope::KinopioTelescope(const sead::SafeString& name)
+func 0016D254 void KinopioPropeller::rotateFast()
+func 0016D268 void KinopioPropeller::rotateSlow()
+func 0016D27C void KinopioPropeller::updateMtx()
+func 0016D3B4 KinopioPropeller::KinopioPropeller(al::LiveActor* host, const al::ActorInitInfo& info)
+func 0016DAB4 bool KinopioTelescope::tryChangeNerveByRailPoint()
+func 002130F0 void KinopioTelescope::exeThrowItem()
+func 0012B6EC CountUpCoin::CountUpCoin(const sead::SafeString& name)
+func 00326808 bool CoinCharger::isEnd()
+func 0012B91C void CounterCoin::startAppear()
+func 002D565C void FixMapParts::initMapParts(const al::ActorInitInfo& info)
+func 0012CBE0 GhostPlayer::GhostPlayer(const sead::SafeString& name)
+func 0018D398 void GhostPlayerRecorder::create(s32 frameNum)
+func 0018D3F8 GhostPlayerFrame::GhostPlayerFrame()
+func 0018D458 void GhostPlayerRecorder::apply(GhostPlayer* ghostPlayer, bool isApplyAnim, bool isApplyPose, s32 delay)
+func 0018D604 bool GhostPlayerRecorder::isRecorded(s32 delay)
+func 0012C678 void GhostPlayerRecorder::stopGhostPlayer(s32 delay, bool isGoal)
+func 0012C6A0 void GhostPlayerRecorder::restartGhostPlayer(s32 delay)
+func 002CCA3C void rp::stopGhostPlayer(s32 delay)
+func 002CE9FC void rp::stopGhostPlayerByGoal(s32 delay)
+func 002CCE6C void rp::restartGhostPlayer(s32 delay)
+func 00270458 void CoinCharger::start(const sead::Vector3f& trans, s32 coinNum, bool isFixed)
+func 0012D0B0 GuideView3D::GuideView3D(const al::LayoutInitInfo& info)
+func 0012CEA8 void GuideView3D::updateInput()
+func 0012CC84 void GuideView3D::invalidate()
+func 0012CCA4 void GuideView3D::validate()
+func 0016ADB4 void rp::setView3DBack()
+func 0016AEB0 void rp::setView3DFront()
+func 00270370 bool rp::isView3DBack()
+func 00270384 bool rp::isView3DEnabled()
+func 0024ED74 void al::hideLayout(al::LayoutActor* layout)
+func 0024EAD0 void al::showLayout(al::LayoutActor* layout)
+func 0018D638 void GhostPlayerRecorder::record()
+func 0027ABEC KickKoura::KickKoura(const sead::SafeString& name)
+func 0031CB7C void KickKoura::startReaction(u32 msg, al::HitSensor* self, al::HitSensor* other)
+func 0031D38C void KickKoura::startMove(u32 msg, al::HitSensor* other, al::HitSensor* self, bool isPlayerKick)
+func 0031CD20 void KickKoura::appearRotate(const sead::Vector3f& trans, const sead::Quatf& quat, f32 rotateSpeed)
+func 0031D244 void KickKoura::exeWait()
+func 0021E1D0 void rp::appearOneUpPopUp(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002CCEA4 void rp::appearOneUp(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 001BCF10 f32 al::calcSpeedH(const al::LiveActor* actor)
+func 001E28D0 bool al::sendMsgKickKouraAttack(al::HitSensor* receiver, al::HitSensor* sender)
+func 00331424 bool al::isOutOfClippingFrustum(const al::LiveActor* actor, f32 radius, f32 farDistance)
+func 0026E9E8 bool al::isSensorKickKoura(const al::HitSensor* sensor)
+func 00279E84 void al::addVelocityToGravity(al::LiveActor* actor, f32 accel)
+func 00279E54 void al::scaleVelocity(al::LiveActor* actor, f32 scale)
+func 0012D2D0 void KinokoOneUp::appearByStageSwitch()
+func 0012D224 void KinokoOneUp::appearPopUpForwardByStageSwitch()
+func 0012D5DC KinokoOneUp::KinokoOneUp(const sead::SafeString& name)
+func 002805B0 void rp::appearItem(al::LiveActor* item, const sead::Vector3f& trans, const sead::Quatf& quat, const al::Nerve* nerve)
+func 002D1914 const sead::Vector3f* rp::getPlayerFront()
+func 00280164 ItemMoveParam::ItemMoveParam()
+func 002801B0 C_003D6EE0* rp::createItemScaleState()
+func 0021421C void rp::startItemWait(al::LiveActor* actor, const char* actionName)
+func 0027A988 KinokoSuper::KinokoSuper(const sead::SafeString& name)
+func 0025A2C8 Barrel::Barrel(const sead::SafeString& name)
+func 0012E22C KoopaPillar::KoopaPillar(const sead::SafeString& name)
+func 0012E01C void KoopaPillar::exeBreak()
+func 0025A930 KoopaSwitch::KoopaSwitch(const sead::SafeString& name)
+func 0012E284 void KoopaSwitch::exePress()
+func 0012E934 void KoopaSwitch::exeTurn()
+func 0012E3E4 void KoopaSwitch::forcePress()
+func 0012E64C void KoopaSwitch::breakPillars()
+func 0026F96C void KoopaSwitch::endPress()
+func 0026FA74 void al::tryOnStageSwitchA(al::IUseStageSwitch* user)
+func 0026F9E4 void al::tryOnStageSwitchB(al::IUseStageSwitch* user)
+func 0026FBE8 void al::tryOnSwitchDeadOn(al::IUseStageSwitch* user)
+func 0026FC5C void al::initSwitchDeadOn(al::IUseStageSwitch* user, const al::ActorInitInfo& info)
+func 0026F9A8 bool rp::endBindAndPuppetNull(PlayerBindPuppet** puppet)
+func 00273048 void rp::setPuppetVelocity(PlayerBindPuppet* puppet, const sead::Vector3f& velocity)
+func 00273098 void rp::setPuppetFront(PlayerBindPuppet* puppet, const sead::Vector3f& front)
+func 0026F960 const sead::Vector3f& rp::getPuppetFront(const PlayerBindPuppet* puppet)
+func 0026FAE8 bool rp::isPuppetActionEnd(const PlayerBindPuppet* puppet)
+func 002732F4 bool rp::isPlayerHipDrop(const al::HitSensor* playerSensor)
+func 002F84AC Koopa::Koopa(const sead::SafeString& name)
+func 00141CE4 const char* rp::getKoopaArchiveName(const char* koopaName)
+func 00141D44 const char* rp::getKoopaName(const al::ActorInitInfo& info)
+func 00142350 KoopaParts* rp::createKoopaParts(const char* koopaName, al::MapObjActor* koopa, const al::ActorInitInfo& info)
+func 0014257C KoopaCameras* rp::createKoopaCameras(const char* koopaName, al::MapObjActor* koopa, const al::ActorInitInfo& info)
+func 00141F00 KoopaSequence* rp::createKoopaSequence(const char* koopaName, Koopa* koopa, const al::ActorInitInfo& info)
+func 0015ED1C KoopaMovePointKeeper::KoopaMovePointKeeper(al::LiveActor* host, const al::ActorInitInfo& info)
+func 0016E1AC KoopaParts::KoopaParts(al::MapObjActor* koopa, const al::ActorInitInfo& info, const char* trueFormArchiveName, const char* fireName, const char* secondFireName, bool isLookAtEyes, const sead::Vector3f* a7)
+func 0017F910 KoopaCameras::KoopaCameras(al::MapObjActor* koopa, const al::ActorInitInfo& info, bool isLast)
+func 0025A838 KoopaFires::KoopaFires(void* parts, const al::ActorInitInfo& info, const char* fireName, s32 num)
+func 00141D38 void Koopa::endSwitchPress()
+func 00141DF8 void Koopa::resetFireRate()
+func 00141E24 void Koopa::startBlowDamage(f32 speedH, f32 speedUp)
+func 00141EC8 void Koopa::shootBeam()
+func 001426C8 void Koopa::endBattle()
+func 002674A4 KoopaFire* KoopaFires::shoot(const sead::Vector3f& trans, const sead::Vector3f& velocity, s32 a3, const char* effectName)
+func 0012F1FC KuriboTower::KuriboTower(const sead::SafeString& name)
+func 0012EBB0 void KuriboTower::stackChildren()
+func 0012EDFC bool KuriboTower::isHitWall(const sead::Vector3f& pos, const sead::Vector3f& offset, const sead::Vector3f& dir, f32 height, f32 back, f32 length)
+func 0012EF08 s32 KuriboTower::updateMaxPressedNum()
+func 0026F160 void KuriboTower::removeChild(al::LiveActor* child)
+func 0012EDBC void KuriboTower::startAttackAll()
+func 0012EDF0 void KuriboTower::startInvincible()
+func 002597F0 s32 KuriboTower::calcPressedNum()
+func 00153C54 RailPointList::RailPointList(al::LiveActor* host, s32 a2)
+func 0026F3A8 void al::MtxConnector::multVec(sead::Vector3f* out, const sead::Vector3f& pos)
+func 0026F3FC al::AreaObj* al::AreaObjGroup::getAreaObj(s32 index)
+func 0026F150 al::AreaObj* al::tryFindAreaObj(const al::AreaObjGroup* group, const sead::Vector3f& pos)
+func 0026EFD4 bool al::keepInArea(sead::Vector3f* nearestPos, al::LiveActor* actor, const al::AreaObjGroup* group, const al::AreaObj* areaObj)
+func 00170738 bool KuriboTowerChild::tryStartWander()
+func 0017098C bool KuriboTowerChild::tryStartSurprise()
+func 00170A08 void KuriboTowerChild::setWanderCenter(f32 x, f32 y, f32 z)
+func 00170A44 void KuriboTowerChild::becomeBottom()
+func 00170AD8 void KuriboTowerChild::startAttack()
+func 00170C1C void KuriboTowerChild::initNerveStates()
+func 00170304 void KuriboTowerChild::exeWalkRail()
+func 001707BC void KuriboTowerChild::exeHipDropPressDown()
+func 00170E08 KuriboTowerChild::KuriboTowerChild(const sead::SafeString& name)
+func 0025985C bool KuriboTower::isTop(const al::LiveActor* child)
+func 00259888 bool KuriboTower::isOnLowerChild(const al::LiveActor* child)
+func 00259948 bool KuriboTower::isBottom(const al::LiveActor* child)
+func 0032685C s32 KuriboTower::getStackIndex(const al::LiveActor* child)
+func 00326894 bool KuriboTower::isChildSensor(const al::HitSensor* sensor)
+func 0032691C f32 KuriboTower::calcPressedHeight(const al::LiveActor* child)
+func 003269A4 bool KuriboTower::isNotInvincible()
+func 003269B8 bool KuriboTower::tryNextRailPoint(const al::LiveActor* child, f32 distance)
+func 003269E0 KuriboTowerChild* KuriboTower::getTopChild()
+func 003269FC al::LiveActor* KuriboTower::getChild(s32 index)
+func 00259974 KuriboTowerChild* KuriboTower::getBottomChild()
+func 0025A28C KuriboTowerChild* KuriboTower::getLowerChild(const al::LiveActor* child)
+func 002597E0 bool KuriboTower::isExistArea()
+func 00259400 void KuriboTower::reflectAtWall(al::LiveActor* child)
+func 00259A7C void KuriboTowerChild::updateVelocity(const WalkerStateParam* param)
+func 00259990 void KuriboTowerChild::followLowerChild()
+func 003285A4 bool RailPointList::isNearPoint(const al::LiveActor* actor, f32 distance)
+func 0027994C void RailPointList::next()
+func 00270F38 bool al::tryGetArg1(bool* arg, const al::ActorInitInfo& info)
+func 0026EE28 bool al::tryGetArg2(bool* arg, const al::ActorInitInfo& info)
+func 00270EE4 bool al::tryGetArg4(f32* arg, const al::ActorInitInfo& info)
+func 002730F0 bool al::tryGetArg7(s32* arg, const al::ActorInitInfo& info)
+func 0026EE50 bool al::tryGetArg0(s32* arg, const al::ByamlIter& placementInfo)
+func 0026EE3C void rp::useMessageWindow()
+func 0026EDD4 bool al::initStageSwitchB(al::IUseStageSwitch* user, const al::ActorInitInfo& info)
+func 0026EDB4 void al::setEffectInWater(al::IUseEffectKeeper* user, bool isInWater)
+func 0021436C void rp::appearPopCoinAbove(al::LiveActor* actor)
+func 0021E2C8 bool al::isNear(const al::LiveActor* actor, const al::LiveActor* other, f32 distance)
+func 00256A6C s32 rp::getCollectCoinNum()
+func 002CEE50 void rp::replaceTextChar(al::LayoutActor* layout, const char* paneName, s32 index, bool isGot)
+func 00187A90 void rp::startCollectCoinGet(s32 index)
+func 0012F644 MarinePlant::MarinePlant(const sead::SafeString& name)
+func 0012F6D0 MessageArea::MessageArea(const char* name)
+func 0012FAB0 NeedleBlock::NeedleBlock(const sead::SafeString& name)
+func 0012FE60 NeedleFloor::NeedleFloor(const sead::SafeString& name)
+func 0012FE2C void NeedleFloor::startByStageSwitch()
+func 0012FE20 void NeedleFloor::stopByStageSwitch()
+func 001301A4 NeedlePlant::NeedlePlant(const sead::SafeString& name)
+func 0025E894 PhotoLayout::PhotoLayout(const char* name, const char* archiveName, const al::LayoutInitInfo& info, const char* suffix)
+func 00213A58 void PhotoLayout::updateMovement()
+func 0026EC38 u8* rp::getLayoutByml(const sead::SafeString& archiveName, const sead::SafeString& bymlName)
+func 0026ED0C bool al::isPadShaken(s32 port, f32 threshold)
+func 001DB45C const sead::Vector3f* al::getPadAcceleration(s32 port)
+func 0027C794 void al::multMtx(sead::Matrix34f* out, const sead::Matrix34f& a, const sead::Matrix34f& b)
+func 00243934 void al::setSklAnimFrameRate(al::LiveActor* actor, s32 index, f32 rate)
+func 002702E4 void al::makeQuatUpFront(sead::Quatf* out, const sead::Vector3f& up, const sead::Vector3f& front)
+func 0026F740 bool rp::isKuriboTowerChildPressed(const al::LiveActor* child)
+func 00142DA4 void KoopaBeam::shoot(const sead::Vector3f& trans)
+func 00336F68 bool al::isEffectEmitting(const al::IUseEffectKeeper* user, const char* effectName)
+func 0028AA58 s32 strcmp(const char* a, const char* b)
+func 0026FD68 void al::makeMtxRT(sead::Matrix34f* out, const sead::Vector3f& rotate, const sead::Vector3f& trans)
+func 0025A980 void al::initActorWithArchiveAndSuffix(al::LiveActor* actor, const al::ActorInitInfo& info, const sead::SafeString& archiveName, const char* suffix)
+func 00326DE4 s32 rp::getCoinNum()
+func 002CD3A8 void rp::startCoinCharger(s32 coinNum, bool isFixed, f32 x, f32 y, f32 z)
+func 002CCF9C void rp::appearKinokoSuper(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0026BDC4 void rp::appearOneUpPopUpForward(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0027071C bool al::initStageSwitchKill(al::IUseStageSwitch* user, const al::ActorInitInfo& info)
+func 0026F768 void al::setVelocityJump(al::LiveActor* actor, f32 speed)
+func 0026BFDC void al::setVecLength(sead::Vector3f* vec, f32 length)
+func 0026F91C bool al::isReverseDirection(const sead::Vector3f& a, const sead::Vector3f& b, f32 tolerance)
+func 0026DE2C const char* al::getPlayingActionName(const al::LiveActor* actor)
+func 0023FED8 void al::calcNearestAreaObjEdgePos(sead::Vector3f* out, const al::AreaObj* areaObj, const sead::Vector3f& pos)
+func 0026CC10 void al::faceToTarget(al::LiveActor* actor, const sead::Vector3f& target)
+func 0027032C void rp::getOneUp(f32 x, f32 y, f32 z)
+func 002700F0 void FireBar::updatePose(const sead::Matrix34f& mtx)
+func 00270418 bool al::isInAreaObj(const char* areaName, const sead::Vector3f& pos)
+func 001BF9FC void al::deleteEffect(al::IUseEffectKeeper* user, const char* effectName)
+func 0027BE98 void al::emitEffect(al::IUseEffectKeeper* user, const char* effectName, const sead::Vector3f* pos)
+func 0026A9F4 void al::showModel(al::LiveActor* actor)
+func 00138C7C void rp::addPlayerLeft(s32 num)
+func 002CC784 void rp::startOneUpLayout(f32 x, f32 y, f32 z)
+func 0025AC64 bool al::turnToRailDir(al::LiveActor* actor, f32 degree)
+func 0025AB78 s32 al::getRailPointNo(const al::LiveActor* actor)
+func 00336E2C f32 al::calcRailSectionLength(const al::LiveActor* actor, s32 pointNo)
+func 0025AB34 s32 al::getRailPointArg0(const al::LiveActor* actor, s32 pointNo)
+func 0025AC20 s32 al::getRailPointArg1(const al::LiveActor* actor, s32 pointNo)
+func 001D2A7C s32 al::getRailPointArg2(const al::LiveActor* actor, s32 pointNo)
+func 001D2AC0 s32 al::getRailPointArg6(const al::LiveActor* actor, s32 pointNo)
+func 001D2B04 s32 al::getRailPointArg7(const al::LiveActor* actor, s32 pointNo)
+func 002CC97C void rp::validatePopCoin()
+func 002CCB84 void rp::invalidatePopCoin()
+func 00144DF4 StreetPassObj::StreetPassObj(const sead::SafeString& name)
+func 00166F34 s32 TentenGenerator::getTentenNum()
+func 00167424 al::LiveActor* TentenGenerator::getTenten(s32 index)
+func 002D1488 void rp::appearPopCoinsToTarget(al::LiveActor* actor, IUseCoinObserver* target, const sead::Vector3f& trans, const sead::Vector3f& dir, f32 range, s32 num, bool isCountUp)
+func 001CF6C8 void SeRepeater::update(al::IUseAudioKeeper* user, const char* seName)
+func 001CF724 SeRepeater::SeRepeater(s32 firstStep, s32 interval)
+func 00262434 f32 al::getSklAnimFrameRate(const al::LiveActor* actor, s32 index)
+func 00265EC4 sead::Vector3f* al::getCollidedWallNormal(const al::LiveActor* actor)
+func 00265ED0 sead::Vector3f* al::getCollidedWallPos(const al::LiveActor* actor)
+func 0025E6D8 al::HitSensor* al::tryGetCollidedWallSensor(const al::LiveActor* actor)
+func 0025E408 void al::calcPosBetweenSensors(sead::Vector3f* out, const al::HitSensor* sensor1, const al::HitSensor* sensor2, f32 offset)
+func 0025E510 bool al::sendMsg23(al::HitSensor* receiver, al::HitSensor* sender)
+func 00259B18 f32 powF(f32 x, f32 y)
+func 002538AC bool al::reboundVelocityFromCollision(al::LiveActor* actor, f32 floorRate, f32 wallRate, f32 ceilingRate, f32 minSpeed)
+func 00278B90 void al::setSeParam(S_00278B90* sound, s32 index, s32 value)
+func 00270F4C S_00278B90* al::startSeByNameWithVolume(const al::IUseAudioKeeper* user, const sead::SafeString& soundName, f32 volume)
+func 0026C9C4 void al::appendJointLookAt(al::JointLookAtController* controller, const al::LiveActor* actor, const char* jointName, const sead::Vector2f* rangeYaw, f32 rate, const sead::Vector2f* rangePitch, const sead::Vector3f* jointFront, const sead::Vector3f* jointUp, const char* baseJointName, const sead::Vector3f* baseFront, const sead::Vector3f* baseUp)
+local 0012C220 shadowLength=b14 isShowShadow=b10
+local 0012B010 shadowLength=b40 coinAppearHeight=b3c objectName=b30 fixCoinCount=b2c suffix=2a,0.0.r3 archiveName=2d,0.5000.r0 isMystery=0,0.6.r0 coinIndex=16,0.1.r0 isGot=16,0.3.r0 isShadowLengthGiven=40,0.4.r0 isRail=7a,0.1.r0 isHeightGiven=9e,0.4.r0 isListening=b3,0.16.r0
+local 00187A90 effectNames=b30 gotFlags=13,0.7.r1 isGot1=13,0.12.r2 isGot2=13,0.13.r1 gotNum=45,0.3.r0
+local 00355D8C rate=a,0.3.s16 transY=a,0.16.r5 heightDiff=a,0.19.s1 arc=24,0.1.s0
+local 0016D4C8 voiceType=9,0.5.r0 jumpStepArg=29,0.23.r0 jumpStep=29,0.24.r6 rate=41,0.3.s17 jumpHeight=52,1.0.s16 isLowJump=54,0.0.r0 transY=57,0.4.r5 arc=57,0.7.s0
+local 0016D920 flyStepArg=25,0.2.r0 flyStep=25,0.3.r5
+local 0016DAB4 pointNo=0,0.1.r0 moveType=6,0.3.r0
+local 0016DBA8 colorFrame=b20 heySeType=b1c isPropeller=b18 heySeName=28,0.0.r0 coinCollect=58,0.1.r0 waitFoundState=8f,0.6.r0
+local 00362914 moveType=11,0.7.r0
+local 00362A2C waitStep=9,0.2.r0
+local 00144144 objIndex=108,1.0.r1 enemyName=116,0.1.r7 reward=120,0.1.r9 targetArray=0,0.13.r0 patternTable=15,0.24.r0 patternNum=3a,0.3.r0 objNum=82,0.1.r0 linkNum=db,0.2.r0 creator=1ab,0.2.r0 enemyLinkNum=1b1,0.2.r0 tailSearch=174,0.1.r0 tower=143,0.1.r0 towerStack=14d,0.4.r0 childIndex=14d,0.5.r4 childNum=166,0.0.r0 coinObserver=239,0.10.r0 targetIndex=24f,1.0.r4 isListening=25d,0.15.r0
+local 00144B78 target=a,1.0.r6 farthestDistance=7a,1.0.s16 farthestIndex=7a,1.1.r6 offset=66,0.3.r1 diffX=66,0.8.s0 diffY=66,0.9.s2 diffZ=66,0.11.s1 distance=66,0.16.s0
+local 0012AE24 volume=57,0.4.s0
+local 0012B3B8 velocityY=1c,0.2.r0
+local 0012B578 velocityY=1f,0.2.r0
+local 0012B72C angleFast=0,0.4.s0 wrappedAngleFast=0,0.8.s0 angleSlow=0,0.21.s0 wrappedAngleSlow=0,0.25.s0
+local 0012BA04 effectName=1b,1.1.r0 actionSeName=1b,1.0.r5 lastDigit=6,0.17.r0 isLastCourse=23,0.2.F0
+local 00356308 actionName=a,1.0.r1
+local 0012BEC0 lengthType=b64 objectName=b50 angleRadian=3e,0.1.s0 dirX=3e,0.4.s17 dirZ=3e,0.6.s0 fireBar=3e,0.25.r9
+local 0012C83C isApplyPose=51,1.0.r3 isRecorded=1d,0.10.r0 isActive=31,1.0.r0 isBegin=3d,0.3.r5
+local 0018D458 frameIndex=0,0.8.r0 playingActionName=d,0.6.r8 playingFrame=15,0.1.s16 frameRate=19,0.1.s17 frameMax=3a,0.2.s0
+local 0012CD20 newState=3f,0.0.r0 isBack=24,0.0.r0
+local 0031C800 speedToOther=54,0.10.s0 attackNum=9a,0.1.r0 seIndex=9f,0.0.r5
+local 0031CB7C isStatueTouch=0,0.5.r0 seIndex=e,0.2.r5
+local 0031CEF0 speedH=6e,0.14.s0 outOfViewStep=ac,0.1.r0
+local 0012DE10 breakArchiveName=ba4 objectName=b18 baseCollisionObj=18,0.3.r0 breakModel=27,0.5.r0
+local 0012E4B4 isReceived=49,0.0.r0 isBindStart=0,0.5.r0 diffX=a,0.8.s0
+local 0012E6B0 offCollisionObj=12,0.1.r0 linkIndex=20,0.8.r4 pillar=55,0.1.r0
+local 00141D44 objectName=b18
+local 00142350 isFound=7,0.3.r0 param=13,0.2.r1 isLookAtEyes=13,0.4.r2 fireName=13,0.5.r3 secondFireName=13,0.5.r12
+local 0015ED1C linkIndex=2a,0.2.r4 points=3f,0.1.r0 pointBuffer=4f,0.3.r0 pointArray=7a,0.0.r6 pointNum=84,0.0.r1
+local 0016E1AC linkActor=65,0.6.r0 beam=aa,1.0.r5 longFires=98,0.1.r0
+local 0012E934 vectors=b48 turnCos=34,0.4.s0 turnDirY=41,0.13.G0
+local 0012EBB0 childTopIndex=d,0.6.r1 stackIndex=d,0.44.F0
+local 0012EDFC isHit=d,1.0.r0
+local 0012EF08 childIndex=0,0.3.r4 newMaxPressedNum=19,0.1.r0
+local 0012EF84 child=32,1.0.r7 childGroup=1d,0.2.r0 towerStack=45,0.1.r0
+local 00153950 childIndex=14,0.2.r5 isRail=2b,0.1.r0 isFallen=4c,0.1.r0 isKept=97,0.2.r0
+local 00153C54 points=0,0.14.r0 pointNum=15,0.3.r0 pointBuffer=1d,0.2.r0 pointQueue=29,0.4.r0 queueNum=29,0.5.r1 queueMax=32,0.2.r2 queueBuffer=32,0.3.r0 queueIndex=32,0.4.r1
+local 0026EFD4 speed=11,0.8.s16
+local 0026F160 childNum=0,0.5.r2 aboveNum=3f,0.4.r3 moved=46,0.1.r2 childIndex=46,0.2.r12
+local 0016FC60 turnDegree=a,0.16.s16
+local 0016FF50 isReceived=b1,0.1.r0
+local 002597F0 childIndex=0,0.3.r4
+local 00259888 isOn=2a,1.0.r0 childNum=0,0.6.r2 childNum2=14,0.6.r2
+local 0032685C childNum=0,0.4.r3
+local 00326894 isFound=0,0.3.r0
+local 0032691C childIndex=0,0.4.r4
+local 00363CEC fallActionName=a,1.0.r1 landActionName=34,1.0.r1
+local 0012F460 objectName=b28 isRandomRotate=b24
+local 0012FB74 objectName=b18 needleCollisionObj=18,0.1.r0
+local 0025E894 movementName=b44 newMovement=6a,0.1.r0 paneMovement=71,0.0.r6 shakeMovement=4a,0.1.r0
+local 0026EC38 existFileName=b12c fileName=ba0 archivePath=b238

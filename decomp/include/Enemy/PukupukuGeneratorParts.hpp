@@ -1,0 +1,8 @@
+#pragma once
+
+
+class PukupukuFromGeneratorNrvAppear;
+class PukupukuGeneratorNrvGenerate;
+
+extern PukupukuGeneratorNrvGenerate sPukupukuGeneratorNrvGenerate;
+extern PukupukuFromGeneratorNrvAppear sPukupukuFromGeneratorNrvAppear;

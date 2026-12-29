@@ -1,0 +1,885 @@
+class 003CE9B8 ProductStateOpening
+class 003D0CA4 ProductStateCourseSelect
+class 003D0CF4 ProductStateKinopioHouse
+class 003D05C4 ProductStateMysteryBox
+class 003CE31C ProductStateEnding
+class 003D06DC SaveDataAccessSequence
+class 003D6914 al::ScreenCapture
+class S_001637EC al::ScreenCaptureExecutor
+class S_001CF588 al::InitializeThread
+class 003A8E90 ProductSequenceNrvTitle
+class 003A8EA0 ProductSequenceNrvOpening
+class 003A8EB0 ProductSequenceNrvCourseSelect
+class 003A8EC0 ProductSequenceNrvStage
+class 003A8ED0 ProductSequenceNrvKinopioHouse
+class 003A8EE0 ProductSequenceNrvMysteryBox
+class 003A8EF0 ProductSequenceNrvEnding
+class 003A8F00 ProductSequenceNrvSave
+class 003A8F10 ProductSequenceNrvGameOverRoom
+class 003A8F20 ProductSequenceNrvLoadPlayer
+class 003A8F30 ProductSequenceNrvSoftReset
+class 003C8EC4 GeneratorEnemy
+class 003BDD2C GeneratorEnemyNrvWait
+class 003BDD3C GeneratorEnemyNrvReleaseSign
+class 003BDD4C GeneratorEnemyNrvRelease
+class 003BDD5C GeneratorEnemyNrvBreak
+class S_C_003D6914_4 al::ScreenCaptureBuffer
+class 003CBFE8 KoopaStateThrowBarrel
+class 003C240C KoopaStateThrowBarrelNrvSideStep
+class 003C241C KoopaStateThrowBarrelNrvThrowStart
+class 003C242C KoopaStateThrowBarrelNrvThrow
+class 003C8FF4 KoopaStateDash
+class 003C2444 KoopaStateDashNrvDash
+class 003C901C KoopaStateFall
+class 003C2640 KoopaStateFallNrvFall
+class 003C2650 KoopaStateFallNrvLand
+class 003C906C KoopaStateJump
+class 003C1DD4 KoopaStateJumpNrvStart
+class 003C1DE4 KoopaStateJumpNrvJump
+class 003C1DF4 KoopaStateJumpNrvLand
+class 003C9094 KoopaStateTurnJump
+class 003C1E10 KoopaStateTurnJumpNrvTurn
+class S_C_003C906C_10 KoopaStateJumpParam
+same S_00125238_0_0 IThrowObj
+class 003BE7E8 LiftGeyserStepNrvSwitchOn
+class 003BE810 LiftGeyserStepNrvSign
+class 003BE824 LiftGeyserStepNrvUp
+class 003BE838 LiftGeyserStepNrvFall
+class 003C9200 PlayerCollision
+class 003D112C PlayerSphereChecker
+class 003D0F58 PlayerArrowChecker
+class S_00217038 PlayerCollisionContact
+class S_0018A66C PlayerFrontWallInfo
+class S_0019821C PlayerGroundFollower
+class S_001511C0 PlayerGroundDepthList
+class S_0032C744 PlayerWallDirFilter
+class S_00184AB0 PlayerSphereHitList
+class S_001767B0 PlayerArrowHitList
+class 003D62A0 al::AnimPlayerSkl
+class 003C92B4 PlayerFireBall
+class 003A8D84 PlayerFireBallNrvMove
+class 003CFCE0 PlayerFireBallCreator
+class 003C9364 PropellerBlock
+class 003BEFEC PropellerBlockNrvAppear
+class 003BEFFC PropellerBlockNrvWait
+class 003BF00C PropellerBlockNrvAttach
+class 003BF01C PropellerBlockNrvBlow
+class 003D0990 PropellerBlockPropeller
+class 003C93FC RotateMapParts
+class 003CDB14 PunpunStateAttack
+class 003CF398 PunpunStateShellAttack
+class 003CB2E4 PunpunStateMove
+class S_C_003CCA30_20 PunpunStateBattleParam
+class 003D2434 Karon
+class 003D33C8 CoinBox
+class 003D0968 PlayerWearBox
+class 003D092C PlayerCollisionPartsMtxGetter
+class 003A29EC SaveDataAccessSequenceNrvWait
+class 003A29FC SaveDataAccessSequenceNrvFormatAppear
+class 003A2A0C SaveDataAccessSequenceNrvFormat
+class 003A2A1C SaveDataAccessSequenceNrvLoad
+class 003A2A2C SaveDataAccessSequenceNrvSaveAppear
+class 003A2A3C SaveDataAccessSequenceNrvSave
+class 003A2A4C SaveDataAccessSequenceNrvSaveCompleted
+class 003A2A5C SaveDataAccessSequenceNrvError
+class 003CE988 PlayerBlockRemoveInfo
+class S_002DF884_ sead::PrimitiveUvArg
+class 003BDDB4 GoAndReturnPartsNrvStandBy
+same S_0016304C ProductSequence
+same S_0016304C_158 al::ScreenCaptureExecutor
+same S_001E0D60 al::ScreenCaptureExecutor
+same S_003359A8 al::ScreenCaptureExecutor
+same S_00335990 al::ScreenCaptureExecutor
+same S_001E0DB8 al::ScreenCaptureExecutor
+same S_001E0E0C al::ScreenCaptureExecutor
+same S_001E0DE8 al::ScreenCaptureExecutor
+same S_00252764 al::ScreenCaptureExecutor
+same S_001D19BC al::ScreenCapture
+same S_001D1A84 al::ScreenCapture
+same S_00333FD0 al::ScreenCapture
+same S_001D1B00 sead::FrameBufferCtr
+same S_001D1B00_ sead::FrameBufferCtr
+same S_001D19BC_1C sead::FrameBufferCtr
+same S_001D1A84_20 sead::FrameBufferCtr
+same S_00216A0C sead::DirectTextureCtr
+same S_00216A0C_ sead::Vector3f
+same S_C_003D6914_10 sead::DirectTextureCtr
+same S_C_003D6914_14 sead::DirectTextureCtr
+same S_C_003D6914_18 sead::DirectTextureCtr
+same S_00154F44 TitleScene
+same S_00308320 Kuribo
+same S_0014CC28 Koopa
+same S_0014CC28_68_14 KoopaFires
+same S_C_003D6914_8 al::ScreenCaptureBuffer
+same S_C_003D6914_C al::ScreenCaptureBuffer
+same S_001D19BC_4 al::ScreenCaptureBuffer
+same S_001D19BC_8 al::ScreenCaptureBuffer
+same S_001D1A84_C al::ScreenCaptureBuffer
+same S_0014D2B4 KoopaStateJump
+same S_0014D2B4_10 KoopaStateJumpParam
+same S_0014CDB8 KoopaMovePoint
+same S_0014CD94 Koopa
+same S_00263CFC Koopa
+same S_00328A48 Koopa
+same S_0014DFCC LiftGeyserStep
+same S_C_003C8EC4_60_0 IThrowObj
+same S_C_003C9200_10 PlayerSphereChecker
+same S_0018F494 PlayerArrowChecker
+same S_0018A678 PlayerProperty
+same S_0018F3BC sead::Vector3f
+same S_0018F3FC sead::Vector3f
+same S_0018F66C PlayerWallDirFilter
+same S_0014FBDC sead::Vector3f
+same S_001506E4 sead::Vector3f
+same S_001506E4_ sead::Vector3f
+same S_0032C744_ sead::Vector3f
+same S_0032C744_4 sead::Vector3f
+same S_00328320 PlayerCollision
+same S_00328320_C PlayerProperty
+same S_00328320_10 PlayerSphereChecker
+same S_002D541C PlayerCollisionContact
+same S_002D5428 PlayerCollisionContact
+same S_002D5428_ sead::Vector3f
+same S_0035D6D0 PlayerCollisionContact
+same S_0035D6E0 PlayerCollisionContact
+same S_0035D6D8 PlayerCollisionContact
+same S_0035D6B8 PlayerCollisionContact
+same S_0035D6C0 PlayerCollisionContact
+same S_0035D6C8 PlayerCollisionContact
+same S_00184ABC_ sead::Vector3f
+same S_00184ABC__ sead::Vector3f
+same S_00184ABC___ sead::Vector3f
+same S_001767C0_ sead::Vector3f
+same S_001767C0__ sead::Vector3f
+same S_00242AF4 al::LiveActor
+same S_001E1058 al::LiveActor
+same S_00330788 al::AnimPlayerMat
+same S_0024404C al::LiveActor
+same S_00182638 PlayerModelHolder
+same S_00161C2C sead::Vector3f
+same S_00262A18 sead::Vector3f
+same S_0025D6E8 PunpunStateShellAttack
+same S_0025D6E8_ al::HitSensor
+same S_00337064 al::SphereHitInfo
+same S_00337088 al::SphereHitInfo
+same S_0025897C PunpunStateBattle
+same S_002133C8 PunpunStateBattle
+same S_00213348 PunpunStateBattleVs2
+same S_002133C8_18 PunpunStateMove
+same S_00153860 PunpunBoomerang
+same S_001A82C0 PlayerWearBox
+same S_00225BD8 PlayerWearBox
+same S_002DF884 sead::PrimitiveQuadArg
+same S_C_003D0968_14 PlayerBlockRemoveInfo
+same S_001BCE38 al::WipeSimple
+enum Boss/KoopaJumpKind u8 { cKoopaJumpKind_Near = 0, cKoopaJumpKind_Far = 1, cKoopaJumpKind_ShowOpening = 3, cKoopaJumpKind_Around = 4 }
+size al::ScreenCaptureExecutor C
+file ProductSequence Sequence/ProductSequence
+file F_0014C530 Save/GameDataHolderSaveDataAccess
+file C_003C8EC4 MapObj/GeneratorEnemy
+file F_0014C5FC MapObj/GeneratorEnemyExeRelease
+file F_0014CB58 System/PhotoWriterFunction
+file F_0014CC28 Boss/KoopaKillFires
+file C_003CBFE8 Boss/KoopaStateThrowBarrel
+file C_003C8FF4 Boss/KoopaStateDash
+file C_003C901C Boss/KoopaStateFall
+file C_003C906C Boss/KoopaStateJump
+file F_0014D2B4 Boss/KoopaStateJumpTarget
+file F_0014D67C Boss/KoopaStateJumpExeJump
+file C_003C9094 Boss/KoopaStateTurnJump
+file C_003C90BC MapObj/LiftGeyserStep
+file F_0014DFCC MapObj/LiftGeyserStepExeFall
+file F_0014E1CC Save/MetMiiListFile
+file F_0014E654 Save/MetMiiListRead
+file F_0014EAC0 Save/MysteryBoxData
+file F_0014EB44 Layout/PhotoAlbumMenuSave
+file C_003C9154 Layout/PhotoAlbumMenu
+file F_0014EED4 Layout/PhotoAlbumMenuRestart
+file C_003C8F5C Boss/KoopaMovePointInit
+file C_003C9200 Player/PlayerCollision
+file PlayerAnimator Player/PlayerAnimator
+file C_003C92B4 Player/PlayerFireBall
+file C_003C9354 Player/PlayerFireBallShoot
+file F_00152284 Player/PlayerFireBallExeMove
+file C_003CA050 Demo/DemoPlayer
+file C_003C9364 MapObj/PropellerBlock
+file F_00152C74 MapObj/PropellerBlockExeBlow
+file F_00152E3C MapObj/PropellerBlockExeAttach
+file C_003CCA30 Boss/PunpunStateBattle
+file F_00153844 Boss/PunpunCamera
+file C_003C93FC MapObj/RotateMapParts
+note ProductSequence The course of the whole game: each nerve runs one state (title, opening, course select, stage...), and L+R+Start starts it over.
+note ProductSequenceNrvSave Saves the game after a stage, then goes on to the nerve that was set before.
+note ProductSequenceNrvLoadPlayer Loads the resources of the other brother while the screen is black.
+note SaveDataAccessSequence Reads and writes the save data and shows the windows for it on both screens.
+note al::ScreenCapture Copies what the frame buffers hold and draws it again as a picture, for both eyes and the lower screen.
+note GeneratorEnemy A machine that lets out Goombas or Dry Bones as long as stage switch A is on; an invincible player breaks it for three coins.
+note 0014C5FC Throws out the first enemy that is free again.
+note 001DB5CC L, R and Start.
+note 00163808 Counts how long nobody touches the controls: after three minutes the date in the save data is set anew.
+note 00308320 The enemy gives a 1-Up instead of a coin.
+note KoopaStateThrowBarrel Bowser steps two meters aside and throws a barrel, but only while the player stands in the range of the move point.
+note KoopaStateDash Bowser runs along the path to the player, faster when far away.
+note KoopaStateFall The start of the last fight: Bowser falls onto his first place.
+note KoopaStateJump Bowser jumps to the move point that suits the player's place.
+note KoopaStateJumpParam The jump's numbers, from the actor's parameter file.
+note KoopaStateTurnJump Bowser turns to the player with a small jump.
+note KoopaMovePoint A place that Bowser can jump to; what he does there depends on the player being in its range.
+note IThrowObj What a queue of thrown things needs to know: whether the thing is free, and how to throw it.
+note LiftGeyserStep A platform that a lava geyser lifts and lets fall again and again.
+note 0014D2B4 In the player's area Bowser jumps close to them and shows an opening every few jumps; in another area he follows or jumps around.
+note 0014DFCC Bounces a little if it lands fast; the sound's pitch and volume follow the speed.
+note 0014D528 Reckons how far Bowser has to turn in each frame left of the jump.
+note PlayerCollision Moves the player through the stage as two spheres, with arrows down to the ground, and remembers what was touched.
+note PlayerCollisionContact What was touched on one side; of several hits it keeps the deepest.
+note PlayerFrontWallInfo The upright wall that the player faces most directly.
+note PlayerGroundFollower Carries the player along with the ground that moves or turns below.
+note PlayerGroundDepthList How deep up to five arrows reach into the ground.
+note 0014FDCC One arrow at the player's middle, three around it, and one more behind it if the player dashes.
+note 00150DD4 Moves by one step and gathers what pushes the player out; a push by something moving counts for more than one by something at rest.
+note 00263108 Goes in steps of 27 units at most, so that nothing is passed through.
+note 00262E38 The average as long as all arrows meet the same thing or only moving things, else the greatest.
+note 00328320 Looks for the wall again a little lower than where the sphere touched it.
+note 0014F84C Bits 1 ground, 2 ceiling, 4 front, 8 back, 10 left and 20 right leave out that side.
+note 0014F5A8 Ground that jumps by 200 units or more in a frame takes the player along only that far.
+note 0018F494 A wall that is there at the head, the middle and the feet.
+note PlayerAnimator Starts the same animation on the player's actor and on the model of the current figure. A sub animation covers the main one until it ends.
+note 002635EC Luigi's own animation is taken if there is one ("Luigi..."), and the one for the mirrored model ("...Reverse").
+note 002636F4 Sets the first animation's frame; the blended ones get the same frame or, with isSameRate, the same part of their length.
+note PlayerFireBall Bounces along the ground and off walls for 45 frames, or for 60 in water.
+note 00151F24 Starts at the player's right hand; if a wall is in between, on this side of it. It flies straight on until it first touches something.
+note DemoPlayer The player in a demo. The placement's arguments give an action for each cut, "<HideModel>" and "<ShowModel>" among them, and ModelName picks the set of animations.
+note PropellerBlock The box with a propeller that the player puts on by jumping against it from below.
+note 00152C74 Taken off at the goal, it gives a 1-Up when it disappears.
+note PunpunStateBattle The fight against Pom Pom: attack, shell attack and move in turn. Head and eyes follow the player; the fifth fire ball or reflected boomerang costs it a life.
+note 0016669C The point farthest from the player that can be seen on the upper screen.
+note RotateMapParts Turns around one axis at a steady speed; with stage switch A it waits until that is on.
+note 00264CF4 Leaves the file's time of saving as it is; for copying and deleting files.
+note 001A5934 The window stays for at least 25 frames, however fast the saving is.
+note PlayerWearBox The box on the player's head: kind 0 is the propeller block, 1 the coin box.
+field al::ScreenCaptureBuffer 0 void* mBuffer
+field al::ScreenCaptureBuffer 4 s32 mWidth
+field al::ScreenCaptureBuffer 8 s32 mHeight
+field al::ScreenCapture 4 al::ScreenCaptureBuffer* mUpperMainBuffer
+field al::ScreenCapture 8 al::ScreenCaptureBuffer* mUpperSubBuffer
+field al::ScreenCapture C al::ScreenCaptureBuffer* mLowerBuffer
+field al::ScreenCapture 10 sead::DirectTextureCtr* mUpperMainTexture
+field al::ScreenCapture 14 sead::DirectTextureCtr* mUpperSubTexture
+field al::ScreenCapture 18 sead::DirectTextureCtr* mLowerTexture
+field al::ScreenCapture 1C sead::FrameBufferCtr* mUpperFrameBuffer
+field al::ScreenCapture 20 sead::FrameBufferCtr* mLowerFrameBuffer
+field al::ScreenCapture 24 bool mIsDepth
+field al::ScreenCaptureExecutor 0 al::ScreenCapture* mScreenCapture
+field al::ScreenCaptureExecutor 4 bool mIsRequestUpperMain
+field al::ScreenCaptureExecutor 5 bool mIsRequestUpperSub
+field al::ScreenCaptureExecutor 6 bool mIsRequestLower
+field al::ScreenCaptureExecutor 7 bool mIsDrawUpperMain
+field al::ScreenCaptureExecutor 8 bool mIsDrawUpperSub
+field al::ScreenCaptureExecutor 9 bool mIsDrawLower
+field al::InitializeThread C bool mIsDone
+field al::InitializeThread 4 sead::Heap* mHeap
+field al::Sequence 54 al::Scene* mCurrentScene
+field ProductSequence 150 al::LayoutKit* mLayoutKit
+field ProductSequence 154 WipeHolder* mWipeHolder
+field ProductSequence 158 al::ScreenCaptureExecutor* mScreenCaptureExecutor
+field ProductSequence 15C al::Nerve* mNextNerve
+field ProductSequence 160 ProductStateTitle* mStateTitle
+field ProductSequence 164 ProductStateOpening* mStateOpening
+field ProductSequence 168 ProductStateCourseSelect* mStateCourseSelect
+field ProductSequence 16C ProductStateStage* mStateStage
+field ProductSequence 170 ProductStateKinopioHouse* mStateKinopioHouse
+field ProductSequence 174 ProductStateMysteryBox* mStateMysteryBox
+field ProductSequence 178 ProductStateEnding* mStateEnding
+field ProductSequence 17C ProductStateKinopioGameOver* mStateGameOverRoom
+field ProductSequence 180 al::AsyncFunctorThread* mPlayerLoadThread
+field ProductSequence 184 al::AsyncFunctorThread* mSecondResourceThread
+field ProductSequence 188 al::AudioKeeper* mAudioKeeper
+field ProductSequence 18C s32 mSoftResetCounter
+field ProductSequence 190 s32 mIdleCounter
+field ProductStateOpening C ProductSequence* mProductSequence
+field ProductStateCourseSelect C ProductSequence* mProductSequence
+field ProductStateKinopioHouse C ProductSequence* mProductSequence
+field ProductStateMysteryBox C ProductSequence* mProductSequence
+field ProductStateEnding C ProductSequence* mProductSequence
+field WipeHolder 0 DualWipe* mFadeBlack
+field WipeHolder 4 DualWipe* mFadeWhite
+field WipeHolder 8 DualWipe* mWipeRing
+field WipeHolder C DualWipe* mWipeKinopio
+field WipeHolder 10 DualWipe* mWipeBox
+field WipeHolder 14 DualWipe* mWipeSpecialDokan
+field WipeHolder 18 DualWipe* mWipeCurtain
+field WipeHolder 1C DualWipe* mFadeSoftReset
+field WipeHolder 20 TitleLogo* mTitleLogo
+field GameDataHolder C SaveDataAccessSequence* mSaveDataAccessSequence
+field SaveDataAccessSequence 8 GameDataHolder* mGameDataHolder
+field SaveDataAccessSequence C al::SimpleLayoutAppearWaitEnd* mUpperSavingWindow
+field SaveDataAccessSequence 10 al::SimpleLayoutAppearWaitEnd* mLowerSavingWindow
+field SaveDataAccessSequence 14 al::SimpleLayoutAppearWaitEnd* mUpperDarkWipe
+field SaveDataAccessSequence 18 al::SimpleLayoutAppearWaitEnd* mLowerDarkWipe
+field SaveDataAccessSequence 1C WindowSave* mWindowSave
+field GeneratorEnemy 64 al::BreakModel* mBreakModel
+field GeneratorEnemy 68 s32 mEnemyNum
+field KoopaStateThrowBarrel C Koopa* mKoopa
+field KoopaStateThrowBarrel 10 sead::Vector3f mStartTrans
+field KoopaStateThrowBarrel 1C sead::Vector3f mEndTrans
+field KoopaStateThrowBarrel 28 sead::Quatf mStartQuat
+field KoopaStateThrowBarrel 38 sead::Quatf mEndQuat
+field KoopaStateThrowBarrel 48 sead::Vector3f mBarrelOffset
+field KoopaStateThrowBarrel 54 ThrowObjQueue mBarrels
+field KoopaStateDash C Koopa* mKoopa
+field KoopaStateFall C Koopa* mKoopa
+field KoopaStateTurnJump C Koopa* mKoopa
+field KoopaStateTurnJump 10 f32 mTurnDegree
+field KoopaStateJump C Koopa* mKoopa
+field KoopaStateJump 10 KoopaStateJumpParam* mParam
+field KoopaStateJump 14 s32 mJumpStep
+field KoopaStateJump 18 KoopaJumpKind mJumpKind
+field KoopaStateJump 1C s32 mJumpCount
+field KoopaStateJump 20 sead::Vector3f mPlayerTrans
+field KoopaStateJump 2C f32 mTurnDegree
+field KoopaStateJump 30 bool mIsHighJump
+field KoopaStateJumpParam 0 const s32* mFarJumpStep
+field KoopaStateJumpParam 4 const s32* mNearJumpStep
+field KoopaStateJumpParam 8 const f32* mNearJumpOffset
+field KoopaStateJumpParam C const s32* mAroundJumpStep
+field KoopaStateJumpParam 10 const f32* mAroundJumpOffset
+field KoopaStateJumpParam 14 const s32* mTakeOffStep
+field KoopaStateJumpParam 18 const f32* mTurnDegree
+field KoopaStateJumpParam 20 const s32* mOpeningJumpNumFirstArea
+field KoopaStateJumpParam 24 const s32* mOpeningJumpNumOtherArea
+field LiftGeyserStep 60 sead::Vector3f mStartTrans
+field LiftGeyserStep 6C f32 mHeight
+field LiftGeyserStep 70 s32 mWaitStep
+field LiftGeyserStep 74 s32 mSwitchOnDelayStep
+field LiftGeyserStep 78 s32 mUpStep
+field LiftGeyserStep 7C s32 mKeepStep
+field LiftGeyserStep 80 f32 mCurrentHeight
+field LiftGeyserStep 84 f32 mVelocityY
+field LiftGeyserStep 88 al::LiveActor* mGeyserModel
+field LiftGeyserStep 8C sead::Vector3f mGeyserTopOffset
+field LiftGeyserStep 98 sead::Vector3f mClippingCenter
+field LiftGeyserStep A4 sead::Vector3f mSensorPos
+field PlayerCollision C PlayerProperty* mProperty
+field PlayerCollision 10 PlayerSphereChecker* mSphereChecker
+field PlayerCollision 18 PlayerArrowChecker* mArrowChecker
+field PlayerCollision 1C bool mIsSmallBody
+field PlayerCollision 20 u32 mSizeChangeTimer
+field PlayerCollision 24 PlayerCollisionContact* mGroundContact
+field PlayerCollision 28 PlayerCollisionContact* mCeilingContact
+field PlayerCollision 2C PlayerCollisionContact* mFrontWallContact
+field PlayerCollision 30 PlayerCollisionContact* mBackWallContact
+field PlayerCollision 34 PlayerCollisionContact* mLeftWallContact
+field PlayerCollision 38 PlayerCollisionContact* mRightWallContact
+field PlayerCollision 3C PlayerGroundFollower* mGroundFollower
+field PlayerCollision 40 sead::Vector3f mPushMin
+field PlayerCollision 4C sead::Vector3f mPushMax
+field PlayerCollision 58 sead::Vector3f mInertia
+field PlayerCollision 64 sead::Vector3f mGroundVelocity
+field PlayerCollision 70 sead::Vector3f mGroundRotateMove
+field PlayerCollision 7C sead::Vector3f mGroundRotateAxis
+field PlayerCollision 88 sead::PtrArrayImpl* mGroundParts
+field PlayerCollision 8C sead::PtrArrayImpl* mFrontWallParts
+field PlayerCollision 90 sead::PtrArrayImpl* mCeilingParts
+field PlayerCollision 94 sead::PtrArrayImpl* mWallParts
+field PlayerCollision 98 PlayerFrontWallInfo* mFrontWallInfo
+field PlayerCollision 9C bool mIsTouchUpperFrontWall
+field PlayerCollision A0 sead::Vector3f mStepPush
+field PlayerCollision AC sead::Vector3f mStepMovingPush
+field PlayerCollisionContact 4 bool mIsCollided
+field PlayerCollisionContact 8 sead::Vector3f mNormal
+field PlayerCollisionContact 14 f32 mDepth
+field PlayerCollisionContact 18 al::CollisionParts* mCollisionParts
+field PlayerCollisionContact 1C s32 mFloorCode
+field PlayerCollisionContact 20 s32 mWallCode
+field PlayerCollisionContact 24 s32 mSoundCode
+field PlayerCollisionHit 10 s32 mWallCode
+field PlayerCollisionHit 14 s32 mSoundCode
+field PlayerCollisionHit 18 al::CollisionParts* mCollisionParts
+field PlayerFrontWallInfo 0 bool mIsExist
+field PlayerFrontWallInfo 4 sead::Vector3f mPosition
+field PlayerFrontWallInfo 10 sead::Vector3f mNormal
+field PlayerFrontWallInfo 1C f32 mFrontDot
+field PlayerGroundDepthList 0 f32 mDepths[5]
+field PlayerGroundDepthList 14 al::CollisionParts* mCollisionParts[5]
+field PlayerGroundDepthList 28 u32 mNum
+field PlayerWallDirFilter 4 const sead::Vector3f* mDir
+field PlayerSphereChecker 4 PlayerSphereHitList* mHitList
+field PlayerArrowChecker 4 PlayerArrowHitList* mHitList
+field PlayerSphereHitList 0 u32 mCapacity
+field PlayerSphereHitList 4 u32 mNum
+field PlayerSphereHitList 8 sead::Vector3f* mPositions
+field PlayerSphereHitList C sead::Vector3f* mNormals
+field PlayerSphereHitList 10 f32* mDepths
+field PlayerSphereHitList 14 sead::Vector3f* mMovingReactions
+field PlayerSphereHitList 18 al::CollisionParts* mLastCollisionParts
+field PlayerSphereHitList 1C al::CollisionParts** mCollisionParts
+field PlayerSphereHitList 20 al::Triangle* mTriangles
+field PlayerArrowHitList 0 u32 mCapacity
+field PlayerArrowHitList 4 u32 mNum
+field PlayerArrowHitList 8 sead::Vector3f* mPositions
+field PlayerArrowHitList C sead::Vector3f* mNormals
+field PlayerArrowHitList 10 al::CollisionParts* mLastCollisionParts
+field PlayerArrowHitList 14 al::CollisionParts** mCollisionParts
+field PlayerArrowHitList 18 al::Triangle* mTriangles
+field PlayerAnimator C bool mIsExistModelAnim
+field PlayerAnimator D bool mIsExistMclAnim
+field PlayerAnimator 15 bool mIsUseReverseAnim
+field PlayerFireBall 64 PlayerProperty* mProperty
+field PlayerFireBall 68 al::LiveActor* mPlayerModel
+field PlayerFireBall 6C u32 mMoveStep
+field PlayerFireBall 70 bool mIsApplyGravity
+field PlayerFireBall 71 bool mIsInWater
+field PlayerFireBall 74 sead::Vector3f mWaterSurfacePos
+field PlayerFireBallCreator 4 PlayerProperty* mProperty
+field PlayerFireBallCreator 8 al::LiveActor* mPlayerModel
+field PlayerFireBallCreator C const al::ActorInitInfo* mInitInfo
+field DemoSceneObj C sead::Matrix34f mBaseMtx
+field DemoPlayer 3C al::LiveActor* mModel
+field DemoPlayer 40 PlayerModelHolder* mModelHolder
+field DemoPlayer 44 sead::Vector3f mTrans
+field DemoPlayer 50 sead::Vector3f mRotate
+field DemoPlayer 80 s32 mFigure
+field DemoPlayer 84 bool mIsGivenModel
+field DemoPlayer 85 bool mIsUseModelHolder
+field DemoPlayer 88 s32* mCutEndFrames
+field DemoPlayer 8C s32 mCutNum
+field DemoPlayer 90 s32 mCut
+field PropellerBlock 60 al::HitSensor* mPlayerSensor
+field PropellerBlock 64 f32 mRotateRate
+field PropellerBlock 70 bool mIsMiniWait
+field PropellerBlock 71 bool mIsPlayerOn
+field PropellerBlock 72 bool mIsAppearHipDrop
+field PropellerBlock 73 bool mIsExistPropellerAnim
+field PropellerBlock 74 bool mIsRemovedAtGoal
+field PropellerBlock 78 PropellerBlockPropeller* mPropeller
+field PropellerBlockPropeller 60 al::LiveActor* mHost
+field PropellerBlockPropeller 64 const sead::Matrix34f* mJointMtx
+field PropellerBlockPropeller 68 bool mIsFollowJointUp
+field PunpunStateBattleParam 0 const f32* mHeadDegreeMax
+field PunpunStateBattleParam 4 const f32* mHeadDampRate
+field PunpunStateBattleParam 8 const f32* mEyeMoveMax
+field PunpunStateBattleParam C const f32* mEyeDampRate
+field PunpunStateBattleParam 10 const f32* mEyePopOutRate
+field PunpunStateBattle C Punpun* mPunpun
+field PunpunStateBattle 10 PunpunStateAttack* mStateAttack
+field PunpunStateBattle 14 PunpunStateShellAttack* mStateShellAttack
+field PunpunStateBattle 18 PunpunStateMove* mStateMove
+field PunpunStateBattle 1C s32 mFireBallHitCount
+field PunpunStateBattle 20 PunpunStateBattleParam* mParam
+field PunpunStateBattle 24 f32 mHeadDegree
+field PunpunStateBattle 28 sead::Vector3f mEyeOffset
+field PunpunStateBattle 34 sead::Vector3f mPlayerGroundPos
+field PunpunStateShellAttack 68 s32 mTrampleInvalidTimer
+field RotateMapParts 60 s32 mRotateAxis
+field RotateMapParts 64 s32 mRotateSpeed
+field SaveDataAccessSequence 20 bool mIsUseLowerWindow
+field SaveDataAccessSequence 21 bool mIsShowCompleted
+field SaveDataAccessSequence 24 s32 mSaveFrame
+field PlayerWearBox 4 u32 mWearFlags
+field PlayerWearBox C al::HitSensor* mPlayerSensor
+field PlayerWearBox 10 al::HitSensor** mBoxSensors
+field PlayerWearBox 18 bool mIsRemoving
+field PlayerBlockRemoveInfo 4 bool mIsAtGoal
+field PlayerBlockRemoveInfo 5 bool mIsBlowLow
+field PlayerWearBox 14 PlayerBlockRemoveInfo* mRemoveInfo
+field sead::PrimitiveUvArg 0 sead::Vector2f mOffset
+field sead::PrimitiveUvArg 8 sead::Vector2f mSize
+field GeneratorEnemy 60 IThrowObj** mEnemies
+field PlayerActorInitInfo 8 PlayerSoundReplacer* mSoundReplacer
+field PunpunStateAttack C Punpun* mPunpun
+field PunpunStateAttack 14 sead::PtrArrayImpl* mBoomerangs
+field PunpunStateAttack 18 PunpunBoomerang* mCaughtBoomerang
+slot al::Sequence 10 void update()
+slot al::Sequence 2C bool isEnableApplet()
+slot PlayerSphereChecker 00 bool check(const sead::Vector3f& center, f32 radius)
+slot PlayerSphereChecker 04 s32 getHitNum()
+slot PlayerSphereChecker 08 const sead::Vector3f& getHitPos(s32 index)
+slot PlayerSphereChecker 0C const sead::Vector3f& getHitNormal(s32 index)
+slot PlayerSphereChecker 10 f32 getHitDepth(s32 index)
+slot PlayerSphereChecker 14 const sead::Vector3f& getHitMovingReaction(s32 index)
+slot PlayerSphereChecker 18 al::CollisionParts* getHitCollisionParts(s32 index)
+slot PlayerSphereChecker 1C s32 getHitFloorCode(s32 index)
+slot PlayerSphereChecker 20 s32 getHitWallCode(s32 index)
+slot PlayerSphereChecker 24 s32 getHitSoundCode(s32 index)
+slot PlayerArrowChecker 00 bool check(const sead::Vector3f& start, const sead::Vector3f& arrow)
+slot PlayerArrowChecker 04 s32 getHitNum()
+slot PlayerArrowChecker 08 const sead::Vector3f& getHitPos(s32 index)
+slot PlayerArrowChecker 0C const sead::Vector3f& getHitNormal(s32 index)
+slot PlayerArrowChecker 10 al::CollisionParts* getHitCollisionParts(s32 index)
+slot PlayerArrowChecker 14 s32 getHitFloorCode(s32 index)
+slot PlayerArrowChecker 18 s32 getHitWallCode(s32 index)
+slot PlayerArrowChecker 1C s32 getHitSoundCode(s32 index)
+slot PlayerCollision 00 void clear()
+slot PlayerCollision 04 void moveNoCollision()
+slot PlayerCollision 08 void moveInAir()
+slot PlayerCollision 0C void moveInAirNoGround()
+slot PlayerCollision 10 void moveOnGround()
+slot PlayerCollision 14 void moveAlongBackWall()
+slot PlayerCollision 1C void takeOverGroundVelocity()
+slot PlayerCollision 20 void clearInertia()
+slot PlayerCollision 28 bool isTouchFrontWall()
+slot PlayerCollision 2C bool isTouchBackWall()
+slot PlayerCollision 30 bool isTouchCeiling()
+slot PlayerCollision 34 bool isTouchRightWall()
+slot PlayerCollision 38 bool isTouchLeftWall()
+slot PlayerCollision 3C bool isTouchUpperFrontWall()
+slot PlayerCollision 40 void getGroundHit(PlayerCollisionHit* hit)
+slot PlayerCollision 44 void getFrontWallHit(PlayerCollisionHit* hit)
+slot PlayerCollision 48 void getBackWallHit(PlayerCollisionHit* hit)
+slot PlayerCollision 4C void getCeilingHit(PlayerCollisionHit* hit)
+slot PlayerCollision 50 void getRightWallHit(PlayerCollisionHit* hit)
+slot PlayerCollision 54 void getLeftWallHit(PlayerCollisionHit* hit)
+slot PlayerCollision 58 void setSmallBody()
+slot PlayerCollision 5C void resetSmallBody()
+slot PlayerCollision 60 void limitVelocity(u32 skipFlags)
+slot PlayerAnimator 24 void cancelInterp()
+slot PlayerFireBall 60 void shoot()
+slot PunpunStateBattle 20 void attackSensor(al::HitSensor* self, al::HitSensor* other)
+slot PunpunStateBattle 24 bool receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+slot PunpunStateBattle 28 bool isDownByTrample()
+slot PunpunStateBattle 2C bool isDownByHipDrop()
+slot PunpunStateBattle 30 bool isDownInAir()
+slot PunpunStateBattle 34 bool isDownByDeathArea()
+slot PunpunStateBattle 3C bool isLookAtPlayer()
+slot PlayerConst CC f32 getInertiaDampSameDir()
+slot PlayerConst D0 f32 getInertiaDampOppositeDir()
+slot PlayerConst 170 f32 getWallCheckLength()
+slot PlayerCollisionPartsMtxGetter 00 bool isValid(const al::CollisionParts* parts)
+slot PlayerCollisionPartsMtxGetter 04 const sead::Matrix34f& getPrevBaseMtx(const al::CollisionParts* parts)
+slot PlayerCollisionPartsMtxGetter 08 const sead::Matrix34f& getBaseMtx(const al::CollisionParts* parts)
+slot PlayerWearBox 00 bool isWearKind(const s32& kind)
+slot PlayerConst 0C f32 getDashGroundCheckOffset()
+slot PlayerConst 30 f32 getHitSpeedMax()
+slot PlayerConst 34 f32 getWalkSpeedMax()
+slot PlayerConst 38 f32 getDashSpeedMax()
+slot PlayerFireBallCreator 00 void* create()
+func 0037576C void al::Sequence::updateApplet()
+func 00163B80 ProductSequence::ProductSequence(const char* name)
+func 00162E2C void ProductSequence::drawTop(bool isMain)
+func 00162F0C void ProductSequence::exeMysteryBox()
+func 0016304C void ProductSequence::exeSoftReset()
+func 001639F4 void ProductSequence::exeStage()
+func 00328F48 bool ProductSequence::isEnableSoftReset() const
+func 0014C518 void rp::createSaveDataAccessSequence(const al::LayoutInitInfo& info)
+func 0014C530 void GameDataHolder::createSaveDataAccessSequence(const al::LayoutInitInfo& info)
+func 001A5BDC SaveDataAccessSequence::SaveDataAccessSequence(GameDataHolder* gameDataHolder, const al::LayoutInitInfo& info)
+func 00154F44 bool TitleScene::isEndSecondLoad() const
+func 00183F74 void WipeHolder::closeEndCurtain()
+func 0025CB70 void DualWipe::closeEnd()
+func 00183FFC WipeHolder::WipeHolder(const al::LayoutInitInfo& info)
+func 0027393C void WipeHolder::startCloseSoftReset()
+func 001A6FCC void rp::fadeOutSoundForSoftReset()
+func 001A7008 void rp::setPlayerSound(bool isLuigi)
+func 001CD644 s32 al::getPadIdleFrame(s32 port)
+func 001DB5CC bool rp::isPadHoldSoftReset(s32 port)
+func 001D1B00 al::ScreenCapture::ScreenCapture(sead::FrameBufferCtr* upperFrameBuffer, sead::FrameBufferCtr* lowerFrameBuffer, bool isDepth)
+func 001D19BC void al::ScreenCapture::captureUpper(bool isMain)
+func 001D1A84 void al::ScreenCapture::captureLower()
+func 00333E7C void al::ScreenCapture::drawUpper(sead::Viewport* viewport, bool isMain)
+func 00333FD0 void al::ScreenCapture::drawLower(sead::Viewport* viewport)
+func 001E0E38 al::ScreenCaptureExecutor::ScreenCaptureExecutor(sead::FrameBufferCtr* upperFrameBuffer, sead::FrameBufferCtr* lowerFrameBuffer)
+func 001E0D60 bool al::ScreenCaptureExecutor::tryCaptureUpper(bool isMain)
+func 001E0DB8 void al::ScreenCaptureExecutor::tryCaptureLower()
+func 001E0DE8 void al::ScreenCaptureExecutor::requestCaptureUpper(bool isStopDraw)
+func 001E0E0C void al::ScreenCaptureExecutor::requestCapture(bool isStopDraw)
+func 003359A8 void al::ScreenCaptureExecutor::tryDrawUpper(sead::Viewport* viewport, bool isMain)
+func 00335990 void al::ScreenCaptureExecutor::tryDrawLower(sead::Viewport* viewport)
+func 00216A0C void al::drawCapturedTexture(sead::Viewport* viewport, sead::DirectTextureCtr* texture, const sead::Vector3f& center, f32 width, f32 height, f32 u, f32 v, f32 uSize, f32 vSize)
+func 00249944 void nngxAddBlockImageCopyCommand(u32 srcAddr, s32 srcWidth, s32 srcInterval, u32 dstAddr, s32 dstWidth, s32 dstInterval, s32 totalSize)
+func 0025DCB0 sead::Viewport* al::getLowerViewport()
+func 00326784 sead::FrameBufferCtr* al::getUpperFrameBuffer()
+func 003267A8 sead::FrameBufferCtr* al::getLowerFrameBuffer()
+func 001CF588 bool al::InitializeThread::tryWaitDone()
+func 0032B778 bool ProductStateTitle::isEnableSoftReset() const
+func 0032B854 bool ProductStateTitle::isEndInit() const
+func 0032C41C bool ProductStateEnding::isEnableSoftReset() const
+func 0032C7D4 bool ProductStateOpening::isEnableSoftReset() const
+func 0032B744 bool ProductStateStage::isEnableSoftReset() const
+func 0032E048 bool ProductStateMysteryBox::isEnableSoftReset() const
+func 0032E780 bool ProductStateCourseSelect::isEndToTitle() const
+func 0032E78C bool ProductStateCourseSelect::isEnableSoftReset() const
+func 0032E864 bool ProductStateKinopioGameOver::isEnableSoftReset() const
+func 0032E880 bool ProductStateKinopioHouse::isEnableSoftReset() const
+func 0032E0FC bool rp::isActiveSaveDataAccess()
+func 003329C4 void al::LayoutKit::drawList(const char* tableName, const char* listName)
+func 00333D04 bool al::isDoneSaveData()
+func 00252764 void rp::requestCaptureByScene(ProductSequence* productSequence, al::Scene* scene)
+func 00257058 void rp::requestCaptureScreen(ProductSequence* productSequence)
+func 0025DDC8 bool rp::isPlayerCharacterLuigi()
+func 0014CB1C GeneratorEnemy::GeneratorEnemy(const sead::SafeString& name)
+func 0014C5FC void GeneratorEnemy::exeRelease()
+func 00308320 void Kuribo::initItemOneUp(const al::ActorInitInfo& info)
+func 0016F53C KoopaStateThrowBarrel::KoopaStateThrowBarrel(Koopa* koopa, const al::ActorInitInfo& info)
+func 0014D00C KoopaStateDash::KoopaStateDash(Koopa* koopa)
+func 0014D084 KoopaStateFall::KoopaStateFall(Koopa* koopa)
+func 0014D7E8 KoopaStateJump::KoopaStateJump(Koopa* koopa)
+func 0014DBC8 KoopaStateTurnJump::KoopaStateTurnJump(Koopa* koopa)
+func 0025A540 al::NerveStateBase* rp::createKoopaStateTurnJump(Koopa* koopa)
+func 0014D67C void KoopaStateJump::exeJump()
+func 0014D2B4 void KoopaStateJump::decideTarget()
+func 0014D528 void KoopaStateJump::updateTurnDegree()
+func 0014CD94 bool Koopa::isPlayerInCurrentMovePoint() const
+func 0014CDB8 bool KoopaMovePoint::isInRange(const sead::Vector3f& pos) const
+func 00263CFC void rp::calcDashPathPos(sead::Vector3f* outPos, const Koopa* koopa, const sead::Vector3f& pos)
+func 00328A48 void rp::calcKoopaJumpTrans(sead::Vector3f* outTrans, const Koopa* koopa, f32 rate)
+func 00263CE0 bool al::tryNormalize(sead::Vector3f* outDir, const sead::Vector3f& vec)
+func 0014E138 LiftGeyserStep::LiftGeyserStep(const sead::SafeString& name)
+func 0014DFCC void LiftGeyserStep::exeFall()
+func 0014EB54 void PhotoAlbumMenu::init(const al::LayoutInitInfo& info)
+func 00195D14 bool rp::isButtonBusy(ButtonGroup* buttonGroup, s32 index)
+func 00151B9C PlayerCollision::PlayerCollision(C_003D092C* groundMtxGetter)
+func 0014FBDC void PlayerCollision::addSpherePush(sead::Vector3f* pushMin, sead::Vector3f* pushMax, sead::Vector3f* movingPushMin, sead::Vector3f* movingPushMax, s32 index, const sead::Vector3f& sideDir)
+func 0014FDCC bool PlayerCollision::checkGround(sead::Vector3f* outPush, sead::Vector3f* outMovingPush, const sead::Vector3f& start, f32 snapHeight, f32 unused, const sead::Vector3f& arrow)
+func 00150310 void PlayerCollision::checkLowerSphere(sead::Vector3f* outPush, sead::Vector3f* outMovingPush, const sead::Vector3f& center, const sead::Vector3f& sideDir, bool isCheckGround, bool isInWater)
+func 001506E4 void PlayerCollision::checkUpperSphere(sead::Vector3f* outPush, sead::Vector3f* outMovingPush, const sead::Vector3f& center, const sead::Vector3f& sideDir)
+func 00150DD4 void PlayerCollision::moveStep(sead::Vector3f* pos, const sead::Vector3f& step, bool isSnapGround, f32 snapHeight, const sead::Vector3f& groundArrow, const sead::Vector3f& sideDir, bool isIgnoreGround, bool isInWater)
+func 001511C0 void PlayerCollision::checkGroundArrow(const sead::Vector3f& start, const sead::Vector3f& arrow, const sead::Vector3f& basePos, f32 arrowLength, f32 snapHeight, PlayerGroundDepthList* depthList, PlayerGroundDepthList* movingDepthList)
+func 001514D0 void PlayerCollision::recordWallHit(s32 index, const sead::Vector3f& sideDir)
+func 00262FE0 void PlayerCollision::addTouchedParts(sead::PtrArrayImpl* array, al::CollisionParts* collisionParts)
+func 00263074 void PlayerCollision::addPush(sead::Vector3f* pushMin, sead::Vector3f* pushMax, const sead::Vector3f& pushVec)
+func 00263108 void PlayerCollision::move(const sead::Vector3f& moveVec, bool isIgnoreGround, f32 snapHeight)
+func 002634B0 void PlayerCollision::clearPush()
+func 002634D8 void PlayerCollision::clearContacts()
+func 003281D0 void PlayerCollision::calcUpperSpherePos(sead::Vector3f* outPos, const sead::Vector3f& pos, bool isSnapGround)
+func 003284A4 s32 PlayerCollision::findNearestArrowHit(const sead::Vector3f& pos)
+func 00328320 bool PlayerCollision::isWallBelowHit(s32 index)
+func 0018A66C void PlayerFrontWallInfo::clear()
+func 0018A678 void PlayerFrontWallInfo::update(const PlayerProperty* property, const sead::Vector3f& pos, const sead::Vector3f& normal, s32 wallCode)
+func 0018A808 PlayerFrontWallInfo::PlayerFrontWallInfo()
+func 0018F3BC bool rp::isDirAlongFront(const sead::Vector3f& dir, const sead::Vector3f& front)
+func 0018F3FC bool rp::isDirAgainstFront(const sead::Vector3f& dir, const sead::Vector3f& front)
+func 0018F494 bool rp::isWallBehindPlayer(const PlayerProperty* property, PlayerArrowChecker* arrowChecker)
+func 0018F584 void rp::calcPlayerLowerSpherePos(sead::Vector3f* outPos, const sead::Vector3f& pos, const sead::Vector3f& up)
+func 0018F5E8 void rp::calcPlayerUpperSpherePos(sead::Vector3f* outPos, const sead::Vector3f& pos, const sead::Vector3f& up)
+func 0018F66C bool rp::checkPlayerWallWholeBody(const PlayerProperty* property, PlayerArrowChecker* arrowChecker, const sead::Vector3f& arrow, PlayerWallDirFilter* filter)
+func 0018F8DC f32 rp::getPlayerBodyHeight()
+func 00262FC8 f32 rp::getPlayerBodyRadius()
+func 0019821C void PlayerGroundFollower::follow(PlayerProperty* property, sead::Vector3f* outVelocity, sead::Vector3f* outRotateMove, sead::Vector3f* outRotateAxis, al::CollisionParts* ground)
+func 00217038 void rp::copyPlayerCollisionHit(PlayerCollisionHit* hit, PlayerCollisionContact* contact)
+func 0025541C s32 rp::findNearestArrowHit(PlayerArrowChecker* arrowChecker, const sead::Vector3f& pos)
+func 00262DF8 PlayerCollisionContact::PlayerCollisionContact()
+func 00262E38 f32 PlayerGroundDepthList::calcDepth() const
+func 0027D590 void al::calcMtxRotateAxis(sead::Vector3f* outAxis, const sead::Matrix34f& mtx)
+func 0032C744 bool PlayerWallDirFilter::isPass(const sead::Vector3f& normal)
+func 002D541C void PlayerCollisionContact::clear()
+func 002D5428 void PlayerCollisionContact::update(const sead::Vector3f& normal, al::CollisionParts* collisionParts, s32 floorCode, f32 depth, s32 wallCode, s32 soundCode)
+func 0035D6D0 bool PlayerCollisionContact::isCollided() const
+func 0035D6E0 const sead::Vector3f& PlayerCollisionContact::getNormal() const
+func 0035D6D8 al::CollisionParts* PlayerCollisionContact::getCollisionParts() const
+func 0035D6B8 s32 PlayerCollisionContact::getFloorCode() const
+func 0035D6C0 s32 PlayerCollisionContact::getWallCode() const
+func 0035D6C8 s32 PlayerCollisionContact::getSoundCode() const
+func 002555A4 s32 al::getFloorCode(const al::Triangle& triangle)
+func 00227830 s32 al::getFloor2Code(const al::Triangle& triangle)
+func 002CC834 s32 al::getWallCode(const al::Triangle& triangle)
+func 00255514 s32 al::getSoundCode(const al::Triangle& triangle)
+func 00262DA8 bool al::isCollidedCeiling(const al::LiveActor* actor)
+func 0018F450 s32 rp::getPlayerFloorCode(const al::Triangle& triangle)
+func 001D41B0 s32 al::checkStrikeArrow(const sead::Vector3f& start, const sead::Vector3f& arrow, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter)
+func 001D43E4 s32 al::checkStrikeSphere(const sead::Vector3f& center, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter, f32 radius)
+func 001D4434 s32 al::CollisionDirector::checkStrikeSphere(const sead::Vector3f& center, f32 radius)
+func 0025C9C4 al::ArrowHitInfo* al::getStrikeArrowInfo(u32 index)
+func 00184AB0 void PlayerSphereHitList::clear()
+func 00184ABC bool PlayerSphereHitList::add(const sead::Vector3f& pos, const sead::Vector3f& normal, const sead::Vector3f& movingReaction, f32 depth, al::CollisionParts* collisionParts, const al::Triangle* triangle)
+func 00184C7C PlayerSphereHitList::PlayerSphereHitList(s32 capacity)
+func 00216EA8 al::Triangle* PlayerSphereHitList::getTriangle(s32 index)
+func 001767B0 void PlayerArrowHitList::clear()
+func 001767C0 bool PlayerArrowHitList::add(const sead::Vector3f& pos, const sead::Vector3f& normal, al::CollisionParts* collisionParts, const al::Triangle* triangle)
+func 00176944 PlayerArrowHitList::PlayerArrowHitList(s32 capacity)
+func 00216EBC al::Triangle* PlayerArrowHitList::getTriangle(s32 index)
+func 0018F150 void PlayerAnimFrameCtrl::start(al::LiveActor* actor, const sead::SafeString& animName)
+func 0018F308 void PlayerAnimFrameCtrl::setFrame(f32 frame)
+func 00263820 const char* rp::getPlayerAnimName(const sead::SafeString& animName)
+func 001CD6BC bool al::isActionOneTime(const al::LiveActor* actor, const char* actionName)
+func 00330808 bool al::isSklAnimOneTime(const al::LiveActor* actor, const char* animName)
+func 00249464 bool al::isMclAnimOneTime(const al::LiveActor* actor, const char* animName)
+func 00249474 bool al::AnimPlayerSimple::isAnimOneTime(const char* animName)
+func 00330754 bool al::isMatAnimOneTime(const al::LiveActor* actor, const char* animName)
+func 001D2CD0 bool al::isVisAnimOneTime(const al::LiveActor* actor, const char* animName)
+func 001E1058 void al::cancelSklAnimInterp(al::LiveActor* actor)
+func 00242AF4 void al::setSklAnimBlendWeightQuintuple(al::LiveActor* actor, f32 weight0, f32 weight1, f32 weight2, f32 weight3, f32 weight4)
+func 00242B8C void al::AnimPlayerSkl::setBlendWeight(s32 index, f32 weight)
+func 00244018 f32 al::AnimPlayerSkl::getFrameMax(s32 index)
+func 002635EC void rp::makePlayerAnimName(sead::BufferedSafeString* outName, const sead::SafeString& animName, const al::LiveActor* actor, bool isUseReverse)
+func 002636F4 void al::setSklAnimFrameAll(al::LiveActor* actor, bool isSameRate, f32 frame)
+func 003307A4 const char* al::AnimPlayerMat::getPlayingAnimName(s32 index)
+func 003307D0 bool al::isSklAnimEnd(const al::LiveActor* actor, s32 index)
+func 0024EB74 bool al::isMclAnimEnd(const al::LiveActor* actor)
+func 0024EB84 bool al::AnimPlayerSimple::isAnimEnd()
+func 001526D8 PlayerFireBall::PlayerFireBall(const sead::SafeString& name, PlayerProperty* property, al::LiveActor* playerModel, const al::ActorInitInfo& info)
+func 00152284 void PlayerFireBall::exeMove()
+func 001525B8 void rp::reflectFireBall(al::LiveActor* actor, const sead::Vector3f& normal, const sead::Vector3f& pos)
+func 001BF6D8 bool al::isMsg44(u32 msg)
+func 00264F54 bool rp::isCollidedFloorCode2(const al::LiveActor* actor)
+func 00264E74 bool rp::isCollidedFloorCode3(const al::LiveActor* actor)
+func 002CCFDC bool al::calcWaterSurfacePos(sead::Vector3f* outPos, const sead::Vector3f& pos, const al::AreaObj* waterArea, f32 checkHeight)
+func 0019F65C PlayerFireBallCreator::PlayerFireBallCreator(PlayerProperty* property, al::LiveActor* playerModel, const al::ActorInitInfo* info)
+func 0015ADEC DemoPlayer::DemoPlayer(s32 figure, al::LiveActor* model, bool isUseModelHolder)
+func 00152758 const PlayerAnimArchiveNames* rp::getPlayerAnimArchiveNamesDemo()
+func 00152764 const PlayerAnimArchiveNames* rp::getPlayerAnimArchiveNamesKoopa()
+func 00152770 const PlayerAnimArchiveNames* rp::getPlayerAnimArchiveNamesKoopaLast()
+func 00182638 void PlayerModelHolder::kill()
+func 001826A0 void PlayerModelHolder::appear()
+func 00161C2C PlayerModel* rp::createPlayerModel(s32 figure, const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts)
+func 0026068C const char* DemoSceneObj::getActionName(s32 cut)
+func 00260668 bool rp::isDemoActionHideModel(const char* actionName)
+func 00260644 bool rp::isDemoActionShowModel(const char* actionName)
+func 001A8484 PropellerBlockPropeller::PropellerBlockPropeller(al::LiveActor* host, const char* jointName, const al::ActorInitInfo* info, const char* name)
+func 001534E8 PropellerBlock::PropellerBlock(const sead::SafeString& name)
+func 00153358 void PropellerBlock::blow(bool isAtGoal, bool isBlowLow)
+func 00262B0C void PropellerBlock::startActionWithPropeller(const char* actionName)
+func 00152C74 void PropellerBlock::exeBlow()
+func 00152E3C void PropellerBlock::exeAttach()
+func 00262D88 bool al::isMsg3(u32 msg)
+func 00262D98 bool al::isMsg31(u32 msg)
+func 00262D3C bool rp::tryWearPropellerBlock(al::HitSensor* playerSensor, al::HitSensor* blockSensor)
+func 002CF6A8 void rp::removePropellerBlock(al::HitSensor* playerSensor, bool isAtGoal, bool isBlowLow)
+func 002CF444 bool rp::isPlayerPropellerJump(al::HitSensor* playerSensor)
+func 00262CA0 bool rp::isPlayerPropellerRise(al::HitSensor* playerSensor)
+func 002CECE4 bool rp::isPlayerPropellerGlide(al::HitSensor* playerSensor)
+func 00262B7C bool rp::isPlayerMini(al::HitSensor* playerSensor)
+func 00262AF0 bool rp::isPlayerHideModel(al::HitSensor* playerSensor)
+func 00262AD4 bool rp::isPlayerHideSilhouette(al::HitSensor* playerSensor)
+func 00262A54 bool rp::isPlayerDamaged(al::HitSensor* playerSensor)
+func 00262A38 bool rp::isPlayerSensorOnGround(al::HitSensor* playerSensor)
+func 002629FC al::LiveActor* rp::getPlayerCurrentModel(al::HitSensor* playerSensor)
+func 00262A18 void al::setShadowSizeRate(al::LiveActor* actor, const char* shadowName, const sead::Vector3f& rate)
+func 00262A68 void al::hideSilhouetteModel(al::LiveActor* actor)
+func 0025D4E4 PunpunStateBattle::PunpunStateBattle(const char* name, Punpun* punpun)
+func 001537F0 void PunpunStateBattle::returnToDefaultCamera()
+func 001760F8 void PunpunStateBattle::updateHead()
+func 00176304 void PunpunStateBattle::updateEye()
+func 0025DA08 void PunpunStateBattle::reactFireBall(u32 msg)
+func 0025DB64 void PunpunStateBattle::reactTrample()
+func 0025897C void PunpunStateBattle::updateDamage(const al::Nerve* nextNerve)
+func 002133C8 void PunpunStateBattle::updateShellAttack(const al::Nerve* nextNerve)
+func 00213348 void PunpunStateBattleVs2::updateDown()
+func 0015380C bool Punpun::startDefaultCamera()
+func 00153828 bool Punpun::endShellAttackCamera()
+func 00153844 bool Punpun::startShellAttackCamera()
+func 00153860 void Punpun::startActionWithBoomerang(const char* actionName, PunpunBoomerang* boomerang, bool isWithShadow)
+func 0025D6C4 bool al::isNewNerve(const al::IUseNerve* user)
+func 0025D6E8 void PunpunStateShellAttack::attackSensor(al::HitSensor* self, al::HitSensor* other)
+func 0025DB78 bool PunpunStateShellAttack::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 0025D8E8 void PunpunStateAttack::attackSensor(al::HitSensor* self, al::HitSensor* other)
+func 0016669C const sead::Vector3f& PunpunStateMove::decideNextPoint()
+func 0025DA88 bool rp::isMsgFireBallOrBoomerangReflect(u32 msg)
+func 0025DAB4 bool rp::isMsgBlowDownNoBoomerang(u32 msg)
+func 0025DAF4 bool al::isCollidedGroundOrWallEdge(const al::LiveActor* actor)
+func 0026287C bool al::isCollidedGroundEdge(const al::LiveActor* actor)
+func 00337064 bool al::SphereHitInfo::isCollisionAtEdge()
+func 00337088 bool al::SphereHitInfo::isCollisionAtCorner()
+func 00153E9C RotateMapParts::RotateMapParts(const sead::SafeString& name)
+func 0015A99C void DemoPlayer::setFigure(s32 figure, s32 unused1, s32 unused2)
+func 0025B144 void SaveDataAccessSequence::startSave(const char* messageLabel, bool isShowCompleted, bool isUseLowerWindow)
+func 001A5774 void SaveDataAccessSequence::startFormat()
+func 001A5810 void SaveDataAccessSequence::exeLoad()
+func 001A5934 void SaveDataAccessSequence::exeSave()
+func 001A5760 void rp::startSaveDataFormat()
+func 0025B10C void rp::startSaveDataSave(const char* messageLabel, bool isUseLowerWindow)
+func 00251954 void rp::startSaveDataSaveShowCompleted(const char* messageLabel)
+func 00264CF4 void rp::startSaveDataSaveNoTime(const char* messageLabel)
+func 00252274 bool rp::isExistSoundSystem()
+func 0022521C void sead::PrimitiveRenderer::setCamera(const sead::Camera& camera)
+func 0022520C void sead::PrimitiveRenderer::setProjection(sead::Projection& projection)
+func 002251FC void sead::PrimitiveRenderer::setViewport(const sead::Viewport& viewport)
+func 002251F4 void sead::PrimitiveRenderer::setModelMatrix(const sead::Matrix34f& matrix)
+func 002251E4 void sead::PrimitiveRenderer::begin()
+func 002251D4 void sead::PrimitiveRenderer::end()
+func 0016BEF4 MysteryBoxData* rp::openMysteryBox(s32 index)
+func 0026956C bool al::isSensorHostName(const al::HitSensor* sensor, const char* name)
+func 0018F51C bool rp::checkPlayerWallInDir(const PlayerProperty* property, PlayerArrowChecker* arrowChecker, const sead::Vector3f& dir)
+func 002D5470 s32 al::compareAddress(const void* a, const void* b)
+func 00262588 const char* al::AnimPlayerSkl::getPlayingAnimName(s32 index)
+func 001A82C0 bool PlayerWearBox::wear(const s32& kind, al::HitSensor* boxSensor)
+func 00225BD8 void PlayerWearBox::remove(const s32& kind, bool isAtGoal, bool isBlowLow)
+func 001E7288 void rp::sendMsg31(al::HitSensor* receiver, al::HitSensor* sender)
+func 00217E68 void rp::removeCoinBox(al::HitSensor* playerSensor, bool isAtGoal, bool isBlowLow)
+func 00217EBC bool rp::tryWearCoinBox(al::HitSensor* playerSensor, al::HitSensor* boxSensor)
+func 003299E4 bool rp::isPatapataWingWarpStart()
+func 0025895C void rp::setPatapataWingWarpBgm(const char* bgmName)
+func 003350F0 bool ItemStateScale::isReaction(s32 step)
+func 0025C12C void ItemStateScale::startReaction()
+func 0032E408 PlayerBlockRemoveInfo* rp::getPlayerBlockRemoveInfo(al::HitSensor* playerSensor)
+func 002DF884 void sead::PrimitiveRenderer::drawTexturedQuad(sead::TextureCtr* texture, const sead::PrimitiveQuadArg& quad, const sead::PrimitiveUvArg& uv)
+func 00396E5C GeneratorEnemy* rp::createGeneratorEnemy(const char* name)
+func 00396E94 LiftGeyserStep* rp::createLiftGeyserStep(const char* name)
+func 00396ECC PropellerBlock* rp::createPropellerBlock(const char* name)
+func 00396F04 RotateMapParts* rp::createRotateMapParts(const char* name)
+func 001BCE14 void DualWipe::tryStartClose(s32 step)
+func 00257328 void WipeHolder::tryCloseFadeBlack(s32 step)
+func 0026D29C void al::holdSeByNameWithVolumePitch(al::IUseAudioKeeper* user, const sead::SafeString& name, f32 volume, f32 pitch)
+func 001BCE38 void al::WipeSimple::tryStartClose(s32 step)
+func 00260618 PlayerSoundReplacer* rp::getPlayerSoundReplacer()
+func 00362364 const char* GoAndReturnPartsNrvStandBy::getActionName()
+func 0016C2D0 void GoAndReturnParts::start()
+var 003B95C0 PlayerAnimArchiveNames sPlayerAnimArchiveNamesDemo
+var 003B95F8 PlayerAnimArchiveNames sPlayerAnimArchiveNamesKoopa
+var 003B9614 PlayerAnimArchiveNames sPlayerAnimArchiveNamesKoopaLast
+var 003F1C80 PlayerSoundReplacer sPlayerModelSoundReplacer
+var 0042F2C0 LuigiSoundReplacer sPlayerModelSoundReplacerLuigi
+var 0041E270 LuigiSoundReplacer sLuigiSoundReplacer
+var 0042FDBC sead::Vector3f sPropellerBlockShadowRateInAir
+var 0042FDB0 sead::Vector3f sPropellerBlockShadowRateOnGround
+var 003F27D0 GoAndReturnPartsNrvStandBy sGoAndReturnPartsNrvStandBy
+local 00163318 layoutKit=14,0.2.r0 playerLoadThread=88,0.50.r0 secondResourceThread=cd,0.3.r12 screenCapture=e4,0.8.r0 loadFunctor=b18
+local 001CD644 controller=a,0.1.r0
+local 001D19BC roundedWidth=0,0.8.r1 paddingTiles=0,0.9.r4 imageSize=0,0.10.r5 subSrcAddress=22,1.0.r8 mainSrcAddress=11,1.0.r7 srcAddress=13,0.10.r0 srcWidth=13,0.3.r1 dstWidth=13,0.5.k-40 dstInterval=13,0.6.k-36 totalSize=13,0.7.k-32 srcInterval=13,0.9.r2 dstBuffer=13,0.8.r3
+local 001D1A84 srcAddress=a,1.0.r7 totalSize=c,0.5.r4 lineSize=c,0.8.r1
+local 001DB5CC isHold=f,1.0.r0
+local 00216A0C drawWork=b180 modelMtx=b1b0
+local 00360574 courseIndex=6,0.9.r5
+local 0014C808 isDropOneUp=b24 enemyType=b20 kuribo=5a,0.0.r5 karon=7b,1.0.r6 kuriboDefault=32,0.0.r5 breakModel=92,0.1.r0
+local 0014C5FC front=b78 up=b6c frontVelocity=b38 upVelocity=b1038 velocity=b2c enemy=14,0.41.r4
+local 0014CC28 firePtr=b,1.0.r0 firePtr2=1a,1.0.r0 fire=23,0.0.r0
+local 0016F360 endTrans=b50 sideDir=b40 minusSidePos=b74 diff=b34 actionName=47,0.15.r1
+local 0016F53C barrelBuffer=0,0.49.r0 barrel1=35,1.0.r7 barrel2=52,1.0.r7 barrel3=6f,1.0.r5 throwObj1=41,1.0.r2 throwObj2=5e,1.0.r1 throwObj3=7b,1.0.r2 slot1=45,0.4.r0 slot2=67,1.0.r0 slot3=7f,0.4.r0
+local 00363230 moveRate=0,0.4.s16 rotateRate=0,0.14.s16
+local 0014CE88 koopaTrans=b40 dashPathPos=b24 dashDir=b30 diffX=27,0.14.s0 diffY=27,0.15.s2 diffZ=27,0.20.s16 diffZ=27,0.16.s1
+local 0014D2B4 playerAreaId=0,0.3.r5 playerTrans=b54 openingJumpNum=24,0.1.r0 isShowOpening=29,1.0.r6 moveX=77,0.9.s0 moveY=77,0.11.s1 moveZ=77,0.14.s2
+local 0014D528 playerAreaId=0,0.3.r6 dirToPlayer=b4c front=b64 cosAngle=12,0.25.s0 degree=35,0.3.s16 step=35,0.4.r0
+local 0014D67C jumpRate=1c,0.0.s0 highJumpRate=10,0.0.s0 isInArea=33,0.3.r0 endFront=b20
+local 0014DA48 playerTrans=11,0.1.r5 dirToPlayer=b34 front=b4c cosAngle=11,0.26.s0
+local 0014DC60 clippingRadius=72,0.2.s0 clippingCenter=72,0.7.r1
+local 0014DFCC newVelocityY=c,0.5.s0 volume=29,0.0.s17 pitch=29,0.4.s16
+local 0014E1CC miiIndex=0,0.0.r12 mii=3,0.1.r4 nextMii=3,0.7.r4
+local 0014ED10 isTriggerB=0,0.6.r0 isSave=18,0.2.r0 isPrev=24,0.1.r0 isNext=49,0.2.r0 prevIndex=2a,0.2.r0 nextIndex=50,0.3.r0 photoNum=50,0.4.F1
+local 0018F150 buffer=7,0.5.r10 oldLength=1c,0.0.k-56 bufferSize=2d,0.0.r0 copyLength=34,0.10.r0
+local 002635EC altName=ba0
+local 002636F4 frameRate=d,0.3.s17 blendFrameMax=1e,0.2.s0
+local 00327FA0 reverseFormat=ba0 animName=b1b8 reverseName=b12c isEqual=31,0.8.r0
+local 003280B4 reverseFormat=ba0 animName=b1b8 reverseName=b12c
+local 0014F5A8 prevPos=b58 groundMove=b4c groundMoveLength=62,0.7.s0 moveVec=b28
+local 0014F84C speedMax=0,0.7.s16 upSpeed=0,0.17.s17 frontSpeed=4f,0.10.s17 sideSpeed=94,0.17.s17 sideDir=b48
+local 0014FBDC movingReaction=0,0.10.r5 pushVec=b40
+local 0014FDCC work=b13c arrowLength=0,0.30.s16 hitIndex=22,0.3.r10 hitLength=35,0.23.s0 depth=52,0.4.s17 wallCode=74,0.13.r11 speed=d9,0.11.s18 dashRate=f1,0.15.s17 isHit=14a,0.0.r0
+local 00150310 pushMin=b80 pushMax=b9c movingPushMin=b90 movingPushMax=ba8 bodyRadius=27,0.8.s5 upDot=27,0.11.s0 hitOffset=bc8 depth=73,0.11.s16 pushVec=b70 floorCode=ac,0.18.k-200 bodyRadius=0,0.8.s16
+local 001506E4 work=bc8 sizeChangeRate=4c,0.1.s0 hitNormal=25,0.5.r5 depth=e8,0.41.s16 soundCode=e8,0.16.r9 wallCode=e8,0.22.r7
+local 00150C64 moveVec=b38 velocityDir=b5c inertiaDir=b70 sameDirRate=33,0.21.s17
+local 00151A2C moveVec=b38 velocityDir=b5c inertiaDir=b70 sameDirRate=33,0.21.s17
+local 00151934 moveVec=b38 backDir=b2044 backMove=b2c
+local 00150DD4 work=b118 isGroundHit=0,0.18.r0 isSnapped=31,0.0.r9 movingPushDot=bb,0.28.s0
+local 001511C0 hitIndex=14,0.3.r10 startDot=29,0.25.s18 endDot=29,0.37.s0 hitLength=29,0.40.s0 depth=55,0.4.s17 soundCode=75,0.7.r7 wallCode=75,0.13.r6 floorCode=75,0.19.r9
+local 0018A678 dirToWall=b2c upDot=26,0.9.s0 wallDir=b38 frontDot=3f,0.8.s0
+local 0018F494 backDir=b40 arrow=b24
+local 0018F66C work=b68 headHitIndex=2a,0.2.r0 middleHitIndex=5c,0.2.r0 footHitIndex=88,0.2.r0
+local 0019821C rotateAxis=0,0.6.r8 groundParts=0,0.6.r9 invPrevMtx=ba8 moveMtx=b118 playerMtx=b148 sideDir=bb8 upDir=bdc front=b48 worldUp=bd0
+local 0025541C nearestIndex=0,0.2.r7 nearestDistance=0,0.22.s16 distance=1d,0.18.s0
+local 00263108 pos=b90 isInWaterArea=b,0.7.r0 isStartInWater=22,1.0.r7 stepNum=25,0.18.k-112 step=b58 groundArrow=b68 sideDir=b80 isSnapGround=5e,0.0.k-76 pushSquareLength=64,0.16.s0 pushStep=b48 pushStepNum=78,0.10.r6 planeNormal=ba0 planePos=b104c
+local 003281D0 smallRate=0,0.11.s16 lowerSpherePos=b38
+local 00328320 pos=b28 normal=b4c arrow=b34 start=b40 isHit=0,0.60.r0
+local 00151F24 handPos=b70 front=b120 up=b114 hitPos=b34 arrow=b58 start=b64 sideDir=bac frontDir=b1120 velocity=b40
+local 00152284 isInWater=a,1.0.r5 moveStepMax=24,1.0.r0 isTouching=2f,0.1.r0 speedMax=4a,1.0.s17 velocity=b30 speed=61,0.6.s0 speedRate=6e,0.0.s2 isGround=75,0.10.r0 isWall=92,0.1.r0 isCeiling=a2,0.0.r0
+local 001525B8 wallDir=b58 up=b3c reflectSpeed=16,0.12.s17
+local 0015A9D0 modelName=b3c playerInfo=b38 selectedNames=67,0.0.r0 figure=b2c modelHolder=97,0.1.r0 model=ae,0.7.r0 absValue=1c,0.8.s2
+local 00152824 isHandled=0,0.5.r0 removeInfo=d,0.1.r0
+local 00152B48 isWaitAnim=0,0.3.r0 frameRate=0,0.4.s16 isAttach=f,0.2.r0 isRise=15,0.1.r0 isJump=20,0.1.r0 isHoldJump=25,0.1.r0 nextRate=1a,0.3.s0
+local 00153358 velocity=b28 backSpeed=22,1.0.s17 upSpeed=22,1.1.s16
+local 00262B0C isStarted=15,0.1.r0 isExist=15,0.4.r0
+local 00152E3C effectName=8e,0.1.r1 isDamaged=58,0.1.r0 isGlide=93,0.1.r0 volume=ce,0.5.s0 pitch=dc,0.1.s16 playVolume=dc,0.2.s17
+local 001760F8 playerPos=b1068 front=b101c up=b28 headMtx=b1058 degree=33,0.13.s0
+local 00176304 playerPos=b1048 eyeOffset=b2c distance=1e,0.7.s0
+local 0025D6E8 dirToSelf=b70 selfMoveDir=b54 otherMoveDir=b64
+local 0025D8E8 isEye=0,0.3.r0 boomerang=e,1.0.r6 isCatchable=1a,0.3.r0
+local 00153860 boomerangPtr=a,1.1.r6 targetBoomerang=0,0.1.r7 isAppearTag=22,0.2.r0
+local 001514D0 hitNormal=0,0.8.r6 depth=0,0.15.s16 wallCode=0,0.20.r7 wallDir=b40 frontFloorCode=64,0.18.r10 leftSoundCode=d3,0.6.r8 leftWallCode=d3,0.12.r7 leftFloorCode=d3,0.18.r10 rightSoundCode=9e,0.6.r8 rightWallCode=9e,0.12.r7 rightFloorCode=9e,0.18.r10 backFloorCode=40,0.18.r10 leftOffset=b50 rightOffset=b1050

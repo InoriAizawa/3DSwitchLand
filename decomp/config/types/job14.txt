@@ -1,0 +1,699 @@
+class 003C6C74 BunbunStateBattle
+class 003CB858 BunbunStateBattleBase
+class 003D287C Bunbun
+class 003CF634 BunbunStateSpinAttack
+class 003D0268 BunbunStateKouraAttack
+class S_C_003C6C74_20 BunbunBattleParam
+class 003C025C BunbunStateBattleNrvWait
+class 003C026C BunbunStateBattleNrvSpinAttack
+class 003C027C BunbunStateBattleNrvTired
+class 003C028C BunbunStateBattleNrvRecoverSign
+class 003C029C BunbunStateBattleNrvRecover
+class 003C02AC BunbunStateBattleNrvPressDown
+class 003C02BC BunbunStateBattleNrvFireBallDown
+class 003C02CC BunbunStateBattleNrvTailDown
+class 003C02EC BunbunStateBattleNrvDie
+class 003C02FC BunbunStateBattleNrvDiePressDown
+class 003C6CB0 CameraShaker
+class 003CE1A0 KoopaStateEndDemo
+class 003C253C KoopaStateEndDemoNrvFlinchBack
+class 003C254C KoopaStateEndDemoNrvDash
+class 003C255C KoopaStateEndDemoNrvSwitchOn
+class 003C256C KoopaStateEndDemoNrvBlowDamage
+class 003C257C KoopaStateEndDemoNrvWaitDemoEnd
+class 003D1FD4 Coin
+class 003BD488 CoinNrvAppear
+class 003BD498 CoinNrvWait
+class 003BD4A8 CoinNrvGot
+class 003BD4B8 CoinNrvTimeUp
+class 003C6D14 CounterWorld
+class 003B7BAC CounterWorldNrvAppear
+class 003B7BBC CounterWorldNrvWait
+class 003C6D78 PeachForEndRoll
+class 003BAD38 EnemyCounterNrvWait
+class 003C6F40 FileInfo
+class 003B96F8 FileInfoNrvAppear
+class 003B9708 FileInfoNrvWait
+class 003B9718 FileInfoNrvEnd
+class 003B9728 FileInfoNrvDecideMii
+class 003B9738 FileInfoNrvResetButton
+class 003B7FB8 FileSelectMenuNrvFileInfo
+class 003B7FE8 FileSelectMenuNrvSelectMiiNewFile
+class 003C6F90 GamaguchiKun
+class 003BAE54 GamaguchiKunNrvAppear
+class 003BAE64 GamaguchiKunNrvFallWander
+class 003BAE74 GamaguchiKunNrvFallRun
+class 003BAE84 GamaguchiKunNrvLandWander
+class 003BAE94 GamaguchiKunNrvLandRun
+class 003BAEA4 GamaguchiKunNrvLandTail
+class 003BAEB4 GamaguchiKunNrvRecoverWander
+class 003BAEC4 GamaguchiKunNrvRecoverRun
+class 003BAED4 GamaguchiKunNrvWander
+class 003BAEE4 GamaguchiKunNrvRun
+class 003BAEF4 GamaguchiKunNrvFind
+class 003BAF04 GamaguchiKunNrvRunSide
+class 003BAF14 GamaguchiKunNrvTrampled
+class 003BAF24 GamaguchiKunNrvReactionTail
+class 003BAF34 GamaguchiKunNrvDown
+class 003BAF44 GamaguchiKunNrvPressDownPress
+class 003BAF54 GamaguchiKunNrvPressDownBlow
+class 003BAF64 GamaguchiKunNrvHipDropSpew
+class 003BAF74 GamaguchiKunNrvBlowDown
+class 003BAF84 GamaguchiKunNrvReactionDamage
+class 003BAF94 GamaguchiKunNrvGoalKill
+class 003CDA2C ProductStateStage
+class 003AE6D4 ProductStateStageNrvDestroy
+class 003AE86C ProductStateTitleNrvTitle
+class 003B2104 TitleSceneNrvFileSelectBack
+class 003B2114 TitleSceneNrvTimeOutEnd
+class 003D0CCC ProductStateKinopioGameOver
+class 003D0394 DemoStageStartParam
+class 003AE3B0 ProductStateKinopioGameOverNrvLoad
+class 003AE3C0 ProductStateKinopioGameOverNrvPlay
+class 003AE3D0 ProductStateKinopioGameOverNrvDestroy
+class 003C7034 GameOverMenu
+class 003B9754 GameOverMenuNrvAppear
+class 003B9764 GameOverMenuNrvWait
+class 003B9774 GameOverMenuNrvDecideContinue
+class 003B9784 GameOverMenuNrvDecideTitle
+class 003C7084 GeneratorBox
+class 003CD488 GeneratorBoxChild
+class 003BDC08 GeneratorBoxNrvWait
+class 003BDC18 GeneratorBoxNrvReaction
+class 003BDC28 GeneratorBoxNrvEmpty
+class 003BDC38 GeneratorBoxNrvRecover
+class 003C711C GororiHolder
+class 003D2A44 Gorori
+class 003CA688 GyroInput
+class 003D4FA8 MarioFlag
+class 003B7304 PoleGoalNrvWait
+class 003B7314 PoleGoalNrvCatch
+class 003B7324 PoleGoalNrvTop
+class 003B7334 PoleGoalNrvPoleWait
+class 003B7344 PoleGoalNrvFall
+class 003B7354 PoleGoalNrvFallEnd
+class 003C1118 GeneratorBoxChildNrvAppear
+class 003C1128 GeneratorBoxChildNrvBound
+class 003C1138 GeneratorBoxChildNrvDisappear
+class 003C1148 GeneratorBoxChildNrvTimeUp
+class 003BE0C4 GyroLauncherNrvWait
+class 003BE0E4 GyroLauncherNrvInside
+class 003BE0F4 GyroLauncherNrvReady
+class 003BE104 GyroLauncherNrvAim
+class 003BE134 GyroLauncherNrvFly
+class 003BE144 GyroLauncherNrvLand
+class 003C9708 CounterHolder
+class 003CE660 CounterCoinController
+class 003C2304 InkOnScreenNrvAppear
+class 003C2318 InkOnScreenNrvWait
+class 003C232C InkOnScreenNrvHidden
+class 003C2340 InkOnScreenNrvBlow
+class 003C2354 InkOnScreenNrvEnd
+same S_C_003C6E10_64_0 IUseEnemyCounter
+class 003D208C Indy
+class 003D2B04 Hoppun
+same S_00136360 sead::PerspectiveProjection
+same S_0014102C ItemGathering
+same S_001EB65C al::Collider
+same S_0014B368 FileSelectMenu
+same S_0026AE04 GameDataFile
+same S_00326F80 GameDataFile
+same S_002CDA88 sead::DateTime
+same S_0030DC7C MiiSelectorResult
+same S_00196068 ButtonIdSet
+same S_002DA404 sead::CalendarTime
+same S_0016D068 KinopioHousePresentData
+same S_0016D0E0 KinopioHousePresentData
+same S_003266F8 TitleScene
+same S_00327B9C TitleScene
+same S_0031F964 MarioFlag
+same S_0031FD84 MarioFlag
+same S_0031FC38 MarioFlag
+same S_002F8AAC C_003D261C
+same S_0030506C Gorori
+same S_0013AE7C GyroLauncher
+same S_0013A220 GyroInput
+same S_0031FA44 MarioFlag
+same S_0026CE48 al::IUseAudioKeeper
+same S_0026A9E8 PlayerBindPuppet
+same S_0026AAD4 PlayerBindPuppet
+same S_0026FAF4 PlayerBindPuppet
+same S_0026A930 PlayerBindPuppet
+same S_00269598 PlayerBindPuppet
+same S_001D375C al::BgmDirector
+same S_C_003CE1A0_10 DemoStarter
+enum Camera/CameraShakeType s32 { cCameraShakeType_VeryWeak = 0, cCameraShakeType_Weak = 1, cCameraShakeType_Middle = 2, cCameraShakeType_Strong = 3, cCameraShakeType_LongVeryWeak = 4, cCameraShakeType_LongWeak = 5 }
+enum Layout/FileInfoSelect u8 { cFileInfoSelect_None = 0, cFileInfoSelect_Copy = 1, cFileInfoSelect_Mii = 2, cFileInfoSelect_Erase = 3 }
+enum Enemy/GamaguchiKunItemType s32 { cGamaguchiKunItemType_Coin = 0, cGamaguchiKunItemType_KinokoSuper = 1, cGamaguchiKunItemType_FireFlower = 2, cGamaguchiKunItemType_SuperLeaf = 3, cGamaguchiKunItemType_OneUp = 4, cGamaguchiKunItemType_Poison = 5 }
+enum MapObj/PoleGoalType s32 { cPoleGoalType_Normal = 0, cPoleGoalType_Super = 1, cPoleGoalType_Last = 2 }
+struct MiiSelectorConfig 104
+struct MiiSelectorResult 84
+struct MiiSelectorWork 188
+struct CameraShakeParam 10
+file C_003C6C74 Boss/BunbunStateBattle
+file C_003C6CB0 Camera/CameraShaker
+file F_0013606C Camera/CameraShakeMiddle
+file F_00136154 Camera/CameraShakeByName
+file C_003CE1A0 Boss/KoopaStateEndDemo
+file C_003D1FD4 Item/Coin
+file C_003C6D14 Layout/CounterWorld
+file C_003C6D64 Player/PlayerHolder
+file C_003C6D78 Npc/PeachForEndRoll
+file C_003C6E10 Enemy/EnemyCounter
+file al::FallMapParts Library/MapObj/FallMapParts
+file C_003C6F40 Layout/FileInfo
+file C_003C6F90 Enemy/GamaguchiKun
+file F_00138864 Enemy/GamaguchiKunRunSide
+file C_003C7028 Input/MicLevelInput
+file F_00138B60 Save/GameDataFileCoin
+file F_00138D34 Save/GameDataFileTotalCoin
+file F_00138D94 Save/GameDataFilePlayerLeft
+file F_00138E00 Save/GameDataFileKinopioHouse
+file C_003AE86C Sequence/ProductStateTitleNrvTitle
+file C_003D0CCC Sequence/ProductStateKinopioGameOver
+file F_00138F0C Save/GameDataFileKinopioGameOver
+file F_00138F60 Save/GameDataFileMysteryBoxCoin
+file F_00139278 Save/GameDataFile
+file C_003D4148 MapObj/PoleGoal
+file C_003C7034 Layout/GameOverMenu
+file C_003C7084 MapObj/GeneratorBox
+file C_003C711C Enemy/GororiHolder
+file F_0013A220 Input/GyroInputLimit
+file C_003C7130 MapObj/GyroLauncher
+note BunbunStateBattle One round of the fight against a Bunbun without fire: it waits, spins, gets tired and recovers, until its life is used up.
+note 00213950 Lying on the floor after a hit: next comes the shell attack, or the end if no life is left.
+note 0026CE88 Takes one life and starts the nerve that fits the hit.
+note 0026D068 Whether a sensor belongs to the model of the spinning arms.
+note 0032DA18 The spin is a disk: the other sensor has to be at most 200 above the feet and within the arm's radius.
+note CameraShaker Shakes the picture by moving the projection's offset; one of six kinds, each with its length, number of swings and strength.
+note 0013607C A stronger shaking that is still in its first swing goes on.
+note KoopaStateEndDemo The end of the last fight: Bowser is hit by the switch's blow, falls and burns while the demo's camera watches.
+note Coin A coin placed in a stage. It may be stuck to a moving collision, fall by its own weight, or stay only for a time as a part of a gathering.
+note IUseItemGathering What an ItemGathering asks of its members.
+note 00242E1C A pane with children is taken as a group of text boxes: all of them get the text.
+note FileInfo What the file selection shows about the chosen save file, with the buttons that copy it, change its Mii or erase it.
+note 00326F80 All misses in stages and Mystery Boxes, before and after the checkpoints, at most 99999.
+note FileSelectMenuNrvSelectMiiNewFile The system's Mii selector is open for an empty file: the chosen Mii begins it, canceling goes back to the files.
+note MiiSelectorConfig What the system's Mii selector is started with.
+note MiiSelectorWork The selector's result and what it is started with, as they lie next to each other on the stack.
+note GamaguchiKun A walking purse that runs away from the player and spews coins when it is hit; it may hold an item instead.
+note 00138864 Runs along a wall that is in the way before it goes on straight ahead.
+note 00138120 It has ten coins at most; false when none is left.
+note 00138B60 True when the hundredth coin makes a 1-up; a demo stage counts for itself.
+note ProductStateStage Plays a stage from loading to leaving it, then says which state follows.
+note ProductStateStageNrvDestroy Saves what the player got according to how the stage was left, destroys the scene and chooses what comes next.
+note 0016B414 The time played in the units of the stage's timer, which goes down every 22 frames.
+note 0016BE38 Leaving a stage keeps only the coins.
+note 00176B90 A miss takes the power-up and the Star Medals of this try; the time counts only from the start, not from the checkpoint.
+note 0025B1EC The championship course opens once the file has five stars.
+note ProductStateTitleNrvTitle Runs the title's scene until a file is chosen or the title is to start over.
+note ProductStateKinopioGameOver After a game over Toad shows one of ten hints, another one each time.
+note PoleGoal The goal's flagpole: it catches the player, who raises the own flag, slides down and gets a reward by the height.
+note GameOverMenu Asks after a game over whether to go on or to go back to the title.
+note GeneratorBox A box that lets a row of small boxes grow out of it when it is hit; after a time they are gone and it starts anew.
+note GororiHolder Keeps the rolling rocks of one size, so that generators take a free one from it.
+note 0025AF6C Whose flag is up there; it is golden when the top was reached.
+note 0013B3F8 Moves the player ahead step by step and looks whether a floor is hit between the two steps.
+note CounterHolder The bottom screen's counters: coins, Star Medals, lives and the world.
+note 0031F964 The course was cleared before: the flag hangs as high as the player got.
+note MarioFlag The player's flag at the goal, which goes up as far as the player's height on the pole.
+note 002CED44 Takes the propeller block or the coin block off the player's head.
+note IUseEnemyCounter What an EnemyCounter asks of the enemies it counts.
+note CameraShakeParam One kind of camera shake: how long, how many waves and how strong.
+field BunbunStateBattleBase C Bunbun* mBunbun
+field BunbunStateBattle 10 s32 mLife
+field BunbunStateBattle 14 s32 mFireBallDamageCount
+field BunbunStateBattle 18 BunbunStateSpinAttack* mStateSpinAttack
+field BunbunStateBattle 1C BunbunStateKouraAttack* mStateKouraAttack
+field BunbunStateBattle 20 BunbunBattleParam* mParam
+field BunbunStateBattle 24 bool mIsSecondRound
+field BunbunStateBattle 28 al::JointLookAtController* mJointLookAtController
+field BunbunBattleParam 0 const s32* mMaxLife
+field BunbunBattleParam 4 const s32* mWaitTime
+field BunbunBattleParam 8 const s32* mTiredTime
+field BunbunBattleParam C const al::ActorParamMove* mStopMove
+field BunbunStateSpinAttack C Bunbun* mBunbun
+field BunbunStateSpinAttack 10 al::LiveActor* mSpin
+field BunbunStateKouraAttack C Bunbun* mBunbun
+field BunbunStateKouraAttack 20 s32 mTrampleInterval
+field BunbunStateKouraAttack 24 s32 mTailAttackInterval
+field CameraShaker 4 sead::PerspectiveProjection* mProjection
+field CameraShaker 8 s32 mStep
+field CameraShaker C f32 mOffsetX
+field CameraShaker 10 f32 mOffsetY
+field CameraShaker 14 CameraShakeType mType
+field KoopaStateEndDemo C Koopa* mKoopa
+field KoopaStateEndDemo 14 sead::Vector3f mCameraTarget
+field Coin 64 ItemGathering* mGathering
+field Coin 68 al::MtxConnector* mMtxConnector
+field Coin 6C LifeTimer* mLifeTimer
+field Coin 70 sead::Quatf mInitialQuat
+field Coin 80 bool mIsNoCollider
+field Coin 81 bool mIsInWater
+field Coin 84 s32 mLifeTime
+field Coin 88 sead::Vector3f mInitialTrans
+field Coin 94 sead::Vector3f mClippingCenter
+field PlayerHolder 8 bool mIsPuppetActive
+field PeachForEndRoll 60 sead::Quatf mBaseQuat
+field PeachForEndRoll 70 sead::Vector3f mBaseTrans
+field PeachForEndRoll 7C al::MtxConnector* mMtxConnector
+field al::FallMapParts 60 sead::Vector3f mInitialTrans
+field al::FallMapParts 6C s32 mFallTime
+field al::FallMapParts 70 bool mIsFallSignAction
+field FileInfo 30 FileSelectMenu* mFileSelectMenu
+field FileInfo 34 ButtonGroup* mButtonGroup
+field FileInfo 38 s32 mFileIndex
+field FileInfo 3C s32 mStarNum
+field FileInfo 40 bool mIsStarEffectOn
+field FileInfo 44 GameDataFile* mFile
+field FileInfo 48 FileInfoSelect mSelect
+field FileSelectMenu 30 FileSelectFile* mFiles[3]
+field FileSelectMenu 4C FileInfo* mFileInfo
+field sead::CalendarTime 0 nn::fnd::Date mDate
+field MiiSelectorConfig 0 bool mIsCancelEnabled
+field MiiSelectorConfig 1 bool mIsGuestEnabled
+field MiiSelectorConfig 2 bool mIsTopScreen
+field MiiSelectorConfig 8 char16 mTitle[65]
+field MiiSelectorConfig 8C bool mIsGuestPageFirst
+field MiiSelectorConfig 90 u16 mInitialIndex
+field MiiSelectorConfig 94 u8 mGuestWhitelist[6]
+field MiiSelectorConfig 9A u8 mMiiWhitelist[100]
+field MiiSelectorConfig 100 u32 mMagic
+field MiiSelectorResult 0 s32 mIsCanceled
+field MiiSelectorResult 4 s32 mIsGuest
+field MiiSelectorResult 8 s32 mGuestIndex
+field MiiSelectorResult C cfl::StoreData mMii
+field MiiSelectorWork 0 MiiSelectorResult mResult
+field MiiSelectorWork 84 MiiSelectorConfig mConfig
+field GameDataFile 7 u8 mCourseIndex
+field GameDataFile 6 u8 mPowerUp
+field GamaguchiKun 60 s32 mAppearItemNum
+field GamaguchiKun 64 sead::Vector3f mRunSideDir
+field GamaguchiKun 70 EnemyStateBlowDown* mStateBlowDown
+field GamaguchiKun 74 WalkerStateWander* mStateWander
+field GamaguchiKun 78 sead::Vector3f mRunDir
+field GamaguchiKun 84 GamaguchiKunItemType mItemType
+field GamaguchiKun 88 u32 mPressDownMsg
+field GamaguchiKun 8C al::HitSensor* mPressDownSensor
+field GamaguchiKun 90 CoinCharger* mCoinCharger
+field al::MicInput 25 bool mIsActive
+field GameDataFile 1A u16 mPhotoFlags
+field ProductStateStage C ProductSequence* mProductSequence
+field ProductStateStage 18 StageScene* mStageScene
+field ProductStateStage 2C s32 mTimeLeft
+field ProductStateStage 30 s32 mClearTime
+field ProductStateStage 34 bool mIsBestTime
+field ProductStateStage 35 bool mIsKoopaLastDoor
+field ProductStateTitle C ProductSequence* mProductSequence
+field ProductStateTitle 1C TitleScene* mTitleScene
+field ProductStateKinopioGameOver C ProductSequence* mProductSequence
+field ProductStateKinopioGameOver 10 DemoStageStartParam* mStartParam
+field ProductStateKinopioGameOver 14 C_003CD520* mScene
+field DemoStageStartParam 4 sead::FixedSafeString<64> mStageName
+field GameDataFile 38 u8 mKinopioGameOverIndex
+field PoleGoal 64 PoleGoalType mType
+field PoleGoal 68 PlayerBindPuppet* mPlayerPuppet
+field PoleGoal 6C sead::Vector3f mBindPos
+field PoleGoal 78 sead::Vector3f mBindMoveStep
+field PoleGoal 84 sead::Vector3f mPlayerVelocity
+field PoleGoal 90 s32 mBindMoveTime
+field PoleGoal 98 f32 mGrabHeight
+field PoleGoal 9C sead::Quatf mPlayerQuat
+field PoleGoal B8 bool mIsCaught
+field PoleGoal BC al::CameraTicket* mDemoCamera
+field PoleGoal C0 al::CameraTicket* mJumpCamera
+field PoleGoal C4 CoinCharger* mCoinCharger
+field PoleGoal CD bool mIsTop
+field PoleGoal D4 bool mIsFlagUp
+field PoleGoal DC bool mIsGoalPoseLv3
+field PoleGoal E0 al::LiveActor* mBall
+field PoleGoal E4 sead::Vector3f mFlagOffset
+field PoleGoal F0 al::HitSensor* mPlayerSensor
+field GameOverMenu 30 al::SimpleLayoutAppearWaitEnd* mHeader
+field GameOverMenu 34 ButtonGroup* mButtonGroup
+field GameOverMenu 38 bool mIsTitleDisabled
+field GameOverMenu 39 bool mIsEnd
+field GeneratorBox 60 GeneratorBoxChild* mChildren[20]
+field GeneratorBox B0 s32 mChildNum
+field GeneratorBox B4 s32 mAppearNum
+field GeneratorBox B8 al::MtxConnector* mMtxConnector
+field GeneratorBox C0 s32 mTimer
+field GeneratorBox C4 s32 mLimitTime
+field GeneratorBox C8 f32 mChildInterval
+field GeneratorBoxChild 60 GeneratorBox* mParent
+field GororiHolder 4 bool mIsBig
+field GororiHolder 8 sead::PtrArrayImpl mGororis
+field PoleGoal 94 s32 mFallWaitTime
+field PoleGoal CC bool mIsBgmSMB
+field PoleGoal D0 C_003D261C* mPeach
+field PoleGoal D8 s32 mFireBallInterval
+field PoleGoal C8 MarioFlag* mMarioFlag
+field MarioFlag 60 sead::Vector3f mPoleTrans
+field MarioFlag 6C f32 mVelocityY
+field MarioFlag 70 bool mIsSuper
+field MarioFlag 74 f32 mMinHeight
+field MarioFlag 78 f32 mMaxHeight
+field MarioFlag 7C sead::Vector3f mEffectTrans
+field GameDataCourse 10 s8 mGoalHeightRate
+field GeneratorBoxChild 64 GeneratorBoxChild* mNextChild
+field Gorori 68 al::LiveActor* mBreakModel
+field Gorori 84 sead::Matrix34f mMoveEffectMtx
+field Gorori B4 sead::Matrix34f mLandEffectMtx
+field GyroLauncher 60 PlayerBindPuppet* mPlayerPuppet
+field GyroLauncher 64 s32 mFloorTouchTimer
+field GyroLauncher 68 s32 mBindTimer
+field GyroLauncher 6C f32 mLaunchSpeed
+field GyroLauncher 70 sead::Vector3f mLaunchDir
+field GyroLauncher 7C sead::Quatf mStartQuat
+field GyroLauncher 8C sead::Vector3f mStartTrans
+field GyroLauncher 98 sead::Vector3f mInsideTrans
+field GyroLauncher A4 GyroInput* mGyroInput
+field GyroLauncher A8 al::CameraTicket* mAimCamera
+field GyroLauncher AC al::CameraTicket* mOverheadCamera
+field GyroLauncher B0 al::CameraParamVision* mVisionParam
+field GyroLauncher B4 sead::Vector3f mPrevAimDir
+field GyroLauncher C0 bool mIsLandingPredicted
+field GyroLauncher C4 C_003D721C* mGyroGuide
+field GyroLauncher C8 DokanGuide* mDokanGuide
+field GyroInput C sead::Vector3f mAngularVelocity
+field GyroInput 18 sead::Vector3f mAngle
+field GyroInput 48 f32 mMagnification
+field GyroInput 4C f32 mStickSpeed
+field GyroInput 50 sead::Matrix34f mBaseMtx
+field CounterHolder 4 al::LayoutActor* mCounterBase
+field CounterHolder 8 CounterCoin* mCounterCoin
+field CounterHolder C CounterCoinController* mCounterCoinController
+field CounterHolder 10 CounterCollectCoin* mCounterCollectCoin
+field CounterHolder 18 CounterWorld* mCounterWorld
+field CounterHolder 20 bool mIsNoCounterCoin
+field CounterCoinController 8 CounterCoin* mCounterCoin
+field PoleGoal B9 bool mIsShowClear
+field PoleGoal BA bool mIsDemoEnd
+field sead::PerspectiveProjection 94 f32 mNear
+field sead::PerspectiveProjection 98 f32 mFar
+field EnemyCounter 64 IUseEnemyCounter** mMembers
+field CameraShakeParam 0 const char* mName
+field CameraShakeParam 4 s32 mStepNum
+field CameraShakeParam 8 s32 mWaveNum
+field CameraShakeParam C f32 mStrength
+field KoopaStateEndDemo 10 DemoStarter* mDemoStarter
+field sead::PerspectiveProjection B0 f32 mOffsetX
+field sead::PerspectiveProjection B4 f32 mOffsetY
+field sead::PerspectiveProjection 4 bool mIsDirty
+field sead::PerspectiveProjection 9C f32 mFovy
+field sead::PerspectiveProjection A0 f32 mFovySin
+field sead::PerspectiveProjection A4 f32 mFovyCos
+field sead::PerspectiveProjection A8 f32 mFovyTan
+field sead::PerspectiveProjection AC f32 mAspect
+slot BunbunStateBattleBase 20 void attackSensor(al::HitSensor* self, al::HitSensor* other)
+slot BunbunStateBattleBase 24 bool receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+slot BunbunStateBattleBase 28 bool isDiePressDown()
+slot BunbunStateBattleBase 2C bool isLifeZero()
+slot BunbunStateBattleBase 30 bool isKouraAttack()
+slot Coin 68 void setGathering(ItemGathering* gathering)
+slot C_003CB3B8 0 const char* getStageName()
+func 00168C4C BunbunStateBattleBase::BunbunStateBattleBase(const sead::SafeString& name, Bunbun* bunbun)
+func 00135CB8 BunbunStateBattle::BunbunStateBattle(Bunbun* bunbun, sead::Matrix34f* wallHitMtx1, sead::Matrix34f* wallHitMtx2, const char* roundName)
+func 00213950 void BunbunStateBattle::exeDown()
+func 0026CE88 void BunbunStateBattle::damage(u32 msg)
+func 0026D05C bool BunbunStateKouraAttack::isRecoverShell()
+func 0032DDD4 bool BunbunStateKouraAttack::isChangeShell()
+func 0026CD00 void BunbunStateSpinAttack::attackSensor(al::HitSensor* self, al::HitSensor* other)
+func 0026CDEC bool BunbunStateSpinAttack::isAttackSignOrEnd()
+func 0026CE28 void BunbunStateSpinAttack::startReactionFireBall()
+func 0026D068 bool BunbunStateSpinAttack::isSpinSensor(const al::HitSensor* sensor)
+func 0032DA18 bool BunbunStateSpinAttack::isHitSpinSensor(const al::HitSensor* self, const al::HitSensor* other)
+func 0032DB70 bool BunbunStateSpinAttack::isAttackSign()
+func 001A1E5C bool BunbunStateKouraAttack::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 0026CCC8 static sead::Vector3f* al::getSceneCameraPos()
+func 00136360 CameraShaker::CameraShaker(sead::PerspectiveProjection* projection)
+func 00136200 void CameraShaker::update()
+func 001362FC void CameraShaker::startWeak()
+func 0013607C void CameraShaker::startMiddle()
+func 0013606C void rp::startCameraShakeMiddle()
+func 001360E0 void rp::startCameraShakeStrong()
+func 001362EC void rp::startCameraShakeWeak()
+func 00136154 void rp::startCameraShakeByName(const char* name)
+func 002775B0 CameraShaker* rp::getCameraShaker()
+func 002765A0 void rp::createCameraShaker(sead::PerspectiveProjection* projection)
+func 00189BB0 KoopaStateEndDemo::KoopaStateEndDemo(Koopa* koopa, const al::ActorInitInfo& info)
+func 00142140 void Koopa::updateFallVelocity()
+func 0014241C void Koopa::endCameraEndDemo()
+func 00142698 void Koopa::startCameraEndDemo()
+func 00142AF4 void Koopa::setCameraEndDemoTarget(const sead::Vector3f* targetPos)
+func 001426B0 void Koopa::onSwitchKoopaSwitch()
+func 00142914 void Koopa::pressKoopaSwitch()
+func 0027EEA8 Coin::Coin(const char* name)
+func 002D6380 void Coin::initPlaced(const al::ActorInitInfo& info)
+func 002D62F0 void Coin::appearSwitchOn()
+func 00136534 static f32 Coin::getColliderRadius()
+func 0014102C void ItemGathering::tryAppear()
+func 001EB65C al::Collider::Collider(const sead::Matrix34f* mtx, const sead::Vector3f* trans, const sead::Vector3f* gravity, f32 radius, f32 offsetY, s32 num)
+func 001EBC5C void al::LiveActor::initCollider(s32 num, f32 radius, f32 offsetY)
+func 00136910 CounterWorld::CounterWorld(const al::LayoutInitInfo& info, const CourseId& courseId)
+func 0026C374 void rp::setWorldCourseText(al::LayoutActor* actor, const char* paneName, const CourseId& courseId)
+func 00242E1C void al::setPaneString(al::LayoutActor* actor, const sead::SafeString& paneName, const char16* string, u16 start, u16 length)
+func 00136A80 PeachForEndRoll::PeachForEndRoll(const sead::SafeString& name)
+func 00137060 al::FallMapParts::FallMapParts(const sead::SafeString& name)
+func 001376CC FileInfo::FileInfo(const al::LayoutInitInfo& info, FileSelectMenu* menu)
+func 001370B4 void FileInfo::updateStarEffect(bool isOn)
+func 001371A0 void FileInfo::updateText()
+func 001375E0 void FileInfo::clearSelect()
+func 001375EC void FileInfo::setButtonActive(bool isActive)
+func 00137604 void FileInfo::end()
+func 00326D9C bool FileInfo::isSelectMii() const
+func 0014B368 S_0027B924* FileSelectMenu::getMiiTexture(s32 fileIndex) const
+func 0026C09C void ButtonIdSet::set(s32 id, s32 up, s32 down, s32 left, s32 right)
+func 00196068 void ButtonInitInfo::set(const char* paneName, const char* name, const ButtonIdSet* idSet, const char* seName)
+func 0026C02C void rp::addButton(ButtonGroup* buttonGroup, al::LayoutActor* actor, const char* paneName, const char* name, const ButtonIdSet* idSet, const char* seName)
+func 0026C0B0 void ButtonGroup::kill()
+func 0026AE04 bool GameDataFile::findWorldAndCourse(s32* world, s32* course) const
+func 0026C260 s32 rp::getCollectCoinNum(const GameDataFile* file)
+func 00326F80 s32 GameDataFile::calcTotalMissNum() const
+func 002DA4A0 sead::CalendarTime::CalendarTime(const s32* year, const s32* month, const s32* day, const s32* hour, const s32* minute, const s32* second)
+func 002DA404 void sead::CalendarTime::setDate(const nn::fnd::Date& date)
+func 0036EDC8 void sead::DateTime::getCalendarTime(sead::CalendarTime* calendarTime) const
+func 002CDA88 void rp::makeDateTimeText(char16* buffer, s32 bufferSize, const sead::DateTime& dateTime)
+func 002CDCF0 void rp::setPaneStringDateTime(al::LayoutActor* actor, const char* paneName, const sead::DateTime& dateTime)
+func 002CDB38 void rp::setPaneStringStar(al::LayoutActor* actor, const char* paneName, s32 starNum, bool isEmitEffect)
+func 0014ACF4 void FileSelectMenu::exeSelectMii()
+func 00139040 void GameDataFile::setMysteryBoxOrder(s32 order)
+func 00296900 bool nn::applet::isRegistered(s32 appletId)
+func 0030DC7C s32 nn::applet::startMiiSelector(const MiiSelectorConfig* config, MiiSelectorWork* work)
+func 003260A4 bool rp::selectMii(cfl::StoreData* mii, bool isCancelEnabled)
+func 00326030 bool rp::getMiiInfo(cfl::AdditionalInfo* info, const cfl::StoreData* mii)
+func 00325DF8 bool rp::isNoNameMii(const cfl::StoreData* mii)
+func 00377D30 void rp::fillGuestWhitelist(u8* whitelist, u8 isAllowed)
+func 00138A0C GamaguchiKun::GamaguchiKun(const sead::SafeString& name)
+func 00138864 void GamaguchiKun::exeRunSide()
+func 00138120 bool GamaguchiKun::spewCoin()
+func 0026BAA8 void GamaguchiKun::appearItem()
+func 0026BF78 void rp::appearPopCoin(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Vector3f& velocity)
+func 002CFAB4 void rp::appearItemPoison(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 00138B60 bool rp::addCoin()
+func 00138CC8 void GameDataFile::setPhoto(s32 photoIndex)
+func 00140E8C s32 rp::findPhotoIndex(const char* name)
+func 00138CDC bool GameDataFile::updateBestTime(s32 courseIndex, s32 time)
+func 0016B388 void rp::saveStageWorldWarp()
+func 0016B414 s32 rp::getClearTime()
+func 0016B438 bool rp::isExistStreetPassBox()
+func 0016B464 void rp::saveStageClear()
+func 0016BDD4 void rp::saveStageMiss()
+func 0016BE38 void rp::saveStageGoBack()
+func 00176A2C void rp::offPlaySessionFlag(const char* name)
+func 00176B54 void rp::setPlaySessionStockItem(s32 stockItem)
+func 00176B90 void PlaySession::updateMiss()
+func 0025B1C4 s32 PlaySession::getElapsedTime() const
+func 0025B1EC bool rp::tryOpenChampionship()
+func 0025B2A0 void GameDataFile::setCollectCoinGot(s32 courseIndex, s32 coinIndex)
+func 0025B390 void GameDataFile::setPowerUp(s32 powerUp)
+func 0025BA34 void GameDataFile::openCourse(s32 courseIndex)
+func 0025CB68 void WipeHolder::closeEndMiss()
+func 00138D34 void GameDataFile::addTotalCoin()
+func 00138D94 void GameDataFile::resetPlayerLeft()
+func 00138E00 void GameDataFile::refillKinopioHousePresents()
+func 0016D068 void KinopioHousePresentData::refill()
+func 0016D0E0 void KinopioHousePresentData::clearMii()
+func 00139064 void GameDataFile::clearKinopioHousePresentMiis()
+func 0016ADA0 s32 rp::getCurrentCourseIndex()
+func 0016AEC8 void rp::beginPlaySession()
+func 0025BC38 void WipeHolder::killAll()
+func 003266BC bool TitleScene::isRestart() const
+func 003266F8 bool TitleScene::isFileDecided() const
+func 00327B9C bool TitleScene::isFileDecideTiming() const
+func 001B5FBC ProductStateKinopioGameOver::ProductStateKinopioGameOver(ProductSequence* productSequence)
+func 00138EF8 void rp::nextKinopioGameOver()
+func 00138F0C void GameDataFile::nextKinopioGameOver()
+func 00327084 s32 rp::getKinopioGameOverIndex()
+func 00140EE4 const char* rp::getKinopioGameOverStageName(s32 index)
+func 001B5DB4 void ProductStateKinopioGameOver::startSceneInit()
+func 001B5FB0 void rp::killKinopioGameOverScene(ProductStateKinopioGameOver* state)
+func 00138F60 void GameDataFile::addMysteryBoxCollectCoin(s32 stageType, s32 coinIndex, bool isCountAgain)
+func 0031813C PoleGoal::PoleGoal(const sead::SafeString& name)
+func 001393BC GameOverMenu::GameOverMenu(const al::LayoutInitInfo& info)
+func 0013A014 GeneratorBox::GeneratorBox(const sead::SafeString& name)
+func 001397E8 void GeneratorBox::updateChildrenPose()
+func 0017E428 GeneratorBoxChild::GeneratorBoxChild(const sead::SafeString& name)
+func 0013A0A8 GororiHolder::GororiHolder(s32 num, bool isBig, const al::ActorInitInfo& info)
+func 00316B0C void PoleGoal::exePoleWait()
+func 0027303C void rp::startPuppetAction(PlayerBindPuppet* puppet, const sead::SafeString& actionName)
+func 00138DA0 void rp::setGoalHeightRate(s32 rate)
+func 0016BE10 const char* rp::getGoalFlagAnimName()
+func 0025AF6C const char* rp::getGoalFlagAnimNameByCourse(s32 courseIndex)
+func 0025B9A4 bool GameDataFile::isClearMario(s32 courseIndex)
+func 0025B9EC bool GameDataFile::isClearLuigi(s32 courseIndex)
+func 001EC548 bool al::isMsg62(u32 msg)
+func 001CD834 void rp::sendMsgGoalKill(al::HitSensor* receiver, al::HitSensor* sender)
+func 00243E60 al::Resource* al::getAnimResource(const al::LiveActor* actor)
+func 002578F0 al::CameraTicket* al::initAnimCamera(const al::LiveActor* actor, const char* animName, s32 interpoleFrame, f32 stereovisionDistance, f32 stereovisionDepth)
+func 0017E2D0 void GeneratorBoxChild::startBound()
+func 0017E300 void GeneratorBoxChild::initChild(const al::ActorInitInfo& info, const char* archiveName)
+func 0017E35C void GeneratorBoxChild::startDisappear()
+func 0017E38C bool GeneratorBoxChild::tryStartTimeUp()
+func 0030506C void Gorori::initWithArchiveName(const char* archiveName, const al::ActorInitInfo& info)
+func 0026AB7C Gorori::Gorori(const sead::SafeString& name)
+func 0013BAF8 GyroLauncher::GyroLauncher(const sead::SafeString& name)
+func 0013A614 void GyroLauncher::endByWallHit()
+func 0013A7FC void GyroLauncher::exeFly()
+func 0013ABAC void GyroLauncher::updateFlyCamera()
+func 0013AE7C void GyroLauncher::updateAim()
+func 0013B1D0 void GyroLauncher::updateFly()
+func 0013B3F8 bool GyroLauncher::isPredictLanding(s32 startStep, s32 endStep, s32 flyStep)
+func 0013B740 void GyroLauncher::launch()
+func 0013B8DC void GyroLauncher::endBind()
+func 0013A3B0 void GyroInput::reset(f32 tiltDegree)
+func 0013A454 GyroInput* rp::getGyroInput()
+func 0013A220 void GyroInput::limitDirection(sead::Vector3f* dir, f32 minYaw, f32 maxYaw, f32 minPitch, f32 maxPitch)
+func 001C2D64 f32 al::getSceneCameraFar()
+func 001C7F84 f32 al::getSceneCameraNear()
+func 001DE89C void al::makeQuatRotationRate(sead::Quatf* quat, const sead::Vector3f& from, const sead::Vector3f& to, f32 rate)
+func 002CF9C0 al::CameraTicket* al::initProgramableCamera(const al::LiveActor* actor, const char* cameraName, s32 interpoleFrame)
+func 002CCBBC bool rp::isPuppetTouchAny(PlayerBindPuppet* puppet)
+func 002CD0D0 bool rp::isPuppetTouchCeiling(PlayerBindPuppet* puppet)
+func 002CE874 void rp::useCannonScope()
+func 00277648 CounterHolder* rp::getCounterHolder()
+func 001546D4 bool CounterHolder::endHideCounterCoin()
+func 0015473C bool CounterHolder::hideCounterCoin()
+func 001546F8 bool rp::endForceShowCounterCoin()
+func 0015472C void rp::hideCounterCoin()
+func 0018C668 void CounterCoinController::endHide()
+func 0018C6A8 void CounterCoinController::hide()
+func 002CCA18 void rp::endCannonScope()
+func 002CCDC8 void rp::startCannonScope()
+func 0031FD84 void MarioFlag::disappear()
+func 0031FC2C void MarioFlag::startUp()
+func 0031FA44 void MarioFlag::stop(bool isGolden)
+func 0031F964 void MarioFlag::appearCleared(const sead::Vector3f& poleTrans)
+func 0031FC38 void MarioFlag::appearAtGoal(const sead::Vector3f& poleTrans, f32 grabHeight, f32 speedY)
+func 0031FE5C MarioFlag::MarioFlag(const sead::SafeString& name)
+func 0026CE48 S_00278B90* al::startSeByNameWithParam(const al::IUseAudioKeeper* user, const sead::SafeString& name, s32 paramIndex, s32 value)
+func 001D375C void al::BgmDirector::pauseMiniGameLine(s32 fadeFrames)
+func 0026CCE4 void rp::pauseMiniGameBgm(s32 fadeFrames)
+template 0026C1E4 sead::WFormatFixedSafeString<16>::WFormatFixedSafeString(const char16* format, ...)
+var 003A89C4 CameraShakeParam sCameraShakeParams[6]
+local 00135570 damageCount=96,0.9.r3 newDamageCount=aa,0.1.r0
+local 001359CC toOther=b30 gravity=5a,0.11.r0
+local 00135C00 playerPos=b1018
+local 00135CB8 param=0,0.84.r0 spinAttack=89,0.1.r0
+local 0026CE88 velocity=0,0.3.r0 cameraPos=39,0.3.r0
+local 0032DA18 bodyToOther=b28 vertical=b40 height=2c,0.27.s17 sensorToOther=b1028 horizontal=b34 isHit=4e,1.0.r0
+local 00136154 step=12,0.0.r6 type=15,0.0.r0
+local 00136200 nextStep=b,0.0.r0 wave=10,0.12.s0 offset=10,0.26.s0
+local 00368A04 koopaPos=15,0.2.r0
+local 00368AC4 switchDir=b18
+local 00368BC4 switchDir=b18
+local 002D6380 objectName=b30 placeType=b2c lifeTime=b28 shadowLength=b44 shadowSize=b1024 onFunctor=b40 offFunctor=b58
+local 002D6664 upDir=b40 rayStart=b34 rayDir=b28
+local 00136AD8 objectName=1a,0.2.r0 childNum=0,0.7.r0 enemy=7c,0.0.r6
+local 00357900 deadNum=0,0.0.r6 index=0,0.2.r4 isDead=7,0.4.r0 member=7,0.1.r0
+local 00357B6C shakenTrans=b24
+local 001370B4 effectName=b40
+local 001371A0 starNum=0,0.2.r0 isFound=71,0.6.r0 missNum=7e,0.8.r6 playerIcon=c2,1.0.r5
+local 0013762C animName=b,1.0.r2
+local 001376CC copyButtonIds=b58 miiButtonIds=b44 deleteButtonIds=b30
+local 002CDA88 calendarTime=b4c text=b30
+local 002CDB38 effectName=41,0.1.r1
+local 00326F80 courseIndex=0,0.3.r4 totalMissNum=0,0.1.r6 courseMissNum=1b,0.1.r3 missNum=23,0.1.r7 result=34,0.1.r0 courseId=b30 courseId2=b28
+local 0036EDC8 nextYear=0,0.7.r5 nextYearDay=0,0.8.r4 dayNum=0,0.9.r6 yearDay=0,0.10.r7 year=18,0.0.r8 dayOfYear=18,0.2.r6 monthIndex=18,0.1.r5 monthDay=18,0.4.r7 nextMonthDay=18,0.5.r4 day=32,0.1.r6 month=32,0.5.r11 timeOfDay=b54 date=b40
+local 0014B0E0 fileIndex=7c,0.10.r0 file1=22,0.4.r5 file2=22,0.18.r5 file3=22,0.32.r4
+local 00326D9C isSelect=7,1.0.r0
+local 001378A0 nextNerve=e3,1.0.r1 blowVelocity=b48 coinTrans=b1048
+local 00137E28 playerDir=b20 playerPos=95,0.0.r0 isHit=8f,0.2.r0
+local 00138120 isSpewed=6,1.0.r0 sideDir=b2c coinTrans=b38 coinVelocity=b44 coinDir=b50
+local 00138388 stateBlowDown=d,0.6.r0
+local 001385D0 gravityAccel=3d,1.0.s16 isNear=3f,0.13.r0 fromPlayer=b28
+local 0026B940 isClipped=0,0.3.F0
+local 0026BAA8 randomVec=b28 itemDir=b44 itemTrans=b68 coinVelocity=b74
+local 0026BDC4 itemDirector=0,0.4.r0 sideQuat=b20
+local 00357FC4 isNear=12,0.5.r0
+local 00358060 fromPlayer=b30 jumpVelocity=b24
+local 003581D4 isGrounded=0,0.5.r0
+local 00358254 restItemNum=e,0.2.r4
+local 00358348 turnSign=15,1.0.r0 velocity=b30 front=8,0.2.r0
+local 00358484 gravityAccel=d,1.0.s0 velocityScale=15,1.0.s0 actionName=2b,1.0.r1
+local 0035873C gravityAccel=d,1.0.s0 velocityScale=15,1.0.s0 actionName=2b,1.0.r1
+local 003588BC gravityAccel=e,1.0.s16 velocityScale=15,1.0.s17 actionName=2e,1.0.r1
+local 003589E8 restItemNum=25,0.3.r4 bodySensor=6,0.5.r4
+local 00138864 gravityAccel=35,1.0.s16 front=11,0.2.r5
+local 00216BA8 sum=0,0.1.r0 pairNum=10,0.0.r2 sum2=10,0.2.r3 sample=13,0.2.r1
+local 00332C88 firstNum=f,0.3.r5 firstSum=f,0.6.r0 secondNum=f,0.11.r7 amplitudeSum=f,0.15.r0 sampleNum=f,0.16.r5 average=20,0.1.r0
+local 00138B60 coinNum=8,0.4.r1 isOneUp=15,1.2.r0
+local 00138BC8 missNum=f,0.4.r0
+local 00138C38 playerLeft=0,0.5.r1
+local 00138C7C playerLeft=0,0.6.r1
+local 00138CDC newTime=3,0.2.r2 bestTime=8,0.1.r0 oldTime=b,0.0.r1
+local 0016B464 clearFlagName=43,1.0.r4
+local 00176B54 item=0,0.2.r1
+local 00176B90 missNum=0,0.8.r1
+local 00183290 host=0,0.1.r4 nextNerve=7b,0.0.r5 isExecuteNow=a0,0.3.r6 bestTime=7c,0.6.r0 clearTime=7c,0.7.r1 isNewRecord=8e,0.0.r0
+local 0025B1EC courseId=b10 serialIndex=11,0.11.r4
+local 0025B2A0 flagName=b44 flagName2=b70 isGot=13,0.1.r0 coinNum=17,0.3.r0
+local 00138D34 coinNum=0,0.3.r1
+local 00138DA0 clampedRate=0,0.5.r2
+local 0025AF6C isGolden=7,1.0.r5
+local 002CED44 blockKind=b18 isRemoved=f,0.18.r0
+local 00316780 poleDir=b30 boundDir=b1024 puppetTrans=b40
+local 003169B8 poleTrans=b34 minHeight=11,0.13.s0 newHeight=11,0.15.s1 isBottom=11,0.3.r5 puppetTrans=b28
+local 00316CC8 lowestY=d,0.12.s1 highestY=d,0.13.s2 moveTime=5d,0.0.r0 poleY=ce,0.9.s16 minY=ce,0.16.s1 maxY=ce,0.18.s2 heightRate=143,0.27.r5
+local 003179A8 objectName=b50 bgmType=b34 killRadius=b30 flagPos=b4c polePos=b40 peach=39,0.11.r0 marioFlag=bd,0.2.r0 isCleared=c9,0.5.r0
+local 00317E00 poleTrans=b50 topTrans=b40 segmentEnd=b28 segmentStart=b34 playerPos=0,0.59.r0
+local 00317F44 flagPos=b4c polePos=b5c puppetTrans=b1c ballOffset=b74 ballTrans=b28
+local 0031F964 rate=0,0.8.s0 height=d,0.3.s16 animName=16,0.4.r1 flagTrans=b20
+local 0031FA44 flagTrans=b18
+local 0031FD84 sideDir=b28
+local 0034D5B4 oneUpPos=b14 offset=b20
+local 00138E00 courseId=b18 isPresent=7,0.5.r0
+local 00138E74 time=0,0.6.r6 isStage=e,0.2.r0
+local 001B5DB4 stageName=0,0.3.r0 functor=b38 scene=44,0.8.r0
+local 00327084 index=0,0.5.r0
+local 00138F60 longFlag=0,0.4.r12 coinNum=1d,0.3.r3
+local 0014ACF4 isHomePressed=14,0.0.r0 boxOrder=31,1.0.r1 file=21,0.3.r5 currentFile=4a,0.3.r0
+local 00296900 isFound=b10 result=0,0.5.r0 svcResult=8,0.3.r0
+local 0030DC7C senderId=b18 readSize=b14 result=d,0.17.r4
+local 00326030 isSuccess=7,1.0.r0
+local 003260A4 isSelected=2e,1.0.r0
+local 00139064 courseId=b18 isPresent=7,0.5.r0
+local 00183CD0 courseIndex=39,0.1.r0
+local 003266F8 isDecided=a,1.0.r0
+local 00139278 mii=27,0.2.r0
+local 001393BC buttonGroup=24,0.6.r0
+local 00139584 child=d,0.0.r0
+local 00139790 child=d,0.0.r0
+local 001397E8 firstChild=0,0.1.r5 child=2e,0.35.r5
+local 00139958 upDir=b40 rayStart=b34 rayDir=b28
+local 00139A10 shadowSize=b60 scaledShadowSize=b54 shadowScale=bc0 objectName=b44 childName=bac isSmall=97,0.19.r3
+local 0013A0A8 gorori=22,0.0.r6 bigGorori=3b,0.0.r0 smallGorori=19,0.0.r0
+local 0013A220 yaw=0,0.30.s16 pitch=2e,0.21.s4
+local 0013A3B0 tiltQuat=b28 tiltMtx=b1058 baseMtx=b58
+local 0013A478 isReceived=13,1.0.r0
+local 0013A614 puppetQuat=b20 upDir=b44 velocity=b50 hitNormal=b30 speed=30,0.13.s4
+local 0013A7FC puppetQuat=b20
+local 0013ABAC downRate=20,0.35.s0
+local 0013B1D0 puppetQuat=b50 velocity=b30 backDir=b2040 isPredicted=4a,0.6.r0
+local 0013B3F8 step=0,0.3.r5
+local 0013B5BC visionParam=0,0.4.r0 isGuideOn=b20
+local 0013B8DC puppetQuat=b20 upDir=b30
+local 001DE89C axis=b20 angle=b14
+local 002CCBBC isTouch=23,0.3.r0
+local 0013AE7C angle=78,1.0.s0 volume=68,0.2.s1 pitch=79,0.3.s16
+local 0013B740 puppetQuat=b18 upDir=b30 startTrans=b1030 velocity=b2030 isPredicted=0,0.52.r0

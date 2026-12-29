@@ -1,0 +1,8 @@
+#pragma once
+
+
+class KoopaStateFirePlayerNrvStart;
+class KoopaStateFirePlayerNrvWait;
+
+extern KoopaStateFirePlayerNrvWait sKoopaStateFirePlayerNrvWait;
+extern KoopaStateFirePlayerNrvStart sKoopaStateFirePlayerNrvStart;

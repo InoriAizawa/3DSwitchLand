@@ -1,0 +1,6 @@
+#pragma once
+
+
+class BunbunStateKouraAttackNrvChangeShell;
+
+extern BunbunStateKouraAttackNrvChangeShell sBunbunStateKouraAttackNrvChangeShell;

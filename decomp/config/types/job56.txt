@@ -1,0 +1,475 @@
+class 003B8D30 DemoEndRollNrvEnd
+class 003B7434 SuperLeafSpecialNrvAppearOnSpot
+class 003B7444 SuperLeafSpecialNrvPopUpAbove
+class 003B7454 SuperLeafSpecialNrvPopUpFront
+class 003B7464 SuperLeafSpecialNrvTakeOut
+class 003C23B8 BlockStateCoin10NrvReaction
+class 003C23C8 BlockStateCoin10NrvWaitNextHit
+class 003C2380 BlockStateCoinRandom10NrvReaction
+class 003C2390 BlockStateCoinRandom10NrvWaitNextHit
+class 003C1108 GeneratorBoxChildNrvWait
+class 003B99A8 CounterMiiNrvWait
+class 003B6A58 KinopioHousePresentMessageNrvEnd
+class 003C0770 BoomerangBrosStateAttackNrvAttackWait
+class 003B1BAC KinopioHouseSceneNrvGoBackCourseSelect
+class 003B1BBC KinopioHouseSceneNrvGoBackTitle
+class 003B18C4 CourseSelectSceneNrvSaveAndGoBackTitle
+class 003B230C CourseSelectLayoutNrvWait
+class 003A8F78 al::BgmLineDirectorNrvWait
+class 003AE478 ProductStateKinopioHouseNrvEnd
+class 003AE240 ProductStateCourseSelectNrvLoadWorldDemo
+class 003AE250 ProductStateCourseSelectNrvPlayWorldDemo
+class 003AE260 ProductStateCourseSelectNrvPlayDemo
+class 003AE270 ProductStateCourseSelectNrvDestroyDemo
+class 003AE290 ProductStateCourseSelectNrvEndToTitle
+class 003B7E9C CourseSelectWorldButtonNrvEnd
+class 003C2608 KoopaStateReappearNrvTailAttack
+class 003B9968 ButtonPushNrvWait
+class 003B9978 ButtonPushNrvPush
+class S_00377D14 ErrEulaReserved
+parent C_003BDDF0 al::NerveAction
+parent C_003BDDC8 al::NerveAction
+parent C_003BDE18 al::NerveAction
+parent C_003BE4C4 al::NerveAction
+parent C_003BE500 al::NerveAction
+parent C_003BE4D8 al::NerveAction
+parent C_003BE4B0 al::NerveAction
+parent C_003BE29C al::NerveAction
+parent C_003BE224 al::NerveAction
+parent C_003BE274 al::NerveAction
+parent C_003BE24C al::NerveAction
+parent C_003BF614 al::NerveAction
+parent C_003BF63C al::NerveAction
+parent C_003BF5EC al::NerveAction
+parent C_003BF600 al::NerveAction
+parent C_003BF628 al::NerveAction
+parent C_003BD7EC al::NerveAction
+file C_003C1B58 Boss/KoopaStateTailAttackNrvUnused
+file C_003AE7FC Sequence/ProductStateTitleNrvWipeOpen
+file C_003AE87C Sequence/ProductStateTitleNrvReload
+file C_003AE84C Sequence/ProductStateTitleNrvRemoveAllWait
+file C_003AE85C Sequence/ProductStateTitleNrvRemoveAllResult
+file C_003AE80C Sequence/ProductStateTitleNrvWipeOpenFirst
+file C_003AE81C Sequence/ProductStateTitleNrvRemoveAllConfirmFirst
+file C_003AE82C Sequence/ProductStateTitleNrvRemoveAllConfirmSecond
+file C_003AE89C Sequence/ProductStateTitleNrvEnd
+file C_003C1724 Layout/StaffRollNintendoNrvUnused
+file C_003A2AA0 Library/Audio/BgmDirectorNrvUnused1
+file C_003A2AD0 Library/Audio/BgmDirectorNrvUnused2
+file F_0036BC3C Player/PlayerFigureAfterGetItem
+file F_0036DA68 Library/Sead/ProjectionCameraPosToScreenPos
+file C_003D9608 Library/Sead/DirectCamera
+file F_0036E4A0 Library/Message/MessageSetTextSize
+file C_003D9D7C Library/Sead/RuntimeTypeInfoRoot
+file F_0036EA60 Library/Eft/SystemSearchEmitterSet
+file F_0036F25C Library/Sead/ViewportProject
+file C_003B9968 Layout/ButtonPushNrvWait
+file C_003B9978 Layout/ButtonPushNrvPush
+file C_003AE488 Sequence/ProductStateKinopioHouseNrvUnused
+file F_0037396C System/PhotoCacheIsValid
+file F_00373CD0 System/PhotoDatabaseFind
+file F_003745CC System/PhotoJpegReaderMakerNote
+file F_00374740 System/PhotoFileListEntryPath
+file F_00374CB4 System/DcfNumberCompare
+file F_00375400 Boss/UtsuboMoveFrame
+file F_00375B6C Layout/PauseMenuIsEnd
+file C_003C61F4 Item/KinokoOneUpAppear
+file C_003C6908 Player/PlayerActorTailAttack
+file C_003C7330 Item/KinokoPoisonAppear
+file C_003C6928 Player/PlayerActorDamage
+file C_003C6938 Player/PlayerActorHipDropLand
+file C_003CDA0C Player/PlayerModelHolderSilhouette
+file C_003CF070 Layout/ButtonDecideSelect
+file C_003C4208 Library/LiveActor/LiveActorStageSwitch
+file C_003D8C4C Library/Nw/SoundDataManagerFileAddress
+file C_003D8E98 Library/Nw/PlayerHeapDataManagerFileTable
+file C_003CC304 Player/PlayerActionBindEnableEnd
+file C_003D623C Library/Sound/SeReplaceTarget
+file C_003CEFD0 Layout/ButtonHoldState
+file C_003CF084 Layout/ButtonDecideState
+file C_003C69F4 Player/PlayerInputTrigger
+file C_003CD9E8 Player/PlayerModelHolderShow
+file C_003CE2E8 Player/PlayerWallTouchInfoReset
+file C_003CE360 Library/Sound/SceneAudioDisposer
+file C_003CF2F4 Player/PlayerActionFlagOff
+file C_003D0C44 Player/PlayerPropellerFlownFlagUpdate
+file C_003D0C6C Player/PlayerFallSlowlyStateReset
+file C_003D0F90 Player/PlayerHipDropMsgSenderLand
+file C_003D8B94 Library/Nw/Sound3DManagerAmbientArg
+file C_003C9288 Player/PlayerCollisionParts
+file C_003CC2EC Player/PlayerActionBindIsEnd
+file C_003CC338 Player/PlayerActionSwimDiveIsEnd
+file C_003CC3E0 Player/PlayerActionLandIsEnd
+file C_003CD914 Player/PlayerActionBrakeIsEnd
+file C_003CD948 Player/PlayerActionTurnIsEnd
+file C_003CE290 Player/PlayerActionDamageSmallIsEnd
+file C_003CE8FC Player/PlayerActionHipDropIsEnd
+file C_003CE93C Player/PlayerActionRollingIsEnd
+file C_003CF1FC Player/PlayerActionSwimHipDropIsEnd
+file C_003CFC8C Player/PlayerActionSquatJumpCharge
+file C_003D048C Player/PlayerActionMoveIsDash
+file C_003D0840 Player/PlayerActionSwimTrampleIsEnd
+file C_003D08C0 Player/PlayerActionStatueIsEnd
+file C_003C44D8 Library/Layout/LayoutActorAudioKeeper
+file C_003C41E8 Library/LiveActor/LiveActorEffectKeeper
+file C_003D8F20 Library/Nw/WaveSoundPlayerInvalidateData
+file C_003D9030 Library/Nw/SequenceSoundPlayerInvalidateData
+file C_003C84A0 Library/Area/AreaObjStageSwitch
+file C_003D73A4 Library/Sead/Audio3DActorAmbientArg
+file C_003D0F14 Player/PlayerActionPropellerCancel
+file C_003CC2F8 Player/PlayerActionBindSetBindEnd
+file C_003D0498 Player/PlayerActionMoveReset
+file C_003C531C Scene/StageSceneAudioKeeper
+file C_003C92A0 Player/PlayerCollisionFrontWall
+file C_003CC188 Layout/ButtonBaseAudioKeeper
+file C_003CC3EC Player/PlayerActionLandCancel
+file C_003CE908 Player/PlayerActionHipDropCancel
+file C_003CF208 Player/PlayerActionSwimHipDropCancel
+file C_003D084C Player/PlayerActionSwimTrampleCancel
+file C_003D08CC Player/PlayerActionStatueCancel
+file C_003C44EC Library/Layout/LayoutActorEffectKeeper
+file C_003C41F4 Library/LiveActor/LiveActorAudioKeeper
+file C_003D0F20 Player/PlayerActionPropellerState
+file C_003C42C4 Item/AssistItemAppear
+file C_003C46F4 Item/FireFlowerAppear
+file C_003C5CD0 Item/CoinRotaterSceneObj
+file C_003C61DC Item/KinokoOneUpThrow
+file C_003C62BC Item/KinokoSuperAppear
+file C_003C6380 MapObj/BarrelThrow
+file C_003C7318 Item/KinokoPoisonThrow
+file C_003C75E4 Item/PatapataWingAppear
+file C_003C8848 MapObj/WaterFlowCubeFlow
+file C_003C8D7C Demo/DemoActorCut
+file C_003C9CC8 Item/BoomerangFlowerAppear
+file C_003CA114 Demo/DemoSwitchCut
+file C_003CCC24 Item/SuperLeafSpecialAppear
+file C_003CD118 Item/CoinRailGeneratorCoinListener
+file C_003CFF68 Sound/SoundEmitAreaHolderSceneObj
+file C_003D0250 Enemy/BoomerangBrosBoomerangThrow
+file C_003D1054 MapObj/CoinPopUpGatheringObserverCoinListener
+file C_003D16E0 Area/AudioVolumeSettingAreaHolderSceneObj
+file C_003D24D4 Enemy/KaronThrow
+file C_003D2AEC Enemy/GororiThrow
+file C_003D2D88 Enemy/KuriboThrow
+file C_003D3318 Enemy/BombHeiThrow
+file C_003D5520 Item/SuperLeafAppear
+file C_003D55E8 Item/SuperStarAppear
+file C_003C8E60 MapObj/DokanWorldWarpGoal
+file C_003CD784 MapObj/MysteryBoxRuleObjGoal
+file C_003CF778 Item/CoinRailMoveGeneratorState
+file C_003D2078 Item/CoinState
+file C_003D3508 Item/CoinRedItemPose
+file C_003D3DCC Item/CoinRingState
+file C_003D3FB4 MapObj/GoalDoorGoal
+file C_003D41EC MapObj/PoleGoalGoal
+file F_00377CF0 Library/Nn/CecMessageIdClear
+file F_00377D98 Library/Nw/TagProcessorEmptyInit
+file F_00377DA4 Library/Nw/GlGetFramebuffer
+file F_00377EDC Library/Math/FmodF
+file F_00377FC8 System/StaticInitializersBubble
+file F_00381150 System/StaticInitializersWarpCube
+note ButtonPushNrvWait The game never uses these two nerves: a button that sounds as soon as it is pushed and then waits again.
+note BlockStateCoin10NrvWaitNextHit The time for more hits runs on while the block waits for the next one.
+note BlockStateCoinRandom10NrvWaitNextHit The time for more hits runs on while the block waits for the next one.
+note nngx::updateState Writes the commands of the state groups in the mask that changed since the last time; the body of nngxValidateState.
+note nngx::updateDrawState The same as nngx::updateState for what a draw call needs.
+note PlayerActionBind::isEnableEnd Always true for this action.
+note C_003AE488 No code uses this nerve; it does nothing.
+note C_003C1724 No code uses this nerve; it does nothing.
+note C_003C1B58 No code uses this nerve; it does nothing.
+field sead::DirectCamera 34 sead::Matrix34f mDirectMatrix
+field ErrEulaParam F76 ErrEulaReserved mReserved
+slot ButtonBase_14 0C bool isDeciding()
+slot ButtonBase_14 1C bool isPushOut()
+slot ButtonSelectable 4 void onSelect(bool isKeepAnim, bool isSe)
+slot al::Se_14 08 void setStartInfo(nw::snd::SoundStartInfo* startInfo)
+slot PlayerPropellerFlownFlag_4 0 void update()
+slot PlayerFallSlowlyState_4 0 void reset()
+slot PlayerHipDropMsgSender_4 0 void onLand()
+slot PlayerActionMove_8 4 void resetFrame()
+slot PlayerActionBind_8 0 void onBindEnd()
+slot PlayerActionBind_C 0 bool isEnableEnd()
+slot sead::DirectCamera 04 void doUpdateMatrix(sead::Matrix34f* out)
+slot al::NerveAction 00 void execute(al::NerveKeeper* nerveKeeper)
+func 0038CBCC void initButtonPushStatics()
+func 00376C14 void KinokoSuper::appearPopUpStop(const sead::Vector3f& trans, const sead::Quatf& quat)
+func 00377B70 bool DokanWorldWarp::isDemoEnd()
+func 00375B6C bool PauseMenu::isEndTitle() const
+func 00375BA8 bool PauseMenu::isEnd() const
+func 00375BD8 bool PauseMenu::isEndCourseSelect() const
+func 003745CC bool PhotoJpegReader::readMakerNote(u8* makerNote)
+func 00374D00 s32 Bunbun::getBgmType() const
+func 00377DA4 void nngx::getFramebufferIntegerv(u32 name, s32* params)
+func 00377FC8 void nngx::updateState(nngx::ContextState* context, s32 mask)
+func 0037B8C8 void nngx::updateDrawState(nngx::ContextState* context, s32 mask)
+func 0037B810 void nngx::updateFragmentOperationMode()
+func 0037F5D8 void initBubbleStatics()
+func 0037F660 void initBunbunStatics()
+func 0037F6E8 void initBurnerStatics()
+func 0037F770 void initDossunStatics()
+func 0037F7F8 void initGororiStatics()
+func 0037F874 void initHoppunStatics()
+func 0037F980 void initKameckStatics()
+func 0037FA8C void initKillerStatics()
+func 0037FB24 void initKuriboStatics()
+func 0037FCA8 void initPicketStatics()
+func 0037FCE0 void initPunpunStatics()
+func 0037FD28 void initTentenStatics()
+func 0037FEB8 void initTogezoStatics()
+func 00380038 void initUtsuboStatics()
+func 00380130 void initWanwanStatics()
+func 003801B8 void initWooGanStatics()
+func 00380230 void initFsStatics()
+func 0038030C void initBombHeiStatics()
+func 00380510 void initChoropuStatics()
+func 003805A8 void initCoinBoxStatics()
+func 0038062C void initCoinRedStatics()
+func 00380674 void initGuide3DStatics()
+func 003806BC void initKabeheiStatics()
+func 00380764 void initKinopioStatics()
+func 0038080C void initMeragonStatics()
+func 003808D4 void initNutLiftStatics()
+func 003808FC void initPeraObjStatics()
+func 00380934 void initRailDotStatics()
+func 0038094C void initSeagullStatics()
+func 00380964 void initSokutenStatics()
+func 003809DC void initTriliftStatics()
+func 00380A20 void initWoodBoxStatics()
+func 00380A48 void initCecAllocatorStatics()
+func 00380A60 void initCecSessionStatics()
+func 00380A74 void initApplicationIconStatics()
+func 00380AC0 void initDspStatics()
+func 00380AF8 void initErrStatics()
+func 00380B74 void initHidDevicesStatics()
+func 00380BD0 void initMicSharedMemoryStatics()
+func 00380C0C void initSndWakeUpEventStatics()
+func 00380C20 void initSrvStatics()
+func 00380CC4 void initChorobonStatics()
+func 00380CFC void initCoinRingStatics()
+func 00380D64 void initFireBallStatics()
+func 00380D7C void initGarigariStatics()
+func 00380DD4 void initGoalDoorStatics()
+func 00380E1C void initBalloonMiiIconStatics()
+func 00380E44 void initCountUpCoinThreeStatics()
+func 00380EB4 void initNokonokoStatics()
+func 00380F4C void initPatanBoxStatics()
+func 00380F94 void initPoleGoalStatics()
+func 0038103C void initPukupukuStatics()
+func 003810A4 void initRailLineStatics()
+func 00381110 void initApplicationQuitStatics()
+func 00381150 void initWarpCubeStatics()
+func 0038120C void initWarpDoorStatics()
+func 00381274 void initWarpLiftStatics()
+func 003812B8 void initWipeBookStatics()
+func 00381348 void initQuatStatics()
+func 003813E4 void initBeatBlockStatics()
+func 0038142C void initBlockHelpStatics()
+func 00381444 void initBlockNoteStatics()
+func 0038145C void initChildStepStatics()
+func 003814BC void initDemoSceneStatics()
+func 003814E4 void initFallStoneStatics()
+func 0038150C void initFlowerPotStatics()
+func 00381524 void initGrassMikeStatics()
+func 0038154C void initKickKouraStatics()
+func 00381594 void initKickStoneStatics()
+func 0038163C void initKoopaDoorStatics()
+func 00381694 void initKoopaFireStatics()
+func 003816CC void initMagicBallStatics()
+func 003816F4 void initMarioFlagStatics()
+func 0038172C void initGameOneUpStatics()
+func 00381754 void initPackunInkStatics()
+func 00381804 void initPaneMovementBoundStatics()
+func 0038181C void initPaneMovementSwingStatics()
+func 00381834 void initPauseMenuStatics()
+func 003818AC void initSamboBodyStatics()
+func 00381904 void initSamboHeadStatics()
+func 003819F4 void initSuperLeafStatics()
+func 00381A6C void initSuperStarStatics()
+func 00381AC4 void initSwingLiftStatics()
+func 00381AEC void initTelescopeStatics()
+func 00381BD4 void initTitleLogoStatics()
+func 00381E78 void initBgmLineStatics()
+func 00382114 void initAppearStepStatics()
+func 0038215C void initAssistItemStatics()
+func 003821B4 void initBlindCloudStatics()
+func 00382228 void initBlockBrickStatics()
+func 00382260 void initButtonBackStatics()
+func 00382298 void initCameraMenuStatics()
+func 003822D0 void initDokanGuideStatics()
+func 00382308 void initDossunTailStatics()
+func 003823A0 void initFireFlowerStatics()
+func 00382408 void initFugumannenStatics()
+func 00382440 void initGameSystemStatics()
+func 00382494 void initHammerBrosStatics()
+func 0038254C void initPhotoWriterStatics()
+func 0038258C void initKillerTailStatics()
+func 0038262C void initKuriboTailStatics()
+func 003826F4 void initLavaGeyserStatics()
+func 0038276C void initLiftGeyserStatics()
+func 003827C4 void initNeedleTrapStatics()
+func 00381330 void initPaneTypeInfo()
+func 00380B5C void initFogTypeInfo()
+func 00381ED0 void initLightTypeInfo()
+func 00381EE8 void initModelTypeInfo()
+func 003765A0 al::EffectKeeper* al::LiveActor::getEffectKeeper() const
+func 00376A3C al::AudioKeeper* al::LiveActor::getAudioKeeper() const
+func 0037675C al::AudioKeeper* SoundEmitArea::getAudioKeeper() const
+func 00376858 al::AudioKeeper* al::Scene::getAudioKeeper() const
+func 00376878 al::AudioKeeper* ButtonBase::getAudioKeeper() const
+func 00376510 bool PlayerActionMove::isDash() const
+func 00376BBC void CoinRotater::initAfterPlacementSceneObj(const al::ActorInitInfo& info)
+func 00377538 void SoundEmitAreaHolder::initAfterPlacementSceneObj(const al::ActorInitInfo& info)
+func 00377684 void AudioVolumeSettingAreaHolder::initAfterPlacementSceneObj(const al::ActorInitInfo& info)
+func 00377D14 void ErrEulaReserved::clear()
+var 0042F5F8 sead::Vector3f sGororiHoldRotateDegree
+var 0042F610 EnemyStateBlowDownParam sHoppunBlowDownParam
+var 0042F4EC sead::Vector3f sChorobonCoinOffset
+var 0042F900 WalkerStateAttackParam sKuriboWalkerStateAttackParam
+var 0042F98C sead::Vector3f sPackunInkShootOffset
+var 0042FF60 PlayerBindEndParam sWarpCubeBindEndParam
+var 0042FFBC sead::Vector3f sKoopaFireCheckOffset
+var 0042FB10 WalkerStateParam sTogezoWalkerStateParam
+var 0042FF38 alNerveFunction::NerveActionCollector sTriliftNerveActionCollector
+var 0042FF7C alNerveFunction::NerveActionCollector sWarpLiftNerveActionCollector
+var 0042FD40 alNerveFunction::NerveActionCollector sKickStoneNerveActionCollector
+var 0042FC30 alNerveFunction::NerveActionCollector sBlindCloudNerveActionCollector
+var 00426490 sead::Vector3f sCountUpCoinAppearOffset
+var 0042649C sead::Vector3f sCountUpCoinThreeOffsets[3]
+var 003F39D8 nn::os::CriticalSection sApplicationIconLock
+var 003E2688 nn::Handle sDspSession
+var 003EF224 s32 sPhotoWriterThreadPriority
+var 0042F998 sead::Color4f sPackunInkUnusedColor
+var 003E2E4C s32 sLastHasGeometryShader
+var 003E2E50 s32 sShaderSetupRegisters[24]
+var 003E2EB0 s32 sVertexShaderConstRegisters[6]
+var 003E2EC8 s32 sGeometryShaderConstRegisters[6]
+var 003E2EE0 s32 sFragmentRegisters[157]
+var 00420F4C s32 sRegisterAddresses[189]
+local 003622C4 waitTime=6,0.4.r0
+local 003623F4 waitTime=6,0.4.r0
+local 00363568 velocity=6,0.2.r6 groundNormal=6,0.6.r5
+local 00364750 timeUpWaitStep=b,0.0.r0
+local 00364A24 velocity=b20
+local 00364B50 height=f,0.2.s16 animFrame=1a,0.2.s17
+local 00364DE8 maxCoinNum=9,0.0.r0
+local 00365184 stockItem=6,0.10.r0 stockItem2=16,0.0.r0
+local 00365228 stockItem=6,0.10.r0 stockItem2=16,0.0.r0
+local 0036529C stockItem=6,0.10.r0 stockItem2=16,0.0.r0
+local 00365310 stockItem=6,0.5.r0 stockItem2=11,0.0.r0
+local 00365370 stockItem=6,0.5.r0 stockItem2=11,0.0.r0
+local 00365DE8 pauseMenu=6,0.2.r0
+local 003661AC transY=9,0.2.r0
+local 00366E04 isFirstStep=0,0.2.r0 retryInfo=a,0.2.r0 isInitDone=10,0.1.r0
+local 003670AC titleScene=9,0.0.r0
+local 003671EC isOpeningPlayed=6,0.1.r0
+local 003672EC boomerang=18,0.0.r0
+local 003673D4 isFirstStep=0,0.2.r0 isIntervalEnd=c,0.4.r0
+local 00367444 isFirstStep=0,0.2.r0 isActionEnd=c,0.1.r0
+local 003680E4 distance=0,0.2.s0 runEndDistance=0,0.4.s1
+local 00368134 frontDir=b18
+local 0036819C isFirstStep=0,0.2.r0 distance=7,0.1.s0 waitDistance=c,1.0.s1
+local 003682A0 frontDir=b18
+local 00368300 frontDir=b18
+local 00368E88 stockItem=13,0.1.r0
+local 00368FBC stockItem=13,0.1.r0
+local 00369BA8 isFlash=0,0.2.r0
+local 00369C34 isFlash=0,0.2.r0
+local 00369C94 isShowEnd=a,0.2.r0
+local 0036AAC4 trans=7,0.5.r0
+local 0036AB34 trans=7,0.5.r0
+local 0036ABB4 quat=25,0.1.r0 isFirstStep=0,0.2.r0 isMoveEnd=e,0.1.r5 offsetBack=1c,0.3.s1 moveDistance=12,0.2.s1 offsetForward=12,0.3.s0
+local 0036B0E8 velocity=0,0.1.r0 isStartEnd=d,0.1.r0 isHoldDash=15,0.1.r0
+local 0036B16C velocity=0,0.1.r0 isWaitEnd=d,0.1.r0 isHoldDash=15,0.1.r0
+local 0036B1F0 isEnable=8,0.1.r0
+local 0036B25C camera=0,0.2.r0 camera2=0,0.9.r0 camera3=0,0.20.r0 camera4=0,0.27.r0 posX=0,0.5.r1 posY=0,0.5.r2 atX=0,0.12.r1 atY=0,0.12.r2 pos=b20 at=b14
+local 0036B2F4 isWearPropeller=0,0.1.r0 isEnable=b,0.1.r0
+local 0036B36C isEnable=8,0.1.r0
+local 0036BCD0 actionName=6,0.6.r0
+local 0036BD54 actionName=6,0.6.r0 isCollidedGround=18,0.5.r0 param=18,0.7.r1
+local 0036C104 shell=6,0.0.r0
+local 0036C32C cameraPos=6,0.3.r0 walkParam=14,0.3.r0 spin=27,0.0.r0
+local 0036C5E0 breakModel=2a,0.0.r0
+local 0036C8C0 lockModel=0,0.1.r0 emptyModel=a,0.0.r0 flagModel=10,0.3.r0 shownModel=0,0.2.r5
+local 0036C93C actionName=1d,1.0.r1 lockModel=e,0.2.r0 model=e,0.6.r0 isExistOpen=e,0.12.r0
+local 0036DA68 cameraX=1b,0.2.s9 inverseW=1b,0.6.s10
+local 0036EA60 middle=d,0.3.r5 first=0,0.5.r4 last=0,0.6.r7 compareResult=d,0.14.F0
+local 0036F650 front=9,0.4.r0 walkParam=9,0.7.r0
+local 0036F6E0 front=0,0.5.r0 walkParam=0,0.8.r0
+local 0036F754 walkParam=b,0.3.r0
+local 0036F7D0 walkParam=9,0.3.r0
+local 0036F844 front=9,0.2.r0 walkParam=9,0.5.r0
+local 0036F8C4 shell=6,0.0.r0 playerTrans=6,0.8.r5 frontPtr=6,0.10.r0 front=1f,0.2.r0 walkParam=1f,0.5.r0
+local 0036F9A0 isOnGround=0,0.1.r0 playerTrans=5,0.0.r0 diffY=d,1.0.s0
+local 0036FA2C isOnGround=0,0.1.r0 playerTrans=5,0.0.r0 diffY=d,1.0.s0
+local 0036FB10 isOnGround=0,0.1.r0 playerTrans=5,0.0.r0 diffY=d,1.0.s0
+local 00370A90 isFirstStep=0,0.2.r0 isUseLowerWindow=6,0.0.r1 window=8,1.0.r0 window2=e,1.0.r0 lowerDarkWipe=1b,0.0.r0 upperDarkWipe=16,0.0.r0 isWait=25,0.0.r0
+local 00370B4C isFirstStep=0,0.2.r0 isUseLowerWindow=6,0.0.r1 window=8,1.0.r0 window2=e,1.0.r0 lowerDarkWipe=1b,0.0.r0 upperDarkWipe=16,0.0.r0 isWait=25,0.0.r0
+local 00370E7C window=0,0.4.r4
+local 00370EDC window=0,0.4.r4
+local 00370F4C window=0,0.4.r4
+local 00371010 window=0,0.4.r4
+local 00371114 maxCoinNum=9,0.0.r0
+local 00371438 anim=6,0.0.r0 touch=c,0.0.r0
+local 00371498 anim=7,0.0.r0 anim2=7,0.6.r0
+local 00371930 isFirstStep=0,0.2.r0 playerPos=9,0.0.r0
+local 00371B94 demoScene=9,0.0.r0
+local 00371CE0 demoScene=6,0.6.r0 demoScene2=10,0.0.r0
+local 00371E10 demoScene=c,0.6.r0 demoScene2=16,0.0.r0
+local 00371F18 initFunctor=b18 demoScene=7,0.9.r0 initFunction=15,0.3.r2 initFunctionAdjustment=15,0.4.r1
+local 00372730 courseIndex=12,0.3.r5 isRunToWorld=7,0.3.r0 cursor=7,0.6.r0 cursorCourseIndex=7,0.7.r1
+local 003727B4 serialIndex=0,0.3.r0
+local 003729EC courseIndex=c,0.1.r5 isRunToWorld=c,0.3.r0 cursor=c,0.6.r0 cursorCourseIndex=c,0.7.r1
+local 00372A88 sceneMembers=0,0.3.r0 serialIndex=16,0.1.r0
+local 00372F8C startParam=2e,0.0.r0 worldIndex=2e,0.4.r5
+local 00373110 startParam=1a,0.0.r0 worldIndex=1a,0.4.r5
+local 00373214 demoName=13,1.0.r1 courseId=b18
+local 00373464 sceneMembers=0,0.2.r0
+local 0037397C calculatedCrc=1b,0.9.r4 entry=40,0.3.r4 entryNumber=40,0.4.r0
+local 00373B4C crc16=b20 calculatedCrc=1f,0.9.r4
+local 00373D30 cacheBase=0,0.1.r4 isInitialized=0,0.3.r0
+local 00373D5C keysSize=0,0.6.r1 low=9,0.2.k-64 lastIndex=9,0.4.r0 high=ba,1.1.r10 middle=10,0.2.r8 day=10,0.8.r4 day2=c3,0.2.r4 info=50,0.3.r0 info2=63,0.3.r0 takenLow=6d,0.0.r0 takenLow2=6d,0.2.r2 noteTime=72,0.4.r6 info3=72,0.8.r0 noteLow2=72,0.9.r2 noteLow=72,0.10.r0 photoType2=ae,0.1.r4 keyArchiveType=88,0.1.r6 keyArchiveType2=a5,0.2.r4 noteTime2=96,0.4.r4 info4=96,0.8.r0 noteHigh2=96,0.9.r3 noteHigh=96,0.10.r1 noteLow3=96,0.11.F0 noteLow4=96,0.11.F1 isBefore=b6,0.0.r0 newLow=ba,1.0.r0 photoType=80,0.2.r6
+local 00374098 directory=b20
+local 00374134 photoDirectory=b30 photoFile=b44 entryDirectory=b58 entryFile=b6c index=0,0.8.r4 outDirectoryChar=2a,0.0.r12 outFileChar=3b,0.0.r3
+local 0037429C day=b38 month=b34 year=b30 restSeconds=1a,0.19.r4 hour=36,0.8.r1 restMinuteSeconds=36,0.11.r2 minute=36,0.15.r0
+local 0037440C year=bc month=b10 day=b14 hour=b18 minute=b1c second=b20
+local 00374488 isExistInfo=0,0.2.r7 isExistIndex=6,0.0.r8 freeNum=a,0.1.r6 index=a,0.2.r4 isUsed=11,0.6.r0 result=29,0.0.r0
+local 00374654 isSet=0,0.2.r0
+local 00374688 isSuccess=0,0.5.r0 result=9,0.4.r0
+local 00374740 length=0,0.6.r0 directoryPath=0,0.13.r2 outDirectoryChar=14,0.0.r5 length2=1d,0.2.r7 filePath=1d,0.9.r2 outFileChar=2c,0.0.r7 length3=35,0.1.r7 extensionPath=35,0.8.r2 outExtensionChar=43,0.0.r4
+local 00374888 length=0,0.7.r0 directoryPath=0,0.14.r2 outDirectoryChar=15,0.0.r6 length2=1e,0.2.r8 filePath=1e,0.9.r2 outFileChar=2d,0.0.r7 length3=36,0.2.r6 extensionLength=36,0.4.r7
+local 00374998 smallWidth=bc smallHeight=b10 shrinkShift=8,0.8.r0 smallWidth2=8,0.9.r1 smallHeight2=13,1.0.r2
+local 00375400 speed=a,0.3.s16
+local 00375B6C result=a,1.0.r0
+local 00375BA8 result=7,1.0.r0
+local 00375BD8 result=a,1.0.r0
+local 00375C58 seName=b18
+local 00375E8C file=12,1.0.r3
+local 00375FC0 files=d,0.0.r2
+local 0037609C isPush=c,0.0.r0
+local 0037632C arg=6,0.1.r0 result=b,0.9.r2
+local 003767D4 riseFrame=9,0.6.r6 result=17,1.0.r0
+local 00376880 actionName=b18 result=1e,1.0.r0 animFrame=10,0.5.s16
+local 00376918 actionName=b18 result=1c,1.0.r0 animFrame=f,0.4.s16
+local 003769A8 result=b,1.0.r0
+local 003769F8 result=b,1.0.r0
+local 00376A4C result=e,1.0.r0
+local 00376C48 frontDir=b30 throwVelocity=b18 throwVelocity2=b24
+local 00376D00 trans=0,0.13.r0
+local 00376F18 localPos=b18 rate=0,0.17.s0
+local 0037737C coin=8,0.1.r0
+local 0037756C speed=12,0.9.s1
+local 00377628 getCoinNum=0,0.2.r1 coinNum=0,0.3.F0
+local 00377730 radius=1c,0.13.s0
+local 003777FC radius=0,0.13.s2
+local 00377868 trans=0,0.8.r0
+local 003779BC gravity=0,0.9.r0 upDir=b40 upY=0,0.16.s1 upZ=0,0.15.s2 popUpSpeed=1c,1.0.s0 popUpVelocity=b28 popUpVelocity2=b34
+local 00377BB8 isAllGot=14,0.0.r0 coin=7,0.2.r0
+local 00377C78 isCharge=c,0.0.r0
+local 00377DA4 value=13,1.2.r0
+local 0037F0D8 levelCount=0,0.3.r1 level=122,0.1.r12 levelWidth=122,0.2.r2 levelHeight=122,0.2.r3 pixelNum=126,0.0.r6 bitNum=126,0.5.r4 bits=96,0.4.r3
+local 00380A74 oldLock=6,0.0.r2 isFailed=6,0.1.r3
+local 00380AF8 oldLock=a,0.0.r2 isFailed=a,0.1.r3
+local 00380C20 oldLock=6,0.0.r2 isFailed=6,0.1.r3
+local 00381F24 result=0,0.8.r0
+local 00377FC8 colorTable=b874 program=57,0.2.r4 wScale=667,0.1.s0 hasGeometryShader=5f,0.0.r0 shaderBinary=d2,0.0.r0 shaderBinary2=a7,0.0.r0 shaderBinary3=bc,0.0.r0 shaderBinary4=ec,0.0.r0 shaderBinary5=106,0.0.r0 geometryEntry=13c,0.0.r0 vertexEntry=153,0.0.r0 vertexShaderConstIndex=4f5,0.6.r0 dirtyFlagsBase=507,0.9.r2 geometryShaderConstIndex=51b,0.5.r0 dirtyFlagsBase2=52c,0.9.r1 fragmentIndex=542,0.1.r0 dirtyFlagsBase3=550,0.9.r2 shaderSetupIndex=566,0.1.r0 dirtyFlagsBase4=574,0.9.r2 geometryUniformValues=596,0.0.r8 geometryUniformDirtyBits=599,0.0.r0 geometryUniformRegisterNum=5d6,0.0.r7 vertexUniformValues=5f7,0.0.r8 vertexUniformDirtyBits=5fa,0.0.r0 vertexUniformRegisterNum=637,0.0.r7 depthRangeNearBits=68b,0.0.r0 isUpdateForced=6b5,0.4.F0 geometryShaderConstIndex2=6f9,0.1.r0 programRegisterValue=70e,0.7.r1 currentRegisterValue=70e,0.9.r2 dirtyFlagsBase5=729,0.3.r2 vertexShaderConstIndex2=734,0.1.r0 programRegisterValue2=75a,0.7.r1 currentRegisterValue2=75a,0.9.r2 dirtyFlagsBase6=775,0.3.r2 shaderSetupIndex2=783,0.1.r0 programRegisterValue3=798,0.7.r1 currentRegisterValue3=798,0.9.r2 dirtyFlagsBase7=7b3,0.3.r2 fragmentIndex2=7c1,0.1.r0 programRegisterValue4=7d6,0.7.r1 currentRegisterValue4=7d6,0.9.r2 dirtyFlagsBase8=7f1,0.3.r2 lightEnvConfig=8aa,0.0.r0 procTexSamplerType=9c4,0.2.F0 lutUpdateNums3=b06,1.1.F0 fogLut=c18,0.0.r0 fragmentRegister=54c,0.0.r1 fragmentRegister2=550,0.6.r1 fragmentRegister3=7cf,0.0.r3 fragmentRegister4=7f1,0.0.r1 shaderSetupRegister=570,0.0.r1 shaderSetupRegister2=574,0.6.r1 shaderSetupRegister3=791,0.0.r3 shaderSetupRegister4=7b3,0.0.r1 vertexShaderConstRegister=503,0.0.r1 vertexShaderConstRegister2=507,0.6.r1 vertexShaderConstRegister3=753,0.0.r3 vertexShaderConstRegister4=775,0.0.r1 geometryShaderConstRegister=528,0.0.r1 geometryShaderConstRegister2=52c,0.6.r2 geometryShaderConstRegister3=707,0.0.r3 geometryShaderConstRegister4=729,0.0.r1 registerMask=70e,0.5.r3 newRegisterValue=718,1.0.r6 registerMask2=75a,0.5.r3 newRegisterValue2=764,1.0.r6 registerMask3=798,0.5.r3 newRegisterValue3=7a2,1.0.r6 registerMask4=7d6,0.5.r3 newRegisterValue4=7e0,1.0.r6
+local 0037B8C8 colorTable=b860 program=58,0.2.r4 hasGeometryShader=60,0.0.r0 wScale=66c,0.1.s0 shaderBinary=f6,0.0.r0 shaderBinary2=cb,0.0.r0 shaderBinary3=e0,0.0.r0 shaderBinary4=110,0.0.r0 shaderBinary5=12a,0.0.r0 geometryEntry=14d,0.0.r0 vertexEntry=164,0.0.r0 vertexShaderConstIndex=4fe,0.6.r0 dirtyFlagsBase=510,0.9.r1 hasGeometryShader2=521,0.1.F0 geometryShaderConstIndex=524,0.5.r0 geometryShaderConstRegister=524,0.6.F0 dirtyFlagsBase2=535,0.9.r1 geometryShaderConstRegister2=542,0.2.F0 fragmentIndex=549,0.1.r0 fragmentRegister=549,0.3.F0 dirtyFlagsBase3=557,0.9.r2 fragmentRegister2=564,0.2.F0 shaderSetupIndex=56b,0.1.r0 shaderSetupRegister=56b,0.3.F0 dirtyFlagsBase4=579,0.9.r2 shaderSetupRegister2=586,0.2.F0 geometryUniformValues=59b,0.0.r8 geometryUniformDirtyBits=59e,0.0.r0 geometryUniformRegisterNum=5db,0.0.r7 vertexUniformValues=5fc,0.0.r8 vertexUniformDirtyBits=5ff,0.0.r0 vertexUniformRegisterNum=63c,0.0.r7 depthRangeNearBits=690,0.0.r0 isUpdateForced=6b3,0.4.F0 programRegisterValue=768,0.3.r8 lightEnvConfig=89b,0.0.r0 procTexSamplerType=9b8,0.2.F0 lutUpdateNums3=af8,1.1.F0 fogLut=c0a,0.0.r0 fragmentRegister3=553,0.0.r1 fragmentRegister4=557,0.6.r1 shaderSetupRegister3=575,0.0.r1 shaderSetupRegister4=579,0.6.r1 vertexShaderConstRegister=50c,0.0.r1 vertexShaderConstRegister2=510,0.6.r2 geometryShaderConstRegister3=531,0.0.r1 geometryShaderConstRegister4=535,0.6.r2

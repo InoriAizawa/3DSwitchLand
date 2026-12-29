@@ -1,0 +1,8 @@
+#pragma once
+
+
+class BunbunStateSpinAttackNrvAttack;
+class BunbunStateSpinAttackNrvAttackStart;
+
+extern BunbunStateSpinAttackNrvAttackStart sBunbunStateSpinAttackNrvAttackStart;
+extern BunbunStateSpinAttackNrvAttack sBunbunStateSpinAttackNrvAttack;

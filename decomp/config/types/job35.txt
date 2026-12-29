@@ -1,0 +1,823 @@
+class S_0021A5B4 PhotoInfo
+class S_00374A7C PhotoFace
+class S_002FC4B4 PhotoFaceList
+class S_00219440 PhotoTime
+class S_0021B210 PhotoMakerNote
+class S_00219C1C_ PhotoDirectoryReader
+class S_00219C1C PhotoAllocator
+class S_0021A8AC_ PhotoInfoCache
+class S_0021A8AC PhotoInfoCacheHeader
+class S_0021A9A8_ PhotoIndexCache
+class S_0021A9A8 PhotoIndexCacheHeader
+class S_0021BD8C_ PhotoIndexEntry
+class S_00219600 PhotoDirectoryNumberArray
+class S_00219CC8 PhotoFileNumberArray
+class 003DACB4 PhotoJpegReader
+class 003DAE78 PhotoMpoReader
+class 003DAC8C PhotoFileReader
+class 003DACA0 PhotoFileWriter
+class 003DAD0C PhotoPictureReader
+class 003DAD20 PhotoPictureWriter
+class 003DADB0 PhotoEncoder
+class 003DAE88 PhotoMpoEncoder
+class 003DACC4 PhotoJpegEncoder
+class 003DAE68 PhotoWriteParam
+class 003DAD34 PhotoWriteParamBase
+class 003D5784 TogeMetbo
+class 003BC848 TogeMetboNrvWander
+class 003BC858 TogeMetboNrvTurn
+class 003BC868 TogeMetboNrvSearch
+class 003BC878 TogeMetboNrvChase
+class 003BC888 TogeMetboNrvFall
+class 003BC898 TogeMetboNrvLand
+class 003BC8A8 TogeMetboNrvAttackSign
+class 003BC8B8 TogeMetboNrvAttackJump
+class 003BC8C8 TogeMetboNrvAttackFall
+class 003BC8D8 TogeMetboNrvAttackEnd
+class 003BC8E8 TogeMetboNrvSwoon
+class 003BC8F8 TogeMetboNrvRecoverSign
+class 003BC908 TogeMetboNrvRecover
+class 003BC918 TogeMetboNrvPressDown
+class 003BC928 TogeMetboNrvBlowDown
+class 003BC938 TogeMetboNrvTailDown
+class 003BC948 TogeMetboNrvReactionFireBall
+class 003BD538 CoinBoxNrvWait
+class 003BD548 CoinBoxNrvReaction
+class 003BD558 CoinBoxNrvAttach
+class 003BD568 CoinBoxNrvBlow
+class 003BA6C0 BombHeiNrvThrow
+class 003BA6D0 BombHeiNrvTrampleStart
+class 003BA6E0 BombHeiNrvTrampleLoop
+class 003BA6F0 BombHeiNrvTrampleEnd
+class 003BA700 BombHeiNrvKicked
+class 003BA710 BombHeiNrvWaitExplosion
+class 003BA720 BombHeiNrvFireBallHit
+class 003BA730 BombHeiNrvExplosion
+class 003BA740 BombHeiNrvBlowDown
+class 003D52F4 SamboBody
+class 003D3608 Kabehei
+class 003B8124 ButtonGroupNrvPause
+class S_0021C638 PhotoListUpdater
+class S_0021C6A0 PhotoFileList
+class S_0021C6A0_4 PhotoFileListEntry
+class 003F0738 nw::gfx::ResourceSetupTable
+class S_0021638C nw::gfx::ShaderBinaryInfo
+class S_0021638C_ nw::gfx::CommandWriter
+class S_00339C20_ nw::gfx::ShaderSymbolInfo
+class S_0022E47C nw::gfx::ResPixelBasedImage
+class S_00254144 nw::gfx::ResImageLookupTable
+class S_002AB25C_0 nw::gfx::ResLookupTableSet
+parent C_003DAD0C C_003DAC8C
+parent C_003DAD20 C_003DACA0
+parent C_003DACC4 C_003DADB0
+same S_00374BC4 PhotoInfo
+same S_0021C854 PhotoInfo
+same S_0021BB54 PhotoTime
+same S_0021B1C0_C PhotoMakerNote
+same S_0021B1C0 PhotoWriteParam
+same S_002194FC PhotoJpegReader
+same S_0021A6B4 PhotoJpegReader
+same S_0021A70C PhotoMpoReader
+same S_002FA5A0 PhotoJpegEncoder
+same S_0021CC48 PhotoPictureWriter
+same S_0021CD18 PhotoPictureReader
+same S_0021B4A0 PhotoAllocator
+same S_002FA024 PhotoAllocator
+same S_00219C1C_0 nn::fnd::IAllocator
+same S_0021C448 DcfNumber
+same S_0021C42C DcfNumber
+same S_0021BCEC DcfNumber
+same S_0021BD8C DcfNumber
+same S_00302A10 DcfNumber
+same S_003029D4 DcfNumber
+same S_0021AAC8 DcfNumber
+same S_0021AAC8_ DcfNumber
+same S_0021AD54 DcfNumber
+same S_0021AD54_ DcfNumber
+same S_0021D0F0 DcfNumber
+same S_00218CA0 nn::jpeg::MpEntry
+same S_00218CA0_ nn::jpeg::MpIndex
+same S_00331F60 al::CollisionParts
+same S_0030AE34 EnemyCounter
+same S_00217BD4 Kabehei
+same S_00217CF8 Kabehei
+same S_002175F4 sead::Vector3f
+same S_002170C4 MysteryBoxData
+same S_00335B5C_ MessageTagReplacer
+same S_002AB304_0 nw::gfx::ResLookupTableSet
+same S_00339C20 nw::gfx::ShaderBinaryInfo
+same S_002AB800 nw::gfx::ResShader
+same S_002ACC90_0 nw::gfx::ResShaderProgram
+enum Enemy/TeresaType s32 { cTeresaType_Teresa = 0, cTeresaType_TeresaBig = 1, cTeresaType_TeresaTail = 2 }
+enum Library/Nw/ShaderSymbolType u8 { cShaderSymbolType_None = 0, cShaderSymbolType_Input = 1, cShaderSymbolType_Float = 2, cShaderSymbolType_Int = 3, cShaderSymbolType_Bool = 4 }
+struct PhotoDirectoryFlags E2
+struct nn::jpeg::MpEntry 14
+struct nw::gfx::ShaderExe 40
+struct nw::gfx::ResPixelBasedTexture 38
+struct nw::gfx::ResImageTexture 3C nw::gfx::ResPixelBasedTexture
+struct nw::gfx::ResShadowTexture 3C nw::gfx::ResPixelBasedTexture
+struct nw::gfx::ResCubeTexture 50 nw::gfx::ResPixelBasedTexture
+struct nw::gfx::ResReferenceTexture 20
+struct nw::gfx::ResReferenceLookupTable 10
+size PhotoInfo 50
+size PhotoFace 12
+size PhotoFaceList 50
+size PhotoTime 8
+size PhotoMakerNote 40
+size PhotoDirectoryReader 24
+size PhotoIndexEntry 10
+size PhotoInfoCacheHeader 18
+size PhotoIndexCacheHeader 18
+size CoinBox 80
+file C_003DAE88 System/PhotoMpoEncoder
+file F_00219070 System/PhotoFileUtil
+file C_003DAC8C System/PhotoFileReader
+file F_0021A63C System/PhotoCache
+file C_003DACA0 System/PhotoFileWriter
+file F_0021B4A0 System/PhotoCreateDirectories
+file F_0021B97C System/PhotoTime
+file C_003DAE78 System/PhotoMpoReader
+file C_003DACB4 System/PhotoJpegReader
+file F_0021C394 System/PhotoPath
+file F_0021CC48 System/PhotoPictureWriterWrite
+file C_003DAD20 System/PhotoPictureWriter
+file F_0021CD18 System/PhotoPictureReaderRead
+file C_003DAD0C System/PhotoPictureReader
+file F_00218BA4 Library/Nn/JpegMpEntry
+file C_003D5784 Enemy/TogeMetbo
+file C_003D33C8 MapObj/CoinBox
+file C_003D3278 Enemy/BombHei
+file F_002173D8 Util/PlayerConditionUtil
+file F_002178DC Library/Sead/ProjectionScreenPos
+file F_00217AB4 Enemy/KabeheiMove
+file F_00217F08 Enemy/KuriboTowerRailPoint
+file F_00216770 Library/Rail/RailIncludedSection
+file F_00216980 Library/Sead/PtrArrayBinarySearch
+file F_00216D80 Library/Collision/KCollisionServerNormal
+file F_00216E90 Library/LiveActor/ActorLightSend
+file F_00216F14 Sequence/CourseIdWorldNumber
+file F_00216F6C Library/Math/ParabolicPathCalcPosition
+file F_002170C4 Save/MysteryBoxDataWrite
+file F_0021728C Item/ItemKillByDeathArea
+file F_00217F60 Enemy/BombHeiUpdateVelocity
+file F_00218808 Enemy/HoppunUpdateVelocity
+file C_003D1184 Message/MessageTagReplacer
+file C_003F0738 Library/Nw/GfxResourceSetup
+file F_002164F0 Library/Nw/CalculatedTransformIdentity
+note PhotoInfo What the photo cache keeps of one photo: its names on the card, when it was taken, and what its maker note says.
+note PhotoFace A face that the camera found in a photo.
+note PhotoFaceList The block the console's camera puts into its photos, with up to four faces.
+note PhotoTime Seconds, without a time zone; only the years 1900 to 2150 are valid.
+note PhotoMakerNote The maker note "3DS1" that the console puts into the Exif data of its photos.
+note PhotoDirectoryReader Goes through the entries of a directory, 64 of them at a time.
+note PhotoInfoCache The file phtcache.bin: a PhotoInfo for every photo.
+note PhotoIndexCache The file pit.bin, in the format of the Nintendo DSi: a time and a number for every photo.
+note PhotoDirectoryFlags Which of the 900 directory numbers are in use, one bit each.
+note PhotoJpegReader Decodes a JPEG file, shrunk by a power of two if it is larger than wanted.
+note PhotoMpoReader Decodes a file with the pictures of both eyes (MPO).
+note PhotoFileReader Reads a whole file into memory.
+note PhotoFileWriter Writes a whole file; what it could not finish is deleted.
+note PhotoPictureReader Reads the file of a photo.
+note PhotoPictureWriter Writes the file of a photo and creates its directory.
+note PhotoMpoEncoder Encodes the pictures of both eyes into one file (MPO), with a lower quality again until it fits.
+note PhotoJpegEncoder Encodes one picture, with a lower quality again until it fits.
+note PhotoWriteParam What to write a photo with: the pictures, their size and format, the quality and the maker note.
+note nn::jpeg::MpEntry One picture of a file with several (MPO): what it is, where it lies and how large it is.
+note 0021A0E8 A file with both eyes (MPO) on the SD card has a JPEG next to it, which goes too.
+note 0021AAC8 The console puts at most 100 photos into a directory.
+note 0021AD54 The console's own memory has two directories for photos, one of them shared with the Nintendo DSi software: the number has to be free in both.
+note 00219288 mIsOwn has the numbers whose directory ends the way the console names it: NIN03, or NIN02 for the Nintendo DSi software.
+note 00219DF0 Makes the 640x480 JPEG that the Nintendo DSi software can show.
+note 0021BD8C Bit 0 of mUsedAndNumber says that the entry is in use, 1 to 10 are the directory, 11 to 17 the file.
+note 0021CBDC mUsedAndFlags has whether the entry is in use in bit 0, the flags in 1 to 8 and which parameters are set in 9 to 12.
+note 0021CBA8 mCategoryAndType has the category in bits 5 to 12 and the type in 21 to 24.
+note 0021B1C0 Type 4 is a flat picture, 5 one with both eyes; bit 7 of the category says so, too.
+note 00219070 Paths of the library's own archive become ones that players know: "sdmc:".
+note TogeMetbo A walking enemy that leaps at the player and lies helpless for a while after it lands; only then can it be trampled.
+note CoinBox A coin block that the player wears on the head: it gives a coin for every 5 meters walked.
+note 0030F8F4 One that is taken off at the goal pole gives a 1-Up.
+note BombHei A Bob-omb: it lights its fuse when it finds the player or is hit, and blows up when the time is over.
+note 0030E460 Bounces off the ground with four fifths of the speed; true as soon as it lies still.
+note 0033746C How the floor below the actor has turned since the last frame.
+note BombHeiNrvWaitExplosion Lies there until the fuse has burnt down; control starts the explosion.
+note 002185D8 Heads for the nearest edge of the area if the next step would leave the areas.
+note 002186E8 With areas of its own, it only finds a player who is in one of them.
+note 0030A92C The last one of an EnemyCounter's group leaves a Super Leaf.
+note 0021751C Damage floors are those with the floor codes DamageFire (2) and Poison (3).
+note 00217BD4 True while the player is in front, up to 1000 away.
+note 00217CF8 Moves sideways to stay in front of the player; the result is the direction, 0 if it stands still.
+note 00216980 The array has to be sorted; -1 if nothing in it is equal to the key.
+note MessageTagReplacer Puts the text in the place of a message's tags; each function returns how many characters it wrote.
+note 00335B5C Replaces the tags for numbers and strings of one page by the arguments that follow the message.
+note PhotoListUpdater Keeps the list of photo files in step with what lies on the card, a little of it at a time.
+note 0021C6A0 The next entry after index that is in this state (bits 0 to 2 of its last word but one); -1 if there is none.
+note nw::gfx::ResourceSetupTable No class: a table of the functions that set up and clean up the look-up tables, shaders and textures of a graphics file.
+note nw::gfx::ShaderExe One program of a shader binary (a DVLE).
+note nw::gfx::ShaderBinaryInfo What a shader binary (a DVLB) holds, and what makes the GPU commands that load it.
+note nw::gfx::ResShader 80000002 is a shader with its binary at mDataOffset, 80000001 only a reference with the offset of another shader there.
+note 0021638C In blocks of at most 128 words, as one command can't carry more.
+note 002ACC90 Finds out the register of each symbol that has none yet and makes the program's GPU commands.
+note 0033A388 How many bytes makeCommonCommand needs.
+note 0033A550 How many bytes makeProgramCommand needs.
+note 002AC478 Sets up the texture that it stands for.
+field PhotoInfo 0 char mExtension[4]
+field PhotoInfo 4 char mFileName[8]
+field PhotoInfo C char mDirectoryName[8]
+field PhotoInfo 14 PhotoTime mTakenTime
+field PhotoInfo 1C PhotoTime mNoteTime
+field PhotoInfo 24 u32 mUniqueId
+field PhotoInfo 28 u32 mUsedAndFlags
+field PhotoInfo 2C u32 mCategoryAndType
+field PhotoInfo 30 s32 mParams[4]
+field PhotoInfoEntry 50 PhotoFace mFaces[4]
+field PhotoFace 2 u16 mLeft
+field PhotoFace 4 u16 mTop
+field PhotoFace 6 u16 mRight
+field PhotoFace 8 u16 mBottom
+field PhotoFaceList 0 u16 mVersion
+field PhotoFaceList 8 PhotoFace mFaces[4]
+field PhotoTime 0 u32 mSecondsLow
+field PhotoMakerNote 0 u32 mMagic
+field PhotoMakerNote 4 s32 mType
+field PhotoMakerNote 8 PhotoTime mTime
+field PhotoMakerNote 10 u32 mUniqueId
+field PhotoMakerNote 14 u16 mFlags
+field PhotoMakerNote 16 u16 mParamMask
+field PhotoMakerNote 18 s32 mParams[4]
+field PhotoMakerNote 30 u32 mCategory
+field PhotoDirectoryReader 0 PhotoAllocator* mAllocator
+field PhotoDirectoryReader 4 bool mIsOpened
+field PhotoDirectoryReader 5 u8 mArchiveType
+field PhotoDirectoryReader C nn::fs::DirectoryBase mDirectory
+field PhotoDirectoryReader 10 nn::fs::DirectoryEntry* mEntries
+field PhotoDirectoryReader 14 s32 mEntryNum
+field PhotoDirectoryReader 18 s32 mEntryIndex
+field PhotoDirectoryReader 1C s32 mMaxReadNum
+field PhotoDirectoryReader 20 s32 mReadNum
+field PhotoAllocator 0 nn::fnd::IAllocator* mAllocator
+field PhotoInfoCache 0 PhotoInfoCacheHeader* mHeader
+field PhotoInfoCache 4 u32 mSize
+field PhotoInfoCacheHeader 0 u32 mMagic[2]
+field PhotoInfoCacheHeader 8 s32 mSaveCount
+field PhotoInfoCacheHeader C u16 mEntryNum
+field PhotoInfoCacheHeader 10 DcfNumber mNextNumber
+field PhotoInfoCacheHeader 16 u16 mEntryOffset
+field PhotoIndexCache 0 PhotoIndexCacheHeader* mHeader
+field PhotoIndexCache 4 u32 mSize
+field PhotoIndexCacheHeader 0 u32 mMagic[2]
+field PhotoIndexCacheHeader 8 u16 mEntryNum
+field PhotoIndexCacheHeader C DcfNumber mNextNumber
+field PhotoIndexCacheHeader 16 u16 mEntryOffset
+field PhotoIndexEntry 0 PhotoTime mTakenTime
+field PhotoIndexEntry C u32 mUsedAndNumber
+field PhotoDirectoryFlags 0 u8 mIsUsed[113]
+field PhotoDirectoryFlags 71 u8 mIsOwn[113]
+field PhotoDirectoryNumberArray 4 s32 mGrowNum
+field PhotoDirectoryNumberArray 8 s32 mCapacity
+field PhotoDirectoryNumberArray C s32 mMinCapacity
+field PhotoDirectoryNumberArray 10 s32* mBegin
+field PhotoDirectoryNumberArray 14 s32* mEnd
+field PhotoFileNumberArray 4 s32 mGrowNum
+field PhotoFileNumberArray 8 s32 mCapacity
+field PhotoFileNumberArray C s32 mMinCapacity
+field PhotoFileNumberArray 10 u32* mBegin
+field PhotoFileNumberArray 14 u32* mEnd
+field PhotoEncoder 4 JpegSampling mSampling
+field PhotoEncoder 8 s32 mQuality
+field PhotoEncoder C bool mHasThumbnail
+field PhotoEncoder D JpegSampling mThumbnailSampling
+field PhotoEncoder 10 s32 mThumbnailWidth
+field PhotoEncoder 14 s32 mThumbnailHeight
+field PhotoEncoder 18 bool mIsFitThumbnail
+field PhotoEncoder 20 nn::fnd::DateTime mDateTime
+field PhotoEncoder 28 const void* mFirstUserData
+field PhotoEncoder 2C u32 mFirstUserDataSize
+field PhotoEncoder 30 const char* mSoftware
+field PhotoEncoder 38 PhotoMakerNote mMakerNote
+field PhotoMpoEncoder 4 JpegSampling mSampling
+field PhotoMpoEncoder 8 s32 mQuality
+field PhotoMpoEncoder C bool mHasThumbnail
+field PhotoMpoEncoder D JpegSampling mThumbnailSampling
+field PhotoMpoEncoder 10 s32 mThumbnailWidth
+field PhotoMpoEncoder 14 s32 mThumbnailHeight
+field PhotoMpoEncoder 18 bool mIsFitThumbnail
+field PhotoMpoEncoder 20 nn::fnd::DateTime mDateTime
+field PhotoMpoEncoder 28 const void* mFirstUserData
+field PhotoMpoEncoder 2C u32 mFirstUserDataSize
+field PhotoMpoEncoder 30 const char* mSoftware
+field PhotoMpoEncoder 38 PhotoMakerNote mMakerNote
+field PhotoMpoEncoder 7C const void* mImageLeft
+field PhotoMpoEncoder 80 const void* mImageRight
+field PhotoMpoEncoder 84 JpegPixelFormat mPixelFormat
+field PhotoMpoEncoder 88 s32 mWidth
+field PhotoMpoEncoder 8C s32 mHeight
+field PhotoMpoEncoder 90 void* mOutput
+field PhotoMpoEncoder 94 u32 mOutputCapacity
+field PhotoMpoEncoder 98 u32 mOutputSize
+field PhotoJpegEncoder 4 JpegSampling mSampling
+field PhotoJpegEncoder 8 s32 mQuality
+field PhotoJpegEncoder C bool mHasThumbnail
+field PhotoJpegEncoder D JpegSampling mThumbnailSampling
+field PhotoJpegEncoder 10 s32 mThumbnailWidth
+field PhotoJpegEncoder 14 s32 mThumbnailHeight
+field PhotoJpegEncoder 18 bool mIsFitThumbnail
+field PhotoJpegEncoder 20 nn::fnd::DateTime mDateTime
+field PhotoJpegEncoder 28 const void* mFirstUserData
+field PhotoJpegEncoder 2C u32 mFirstUserDataSize
+field PhotoJpegEncoder 30 const char* mSoftware
+field PhotoJpegEncoder 38 PhotoMakerNote mMakerNote
+field PhotoJpegEncoder 7C const void* mImage
+field PhotoJpegEncoder 80 JpegPixelFormat mPixelFormat
+field PhotoJpegEncoder 84 s32 mWidth
+field PhotoJpegEncoder 88 s32 mHeight
+field PhotoJpegEncoder 8C void* mOutput
+field PhotoJpegEncoder 90 u32 mOutputCapacity
+field PhotoJpegEncoder 94 u32 mOutputSize
+field PhotoWriteParam 14 s32 mQuality
+field PhotoWriteParam 18 JpegSampling mSampling
+field PhotoWriteParam 1C const void* mImageLeft
+field PhotoWriteParam 20 const void* mImageRight
+field PhotoWriteParam 24 s32 mWidth
+field PhotoWriteParam 28 s32 mHeight
+field PhotoWriteParam 2C JpegPixelFormat mPixelFormat
+field PhotoWriteParam 34 char16* mPath
+field PhotoJpegReader 4 nn::jpeg::JpegMpoDecoder* mDecoder
+field PhotoJpegReader 8 nn::jpeg::JpegMpoDecoder mDecoderBody
+field PhotoJpegReader 18 void* mWorkBuffer
+field PhotoJpegReader 1C const void* mData
+field PhotoJpegReader 20 u32 mDataSize
+field PhotoJpegReader 24 s32 mMinWidth
+field PhotoJpegReader 28 s32 mMinHeight
+field PhotoJpegReader 2C s32 mMaxWidth
+field PhotoJpegReader 30 s32 mMaxHeight
+field PhotoJpegReader 34 s32 mThumbnailMinWidth
+field PhotoJpegReader 38 s32 mThumbnailMinHeight
+field PhotoJpegReader 3C s32 mThumbnailMaxWidth
+field PhotoJpegReader 40 s32 mThumbnailMaxHeight
+field PhotoJpegReader 44 s32 mStride
+field PhotoJpegReader 48 s32 mMaxShrinkShift
+field PhotoJpegReader 4C s32 mThumbnailMaxShrinkShift
+field PhotoJpegReader 50 bool mIsShrinkEnabled
+field PhotoJpegReader 51 bool mIsThumbnailShrinkEnabled
+field PhotoJpegReader 52 bool mIsImageOwner
+field PhotoJpegReader 54 void* mImage
+field PhotoJpegReader 58 u32 mImageSize
+field PhotoJpegReader 5C u32 mDecodedSize
+field PhotoJpegReader 60 JpegPixelFormat mPixelFormat
+field PhotoJpegReader 64 s32 mShrinkShift
+field PhotoMpoReader 4 nn::jpeg::JpegMpoDecoder* mDecoder
+field PhotoMpoReader 8 nn::jpeg::JpegMpoDecoder mDecoderBody
+field PhotoMpoReader 18 void* mWorkBuffer
+field PhotoMpoReader 1C const void* mData
+field PhotoMpoReader 20 u32 mDataSize
+field PhotoMpoReader 24 s32 mMinWidth
+field PhotoMpoReader 28 s32 mMinHeight
+field PhotoMpoReader 2C s32 mMaxWidth
+field PhotoMpoReader 30 s32 mMaxHeight
+field PhotoMpoReader 34 s32 mThumbnailMinWidth
+field PhotoMpoReader 38 s32 mThumbnailMinHeight
+field PhotoMpoReader 3C s32 mThumbnailMaxWidth
+field PhotoMpoReader 40 s32 mThumbnailMaxHeight
+field PhotoMpoReader 44 s32 mStride
+field PhotoMpoReader 48 s32 mMaxShrinkShift
+field PhotoMpoReader 4C s32 mThumbnailMaxShrinkShift
+field PhotoMpoReader 50 bool mIsShrinkEnabled
+field PhotoMpoReader 51 bool mIsThumbnailShrinkEnabled
+field PhotoMpoReader 52 bool mIsImageOwner
+field PhotoMpoReader 54 void* mImageLeft
+field PhotoMpoReader 58 void* mImageRight
+field PhotoMpoReader 5C u32 mImageSize
+field PhotoMpoReader 60 u32 mDecodedSize
+field PhotoMpoReader 64 JpegPixelFormat mPixelFormat
+field PhotoMpoReader 68 s32 mShrinkShift
+field PhotoFileReader 4 PhotoAllocator* mAllocator
+field PhotoFileReader 8 void* mGivenBuffer
+field PhotoFileReader C u32 mMaxSize
+field PhotoFileReader 10 bool mIsTruncateEnabled
+field PhotoFileReader 14 void* mData
+field PhotoFileReader 18 u32 mSize
+field PhotoFileReader 20 s64 mFileSize
+field PhotoFileReader 28 PhotoError mError
+field PhotoFileReader 2C s32 mResult
+field PhotoFileWriter 4 PhotoAllocator* mAllocator
+field PhotoFileWriter 8 PhotoError mError
+field PhotoFileWriter C s32 mResult
+field PhotoPictureReader 34 u8 mArchiveType
+field PhotoPictureReader 38 const PhotoInfo* mPhotoInfo
+field PhotoPictureReader 3C bool mIsTwl
+field PhotoPictureWriter 10 u8 mArchiveType
+field PhotoPictureWriter 14 const PhotoInfo* mPhotoInfo
+field PhotoPictureWriter 18 bool mIsTwl
+field PhotoPictureWriter 1C const void* mData
+field PhotoPictureWriter 20 u32 mSize
+field nn::jpeg::MpEntry 0 u32 mAttribute
+field nn::jpeg::MpEntry 4 u32 mSize
+field nn::jpeg::MpEntry 8 s32 mOffset
+field nn::jpeg::MpEntry C u16 mDependentImage1
+field nn::jpeg::MpEntry E u16 mDependentImage2
+field nn::jpeg::MpEntry 10 const u8* mFile
+field PhotoWriteParamBase 4 const void* mFirstUserData
+field PhotoWriteParamBase 8 u32 mFirstUserDataSize
+field PhotoWriteParamBase C PhotoMakerNote* mMakerNote
+field TogeMetbo 60 WalkerStateWander* mStateWander
+field TogeMetbo 64 WalkerStateChase* mStateChase
+field TogeMetbo 68 EnemyStateBlowDown* mStateBlowDown
+field CoinBox 60 al::HitSensor* mPlayerSensor
+field CoinBox 64 bool mIsMiniAction
+field CoinBox 68 f32 mMoveDistance
+field CoinBox 6C sead::Vector3f mLastTrans
+field CoinBox 78 s32 mCoinNum
+field CoinBox 7C bool mIsRemovedAtGoal
+field BombHei 64 WalkerStateChase* mStateChase
+field BombHei 68 WalkerStateWander* mStateWander
+field BombHei 6C EnemyStateBlowDown* mStateBlowDown
+field BombHei 70 s32 mWallHitTimer
+field BombHei 74 s32 mExplosionTimer
+field BombHei 78 s32 mExplosionTime
+field BombHei 80 f32 mFindDistance
+field BombHei 84 bool mIsFuseLit
+field BombHei 88 f32 mRotateSpeed
+field Kabehei 6C sead::Vector3f mEyeTrans
+field Kabehei 78 sead::Vector3f mSideDir
+field Kabehei 84 f32 mMoveRange
+field Kabehei 88 s32 mMoveSpeed
+field Kabehei 8C f32 mMoveOffset
+field PhotoListUpdater 4 s32 mArchiveType
+field PhotoListUpdater 8 PhotoFileList mList
+field PhotoListUpdater 14 bool mIsChanged
+field PhotoListUpdater 15 u8 mState
+field PhotoListUpdater 18 s32 mIndex
+field PhotoFileList 4 PhotoFileListEntry* mEntries
+field PhotoFileList 8 s32 mEntryNum
+field PhotoFileListEntry 8 char mExtension[4]
+field PhotoFileListEntry C char mFileName[8]
+field PhotoFileListEntry 14 char mDirectoryName[8]
+field nw::gfx::ShaderExe 6 bool mIsGeometryShader
+field nw::gfx::ShaderExe 8 s32 mMainAddress
+field nw::gfx::ShaderExe 12 u16 mOutRegisterMask
+field nw::gfx::ShaderExe 14 u8 mGeometryMode
+field nw::gfx::ShaderExe 18 s32 mConstantsOffset
+field nw::gfx::ShaderExe 1C s32 mConstantNum
+field nw::gfx::ShaderExe 28 s32 mOutAttributesOffset
+field nw::gfx::ShaderExe 2C s32 mOutAttributeNum
+field nw::gfx::ShaderExe 30 s32 mSymbolsOffset
+field nw::gfx::ShaderExe 34 s32 mSymbolNum
+field nw::gfx::ShaderExe 38 s32 mSymbolNamesOffset
+field nw::gfx::ShaderBinaryInfo 0 const void* mBinary
+field nw::gfx::ShaderBinaryInfo 4 s32 mExeNum
+field nw::gfx::ShaderBinaryInfo 8 nw::gfx::ShaderExe* mExes[32]
+field nw::gfx::ShaderBinaryInfo 88 const u32* mProgramCode
+field nw::gfx::ShaderBinaryInfo 8C s32 mProgramCodeNum
+field nw::gfx::ShaderBinaryInfo 90 u32 mSwizzles[128]
+field nw::gfx::ShaderBinaryInfo 290 s32 mSwizzleNum
+field nw::gfx::ShaderBinaryInfo 294 s32 mGeometryShaderNum
+field nw::gfx::CommandWriter 0 u8* mStart
+field nw::gfx::CommandWriter 4 u8* mCurrent
+field nw::gfx::CommandWriter 8 u8* mEnd
+field nw::gfx::CommandWriter C bool mIsOverflow
+field nw::gfx::ShaderSymbolInfo 0 s32 mIndex
+field nw::gfx::ShaderSymbolInfo 4 ShaderSymbolType mType
+field nw::gfx::ResPixelBasedImage 0 s32 mHeight
+field nw::gfx::ResPixelBasedImage 4 s32 mWidth
+field nw::gfx::ResPixelBasedImage 8 s32 mDataSize
+field nw::gfx::ResPixelBasedImage C s32 mDataOffset
+field nw::gfx::ResPixelBasedImage 14 s32 mBitsPerPixel
+field nw::gfx::ResPixelBasedImage 18 void* mAddress
+field nw::gfx::ResPixelBasedImage 1C u32 mMemoryArea
+field nw::gfx::ResImageLookupTable C s32 mCommandsSize
+field nw::gfx::ResImageLookupTable 10 s32 mCommandsOffset
+field nw::gfx::ResLookupTableSet 18 s32 mTableNum
+field nw::gfx::ResLookupTableSet 1C s32 mTablesOffset
+field nw::gfx::ResShader 0 u32 mTypeInfo
+field nw::gfx::ResShader 1C s32 mDataOffset
+field nw::gfx::ResShader 20 s32 mShaderKindNum
+field nw::gfx::ResShader 28 s32 mProgramNum
+field nw::gfx::ResShader 2C s32 mProgramsOffset
+field nw::gfx::ResShader 30 s32 mShaderObjectNum
+field nw::gfx::ResShader 34 s32 mShaderObjectsOffset
+field nw::gfx::ResShader 38 void* mCommandCache
+field nw::gfx::ResShader 3C s32 mCommandCacheSize
+field nw::gfx::ResShader 40 nw::gfx::ShaderBinaryInfo* mBinaryInfo
+field nw::gfx::ResShader 44 nw::os::IAllocator* mAllocator
+field nw::gfx::ResShaderProgram C s32 mVertexExeIndex
+field nw::gfx::ResShaderProgram 10 s32 mGeometryExeIndex
+field nw::gfx::ResShaderProgram 14 s32 mSymbolNum
+field nw::gfx::ResShaderProgram 18 s32 mSymbolsOffset
+field nw::gfx::ResShaderProgram 7C void* mCommandCache
+field nw::gfx::ResShaderProgram 80 s32 mCommandCacheSize
+field nw::gfx::ResShaderProgram 84 s32 mOwnerShaderOffset
+field nw::gfx::ResPixelBasedTexture 0 u32 mTypeInfo
+field nw::gfx::ResPixelBasedTexture 2C void* mTextureObject
+field nw::gfx::ResPixelBasedTexture 30 u32 mMemoryArea
+field nw::gfx::ResImageTexture 38 s32 mImageOffset
+field nw::gfx::ResShadowTexture 38 s32 mImageOffset
+field nw::gfx::ResCubeTexture 38 s32 mImageOffsets[6]
+field nw::gfx::ResReferenceTexture 0 u32 mTypeInfo
+field nw::gfx::ResReferenceTexture 1C s32 mTargetOffset
+field nw::gfx::ResReferenceLookupTable 0 u32 mTypeInfo
+field nw::gfx::ResReferenceLookupTable C s32 mTargetOffset
+field PhotoTime 4 s32 mSecondsHigh
+slot PhotoFileReader 08 bool read(s32 archiveType, const char16* path)
+slot PhotoFileWriter 08 bool write(s32 archiveType, const char16* path, const void* data, u32 size)
+func 0021B238 bool PhotoFileWriter::write(s32 archiveType, const char16* path, const void* data, u32 size)
+func 0021B730 bool PhotoFileReader::read(s32 archiveType, const char16* path)
+func 002F9F90 PhotoFileReader::PhotoFileReader(void* buffer, u32 maxSize, bool isTruncateEnabled)
+func 002FA024 PhotoFileWriter::PhotoFileWriter(PhotoAllocator* allocator)
+func 0021CD5C PhotoPictureReader::PhotoPictureReader(PhotoAllocator* allocator, s32 archiveType, const PhotoInfo* photoInfo, bool isTwl)
+func 0021CD18 PhotoError PhotoPictureReader::readPicture()
+func 0021CCCC PhotoPictureWriter::PhotoPictureWriter(PhotoAllocator* allocator, s32 archiveType, const PhotoInfo* photoInfo, bool isTwl, const void* data, u32 size)
+func 0021CC48 PhotoError PhotoPictureWriter::writePicture()
+func 0030307C PhotoMpoEncoder::PhotoMpoEncoder(const void* imageLeft, const void* imageRight, JpegPixelFormat pixelFormat, s32 width, s32 height)
+func 0021C2BC PhotoJpegReader::PhotoJpegReader(const void* data, u32 dataSize)
+func 0021BE60 PhotoMpoReader::PhotoMpoReader(const void* data, u32 dataSize)
+func 0021A63C s32 PhotoJpegReader::getHeight() const
+func 0021A678 s32 PhotoJpegReader::getWidth() const
+func 0021A70C s32 PhotoMpoReader::getHeight() const
+func 0021A748 s32 PhotoMpoReader::getWidth() const
+func 0021A784 bool PhotoMpoReader::readHeader()
+func 0021A78C bool PhotoMpoReader::readHeader(bool isThumbnail)
+func 0021A6B4 bool PhotoJpegReader::getDateTime(nn::fnd::DateTime* outDateTime) const
+func 002194FC const void* PhotoJpegReader::getMakerNote() const
+func 0021BFA8 void PhotoInfoEntry::setByPicture(const PhotoJpegReader* reader)
+func 0021A5B4 void PhotoInfo::clear()
+func 0021A048 void PhotoInfo::copyForDirectory(const PhotoInfo* photoInfo, bool isTwl)
+func 0021A0A0 void PhotoInfo::setDirectoryNumber(s32 number)
+func 0021BC90 void PhotoInfo::setDirectory(const DcfNumber* number, bool isTwl)
+func 0021BCEC void PhotoInfo::setFile(const DcfNumber* number)
+func 0021C4E4 s32 PhotoInfo::copyFileName(char16* outName) const
+func 0021C5EC s32 PhotoInfo::copyExtension(char16* outExtension) const
+func 0021C70C s32 PhotoInfo::copyDirectoryName(char16* outName) const
+func 0021C6F8 static void PhotoInfo::copyDirectoryName(char16* outName, s32 maxLength, const PhotoInfo* photoInfo)
+func 0021C854 void PhotoInfo::setFileName(const char* name)
+func 00218EA4 void PhotoInfo::setExtension(const char16* extension)
+func 00218F6C void PhotoInfo::setExtension(const char* extension)
+func 0021CB4C void PhotoInfo::setParam(s32 index, s32 param)
+func 0021CB8C void PhotoInfo::setType(s32 type)
+func 0021CBA8 void PhotoInfo::setCategory(s32 category)
+func 0021CBDC void PhotoInfo::setFlags(s32 flags)
+func 00374B28 bool PhotoInfo::isParamSet(s32 index) const
+func 00374CA8 s32 PhotoInfo::getParam(s32 index) const
+func 00374B60 s32 PhotoInfo::getType() const
+func 00374BB4 s32 PhotoInfo::getCategory() const
+func 00374B50 s32 PhotoInfo::getFlags() const
+func 00374B70 bool PhotoInfo::isValidTime() const
+func 00374BC4 bool PhotoInfo::isValid() const
+func 00374A7C bool PhotoFace::isValid() const
+func 002FC4B4 const PhotoFace* PhotoFaceList::getFace(s32 index) const
+func 0021A5D8 void PhotoTime::clear()
+func 0021BD38 void PhotoTime::setNow()
+func 0021B9E8 bool PhotoTime::set(s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second)
+func 002194A0 bool PhotoTime::isOutOfRange() const
+func 0021BB54 static void PhotoTime::getMax(PhotoTime* outTime)
+func 0021BBFC static void PhotoTime::getMin(PhotoTime* outTime)
+func 00219440 static void PhotoTime::toDateTime(nn::fnd::DateTime* outDateTime, const PhotoTime* time)
+func 0021BAE4 bool nn::fnd::isValidDateTime(s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second, s32 millisecond)
+func 0021B97C bool rp::parseDecimal(s32* outValue, const char* text, s32 maxLength)
+func 0021B210 void PhotoMakerNote::setCategory(s32 category)
+func 0021B228 s32 PhotoMakerNote::getCategory() const
+func 0021B1C0 void PhotoWriteParam::setStereo(bool isStereo)
+func 00219C1C PhotoDirectoryReader* PhotoDirectoryReader::open(PhotoAllocator* allocator, s32 archiveType, const char16* path, s32 maxReadNum)
+func 0021C774 PhotoDirectoryReader* PhotoDirectoryReader::close()
+func 0021C90C bool PhotoDirectoryReader::readNext()
+func 0021C7FC bool PhotoDirectoryReader::isDirectory() const
+func 0021C8A8 bool PhotoDirectoryReader::isFile() const
+func 0021C864 const char16* PhotoDirectoryReader::getEntryName() const
+func 00219600 void PhotoDirectoryNumberArray::reallocate(s32 num)
+func 00219CC8 void PhotoFileNumberArray::reallocate(s32 num)
+func 0021A8AC bool PhotoInfoCache::init(void* buffer, u32 size, s32 entryNum, s32 extraSize)
+func 0021A994 static s32 PhotoInfoCache::calcSize(s32 entryNum, s32 extraSize)
+func 0021A9A8 bool PhotoIndexCache::init(void* buffer, u32 size, s32 entryNum, s32 extraSize)
+func 0021AA84 static s32 PhotoIndexCache::calcSize(s32 entryNum, s32 extraSize)
+func 0021BD8C void PhotoIndexEntry::setNumber(const DcfNumber* number)
+func 0021C4D4 void DcfNumber::clear()
+func 0021AAC8 bool rp::findFreeDcfNumber(DcfNumber* outNumber, s32 archiveType, bool isTwl, const DcfNumber* start)
+func 0021AD54 bool rp::findFreeDcfNumberInternal(DcfNumber* outNumber, const DcfNumber* start)
+func 00219288 void rp::collectPhotoDirectories(PhotoDirectoryFlags* outFlags, s32 archiveType, bool isTwl)
+func 00219170 bool rp::parsePhotoFileNumber(const char16* name, s32* outNumber)
+func 00301C88 bool rp::parsePhotoFileNumber(const char* name, s32* outNumber)
+func 00301EE4 bool rp::parsePhotoDirectoryNumber(const char* name, s32* outNumber)
+func 00374AC0 bool rp::isValidPhotoExtension(const char* extension)
+func 00218E60 s32 rp::formatPhotoString(char* outString, const char* format, ...)
+func 00218EB0 void rp::copyPhotoNameUpper(char* outName, s32 maxLength, const char16* name)
+func 00218F78 void rp::copyPhotoNameUpper(char* outName, s32 maxLength, const char* name)
+func 00219070 s32 rp::copyPhotoPathSdmc(char16* outPath, s32 maxLength, const char16* path)
+func 00219104 s32 rp::getPhotoTwlRootLength()
+func 00219594 s32 rp::getPhotoInternalRootLength()
+func 00219528 s32 rp::getPhotoSdmcRootLength()
+func 0021C9C0 s32 rp::makePhotoRootPath(char16* outPath, s32 maxLength, s32 archiveType, bool isTwl)
+func 0021C448 s32 rp::makePhotoDirectoryPath(char16* outPath, s32 maxLength, s32 archiveType, const DcfNumber* number, bool isTwl)
+func 0021C394 s32 rp::makePhotoPath(char16* outPath, s32 maxLength, s32 archiveType, const PhotoInfo* photoInfo, bool isTwl)
+func 00219738 const char16* rp::getPhotoPrivateDirectoryPath(s32 archiveType)
+func 00219854 PhotoError rp::deletePhotoDirectory(s32 archiveType, const char16* path)
+func 0021B4A0 PhotoError rp::createPhotoDirectories(s32 archiveType, const char16* path, PhotoAllocator* allocator)
+func 00219B4C bool rp::isExistPhotoDirectory(s32 archiveType, const char16* path)
+func 0021A0E8 PhotoError rp::deletePhoto(s32 archiveType, const PhotoInfo* photoInfo, bool isTwl, bool isDeleteEmptyDirectory)
+func 0021A0DC PhotoError rp::deletePhoto(s32 archiveType, const PhotoInfo* photoInfo, bool isDeleteEmptyDirectory)
+func 00219DF0 bool rp::createPhotoTwl(void** outData, u32* outSize, const void* data, u32 dataSize, const PhotoTime* takenTime)
+func 00219ADC s32 nn::fs::deleteDirectory(const char16* path)
+func 0021C758 static char16* wcscpy(char16* dst, const char16* src)
+func 00219BAC static char16* wcscat(char16* dst, const char16* src)
+func 00219BD8 static s32 wcsncmp(const char16* a, const char16* b, u32 num)
+func 0021AA94 static s32 wcscmp(const char16* a, const char16* b)
+func 002FC4C4 void rp::finalizePhotoLibrary()
+func 002FE290 void rp::clearPhotoAllocators()
+func 00218CA0 bool nn::jpeg::readMpEntry(nn::jpeg::MpEntry* outEntry, const nn::jpeg::MpIndex* mpIndex, s32 index)
+func 002FE2AC void PhotoTime::setSeconds(s32 unused, s64 seconds)
+func 00325AFC TogeMetbo::TogeMetbo(const sead::SafeString& name)
+func 00217220 bool TogeMetbo::isTramplable()
+func 00325794 void TogeMetbo::exeAttackJump()
+func 0030FFB8 CoinBox::CoinBox(const sead::SafeString& name)
+func 0030FEB4 void CoinBox::blow(bool isAtGoal, bool isBlowLow)
+func 0030FAB4 void CoinBox::exeAttach()
+func 0030F8F4 void CoinBox::exeBlow()
+func 0025C138 BombHei::BombHei(const sead::SafeString& name)
+func 0030EC68 void BombHei::initNerveStates()
+func 0030E460 bool BombHei::updateBound()
+func 0030EB54 void BombHei::exeWander()
+func 0033746C void al::calcFloorMoveQuat(const al::LiveActor* actor, sead::Quatf* outQuat)
+func 00331F60 void al::CollisionParts::calcMoveQuat(sead::Quatf* outQuat) const
+func 002185C8 f32 al::calcNerveEaseInRate(const al::IUseNerve* user, s32 startStep, s32 endStep)
+func 0027863C void rp::calcPlayerFrontDir(sead::Vector3f* outDir)
+func 002173D8 bool SamboBody::isBlowDownOrDead()
+func 0021751C bool rp::isPlayerNotOnDamageFloor(const al::LiveActor* actor)
+func 00217560 bool rp::isPlayerSwim(const al::LiveActor* actor)
+func 00217598 void ButtonGroup::pause()
+func 002175F4 void al::setPaneRotate(al::LayoutActor* actor, const sead::SafeString& paneName, const sead::Vector3f& rotate)
+func 002178DC const char* al::toCString(const sead::SafeString& string)
+func 002179C4 s32 rp::getGoalHeightRate()
+func 00217B24 bool al::isFaceToTargetDegree(const al::LiveActor* actor, const sead::Vector3f& target, const sead::Vector3f& front, f32 degree)
+func 00217B7C bool al::isHalfProbability()
+func 00217BD4 bool Kabehei::updateEyeTrans()
+func 00217CF8 s32 Kabehei::moveToPlayer(f32 accel, f32 friction)
+func 00217F08 sead::Vector3f* KuriboTower::getRailPoint()
+func 00217F10 sead::Vector3f* RailPointList::getCurrentPoint()
+func 00216770 s32 al::Rail::getIncludedSectionIndex(f32 coord) const
+func 002170C4 void MysteryBoxData::write(sead::Stream* stream)
+func 00217144 void sead::Stream::writeU8(u8 value)
+func 00217114 void sead::Stream::writeU64(u64 value)
+func 00335B5C s32 MessageTagReplacer::replaceArgs(char16* out, const char16* text, const s32* args)
+func 0021C530 void rp::copyPhotoListNameUpper(char* out, s32 maxLength, const char16* name)
+func 0021C638 s32 PhotoListUpdater::changeState(s32 state)
+func 0021C6A0 s32 PhotoFileList::findNext(s32 state, s32 index) const
+func 00216980 s32 al::binarySearchPtrArray(const sead::PtrArrayImpl* array, const void* key, void* compare)
+func 0021638C void nw::gfx::ShaderBinaryInfo::writeRegisterData(nw::gfx::CommandWriter* writer, s32 registerIndex, const u32* data, s32 num) const
+func 002164A0 s32 nw::gfx::CommandWriter::write(const void* data, s32 size)
+func 0022E47C void nw::gfx::loadTextureImage(void* texture, nw::gfx::ResPixelBasedImage* image, u32 memoryArea)
+func 002A2B98 void nw::gfx::ShaderBinaryInfo::analyzeBinary()
+func 002AB25C s32 nw::gfx::setupLookupTableSet(nw::gfx::ResLookupTableSet** tableSet)
+func 002AB304 void nw::gfx::cleanupLookupTableSet(nw::gfx::ResLookupTableSet** tableSet)
+func 002ACC90 s32 nw::gfx::setupShaderProgram(nw::gfx::ResShaderProgram** program, nw::os::IAllocator* allocator)
+func 00339B08 s32 nw::gfx::ShaderBinaryInfo::makeCommonCommand(void* buffer, s32 bufferSize)
+func 00339C20 static void nw::gfx::ShaderBinaryInfo::searchSymbol(nw::gfx::ShaderSymbolInfo* outInfo, const nw::gfx::ShaderBinaryInfo* binaryInfo, s32 exeIndex, const char* name)
+func 00339D1C void nw::gfx::ShaderBinaryInfo::writeOutAttributes(nw::gfx::CommandWriter* writer, s32 vertexExeIndex, s32 geometryExeIndex) const
+func 0033A0F4 void nw::gfx::ShaderBinaryInfo::writeProgramCode(nw::gfx::CommandWriter* writer) const
+func 0033A200 void nw::gfx::ShaderBinaryInfo::writeConstants(nw::gfx::CommandWriter* writer, s32 exeIndex) const
+func 0033A388 s32 nw::gfx::ShaderBinaryInfo::calcCommonCommandSize() const
+func 0033A4A4 s32 nw::gfx::ShaderBinaryInfo::makeProgramCommand(s32 vertexExeIndex, s32 geometryExeIndex, void* buffer, s32 bufferSize) const
+func 0033A550 s32 nw::gfx::ShaderBinaryInfo::calcProgramCommandSize(s32 vertexExeIndex, s32 geometryExeIndex) const
+func 002AB254 s32 nw::gfx::setupImageLookupTable(nw::gfx::ResImageLookupTable* table)
+func 002AB800 s32 nw::gfx::setupBinaryShader(nw::os::IAllocator* allocator, nw::gfx::ResShader* shader)
+func 002AC39C s32 nw::gfx::setupReferenceShader(nw::os::IAllocator* allocator, nw::gfx::ResShader* shader)
+func 002A1384 void nw::gfx::cleanupImageLookupTable(nw::gfx::ResImageLookupTable* table)
+func 002164F0 const nw::gfx::CalculatedTransform* nw::gfx::CalculatedTransform::getIdentity()
+func 002ABB2C s32 nw::gfx::setupReferenceLookupTable(nw::gfx::ResReferenceLookupTable* table)
+func 002ABCE4 void nw::gfx::cleanupReferenceLookupTable(nw::gfx::ResReferenceLookupTable* table)
+func 002ABAB0 void nw::gfx::setupImageTexture(nw::gfx::ResImageTexture* texture)
+func 002AB4C4 void nw::gfx::setupCubeTexture(nw::gfx::ResCubeTexture* texture)
+func 002AC478 void nw::gfx::setupReferenceTexture(nw::gfx::ResReferenceTexture* texture)
+func 002ACB78 void nw::gfx::setupProceduralTexture(void* texture)
+func 002ABBEC void nw::gfx::setupShadowTexture(nw::gfx::ResShadowTexture* texture)
+func 002ABC68 void nw::gfx::cleanupImageTexture(nw::gfx::ResImageTexture* texture)
+func 002ABB4C void nw::gfx::cleanupCubeTexture(nw::gfx::ResCubeTexture* texture)
+func 002ACC84 void nw::gfx::cleanupReferenceTexture(nw::gfx::ResReferenceTexture* texture)
+func 002ACE54 void nw::gfx::cleanupProceduralTexture(void* texture)
+func 002AC3FC void nw::gfx::cleanupShadowTexture(nw::gfx::ResShadowTexture* texture)
+var 003F0380 PhotoAllocator* sPhotoAllocator
+var 003F0384 PhotoAllocator* sPhotoFileAllocator
+var 003F03A0 const char16* sPhotoInternalArchiveName
+var 003F03A4 const char16* sPhotoTwlArchiveName16
+var 003F0388 const char16* sPhotoSdmcArchiveName16
+var 003F0398 const char16* sPhotoSdmcPrefix
+var 003F039C const char16* sSdmcPrefix
+var 00429788 char16 sPhotoTwlRootPath[11]
+var 0042979E char16 sPhotoInternalRootPath[11]
+var 004297B4 char16 sPhotoSdmcRootPath[11]
+var 003F03C4 bool sIsPhotoTwlRootPathMade
+var 003F03C5 bool sIsPhotoInternalRootPathMade
+var 003F03C6 bool sIsPhotoSdmcRootPathMade
+var 003F03C7 bool sIsPhotoTwlRootLengthKnown
+var 003F03C8 bool sIsPhotoInternalRootLengthKnown
+var 003F03C9 bool sIsPhotoSdmcRootLengthKnown
+var 003F03D0 s32 sPhotoTwlRootLength
+var 003F03D4 s32 sPhotoInternalRootLength
+var 003F03D8 s32 sPhotoSdmcRootLength
+var 003F03CD bool sIsPhotoPrivateDirectoryPathMade
+var 00429A42 char16 sPhotoPrivateDirectoryPathInternal[46]
+var 00429A9E char16 sPhotoPrivateDirectoryPathSdmc[46]
+var 003F134C const char16* sPhotoPrivateDirectoryInternal
+var 003F1354 const char16* sPhotoPrivateDirectorySdmc
+var 003F13AC const char16* sPhotoDirectorySuffix
+var 003F13B4 const char16* sPhotoDirectorySuffixTwl
+var 003F03A8 bool sIsPhotoTimeMinMade
+var 003F03A9 bool sIsPhotoTimeMaxMade
+var 003F03B0 PhotoTime sPhotoTimeMin
+var 003F03B8 PhotoTime sPhotoTimeMax
+var 003F03C0 bool sIsPhotoLibraryInitialized
+var 003F13D8 u32 sPhotoFileMaxSize
+var 0042FA14 WalkerStateParam sTogeMetboWalkerStateParam
+var 0042FA34 WalkerStateWanderParam sTogeMetboWalkerStateWanderParam
+var 0042FAA0 WalkerStateChaseParam sTogeMetboWalkerStateChaseParam
+var 0042FA08 sead::Vector3f sTogeMetboShadowSizeRate
+var 0042FC88 sead::Vector3f sCoinBoxShadowRateInAir
+var 0042FC94 sead::Vector3f sCoinBoxShadowRateOnGround
+var 0042F3D8 WalkerStateParam sBombHeiWalkerStateParam
+var 0042F3F8 WalkerStateChaseParam sBombHeiWalkerStateChaseParam
+var 0042F468 WalkerStateWanderParam sBombHeiWalkerStateWanderParam
+var 0042F3CC sead::Vector3f sBombHeiCoinOffset
+var 0042F3C0 sead::Vector3f sBombHeiEyeOffset
+var 0042F9F0 sead::Vector3f sTeresaTailCoinOffset
+var 0042AFC8 nw::gfx::ResImageLookupTable* sSentLookupTables[24]
+local 00218054 endPos=bc0 sideDir=b60 nextLinkLength=d8,0.0.s16 linkLength=d9,0.2.s17 distance=d9,0.20.s16 swingSize=22,0.17.s18 swingUp=22,0.30.s25 swingSin=22,0.37.s0 swingSide=22,0.40.s24 toRoot=b109c rootPos=b10a8 rate=5f,0.13.s19 centerRate=82,0.4.s0 swingRate=82,0.5.s17 toChain=ba8 sideOffset=b5078
+local 00339D1C vertexOutMask=0,0.9.r4 vertexOutNum=0,0.1.r12 lastOutMask=15,0.5.r12 lastOutNum=15,0.2.r2 lastExe=26,0.3.r10 outAttributes=26,0.5.r14 registerIndex=6f,0.0.r12 attributeIndex=6b,0.1.r9 elementIndex=32,0.0.r0 attribute=32,0.1.r3 component=65,0.0.r2 semantic=39,0.1.r1 vertexMainAddress=72,0.4.r4 commonCommands=b94 vertexCommands=bf4 geometryCommands=b10c geometryExe=7c,0.3.r0 geometryMode=7c,0.6.r0
+local 0021AD54 isExistTwl=0,0.1.r4 isExist=0,0.12.r5 isTwlMounted=0,0.17.F0 isTwlMounted2=114,0.1.F0 isFirst=10b,1.0.r5 one=39,0.7.r6 directoryMask=42,0.7.r0 isTwlUsed=4d,0.0.r3 isUsable=4f,0.0.r2 isTwlUnused=4f,0.2.r3 usedFiles=b20c usedFilesTwl=b21c directoryPath=b258 rootPath=b224 fileNumber=b280 nameLength=87,0.3.r0 usedIndex=9a,0.1.r2 nameLengthTwl=cc,0.3.r0 usedIndexTwl=df,0.1.r2 fileMask=f3,0.6.r0 current=b1f8 directoryNumber=b1fc
+local 0021A0E8 error=0,0.4.r10 rootLength=80,0.4.r0 directoryEnd=80,0.14.r4 fileName=80,0.19.r4 fileNameLength=80,0.22.r0 jpegPath=bcc jpegRootLength=bd,0.7.r0 jpegDirectoryEnd=bd,0.17.r4 jpegFileName=bd,0.22.r4 jpegFileNameLength=bd,0.25.r0 isExistEntry=e8,0.14.r4 isExistRootEntry=112,0.5.r4 rootLength2=10,0.4.r0 directoryEnd2=10,0.14.r4 fileName2=10,0.19.r4 fileNameLength2=10,0.22.r0 isExistEntry2=39,0.14.r4 isExistRootEntry2=74,1.0.r4
+local 0033A388 swizzleSize=0,0.3.r3 geometrySwizzleNum=0,0.4.r2 blockNum=7,1.0.r12 restNum=e,0.0.F0 allSwizzleSize=10,0.1.r1 geometrySwizzleSize=14,0.1.r3 blockNum2=17,1.0.r1 restNum2=1e,0.0.F0 codeSize=21,0.3.r2 vertexCodeNum=26,1.0.r0 blockNum3=29,1.0.r3 restNum3=30,0.0.F0 allCodeSize=32,0.2.r0 geometryCodeSize=36,0.1.r2 blockNum4=39,1.0.r0 restNum4=40,0.0.F0
+local 00219288 rootPath=b40 directoryNumber=b68 ownSuffix=1b,0.1.r6 nameLength=27,0.3.r0 suffixOrder=35,0.2.r0 isOwn=35,0.4.r12 isUsed=3b,0.6.r1 directoryIndex=4e,0.7.r0
+local 0021AAC8 rootPath=b148 directoryPath=b16c usedFiles=b130 fileNumber=b194 current=b11c directoryNumber=b120 isFirst=94,1.0.r5 one=14,0.13.r6 directoryMask=23,0.7.r2 isUsed=23,0.8.r0 nameLength=58,0.3.r0 usedIndex=6b,0.1.r2 isFileUsed=7d,0.6.r0
+local 0030DD30 isBody=19,0.1.r0 upSpeed=c8,1.0.s17 rotateSpeed=163,1.0.s18 upDir=b50 kickVelocity=b104c
+local 0021B730 readSize=b38 openResult=1d,0.11.r0 sizeResult=2f,0.2.r0 sizeToRead=37,0.1.r6 readResult=5e,0.4.r0 isSuccess=85,0.1.r4
+local 00219600 capacity=0,0.4.r5 newBegin=f,0.0.r7 copyNum=f,0.2.r6 oldNum=13,0.11.r0 newEnd=c,1.1.r0
+local 00219CC8 capacity=0,0.4.r7 newBegin=f,0.0.r8 copyNum=f,0.2.r9 oldNum=13,0.11.r0 newEnd=c,1.1.r0
+local 00219854 error=0,0.2.r4 entryName=1b,0.2.k-84 entryPath=1b,0.19.r0 pathLength=1b,0.5.r6 entryPathLength=1b,0.11.r6 isFile=1b,0.30.r0 isDirectory=69,0.1.r0 fileResult=3f,0.2.r0 fileResultModule=49,0.1.r0 directoryResult=7f,0.2.r0 directoryResultModule=89,0.1.r0
+local 0021B238 writtenSize=b3c createResult=0,0.22.r0 deleteError=24,0.2.r0 resultModule=64,0.2.r1 error=6e,1.0.r0
+local 0021B4A0 error=0,0.5.r8 pathSize=8,0.2.r4 tokens=8,0.10.r6 currentPath=8,0.17.r5 token=90,0.4.r4 tokenState=b28 currentLength=29,0.4.r0 isExist=3a,0.2.r0 createResult=40,0.5.r0 resultModule=4f,0.2.r0 resultModule2=71,0.1.r0
+local 0030E930 wallVelocity=b34
+local 0030ABD8 frontDir=b2c speed=12,0.13.s0 turnRate=44,0.3.s0 playerFrontDir=b1020
+local 0030B0E8 frontDir=b18 speed=10,0.22.s0 upDir=b3c playerFrontDir=b3030 isNearAreaTrans=10,0.65.r0
+local 0030AA50 frontDir=b30 frontSpeed=b,0.16.s1 playerFrontDir=b1018 isEnd=b,0.31.r0
+local 0030AE44 frontDir=b50 playerDir=b1050 speed=2e,0.12.s0 upDir=b38 playerFrontDir=b302c isNearPlayer=6f,0.4.r0
+local 0030B2F4 frontDir=b24 playerFrontDir=b1018
+local 003492E4 playerFrontDir=b18
+local 003493F4 playerFrontDir=b18
+local 00349584 playerFrontDir=b18
+local 0034969C playerFrontDir=b18
+local 003497C4 playerFrontDir=b18
+local 003499E4 playerFrontDir=b18
+local 00217BD4 playerOffset=b18 isFront=5,1.0.r0 targetZ=1d,0.18.s0 targetY=1d,0.20.s1
+local 002185D8 speed=6,0.8.s16 nextTrans=b34 toEdge=b28 newVelocity=b1048
+local 0030F8F4 oneUpPos=b1024
+local 0030FAB4 isDamaged=60,0.1.r0 distance=7b,0.19.s17 moveDistance=9a,0.2.s0
+local 0030E460 boundVelocity=b38 isStopped=10,1.0.r0
+local 0030F758 coinNum=b24 shadowLength=b28
+local 0021740C messageLabel=b100 yesLabel=bb4 noLabel=b68
+local 00219440 year=bc month=b10 day=b14 hour=b18 minute=b1c second=b20
+local 0021A78C isSuccess=1c,0.5.r0 isShrink=27,1.0.r0 width=2b,0.2.r5 originalWidth=35,0.0.r3 originalHeight=35,0.1.r12 shrinkShift=35,0.2.r1
+local 0021C90C readNum=b18 entryIndex=8,0.3.r0 readResult=10,0.6.r0
+local 00301C88 number=3a,0.0.r0
+local 00219170 number=3a,0.0.r0
+local 00301EE4 number=0,0.0.r2
+local 00374BC4 character=19,0.0.r0 isNameCharacter=10,1.0.r0 isOutOfRange=2b,0.1.r0
+local 00374AC0 character=15,0.0.r1 isNameCharacter=a,1.0.r1
+local 00218BA4 segmentSize=23,0.4.r9 restSize=23,0.6.r6
+local 0021C394 rootLength=0,0.3.r0 directoryEnd=0,0.12.r5 fileName=0,0.17.r6 fileNameLength=0,0.20.r0
+local 0021677C distance=23,0.1.s1 sectionIndex=23,0.2.r6 sectionLength=45,0.2.s0
+local 0021C9C0 archiveLength=0,0.4.r6 directoryPath=0,0.2.r4
+local 00219C1C entries=0,0.23.r0 openResult=1f,0.3.r0 isOpened=1f,0.5.r1
+local 002186E8 isFind=f,0.4.r0 isStatue=0,0.1.r0
+local 00219ADC pathInArchive=0,0.0.r4 archive=0,0.1.r0 pathParam=b18
+local 002165D0 userDataEntry=8,0.1.r2 userDataSize=d,0.2.r1
+local 0021A6B4 dateText=b20
+local 00218E60 writer=b20 length=0,0.11.r4
+local 00217AB4 toTarget=b2c
+local 00217B24 toTarget=b20
+local 0021CC48 path=b9c directoryPath=b44
+local 0021CD18 path=b60
+local 00219B4C openResult=0,0.4.r0
+local 00217F10 points=4,0.0.r1 pointIndex=4,0.1.r0 capacity=a,0.0.r2 buffer=a,0.1.r1 bufferIndex=a,0.2.r0 point=f,0.1.r0
+local 00218CA0 entryOffset=6,0.2.r2 entry=c,0.2.r2 attribute=c,0.4.r3 size=19,0.1.r3 imageOffset=25,1.2.r3 dependentImage1=32,0.0.r3 dependentImage2=35,0.1.r2
+local 00219DF0 reader=b80 encoder=b118 dateTime=b1120 height=19,0.2.r7 buffer=78,0.8.r0
+local 0021B9E8 isValid=0,0.15.r0 days=14,0.3.r0 daysInSeconds=14,0.8.r0 secondsOfDay=14,0.14.r2 totalHigh=14,0.16.r6
+local 0021BB54 days=7,0.14.r0 daysInSeconds=7,0.19.r0
+local 0021BBFC days=7,0.12.r0
+local 0021BFA8 dateTime=b28 noteParamIndex=46,0.1.r1 isNoteParamSet=46,0.2.r0 paramIndex=7b,0.0.r7
+local 002AB800 shaderObjects=f,1.0.r0 commandSize=46,0.5.r10 commandCache=46,0.11.r0
+local 002ACC90 result=0,0.3.r7 symbolIndex=0,0.4.r5 symbol=18,1.0.r4 symbolInfo=b34 commandSize=52,0.8.r9 commandCache=52,0.15.r0 writtenSize=52,0.22.r0
+local 002A2B98 header=0,0.3.r2 exe=8,0.4.r3 swizzles=17,0.7.r2
+local 0033A550 size=0,0.1.r3 constants=0,0.6.r5 constantIndex=0,0.8.r1 constantType=c,0.2.r12 geometrySize=1c,0.1.r1 geometryConstants=1c,0.5.r4 geometryConstantIndex=1c,0.7.r0 geometryConstantType=26,0.2.r3 isGeometryShader=34,0.2.F0 outSize=39,0.2.r0
+local 0033A200 isGeometry=0,0.5.r1 floatRegister=f,1.0.r0 intRegister=f,1.1.r7 constants=9,0.4.r8 constant=18,0.1.r14 constantType=18,0.3.r1 newCurrent=42,0.4.r0
+local 00339C20 index=0,0.3.r10 symbols=0,0.6.r7 symbolNames=0,0.8.r8 type=0,0.10.k-56 nameLength=0,0.13.r9 symbol=12,0.0.r5 symbolName=12,0.3.r11
+local 002AB304 entry=a,0.0.r4 entriesEnd=c,0.0.r5 table=16,1.0.r0 typeInfo=1c,0.0.r1 cleanup=1e,1.0.r1
+local 002AB25C result=0,0.0.r6 tableIndex=0,0.2.r5 table=d,1.0.r0 setupResult=16,0.0.r4 typeInfo=16,0.1.r1
+local 0021638C index=0,0.0.r7 restNum=0,0.3.r6 blockNum=a,1.0.r5 restSize=21,0.3.r8 command=b2c
+local 0022E47C area=0,0.3.r2 vramData=37,0.6.r8 copiedData=1a,0.5.r7
+local 002A1384 isSame=7,1.0.r3
+local 00216980 high=13,1.0.r6 low=14,1.0.r5 middle=b,0.3.r4 order=b,0.7.F0 result=1d,1.0.r0
+local 00335B5C outPos=0,0.1.r5 textPos=0,0.3.r4 outStart=0,0.5.r6 groupName=18,0.4.r0 tagName=24,0.3.r0 tag=b20 character=0,0.4.r0
+local 0032ED60 iconTag=b18 iconCode=10,1.0.r1
+local 00335AF4 label=0,0.4.r0 labelText=0,0.9.r6
+local 0021C530 index=2a,1.0.r0
+local 00218EB0 index=2a,1.0.r0
+local 00218F78 index=29,1.0.r0
+local 0030A70C objectName=b24
+local 003258C0 isLargeShadow=b18
+local 00217CF8 toPlayer=b30 sideOffset=9,0.18.s16 sideDistance=20,1.0.s0 rate=21,0.0.s0 prevOffset=9,0.0.s17 curOffset=34,0.1.s1 newOffset=34,0.8.s0 isStopped=45,0.3.r0

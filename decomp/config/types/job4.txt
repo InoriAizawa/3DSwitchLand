@@ -1,0 +1,1092 @@
+class 003D9428 sead::FileHandle
+class 003D9C84 sead::DirectoryHandle
+class 003DA034 sead::ArchiveFileDevice
+class 003D6A7C al::RomFileDevice
+class 003D6FE0 al::SaveDataSequenceBase
+class 003D6FEC al::SaveDataSequenceRead
+class 003D70A4 al::SaveDataSequenceWrite
+class 003D7184 al::SaveDataSequenceFormat
+class 003D9C74 sead::CriticalSection
+class S_0010904C nn::os::ScopedLock
+class S_001F8BD0 nn::os::CriticalSection
+class S_00107604 nn::os::ThreadLocalStorage
+class S_001073B8 nn::os::ThreadStart
+class S_00108088 nn::fnd::Date
+class S_001080C4 nn::fnd::TimeOfDay
+class S_001061E8 nn::fnd::DateTime
+class S_0041D03C nngx::CommandList
+class S_0041D03C_18 nngx::CommandRequest
+class S_00108484_ nn::gr::RenderState
+class S_00109F30_ nn::gr::ShadowMap
+class S_00337940_ nn::gr::AlphaTest
+class S_00223B8C nn::gr::StencilTest
+class S_00223C9C_ nn::gr::DepthTest
+class S_003378C4_ nn::gr::CullFace
+class S_00109D50 nn::gr::WBuffer
+class S_0028A498 nn::gr::FrameBufferAccess
+class S_003380AC nn::gr::Viewport
+class S_00337998_ nn::gr::Scissor
+class S_001EE594 nn::gr::RenderBuffer
+class 003D6478 al::SoundItemEntry
+class S_0024DD1C sead::MessageQueue
+class S_001EFDEC nn::os::Thread
+class 003DAC7C sead::ThreadMgr
+class 003DAC6C sead::ThreadMgrDisposer
+class 003D9438 sead::MainThread
+class 003D9A98 sead::DelegateThread
+class 003D6FCC al::GfxMemoryMgr
+class S_001DDB98_ al::GfxVramPosition
+class S_0022287C sead::TreeNode
+class 003D9898 sead::ResetEvent
+class C_003DA940 sead::HeapMgr
+same S_00104E70 sead::HeapMgr
+class 003DABBC sead::FrameHeap
+class 003D9D34 sead::GraphicsContext
+class S_001E0B60 al::SaveDataHeader
+class S_00109430 nn::fnd::ExpHeapHead
+class S_0010A608_ nn::fnd::ExpHeapInfo
+class S_0010A608 nn::fnd::ExpMemBlock
+class S_00103E6C al::CommandListSection
+class S_00210D60 nngx::ContextState
+class S_003E2E48 nngx::ProgramState
+class S_003E3188 nngx::BufferState
+class S_00106444 nngx::FrameBufferState
+class S_001071D8 nngx::DirtyFlags
+class S_002203BC nn::fs::FileStream
+class S_001EE484 nn::fs::FileBase
+class S_00245334 nn::fs::DirectoryBase
+class C_003D7E50 nn::fs::Directory
+same S_0039AFC4 C_003D7E50
+class 003D98A8 sead::FaderTaskBase
+class 003D9984 sead::NullFaderTask
+class S_0024DB60 sead::Color4u8
+class S_00107438 ExceptionBuffer
+class S_00103E4C al::CommandListCacheWork
+class 003D9944 sead::NarcArchiveRes
+class S_002DBF28 sead::ArchiveFileInfo
+class S_002DC268 sead::NarcDirectoryHandle
+same S_001D629C sead::FileHandle
+same S_001D63E0 sead::FileHandle
+same S_001D6364_ sead::FileHandle
+same S_001D6428_ sead::FileHandle
+same S_001D5D5C_ sead::FileHandle
+same S_001D6000 sead::DirectoryHandle
+same S_001D60E8_ sead::DirectoryHandle
+same S_001D6260 sead::DirectoryHandle
+same S_002229E4 sead::DirectoryHandle
+same S_001061BC sead::FileDevice
+same S_001075A0 nn::os::ScopedLock
+same S_0028B5A8 nn::os::ThreadLocalStorage
+same S_001BF804 C_003D6118
+same S_002896BC sead::MessageQueue
+same S_00106030 sead::ThreadMgr
+same S_002F08EC sead::Thread
+same S_001DDB98 al::GfxMemoryMgr
+same S_001DDBC8 al::GfxMemoryMgr
+same S_0024F1FC al::GfxMemoryMgr
+same S_0024F1E0 al::GfxVramPosition
+same S_00223B40 sead::MethodTreeMgr
+same S_00101AEC_0 sead::HeapArray
+same S_0021EBD4_ sead::TaskCreateArg
+same S_00223698 sead::TaskCreateArg
+same S_0024A5E0 sead::TaskCreateArg
+same S_002F1A70 sead::TaskMgr
+same S_0021E964 sead::TaskBase
+same S_002F1A70_1C sead::Framework
+same S_0010B2F8_ sead::ResourceMgr
+same S_00289C98_ sead::ResourceLoadArg
+same S_00289C98 sead::Decompressor
+same S_001E0B60_ al::SaveDataSequenceWrite
+same S_001DDFB0 al::SaveDataSequenceRead
+same S_0010A608__0 nn::fnd::ExpMemBlock
+same S_0028E014 nn::fnd::UnitHeap
+same S_002DB344 sead::FaderTaskBase
+same S_002DC2F8 sead::NarcDirectoryHandle
+enum Library/Nn/CommandRequestType u8 { cCommandRequestType_Dma = 0, cCommandRequestType_Draw = 1, cCommandRequestType_MemoryFill = 2, cCommandRequestType_DisplayTransfer = 3, cCommandRequestType_TextureCopy = 4 }
+enum Library/Sead/ThreadState s32 { cThreadState_Initialized = 0, cThreadState_Running = 1, cThreadState_Quitting = 2, cThreadState_Terminated = 3, cThreadState_Released = 4 }
+struct sead::FileLoadArg 28
+struct sead::DirectoryEntry 110
+struct sead::Color4f 10
+struct nn::gr::Blend 10
+struct nn::gr::LogicOp 8
+size sead::FileDevice 50
+size sead::FileHandle 38
+size sead::DirectoryHandle 34
+size nn::os::CriticalSection C
+size nngx::CommandList 3C
+size nngx::CommandRequest 1C
+size nn::gr::RenderState 84
+size sead::MessageQueue 38
+size sead::MethodTreeNode 50
+size sead::HeapArray 18
+size sead::TaskClassID 8
+size sead::TaskCreateArg 70
+size sead::TaskMgrInitializeArg 14
+size sead::TaskMgr 168
+size nngx::ProgramState 1774
+file C_003D6A7C Library/Resource/RomFileDevice
+file C_003DA034 Library/Sead/ArchiveFileDevice
+file sead::MainFileDevice Library/Sead/MainFileDevice
+file C_003D6FEC Library/Save/SaveDataSequenceRead
+file C_003D70A4 Library/Save/SaveDataSequenceWrite
+file C_003D7184 Library/Save/SaveDataSequenceFormat
+file sead::Thread Library/Sead/Thread
+file C_003DAC7C Library/Sead/ThreadMgr
+file F_001050AC Library/Nn/CommandListCallback
+file C_003D9D34 Library/Sead/GraphicsContext
+file C_003D6FCC Library/Memory/GfxMemoryMgr
+file sead::DefaultGfxMemoryMgrCtr Library/Sead/DefaultGfxMemoryMgrCtr
+file sead::TaskCtr Library/Sead/TaskCtr
+file sead::TaskCtrStereo Library/Sead/TaskCtrStereo
+file sead::CalculateTask Library/Sead/CalculateTask
+file sead::Framework Library/Sead/FrameworkBase
+file F_0010488C Library/Sead/ResourceMgr
+file F_00104E38 Library/Sead/HeapMgr
+file F_00105DF0 Library/Sead/Arena
+file F_00105EBC Library/Sead/FrameHeap
+file F_00108428 Library/Sead/ExpHeapCreate
+file sead::GraphicsCtr Library/Sead/GraphicsCtr
+file C_003D6118 Library/Resource/ArchiveFileEntry
+file C_003D6478 Library/Resource/SoundItemEntry
+file F_00103E4C Library/Nn/Applet
+file F_001053F8 Library/Resource/Resource
+file F_001061BC Library/Nn/DateTime
+file F_0010766C Library/Nn/AppletIpc
+file F_00108684 Library/Nn/NngxState
+file F_00109208 Library/Nn/Gxlow
+note sead::FileLoadArg What to load and where to; from mReadSize on it says how that went.
+note sead::FileHandle An open file; its device keeps what it needs for it in mHandleBuffer.
+note al::RomFileDevice Reads the game's own files, "rom:/...".
+note nn::os::CriticalSection A lock that the same thread may take several times; mCounter is 1 while it is free.
+note 0010756C Tells the file system's service which process this session belongs to.
+note nn::os::ThreadStart What a new thread finds at the top of its stack: the function to run and its argument.
+note 001077B8 Milliseconds since 2000, from the time that the system keeps in the memory all programs share.
+note nn::fnd::DateTime A date and time as milliseconds since the beginning of 2000.
+note nngx::CommandRequest One piece of work for the graphics chip; what mArgs holds depends on mType.
+note nngx::CommandList A list of requests, with the buffer that the draw commands of its requests lie in.
+note 00105110 -1 calls back after every request, any other number only after that one.
+note 00107B24 Returns the callback that was there before.
+note nn::gr::CTR::FrameBufferAccess Which of the color and depth buffers the state reads and writes.
+note 001EE594 Flag 1 clears the color, 2 the depth, 4 the stencil.
+note nn::gr::FrameBufferAccess Which of the color and depth buffers the state reads and writes.
+note 002DA744 Puts a message in front of all others.
+note 002F09E8 Hands every message to calc_ until the one that ends the thread comes.
+note al::GfxVramPosition Up to where the video memory was used at some moment, to give back what came after.
+note al::GfxMemoryMgr Gives the graphics library its memory: video memory is only ever used up, main memory comes from heaps.
+note sead::HeapPolicy How to make one of a task's heaps; an adjusted one shrinks to what is used plus mSpareSize once the task is prepared.
+note sead::TaskClassID Which task to make: a number, a function that makes it or a name, as mType says.
+note sead::TaskMgr Makes, prepares, runs and destroys the tasks; preparing happens on a thread of its own.
+note 002F1DC0 What the prepare thread does: prepares the first task that waits for it.
+note sead::HeapMgr The manager of all heaps: finds the heap a piece of memory is in and sets the current heap of a thread.
+note sead::Arena The memory all heaps are cut from: where it starts and how large it is.
+note sead::GraphicsContext A set of render states (depth, culling, blending, alpha and stencil test) that is applied in one go.
+note al::SaveDataHeader What each save file starts with: a CRC-32 of what follows it, the format's version and the size.
+note sead::GraphicsCtr Sets the render states of the 3DS's graphics chip by writing commands into the bound command list; only one thread at a time.
+note 001046A4 Asks the GPU service to put back the part of the VRAM that was saved for a library applet.
+note 00107B10 Whether the service answered that this program is the first to register for its interrupts, so the hardware has to be set up.
+note 0028D5FC Remembers which cameras are on and turns them off, for the time the application is not in front.
+note nn::fnd::ExpHeapHead The head of the system library's heap, which keeps its free and used blocks in two lists.
+note nn::fnd::ExpMemBlock What stands in front of each block; the signature is "FR" for a free one and "UD" for a used one.
+note al::CommandListSection A stretch of the bound command list: where it starts and how much was written since.
+note nngx::ContextState The OpenGL-like state the graphics driver keeps, so that only what has changed is written into the command list.
+note nngx::ProgramState The shader programs, and the values of the registers that belong to a program, with a mask of the bytes that are used.
+note nn::fs::FileBase An open file and the position in it; the lowest bit of mFile is set while something written has not been flushed.
+note sead::NarcArchiveRes An archive in the "NARC" format: a table of where each file lies, a table of the names by directory, and the files.
+field sead::FileHandle 10 sead::FileDevice* mDevice
+field sead::FileHandle 14 u32 mHandleBuffer[8]
+field sead::FileHandle 34 s32 mDivSize
+field sead::DirectoryHandle 10 sead::FileDevice* mDevice
+field sead::DirectoryHandle 14 u32 mHandleBuffer[8]
+field sead::FileDevice 10 sead::ListNode mListNode
+field sead::FileDevice 18 sead::FileDevice* mListData
+field sead::FileDevice 1C sead::ListImpl* mList
+field sead::FileDevice 20 sead::FixedSafeString<32> mDriveName
+field sead::FileDevice 4C bool mPermission
+field sead::FileLoadArg 0 sead::SafeString mPath
+field sead::FileLoadArg 8 u8* mBuffer
+field sead::FileLoadArg C u32 mBufferSize
+field sead::FileLoadArg 10 sead::Heap* mHeap
+field sead::FileLoadArg 14 s32 mAlignment
+field sead::FileLoadArg 18 s32 mDivSize
+field sead::FileLoadArg 1C u32 mReadSize
+field sead::FileLoadArg 20 u32 mRoundupSize
+field sead::FileLoadArg 24 bool mNeedsUnload
+field sead::DirectoryEntry 0 sead::FixedSafeString<256> mName
+field sead::DirectoryEntry 10C bool mIsDirectory
+field al::RomFileDevice 50 s32 mLastRawError
+field nn::os::ScopedLock 0 nn::os::CriticalSection* mCriticalSection
+field nn::os::CriticalSection 4 s32 mOwner
+field nn::os::CriticalSection 8 s32 mLockCount
+field nn::os::ThreadLocalStorage 0 s32 mSlot
+field nn::os::ThreadStart 0 void* mDestroyArg
+field nn::os::ThreadStart 4 void* mInvoke
+field nn::os::ThreadStart 8 void* mFunction
+field nn::os::ThreadStart C void* mArg
+field nn::os::ThreadStart 10 void* mAutoStack
+field nn::os::ThreadStart 14 bool mUsesAutoStack
+field nn::fnd::Date 0 s32 mYear
+field nn::fnd::Date 4 s32 mMonth
+field nn::fnd::Date 8 s32 mDay
+field nn::fnd::Date C bool mIsValid
+field nn::fnd::TimeOfDay 0 s32 mHour
+field nn::fnd::TimeOfDay 4 s32 mMinute
+field nn::fnd::TimeOfDay 8 s32 mSecond
+field nn::fnd::DateTime 0 s64 mMilliseconds
+field nngx::CommandRequest 0 CommandRequestType mType
+field nngx::CommandRequest 4 s32 mArgs[6]
+field nngx::CommandList 0 s32 mId
+field nngx::CommandList 4 u8* mBuffer
+field nngx::CommandList 8 s32 mBufferSize
+field nngx::CommandList C s32 mUsedBufferSize
+field nngx::CommandList 10 s32 mRunBufferSize
+field nngx::CommandList 14 s32 mSplitOffset
+field nngx::CommandList 18 nngx::CommandRequest* mRequests
+field nngx::CommandList 1C s32 mMaxRequestNum
+field nngx::CommandList 20 s32 mRequestNum
+field nngx::CommandList 28 s32 mRunRequestNum
+field nngx::CommandList 2C s32 mRunMode
+field nngx::CommandList 30 void* mCallback
+field nngx::CommandList 34 bool mIsCallbackEnabled
+field nngx::CommandList 35 bool mFlushesOnDraw
+field sead::Color4f 0 f32 r
+field sead::Color4f 4 f32 g
+field sead::Color4f 8 f32 b
+field sead::Color4f C f32 a
+field nn::gr::Blend 0 bool mIsEnabled
+field nn::gr::Blend 1 u8 mEquationRgb
+field nn::gr::Blend 2 u8 mEquationAlpha
+field nn::gr::Blend 3 u8 mSrcFactorRgb
+field nn::gr::Blend 4 u8 mSrcFactorAlpha
+field nn::gr::Blend 5 u8 mDstFactorRgb
+field nn::gr::Blend 6 u8 mDstFactorAlpha
+field nn::gr::Blend 7 u8 mConstantRed
+field nn::gr::Blend 8 u8 mConstantGreen
+field nn::gr::Blend 9 u8 mConstantBlue
+field nn::gr::Blend A u8 mConstantAlpha
+field nn::gr::Blend C nn::gr::RenderState* mRenderState
+field nn::gr::LogicOp 0 bool mIsEnabled
+field nn::gr::LogicOp 1 u8 mOperation
+field nn::gr::LogicOp 4 nn::gr::RenderState* mRenderState
+field nn::gr::ShadowMap 0 bool mIsEnabled
+field nn::gr::ShadowMap 1 bool mIsPerspective
+field nn::gr::ShadowMap 4 f32 mDepthBias
+field nn::gr::ShadowMap 8 f32 mDepthScale
+field nn::gr::ShadowMap C f32 mPenumbraScale
+field nn::gr::ShadowMap 10 f32 mPenumbraBias
+field nn::gr::ShadowMap 14 nn::gr::RenderState* mRenderState
+field nn::gr::AlphaTest 0 bool mIsEnabled
+field nn::gr::AlphaTest 1 u8 mReference
+field nn::gr::AlphaTest 2 u8 mFunction
+field nn::gr::AlphaTest 4 nn::gr::RenderState* mRenderState
+field nn::gr::StencilTest 0 bool mIsEnabled
+field nn::gr::StencilTest 1 u8 mWriteMask
+field nn::gr::StencilTest 4 u8 mFunction
+field nn::gr::StencilTest 8 s32 mReference
+field nn::gr::StencilTest C s32 mMask
+field nn::gr::StencilTest 10 u8 mFailOperation
+field nn::gr::StencilTest 11 u8 mDepthFailOperation
+field nn::gr::StencilTest 12 u8 mDepthPassOperation
+field nn::gr::StencilTest 14 nn::gr::RenderState* mRenderState
+field nn::gr::DepthTest 0 bool mIsEnabled
+field nn::gr::DepthTest 1 bool mIsWriteEnabled
+field nn::gr::DepthTest 2 u8 mFunction
+field nn::gr::DepthTest 4 nn::gr::RenderState* mRenderState
+field nn::gr::CullFace 0 bool mIsEnabled
+field nn::gr::CullFace 1 u8 mFrontFace
+field nn::gr::CullFace 2 u8 mCulledFace
+field nn::gr::CullFace 4 nn::gr::RenderState* mRenderState
+field nn::gr::WBuffer 0 f32 mWScale
+field nn::gr::WBuffer 4 bool mIsPolygonOffsetEnabled
+field nn::gr::WBuffer 8 f32 mPolygonOffsetUnits
+field nn::gr::WBuffer C f32 mDepthRangeNear
+field nn::gr::WBuffer 10 f32 mDepthRangeFar
+field nn::gr::WBuffer 14 u8 mDepthBits
+field nn::gr::WBuffer 18 nn::gr::RenderState* mRenderState
+field nn::gr::FrameBufferAccess 0 nn::gr::RenderState* mRenderState
+field nn::gr::RenderState 0 nn::gr::Blend mBlend
+field nn::gr::RenderState 10 nn::gr::LogicOp mLogicOp
+field nn::gr::RenderState 18 nn::gr::ShadowMap mShadowMap
+field nn::gr::RenderState 30 nn::gr::AlphaTest mAlphaTest
+field nn::gr::RenderState 38 nn::gr::StencilTest mStencilTest
+field nn::gr::RenderState 50 u8 mColorMask
+field nn::gr::RenderState 54 nn::gr::DepthTest mDepthTest
+field nn::gr::RenderState 5C nn::gr::CullFace mCullFace
+field nn::gr::RenderState 64 nn::gr::WBuffer mWBuffer
+field nn::gr::RenderState 80 nn::gr::FrameBufferAccess mFrameBufferAccess
+field nn::gr::Viewport 0 s32 mX
+field nn::gr::Viewport 4 s32 mY
+field nn::gr::Viewport 8 s32 mWidth
+field nn::gr::Viewport C s32 mHeight
+field nn::gr::Scissor 0 bool mIsEnabled
+field nn::gr::Scissor 4 s32 mX
+field nn::gr::Scissor 8 s32 mY
+field nn::gr::Scissor C s32 mWidth
+field nn::gr::Scissor 10 s32 mHeight
+field nn::gr::Scissor 14 s32 mScreenWidth
+field nn::gr::Scissor 18 s32 mScreenHeight
+field nn::gr::RenderBuffer 0 u32 mColorAddress
+field nn::gr::RenderBuffer 4 u8 mColorFormat
+field nn::gr::RenderBuffer 8 s32 mColorWidth
+field nn::gr::RenderBuffer C s32 mColorHeight
+field nn::gr::RenderBuffer 10 sead::Color4f mClearColor
+field nn::gr::RenderBuffer 24 u32 mDepthAddress
+field nn::gr::RenderBuffer 28 u8 mDepthFormat
+field nn::gr::RenderBuffer 2C s32 mDepthWidth
+field nn::gr::RenderBuffer 30 s32 mDepthHeight
+field nn::gr::RenderBuffer 34 f32 mClearDepth
+field nn::gr::RenderBuffer 38 u8 mClearStencil
+field sead::MessageQueue 0 s32* mBuffer
+field sead::MessageQueue 4 nn::os::BlockingQueue mMessageQueueInner
+field nn::os::Thread 0 s32 mHandle
+field nn::os::Thread 4 bool mCanFinalize
+field sead::ThreadMgr 14 sead::ListImpl mList
+field sead::ThreadMgr 20 sead::Thread* mMainThread
+field sead::ThreadMgr 24 nn::os::ThreadLocalStorage mThreadPtrTLS
+field sead::Thread 10 sead::SafeString mName
+field sead::Thread 18 sead::MessageQueue mMessageQueue
+field sead::Thread 50 s32 mStackSize
+field sead::Thread 54 sead::ListNode mListNode
+field sead::Thread 5C sead::Thread* mListData
+field sead::Thread 60 sead::ListImpl* mList
+field sead::Thread 64 sead::Heap* mCurrentHeap
+field sead::Thread 68 u8 mBlockType
+field sead::Thread 6C s32 mQuitMessage
+field sead::Thread 70 u32 mId
+field sead::Thread 74 ThreadState mState
+field sead::Thread 78 nn::os::Thread* mThreadInner
+field sead::Thread 7C void* mStackTop
+field sead::Thread 80 s32 mPriority
+field al::GfxVramPosition 0 u32 mVramAAddress
+field al::GfxVramPosition 4 u32 mVramBAddress
+field al::GfxVramPosition 8 bool mIsSaved
+field al::GfxMemoryMgr 8 sead::Heap* mCurrentHeap
+field al::GfxMemoryMgr C sead::Heap* mAllHeap
+field al::GfxMemoryMgr 10 sead::Heap* mSystemHeap
+field al::GfxMemoryMgr 14 sead::Heap* mSceneHeap
+field al::GfxMemoryMgr 18 u32 mVramAAddress
+field al::GfxMemoryMgr 1C u32 mVramBAddress
+field al::GfxMemoryMgr 20 u32 mVramAEnd
+field al::GfxMemoryMgr 24 u32 mVramBEnd
+field sead::TreeNode 0 sead::TreeNode* mParent
+field sead::TreeNode 4 sead::TreeNode* mChild
+field sead::TreeNode 8 sead::TreeNode* mNext
+field sead::TreeNode C sead::TreeNode* mPrev
+field sead::MethodTreeNode 10 sead::TreeNode mTreeNode
+field sead::MethodTreeNode 20 sead::MethodTreeNode* mTreeData
+field sead::MethodTreeNode 24 sead::SafeString mName
+field sead::MethodTreeNode 3C sead::CriticalSection* mCriticalSection
+field sead::MethodTreeNode 44 s32 mPauseFlag
+field sead::MethodTreeMgr 4 sead::CriticalSection mCriticalSection
+field sead::TaskCreateArg 50 S_002F2344* mParameter
+field sead::TaskMgr 20 sead::DelegateThread* mPrepareThread
+field sead::TaskMgr 24 sead::TaskBase* mNullFaderTask
+field sead::TaskMgr 8C s32 mMaxCreateQueueSize
+field sead::TaskBase 10 sead::TreeNode mTreeNode
+field sead::TaskBase 20 sead::TaskBase* mTreeData
+field sead::TaskBase 24 sead::SafeString mName
+field sead::TaskBase 2C S_002F2344* mParameter
+field sead::TaskBase 3C sead::TaskBase* mListData
+field sead::TaskCtrStereo 15C sead::MethodTreeNode mTopRightDrawNode
+field sead::CalculateTask 6C sead::MethodTreeNode mCalcNode
+field sead::ResetEvent 4 sead::ListImpl mSlots
+field sead::Framework 4 bool mReservesReset
+field sead::Framework 8 void* mResetParameter
+field sead::Framework C sead::ResetEvent mResetEvent
+field sead::Framework 20 sead::MethodTreeMgr* mMethodTreeMgr
+field sead::HeapMgr 14 void* mAllocFailedCallback
+field sead::Arena 0 sead::Heap* mStart
+field sead::Arena 4 u32 mSize
+field sead::GraphicsCtr 50 nn::gr::RenderState mRenderState
+field sead::GraphicsCtr D4 nn::gr::Viewport mViewport
+field sead::GraphicsCtr E4 nn::gr::Scissor mScissor
+field sead::GraphicsContext 4 bool mIsDepthTestEnabled
+field sead::GraphicsContext 5 bool mIsDepthWriteEnabled
+field sead::GraphicsContext 8 s32 mDepthFunc
+field sead::GraphicsContext C s32 mCullingMode
+field sead::GraphicsContext 10 bool mIsBlendEnabled
+field sead::GraphicsContext 14 s32 mBlendFactorSrcRgb
+field sead::GraphicsContext 18 s32 mBlendFactorSrcAlpha
+field sead::GraphicsContext 1C s32 mBlendFactorDstRgb
+field sead::GraphicsContext 20 s32 mBlendFactorDstAlpha
+field sead::GraphicsContext 24 s32 mBlendEquationRgb
+field sead::GraphicsContext 28 s32 mBlendEquationAlpha
+field sead::GraphicsContext 2C sead::Color4f mBlendConstantColor
+field sead::GraphicsContext 3C bool mIsAlphaTestEnabled
+field sead::GraphicsContext 40 s32 mAlphaTestFunc
+field sead::GraphicsContext 44 f32 mAlphaTestRef
+field sead::GraphicsContext 4C bool mIsStencilTestEnabled
+field sead::GraphicsContext 50 s32 mStencilTestFunc
+field sead::GraphicsContext 54 s32 mStencilTestRef
+field sead::GraphicsContext 58 s32 mStencilTestMask
+field sead::GraphicsContext 5C s32 mStencilOpFail
+field sead::GraphicsContext 60 s32 mStencilOpDepthFail
+field sead::GraphicsContext 64 s32 mStencilOpDepthPass
+field sead::GraphicsContext 68 nn::gr::RenderState mRenderState
+field al::FileLoadEntry 4 sead::FixedSafeString<64> mName
+field al::FileLoadEntry 50 s32 mState
+field al::FileLoadEntry 54 sead::MessageQueue mMessageQueue
+field al::ArchiveEntry 8C sead::ResourceLoadArg mLoadArg
+field al::ArchiveEntry B8 sead::Resource* mResource
+field al::SaveDataHeader 0 u32 mChecksum
+field al::SaveDataHeader 4 u32 mVersion
+field al::SaveDataHeader 8 u32 mSize
+field al::SaveDataSequenceWrite 4 al::SaveDataHeader* mBuffer
+field al::SaveDataSequenceWrite 8 u32 mSize
+field al::SaveDataSequenceRead 4 al::SaveDataHeader* mBuffer
+field al::SaveDataSequenceRead 8 u32 mSize
+field al::SaveDataSequenceRead C u32 mVersion
+field al::SaveDataSequenceRead 10 bool mIsBroken
+field al::SaveDataSequenceFormat 4 s32 mMaxFileNum
+field al::SaveDataSequenceFormat 8 s32 mMaxDirectoryNum
+field nn::fnd::ExpHeapHead 24 nn::fnd::ExpHeapInfo mInfo
+field nn::fnd::ExpHeapInfo 0 nn::fnd::ExpMemBlock* mFreeHead
+field nn::fnd::ExpHeapInfo 4 nn::fnd::ExpMemBlock* mFreeTail
+field nn::fnd::ExpHeapInfo 8 nn::fnd::ExpMemBlock* mUsedHead
+field nn::fnd::ExpHeapInfo C nn::fnd::ExpMemBlock* mUsedTail
+field nn::fnd::ExpHeapInfo 10 u16 mGroupId
+field nn::fnd::ExpHeapInfo 12 u16 mFeature
+field nn::fnd::ExpHeapInfo 14 bool mUsesMarginOfAlignment
+field nn::fnd::ExpMemBlock 0 u16 mSignature
+field nn::fnd::ExpMemBlock 2 u16 mAttribute
+field nn::fnd::ExpMemBlock 4 u32 mSize
+field nn::fnd::ExpMemBlock 8 nn::fnd::ExpMemBlock* mPrev
+field nn::fnd::ExpMemBlock C nn::fnd::ExpMemBlock* mNext
+field nn::fnd::ExpHeap 18 nn::fnd::ExpHeapHead mHead
+field nn::fnd::ExpHeap 54 s32 mAllocCount
+field al::CommandListSection 4 s32 mBufferStart
+field al::CommandListSection 8 s32 mBufferSize
+field al::CommandListSection C s32 mRequestStart
+field al::CommandListSection 10 s32 mRequestNum
+field al::CommandListSection 14 s32 mBufferTop
+field nngx::ContextState 0 s32 mDirtyFlags
+field nngx::ContextState C bool mIsUpdateForced
+field nngx::ContextState 1C s32 mCurrentProgram
+field nngx::ContextState 20 s32 mViewportX
+field nngx::ContextState 24 s32 mViewportY
+field nngx::ContextState 28 s32 mViewportWidth
+field nngx::ContextState 2C s32 mViewportHeight
+field nngx::ContextState 34 s32 mFrontFace
+field nngx::ContextState 38 s32 mCullFaceMode
+field nngx::ContextState 3C bool mIsCullFaceEnabled
+field nngx::ContextState 40 f32 mPolygonOffsetFactor
+field nngx::ContextState 44 f32 mPolygonOffsetUnits
+field nngx::ContextState 4C f32 mDepthRangeNear
+field nngx::ContextState 50 f32 mDepthRangeFar
+field nngx::ContextState 54 bool mIsPolygonOffsetFillEnabled
+field nngx::ContextState 58 s32 mActiveTexture
+field nngx::ContextState 5C s32 mTextureBindings2D[3]
+field nngx::ContextState 68 s32 mTextureBindingsCube[3]
+field nngx::ContextState 74 s32 mTextureBindingsLut[32]
+field nngx::ContextState 298 f32 mVertexAttributes[48]
+field nngx::ContextState 358 s32 mVertexAttributeRegisters[36]
+field nngx::ContextState 508 s32 mElementArrayBufferBinding
+field nngx::ContextState 50C s32 mArrayBufferBinding
+field nngx::ContextState 510 s32 mVertexStateCollectionBinding
+field nngx::ContextState 514 s32 mScissorX
+field nngx::ContextState 518 s32 mScissorY
+field nngx::ContextState 51C s32 mScissorWidth
+field nngx::ContextState 520 s32 mScissorHeight
+field nngx::ContextState 52C s32 mStencilFunc
+field nngx::ContextState 530 s32 mStencilRef
+field nngx::ContextState 534 s32 mStencilValueMask
+field nngx::ContextState 538 s32 mStencilFail
+field nngx::ContextState 53C s32 mStencilPassDepthFail
+field nngx::ContextState 540 s32 mStencilPassDepthPass
+field nngx::ContextState 544 s32 mDepthFunc
+field nngx::ContextState 548 s32 mBlendSrcRgb
+field nngx::ContextState 54C s32 mBlendSrcAlpha
+field nngx::ContextState 550 s32 mBlendDstRgb
+field nngx::ContextState 554 s32 mBlendDstAlpha
+field nngx::ContextState 558 s32 mBlendEquationRgb
+field nngx::ContextState 55C s32 mBlendEquationAlpha
+field nngx::ContextState 560 f32 mBlendColor[4]
+field nngx::ContextState 570 s32 mLogicOpMode
+field nngx::ContextState 578 bool mIsScissorTestEnabled
+field nngx::ContextState 57A bool mIsStencilTestEnabled
+field nngx::ContextState 57B bool mIsDepthTestEnabled
+field nngx::ContextState 57C bool mIsBlendEnabled
+field nngx::ContextState 57D bool mIsColorLogicOpEnabled
+field nngx::ContextState 57F bool mIsEarlyDepthTestEnabled
+field nngx::ContextState 580 s32 mEarlyDepthFunc
+field nngx::ContextState 584 bool mColorWriteMask[4]
+field nngx::ContextState 588 bool mDepthWriteMask
+field nngx::ContextState 58C s32 mStencilWriteMask
+field nngx::ContextState 590 f32 mClearColor[4]
+field nngx::ContextState 5A0 f32 mClearDepth
+field nngx::ContextState 5A4 s32 mClearEarlyDepth
+field nngx::ContextState 5A8 s32 mClearStencil
+field nngx::ContextState 5C3 bool mIsBlock32Mode
+field nngx::ContextState 670 s32 mTextureUnitRegister
+field nngx::ProgramState 100C s32 mRegisterValues[189]
+field nngx::ProgramState 1300 s32 mDefaultRegisterValues[189]
+field nngx::ProgramState 15F4 u8 mRegisterMasks[189]
+field nngx::ProgramState 16B1 u8 mDefaultRegisterMasks[189]
+field nngx::DirtyFlags 0 s32 mLightingFlags
+field nngx::DirtyFlags 4 s32 mFrameBufferFlags
+field nngx::DirtyFlags 8 s32 mVertexFlags
+field nngx::DirtyFlags C s32 mRegisterFlags
+field nn::fs::FileStream 8 nn::fs::FileBase mFile
+field nn::fs::FileBase 0 s32 mFile
+field nn::fs::FileBase 4 u32 mPositionLow
+field nn::fs::FileBase 8 s32 mPositionHigh
+field nn::fs::FileBase C u32 mSizeLow
+field nn::fs::FileBase 10 s32 mSizeHigh
+field sead::TaskMgr 34 sead::ListImpl mUnusedList0
+field sead::TaskMgr 4C sead::ListImpl mUnusedList1
+field sead::TaskMgr 58 sead::ListImpl mUnusedList2
+field sead::TaskBase 30 s32 mFlags
+field sead::FaderTaskBase 70 sead::TaskBase* mCreatedTask
+field sead::FaderTaskBase 74 sead::TaskCreateArg mCreateArg
+field sead::Color4u8 0 u8 a
+field sead::Color4u8 1 u8 b
+field sead::Color4u8 2 u8 g
+field sead::Color4u8 3 u8 r
+field ExceptionBuffer 0 bool mIsUsed
+field nn::fs::FileStream 20 s64 mSize
+field sead::ArchiveFileInfo 0 u32 mStartOffset
+field sead::ArchiveFileInfo 4 u32 mLength
+field sead::NarcDirectoryHandle 0 s32 mDirectoryId
+field sead::NarcArchiveRes 30 bool mIsValid
+field sead::NarcArchiveRes 32 u16 mCurrentDirectoryId
+field sead::NarcArchiveRes 44 u16 mFileNum
+field sead::NarcArchiveRes 5C s32 mFileDataStart
+field sead::NarcArchiveRes 60 u8 mEndian
+field sead::ArchiveFileDevice 50 sead::NarcArchiveRes* mArchive
+field al::Resource 0 sead::NarcArchiveRes* mArchive
+field al::Resource 4 sead::ArchiveFileDevice* mDevice
+field al::Resource 94 sead::Heap* mHeap
+field al::Resource 9C al::ByamlIter* mGraphicsInfoIter
+field sead::GraphicsContext 48 bool mColorWriteMask[4]
+field sead::TaskCreateArg 54 sead::FaderTaskBase* mFader
+slot sead::FileDevice 0C bool isMatchDevice_(const sead::FileHandle* handle)
+slot sead::FileDevice 14 u8* doLoad_(sead::FileLoadArg* arg)
+slot sead::FileDevice 18 sead::FileDevice* doOpen_(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag)
+slot sead::FileDevice 1C bool doClose_(sead::FileHandle* handle)
+slot sead::FileDevice 20 bool doRead_(u32* readSize, sead::FileHandle* handle, u8* buffer, u32 size)
+slot sead::FileDevice 24 bool doWrite_(u32* writtenSize, sead::FileHandle* handle, const u8* buffer, u32 size)
+slot sead::FileDevice 28 bool doSeek_(sead::FileHandle* handle, s32 offset, s32 origin)
+slot sead::FileDevice 2C bool doGetCurrentSeekPos_(u32* position, sead::FileHandle* handle)
+slot sead::FileDevice 30 bool doGetFileSize_(u32* size, const sead::SafeString& path)
+slot sead::FileDevice 34 bool doGetOpenFileSize_(u32* size, sead::FileHandle* handle)
+slot sead::FileDevice 38 bool doIsExistFile_(bool* exists, const sead::SafeString& path)
+slot sead::FileDevice 40 sead::FileDevice* doOpenDirectory_(sead::DirectoryHandle* handle, const sead::SafeString& path)
+slot sead::FileDevice 44 bool doCloseDirectory_(sead::DirectoryHandle* handle)
+slot sead::FileDevice 48 bool doReadDirectory_(u32* readNum, sead::DirectoryHandle* handle, sead::DirectoryEntry* entries, u32 num)
+slot sead::FileDevice 4C s32 doGetLastRawError_()
+slot al::SaveDataSequenceBase 00 s32 threadFunc(const char* fileName)
+slot sead::Thread 08 void destroy()
+slot sead::Thread 0C bool sendMessage(s32 message, s32 blockType)
+slot sead::Thread 14 bool start()
+slot sead::Thread 18 void quit(bool isJam)
+slot sead::Thread 1C void waitDone()
+slot sead::Thread 20 void quitAndDestroySingleThread(bool isJam)
+slot sead::Thread 24 void quitAndWaitDoneSingleThread(bool isJam)
+slot sead::Thread 28 void setPriority(s32 priority)
+slot sead::Thread 34 s32 getStackSize()
+slot sead::Thread 3C void calc_(s32 message)
+slot al::GfxMemoryMgr 04 void* alloc(s32 area, s32 aim, s32 id, u32 size)
+slot al::GfxMemoryMgr 08 void free(s32 area, s32 aim, s32 id, void* memory)
+slot sead::MethodTreeMgr 0C void attachMethod(s32 methodType, sead::MethodTreeNode* node)
+slot sead::CalculateTask 54 void calc()
+slot sead::Framework 0C void run(sead::Heap* heap, const sead::TaskCreateArg* rootTaskCreateArg)
+slot sead::Framework 10 void createSystemTasks(sead::TaskBase* rootTask, S_001CEFB4* arg)
+slot sead::GraphicsCtr 14 void setScissorImpl_(f32 x, f32 y, f32 width, f32 height)
+slot sead::GraphicsCtr 18 void setDepthTestEnableImpl_(bool isEnabled)
+slot sead::GraphicsCtr 1C void setDepthWriteEnableImpl_(bool isEnabled)
+slot sead::GraphicsCtr 20 void setDepthFuncImpl_(s32 func)
+slot sead::GraphicsCtr 28 void setCullingModeImpl_(s32 mode)
+slot sead::GraphicsCtr 2C void setBlendEnableImpl_(bool isEnabled)
+slot sead::GraphicsCtr 30 void setBlendFactorImpl_(s32 srcRgb, s32 dstRgb, s32 srcAlpha, s32 dstAlpha)
+slot sead::GraphicsCtr 34 void setBlendEquationImpl_(s32 rgb, s32 alpha)
+slot sead::GraphicsCtr 38 void setBlendConstantColorImpl_(const sead::Color4f& color)
+slot sead::GraphicsCtr 4C void setAlphaTestEnableImpl_(bool isEnabled)
+slot sead::GraphicsCtr 54 void setStencilTestEnableImpl_(bool isEnabled)
+slot sead::GraphicsCtr 58 void setStencilTestFuncImpl_(s32 func, s32 ref, s32 mask)
+slot sead::GraphicsCtr 5C void setStencilTestOpImpl_(s32 fail, s32 depthFail, s32 depthPass)
+slot al::FileLoadEntry 00 void load()
+slot sead::NarcArchiveRes 18 void* getFileImpl_(const sead::SafeString& path, sead::ArchiveFileInfo* info)
+slot sead::NarcArchiveRes 1C void* getFileFastImpl_(s32 entryId, sead::ArchiveFileInfo* info)
+slot sead::NarcArchiveRes 20 s32 convertPathToEntryIdImpl_(const sead::SafeString& path)
+slot sead::NarcArchiveRes 28 bool openDirectoryImpl_(sead::NarcDirectoryHandle* handle, const sead::SafeString& path)
+slot sead::NarcArchiveRes 2C bool closeDirectoryImpl_(sead::NarcDirectoryHandle* handle)
+slot sead::NarcArchiveRes 30 u32 readDirectoryImpl_(sead::NarcDirectoryHandle* handle, sead::DirectoryEntry* entries, u32 num)
+slot sead::NarcArchiveRes 34 bool prepareArchive_(const void* data)
+func 00243860 sead::FileDevice* sead::FileDevice::tryOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag, s32 divSize)
+func 00243800 bool sead::FileDevice::tryClose(sead::FileHandle* handle)
+func 002436F0 bool sead::FileDevice::tryRead(u32* readSize, sead::FileHandle* handle, u8* buffer, u32 size)
+func 002D99F0 bool sead::FileDevice::tryWrite(u32* writtenSize, sead::FileHandle* handle, const u8* buffer, u32 size)
+func 002D97DC bool sead::FileDevice::tryGetFileSize(u32* size, const sead::SafeString& path)
+func 0028B584 bool sead::FileDevice::tryIsExistFile(bool* exists, const sead::SafeString& path)
+func 00222AEC sead::FileDevice* sead::FileDevice::tryOpenDirectory(sead::DirectoryHandle* handle, const sead::SafeString& path)
+func 002229EC bool sead::FileDevice::tryCloseDirectory(sead::DirectoryHandle* handle)
+func 00222A4C bool sead::FileDevice::tryReadDirectory(u32* readNum, sead::DirectoryHandle* handle, sead::DirectoryEntry* entries, u32 num)
+func 0024FC28 s32 sead::FileDevice::getLastRawError()
+func 00104BEC sead::MainFileDevice::MainFileDevice(sead::Heap* heap)
+func 00103B64 al::RomFileDevice::RomFileDevice(const sead::SafeString& driveName)
+func 00245454 s32 openFileStream(S_002203BC* stream, const sead::SafeString& drive, const sead::SafeString& path, s32 openMode)
+func 0039B064 s32 tryOpenFileStream(S_002203BC* stream, const sead::SafeString& drive, const sead::SafeString& path, s32 openMode)
+func 0039AFC4 s32 tryOpenDirectory(S_0039AFC4* directory, const sead::SafeString& drive, const sead::SafeString& path)
+func 0028CDAC void sead::CriticalSection::lock()
+func 0028CD1C void sead::CriticalSection::unlock()
+func 0010904C nn::os::ScopedLock::ScopedLock(nn::os::CriticalSection* criticalSection)
+func 001075A0 nn::os::ScopedLock::~ScopedLock()
+func 00103F14 s32 nn::fs::getRomRequiredMemorySize(s32 maxFile, s32 maxDirectory, bool usesCache)
+func 001040D4 s32 nn::fs::mountRom(s32 maxFile, s32 maxDirectory, void* buffer, u32 bufferSize, bool usesCache)
+func 00105494 void nn::fs::setSession(s32 session)
+func 0010756C s32 nn::fs::ipcInitialize(s32* session)
+func 00104154 void abortWith(s32 code)
+func 00107488 void abortProgram(s32 code)
+func 00104158 s32 nn::ndm::overrideDefaultDaemons(u32 daemonMask)
+func 00104194 s32 nn::srv::receiveNotification(u32* notificationId)
+func 00105798 s32 nn::srv::ipcGetServiceHandle(s32* service, const char* name, s32 nameLength, u32 flags)
+func 001041D4 void constructWord(s32* word)
+func 0010568C void constructWord70(s32* object)
+func 00105680 void constructFlag14(u8* object)
+func 00105698 void constructNothing()
+func 0028EAB4 S_0010C378* constructArray(S_0010C378* array, void* constructor, s32 elementSize, s32 num)
+func 00104200 s32 nn::applet::handleMessage()
+func 00104620 void nn::applet::notifyToWait()
+func 001046C8 void nn::applet::setMessageCallback(void* callback, void* arg)
+func 001046EC s32 nn::applet::ipcSleepSystem(u32 timeLow, u32 timeHigh)
+func 00104774 s32 nn::applet::ipcInquireNotification(s32 appletId, u8* notification)
+func 001059BC s32 nn::applet::ipcNotifyToWait(s32 appletId)
+func 00107D58 s32 nn::applet::ipcAppletUtility(s32 command, const void* input, u32 inputSize, void* output, u32 outputSize, s32* result)
+func 00107DD4 s32 nn::applet::ipcSendParameter(s32 senderId, s32 receiverId, s32 command, const void* parameter, u32 parameterSize, s32 handle)
+func 00107E2C s32 nn::applet::ipcCancelParameter(bool checksSender, s32 senderId, bool checksReceiver, s32 receiverId, bool* isCanceled)
+func 00107E8C s32 nn::applet::ipcGlanceParameter(s32* senderId, s32 appletId, s32* command, void* parameter, u32 parameterSize, u32* readSize, s32* handle)
+func 00107F6C s32 nn::applet::ipcReceiveParameter(s32* senderId, s32 appletId, s32* command, void* parameter, u32 parameterSize, u32* readSize, s32* handle)
+func 00107F28 s32 nn::applet::ipcReplySleepQuery(s32 appletId, s32 reply)
+func 00109ABC s32 nn::applet::ipcReplySleepNotificationComplete(s32 appletId)
+func 00107D08 void nn::applet::replySleepNotificationComplete()
+func 00105A30 s32 nn::applet::glanceParameter(s32* senderId, s32* command, void* parameter, u32 parameterSize, u32* readSize, s32* handle)
+func 0010588C void nn::applet::handleSleepAccepted()
+func 0010569C s32 nn::cfg::ipcGetConfigInfoBlk2(void* data, u32 size, u32 blockId)
+func 0010769C void nn::dsp::wakeUp()
+func 00107604 nn::os::ThreadLocalStorage::ThreadLocalStorage()
+func 001EFAF8 nn::os::ThreadLocalStorage::~ThreadLocalStorage()
+func 0028CF44 void* nn::os::ThreadLocalStorage::getValue()
+func 0028B5A8 void nn::os::ThreadLocalStorage::setValue(void* value)
+func 0010766C s32 nn::os::convertSvcToLibraryPriority(s32 priority)
+func 0021F148 s32 nn::os::convertLibraryToSvcPriority(s32 priority)
+func 001051F0 void initializeMainThread()
+func 00105204 void initializeFpu()
+func 00105210 s32 nn::os::freeAutoStack(void* stack)
+func 0010523C void callTerminateHandler()
+func 00105238 void terminateProgram(s32 a0)
+func 001073B8 s32 nn::os::runThread(nn::os::ThreadStart* start)
+func 0010741C u8* allocateExceptionBuffer()
+func 00107438 void* takeExceptionBuffer(S_00107438* buffer, u32 size)
+func 00107464 void returnExceptionBuffer(u8* buffer, void* exception)
+func 00107778 void fillWords(s32* begin, s32* end, s32 value)
+func 001077B8 s64 nn::os::getSystemTimeInMilliseconds()
+func 00108088 nn::fnd::Date::Date(const s32* year, const s32* month, const s32* day)
+func 001080C4 nn::fnd::TimeOfDay::TimeOfDay(const s32* hour, const s32* minute, const s32* second)
+func 0028A6AC bool nn::fnd::isValidDate(const s32* year, const s32* month, const s32* day)
+func 001062AC s32 nn::fnd::DateTime::getYear()
+func 00106308 s32 nn::fnd::DateTime::getMonth()
+func 001061E8 s32 nn::fnd::DateTime::getDay()
+func 00106244 s32 nn::fnd::DateTime::getHour()
+func 00106364 s32 nn::fnd::DateTime::getMinute()
+func 001063D4 s32 nn::fnd::DateTime::getSecond()
+func 0028B374 void nn::fnd::convertDaysToDate(s32* year, s32* month, s32* day, s32 days)
+func 00105110 void nngxEnableCmdlistCallback(s32 id)
+func 00105150 void nngxSetCmdlistCallback(void* callback)
+func 00105168 void nngxSetCmdlistParameteri(s32 name, s32 value)
+func 0028ECF8 void nngxGetCmdlistParameteri(s32 name, s32* value)
+func 00223C1C void nngxWaitVSync(s32 display)
+func 00390ED8 void nngxAddMemoryFillCommand(u32 startAddress0, s32 size0, u32 data0, s32 width0, u32 startAddress1, s32 size1, u32 data1, s32 width1)
+func 0028F9D4 s32 nngxInitialize(void* allocator, void* deallocator)
+func 0028F85C void nngxGenCmdlists(s32 num, s32* lists)
+func 0028F6E8 void nngxBindCmdlist(s32 list)
+func 0028F610 void nngxCmdlistStorage(s32 bufferSize, s32 requestNum)
+func 0028C888 void nngxSplitDrawCmdlist()
+func 0028C638 void nngx::runNextRequest()
+func 0028AEEC void nngx::onRequestDone()
+func 001072E8 void nngx::onMemoryFill0Done()
+func 001072EC void nngx::onMemoryFill1Done()
+func 001072E4 void nngx::onDisplayTransferDone()
+func 00107218 void nngx::onDrawDone()
+func 0028AEE8 void nngx::onDmaDone(s32 a0)
+func 00106444 s32 nngx::initializeFrameBufferState(S_00106444* state)
+func 00107168 s32 nngx::initializeBufferState(void* state)
+func 001064E4 s32 nngx::initializeProgramState(void* state)
+func 00106B74 s32 nngx::initializeContextState(void* state)
+func 00106FB4 s32 nngx::initializeTextureState(void* state)
+func 001071D8 s32 nngx::initializeDirtyFlags(s32* dirtyFlags)
+func 00108690 void nngx::writeDefaultRegisters(s32* dirtyFlags)
+func 00108F74 void nngx::resetLightingState(S_001071D8* state)
+func 001057F4 s32 nn::gxlow::acquireRight()
+func 0028EB4C s32 nn::gxlow::releaseRight()
+func 00109A1C s32 nn::gxlow::ipcAcquireRight(s32* session, s32 process, u32 flags)
+func 00107C20 s32 nn::gxlow::ipcReleaseRight(s32* session)
+func 001099B0 s32 nn::gxlow::ipcWriteHwRegs(u32 address, const void* data, u32 size)
+func 00109A60 s32 nn::gxlow::ipcWriteHwRegsWithMask(s32* session, u32 address, const void* data, const void* mask, u32 size)
+func 00107ADC void nn::gxlow::writeHwRegsWithMask(u32 address, const void* data, const void* mask, u32 size)
+func 001095C8 void nn::gxlow::readHwRegs(u32 address, void* data, u32 size)
+func 001095F4 s32 nn::gxlow::initializeInterruptReceiver(void* receiver)
+func 00107A24 s32 nn::gxlow::initialize()
+func 00107ACC void nn::gxlow::waitInterrupt()
+func 00107AD0 void nn::gxlow::waitAnyInterrupt()
+func 00107B24 void* nn::gxlow::setInterruptCallback(void* callback, u32 interrupt)
+func 0028D3B4 nn::gr::RenderState::RenderState()
+func 00108484 u32* nn::gr::RenderState::makeCommand(u32* command, bool addsFlush)
+func 0028A5E4 u32* nn::gr::Blend::makeCommand(u32* command, bool updatesAccess)
+func 00109F30 u32* nn::gr::ShadowMap::makeCommand(u32* command, bool updatesAccess, bool addsDummy)
+func 00337940 u32* nn::gr::AlphaTest::makeCommand(u32* command, bool updatesAccess)
+func 00223B8C u32* nn::gr::StencilTest::makeCommand(u32* command, bool updatesAccess)
+func 00223C9C u32* nn::gr::DepthTest::makeCommand(u32* command, bool updatesAccess)
+func 003378C4 u32* nn::gr::CullFace::makeCommand(u32* command, bool updatesAccess)
+func 00109D50 u32* nn::gr::WBuffer::makeCommand(u32* command, bool updatesAccess)
+func 0028A498 u32* nn::gr::FrameBufferAccess::makeCommand(u32* command, bool addsFlush)
+func 003380AC u32* nn::gr::Viewport::makeCommand(u32* command)
+func 00337998 u32* nn::gr::Scissor::makeCommand(u32* command)
+func 001EE594 void nn::gr::RenderBuffer::clear(u32 flags, bool splitsCommandList)
+func 0028B608 sead::MessageQueue::MessageQueue()
+func 002DA798 sead::MessageQueue::~MessageQueue()
+func 0028B5CC void sead::MessageQueue::allocate(s32 num, sead::Heap* heap)
+func 002DA76C void sead::MessageQueue::free()
+func 0024DD1C bool sead::MessageQueue::push(s32 message, s32 blockType)
+func 002DA744 bool sead::MessageQueue::jam(s32 message, s32 blockType)
+func 002896BC s32 sead::MessageQueue::pop(s32 blockType)
+func 00392404 bool nn::os::BlockingQueue::tryEnqueue(s32 data)
+func 003925E4 void nn::os::BlockingQueue::enqueue(s32 data)
+func 0039254C bool nn::os::BlockingQueue::tryJam(s32 data)
+func 00392480 void nn::os::BlockingQueue::jam(s32 data)
+func 0022A754 void nn::os::BlockingQueue::finalize()
+func 003926A8 nn::os::BlockingQueue::~BlockingQueue()
+func 00106034 void sead::ThreadMgr::initMainThread_(sead::Heap* heap)
+func 0010AE8C bool sead::ThreadMgr::isMainThread()
+func 001082E0 sead::Thread::Thread(const sead::SafeString& name, sead::Heap* heap, s32 priority, s32 blockType, s32 quitMessage, s32 stackSize, s32 messageQueueSize)
+func 002F09E8 void sead::Thread::run_()
+func 00103CDC al::GfxMemoryMgr::GfxMemoryMgr(u32 heapSize)
+func 001DDB50 static void al::GfxMemoryMgr::useSceneHeap()
+func 001DDB74 static void al::GfxMemoryMgr::useSystemHeap()
+func 001DDB98 bool al::GfxMemoryMgr::trySaveVramPosition(al::GfxVramPosition* position)
+func 0024F1E0 void al::GfxMemoryMgr::saveVramPosition(al::GfxVramPosition* position)
+func 001DDBC8 void al::GfxMemoryMgr::clearCurrentHeap()
+func 0024F1FC void al::GfxMemoryMgr::useAllHeap()
+func 0024F2E0 void al::GfxMemoryMgr::createSceneHeap()
+func 00248D38 s32 getGfxMemoryAlignment(s32 aim)
+func 00104DD0 sead::DefaultGfxMemoryMgrCtr::DefaultGfxMemoryMgrCtr(sead::Heap* heap)
+func 0028CBF8 sead::TreeNode::TreeNode()
+func 00222970 void sead::TreeNode::detachSubTree()
+func 002F2ACC void sead::TreeNode::pushFrontChild(sead::TreeNode* node)
+func 002F2A6C sead::TreeNode* sead::TreeNode::pushBackChild(sead::TreeNode* node)
+func 0028B810 sead::MethodTreeNode::MethodTreeNode(sead::CriticalSection* criticalSection)
+func 00222C3C void sead::MethodTreeNode::pushFrontChild(sead::MethodTreeNode* child)
+func 0022292C static void sead::MethodTreeNode::attachCriticalSectionRec_(sead::MethodTreeNode* node, sead::CriticalSection* criticalSection)
+func 002235E0 sead::TaskCreateArg::TaskCreateArg()
+func 002F1EF4 sead::TaskMgr::TaskMgr(const sead::TaskMgrInitializeArg& arg)
+func 002F1BD8 void sead::TaskMgr::createSystemObjects_()
+func 002F1DC0 void sead::TaskMgr::prepare_()
+func 0021EBD4 sead::TaskBase* sead::TaskMgr::doCreateTask_(const sead::TaskCreateArg& arg, sead::HeapArray* heapArray)
+func 00223880 void sead::TaskMgr::destroyTaskSync(sead::TaskBase* task)
+func 00223698 bool sead::TaskMgr::requestCreateTask(const sead::TaskCreateArg& arg, S_00223698_* a2)
+func 00223B40 sead::MethodTreeMgr* sead::TaskBase::getMethodTreeMgr_()
+func 00223A88 void sead::TaskBase::attachMethod_(s32 methodType, sead::MethodTreeNode* node)
+func 0028B894 sead::TaskBase::TaskBase(const sead::TaskConstructArg& arg, const char* name)
+func 00105B44 sead::TaskCtr::TaskCtr(const sead::TaskConstructArg& arg, const char* name)
+func 00104F48 sead::TaskCtrStereo::TaskCtrStereo(const sead::TaskConstructArg& arg, const char* name)
+func 002DABC8 sead::CalculateTask::CalculateTask(const sead::TaskConstructArg& arg, const char* name)
+func 00104E70 void* sead::HeapMgr::setAllocFailedCallback(void* callback)
+func 002932E4 sead::Heap* sead::HeapMgr::setCurrentHeap(sead::Heap* heap)
+func 0028E8F0 sead::Heap* sead::HeapMgr::findContainHeap(const void* memory)
+func 00104E38 static void sead::Arena::initialize(sead::Arena* arena)
+func 0028CF6C static void sead::Arena::initializeImpl_()
+func 00105DF0 void sead::Arena::initializeArena(u32 size)
+func 00105EBC static sead::Heap* sead::FrameHeap::create(u32 size, const sead::SafeString& name, sead::Heap* parent, s32 direction, bool isLockEnabled)
+func 00108428 static sead::ExpHeap* sead::ExpHeap::create(void* start, u32 size, const sead::SafeString& name, bool isLockEnabled)
+func 001049C0 static sead::Random* sead::GlobalRandom::createInstance(sead::Heap* heap)
+func 00105D0C sead::GraphicsContext::GraphicsContext()
+func 0028CD70 void sead::GraphicsContext::apply()
+func 00289C98 sead::Resource* sead::ResourceMgr::tryLoad(const sead::ResourceLoadArg& arg, const sead::SafeString& factoryName, sead::Decompressor* decompressor)
+func 00105420 al::Resource::Resource(const sead::SafeString& path)
+func 001053F8 void al::Resource::setGraphicsInfo(const al::ByamlIter& iter)
+func 001061BC bool al::FileLoader::isExistFile(const sead::SafeString& path, sead::FileDevice* device)
+func 00105274 bool al::isValidByaml(const u8* data)
+func 00289C18 void al::FileLoadEntry::waitLoadDone()
+func 002F348C u32 al::SaveDataHeader::calcChecksum()
+func 001E0B60 void al::SaveDataSequenceWrite::init(al::SaveDataHeader* buffer, u32 size, u32 version)
+func 001DDFB0 void al::SaveDataSequenceRead::init(al::SaveDataHeader* buffer, u32 size, u32 version)
+func 001DDDF0 s32 al::SaveDataSequenceRead::readFile_(const char* fileName, u32* readSize)
+func 001E0B9C s32 al::SaveDataSequenceWrite::writeFile_(const char* fileName)
+func 001D196C s32 al::checkSaveDataFormat()
+func 001D198C s32 al::mountSaveData()
+func 001D199C s32 al::commitSaveData()
+func 001D19AC s32 al::unmountSaveData()
+func 001EC77C s32 nn::fs::MountSaveData(const char* archiveName)
+func 001EC7F4 s32 nn::fs::CommitSaveData(const char* archiveName)
+func 001EC914 s32 nn::fs::FormatSaveData(s32 maxFileNum, s32 maxDirectoryNum, bool isDuplicateAll)
+func 001ECAA8 s32 nn::fs::getSaveDataFormatInfo(s32* maxFileNum, s32* maxDirectoryNum, bool* isDuplicateAll)
+func 001EE044 s32 nn::fs::ipcFormatSaveData(s32 session, s32 archiveId, s32 pathType, const void* path, u32 pathSize, u32 blockNum, s32 maxDirectoryNum, s32 maxFileNum, s32 directoryBucketNum, s32 fileBucketNum, bool isDuplicateAll)
+func 0023E564 s32 nn::fs::calcHashBucketNum(s32 entryNum)
+func 0028A754 void nn::os::Thread::join()
+func 002F08EC static s32 sead::Thread::threadFunc_(sead::Thread* thread, s32 a1, s32 a2, s32 a3)
+func 00105E8C sead::GraphicsCtr* sead::GraphicsCtr::constructBase_()
+func 0010460C void nn::applet::setInactive()
+func 001047F8 void nn::applet::setActive()
+func 00104670 void nn::applet::lockTransition(s32 transition, bool isExclusive)
+func 0028D664 void nn::applet::unlockTransition(s32 transition)
+func 0028EB74 void nn::applet::sleepIfShellClosed()
+func 0028D894 s32 nn::applet::callAppletUtility(s32 utility, const void* input, u32 inputSize, void* output, u32 outputSize, s32* result)
+func 0028D6D8 void nn::applet::assignGraphicsRight(bool isAcquired)
+func 0028D748 s32 nn::applet::waitForParameter(s32* senderId, s32* command, void* parameter, u32 parameterSize, u32* readSize, s32* handle, s32 timeoutLow, s32 timeoutHigh)
+func 0028D968 s32 nn::applet::sendParameter(s32 receiverId, s32 command, const void* parameter, u32 parameterSize, s32 handle, s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 001046DC void nn::applet::cancelLibraryAppletImpl()
+func 001046A4 s32 nn::applet::restoreVramSystemArea()
+func 00232AB8 s32 nn::gxlow::saveVramSystemArea()
+func 002961C8 s32 nn::gxlow::ipcSaveVramSystemArea(s32* session)
+func 0028BA2C bool nn::gxlow::isInitialized()
+func 0028A7B0 s32 nn::gxlow::unlock()
+func 0028A810 void nn::gxlow::lock()
+func 0010AE28 s32 nn::gxlow::ipcRegisterInterruptRelayQueue(s32* session, s32 event, u32 flags, s32* sharedMemory, s32* threadIndex)
+func 00107B10 bool nn::gxlow::isFirstInitialized()
+func 00108008 s32 nn::cam::ipcGetSleepCamera(u8* cameras)
+func 00108048 s32 nn::cam::ipcGetActivatedCamera(u8* cameras)
+func 0028B930 s32 nn::cam::ipcActivate(u8 cameras)
+func 0028B96C s32 nn::cam::ipcSetSleepCamera(u8 cameras)
+func 0028D5FC void nn::cam::suspend()
+func 00105AF8 void nn::cam::setApplicationActive(bool isActive)
+func 00105670 void nn::fs::setFileServer(s32* session)
+func 001072F0 sead::StrTreeMapNode* sead::StrTreeMap::findNode_(sead::StrTreeMapNode* node, const sead::SafeString& key)
+func 00109208 s32 vsnprintf(char* buffer, u32 size, const char* format, va_list args)
+func 00289E90 void putCharToBuffer(s32 character, S_00289E90* output)
+func 0010A608 static void* nn::fnd::ExpHeapInfo::allocUsedBlockFromFreeBlock(nn::fnd::ExpHeapInfo* info, nn::fnd::ExpMemBlock* freeBlock, void* memory, u32 size, s32 direction)
+func 00109430 void* nn::fnd::ExpHeapHead::alloc(u32 size, s32 alignment)
+func 00109584 u16 nn::fnd::ExpHeapHead::setGroupId(s32 groupId)
+func 00109594 s32 nn::fnd::ExpHeapHead::setAllocMode(s32 mode)
+func 001095B8 bool nn::fnd::ExpHeapHead::useMarginOfAlignment(bool isUsed)
+func 00289EF4 void* nn::fnd::ExpHeap::alloc(u32 size, s32 alignment, s32 groupId, s32 mode, bool usesMarginOfAlignment)
+func 00103E6C al::CommandListSection::CommandListSection()
+func 001E5A20 void al::CommandListSection::begin(s32 a1)
+func 00248CE4 void al::CommandListSection::end()
+func 0038EA58 void glEnable(s32 capability)
+func 0028A2FC void nngx::fillRegisters(s32 address, u32 num, u32 value)
+func 0028A144 void nngx::writeDataToRegister(s32 address, u32 num, const void* data)
+func 0028AFA8 void* nngx::createVertexStateCollection()
+func 0028EAF4 void nn::applet::sendSleepQueryReply(s32 reply)
+func 0028DBC8 void nn::applet::setDspActive(bool isActive)
+func 0028DE98 s32 nn::fs::registerArchive(const char* name, void* archive)
+func 0023E674 s32 nn::fs::openSaveDataArchive(void** archive, s32 archiveId)
+func 001EDEF0 s32 nn::fs::ipcGetFormatInfo(s32* session, u32* totalSize, s32* maxDirectoryNum, s32* maxFileNum, bool* isDuplicateAll, s32 archiveId, s32 pathType, const void* path, u32 pathSize)
+func 001EDFE0 s32 nn::fs::ipcControlArchive(s32* session, s32 a1, s32 archiveLow, s32 archiveHigh, s32 action, const void* input, u32 inputSize, void* output, u32 outputSize)
+func 0028E124 s32 nn::fs::ipcOpenFileDirectly(s32* session, s32* file, s32 transaction, s32 archiveId, s32 archivePathType, const void* archivePath, u32 archivePathSize, s32 filePathType, const void* filePath, u32 filePathSize, s32 openFlags, s32 attributes)
+func 00287C5C s32 nn::fs::FileBase::tryGetSize(s64* size)
+func 002876EC s32 nn::fs::FileBase::tryRead(s32* readSize, void* buffer, u32 size)
+func 00283E70 s32 nn::fs::FileBase::tryWrite(s32* writtenSize, const void* buffer, u32 size, bool doesFlush)
+func 00287CB0 s32 nn::fs::FileBase::tryOpen(const char16* path, s32 openMode)
+func 00245334 s32 nn::fs::DirectoryBase::tryOpen(const char16* path)
+func 00245424 nn::fs::FileStream* nn::fs::FileStream::destroy()
+func 0028E014 void* nn::fnd::UnitHeap::alloc()
+func 0028BC38 static void nn::os::Thread::yield()
+func 0024DB60 void sead::Color4u8::setf(f32 r_, f32 g_, f32 b_, f32 a_)
+func 0029223C void nn::os::clearTlsSlots()
+func 002921E4 void initializeExceptionGlobals()
+func 002DB344 bool sead::FaderTaskBase::requestCreateTask(const sead::TaskCreateArg& arg)
+func 00103E4C al::CommandListCacheWork::CommandListCacheWork()
+func 00223004 s32 sead::NarcArchiveRes::findEntry_(const sead::SafeString& path)
+func 001080E0 sead::ArchiveFileDevice::ArchiveFileDevice(sead::NarcArchiveRes* archive)
+func 00107404 s32 nn::svc::GetThreadPriority(s32* priority, nn::Handle thread)
+func 00105830 s32 nn::gxlow::restoreVramSystemArea()
+func 00107C48 s32 nn::gxlow::ipcRestoreVramSystemArea(s32* session)
+func 001059F4 s32 nn::applet::ipcCancelLibraryApplet(bool isApplicationEnd)
+func 001047BC s32 nn::applet::ipcPrepareToCloseApplication(bool cancelsPreload)
+func 00104724 s32 nn::applet::ipcCloseApplication(void* parameter, u32 parameterSize, s32 handle)
+func 00109880 void nn::gxlow::InterruptReceiver::waitInterrupt()
+var 003E2390 s32 sFsSession
+var 003E26B4 s32 sSrvSession
+var 003E2668 s32 sAptSession
+var 003E24B0 s32 sAptMutex
+var 003E267C void* sDspComponent
+var 003E25C0 u16 sTlsSlotUsedBits
+var 0041D03C nngx::CommandList* sBoundCommandList
+var 0041D040 nngx::CommandList* sRunningCommandList
+var 0041CFB1 bool sIsCommandListBusy
+var 003E2E30 u32* sCommandPointer
+var 003E2E34 u32* sCommandBufferEnd
+var 0041D0F4 s32 sUpperVBlankCount
+var 0041D0F8 s32 sLowerVBlankCount
+var 003E2654 void* sNngxAllocator
+var 003E2658 void* sNngxDeallocator
+var 003E240B bool sIsCancelForApplicationEnd
+var 003E2407 bool sIsVramSystemAreaSaved
+var 003E2694 bool sIsGxlowInitialized
+var 003E266C bool sIsCameraInitialized
+var 003E266D u8 sSuspendedCameras
+var 003E3190 s32 sCameraSession
+var 003E3154 nngx::ContextState* sContextState
+var 003E2E48 nngx::ProgramState* sProgramState
+var 003E3188 nngx::BufferState* sBufferState
+var 003E2E3C nngx::FrameBufferState* sFrameBufferState
+var 003E317C nngx::DirtyFlags* sDirtyFlags
+var 003E23FD bool sIsDspSleepingForApplet
+var 003E24E8 s32 sNoWaitLow
+var 003E24EC s32 sNoWaitHigh
+var 003E24F0 s32 sRetryIntervalLow
+var 003E24F4 s32 sRetryIntervalHigh
+var 003E24F8 bool sIsSleepEnabled
+var 003E24F9 u8 sPendingHomeButtonState
+var 003E24FB u8 sSleepReplyState
+var 003E25B8 nn::os::Thread sMainThread
+var 003E2697 bool sIsGxlowSrvInitialized
+var 003E2698 const char* sGxlowServiceName
+var 003E26A4 s32 sGxlowHandle
+var 003EF00C s32 sFsUserSession
+local 00103B64 length=47,0.9.r0
+local 001D5D5C result=0,0.6.r0 fileSize=b18 sizeHigh=b,0.3.F0
+local 001D5DB4 vtable=0,0.9.r0 openResult=0,0.24.r0 sizeResult=1e,0.2.r0 sizeHigh=23,0.3.F0 isSuccess=2f,0.3.r4
+local 001D5EA4 directoryResult=0,0.13.r0 vtable=1c,1.7.r2 fileResult=1c,1.21.r0
+local 001D6000 pathString=0,0.26.r4 result=0,0.41.r0
+local 001D60E8 nativeEntry=b268 readEntryNum=b38 result=b,0.4.r0 nativeName=19,0.9.r0 source=3e,0.1.r0 destination=3e,0.2.r1 pairNum=44,0.0.r2
+local 001D629C vtable=b,0.10.r0 result=b,0.26.r0
+local 001D6364 readBytes=b18 openFlag=0,0.7.r1 result=b,0.4.r0
+local 001D6428 written=b1c result=b,0.6.r0 writtenBytes=14,0.0.r1
+local 00245454 pathString=0,0.18.r9 fullPath=0,0.33.r1 result=0,0.40.r0
+local 0039AFC4 pathString=0,0.17.r7
+local 0039B064 pathString=0,0.18.r8 fullPath=0,0.32.r1
+local 001DDB98 isSaved=2,1.0.r0
+local 001DDBD4 alignment=0,0.5.r2 address=0,0.7.r0 alignedAddress=25,0.7.r0
+local 001DDD30 result=0,0.3.r0 readResult=9,0.5.r0 checksum=1e,0.1.r0 readSize=b28
+local 001DDDF0 isOpenFailed=25,1.0.r0 rawError=29,0.2.r5
+local 001D196C maxFileNum=b10 maxDirectoryNum=bc isDuplicateAll=b8
+local 001E0AE4 result=0,0.2.r0 writeResult=9,0.2.r0 commitResult=10,0.1.r5
+local 001E0B9C writtenSize=bbc isOpenFailed=25,1.0.r0 rawError=29,0.2.r5
+local 001EC77C archive=b10 result=14,1.1.r0 registerResult=e,0.2.r0
+local 001EC7F4 session=b20 archive=0,0.0.r7 nameHigh=0,0.1.r3 nameLow=0,0.2.r6 nameLength=0,0.3.r1 index=19,0.1.r4 entry=1b,0.1.r5 handleLow=32,0.1.r4 handleHigh=32,0.2.r12 character=6,0.0.r2
+local 001ECAA8 session=b10
+local 001E228C result=0,0.2.r0
+local 001EC914 session=b20 directoryBucketNum=0,0.6.r8 fileBucketNum=0,0.8.r0
+local 0023E564 bucketNum=11,0.0.r0
+local 00103E8C result=4,0.0.r0 serviceResult=a,0.7.r0
+local 00103F14 session=b4c fileHandle=b24 result=0,0.40.r0 file=2d,0.2.r0 requiredSize=40,0.13.r8
+local 001040D4 archive=bc result=0,0.10.r0 registerResult=e,0.2.r0
+local 00104200 hasNoMessage=0,0.0.r4 homeButtonState=0,0.2.r6 pendingSleepState=35,0.0.r0 result=9c,0.10.r0 command=b20 senderId=b1c readSize=b24 handle=b28 replyHandle=b2c sleepState=3a,0.0.r0 sleepReply=65,1.0.r4 replyState=67,1.0.r0 isApplicationActive=1d,0.1.r6
+local 00104620 result=0,0.3.r0 releaseResult=7,0.3.r0
+local 00104670 parameter=bc
+local 00223C9C enableBit=0,0.2.r12 redWrite=6,0.2.r12 greenWrite=a,0.1.r12 blueWrite=d,0.1.r12 alphaWrite=10,0.0.r3
+local 002D9D04 command=b20 commandEnd=0,0.25.r0 screenWidth=0,0.15.r0 screenHeight=0,0.15.r2
+local 002D9D90 command=b10 commandEnd=0,0.17.r0
+local 002D9DE0 command=b18 commandEnd=0,0.11.r0
+local 002D9E30 command=b18 commandEnd=0,0.11.r0
+local 002D9E74 command=b20 commandEnd=0,0.17.r0
+local 002D9ED0 command=b18 commandEnd=13,0.2.r0
+local 002D9F40 command=b18 commandEnd=0,0.13.r0
+local 002D9F8C command=b20 commandEnd=0,0.15.r0
+local 002D9FE4 command=b18 commandEnd=0,0.11.r0
+local 002DA028 command=b18 commandEnd=0,0.11.r0
+local 002DA06C command=b20 commandEnd=0,0.16.r0
+local 002DA0C0 command=b18 commandEnd=0,0.11.r0
+local 002DA104 command=b18 commandEnd=a,0.5.r0
+local 002DA158 command=b20 commandEnd=0,0.27.r0
+local 0028CD70 command=b10 commandEnd=0,0.9.r0
+local 002DA1E8 bufferFlags=0,0.1.r4
+local 003378C4 cullMode=0,0.1.r3
+local 00337998 right=0,0.2.r2 bottom=0,0.3.r3 maxY=24,1.0.r3 minYBits=17,1.0.r0 maxBits=21,1.0.r1
+local 003380AC halfWidthBits=0,0.5.r2 halfWidthExponent=0,0.6.r3 halfWidth=c,1.1.r4 inverseWidthBits=14,0.5.r2 inverseWidthExponent=14,0.7.r3 inverseWidth=27,0.0.r6 halfHeightBits=27,0.2.r2 halfHeightExponent=27,0.3.r3 halfHeight=2f,1.1.r12 inverseHeightBits=37,0.4.r2 inverseHeightExponent=37,0.5.r3
+local 00390ED8 sizeAndWidth0=0,0.20.r0 sizeAndWidth1=22,0.8.r0
+local 0010488C factory=19,0.5.r0 defaultFactory=21,1.0.r1
+local 001049C0 memory=5,0.3.r0 random=12,1.0.r4
+local 00104A24 driveNameString=0,0.13.r6 emptyString=0,0.17.r1 deviceNameString=23,0.8.r0 length=4e,0.9.r0 list=5d,0.1.r6
+local 00104BEC length=4d,0.9.r0 ctrDevice=59,0.6.r0
+local 00222A4C entryNum=b1c
+local 002E24D8 alignment=0,0.3.r6 address=24,0.1.r0
+local 00104E80 newLockCount=d,1.0.r1 remainingLockCount=17,0.13.r0 currentThread=0,0.6.r5
+local 002F2C0C pauseFlag=13,0.0.r5
+local 002F1854 taskMgr=0,0.4.r0
+local 002F1BD8 thread=0,0.7.r0 delegate=e,0.3.r0 nullFaderTask=2b,0.14.r0 contextMgrMemory=3b,0.10.r0 contextMgr=47,1.0.r5 contexts=55,0.3.r1 wordOffset=5f,1.0.r0 remainingNum=5f,1.1.r3
+local 002F1DC0 previousHeap=11,1.0.r8 createContext=1d,1.0.r5 nextNode=28,0.0.r0 heapPolicy=32,0.2.r0
+local 001050AC memory=6,0.3.r0
+local 0010523C exceptionGlobals=0,0.0.r0
+local 00105274 keyTableOffset=8,0.0.r5 keyTableEnd=11,0.3.r7 stringTableOffset=15,0.0.r4 stringTableEnd=15,0.2.r0 rootOffset=23,0.0.r1 isValid=c,0.2.r0
+local 001BF704 typeInfo=20,0.3.r0
+local 00105494 sessionCopy=b10
+local 001054BC session=b60 fileHandle=b38 result=10,0.36.r0 file=38,0.2.r0 initializeResult=47,0.8.r0 romArchive=d,0.1.r4
+local 001056E8 result=15,0.5.r0
+local 0010769C result=12,0.5.r0
+local 001057F4 process=4,0.1.r4
+local 0010588C lock=b10 isAcquired=15,0.1.r3 lockState=18,0.0.r0 storeResult=1b,0.1.r2
+local 00105A30 receivedHandle=b30 unusedReadSize=b2c unusedParameter=b28 unusedCommand=b24 unusedSenderId=b20 commandOutput=0,0.0.r4 buffer=0,0.4.r8 bufferSize=0,0.5.r7 result=1a,0.8.r4 releaseResult=25,0.3.r0
+local 002DD3C0 parentTask=in.0.r5
+local 002DD4C0 pauseFlag=10,0.0.r5
+local 0028CB68 pauseFlag=10,0.0.r5
+local 002DD528 pauseFlag=10,0.4.r5
+local 00105E18 tick=b10 seed=0,0.5.r0 x=0,0.12.r0 y=0,0.16.r0 z=0,0.20.r0
+local 00105EBC heapSize=0,0.2.r5 alignedSize=16,0.1.r5 usesLock=3f,0.4.r1 head=49,0.2.r0 start=4d,0.3.r0 tailOffset=4d,0.3.r1
+local 00106034 threadId=b28 svcPriority=b1028 result=0,0.6.r0 memory=c,0.4.r0 mainThread=12,1.0.r1 priorityResult=14,0.34.r0
+local 002F35D4 thread=6,0.0.r0 isAllDone=f,0.1.r5 waitedThread=12,0.0.r0 state=12,0.2.r0 destroyedThread=23,0.0.r0
+local 001061BC isExist=b8
+local 001061E8 day=b8 timeLow=0,0.1.r12
+local 001062AC year=b8 timeLow=0,0.1.r12
+local 00106308 month=b8 timeLow=0,0.1.r12
+local 00106244 timeLow=0,0.0.r12 hours=0,0.13.r0 days=0,0.17.r1
+local 00106364 timeLow=0,0.0.r12 minutes=0,0.15.r1 hours=0,0.19.r0
+local 001063D4 timeLow=0,0.0.r12 seconds=0,0.15.r1 minutes=0,0.19.r0
+local 00106FB4 result=0,0.0.r8
+local 00107168 result=15,0.2.r0 vertexStates=0,0.4.r0
+local 00107258 callback=0,0.1.r1 count=6,0.2.r0
+local 0010729C callback=0,0.1.r1 count=6,0.2.r0
+local 001072F0 character=18,0.0.r1 nodeCharacter=1f,0.0.r12 keyString=5,0.10.r8 nodeString=5,0.14.r2
+local 0010741C buffer=0,0.1.r0
+local 00107504 index=0,0.3.r0 entry=5,0.0.r1
+local 001075A0 lockCount=0,0.3.r0 lockState=a,0.0.r0 storeResult=a,0.2.r12
+local 0010766C priorityBase=5,1.0.r1
+local 001077B8 tickLow=0,0.64.r0 tickHigh=0,0.64.r1 timePage=0,0.68.r2 baseTimeLow=0,0.71.k-96 baseTimeHigh=0,0.72.k-92 baseTickLow=0,0.73.r12 baseTickHigh=0,0.75.r3 tickFrequency=0,0.75.r10
+local 00107B24 previousCallback=0,0.3.r0 isAcquired=16,0.1.r3 lockState=e,0.0.r0 storeResult=11,0.1.r2 replacedCallback=1e,0.4.r8 lockCount=1e,0.7.r0
+local 00107C70 result=0,0.5.r0 waitResult=a,0.10.r0 signaledIndex=b14
+local 00107D08 result=0,0.3.r0 releaseResult=7,0.3.r0
+local 001080E0 length=4c,0.9.r0
+local 002DF0E0 isSuccess=5,1.0.r0
+local 002DF23C isSuccess=13,0.0.r0 entryNum=9,0.7.r0
+local 002DF2C4 file=c,0.1.r0
+local 002DF3DC readBytes=0,0.2.r5 fileSize=0,0.6.r0 position=0,0.6.r1
+local 001082E0 threadInner=0,0.48.r0
+local 0021F148 svcPriority=a,0.1.r0
+local 00223D3C waitResult=26,0.11.r0 signaledIndex=b14
+local 002F085C svcPriority=18,0.1.r0 result=f,0.5.r0
+local 002F08EC threadId=b10 result=0,0.11.r0
+local 002F09E8 message=2,0.4.r1
+local 002F0A24 threadId=b40 parameter=b28 result=6,0.24.r0 threadIdResult=2a,0.3.r0
+local 002F0B30 waitResult=7,0.11.r0 signaledIndex=b14
+local 00392404 lock=b10
+local 00392480 lock=b10 waitingNum=4,0.0.r1 storeResult=4,0.2.r2 first=10,0.4.r1
+local 0039254C lock=b10 first=a,0.3.r1
+local 003925E4 lock=b10 waitingNum=4,0.0.r1 storeResult=4,0.2.r2
+local 00108428 alignedSize=0,0.1.r1 createdHeap=12,0.2.r0
+local 00108484 cullMode=0,0.3.r0 depthEnableBit=43,0.21.r2 redWrite=58,0.2.r2 greenWrite=5c,0.1.r2 blueWrite=5f,0.1.r2 alphaWrite=64,1.0.r0
+local 0028CC10 nextTask=12,0.0.r1 taskList=18,0.2.r7
+local 0028CD1C lockCount=0,0.2.r0 lockState=7,0.0.r0 storeResult=7,0.2.r12
+local 0028CDAC lockState=6,0.0.r0 storeResult=9,0.1.r2
+local 0010904C isAcquired=12,0.0.r3 lockState=b,0.0.r0 storeResult=e,0.1.r1
+local 00109208 output=b18 length=9,0.5.r5
+local 00109264 typeInfo=5b,0.3.r0
+local 00109430 alignedSize=3,0.3.r14 memory=3,0.6.r0 isFirstFit=3,0.7.r7 bestTailSize=31,0.4.r3 blockAddress=3a,0.4.r5 bestHeadSize=c,0.3.r3 alignedAddress=14,0.3.r5 direction=2b,0.1.k-40
+local 001095F4 threadIndex=b20 sharedMemoryHandle=b1c eventResult=1d,0.14.r0 session=3e,0.1.r8 flags=43,1.0.r7 acquireFlag=45,0.0.r0 event=45,0.2.r1 registerResult=4b,0.5.r7 sharedMemory=4b,0.14.r1 threadResult=72,0.22.r0
+local 001EE594 colorSize=0,0.0.r6 colorBits=0,0.6.r7 colorData=0,0.7.r8 depthSize=92,0.0.r9 depthData=92,0.2.r10 depthBits=92,0.3.r11 red=13,0.7.r0 green=22,0.5.r1 blue=2f,0.6.r3
+local 001EE044 result=0,0.26.r0
+local 00104158 result=0,0.7.r0
+local 00104194 result=0,0.7.r0
+local 001046EC result=0,0.8.r0
+local 00104774 result=0,0.8.r0
+local 0010569C result=0,0.12.r0
+local 00105798 result=0,0.14.r0
+local 001059BC result=0,0.7.r0
+local 0010756C result=0,0.7.r0
+local 00107740 result=0,0.9.r0
+local 00107C20 result=0,0.5.r0
+local 00107D58 savedDescriptor=0,0.16.r6 savedAddress=0,0.17.r8 svcResult=0,0.25.r0
+local 00107DD4 result=0,0.19.r0
+local 00107E2C result=0,0.15.r0
+local 00107E8C savedDescriptor=0,0.14.r6 savedAddress=0,0.15.r7 result=0,0.22.r0
+local 00107F28 result=0,0.10.r0
+local 00107F6C savedDescriptor=0,0.14.r6 savedAddress=0,0.15.r7 result=0,0.22.r0
+local 00108008 result=0,0.7.r0
+local 00108048 result=0,0.7.r0
+local 001099B0 session=0,0.3.r0 result=0,0.19.r0
+local 00109A1C result=0,0.11.r0
+local 00109A60 result=0,0.18.r0
+local 00109ABC result=0,0.7.r0
+local 00104724 result=0,0.14.r0
+local 001047BC result=0,0.9.r0
+local 001059F4 result=0,0.9.r0
+local 00107C48 result=0,0.5.r0
+local 00109880 lockState=8,0.0.r0 isAcquired=f,0.0.r0 storeResult=b,0.1.r2

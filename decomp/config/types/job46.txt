@@ -1,0 +1,387 @@
+class S_00288508 MbState
+class S_00288D54 FpDigits
+class S_003E3188_800 nngx::VertexStateCollection
+class S_00288D54_ DoubleBits
+same S_002841B8 sead::Matrix44f
+same S_00287398 sead::Matrix44f
+same S_002853F0 sead::Vector3f
+same S_0028A3D4 sead::Heap
+same S_0028CA28 al::ByamlStringTableIter
+same S_0028CA40 al::ByamlIter
+struct nn::err::FatalErrorInfo 10
+struct nngx::VertexAttributeArray 18
+size nngx::VertexStateCollection 278
+file F_00283E70 Library/Cfl/CflCharInfo
+file F_00286768 Library/Cfl/CflCharInfoGet
+file F_0028827C Library/Nn/NngxAddCmdlist
+file F_00288410 Library/Crt/Memory
+file F_002884E4 Library/Crt/Printf
+file C_003D7F28 Library/Nn/HeapBase
+file F_00289B90 Library/Nn/NngxVertexSource
+file F_0028AA50 Library/Crt/StringCompare
+file F_0028AEE8 Library/Nn/NngxTextureObject
+file F_0028B35C Library/Resource/ByamlStringTableIter
+file F_0028B584 Library/Sead/MessageQueue
+file F_0028B7E8 Library/Sead/TickTime
+file F_0028B930 Library/Nn/DspComponent
+file F_0028C148 Library/Resource/ArchiveLoad
+file F_0028C378 Library/Nn/NngxCmdlist
+file F_0028CE10 Library/Sead/DateTimeUnixTime
+file F_0028D184 Library/Nn/VertexStream
+file F_0028D1E8 Library/Crt/MemoryClear
+file C_003DA61C Library/Sead/CtrFileDevice
+file F_0028D3B4 Library/Nn/AppletParameter
+file F_0028DE98 Library/Nn/FsRegisterArchive
+file C_003D6FE0 Library/Save/SaveDataSequenceBase
+file F_0028E238 Library/Nn/GxlowVram
+file F_0028E3B4 Library/Sead/StrTreeMap
+file F_0028E8F0 Library/Sead/ListNode
+note nngx::VertexAttributeArray Where the values of one vertex attribute come from, as glVertexAttribPointer sets it.
+note nngx::VertexStateCollection The vertex state that glBindBuffer saves and restores when another collection is bound.
+note FpDigits What _fp_digits finds out about a number besides its decimal digits.
+note DoubleBits The two words of a 64-bit floating point number.
+note MbState Where the conversion between multibyte and wide letters stands; the game's locale has no states.
+note nn::err::FatalErrorInfo What the system's error screen is told about a fatal error.
+note cfl::setDrawState Writes the commands for color, depth and blending.
+note nngx::setClientVertexSource Takes a vertex attribute straight from the memory the game named, without a buffer object; index 12 is the element array.
+note nngx::updateVertexSources Finds out for each vertex attribute where its values are and how far they are apart.
+note nn::fnd::convertDateToDays Days since the beginning of 2000.
+note nn::fs::createFile The size is 64 bits wide, so it starts in the third register and the second one stays unused.
+note _ll_udiv10 The remainder comes back in a register that the declaration can't show.
+note sead::findContainHeap Finds the innermost child heap that holds the address; a member of sead::Heap.
+note __rt_div0 Dividing by zero does nothing.
+note 0028AB6C The remainder comes back in the third and fourth register, which the declaration can't show.
+note 0028BAC4 The remainder comes back in the third and fourth register, which the declaration can't show.
+note 00284018 Writes the commands for color, depth and blending.
+note 00289B90 Takes a vertex attribute straight from the memory the game named, without a buffer object; index 12 is the element array.
+note 00289F60 Finds out for each vertex attribute where its values are and how far they are apart.
+note 00289564 Days since the beginning of 2000.
+note 00283F24 The size is 64 bits wide, so it starts in the third register and the second one stays unused.
+note 0028988C The remainder comes back in a register that the declaration can't show.
+note 0028A3D4 Finds the innermost child heap that holds the address; a member of sead::Heap.
+note 00289454 Dividing by zero does nothing.
+note 0028DCB4 Hands the error to the system's error screen and, unless the type is 2, never comes back.
+note 0028C638 Starts as many requests of the running list as the graphics chip may have waiting.
+note 0028AEEC The interrupt of a finished request: tells the list's callback and starts what comes next.
+note 0028CAAC Looks the key up in the file's key table, then its place there in the node's pairs.
+note 002853F0 Turns the axes the way the game's shader for Miis wants them.
+note 00286868 Runs requests of a list that was recorded before, either from its own memory or copied into the bound list.
+field nngx::VertexAttributeArray 0 u32 mPointer
+field nngx::VertexAttributeArray 4 s32 mComponentNum
+field nngx::VertexAttributeArray 8 s32 mType
+field nngx::VertexAttributeArray C s32 mStride
+field nngx::VertexAttributeArray 10 s32 mBuffer
+field nngx::VertexAttributeArray 15 bool mIsEnabled
+field nngx::VertexStateCollection 0 nngx::VertexAttributeArray mAttributeArrays[12]
+field nngx::VertexStateCollection 120 s32 mElementArrayBufferBinding
+field nngx::VertexStateCollection 124 s32 mArrayBufferBinding
+field nngx::VertexStateCollection 128 f32 mVertexAttributes[48]
+field nngx::BufferState 800 nngx::VertexStateCollection* mDefaultCollection
+field nngx::BufferState 804 nngx::Buffer* mDeletedCollection
+field nngx::BufferState 840 nngx::Buffer* mBoundCollection
+field nngx::ContextState 3E8 nngx::VertexAttributeArray mAttributeArrays[12]
+field nngx::ContextState 5D0 u32 mElementArrayAddress
+field nngx::ContextState 5D4 u32 mVertexAddresses[12]
+field nngx::ContextState 608 const void* mElementArraySource
+field nngx::ContextState 60C const void* mVertexSources[12]
+field nngx::ContextState 63C s32 mVertexStrides[12]
+field nngx::ContextState 66C bool mIsBufferMissing
+field nngx::ContextState 71C bool mUsesArrayBuffer
+field nngx::CommandRequest 2 bool mStopsList
+field nngx::CommandList 24 s32 mStartedRequestNum
+field nngx::CommandList 38 nngx::CommandList* mNext
+field cfl::Texture 20 void* mImage
+field FpDigits 0 s32 mExponent
+field FpDigits 4 s32 mDigitNum
+field FpDigits 8 s32 mIsFixed
+field DoubleBits 0 u32 mLow
+field DoubleBits 4 u32 mHigh
+field MbState 0 u32 mState
+field MbState 4 u32 mState2
+field PrintfState 24 char mBuffer[24]
+field nn::err::FatalErrorInfo 0 u8 mType
+field nn::err::FatalErrorInfo 1 u8 mRevisionHigh
+field nn::err::FatalErrorInfo 2 u16 mRevisionLow
+field nn::err::FatalErrorInfo 4 s32 mResult
+field nn::err::FatalErrorInfo 8 u32 mAddress
+field nn::err::FatalErrorInfo C u32 mProcessId
+field al::ByamlStringTableIter 0 const u32* mTable
+field al::ByamlHashIter 0 const u32* mData
+field al::ByamlArrayIter 0 const u32* mData
+field nn::fnd::HeapBase C nn::fnd::HeapBase* mParent
+field nn::fnd::HeapBase 10 void* mChildren
+field cfl::Manager D0 CflResult mResultBeforeClose
+field cfl::Manager D4 s32 mDetailResultBeforeClose
+field cfl::Manager 0 nn::fnd::ExpHeap* mHeap
+func 00283FA4 void cfl::drawQuad(cfl::Shader* shader, bool usesNormals, bool usesTexCoords, f32 left, f32 right, f32 bottom, f32 top, f32 z)
+func 00284018 void cfl::setDrawState(bool writesColor, bool testsDepth, bool writesDepth, bool isBlending, u32 blendFunc)
+func 002840EC void cfl::setIdentityModelMatrix(bool usesCmdlist)
+func 002841B8 void cfl::makeOrthoMatrix(sead::Matrix44f* out, f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far)
+func 0028469C s32 nn::fs::mountSharedExtSaveData(const char* archiveName)
+func 002850C4 void* copy8BytesUnaligned(const void* src, void* dst)
+func 002850D4 void copy8Bytes(void* dst, const void* src)
+func 002853F0 void cfl::convertCoordinate(sead::Vector3f* vector)
+func 00285450 void nw::math::SinCosFIdx(f32* sin, f32* cos, f32 angle)
+func 00286D24 void cfl::setModelViewMatrix(sead::Matrix34f* positionMatrix, sead::Matrix34f* normalMatrix, bool usesCmdlist)
+func 0028709C void cfl::setTextureMatrix(sead::Matrix34f* matrix, bool usesCmdlist)
+func 00287398 void cfl::setProjectionMatrix(sead::Matrix44f* matrix)
+func 00287240 void nn::math::MTX34Transpose(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 002874C8 void glGetTexParameteriv(s32 target, s32 name, s32* params)
+func 002877F4 bool cfl::isHighResolution()
+func 00287D44 s32 mbstowcs(char16* dst, const char* src, u32 num)
+func 0028835C void* __aeabi_vec_dtor(void* array, void* destructor, s32 elementSize, s32 num)
+func 00288410 void _memset(void* dst, u32 size, s32 value)
+func 0028B328 void __aeabi_memset(void* dst, u32 size, s32 value)
+func 0028D1EC void _memset_w(void* dst, u32 size, s32 value)
+func 0028AB6C u64 __aeabi_uldivmod(u32 dividendLow, u32 dividendHigh, u32 divisorLow, u32 divisorHigh)
+func 0028BAC4 s64 __aeabi_ldivmod(s32 dividendLow, s32 dividendHigh, s32 divisorLow, s32 divisorHigh)
+func 00289450 void __aeabi_ldiv0()
+func 00289454 void __rt_div0()
+func 00288A44 u32 nn::os::AddressSpaceManager::allocate(nn::os::SharedMemoryBlock* block, s32 size, s32 gap)
+func 00289564 s32 nn::fnd::convertDateToDays(s32 year, s32 month, s32 day)
+func 00289B90 void nngx::setClientVertexSource(s32 index)
+func 00289F60 void nngx::updateVertexSources()
+func 0028AA50 s32 al::compareSoundUserInfoName(al::SoundUserInfo* userInfo, const char* name)
+func 0028AB14 void* malloc(u32 size)
+func 0028B510 s32 al::ByamlStringTableIter::findStringIndex(const char* string)
+func 0028CA28 const char* al::ByamlStringTableIter::getString(s32 index)
+func 0028CA40 bool al::ByamlIter::getByamlDataByIndex(al::ByamlData* data, s32 index)
+func 0028CAAC bool al::ByamlIter::getByamlDataByKey(al::ByamlData* data, const char* key)
+func 0028C2F0 al::ByamlIter::ByamlIter(const al::ByamlIter& other)
+func 0028CA0C void nngx::writeHwRegs(u32 address, const void* data, u32 size)
+func 0028CA10 s32 glGetError()
+func 0028D690 void nn::dsp::orderToWaitForFinalize()
+func 0028E9D4 void abort()
+func 0028E9D8 void nn::dbg::breakAsPanic()
+func 00288508 s32 _mbrtowc(u16* out, s32 character, MbState* state)
+func 002893B8 s32 _printf_wcs_common(PrintfState* state, const char16* text, s32 length)
+func 002893DC s32 _printf_wchar(PrintfState* state, s32 conversion, void* args)
+func 002893F8 s32 _printf_wstring(PrintfState* state, s32 conversion, void* args)
+func 00289404 s32 _printf_cs_common(PrintfState* state, const char* text, s32 length)
+func 00289428 s32 _printf_char(PrintfState* state, s32 conversion, void* args)
+func 00289444 s32 _printf_string(PrintfState* state, s32 conversion, void* args)
+func 002896EC s32 _printf_hex_common(PrintfState* state, s32 conversion, u32 valueLow, u32 valueHigh)
+func 00289774 s32 _printf_int_hex(PrintfState* state, s32 conversion, void* args)
+func 002897A4 s32 _printf_longlong_hex(PrintfState* state, s32 conversion, void* args)
+func 002897DC s32 _printf_oct_common(PrintfState* state, s32 conversion, u32 valueLow, u32 valueHigh)
+func 0028984C s32 _printf_int_oct(PrintfState* state, s32 conversion, void* args)
+func 00289874 s32 _printf_longlong_oct(PrintfState* state, s32 conversion, void* args)
+func 0028988C u64 _ll_udiv10(u32 valueLow, u32 valueHigh)
+func 00289924 s32 _printf_int_common(PrintfState* state, s32 digitNum, const char* prefix, s32 prefixLength)
+func 00289A4C s32 _printf_truncate_signed(s32 value, PrintfState* state)
+func 00289A70 u32 _printf_truncate_unsigned(u32 value, PrintfState* state)
+func 00289A90 void _printf_pre_padding(PrintfState* state)
+func 00289AE4 void _printf_post_padding(PrintfState* state)
+func 00289EA0 s32 readFormatLetter(PrintfState* state)
+func 00289EB4 s32 _printf_char_common(const char* format, void* output, va_list args, void* putLetter)
+func 00283F24 s32 nn::fs::createFile(const char16* path, s32 unused, s32 sizeLow, s32 sizeHigh)
+func 0028DCB4 void nn::err::reportFatalError(nn::err::FatalErrorInfo* info)
+func 0028EAB4 void* constructArray(void* array, void* constructor, s32 elementSize, s32 num)
+func 0028D23C sead::CtrFileDevice::CtrFileDevice(const sead::SafeString& driveName)
+func 00289E90 void putCharToBuffer(s32 character, char** output)
+func 0028A3D4 sead::Heap* sead::findContainHeap(sead::Heap* heap, const void* address)
+func 0028AFA8 nngx::VertexStateCollection* nngx::createVertexStateCollection()
+func 0028E9E0 void nn::os::sleep(s32 nanosecondsLow, s32 nanosecondsHigh)
+func 0028A7AC void nn::gxlow::enableInterrupts()
+func 0028A80C void nn::gxlow::disableInterrupts()
+func 0028AEE8 void nngx::onDmaDone()
+func 0028E238 u32 nn::gxlow::getVramEndAddress(s32 area)
+func 0028E3B4 bool al::isEqualString(const sead::SafeString& a, const sead::SafeString& b)
+func 0028EBA0 s32 nn::svc::WaitSynchronizationN(s32* index, const nn::Handle* handles, s32 num, bool isWaitAll, s32 timeoutLow, s32 timeoutHigh)
+func 0028BC44 s32 nn::svc::SleepThread(s32 nanosecondsLow, s32 nanosecondsHigh)
+func 0028BBBC s32 nn::svc::GetProcessId(u32* processId, nn::Handle process)
+func 0028B63C s32 nn::svc::GetThreadId(u32* threadId, nn::Handle thread)
+func 0028DC38 s32 nn::svc::ConnectToPort(nn::Handle* session, const char* portName)
+var 0041CFB0 bool sIsNngxInitialized
+var 0041CFB2 bool sIsCommandListRunning
+var 0041CFB4 s32 sMaxPendingRequestNum
+var 0041CFB8 bool sIsCommandListStopped
+var 0041CFBC nngx::CommandList* sCommandLists[32]
+var 003E265C s32 sNextCommandListId
+var 003E2E38 s32 sGlError
+var 003EF168 bool sIsCflHighResolution
+var 003EF67C s32 sFileServer
+var 003EF070 u8 sCflQuadIndices[4]
+var 003EF10C f32 sCflQuadNormals[12]
+var 003EF13C f32 sCflQuadTexCoords[8]
+var 003EEFF8 u32 sSystemTimeOffsetLow
+var 003EEFFC s32 sSystemTimeOffsetHigh
+var 003A2830 s32 cDaysBeforeMonth[13]
+var 003F7198 nn::os::CriticalSection sRomFsArchiveHeapLock
+var 003E238C s32 sRomFsArchiveHeapGuard
+var 003E1200 u8 sRomFsArchiveHeapBuffer[4480]
+var 0041D198 nn::os::CriticalSection sGxlowLock
+var 003FA4B0 nn::os::CriticalSection sFatalErrorLock
+var 003E2590 s32 sErrorPortSession
+var 003E258C const char* cErrorPortName
+var 003F73D4 s32 sMaxRootHeapNum
+var 003E23C0 sead::IDisposer* sHeapMgrDisposer
+var 003E23B4 bool sIsArenaInitialized
+var 004244FC u8 sCflResourceArchiveBuffer[128]
+var 003A7EB0 s32 cCflBitsPerPixel[8]
+var 004244BC bool sIsCflUniformReversed
+var 003F71A0 s32 sRomFsArchiveHeapLockCount
+var 0041D1A0 s32 sGxlowLockCount
+var 003A20E4 s32 cCurrentProcessHandle
+var 003A20E8 s32 cInvalidHandle
+var 003E2388 void* sSaveDataArchive
+var 003FA431 u8 sFatalErrorRevisionHigh
+var 003FA432 u16 sFatalErrorRevisionLow
+var 004244D0 s32 sCflProjectionRegister
+var 004244D4 s32 sCflPositionRegister
+var 004244D8 s32 sCflNormalRegister
+var 004244DC s32 sCflTextureRegister
+var 003A7F70 u32 cCflTextureMatrixCommand[12]
+var 003A7FA0 u32 cCflTextureMatrixReversedCommand[12]
+var 003A7FD0 u32 cCflMatrix34Command[16]
+var 003A8020 u32 cCflMatrix44Command[20]
+var 003A8070 u32 cCflMatrix44CommandHead[4]
+var 003A82B4 u32 cCflDrawStateCommand[26]
+var 003A7A6C u32 cCflMatrix34CommandPadding
+var 003A7A70 u32 cCflMatrix44CommandPadding
+var 003E2594 nn::fnd::ExpHeap* sMallocHeap
+local 00283E70 writtenNow=b28 restSize=0,0.0.r4 firstSize=0,0.1.F0 totalSize=0,0.5.r7 result=10,0.11.r0 chunkSize=1d,0.0.r2 newPositionHigh=1d,0.4.r1 lastChunkSize=1d,0.7.r0 data=26,1.0.r6 newFile=e,1.0.r10
+local 00283F24 pathParam=b20 localPath=0,0.0.r4 archive=0,0.3.r0 letter=c,0.0.r1
+local 00283FA4 positions=b34 texCoords=0,0.0.r3 normals=b,0.1.r2
+local 00284018 commands=b84 colorWriteBit=f,0.0.F0 colorReadMask=22,1.0.r0 accessesDepth=25,0.1.r0
+local 002841B8 inverseWidth=0,0.6.s6 inverseHeight=0,0.14.s2 inverseDepth=0,0.24.s3
+local 00284270 blockIndex=0,0.3.r4
+local 002842E8 hashIndex=e,0.5.r0 labelOffset=e,0.12.r5 labelNum=e,0.11.r10 labelLength=1e,0.1.r6 length=0,0.0.r4 labelIndex=e,0.13.r7 textIndex=2a,0.3.r0
+local 002843D4 readResult=26,1.0.r0 seekResult=e,1.0.r0 readState=18,0.1.r0 finalResult=30,0.0.r5 finalDetailResult=30,0.0.r6
+local 00284580 closeResult=f,1.0.r0 finalDetailResult=28,0.0.r6
+local 0028469C archive=b1c result=0,0.7.r0 registerResult=c,0.2.r0 openedArchive=12,0.0.r0
+local 0028470C dataSize=0,0.5.r0 data=a,0.2.r4 newData=a,0.1.r0
+local 00284928 gender=8c,1.1.F0 isBirthdayValid=8f,0.2.r6 isIDEmpty=be,1.0.r1 idFlags=c3,0.0.r0
+local 00285058 value=0,0.0.r0 byteIndex=0,0.2.r5 bitCount=10,0.0.r3 shifted=a,1.1.r0 byte=12,0.0.r3
+local 00285118 start=0,0.0.r3 restSize=0,0.1.r5 padding=0,0.3.r12
+local 00285158 last=0,0.2.r3 srcStart=0,0.3.r5 word=19,0.0.r2 srcWord=23,0.0.r4 letter=b,0.0.r2
+local 00285230 allocator=b28 ownsMemory=20,1.0.r8 bitsPerPixel=23,0.4.r12 dataSize=23,0.5.r4 newData=4a,0.9.r0 lowestWidthBit=e,0.1.r12 lowestHeightBit=14,0.1.r12 pixelNum=2c,0.0.r0 pairNum=33,0.0.r0 oddLevelsSize=33,0.2.r9 bitNum=36,0.5.r3 nextPixelNum=36,0.9.r3
+local 00285450 absoluteAngle=0,0.0.s1 fraction=a,0.12.s1 sinValue=a,0.15.s3 cosValue=a,0.2.s4
+local 00285764 letter=4,0.1.r4 restNum=c,0.0.r1 rest=f,0.1.r0
+local 002857E4 pathParam=b18 localPath=0,0.0.r4 archive=0,0.1.r0 letter=a,0.0.r0
+local 00285898 nameBuffer=b20 nameWords=b28 letter=5,0.0.r2 searchLow=1d,0.0.r7 searchHigh=1d,0.1.r6 entryIndex=3a,0.1.r4 zero=0,0.2.r5 longNameLow=24,0.2.r0 longNameHigh=24,0.3.r3 shortNameLow=14,0.4.r0 shortNameHigh=14,0.5.r3 nameLetter=10,0.0.r2
+local 00285A18 widePath=b238 stream=b2c isExist=0,0.0.r4 zero=0,0.10.r5 wideLength=0,0.20.r2 resultSign=1b,0.12.F0 openedFile=28,0.3.F0 streamTable=0,0.8.r2
+local 00285B08 isBusy=6,0.0.r0 suspendFlags=d,1.0.r1 suspendFlags2=13,1.0.r1 result=0,0.2.r0
+local 00285C30 isFound=0,0.3.r8 isAvailable=b,0.0.r5 isValid=18,0.0.r5 officialIndex=18,0.1.r0
+local 00285D14 isEmpty=d,1.0.r1 specialFlag=12,0.1.r0
+local 00285E1C crcAddress=0,0.1.r5 value=0,0.4.r0 byteIndex=0,0.6.r6 bitCount=b,0.0.r3 shifted=d,1.0.r0 byte=16,0.0.r3
+local 00286768 isEmptyA=d,1.0.r2 flagsA=12,0.1.r2 isEmptyB=23,1.0.r2 flagsB=28,0.1.r2
+local 00286868 isFirstDraw=0,0.3.r9 usedSize=14,0.4.r1 invalidStates=43,0.2.r3 endCommandSize=2b,0.0.r0 savedList=0,0.11.r5 copiedSize=9b,0.1.k-56 copyIndex=9b,0.4.r11 lutIndex=66,0.1.r0 lutState=66,0.0.r1 drawBuffer=a5,1.0.r1 drawSize=a5,1.0.r7 newBuffer=a5,1.1.r0
+local 00286D24 commands=b60 commandTemplate=0,0.4.r7 headerTemplate=0,0.6.r8 positionHeader=a,0.4.r0 lastCommands=10,0.55.r0 isCopy=10,0.25.r2 lastSize=10,0.31.r1 lastNormalCommands=7b,0.49.r0 isNormalCopy=7b,0.22.r2 lastNormalSize=7b,0.23.r1 normalRegister=72,1.0.r0 isReversed=0,0.7.r1 lastWord=10,0.26.r1
+local 0028709C commands=b40 values=4b,1.0.r2 count=4b,1.1.r1 uniform=4b,1.2.r0 header=7,0.2.r4 isReversed=0,0.3.r2
+local 0028727C determinant=0,0.19.s10 inverseDeterminant=19,0.0.s15
+local 00287398 commands=b5c lastCommands=a,0.39.r0 header=0,0.6.r5 isCopy=a,0.6.r2 lastSize=a,0.7.r1
+local 002874C8 value=7d,0.2.r0 texture=0,0.6.r0
+local 002876EC readNow=b20 restSize=0,0.0.r5 totalSize=0,0.4.r8 result=1d,0.0.r0 destination=1a,1.0.r6 chunkSize=11,0.0.r2 newPositionHigh=11,0.4.r1 lastChunkSize=11,0.7.r0
+local 00287770 isBusy=6,0.0.r0 suspendFlags=c,1.0.r1 suspendFlags2=12,1.0.r1
+local 00287804 result=0,0.3.r8 isAvailable=d,0.0.r7 officialData=18,0.2.r0
+local 00287AC8 quadrant=b8 angleBits=0,0.1.r1 scaledAngle=10,0.4.s2 roundedQuadrant=16,1.1.s1 remainder=26,0.1.s1 result=38,0.9.s0 quadrantNum=26,0.0.r0 shiftedBits=2b,0.2.F0
+local 00287C5C fileSize=b18 result=0,0.5.r0
+local 00287CB0 pathParam=b24 fileHandle=b18 localPath=0,0.1.r4 archive=0,0.4.r0 letter=d,0.0.r1 result=10,0.14.r0 level=10,0.15.F1 isFailed=10,0.16.F0
+local 00287D44 wideLetter=b20 source=0,0.0.r6 letter=b,0.0.r1 result=b,0.4.r0 destination=b,0.4.r1 wideNum=0,0.6.r4
+local 00287DD0 result=12,0.13.r0
+local 00287EA0 isSuspended=6,0.1.r0
+local 00287ED0 magic=b20 defaultMii=39,0.4.r0 middleData=52,0.3.r5 official=24,0.3.r0 foundOfficial=85,0.2.r0 storeData=6c,0.2.r4 result=0,0.4.r4 isFound=4b,0.1.r4 officialIndex=80,0.0.r0 boundedIndex=20,0.0.F0 indexLimit=20,0.0.F1 boundedFoundIndex=80,0.1.F0 foundIndexLimit=80,0.1.F1
+local 00288204 deallocator=b18
+local 0028827C usedSize=0,0.8.r1
+local 0028835C element=5,1.0.r4
+local 00288410 misalignment=2,0.0.r12 hasTwoBytes=a,0.0.F1
+local 0028844C dstEnd=11,0.9.r0 srcEnd=11,0.5.r1 distance=0,0.0.r3 restSize=3,0.0.F0 misalignment=b,0.0.F0 lastByte=8,1.0.r3 restLessBlock=f,0.0.r2
+local 002884E4 ctypeTable=0,0.1.r0
+local 00288508 ctypeTable=0,0.3.r0 table=0,0.4.r3 result=b,1.0.r0
+local 00288568 count=6,0.0.r0 isAcquired=d,0.0.r0 isStoreFailed=9,0.1.r2 waitingNum=15,0.0.r0 isWaitStoreFailed=15,0.3.r1 waitingNum2=22,0.0.r0 isWaitStoreFailed2=22,0.3.r2
+local 0028861C count=3,0.0.r4 isStoreFailed=8,0.0.r6
+local 00288684 isLocked=12,0.0.r3 counter=b,0.0.r0 isStoreFailed=e,0.1.r1
+local 00288930 start=0,0.1.r4 length=0,0.3.r5 currentLength=0,0.10.r8 copiedLength=34,1.0.r0 end=36,0.10.r0 current=0,0.8.r0 source=1e,0.4.r0
+local 00288A44 isLocked=0,0.7.r1 counter=d,0.0.r0 isStoreFailed=10,0.1.r2 previousBlock=1d,0.5.r0 lastBlock=39,0.4.r1 nextBlock=40,1.0.r0 firstBlock=1d,0.3.r11 firstBlock2=27,0.0.r10 spaceEnd=24,0.0.r14 newEnd=62,0.2.r0 lockCountFull=81,0.2.r0 lockCountNoRoom=6a,0.2.r0 lockCount=94,0.5.r0 oldCounter=9d,0.0.r0 isUnlockStoreFailed=9d,0.2.r4
+local 00288FCC digits=b64 floatClass=0,0.10.r2 sign=f,1.0.r0 precision=25,1.0.r7 decimalExponent=in.0.r8 pointPosition=in.0.r9 firstDigit=in.0.r6 validDigitNum=in.0.r10 exponentText=83,0.1.r7 exponentLength=9f,0.2.r8
+local 00289464 header=9,0.0.r14 requestNum=9,0.3.r5 slot=9,0.5.r2 destination=9,0.15.r7 newHeader=27,0.8.r1 isStoreFailed=23,0.1.r2 currentHeader=27,0.1.r1
+local 00289564 yearOffset=0,0.3.r0 monthOffset=5,1.0.r2 isLeapYear=12,0.0.r1
+local 002896BC message=b8 result=3,0.2.r0
+local 002896EC rest=0,0.2.F0 hasLetters=0,0.2.F1 digitLetters=19,1.0.r12 letter=b,0.2.r6 prefixLength=14,0.0.r3 digitNum=b,0.6.r1
+local 002897A4 argument=0,0.1.r3
+local 002897B4 address=0,0.1.r2
+local 002897DC digitNum=0,0.0.r1 letter=4,0.1.r4 prefixLength=d,0.0.r3 prefix=d,0.2.r2 rest=in.0.F0
+local 0028984C unusedConversion=0,0.3.r1
+local 00289874 argument=0,0.1.r1
+local 00289924 zeroNum=e,1.0.r7
+local 00289B2C child=f,0.0.r1 nextChild=a,0.0.r0
+local 00289B90 typeSize=12,1.0.r0 attributeWords=9,0.0.r3 sources=9,0.1.r1 attribute=9,0.2.r2 pointer=9,0.2.r3 type=9,0.5.r0 stride=1a,0.0.r3
+local 00289C98 extension=b60 isFound=16,0.2.r0 candidate=1e,0.0.r4 candidateExt=1e,0.11.r9 wantedExt=1e,0.15.r1 factoryKey=49,0.5000.r0 candidateLetters=2e,1.0.r2 letter=31,0.0.r3 usedDecompressor=0,0.5.r4 node=1a,1.0.r5
+local 00289E14 isEqual=f,0.3.r0
+local 00289E90 position=0,0.0.r2
+local 00289EF4 memory=0,0.17.r0
+local 00289F60 attributeWords=2b,0.0.r1 attribute=2b,0.1.r0 sources=6f,0.0.r0 boundAttribute=45,0.1.r6 boundSources=45,0.6.r1 type=45,0.12.r0 stride=5d,0.0.r2
+local 0028A144 source=11,0.4.r5 chunkNum=11,0.5.r0 restNum=1a,0.2.r9 index=65,0.0.r6 header=11,0.1.r1 secondWord=23,0.5.r1 wordIndex=4c,0.2.r7 blockIndex=4c,0.4.r8 negativeBlockNum=4c,0.6.r10 blockSource=55,0.2.r0 blockDestination=55,0.3.r1 blockWord=5a,0.4.r3 distance=30,0.0.r0 copiedNum=3d,0.0.r0 destination=0,0.7.r4 bufferEnd=0,0.8.r0
+local 0028A2FC index=e,0.1.r6 headerBase=11,0.0.r7 chunkNum=12,0.0.r12 pairNum=15,0.7.r12 evenNum=25,0.0.r5 restPairNum=28,0.1.r5 destination=28,0.0.r4 pointer=0,0.4.r3 bufferEnd=0,0.7.r12
+local 0028A3D4 result=0,0.5.r0 containing=0,0.6.F0 child=14,0.1.r4 found=23,0.4.r4 isLockEnabled=d,1.0.r1 node=12,0.0.r0 nodeOffset=12,0.1.r7
+local 0028A498 accessHeader=b,0.3.r5 accessCommand=29,0.2.r1 depthReadMask=2e,0.5.r1 depthWriteMask=2e,0.6.r2 lastCommand=13,0.13.r0 state=2e,0.3.r0 colorWriteMask=29,0.4.r2
+local 0028A5E4 nextCommand=20,0.5.r1
+local 0028A6AC shiftedMonth=0,0.0.r1 shiftedYear=0,0.1.r0 dayNum=8,0.19.r0 weekNum=8,0.25.r1
+local 0028A754 result=6,0.9.r0
+local 0028A7B0 lockCount=0,0.2.r0 counter=7,0.0.r0 isStoreFailed=7,0.2.r3
+local 0028A810 isLocked=10,0.0.r3 counter=9,0.0.r0 isStoreFailed=c,0.1.r2
+local 0028A888 newDateTime=b18
+local 0028A8D4 result=0,0.5.r0
+local 0028AB14 lock=b10 memory=0,0.13.r4 heap=0,0.2.r4
+local 0028AE5C length=0,0.7.r0
+local 0028AEEC newRunRequestNum=16,0.3.r0 list=0,0.1.r4
+local 0028AFA8 memory=4,1.0.r0 collection=b,0.0.r4 zero=d,0.8.r6 attributeWords=17,0.0.r3 attributeArray=17,0.2.r0 attribute=17,0.3.r2 lookupTable=17,0.11.r0 allocator=0,0.1.r12
+local 0028B060 allocationKind=26,0.2.r1 vramAddress=11,0.0.r3 deallocator=0,0.4.r12
+local 0028B148 attachment=b,0.0.r1 frameBuffer=2,0.2.r12 state=2,0.1.r5 contextState=12,0.0.r3
+local 0028B1D8 memory=5,1.0.r0 texture=c,0.0.r5 faces=e,0.8.r1 allocator=0,0.2.r12
+local 0028B288 memory=5,1.0.r0 texture=c,0.0.r4 allocator=0,0.2.r12
+local 0028B328 twoBytes=0,0.1.r2
+local 0028B374 resultYear=16,0.42.r3 resultMonth=52,1.0.r12 resultDay=16,0.52.r4
+local 0028B510 low=0,0.0.r6 high=0,0.6.r5 middle=9,0.2.r4 order=9,0.7.r0 searched=0,0.2.r9
+local 0028B5CC buffer=5,0.2.r0
+local 0028B63C result=0,0.1.r0 id=0,0.1.r1
+local 0028B7E8 tickLow=0,0.1.r0 tickHigh=0,0.1.r1
+local 0028B930 result=0,0.9.r0
+local 0028B96C result=0,0.9.r0
+local 0028B9A8 callback=8,0.0.r0
+local 0028BB14 isStoreFailed=19,0.0.r3
+local 0028BBBC result=0,0.1.r0 id=0,0.1.r1
+local 0028BBD4 isLoaded=0,0.1.r5 result=0,0.16.r0
+local 0028BC44 result=0,0.0.r0
+local 0028BC7C result=0,0.0.r0
+local 0028BC84 header=b50 cacheHeader=b7c readSize=b28 cacheHeaderSize=b54 result=0,0.17.r0 memory=0,0.12.r6 headerSize=15,0.0.r8 cacheSize=1b,0.1.r0 requiredSize=1f,0.13.r1 directoryEntryOffset=50,0.2.r11 fileBucketOffset=62,0.2.r6 fileEntryOffset=73,0.3.r0 directoryBuckets=50,0.5.r8 directoryEntries=50,0.6.r10 fileBuckets=62,0.6.r11 fileEntries=73,0.4.r6 fileEntrySize=84,0.1.r0 bodyOffset=f4,0.2.r1
+local 0028C148 isLocked=0,0.3.r3 counter=a,0.0.r0 isStoreFailed=d,0.1.r2 archive=34,0.3.r5 lockCount=34,0.6.r0 oldCounter=3f,0.0.r0 isUnlockStoreFailed=3f,0.2.r0
+local 0028C29C archivePath=b118
+local 0028C378 stringNum=5,0.2.r3 orderIndex=a,0.0.r2 firstPairIndex=a,0.1.r7 pairIndex=19,0.2.r0 offsets=39,0.0.r0 nextOffset=39,0.2.r12
+local 0028C4F8 listId=8,0.0.r0 deletedId=32,0.0.r0 previousList=b,0.1.r5 list=b,0.3.r4 bucket=3a,0.1.r0 deallocator=2b,1.0.r12 listDeallocator=3f,0.0.r12
+local 0028C638 list=6,0.0.r5 fillFlags=31,0.0.r1 fillValue=31,0.4.r0 fillSize=31,0.12.r2 fillStart=31,0.13.r0 transferSizeOut=46,0.0.r2 transferSizeIn=46,0.1.r12 transferFlags=46,0.2.r0 widthOut=46,0.5.F0 widthIn=46,0.5.F1
+local 0028C888 usedSize=0,0.6.r1 drawFlags=33,0.14.r1 list=0,0.3.r4 endCommands=0,0.4.r0 lastCommands=18,0.0.r0
+local 0028CA10 error=0,0.2.r0
+local 0028CA40 nodeType=6,0.0.r0
+local 0028CAAC keyIndex=a,0.7.r0
+local 0028CE10 date=b30 time=b20 dateMonth=0,0.9.r0 dayOfYear=0,0.15.r4 leapYear=18,0.4.r4 dayNum=18,0.5.r5 isLeapYear=21,0.1.r0 dateYear=21,0.3.r0 secondOfDay=29,0.8.r0
+local 0028CF04 millisecondsLow=0,0.1.r0 millisecondsHigh=0,0.1.r1 nanosecondsLow=0,0.3.r0 nanosecondsHigh=0,0.4.r1 milliseconds=0,0.8.r0 nowHigh=0,0.11.r1
+local 0028CF6C disposer=1e,0.4.r0 arena=0,0.4.r1 rootHeap=18,1.1.r1 heapIndex=0,0.12.r2 heapNum=10,1.0.r0
+local 0028D1EC restSize=0,0.3.r1 hasFourWords=9,0.0.F1 restBits=9,0.0.r1 hasOneWord=c,0.0.F1
+local 0028D23C ownLetters=1d,0.7.r0 newLetters=30,0.4.r0 ownLength=1d,0.8.r11 newLength=30,0.5.r4 copiedLength=47,0.9.r0
+local 0028D4B8 receivedHandle=b38 dummyReadSize=b34 dummyParameter=b30 dummyCommand=b2c dummySenderId=b28 size=0,0.5.r11 senderOut=0,0.0.r6 commandOut=0,0.1.r7 parameterOut=0,0.2.r8 readSizeOut=0,0.4.r4 handleOut=0,0.4.r5 result=21,0.1.r10 releaseResult=32,0.14.r0 unusedHandle=45,0.0.r0 pendingCommand=13,0.2.r0
+local 0028D5FC cameras=b10
+local 0028D664 input=b8
+local 0028D6D8 result=d,0.2.r0
+local 0028D748 startTick=11,0.0.r0 startTickHigh=11,0.0.r1 result=18,0.8.r0 nowLow=2c,0.0.r0 nowHigh=2c,0.0.r1 tickDifferenceHigh=2c,0.2.r12 elapsedLow=2c,0.19.F1 elapsedHigh=2c,0.17.r3
+local 0028D894 dummyInput=b24 dummyOutput=b28 utilityResult=b2c outputArea=10,0.0.F0 outputAreaSize=10,0.0.F1 callResult=1e,0.1.r0 releaseResult=29,0.3.r0
+local 0028D968 startTick=0,0.5.r0 startTickHigh=0,0.5.r1 size=a,0.0.r4 data=a,0.1.r10 sendResult=12,0.8.r0 releaseResult=33,0.3.r0 nowLow=4c,0.0.r0 nowHigh=4c,0.0.r1 tickDifferenceHigh=4c,0.3.r12 elapsedLow=4c,0.24.F1 elapsedHigh=4c,0.22.r3 result=3e,0.0.k-56 threadExitEvent=20,0.2.r0 notificationEvent=27,0.1.r0 parameterEvent=2d,0.1.r0
+local 0028DB58 isCanceled=b18 result=0,0.11.r0 releaseResult=10,0.3.r0
+local 0028DBC8 isSleeping=f,0.1.r0
+local 0028DC38 result=0,0.1.r0
+local 0028DC50 lockCount=0,0.3.r0 oldCounter=a,0.0.r0 isStoreFailed=a,0.2.r12
+local 0028DCB4 isLocked=0,0.6.r3 counter=a,0.0.r1 isStoreFailed=d,0.1.r0 connectResult=22,0.2.r0 isEventStoreFailed=44,0.1.r2 lockCount=4a,0.2.r0 oldCounter=51,0.0.r0 isUnlockStoreFailed=51,0.2.r12 session=2c,0.9.r0
+local 0028DE98 nameBuffer=b20 nameWords=b28 letter=6,0.0.r2 nameWordLow=1e,0.0.r6 nameWordHigh=1e,0.0.r7 entryIndex=40,0.1.r4
+local 0028E014 heap=0,0.0.r4 unit=1b,0.3.r6 isLocked=0,0.5.r3 counter=b,0.0.r0 isStoreFailed=e,0.1.r2 heapFlags=21,0.5.r1 unitSize=21,0.7.r0 lockCount=2e,0.2.r0 oldCounter=35,0.0.r0 isUnlockStoreFailed=35,0.2.r12
+local 0028E124 result=0,0.40.r0
+local 0028E1DC args=b8 length=0,0.10.r0
+local 0028E278 imageArea=d,1.0.r0 otherArea=7,1.0.r0
+local 0028E3B4 text1=0,0.7.r5 text2=0,0.12.r0 letter1=0,0.13.r1 next1=0,0.14.r5 next2=0,0.16.r0 letter2=14,0.2.r2
+local 0028E424 current=0,0.0.r4 newKey=7,0.12.r10 currentKey=7,0.16.r3 newLetter=1c,0.0.r1 currentLetter=23,0.0.r12 redLeft=60,0.0.r0 farLeft=66,0.0.r1 oldRoot=6c,0.1.r1 leftChild=74,0.0.r0 rightChild=7a,0.0.r0 recoloredLeft=84,0.1.r0 recoloredRight=8a,0.1.r0
+local 0028E8F0 end=0,0.5.r5 rootHeap=0,0.4.r4
+local 0028E98C result=0,0.8.r0
+local 0028EA5C eventState=6,0.0.r1 isStoreFailed=9,0.0.r3
+local 0028EAB4 element=5,1.0.r5 restNum=0,0.3.r4
+local 0028EAF4 result=0,0.5.r0 releaseResult=9,0.3.r0
+local 0028EBA0 result=0,0.3.r0

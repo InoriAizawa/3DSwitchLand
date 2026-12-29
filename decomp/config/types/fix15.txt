@@ -1,0 +1,785 @@
+slot PlayerAnimator 38 f32 getSubAnimFrame()
+slot PlayerAnimator 1C f32 getAnimFrame()
+func 0024BA40 f32 al::getActionFrame(const al::LiveActor* actor)
+func 0024BA64 f32 al::getAnimFrame(const al::LiveActor* actor, ActionAnimType animType)
+func 0024404C f32 al::getAnimFrameRate(const al::LiveActor* actor, ActionAnimType animType)
+func 00331A7C f32 al::ActionAnimCtrl::getActionFrame()
+func 00331704 f32 al::ActionAnimCtrl::getActionFrameRate()
+func 002439F8 void al::AnimPlayerSimple::setFrameRate(f32 frameRate)
+func 0024AD34 void al::AnimPlayerSimple::setFrame(f32 frame)
+func 00330738 f32 al::AnimPlayerMat::getAnimFrame(s32 index)
+func 00330788 f32 al::AnimPlayerMat::getAnimFrameRate(s32 index)
+func 00271338 void al::setMclAnimFrameRate(al::LiveActor* actor, f32 frameRate)
+func 00271348 void al::setMclAnimFrame(al::LiveActor* actor, f32 frame)
+func 00277E00 void al::startMclAnimAndSetFrameAndStop(al::LiveActor* actor, const char* animName, f32 frame)
+func 002687C8 void al::setMclAnimFrameAndStop(al::LiveActor* actor, f32 frame)
+func 001E2908 void al::setMtpAnimFrameAndStop(al::LiveActor* actor, f32 frame)
+class 003BE7D4 LiftGeyserStepNrvStandBy
+class 003C0860 FugumannenFromGeneratorNrvAppear
+field StageScene 34 ProductStageStartParam* mStartParam
+func 0012460C StageScene::StageScene(ProductStageStartParam* startParam)
+class 003C2A64 BarrelNrvWait
+slot PlayerActionMultiCondition 08 bool check()
+slot PlayerActionMultiConditionOr 08 bool check()
+same S_00257378 ProductStageStartParam
+same S_0032DF6C ProductStageStartParam
+same S_00257304 ProductStageStartParam
+field ProductStateStage 10 ProductStageStartParam* mStartParam
+field ProductStateStage 14 ProductStageStartParam* mNextStartParam
+field ProductStateTitle 10 ProductStageStartParam* mStartParam
+func 00183798 ProductStateStage::ProductStateStage(ProductSequence* productSequence, ProductStageStartParam* startParam, const al::LayoutInitInfo& info)
+func 0032DF6C bool ProductStageStartParam::isLastCourse() const
+field CourseSelectStateStart 10 ProductStageStartParam* mStartParam
+field CourseSelectBG 48 ProductStageStartParam* mStartParam
+func 001B9794 CourseSelectStateStart::CourseSelectStateStart(CourseSelectScene* scene, ProductStageStartParam* startParam, MysteryBoxStreetPass* mysteryBoxStreetPass, const al::ActorInitInfo& info, const al::LayoutInitInfo& layoutInfo)
+func 0014A338 CourseSelectBG::CourseSelectBG(al::LayoutInitInfo* info, ProductStageStartParam* startParam)
+class 003BE7FC LiftGeyserStepNrvWait
+field ProductSequence 148 ProductStageStartParam* mStartParam
+field ProductStateCourseSelect 14 ProductStageStartParam* mStartParam
+field ProductStateKinopioHouse 10 ProductStageStartParam* mStartParam
+field ProductStateMysteryBox 10 ProductStageStartParam* mStartParam
+field ProductStateEnding 10 ProductStageStartParam* mStartParam
+field CourseSelectMap 58 ProductStageStartParam* mStartParam
+func 0015A364 CourseSelectMap::CourseSelectMap(const al::LayoutInitInfo& info, ProductStageStartParam* startParam)
+func 0026AD64 s32 ProductStageStartParam::getCollectCoinNum(s32 serialIndex)
+func 001B5C04 ProductStateCourseSelect::ProductStateCourseSelect(ProductSequence* productSequence, ProductStageStartParam* startParam, const al::LayoutInitInfo& info)
+func 001B630C ProductStateKinopioHouse::ProductStateKinopioHouse(ProductSequence* productSequence, ProductStageStartParam* startParam, const al::LayoutInitInfo& info)
+func 0017DA6C CourseSelectWorld::CourseSelectWorld(ProductStageStartParam* startParam, s32 worldIndex, const al::ActorInitInfo& info, const al::LayoutInitInfo& layoutInfo)
+same S_002574BC ProductStageStartParam
+field KinopioHouseScene 34 ProductStageStartParam* mStartParam
+func 0018655C void WipeCurtain::setWorldText(const ProductStageStartParam* startParam)
+func 001865BC void WipeCurtain::setCollectCoinText(const ProductStageStartParam* startParam)
+func 00194BF8 bool rp::isNeedStretchPath(const ProductStageStartParam* startParam, s32 serialIndex)
+func 002574BC void ProductStateStage::startSceneInit(ProductStageStartParam* startParam)
+func 0017F864 KinopioHouseScene::KinopioHouseScene(ProductStageStartParam* startParam)
+slot PlayerActionConditionWallSlide 08 bool check()
+func 0018B1E4 ProductStateEnding::ProductStateEnding(ProductSequence* sequence, ProductStageStartParam* startParam)
+func 00257378 bool ProductStageStartParam::isLastWorldLastCourse() const
+file C_003D059C Sequence/ProductStageStartParam
+func 001A52D8 ProductStateMysteryBox::ProductStateMysteryBox(ProductSequence* sequence, ProductStageStartParam* startParam)
+field CourseSelectStateExit 10 ProductStageStartParam* mStartParam
+slot PlayerActionConditionNot 08 bool check()
+slot PlayerActionConditionRise 08 bool check()
+slot PlayerActionConditionFrame 08 bool check()
+slot PlayerActionConditionActionCancel 08 bool check()
+slot PlayerActionConditionStore 08 bool check()
+slot PlayerActionConditionFlag 08 bool check()
+slot PlayerActionConditionMiniEnd 08 bool check()
+slot PlayerActionConditionFall 08 bool check()
+slot PlayerActionConditionRaccoonDogSpecial 08 bool check()
+slot PlayerActionConditionInWater 08 bool check()
+slot PlayerActionConditionOnGround 08 bool check()
+slot PlayerActionConditionInputMove 08 bool check()
+slot PlayerActionConditionInDeathArea 08 bool check()
+slot PlayerActionConditionTrigger 08 bool check()
+slot PlayerActionConditionBindEndJump 08 bool check()
+slot PlayerActionConditionActionEnd 08 bool check()
+slot PlayerActionConditionSlowerThan 08 bool check()
+slot PlayerActionConditionFallFar 08 bool check()
+slot PlayerActionConditionWaterSurface 08 bool check()
+slot PlayerActionConditionDamage 08 bool check()
+func 001B8994 CourseSelectStateExit::CourseSelectStateExit(CourseSelectScene* scene, ProductStageStartParam* startParam)
+file al::PadReplayWrapper Library/Controller/PadReplayWrapper
+note al::PadReplayWrapper The controller as the game sees it: its buttons can come from recorded input, and can be recorded.
+field al::PadReplayWrapper 170 al::PadDataPlayer* mPlayer
+field al::PadReplayWrapper 174 bool mIsPlaying
+field al::PadReplayWrapper 178 S_C_003D68F4_178* mRecorder
+field al::PadReplayWrapper 17C bool mIsRecording
+func 001D15EC al::PadReplayWrapper::PadReplayWrapper(sead::Controller* controller)
+slot PlayerActionConditionActionEndSquat 08 bool check()
+slot PlayerActionConditionActionEndStandUp 08 bool check()
+slot PlayerActionConditionActionEndFall 08 bool check()
+slot PlayerActionConditionFloorCode 08 bool check()
+slot PlayerActionConditionFigure 08 bool check()
+func 00257304 void ProductStageStartParam::setWorldAndCourse(s32 worldIndex, s32 courseIndex)
+slot PlayerActionConditionTrample 08 bool check()
+slot PlayerActionConditionBindEndSquat 08 bool check()
+slot PlayerActionConditionBindEndFall 08 bool check()
+slot PlayerActionConditionDashFront 08 bool check()
+slot PlayerActionConditionInputFront 08 bool check()
+slot PlayerActionConditionInputTurn 08 bool check()
+slot PlayerActionConditionTouchFrontWall 08 bool check()
+slot PlayerActionConditionTouchUpperFrontWall 08 bool check()
+slot PlayerActionConditionTouchCeiling 08 bool check()
+slot PlayerActionConditionNotNearWaterSurface 08 bool check()
+slot PlayerActionConditionNearWaterSurface 08 bool check()
+slot PlayerActionConditionNoWaterSurface 08 bool check()
+slot PlayerActionConditionCeilingHitFrame 08 bool check()
+slot PlayerActionConditionSuperStar 08 bool check()
+slot PlayerActionConditionWearBox 08 bool check()
+slot PlayerActionConditionWearPropeller 08 bool check()
+slot PlayerActionConditionTriggerJump 08 bool check()
+slot PlayerActionConditionHoldSquat 08 bool check()
+slot PlayerActionConditionHoldJump 08 bool check()
+slot PlayerActionConditionTriggerAction 08 bool check()
+slot PlayerActionConditionTriggerLR 08 bool check()
+slot PlayerActionConditionEnableStandUp 08 bool check()
+slot PlayerActionConditionEnterWater 08 bool check()
+slot PlayerActionConditionLeaveBackWall 08 bool check()
+slot PlayerActionConditionBrakeEndInputBack 08 bool check()
+slot PlayerActionConditionLastDamage 08 bool check()
+slot PlayerActionConditionDamageSmallEnd 08 bool check()
+slot PlayerActionConditionUpperPunch 08 bool check()
+slot PlayerActionConditionJumpOnGround 08 bool check()
+slot PlayerActionConditionStopOnGround 08 bool check()
+slot PlayerActionConditionSquatOnGround 08 bool check()
+slot PlayerActionConditionJumpAtBackWall 08 bool check()
+slot PlayerActionConditionHipDropLandJump 08 bool check()
+slot PlayerActionConditionJumpInputBack 08 bool check()
+slot PlayerActionConditionSquatJumpCharged 08 bool check()
+slot PlayerActionConditionInputSquat 08 bool check()
+slot PlayerActionConditionHipDrop 08 bool check()
+slot PlayerActionConditionStop 08 bool check()
+slot PlayerActionConditionInWaterFlow 08 bool check()
+slot PlayerActionConditionActionCancelMove 08 bool check()
+slot PlayerActionConditionAttack 08 bool check()
+slot PlayerActionConditionTriggerPaddle 08 bool check()
+slot PlayerActionConditionCountdown 08 bool check()
+slot PlayerActionConditionWallSlideLand 08 bool check()
+slot PlayerActionConditionWallCode 08 bool check()
+slot PlayerActionConditionBrake 08 bool check()
+slot PlayerActionConditionDamageSmallCancel 08 bool check()
+slot PlayerActionConditionLand 08 bool check()
+slot PlayerActionConditionBindDead 08 bool check()
+slot PlayerActionConditionLandSquat 08 bool check()
+slot PlayerActionConditionFaceWall 08 bool check()
+slot PlayerActionConditionDashSquat 08 bool check()
+slot PlayerActionConditionHoldLR 08 bool check()
+slot PlayerActionConditionSquatAtSpeed 08 bool check()
+class C_003D059C ProductStageStartParam
+note ProductStageStartParam Which course is to be played, by its world and its place in the world.
+field ProductStageStartParam 4 s32 mWorldIndex
+field ProductStageStartParam 8 s32 mCourseIndex
+field ProductStageStartParam C s32 mScenario
+field CourseSelectCursor 0 ProductStageStartParam* mStartParam
+field CourseSelectWorld 60 ProductStageStartParam* mStartParam
+field CourseSelectLayout 8 ProductStageStartParam* mStartParam
+field CourseSelectScene 34 ProductStageStartParam* mStartParam
+func 0026AF10 s32 ProductStageStartParam::calcSerialIndex()
+func 002527D0 s32 ProductStageStartParam::getScenario(s32 worldIndex, s32 courseIndex)
+func 0026AF78 const char* ProductStageStartParam::getStageName(s32 worldIndex, s32 courseIndex)
+func 0026AFB4 s32 ProductStageStartParam::getCourseNum(s32 worldIndex)
+func 0026B0A4 CourseType ProductStageStartParam::getCourseType(s32 serialIndex)
+func 00265614 s32 ProductStageStartParam::calcSerialIndex(s32 worldIndex, s32 courseIndex)
+func 0032E008 void ProductStageStartParam::findWorldAndCourse(s32* worldIndex, s32* courseIndex, s32 serialIndex)
+func 00257D88 void ProductStageStartParam::setCourse(s32 serialIndex)
+func 00276544 static CourseId* CourseId::fromStartParam(CourseId* courseId, ProductStageStartParam* startParam)
+func 0017BFA4 CourseSelectCursor::CourseSelectCursor(ProductStageStartParam* startParam)
+func 0017D8B8 CourseSelectScene::CourseSelectScene(ProductStageStartParam* startParam, WipeHolder* wipeHolder)
+class 003D68F4 al::PadReplayWrapper
+same S_0024EFC4 al::PadReplayWrapper
+func 002DF544 void sead::ControllerWrapper::registerWith(sead::Controller* controller, bool copiesRepeat)
+func 0024EDD0 sead::ControllerBase* al::getPadReplayInput(s32 port)
+class C_003D62F4 al::MessageHolder
+same S_00266DD4 al::MessageHolder
+same S_001C7124 al::MessageHolder
+func 001C7124 void al::MessageHolder::init(const char* archivePath, const char* name)
+func 001C718C al::MessageHolder::MessageHolder()
+same S_0024F2BC al::GfxVramPosition
+func 0024F2BC void al::GfxMemoryMgr::restoreVramPosition(al::GfxVramPosition* position)
+func 001C2BC0 void al::ViewGroupHolder::endInit()
+func 001A6B28 void FugumannenFromGenerator::appearFromGenerator()
+same S_003B94C4 PlayerArchiveNames
+field PunpunStateMoveParam 0 const f32* mJumpHeight
+field PunpunStateMoveParam 4 const f32* mJumpSpeed
+field GyroInput 8 u8 mZeroDriftMode
+field PlayerModelHolder 30 bool mIsAlive
+same S_0036E718 sead::StereoCamera
+func 0036E718 f32 sead::StereoCamera::getDepthLevel()
+func 0025EB94 f32 al::getSceneCameraDepthLevel()
+slot PlayerSuperStarDashCounter 00 f32 getDashRate()
+slot PlayerSuperStarDashCounter 04 bool isDashFrameMax()
+same S_002E3C8C nw::eft::Editor
+field nw::eft::System C nw::eft::Editor* mEditor
+func 002E3C8C void nw::eft::Editor::unbindResource(nw::eft::Resource* resource)
+func 002E3CC4 void nw::eft::Editor::bindResource(nw::eft::Resource* resource)
+func 002E22A0 void sead::AudioInitializer::setRomFileArchive(const sead::SafeString& path)
+func 001C9F28 al::SoundVolumeControlLink::SoundVolumeControlLink()
+var 003F02B8 SensorTypeName sNameToTypeLookupTable[17]
+under PlayerAnimator IUsePlayerAnimator
+class 003C9DC0 RailCamera
+file C_003C9DC0 Camera/RailCamera
+field RailCamera 4C al::RailKeeper* mRailKeeper
+field RailCamera 50 s32 mRailId
+field RailCamera 54 f32 mSpeed
+field RailCamera 58 f32 mDistance
+field RailCamera 5C f32 mAngleV
+field RailCamera 60 f32 mAngleH
+field RailCamera 64 f32 mUpOffset
+field RailCamera 68 f32 mSideOffset
+field RailCamera 6C f32 mSideDegree
+field RailCamera 70 bool mIsCalcStartPosUseLookAtPos
+field RailCamera 71 bool mIsShakeBeforeStart
+field RailCamera 74 s32 mShakeStep
+func 00159C50 RailCamera::RailCamera(const char* name)
+func 00159674 void RailCamera::calcNearestRailPos(sead::Vector3f* outPos)
+class 003CECF4 RailTowerCamera
+file C_003CECF4 Camera/RailTowerCamera
+field RailTowerCamera 4C al::RailKeeper* mRailKeeper
+field RailTowerCamera 50 s32 mRailId
+field RailTowerCamera 54 sead::Vector3f mPosOffset
+field RailTowerCamera 60 f32 mSpeed
+func 0019418C RailTowerCamera::RailTowerCamera(const char* name)
+func 00398F8C al::Camera* rp::createRailCamera(const char* name)
+func 0039907C al::Camera* rp::createRailTowerCamera(const char* name)
+note RailCamera Moves along a rail: at the rail's own speed, or at the rail point nearest to the player.
+note RailTowerCamera Looks at a point that moves along a rail, from an offset turned toward the player's side.
+func 00257FF0 void al::makeStageDataArchivePath(sead::BufferedSafeString* path, const char* stageName, s32 scenario, const char* dataName)
+slot al::LiveActor 24 al::StageSwitchKeeper* getStageSwitchKeeper()
+class C_003D7744 al::ExecutorListActorModelDrawBase
+same S_001E7408 al::ExecutorListActorModelDrawBase
+file al::ExecutorListActorModelDrawBase Library/Execute/ExecutorListActorModelDrawBase
+field al::ExecutorListActorModelDrawBase 8 s32 mMaxExecutorNum
+field al::ExecutorListActorModelDrawBase C s32 mExecutorNum
+field al::ExecutorListActorModelDrawBase 10 al::ExecutorActorModelDrawBase** mExecutors
+field al::ExecutorListActorModelDrawBase 14 ActorLightType* mLightTypePtr
+slot al::ExecutorListActorModelDrawBase 10 al::ExecutorActorModelDrawBase* createExecutor(const char* name)
+func 001E7510 al::ExecutorListActorModelDrawBase::ExecutorListActorModelDrawBase(const char* name, s32 maxExecutorNum)
+class C_003D75E0 al::ExecutorListActorExecuteBase
+same S_001E5A98 al::ExecutorListActorExecuteBase
+slot al::ExecutorListActorExecuteBase 10 al::ExecutorActorExecuteBase* createExecutor(const char* name)
+file al::ExecutorListActorExecuteBase Library/Execute/ExecutorListActorExecuteBase
+field al::ExecutorListActorExecuteBase 8 s32 mMaxExecutorNum
+field al::ExecutorListActorExecuteBase C s32 mExecutorNum
+field al::ExecutorListActorExecuteBase 10 al::ExecutorActorExecuteBase** mExecutors
+func 002415D4 al::ExecutorListActorExecuteBase::ExecutorListActorExecuteBase(const char* name, s32 maxExecutorNum)
+class C_003D8DC0 nw::snd::internal::SequenceSound
+same S_00242D54_0 nw::snd::internal::SequenceSound
+field nw::snd::internal::SequenceSound F4 nw::snd::internal::driver::SequenceSoundPlayer mPlayer
+field nw::snd::internal::SequenceSound 1F0 nw::snd::SequenceSoundHandle* mSequenceSoundHandle
+field nw::snd::internal::SequenceSound 1F4 nw::snd::internal::SoundInstanceManager* mInstanceManager
+field nw::snd::internal::SequenceSound 4C1 bool mIsInitialized
+field nw::snd::internal::SequenceSoundLoadTask 24 nw::snd::internal::SequenceSound* mCallbackArg
+field nw::snd::internal::SequenceSound 1F8 nw::snd::internal::driver::SequenceSoundStartInfo mStartInfo
+field nw::snd::internal::SequenceSound 204 nw::snd::internal::SequenceSoundLoadTask mLoadTask
+field nw::snd::internal::SequenceSound 25C nw::snd::internal::PlayerHeapDataManager mPlayerHeapDataManager
+field nw::snd::internal::SequenceSound 4C0 bool mIsLoading
+func 002BCAF0 SoundStartResult nw::snd::SoundArchivePlayer::prepareSequenceSound(nw::snd::internal::SequenceSound* sound, const nw::snd::SoundInfo* soundInfo, const nw::snd::SequenceSoundInfo* sequenceSoundInfo, s32 startOffsetType, s32 startOffset, const nw::snd::SequenceDataInfo* dataInfo)
+func 002BF7EC void nw::snd::internal::SequenceSound::setChannelPriority(s32 priority)
+func 002BF9D8 void nw::snd::internal::SequenceSound::setReleasePriorityFix(bool isFix)
+func 002BFC10 void nw::snd::internal::SequenceSound::setUserProcCallback(s32 callback, s32 arg)
+func 002BFC60 void nw::snd::internal::SequenceSound::setup(nw::snd::internal::driver::MmlSequenceTrackAllocator* trackAllocator, u32 allocTracks, nw::snd::internal::SequenceNoteOnCallback* callback)
+func 002BF8CC bool nw::snd::internal::SequenceSound::registerDataLoadTask(const nw::snd::internal::SequenceSoundLoadInfo* loadInfo, const nw::snd::internal::driver::SequenceSoundStartInfo* startInfo)
+func 002BFAC0 static void nw::snd::internal::SequenceSound::onDataLoaded(bool isLoaded, const nw::snd::internal::LoadItemInfo* sequenceData, const nw::snd::internal::LoadItemInfo* banks, nw::snd::internal::SequenceSound* sound)
+func 002BFCB8 void nw::snd::internal::SequenceSound::prepare(const void* sequenceData, const nw::snd::internal::driver::SequenceSoundStartInfo* startInfo, const nw::snd::internal::LoadItemInfo* banks, bool isPrepared)
+func 002BF88C static void nw::snd::internal::SequenceSound::writeGlobalVariable(s32 varNo, s32 value)
+file nw::snd::internal::SequenceSound Library/Nw/SequenceSound
+func 002BFE14 nw::snd::internal::SequenceSound::SequenceSound(nw::snd::internal::SoundInstanceManager* instanceManager)
+class C_003D8D74 nw::snd::internal::StreamSound
+same S_00244B84_0 nw::snd::internal::StreamSound
+field nw::snd::internal::StreamSound F4 nw::snd::internal::driver::StreamSoundPlayer mPlayer
+field nw::snd::internal::StreamSound 20A0 nw::snd::StreamSoundHandle* mStreamSoundHandle
+field nw::snd::internal::StreamSound 20A4 nw::snd::internal::SoundInstanceManager* mInstanceManager
+field nw::snd::internal::StreamSound 20A8 nw::snd::internal::MoveValue mTrackVolumes[4]
+field nw::snd::internal::StreamSound 22EC u16 mAllocateTrackFlags
+field nw::snd::internal::StreamSound 22EE bool mIsInitialized
+field nw::snd::internal::StreamSound 20EC u8 mFileStreamBuffer[0x200]
+func 002BE7A4 void nw::snd::internal::StreamSound::setup(nw::snd::internal::driver::StreamBufferPool* bufferPool, s32 allocChannelCount, u32 allocTrackFlags)
+func 002BE804 void nw::snd::internal::StreamSound::prepare(s32 startOffsetType, s32 startOffset, const nw::snd::SoundArchive* archive, s32 fileId)
+file nw::snd::internal::StreamSound Library/Nw/StreamSound
+func 002BE8E0 nw::snd::internal::StreamSound::StreamSound(nw::snd::internal::SoundInstanceManager* instanceManager)
+class C_003D819C nw::gfx::RenderContext
+size nw::gfx::RenderContext 140
+file nw::gfx::RenderContext Library/Nw/RenderContext
+field nw::gfx::RenderContext 4 nw::os::IAllocator* mAllocator
+field nw::gfx::RenderContext 8 nw::gfx::ShaderContext* mShaderContext
+field nw::gfx::RenderContext C bool mIsShaderContextOwner
+field nw::gfx::RenderContext 40 nw::gfx::SceneEnvironment mSceneEnvironment
+field nw::gfx::RenderContext 100 nw::gfx::MaterialHashCache mMaterialHashCache
+field nw::gfx::RenderContext 12C nw::gfx::MaterialActivator* mMaterialActivator
+field nw::gfx::RenderContext 130 bool mIsMaterialActivatorOwner
+field nw::gfx::RenderContext 18 nw::gfx::RenderTarget* mRenderTarget
+field nw::gfx::RenderContext 28 nw::gfx::Camera* mCamera
+same S_0024D528 nw::gfx::RenderContext
+class C_003D81AC nw::gfx::ShaderContext
+file nw::gfx::ShaderContext Library/Nw/ShaderContextCreate
+field nw::gfx::ShaderContext 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ShaderContext 8 const nw::gfx::ResShaderProgram* mShaderProgram
+field nw::gfx::ShaderContext 10 u8 mShaderKind
+field nw::gfx::ShaderContext 14 u32 mVertexBoolConstants
+field nw::gfx::ShaderContext 2C u32 mGeometryBoolConstants
+field nw::gfx::ShaderContext 44 s32 mIsUseGeometryShader
+func 0029FB70 nw::gfx::ShaderContext::ShaderContext(nw::os::IAllocator* allocator)
+same S_0024D320 nw::gfx::ShaderContext
+class C_003D8BAC nw::snd::internal::RomFileStream
+same S_002BB488 nw::snd::internal::RomFileStream
+parent nw::snd::internal::RomFileStream nw::ut::RomFileStream
+size nw::snd::internal::RomFileStream 44
+file nw::snd::internal::RomFileStream Library/Nw/RomFileStreamPart
+field nw::snd::internal::RomFileStream 3C s32 mStartOffset
+field nw::snd::internal::RomFileStream 40 s32 mLength
+note nw::gfx::ShaderContext The shader program in use and its constants. mShaderKind: 1 a vertex shader alone, 2 with a geometry shader, 0 not known after a reset.
+note nw::gfx::RenderContext The render target, the camera, the scene's lights and fogs, and what sends materials to the graphics chip.
+note nw::snd::internal::RomFileStream A part of a file of the ROM, read as a stream of its own.
+class C_003D95F4 sead::Decompressor
+class C_003D9494 sead::Projection
+class C_003DA854 sead::Camera
+same S_001031C4 sead::Decompressor
+same S_0012295C sead::Projection
+same S_002E0BA4 sead::Camera
+field sead::Decompressor 10 sead::ListNode mListNode
+field sead::Decompressor 18 sead::Decompressor* mListData
+field sead::Decompressor 1C sead::ListImpl* mList
+field sead::Decompressor 20 sead::BufferedSafeString mExtension
+slot sead::Projection 04 s32 getProjectionType()
+slot sead::Projection 08 void updateMatrix(sead::Matrix44f* out)
+slot sead::Projection 0C void updateDeviceMatrix(sead::Matrix44f* out, const sead::Matrix44f& matrix, s32 posture)
+class 003D9D60 sead::ResourceFactory
+slot sead::ResourceFactory 08 sead::DirectResource* tryCreate(const sead::ResourceLoadArg& arg)
+slot sead::ResourceFactory 0C sead::DirectResource* tryCreateWithDecomp(const sead::ResourceLoadArg& arg, sead::Decompressor* decompressor)
+func 002E372C sead::DirectResource* sead::ResourceFactory::tryCreate(const sead::ResourceLoadArg& arg)
+func 002E3644 sead::DirectResource* sead::ResourceFactory::tryCreateWithDecomp(const sead::ResourceLoadArg& arg, sead::Decompressor* decompressor)
+same S_00292AAC sead::ResourceFactory
+file sead::Projection Library/Sead/Projection
+file sead::Decompressor Library/Sead/Decompressor
+parent C_003D9EFC sead::Decompressor
+slot sead::Decompressor 08 u8* tryDecompFromDevice(const sead::ResourceLoadArg& loadArg, sead::Resource* resource, u32* outSize, u32* outAllocSize, bool* outAllocated)
+func 00223B50 void sead::ResourceMgr::unregisterDecompressor(sead::Decompressor* decompressor)
+note sead::ResourceFactory Makes the resources of a kind of file. All of the game's make resources whose file is used in memory as it is, with the functions of sead::DirectResourceFactoryBase, a class between that has no table of its own here.
+class C_003D86BC nw::gfx::Skeleton
+same S_00338D78 nw::gfx::Skeleton
+size nw::gfx::Skeleton 1C
+file nw::gfx::Skeleton Library/Nw/Skeleton
+note nw::gfx::Skeleton The joints of a model. A pose has an entry for every joint; the original pose is only a pointer to the resource. Every function there is twice, for a skeleton that must not be changed, too.
+field nw::gfx::Skeleton 4 nw::os::IAllocator* mAllocator
+field nw::gfx::Skeleton C nw::gfx::SkeletalModel* mModel
+field nw::gfx::Skeleton 10 nw::ut::MoveArray* mPreCalculateCallbacks
+field nw::gfx::Skeleton 14 nw::ut::MoveArray* mPostCalculateCallbacks
+field nw::gfx::Skeleton 18 bool mIsCalculated
+slot nw::gfx::Skeleton 08 const sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo() const
+slot nw::gfx::Skeleton 0C nw::gfx::TransformPose* getLocalTransformPose()
+slot nw::gfx::Skeleton 14 nw::gfx::TransformPose* getWorldTransformPose()
+slot nw::gfx::Skeleton 1C nw::gfx::MatrixPose* getWorldMatrixPose()
+slot nw::gfx::Skeleton 24 nw::gfx::MatrixPose* getSkinningMatrixPose()
+slot nw::gfx::Skeleton 10 const nw::gfx::TransformPose* getConstLocalTransformPose() const
+slot nw::gfx::Skeleton 18 const nw::gfx::TransformPose* getConstWorldTransformPose() const
+slot nw::gfx::Skeleton 20 const nw::gfx::MatrixPose* getConstWorldMatrixPose() const
+slot nw::gfx::Skeleton 28 const nw::gfx::MatrixPose* getConstSkinningMatrixPose() const
+slot nw::gfx::Skeleton 2C void** getOriginalPose()
+slot nw::gfx::Skeleton 30 void* const* getConstOriginalPose() const
+field nw::gfx::SkeletalModel 220 nw::gfx::Skeleton* mSkeleton
+field nw::gfx::Skeleton 8 nw::gfx::ResSkeleton* mResource
+func 002B3494 void nw::gfx::Skeleton::createCallbacks(nw::os::IAllocator* allocator, s32 maxCallbackNum, bool isFixedSizeMemory)
+class C_003D85F0 nw::gfx::Light
+file nw::gfx::Light Library/Nw/Light
+field nw::gfx::Light 170 nw::gfx::AnimGroup* mAnimGroup
+class C_003D84E8 nw::gfx::MaterialActivator
+same S_002A7B54 nw::gfx::MaterialActivator
+size nw::gfx::MaterialActivator 8
+field nw::gfx::MaterialActivator 4 nw::os::IAllocator* mAllocator
+func 002A7B8C void nw::gfx::MaterialActivator::~MaterialActivator()
+note nw::gfx::Light What the fragment, vertex, hemisphere and ambient lights have in common. A dynamic one owns its resource, as the program made it and not a graphics file.
+file nw::gfx::MaterialActivator Library/Nw/MaterialActivator
+file C_003D8348 Library/Nw/BufferedMaterialActivator
+note nw::gfx::MaterialActivator Sends materials to the graphics chip. This is the base; the buffered and the unbuffered one are for materials with and without copies of their changed parts.
+class C_003D875C nw::lyt::AnimTransform
+same S_00249CD0 nw::lyt::AnimTransform
+size nw::lyt::AnimTransform 20
+field nw::lyt::AnimationLink 8 nw::lyt::AnimTransform* mAnimTransform
+field nw::lyt::AnimTransform 4 nw::ut::internal::LinkListNode mLink
+field nw::lyt::AnimTransform C const nw::lyt::ResAnimBlock* mResource
+field nw::lyt::AnimTransform 10 f32 mFrame
+field nw::lyt::AnimTransform 14 nw::lyt::TextureInfo* mTextures
+field nw::lyt::AnimTransform 18 nw::lyt::AnimationLink* mAnimLinks
+field nw::lyt::AnimTransform 1C u16 mAnimLinkNum
+slot nw::lyt::AnimTransform 08 void animatePane(s32 index, nw::lyt::Pane* pane)
+slot nw::lyt::AnimTransform 0C void animateMaterial(s32 index, C_003D8AAC* material)
+slot nw::lyt::AnimTransform 10 void setResource(const nw::lyt::ResAnimBlock* resource, nw::lyt::ResourceAccessor* resourceAccessor)
+slot nw::lyt::AnimTransform 14 void setResourceWithLinkNum(const nw::lyt::ResAnimBlock* resource, nw::lyt::ResourceAccessor* resourceAccessor, u16 animLinkNum)
+slot nw::lyt::AnimTransform 18 void bind(nw::lyt::Pane* pane, bool isRecursive, bool isDisabled)
+slot nw::lyt::Layout 0C nw::lyt::AnimTransform* createAnimTransform()
+class C_003D8AAC nw::lyt::Material
+field nw::lyt::Material 10 nw::ut::Color8 mColors[7]
+field nw::lyt::Material 2C s32 mMemoryCapacity
+field nw::lyt::Material 30 s32 mMemoryCount
+field nw::lyt::Material 34 nw::lyt::TexMap* mTexMaps
+field nw::lyt::Material 38 char mName[21]
+field nw::lyt::Material 4D u8 mFlags
+file nw::lyt::Material Library/Nw/Material
+field nw::lyt::Material 4 nw::ut::internal::LinkListImpl mAnimLinks
+slot nw::lyt::Material 0C void unbindAnimation(nw::lyt::AnimTransform* anim)
+slot nw::lyt::Material 14 void animate()
+func 0022C148 nw::lyt::Material::Material(const nw::lyt::ResMaterial* resMaterial, const nw::lyt::ResBlockSet* resBlockSet)
+func 002B9388 void nw::lyt::Material::reserveMemory(u32 texMapNum, u32 texSrtNum, u32 texCoordGenNum, u32 tevStageNum, bool hasAlphaCompare, bool hasBlendMode)
+func 002B9614 void nw::lyt::Material::setTevStageNum(u32 tevStageNum)
+func 002B97C4 void nw::lyt::Material::init()
+same S_002B6358 nw::lyt::Material
+same S_002B97B0 nw::lyt::Material
+slot C_003D875C 0C void animateMaterial(s32 index, nw::lyt::Material* material)
+func 002B97B0 void nw::lyt::Material::addAnimationLink(nw::lyt::AnimationLink* link)
+func 002B975C void nw::lyt::Material::setColorElement(s32 index, u8 value)
+func 002B9600 f32* nw::lyt::Material::getTexSrts()
+same S_0021541C nw::lyt::Material
+note nw::lyt::AnimTransform An animation of a layout, linked to the panes and materials that it moves.
+file nw::lyt::AnimTransform Library/Nw/AnimTransform
+note nw::lyt::Material mMemoryCapacity and mMemoryCount hold numbers in bit fields: 2 bits texture maps, 2 texture matrices, 2 texture coordinate generators, 3 combiner stages, 1 alpha compare, 1 blend mode.
+class 003DA394 sead::MultiProcessMeterBar1
+func 001E5BDC al::ShadowMask* al::createShadowMaskCone(const char* name, const al::ActorInitInfo& info, const sead::Vector3f* size, const sead::Matrix34f* baseMtx, f32 dropLength, const sead::Vector3f* transPtr, const sead::Vector3f* scalePtr, const sead::Vector3f* offset, const sead::Vector3f* rotateDegree)
+func 001E77FC al::ShadowMask* al::createShadowMaskPyramid(const char* name, const al::ActorInitInfo& info, const sead::Vector3f* size, const sead::Matrix34f* baseMtx, f32 dropLength, const sead::Vector3f* transPtr, const sead::Vector3f* scalePtr, const sead::Vector3f* offset, const sead::Vector3f* rotateDegree)
+func 001E7104 al::ShadowMask* al::createShadowMaskSphere(const char* name, const al::ActorInitInfo& info, const sead::Vector3f* size, const sead::Matrix34f* baseMtx, f32 dropLength, const sead::Vector3f* transPtr, const sead::Vector3f* scalePtr, const sead::Vector3f* offset, const sead::Vector3f* rotateDegree)
+func 001E624C al::ShadowMask* al::createShadowMaskBlock(const char* name, const al::ActorInitInfo& info, const sead::Vector3f* size, const sead::Matrix34f* baseMtx, f32 dropLength, const sead::Vector3f* transPtr, const sead::Vector3f* scalePtr, const sead::Vector3f* offset, const sead::Vector3f* rotateDegree)
+func 001E5C8C al::ShadowMask* al::createShadowMaskCube(const char* name, const al::ActorInitInfo& info, const sead::Matrix34f* baseMtx, const sead::Vector3f* transPtr, f32 sizeX, f32 sizeZ, f32 sizeY, f32 dropLength, const sead::Vector3f* scalePtr, const sead::Vector3f* offset, const sead::Vector3f* rotateDegree)
+func 001E62FC al::ShadowMask* al::createShadowMaskModel(const char* name, const al::ActorInitInfo& info, const char* archivePath, const sead::Vector3f* size, f32 dropLength, const sead::Matrix34f* baseMtx, const sead::Vector3f* transPtr, const sead::Vector3f* scalePtr, const sead::Vector3f* offset, const sead::Vector3f* rotateDegree)
+func 0029573C s32 nn::nstd::TSNPrintf(char* buffer, s32 size, const char* format, ...)
+func 002F5470 bool rp::loadSoundLuigi(al::SeadAudioPlayer* player, s32 soundId, s32 param)
+func 002D2A3C bool rp::loadSoundMario(al::SeadAudioPlayer* player, s32 soundId, s32 param)
+func 002F5478 bool rp::loadSoundPlayerVoice(al::SeadAudioPlayer* player, s32 soundId, s32 param, bool isLuigi)
+file sead::MultiProcessMeterBar1 Library/Sead/MultiProcessMeterBar1
+func 001056E8 void nn::dsp::wakeUpIfPending()
+func 001CEB00 void al::FileLoaderThread::threadFunc(sead::Thread* thread, al::FileLoadEntry* entry)
+func 001BD1A0 void al::AudioSystemBase::update()
+func 001F29D8 static bool nn::cfg::isDebugMode()
+field al::SeadAudioPlayer 20 void* mLoadSoundFunc
+class S_001C5A68_4 nw::eft::Handle
+class S_001C5A68_4_0 nw::eft::EmitterSet
+size nw::eft::Handle 8
+note nw::eft::Handle Emitter sets are used over and over, so the handle only counts while the set still has the number that it had.
+field nw::eft::Handle 0 nw::eft::EmitterSet* mEmitterSet
+field nw::eft::Handle 4 s32 mEmitterSetId
+field al::EffectEmitter 4 nw::eft::Handle* mHandle
+field nw::eft::EmitterSet 4 s32 mEmitterNum
+field nw::eft::EmitterSet C s32 mId
+field nw::eft::EmitterSet 1CC u8 mIsFade
+field nw::eft::EmitterSet 1CE u8 mIsStopCalc
+same S_0024DD44 nw::eft::EmitterSet
+same S_002E54A4_0 nw::eft::EmitterSet
+same S_0021F2A4_10 nw::eft::EmitterSet
+same S_002E54A4 nw::eft::Handle
+size nw::eft::EmitterSet 1D0
+note nw::eft::EmitterSet The emitters that belong together as one effect.
+field nw::eft::EmitterSet 0 nw::eft::System* mSystem
+field nw::eft::EmitterSet 8 s32 mCreatedEmitterNum
+field nw::eft::EmitterSet 10 nw::eft::EmitterInstance* mEmitters[8]
+field nw::eft::EmitterSet F0 s32 mResourceId
+field nw::eft::EmitterSet F4 s32 mEmitterSetId
+field nw::eft::EmitterInstance C nw::eft::EmitterSet* mEmitterSet
+field nw::eft::System 10 nw::eft::EmitterSet* mEmitterSets
+func 002E4E10 void nw::eft::System::recreateEmitterSet(nw::eft::EmitterSet* emitterSet, s32 resourceId, s32 emitterSetId, s32 groupId)
+func 002E54A4 bool nw::eft::System::createEmitterSet(nw::eft::Handle* handle, const sead::Matrix34f& mtx, s32 emitterSetId, s32 resourceId, s32 groupId, u32 emitterMask)
+same S_002E3BF0 nw::eft::EmitterSet
+field nw::eft::EmitterSet 30 nw::eft::EmitterController mControllers[8]
+field nw::eft::EmitterSet FC sead::Matrix34f mMatrixSRT
+field nw::eft::EmitterSet 12C sead::Matrix34f mMatrixRT
+field nw::eft::EmitterSet 15C sead::Vector3f mMatrixScale
+field nw::eft::EmitterSet 168 sead::Vector2f mOwnParticleScale
+field nw::eft::EmitterSet 170 sead::Vector2f mEmissionScale
+field nw::eft::EmitterSet 178 sead::Vector2f mParticleScale
+field nw::eft::EmitterSet 180 sead::Vector3f mVolumeScale
+field nw::eft::EmitterSet 18C sead::Color4f mColor
+field nw::eft::EmitterSet 19C f32 mOutwardSpeedRatio
+field nw::eft::EmitterSet 1A0 f32 mDirectionSpeedRatio
+field nw::eft::EmitterSet 1A4 f32 mRandomSpeedRatio
+field nw::eft::EmitterSet 1A8 sead::Vector3f mAddedVelocity
+field nw::eft::EmitterSet 1B4 sead::Vector3f mDirection
+field nw::eft::EmitterSet 1C0 s32 mStartFrame
+field nw::eft::EmitterSet 1C4 s32 mEmissionPointNum
+field nw::eft::EmitterSet 1C8 sead::Vector3f* mEmissionPoints
+field nw::eft::EmitterSet 1CD bool mHasDirection
+field nw::eft::EmitterSet 1CF bool mHasEndlessParticles
+func 0024DD44 void nw::eft::EmitterSet::kill()
+func 002E3BF0 void nw::eft::EmitterSet::killEndlessEmitters()
+same S_002E3C48 nw::eft::EmitterSet
+func 002E3C48 nw::eft::EmitterSet::EmitterSet()
+func 003409A4 s32 nw::snd::internal::driver::MultiVoice::getCurrentPlayingSample()
+func 00338678 s32 nn::snd::Voice::getPlayPosition()
+field nngx::Program E24 f32 mGasAccumulationMax
+field nngx::Program E28 f32 mGasAttenuation
+func 00226B04 s32 copyStringAt(sead::WBufferedSafeString* dst, s32 at, const sead::WSafeString& src, s32 copyLength)
+field nw::snd::internal::BasicSound 94 u32 mUpdateCounter
+slot al::Se 34 s32 getPlayedFrame()
+field al::SoundControlParam 8 f32 mLpfFreq
+field al::BgmLinePlayer 20 f32 mLpfFreq
+func 001E176C void sead::SoundHandle::setLpfFreq(f32 lpfFreq)
+func 001E8D0C void al::BgmLinePlayer::setLpfFreq(f32 lpfFreq)
+func 001EA5B0 void al::BgmLineDirector::setStageLineLpfFreq(f32 lpfFreq)
+note al::SoundVolumeControl The volume, pitch, low-pass filter, reverb and pause that somebody sets, combined with those of the controls above.
+field nw::snd::internal::CurveLfo 0 nw::snd::internal::CurveLfoParam mParam
+field nw::snd::internal::CurveLfoParam 8 u32 mDelay
+func 002291E0 void nw::snd::internal::CurveLfoParam::initialize()
+same S_002291E0 nw::snd::internal::CurveLfoParam
+field nw::snd::internal::driver::SequenceTrack 54 nw::snd::internal::CurveLfoParam mLfoParam
+field nw::snd::internal::driver::SequenceTrack 64 LfoTarget mLfoTarget
+field nw::snd::internal::driver::SequenceTrack 68 f32 mSweepPitch
+enum System/PhotoError u8 { cPhotoError_None = 0, cPhotoError_NotDone = 1, cPhotoError_InvalidParam = 2, cPhotoError_TableFull = 3, cPhotoError_NoNumberLeft = 4, cPhotoError_Failure = 5, cPhotoError_Broken = 6, cPhotoError_TooLarge = 7, cPhotoError_NoCard = 8, cPhotoError_WriteProtected = 9, cPhotoError_NoSpace = 10, cPhotoError_Canceled = 11, cPhotoError_ReadOnly = 13, cPhotoError_NotMounted = 14 }
+enum Library/Nw/AnimObjectType s32 { cAnimObjectType_Bone = 0, cAnimObjectType_MaterialColor = 1, cAnimObjectType_TextureSampler = 2, cAnimObjectType_TextureMapper = 3, cAnimObjectType_BlendOperation = 4, cAnimObjectType_TextureCoordinator = 5, cAnimObjectType_Model = 6, cAnimObjectType_Mesh = 7, cAnimObjectType_MeshNodeVisibility = 8, cAnimObjectType_TransformNode = 9, cAnimObjectType_CameraViewUpdater = 10, cAnimObjectType_CameraProjectionUpdater = 11, cAnimObjectType_Light = 12, cAnimObjectType_FragmentLight = 13, cAnimObjectType_VertexLight = 14, cAnimObjectType_HemiSphereLight = 15, cAnimObjectType_AmbientLight = 16, cAnimObjectType_Fog = 17 }
+field al::LayoutInitInfo 8 al::EffectSystem* mEffectSystem
+func 00297E04 void nn::applet::preloadErrEula()
+func 0030DD14 void nn::applet::preloadMiiSelector()
+func 00297E6C void nn::applet::waitForPreloadedErrEula()
+func 0030DD24 void nn::applet::waitForPreloadedMiiSelector()
+func 001D7460 void al::splitStringAtColon(sead::SafeString* head, sead::SafeString* tail, const sead::SafeString& string)
+class C_003D862C nw::gfx::Model
+same S_00167854 nw::gfx::Model
+same S_002B3338 nw::gfx::Model
+same S_0022E1FC_1C nw::gfx::Model
+size nw::gfx::Model 220
+file nw::gfx::Model Library/Nw/Model
+field nw::gfx::Material 1C nw::gfx::Model* mOwnerModel
+field nw::gfx::ModelDescription 14 nw::gfx::Model* mSharedMaterialModel
+field nw::gfx::ModelDescription 18 nw::gfx::Model* mSharedMeshNodeVisibilityModel
+field nw::gfx::Model 148 nw::gfx::AnimGroup* mMaterialAnimGroup
+field nw::gfx::Model 14C s32 mMaterialAnimGroupIndex
+field nw::gfx::Model 150 nw::gfx::AnimGroup* mVisibilityAnimGroup
+field nw::gfx::Model 154 s32 mVisibilityAnimGroupIndex
+field nw::gfx::Model 158 nw::ut::MoveArray* mPreRenderCallbacks
+field nw::gfx::Model 15C nw::ut::MoveArray* mPostRenderCallbacks
+field nw::gfx::Model 160 nw::os::IAllocator* mMaterialsAllocator
+field nw::gfx::Model 164 nw::gfx::Material** mMaterialsBegin
+field nw::gfx::Model 168 nw::gfx::Material** mMaterialsEnd
+field nw::gfx::Model 16C u32 mMaterialsCapacity
+field nw::gfx::Model 170 s32* mMeshOffsetsBegin
+field nw::gfx::Model 174 s32* mMeshOffsetsEnd
+field nw::gfx::Model 178 nw::os::IAllocator* mMeshNodeVisibilitiesAllocator
+field nw::gfx::Model 17C nw::gfx::ResMeshNodeVisibility* mMeshNodeVisibilitiesBegin
+field nw::gfx::Model 180 nw::gfx::ResMeshNodeVisibility* mMeshNodeVisibilitiesEnd
+field nw::gfx::Model 184 u32 mMeshNodeVisibilitiesCapacity
+field nw::gfx::Model 188 MaterialBufferOption mBufferOption
+field nw::gfx::Model 18C sead::Matrix34f unk18C
+field nw::gfx::Model 1BC sead::Matrix34f mNormalMtx
+field nw::gfx::Model 1EC nw::gfx::IMaterialActivator* mMaterialActivator
+field nw::gfx::Model 1F0 bool mIsMaterialActivatorOwner
+field nw::gfx::Model 1F5 bool mOriginalIsModelVisible
+field nw::gfx::Model 1F6 bool mIsModelVisible
+field nw::gfx::Model 1F7 u8 mShareFlags
+field nw::gfx::Model 1F8 nw::os::IAllocator* mOriginalMeshVisibilitiesAllocator
+field nw::gfx::Model 1FC bool* mOriginalMeshVisibilitiesBegin
+field nw::gfx::Model 200 bool* mOriginalMeshVisibilitiesEnd
+field nw::gfx::Model 204 u32 mOriginalMeshVisibilitiesCapacity
+field nw::gfx::Model 208 nw::os::IAllocator* mOriginalMeshNodeVisibilitiesAllocator
+field nw::gfx::Model 20C bool* mOriginalMeshNodeVisibilitiesBegin
+field nw::gfx::Model 210 bool* mOriginalMeshNodeVisibilitiesEnd
+field nw::gfx::Model 214 u32 mOriginalMeshNodeVisibilitiesCapacity
+field nw::gfx::Model 218 const nw::gfx::ModelDescription* mModelDescription
+func 002B3338 nw::gfx::Material::Material(nw::os::IAllocator* allocator, nw::gfx::ResMaterialData* original, s32 bufferNum, nw::gfx::Model* ownerModel)
+func 002B31D0 static nw::gfx::Material* nw::gfx::Material::create(nw::gfx::ResMaterialData* original, s32 bufferNum, nw::gfx::Model* ownerModel, nw::os::IAllocator* allocator)
+func 002AEB00 s32 nw::gfx::Model::createMeshes(nw::os::IAllocator* allocator)
+func 002AF8C8 s32 nw::gfx::Model::createMeshNodeVisibilities(nw::os::IAllocator* allocator)
+func 002AE8F0 s32 nw::gfx::Model::createMaterials(nw::os::IAllocator* allocator)
+func 002AE698 s32 nw::gfx::Model::createRenderCallbacks(nw::os::IAllocator* allocator)
+func 002AF014 s32 nw::gfx::Model::createAnimGroups(nw::os::IAllocator* allocator)
+func 002AED80 void nw::gfx::Model::bindMaterialAnimTargets(nw::gfx::AnimGroup* animGroup)
+func 002AF1F8 void nw::gfx::Model::bindVisibilityAnimTargets(nw::gfx::AnimGroup* animGroup)
+func 002AF454 void* nw::gfx::Model::getVisibilityAnimTarget(nw::anim::ResVisibilityAnimMember** member)
+func 002AF1B0 void nw::gfx::Model::destroyMeshes(nw::os::IAllocator* allocator, s32* meshOffsetsBegin, s32* meshOffsetsEnd)
+func 002AF590 static void nw::gfx::Model::addInitializeMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResModel* resource, u32 nodeFlags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup, MaterialBufferOption bufferOption, const nw::gfx::Model* sharedMaterialModel, const nw::gfx::Model* sharedMeshNodeVisibilityModel)
+func 002AFBA0 static nw::gfx::Model* nw::gfx::Model::create(C_003D81F0* parent, const nw::gfx::ResModel* resource, const nw::gfx::ModelDescription& description, nw::os::IAllocator* allocator)
+field nw::gfx::SceneBuilder 14 nw::gfx::Model* mSharedMaterialModel
+field nw::gfx::SceneBuilder 18 nw::gfx::Model* mSharedMeshNodeVisibilityModel
+note nw::gfx::Model A scene node with meshes and materials.
+local 00226B04 start=0,0.1.r4 length=0,0.3.r5 currentLength=0,0.10.r8 bufferSize=30,0.0.r0 copiedNum=36,1.0.r0 end=38,0.10.r0 source=1f,0.4.r0 string=0,0.8.r0
+enum Library/FileLoadState s32 { cFileLoadState_None = 0, cFileLoadState_Requested = 1, cFileLoadState_Loaded = 2, cFileLoadState_Done = 3 }
+field nngx::ContextState 604 s32 mVertexBaseAddress
+field nngx::ContextState 720 s32 mUsedArrayNum
+field nw::gfx::ResShape 2C s32 mPrimitiveSetNum
+field nw::gfx::ResShape 30 s32 mPrimitiveSetsOffset
+local 00191CDC meshFlags=8,0.0.r0 isSmoothSkinned=3e,0.0.r3 primitiveSetIter=13,0.3.r0 primitiveSetEnd=1c,0.0.r2 primitiveSet=21,1.0.r1 command=34,0.2.r0
+field GameDataFile 3C u8 mReserved
+field GameDataFile 44 s32 mReserved2[6]
+field GameDataCommon C s32 mReserved[8]
+class C_003D7EE0 nn::fnd::ExpHeap
+func 00392A3C nn::fnd::ExpHeap::~ExpHeap()
+same S_00283D70 nn::fnd::ExpHeap
+note nn::fnd::ExpHeap A heap whose blocks can be any size. This one has no lock of its own.
+func 002518E4 void al::WipeSimple::tryStartOpen(s32 frameNum)
+func 0012D088 void rp::hideGuideView3D()
+func 0012CCB0 void GuideView3D::show()
+func 002CF48C void rp::showGuideView3D()
+field al::SeadAudioPlayer 8 sead::AudioInitializer* mAudioInitializer
+func 002E22C4 void sead::AudioInitializer::loadSoundArchiveImpl(sead::Heap* heap)
+var 003E26B8 sead::AudioTask* sAudioTask
+var 00430404 sead::Vector3f sRailLineTopRotate
+field sead::RamReadStream 10 sead::RamStreamSrc mRamSrc
+field sead::RamWriteStream 10 sead::RamStreamSrc mRamSrc
+func 002F2D10 void sead::setAudioTaskInstance(sead::AudioTask* audioTask)
+class 003B2484 SpotlightNrvWait
+class 003C5E78 DossunTrace
+note DossunTrace The marks that a broken Dossun leaves behind; one of two pictures by chance.
+field DossunTail D8 DossunTrace* mTraceModel
+field DossunTrace 60 const char* mArchiveName
+func 0012BE04 DossunTrace::DossunTrace(const sead::SafeString& name, const char* archiveName)
+field StageScene 64 CourseClear* mCourseClearText
+class 003C5AA0 ChangeCover
+class 003C5D90 CourseClear
+class 003B79BC ChangeCoverNrvAppear
+class 003B79CC ChangeCoverNrvEnd
+class 003B79DC ChangeCoverNrvWait
+class 003B7C34 CourseClearNrvAppear
+class 003C07FC DossunTraceNrvAppear
+same S_0012A9A8 ChangeCover
+same S_0012BA04 CourseClear
+file ChangeCover Layout/ChangeCover
+file CourseClear Layout/CourseClear
+file C_003C5E78 Enemy/DossunTrace
+file F_0012BA04 Layout/CourseClearExeAppear
+note ChangeCover Covers the screen around the player when the scene changes.
+note CourseClear The headline of a cleared course; the last digit of the time left picks its fireworks.
+field ChangeCover 30 sead::Vector3f mPlayerPos
+field ChangeCover 3C f32 mScale
+field CourseClear 30 const char* mAppearEffectName
+field CourseClear 34 bool mIsLastCourse
+func 0012A9BC ChangeCover::ChangeCover(const char* name, const al::LayoutInitInfo& info)
+func 0012A964 bool ChangeCover::tryEnd()
+func 0012A9A8 void ChangeCover::setScalePercent(f32 percent)
+func 0012BB34 CourseClear::CourseClear(const al::LayoutInitInfo& info, const CourseId& courseId)
+func 0012BA04 void CourseClear::exeAppear()
+func 00213F38 void ChangeCover::updatePos(bool isInterpolate)
+class 003C6CC4 CounterMario
+class 003B7B4C CounterMarioNrvAppear
+class 003B7B5C CounterMarioNrvWait
+class 003B7B6C CounterMarioNrvFlash
+class 003B7B7C CounterMarioNrvEnd
+class 003B7B8C CounterMarioNrvHide
+class 003D2F68 Teresa
+file C_003C6CC4 Layout/CounterMario
+field CounterHolder 14 CounterMario* mCounterMario
+func 0013687C CounterMario::CounterMario(const al::LayoutInitInfo& info)
+class C_003C97B4 TelescopeArrow
+class 003C173C TelescopeArrowNrvWait
+same S_00154A84 TelescopeArrow
+file C_003C97B4 Layout/TelescopeArrow
+note TelescopeArrow The arrow over a target of the telescope; its place goes from near to far with the angle of the camera.
+field TelescopeTarget 60 TelescopeArrow* mArrow
+field TelescopeArrow 30 f32 mOffsetX
+field TelescopeArrow 34 f32 mOffsetY
+field TelescopeArrow 38 f32 mNearOffsetZ
+field TelescopeArrow 3C f32 mFarOffsetZ
+func 00154A84 void TelescopeArrow::updatePos(const sead::Vector3f& targetPos)
+func 00154C68 TelescopeArrow::TelescopeArrow(const char* name, const al::LayoutInitInfo& info, s32 type)
+class S_C_003C4894_4 CoinPopUpPool
+field CoinPopUpPool 0 s32 mItemNum
+field CoinPopUpPool 4 s32 mMaxItemNum
+field CoinPopUpPool 8 C_003D4864** mItems
+field CoinPopUpPool 5C s32 mEntryNum
+field CoinPopUpPool 60 s32 mMaxEntryNum
+field CoinPopUpPool 64 ItemPoolEntry** mEntries
+field CoinPopUpPool 68 ItemPoolEntry* mFreeEntry
+field CoinPopUpPool A70 sead::SafeString mItemName
+field CoinPopUpPool A78 s32 mNextItemIndex
+field ItemDirector 4 CoinPopUpPool* mPopCoinPool
+class C_003D4864 CoinPopUp
+same S_0031A94C CoinPopUp
+field CoinPopUp 68 IUseCoinObserver* mListener
+func 0031ADA4 CoinPopUp::CoinPopUp(IUseCoinObserver* listener)
+func 0031A94C void CoinPopUp::appearOnSpot(const sead::Vector3f& trans, const s32& lifeTime)
+class C_003D5424 Spotlight
+class 003B2464 SpotlightNrvAppear
+class 003B2474 SpotlightNrvEnd
+class 003B2494 SpotlightNrvHide
+class 003B1414 CoinPopUpNrvGot
+class 003B13F4 CoinPopUpNrvPopUp
+class 003B1424 CoinPopUpNrvDisappear
+class 003B1404 CoinPopUpNrvOnSpot
+same S_003233B4 Spotlight
+file C_003D5424 Layout/Spotlight
+file C_003D4864 Item/CoinPopUp
+note Spotlight Darkens the screen but for a round hole that follows the player.
+note CoinPopUp A coin that jumps out of something, or lies there for a while.
+field Spotlight 30 sead::Vector3f mPlayerPos
+field Spotlight 3C f32 mScale
+field Spotlight 40 f32 mTransparency
+field Spotlight 44 bool mIsNoAnim
+field CoinPopUp 70 sead::Quatf mPoseQuat
+field CoinPopUp 80 s32 mBoundNum
+field CoinPopUp 84 bool mIsCountUp
+field CoinPopUp 85 bool mIsFellAgain
+slot CoinPopUp 70 bool isGot()
+func 002172F8 void Spotlight::updatePos(bool isInterpolate)
+func 00323364 bool Spotlight::tryEnd()
+func 003233A8 void Spotlight::startAppear()
+func 003233B4 void Spotlight::setScalePercent(f32 percent)
+func 003233D4 void Spotlight::hide()
+func 003233FC Spotlight::Spotlight(const char* name, const al::LayoutInitInfo& info)
+func 0031A9C4 void CoinPopUp::appearWithVelocity(const sead::Vector3f& trans, const sead::Vector3f& velocity, bool isCountUp)
+func 0031AE5C CoinPopUp::CoinPopUp(const sead::SafeString& name)
+var 003F1148 SpotlightNrvWait sSpotlightNrvWait
+class 003BC638 TeresaNrvAppear
+class 003BC648 TeresaNrvAttackSuccess
+class 003BC658 TeresaNrvAttackTail
+class 003BC668 TeresaNrvChase
+class 003BC678 TeresaNrvChaseEnd
+class 003BC688 TeresaNrvWait
+class 003BC698 TeresaNrvWander
+class 003BC6A8 TeresaNrvTurn
+class 003BC6B8 TeresaNrvFind
+class 003BC6C8 TeresaNrvShyStart
+class 003BC6D8 TeresaNrvShyWait
+class 003BC6E8 TeresaNrvShyEndWait
+class 003BC6F8 TeresaNrvReaction
+class 003BC708 TeresaNrvReactionAppear
+class 003BC718 TeresaNrvDie
+class 003BC728 TeresaNrvReturnToArea
+same S_002186E8 Teresa
+file C_003D2F68 Enemy/Teresa
+note Teresa All three kinds of Boo that chase the player: its three names in the actor list differ in size and tail; it stays inside its areas, if it has any.
+field Teresa 64 al::AreaObjGroup* mAreaGroup
+field Teresa 68 al::AreaObj* mArea
+field Teresa 6C sead::Vector3f mAreaTrans
+field Teresa 78 sead::Vector3f mAreaEdgePos
+field Teresa 84 sead::Vector3f mInitTrans
+field Teresa 90 sead::Vector3f mPlayerTrans
+field Teresa 9C s32 mCoinNum
+field Teresa A4 TeresaType mType
+field Teresa A8 EnemyCounter* mEnemyCounter
+field Teresa AC s32 mReactionTimer
+field Teresa B0 s32 mMoveType
+slot Teresa 60 void setEnemyCounter(EnemyCounter* counter)
+func 0026D950 Teresa::Teresa(const sead::SafeString& name)
+func 002185D8 bool Teresa::tryStayInArea(const al::AreaObj* area)
+func 002186E8 bool Teresa::isFindPlayer()
+func 0021874C void Teresa::updateVelocity()
+func 0030AE44 void Teresa::exeChase()
+func 0030B2F4 void Teresa::exeWander()
+file F_0030AE44 Enemy/TeresaChase
+file F_0030B2F4 Enemy/TeresaWander
+field Dossun 94 DossunTrace* mTraceModel
+same S_00323290 Spotlight
+file F_00323290 Layout/SpotlightTransparency
+func 00323290 void Spotlight::setTransparency(s32 percent)
+class 003B7C44 CourseClearNrvWait
+file C_003D492C Item/CoinPopUpItemPose
+file C_003D4914 Item/CoinPopUpThrow
+func 0037FD90 void initTeresaStatics()
+func 00381474 void initCoinPopUpStatics()
+func 003819AC void initSpotlightStatics()
+func 00383F58 void initChangeCoverStatics()
+func 003840D8 void initCourseClearStatics()
+func 00384148 void initDossunTraceStatics()
+func 00384EEC void initCounterMarioStatics()
+func 00386B7C void initTelescopeArrowStatics()
+func 003983EC al::LiveActor* rp::createTeresa(const char* name)
+field CommonLayoutHolder 28 ChangeCover* mChangeCover
+class C_003CDA54 ProductStateTitle
+class C_003C6040 GhostPlayer
+class C_003C47A8 GameSystem
+class C_003D9BEC sead::NullStreamSrc
+note sead::NullStreamSrc A source without data: it reads nothing and takes in everything that is written. The name is ours.
+slot sead::NullStreamSrc 00 u32 read(void* data, u32 size)
+slot sead::NullStreamSrc 04 u32 write(const void* data, u32 size)
+slot sead::NullStreamSrc 08 s32 skip(s32 offset)
+slot sead::NullStreamSrc 0C void rewind()
+slot sead::NullStreamSrc 14 bool flush()
+file C_003D9BEC Library/Sead/NullStreamSrc
+var 003EF1B0 sead::NullStreamSrc sNullStreamSrc
+func 00387FA4 void initStreamStatics()
+var 003F13E8 void* sSegmentFuncs[27]
+var 003F1454 nw::ut::internal::RuntimeTypeInfo sAimTargetViewUpdaterTypeInfo
+var 003EF204 PlayerSoundReplacer sPlayerSoundReplacer_003EF204
+var 00424888 LuigiSoundReplacer sLuigiSoundReplacer_00424888
+class 003D96A0 sead::Audio3DMgr
+parent 003D70B0 sead::Audio3DMgr
+note C_003D70B0 A child of sead::Audio3DMgr that al::SeadAudioPlayer makes; it changes nothing.
+note sead::Audio3DMgr The manager of sounds with a place: nw's 3D manager and listener.
+file C_003D96A0 Library/Sead/Audio3DMgr
+slot sead::Audio3DMgr 00 const sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+func 0027A1F4 bool al::sendMsgKillerAttack(al::HitSensor* receiver, al::HitSensor* sender)
+func 0027A6F8 bool al::isMsgKillerAttack(u32 msg)
+field Tenten 64 bool mIsFaceFront
+field al::BgmPlayerBase 18 bool mIsMute
+func 002CC8C4 al::Se* rp::startSeUnlessMute(al::IUseAudioKeeper* user, const sead::SafeString& name)
+slot al::SoundListenerTarget 00 const sead::Vector3f& getCameraPos()
+slot al::SoundListenerTarget 04 const sead::Matrix34f* getCameraViewMtx()
+slot al::SoundListenerTarget 08 f32 getCameraFovyDegree()
+slot al::SoundListenerTarget 0C const sead::Vector3f& getTargetPos()
+under SoundListenerTargetCamera al::SoundListenerTarget
+under SoundListenerTargetPlayer al::SoundListenerTarget
+note al::SoundListenerTarget What the listener of the sounds follows: the camera and the place that it looks at.

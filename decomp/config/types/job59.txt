@@ -1,0 +1,83 @@
+same S_00240210 sead::AudioDataMgr
+note 001029E0 Empty: what follows when the network daemons could not be suspended.
+note 0010BC34 Shifts the mantissa of a denormal number until its top bit is set.
+note 001A36CC Unlike fadeOut, starts again with every call.
+note 001CA3C8 Goes over from the light of the previous area to that of the new one.
+note 001F6108 With all voices in use, takes away the one with the lowest priority, unless that is higher than the new one's.
+note 001F63D0 Moves the voice to its new place in the list, which is in order of priority.
+note 002B9A10 Without an animation, unbinds all of them.
+field al::ActionPadAndCameraInfo 25 bool mIsInFrameRange
+field al::ActionPadAndCameraInfo 28 f32 mLastShakeFrame
+field nn::snd::MasterSettings 23 u8 mSpeakerPosition
+field nn::snd::AuxEffects 0 nn::snd::SoftwareDelay* mDelay
+field C_003DA09C 24 sead::AudioDataMgr* mDataMgr
+field C_003DA09C 28 s32 mSoundArchive
+field sead::AudioDataMgr 228 C_003DA09C* unk228
+func 0010ADD4 s32 nn::gxlow::ipcReadHwRegs(s32* session, u32 address, void* data, u32 size)
+func 0010BC34 s32 _d2e_norm_op1(s32 exponent, s32 high, s32 low)
+func 0011C000 void ItemDirector::registerSuperStar(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 0011C418 void ItemDirector::registerPoison(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 001A36B0 void MasterVolume::startFadeIn(s32 index, s32 step)
+func 001A36CC void MasterVolume::startFadeOut(s32 index, s32 step)
+func 001C9810 void al::CollisionParts::syncMtx()
+func 001CA3C8 void al::ActorLightCtrl::updateInterpolation(al::ExecutorActorModelDrawBase* drawer)
+func 001CD014 void al::LayoutPaneGroup::hide()
+func 001CD044 void al::LayoutPaneGroup::show()
+func 001CE9D0 void al::AudioSystem::update()
+func 001D2C60 bool al::isMtpAnimOneTime(const al::LiveActor* actor, const char* animName)
+func 001D2C70 bool al::isMtsAnimOneTime(const al::LiveActor* actor, const char* animName)
+func 001E1A34 void al::ActionPadAndCameraCtrl::update(f32 frame, f32 frameRate)
+func 001F2FB4 s32 nn::dsp::ipcFlushDataCache(s32* session, s32 process, void* address, s32 size)
+func 001F2FEC s32 nn::dsp::ipcIsRecvDataReady(s32* session, u16 index, bool* isReady)
+func 001F3034 s32 nn::dsp::ipcSetSemaphoreMask(s32* session, u16 mask)
+func 001F3158 s32 nn::dsp::ipcInvalidateDataCache(s32* session, s32 process, void* address, s32 size)
+func 001F3190 s32 nn::dsp::ipcGetSemaphoreEvent(s32* session, s32* event)
+func 001F323C s32 nn::dsp::ipcRecvData(s32* session, u16 index, u16* data)
+func 001F5A4C static s32 nn::mic::InitializeImpl(nn::Handle* session, const char* serviceName)
+func 001F5ECC s32 nn::ndm::ipcResumeDaemons(u32 daemons)
+func 001F6108 nn::snd::Voice* nn::snd::VoiceManager::alloc(s32 priority, s32 callback, s32 callbackArg)
+func 001F63D0 void nn::snd::VoiceManager::changePriority(nn::snd::Voice* voice, s32 priority)
+func 001F6A60 void nn::snd::MasterSettings::setClippingMode(s32 mode)
+func 001F6A70 void nn::snd::MasterSettings::setMasterVolume(f32 volume)
+func 001F6A90 void nn::snd::MasterSettings::clearAuxCallback(s32 bus)
+func 001F6AB0 void nn::snd::MasterSettings::setSurroundDepth(f32 depth)
+func 001F6AD0 SndOutputMode nn::snd::MasterSettings::getOutputMode() const
+func 001F6B14 void nn::snd::MasterSettings::setSpeakerPosition(s32 position)
+func 001F6B24 void nn::snd::MasterSettings::updateDroppedFrameCount()
+func 001F6B80 bool nn::snd::MasterSettings::setAuxDelay(s32 bus, nn::snd::SoftwareDelay* delay)
+func 001F6C8C bool nn::snd::MasterSettings::setAuxReverb(s32 bus, nn::snd::SoftwareReverb* reverb)
+func 001F7CD8 void nn::snd::DspMasterSettings::setClippingMode(s32 mode)
+func 001F7D0C void nn::snd::DspMasterSettings::setMasterVolume(f32 volume)
+func 001F7D2C void nn::snd::DspMasterSettings::setSurroundDepth(f32 depth)
+func 001F7E4C void nn::snd::DspMasterSettings::setAuxReturnVolume(s32 bus, f32 volume)
+func 001F7EB0 bool nn::snd::DspMasterSettings::setSpeakerPosition(s32 position)
+func 001F8FC8 bool nn::snd::DspInterface::setHeadphoneConnected(bool isConnected)
+func 001FB20C void nn::snd::VoiceImpl::setLowPassFilterCoefs(const nn::snd::LowPassFilterCoefs* coefs)
+func 001FB29C void nn::snd::VoiceImpl::setPitch(f32 pitch)
+func 002B9A10 void nw::lyt::unbindAnimationLinks(nw::ut::internal::LinkListImpl* links, const nw::lyt::AnimTransform* animation)
+func 002DF45C void C_003DA09C::setDataMgr(sead::AudioDataMgr* dataMgr, s32 soundArchive)
+func 001F8F28 bool nn::snd::DspInterface::setVoiceAdpcmCoefs(s32 voice, const s16* coefs, nn::snd::DspInterface* unused)
+local 0010ADD4 savedDescriptor=0,0.8.r6 savedBuffer=0,0.9.r7 result=0,0.16.r0
+local 0010BC34 mantissa=c,1.0.r1 shift=c,1.1.r12 topBit=11,0.1.F0
+local 0011C000 item=13,1.0.r5
+local 0011C418 item=11,1.0.r5
+local 001A36B0 fader=0,0.2.r0
+local 001A36CC fader=0,0.2.r0
+local 001CA3C8 interpolateCount=7,0.2.r0 rate=48,0.0.s16 previousRate=52,0.32.s0
+local 001E1A34 playerTrans=20,0.1.r1 diffX=20,0.7.s1 diffY=20,0.8.s2 diffZ=20,0.9.s0 distance=20,0.13.s0
+local 001F2FB4 result=0,0.10.r0
+local 001F2FEC result=0,0.9.r0
+local 001F3034 result=0,0.8.r0
+local 001F3158 result=0,0.10.r0
+local 001F3190 result=0,0.6.r0
+local 001F323C result=0,0.9.r0
+local 001F5A4C srvResult=9,0.0.r0 result=16,0.6.r0
+local 001F5ECC result=0,0.7.r0
+local 001F6108 isLocked=15,0.0.r0 voice=50,0.1.r4 index=50,0.5.r0 lastCallback=46,0.1.r11 lastCallbackArg=46,0.3.k-56 lastPriority=25,0.1.r0 other=75,1.0.r0 lockCount=80,0.2.r0
+local 001F63D0 isLocked=0,0.6.r1 other=30,0.0.r0 lockCount=4c,0.2.r0
+local 001F6B80 isLocked=19,0.1.r2 lockCount=21,0.13.r0
+local 001F6C8C isLocked=19,0.1.r2 lockCount=21,0.13.r0
+local 001F7D2C fixedDepth=8,0.2.r1
+local 001F8F28 isLoaded=0,0.3.r0 configSide=7,0.4.r1
+local 001F8FC8 isLoaded=0,0.2.r0
+local 002B9A10 node=a,0.0.r4

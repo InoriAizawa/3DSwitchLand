@@ -1,0 +1,1020 @@
+class S_002C3614 nw::snd::FxBase
+class S_002C9310 sead::SoundHeapCtrl
+class S_002C8A34 nw::snd::internal::FrameHeapBlock
+class S_0034212C nw::gfx::AnimResultFloat
+class S_00342080 nw::gfx::AnimResultInt
+class S_003420A0 nw::gfx::AnimResultBool
+class S_00342174 nw::gfx::AnimResultTexture
+class S_00341F68 nw::gfx::AnimResultVector2
+class S_003422D0 nw::gfx::AnimResultRgbaColor
+class S_002CC570 nw::font::TextWriterVertex
+class C_003D36A0 Kinopio
+class C_003D3BF8 WoodBox
+class C_003D4470 WarpDoor
+class C_003D569C Telescope
+class C_003D2ED0 Tenten
+class C_003D2584 Luigi
+class C_003D4508 WarpLift
+class C_003D1644 AudioVolumeSettingAreaHolder
+class C_003D538C SamboHead
+class 003BC3EC SamboBodyNrvBlowDown
+class 003BC3FC SamboBodyNrvBlowDownByHead
+class 003BC3DC SamboBodyNrvMove
+class 003C0D94 TentenNrvBlowDown
+class 003C0D74 TentenNrvPressDown
+class 003C0D84 TentenNrvHipDropDown
+class 003C0D44 TentenNrvWait
+class 003BFEB4 KinopioNrvWait
+class 003BFEC4 KinopioNrvTurn
+class 003BFED4 KinopioNrvRailMove
+class 003BFEE4 KinopioNrvRailTurn
+class 003BFEF4 KinopioNrvTakeOut
+class 003BFF04 KinopioNrvJoy
+class 003BFF14 KinopioNrvScare
+class 003BFF24 KinopioNrvTrampled
+class 003BFF34 KinopioNrvSpin
+class 003BFF44 KinopioNrvReaction
+class 003BFFF0 LuigiNrvHelp
+class 003BFDEC WoodBoxNrvWait
+class 003BFDFC WoodBoxNrvBreak
+class 003BF6D0 TelescopeNrvWait
+class 003BF6E0 TelescopeNrvBindStart
+class 003BF6F0 TelescopeNrvLookStart
+class 003BF700 TelescopeNrvLook
+class 003BF710 TelescopeNrvLookEnd
+class 003BF720 TelescopeNrvReaction
+class 003BF730 TelescopeNrvReactionTail
+class 003BF740 TelescopeNrvReactionTailEnd
+class 003BF750 TelescopeNrvStepOnto
+class 003BF760 TelescopeNrvStepOff
+class 003BFBB4 WarpDoorNrvWait
+class 003BFBC4 WarpDoorNrvBindStart
+class 003BFBD4 WarpDoorNrvIn
+class 003BFBE4 WarpDoorNrvWarp
+class 003BFBF4 WarpDoorNrvOut
+class 003BFC34 WarpLiftNrvWait
+class C_003D0BE8 PlayerBindPuppetInfo
+class C_003D16F4 PlayerActionConditionBindEndSquat
+class C_003D1AEC PlayerActionConditionBindEndFall
+class C_003D170C PlayerActionConditionDashFront
+class C_003D1804 PlayerActionConditionInputFront
+class C_003D190C PlayerActionConditionInputTurn
+class C_003D173C PlayerActionConditionTouchFrontWall
+class C_003D1B1C PlayerActionConditionTouchUpperFrontWall
+class C_003D1754 PlayerActionConditionTouchCeiling
+class C_003D176C PlayerActionConditionNotNearWaterSurface
+class C_003D1A74 PlayerActionConditionNearWaterSurface
+class C_003D1A8C PlayerActionConditionNoWaterSurface
+class C_003D17D4 PlayerActionConditionCeilingHitFrame
+class C_003D181C PlayerActionConditionSuperStar
+class C_003D1834 PlayerActionConditionWearBox
+class C_003D18DC PlayerActionConditionWearPropeller
+class C_003D184C PlayerActionConditionTriggerJump
+class C_003D1984 PlayerActionConditionHoldJump
+class C_003D1ABC PlayerActionConditionTriggerAction
+class C_003D1B4C PlayerActionConditionTriggerLR
+class C_003D193C PlayerActionConditionEnableStandUp
+class C_003D1864 PlayerActionConditionEnterWater
+class C_003D187C PlayerActionConditionLeaveBackWall
+class C_003D18C4 PlayerActionConditionBrakeEndInputBack
+class C_003D18F4 PlayerActionConditionLastDamage
+class C_003D1954 PlayerActionConditionDamageSmallEnd
+class C_003D196C PlayerActionConditionUpperPunch
+class C_003D199C PlayerActionConditionJumpOnGround
+class C_003D19B4 PlayerActionConditionStopOnGround
+class C_003D1A5C PlayerActionConditionSquatOnGround
+class C_003D1AD4 PlayerActionConditionJumpAtBackWall
+class C_003D19E4 PlayerActionConditionHipDropLandJump
+class C_003D1B04 PlayerActionConditionJumpInputBack
+class C_003D1B34 PlayerActionConditionSquatJumpCharged
+class C_003D1784 PlayerActionBindEndSwimStand
+class C_003D17A8 PlayerSphereMoveChecker
+class C_003D1A14 PlayerActionConditionInputSquat
+parent C_003BFC34 al::NerveAction
+same S_002C3C30 nw::snd::internal::driver::HardwareManager
+same S_002C44D8_ nw::snd::internal::StreamDataInfo
+same S_002C7398 nw::snd::internal::driver::MultiVoice
+same S_003409B8 nw::snd::internal::driver::MultiVoice
+same S_002C4880 nw::snd::internal::driver::StreamSoundPlayer
+same S_002C4B98 nw::snd::internal::driver::StreamSoundPlayer
+same S_002C4E20 nw::snd::internal::driver::StreamSoundPlayer
+same S_002C5340 nw::snd::internal::driver::StreamSoundPlayer
+same S_002C667C nw::snd::internal::driver::SequenceSoundPlayer
+same S_002C81E8 nw::snd::internal::driver::Channel
+same S_002C7F84 nw::snd::internal::driver::Channel
+same S_002C936C nw::snd::SoundHeap
+same S_00341D68 nw::snd::internal::FrameHeap
+same S_002C6D30 nw::ut::internal::LinkListImpl
+same S_0034212C_ nw::gfx::AnimResultFloat
+same S_00342120 nw::gfx::AnimResultFloat
+same S_0034210C nw::gfx::AnimResultFloat
+same S_00342094_ nw::gfx::AnimResultInt
+same S_003420B4 nw::gfx::AnimResultBool
+same S_003420C0 nw::gfx::AnimResultBool
+same S_003420C0_ nw::gfx::AnimResultBool
+same S_003421A8 nw::gfx::AnimResultTexture
+same S_00341F68_ nw::gfx::AnimResultVector2
+same S_00341ED4_ nw::gfx::AnimResultVector2
+same S_00342010 nw::gfx::AnimResultVector2
+same S_003422D0_ nw::gfx::AnimResultRgbaColor
+same S_00342248_ nw::gfx::AnimResultRgbaColor
+same S_003421F8 nw::gfx::AnimResultRgbaColor
+same S_003421F8_ sead::Color4f
+same S_00342248 sead::Color4f
+same S_00343AC0 nw::font::Glyph
+same S_002CB8BC nw::font::CharStrmReader
+same S_002CB8F4 nw::font::CharStrmReader
+same S_002CB960 nw::font::CharStrmReader
+same S_002CB974 nw::font::CharStrmReader
+same S_0032262C SamboHead
+enum Library/Nw/StreamStartOffsetState u8 { cStreamStartOffsetState_None = 0, cStreamStartOffsetState_Waiting = 1, cStreamStartOffsetState_Applied = 2 }
+enum MapObj/WarpDoorChangeKind s32 { cWarpDoorChangeKind_None = 0, cWarpDoorChangeKind_Fire = 1, cWarpDoorChangeKind_RaccoonDog = 2 }
+struct nn::snd::DspAdpcmParam 26
+struct nw::gfx::AnimResultVector3 14
+struct nw::font::CharWidths 3
+struct nw::font::FontTextureGlyph 18
+struct nw::font::FontWidth C
+struct nw::font::FontCodeMap 10
+struct nw::font::FontInformation 18
+size nw::snd::FxBase C
+size nw::gfx::AnimResultVector2 10
+size nw::gfx::AnimResultRgbaColor 18
+size nw::font::TextWriterVertex 14
+file F_002C34E0 Library/Nw/HardwareManagerEffect
+file F_002C3968 Library/Nw/HardwareManagerUpdate
+file F_002C3C30 Library/Nw/HardwareManager
+file F_002C44D8 Library/Nw/StreamSoundPlayerPrepare
+file C_003D8FE0 Library/Nw/StreamSoundPlayerCallback
+file F_002C4B98 Library/Nw/StreamSoundPlayerLoad
+file F_002C5148 Library/Nw/StreamSoundPlayerVoice
+file F_002C5340 Library/Nw/StreamSoundPlayerTrack
+file F_002C55DC Library/Nw/StreamSoundPlayerRequest
+file F_002C5C5C Library/Nw/StreamSoundPlayerOpen
+file F_002C6370 Library/Nw/SequenceSoundPlayerTrack
+file F_002C666C Library/Nw/SequenceSoundPlayer
+file F_002C66F8 Library/Nw/SequenceSoundPlayerSkip
+file F_002C6BD8 Library/Nw/DisposeCallbackManager
+file C_003D9060 Library/Nw/MmlSequenceTrackAllocator
+file F_002C6DB8 Library/Nw/MultiVoiceSetup
+file F_002C7398 Library/Nw/MultiVoiceFilter
+file F_002C7530 Library/Nw/MultiVoiceCallback
+file F_002C7AB4 Library/Nw/MultiVoiceStart
+file F_002C7D10 Library/Nw/MultiVoiceMix
+file F_002C7EE0 Library/Nw/ChannelAlloc
+file F_002C7F78 Library/Nw/ChannelStart
+file F_002C876C Library/Nw/ChannelInit
+file F_002C89B0 Library/Nw/CurveLfo
+file C_003D90EC Library/Nw/SoundHeap
+file C_003D64B0 Library/Sound/SeadAudioPlayerHeapCtrl
+file F_002C8C34 Library/Nw/SoundFrameHeap
+file C_003D90B4 Library/Nw/WaveSound
+file F_002C9190 Library/Nw/SoundHeapDispose
+file F_002C936C Library/Nw/SoundHeapState
+file F_002C42F4 Library/Nw/BasicSoundPlayerParam
+file F_002C8960 Library/Nw/ChannelParam
+file C_003D9110 Library/Nw/BlendOperationInt
+file C_003D9134 Library/Nw/BlendOperationBool
+file F_002C94B0 Library/Nw/PlayPolicyLoop
+file C_003D9158 Library/Nw/BlendOperationFloat
+file C_003D917C Library/Nw/BlendOperationTexture
+file C_003D91A0 Library/Nw/BlendOperationVector2
+file C_003D91C4 Library/Nw/BlendOperationVector3
+file F_002C9534 Library/Nw/PlayPolicyOnetime
+file C_003D91F8 Library/Nw/BlendOperationRgbaColor
+file F_002C9638 Library/Nw/AnimSetupTexturePattern
+file F_002C9CC8 Library/Nw/FloatCurveRepeat
+file F_002CB71C Library/Nw/ResFontTexture
+file C_003D92EC Library/Nw/ResFont
+file F_002CB8BC Library/Nw/CharStrmReader
+file F_002CC398 Library/Nw/TextureObject
+file F_002CC784 Layout/OneUpLayoutStart
+file F_002CC834 Library/Collision/TriangleWallCode
+file F_002CCA3C Player/GhostPlayerStop
+file F_002CCAB0 Item/ItemAppearPopCoinThree
+file F_002CCCEC MapObj/BlockRailRiderSetOnArrow
+file C_003D52F4 Enemy/SamboBody
+file F_002CCE6C Player/GhostPlayerRestart
+file C_003D2ED0 Enemy/Tenten
+file F_002CCF9C Item/ItemAppearKinokoSuper
+file F_002CD0F0 Player/PlayerFireCheck
+file C_003D36A0 Npc/Kinopio
+file F_002CD1F8 Item/ItemAppearCoinByBlowDown
+file F_002CD390 Layout/GuideView3DEnable
+file F_002CD420 Item/ItemAppearCountUpCoinThree
+file F_002CD5D8 Layout/WindowConfirmStart
+file F_002CD89C Demo/DemoAnimCamera
+file C_003D3BF8 MapObj/WoodBox
+file F_002CDA24 Player/PlayerFigureSuper
+file F_002CDD34 Camera/ScreenRadius
+file F_002CDE9C Item/ItemAppearOnSpot
+file F_002CE708 Layout/GuideView3DIsEnable
+file F_002CE7E4 Player/PuppetSilhouetteShow
+file F_002CE914 Item/CoinRotateInWater
+file C_003D569C MapObj/Telescope
+file F_002CE980 Player/PlayerWearBoxEnable
+file F_002CEA38 Library/Camera/CameraTargetPos
+file F_002CECC0 Player/PlayerBoomerangCheck
+file F_002CEEEC Layout/PaneWorldText
+file F_002CF0C4 Player/PuppetDamageFloor
+file F_002CF114 Player/PuppetItemGetInvalidate
+file F_002CF17C Player/PlayerRaccoonDogCheck
+file C_003BFC34 MapObj/WarpLiftWait
+file F_002CF27C Layout/PaneWorldTextShort
+file F_002CF368 Item/ItemAppearCountUpCoinAtStep
+file F_002CF464 Player/PlayerFigureRaccoonDogAny
+file F_002CF524 Layout/WindowConfirmSingleStart
+file F_002CF64C Player/PlayerRaccoonDogSpecialCheck
+file F_002CF6A8 Player/PlayerPropellerBlockRemove
+file F_002CF704 Player/PlayerUpperPunchStart
+file C_003D4470 MapObj/WarpDoor
+file F_002CF880 Item/ItemAppearKinokoSuperForward
+file F_002CF9A0 Player/PuppetMoveInput
+file C_003C13C4 MapObj/TreeAAppearItem
+file F_002D0578 Item/ItemAppearPopUpForward
+file F_002D0D68 Player/PlayerFigureRaccoonDog
+file F_002D0D8C Item/ItemAppearBoomerangFlowerPopUpAbove
+file F_002D0E18 Layout/PaneCollectCoin
+file F_002D10B0 Layout/PaneWorldCourseText
+file C_003AE108 Player/PatapataWingWarperWarp
+file F_002D1598 Item/ItemAppearKinokoSuperOrLeafPopUpAbove
+file F_002D188C Player/PlayerPowerUpCheck
+file F_002D1948 Player/PlayerVelocityGet
+file F_002D197C Player/PlayerWallActionCheck
+file F_002D1D50 Player/PlayerFigureSuperOrMini
+file C_003D1644 Area/AudioVolumeSettingAreaHolder
+file F_002D2A3C Sound/PlayerVoiceMario
+file F_002D2BEC System/EmptyFunction002D2BEC
+file F_002D3420 Library/Collision/TriangleNotFloor
+file F_002D36C4 System/EmptyFunction002D36C4
+file F_002D37C8 Library/Effect/EffectEmitterMtx
+file C_003D16F4 Player/PlayerActionConditionBindEndSquat
+file C_003D1AEC Player/PlayerActionConditionBindEndFall
+file C_003D170C Player/PlayerActionConditionDashFront
+file C_003D1804 Player/PlayerActionConditionInputFront
+file C_003D190C Player/PlayerActionConditionInputTurn
+file C_003D173C Player/PlayerActionConditionTouchFrontWall
+file C_003D1B1C Player/PlayerActionConditionTouchUpperFrontWall
+file C_003D1754 Player/PlayerActionConditionTouchCeiling
+file C_003D176C Player/PlayerActionConditionNotNearWaterSurface
+file C_003D1A74 Player/PlayerActionConditionNearWaterSurface
+file C_003D1A8C Player/PlayerActionConditionNoWaterSurface
+file C_003D17D4 Player/PlayerActionConditionCeilingHitFrame
+file C_003D181C Player/PlayerActionConditionSuperStar
+file C_003D1834 Player/PlayerActionConditionWearBox
+file C_003D18DC Player/PlayerActionConditionWearPropeller
+file C_003D184C Player/PlayerActionConditionTriggerJump
+file C_003D1984 Player/PlayerActionConditionHoldJump
+file C_003D1ABC Player/PlayerActionConditionTriggerAction
+file C_003D1B4C Player/PlayerActionConditionTriggerLR
+file C_003D193C Player/PlayerActionConditionEnableStandUp
+file C_003D1864 Player/PlayerActionConditionEnterWater
+file C_003D187C Player/PlayerActionConditionLeaveBackWall
+file C_003D18C4 Player/PlayerActionConditionBrakeEndInputBack
+file C_003D18F4 Player/PlayerActionConditionLastDamage
+file C_003D1954 Player/PlayerActionConditionDamageSmallEnd
+file C_003D196C Player/PlayerActionConditionUpperPunch
+file C_003D199C Player/PlayerActionConditionJumpOnGround
+file C_003D19B4 Player/PlayerActionConditionStopOnGround
+file C_003D1A5C Player/PlayerActionConditionSquatOnGround
+file C_003D1AD4 Player/PlayerActionConditionJumpAtBackWall
+file C_003D19E4 Player/PlayerActionConditionHipDropLandJump
+file C_003D1B04 Player/PlayerActionConditionJumpInputBack
+file C_003D1B34 Player/PlayerActionConditionSquatJumpCharged
+file C_003D1784 Player/PlayerActionBindEndSwimStand
+file C_003D17A8 Player/PlayerSphereMoveChecker
+file C_003D1A14 Player/PlayerActionConditionInputSquat
+note nw::snd::FxBase An effect on one of the auxiliary buses. Slot 0C ends it, slot 10 works on a frame's samples.
+note 002C34E0 fadeTime in milliseconds; 0 ends the effects at once.
+note 002C36B0 Runs the bus's effects over a sound frame and measures how long that takes.
+note 002C44D8 The stream's header is there: sets up channels and tracks, asks for the first blocks and allocates the voices.
+note 002C48B8 Works out how many blocks fit into the buffers and where to start.
+note 002C4B98 A block is in the buffers: hands it to the voices.
+note 002C5C5C Opens the stream and has its header loaded in the background.
+note 002C6474 Does nothing when the player has no such bank.
+note 002C66F8 offsetType 0: offset in ticks, 1: in milliseconds.
+note 002C6BD8 Tells all callbacks that the memory is about to go away.
+note 002C7434 Decodes the samples before the start offset, only for the state that the decoder has there.
+note 002C8A34 The callback is told when the block goes away.
+note 002C8C34 Returns the new level, or -1 when there is no memory left for it.
+note nw::gfx::AnimResultFloat The flags have one bit for each component that holds a value.
+note nw::gfx::AnimResultTexture The offset counts from its own place.
+note nw::gfx::BlendOperationFloat Adds a weighted value to the result, or sets it when the result is still empty.
+note 003420C0 True as soon as one of the animations says so.
+note 002C9CE8 The curve is made of two others, whose values are added up.
+note nw::font::FontCodeMap Turns codes into numbers of letters. mMappingMethod 0: one after the other, 1: with a table, 2: a sorted list of pairs to search.
+note 00343978 Keeps the last letter that was asked for. 0xFFFF when the font doesn't have it.
+note 003438E4 Returns the three bytes of a CharWidths.
+note SamboBody One of the round parts of the cactus Sambo below its head. When the head is hit, all of them are blown down.
+note Tenten A ladybug that walks or flies in a row out of a generator, which moves it. Stepping on it gives count-up coins or a coin that pops out.
+note Kinopio Toad in a stage: waits, cheers, is scared or walks a rail, and hands out an item or turns on a switch when the player comes near.
+note WoodBox A wooden crate that a roll, a tail, a fire ball or a ground pound breaks; it can hold an item and leaves a trace on the ground.
+note Telescope The binoculars the player looks through. While looking, the gyro and the stick turn the view, L and R zoom, and the linked targets appear.
+note WarpDoor A door that takes the player to the next one linked to it. The change doors turn the player into fire or raccoon form on the way.
+note AudioVolumeSettingAreaHolder Holds the volume of a group of sounds while the player is in an area that asks for it.
+note 002D37C8 Puts the emitter at the position or the matrix, moved by the effect's own offset and scaled by its scale.
+note 002CEEEC World text with its number behind a space, for the file select.
+note 002CE958 For that many frames the player's input does nothing after the puppet is let go.
+note PlayerActionConditionBindEndSquat Whether the object that held the player let go of them into a squat.
+note PlayerActionConditionBindEndFall Whether the object that held the player let go of them in the normal way.
+note PlayerActionConditionDashFront Whether the dash button has been held toward the front within the last few frames.
+note PlayerActionConditionInputFront Whether the stick points within 45 degrees of the player's front.
+note PlayerActionConditionInputTurn Whether the stick points so far from the front that the standing player turns first.
+note PlayerActionConditionNotNearWaterSurface Whether the swimming player left the surface: none was found, or it is too far above or below.
+note PlayerActionConditionNearWaterSurface Whether the water's surface is close enough above the swimming player to go up to it.
+note PlayerActionConditionCeilingHitFrame Whether the player has hit the ceiling for at least that many frames.
+note PlayerActionConditionEnterWater Whether the player came back into the water after having been out of it.
+note PlayerActionConditionLeaveBackWall Whether the player sliding down a wall lets go: the wall is gone for 4 frames or the stick points away long enough.
+note PlayerActionConditionBrakeEndInputBack Whether the brake is over and the stick still points back.
+note PlayerActionConditionLastDamage Whether the damage was the last one; with an action given, that action is asked first.
+note PlayerActionConditionHipDropLandJump Whether jump is pressed right after landing from a ground pound.
+note PlayerActionConditionSquatJumpCharged Whether the jump out of the squat is fully charged.
+note PlayerActionBindEndSwimStand Swims in place after an object let go of the player under water; the object may give the animation that starts it.
+note PlayerSphereMoveChecker Moves a sphere along a line and keeps the hits, sorted from near to far. Used to see whether there is room to stand up.
+note PlayerActionConditionInputSquat Whether squat is held; the code is the same as that of PlayerActionConditionHoldSquat.
+field nn::snd::DspAdpcmParam 0 u16 mCoefficients[16]
+field nn::snd::DspAdpcmParam 20 nn::snd::AdpcmContext mContext
+field nw::snd::FxBase 4 nw::ut::internal::LinkListNode mLink
+field sead::SoundHeapCtrl 0 nw::snd::SoundHeap* mHeap
+field nw::snd::internal::driver::StreamSoundPlayer 87 bool mIsLoadDelayed
+field nw::snd::internal::driver::StreamSoundPlayer 8F StreamStartOffsetState mStartOffsetState
+field nw::snd::internal::driver::SequenceSoundPlayer 68 s32 mSkipTickCounter
+field nw::snd::internal::driver::SequenceSoundPlayer 6C f32 mSkipTimeCounter
+field nw::snd::internal::driver::SequenceSoundPlayer EC const void* mBankFiles[4]
+field nw::snd::internal::driver::MultiVoice 50 u8 mSampleFormat
+field nw::snd::internal::driver::Channel 60 nn::snd::AdpcmContext mAdpcmContexts[2]
+field nw::snd::internal::driver::Channel 6C nn::snd::AdpcmContext mAdpcmLoopContexts[2]
+field nw::snd::internal::driver::Channel 78 s32 mLoopStartFrame
+field nw::snd::internal::driver::Channel 7C bool mIsLoop
+field nw::snd::internal::driver::Channel 120 s32 mLength
+field nw::snd::internal::driver::Channel 124 u8 mPanMode
+field nw::snd::internal::driver::Channel 125 u8 mPanCurve
+field nw::snd::internal::driver::Channel 128 u8 mKeyGroup
+field nw::snd::internal::driver::Channel 129 u8 mInterpolationType
+field al::SeadAudioPlayer 18 sead::SoundHeapCtrl* mHeapCtrl
+field nw::snd::internal::WaveSound 190 void* mTempSpecialHandle
+field nw::gfx::AnimResultFloat 4 u32 mFlags
+field nw::gfx::AnimResultFloat 8 f32 mValue
+field nw::gfx::AnimResultInt 4 u32 mFlags
+field nw::gfx::AnimResultInt 8 s32 mValue
+field nw::gfx::AnimResultBool 4 u32 mFlags
+field nw::gfx::AnimResultBool 8 bool mValue
+field nw::gfx::AnimResultTexture 4 u32 mFlags
+field nw::gfx::AnimResultTexture 8 s32 mTextureOffset
+field nw::gfx::AnimResultVector2 4 u32 mFlags
+field nw::gfx::AnimResultVector2 8 sead::Vector2f mValue
+field nw::gfx::AnimResultVector3 4 u32 mFlags
+field nw::gfx::AnimResultVector3 8 sead::Vector3f mValue
+field nw::gfx::AnimResultRgbaColor 4 u32 mFlags
+field nw::gfx::AnimResultRgbaColor 8 sead::Color4f mValue
+field nw::font::CharWidths 0 s8 mLeft
+field nw::font::CharWidths 1 u8 mGlyphWidth
+field nw::font::CharWidths 2 s8 mCharWidth
+field nw::font::FontTextureGlyph 0 u8 mCellWidth
+field nw::font::FontTextureGlyph 1 u8 mCellHeight
+field nw::font::FontTextureGlyph 2 s8 mBaselinePos
+field nw::font::FontTextureGlyph 3 u8 mMaxCharWidth
+field nw::font::FontTextureGlyph 4 s32 mSheetSize
+field nw::font::FontTextureGlyph 8 u16 mSheetNum
+field nw::font::FontTextureGlyph A u16 mSheetFormat
+field nw::font::FontTextureGlyph C u16 mCellNumPerRow
+field nw::font::FontTextureGlyph E u16 mCellNumPerColumn
+field nw::font::FontTextureGlyph 10 u16 mSheetWidth
+field nw::font::FontTextureGlyph 12 u16 mSheetHeight
+field nw::font::FontTextureGlyph 14 u8* mSheetImage
+field nw::font::FontWidth 0 u16 mIndexBegin
+field nw::font::FontWidth 2 u16 mIndexEnd
+field nw::font::FontWidth 4 nw::font::FontWidth* mNext
+field nw::font::FontWidth 8 nw::font::CharWidths mTable[1]
+field nw::font::FontCodeMap 0 u16 mCodeBegin
+field nw::font::FontCodeMap 2 u16 mCodeEnd
+field nw::font::FontCodeMap 4 u16 mMappingMethod
+field nw::font::FontCodeMap 8 nw::font::FontCodeMap* mNext
+field nw::font::FontCodeMap C u16 mMapInfo[1]
+field nw::font::FontInformation 0 u8 mFontType
+field nw::font::FontInformation 1 s8 mLineFeed
+field nw::font::FontInformation 2 u16 mAlterCharIndex
+field nw::font::FontInformation 4 nw::font::CharWidths mDefaultWidths
+field nw::font::FontInformation 7 u8 mEncoding
+field nw::font::FontInformation 8 nw::font::FontTextureGlyph* mGlyph
+field nw::font::FontInformation C nw::font::FontWidth* mWidths
+field nw::font::FontInformation 10 nw::font::FontCodeMap* mCodeMaps
+field nw::font::FontInformation 14 u8 mHeight
+field nw::font::FontInformation 15 u8 mWidth
+field nw::font::FontInformation 16 u8 mAscent
+field nw::font::ResFontBase 8 nw::font::FontInformation* mFontInfo
+field nw::font::ResFontBase 10 s32 mWrapFilter
+field nw::font::ResFontBase 14 u16 mLastCode
+field nw::font::ResFontBase 16 u16 mLastGlyphIndex
+field nw::font::TextWriterVertex 0 sead::Vector2f mPosition
+field nw::font::TextWriterVertex 8 nw::ut::Color8 mColor
+field nw::font::TextWriterVertex C sead::Vector2f mTexCoord
+field SamboBody 60 u32 mBlowDownMsg
+field SamboBody 64 SamboHead* mHead
+field SamboBody 68 EnemyStateBlowDown* mStateBlowDown
+field SamboHead B4 s32 mInvincibleTimer
+field SamboHead D0 EnemyStateBlowDown* mStateBlowDown
+field Tenten 68 EnemyStateBlowDown* mStateBlowDown
+field Tenten 6C EnemyStatePressDown* mStateHipDropDown
+field Tenten 70 bool mIsCountUpCoin
+field Kinopio 60 sead::Quatf mInitQuat
+field Kinopio 70 s32 mFaceStep
+field Kinopio 74 s32 mItemKind
+field Kinopio 78 bool mIsItemThrown
+field Kinopio 7C KinopioPropeller* mPropeller
+field Kinopio 80 bool mIsSmile
+field Kinopio 84 f32 mRailSpeed
+field Kinopio 88 s32 mWaitKind
+field Kinopio 8C s32 mWalkKind
+field Kinopio 90 SeRepeater* mHelpSeRepeater
+field Luigi 74 s32 mHelpSeStep
+field WoodBox 60 al::LiveActor* mBreakModel
+field WoodBox 64 WoodBoxTrace* mTrace
+field WoodBox 68 ItemType mItemType
+field WoodBox 6C bool mIsInWater
+field WoodBox 6D bool mIsLeaveTrace
+field WoodBox 70 sead::Vector3f mShadowSize
+field Telescope 60 PlayerBindPuppet* mPuppet
+field Telescope 64 GyroInput* mGyroInput
+field Telescope 68 al::SimpleLayoutAppearWait* mScopeLayout
+field Telescope 6C al::SimpleLayoutAppearWait* mGuideLayout
+field Telescope 70 al::CameraTicket* mCameraTicket
+field Telescope 74 al::CameraParamVision* mVisionParam
+field Telescope 78 al::LiveActor** mTargets
+field Telescope 7C s32 mTargetNum
+field Telescope 80 f32 mFovyMin
+field Telescope 84 f32 mFovyMax
+field Telescope 88 f32 mYawMax
+field Telescope 8C sead::Vector3f mPrevDir
+field Telescope 98 al::CollisionObj* mCollisionObj
+field Telescope 9C const char* mPrevSoundListenerPoser
+field WarpDoor 60 PlayerBindPuppet* mPuppet
+field WarpDoor 64 WarpDoor* mExitDoor
+field WarpDoor 68 al::CameraTicket* mExitCamera
+field WarpDoor 6C al::HitSensor* mPlayerSensor
+field WarpDoor 70 sead::Quatf mPuppetStartQuat
+field WarpDoor 80 sead::Vector3f mPuppetStartTrans
+field WarpDoor 8C sead::Vector3f mInitTrans
+field WarpDoor 98 sead::Vector3f mFrontPos
+field WarpDoor A4 s32 mWallTouchFrame
+field WarpDoor A8 WarpDoorChangeKind mChangeKind
+field WarpDoor AC bool mIsHiddenUntilUsed
+field WarpLift 60 PlayerBindPuppet* mPuppet
+field WarpLift 64 s32 mPointNum
+field WarpLift 68 s32 mWaitFrame
+field WarpLift 6C sead::Vector3f* mPointTranses
+field WarpLift 70 sead::Quatf* mPointQuats
+field WarpLift 78 sead::Vector3f mPuppetOffset
+field PlayerInput 41 bool mIsTriggerPaddle
+field PlayerInput 42 bool mIsHoldPaddle
+field PlayerInput 43 bool mIsTriggerLR
+field PlayerInput 44 bool mIsHoldLR
+field PlayerBindPuppet 38 IUsePlayerInputFrame* mInputTriggerResetter
+field PlayerBindPuppet 34 bool mIsBindEndNormal
+field PlayerBindPuppet 35 bool mIsBindEndSquat
+field PlayerBindPuppet 36 bool mIsTouchDamageFloor
+field AudioVolumeSettingAreaHolder 64 al::AreaObjGroup* mAreaObjGroup
+field PlayerActionConditionBindEndSquat 4 PlayerBindPuppetInfo* mBindPuppetInfo
+field PlayerActionConditionBindEndFall 4 PlayerBindPuppetInfo* mBindPuppetInfo
+field PlayerActionConditionDashFront 4 PlayerInput* mInput
+field PlayerActionConditionDashFront 8 PlayerProperty* mProperty
+field PlayerActionConditionDashFront C s32 mNoDashFrame
+field PlayerActionConditionInputFront 4 PlayerInput* mInput
+field PlayerActionConditionInputFront 8 PlayerProperty* mProperty
+field PlayerActionConditionInputTurn 4 PlayerInput* mInput
+field PlayerActionConditionInputTurn 8 PlayerProperty* mProperty
+field PlayerActionConditionTouchFrontWall 4 PlayerCollision* mCollision
+field PlayerActionConditionTouchUpperFrontWall 4 PlayerCollision* mCollision
+field PlayerActionConditionTouchCeiling 4 PlayerCollision* mCollision
+field PlayerActionConditionNotNearWaterSurface 4 PlayerWaterHeightChecker* mWaterHeightChecker
+field PlayerActionConditionNotNearWaterSurface 8 PlayerFigureStatus* mFigureStatus
+field PlayerActionConditionNearWaterSurface 4 PlayerWaterHeightChecker* mWaterHeightChecker
+field PlayerActionConditionNearWaterSurface 8 PlayerFigureStatus* mFigureStatus
+field PlayerActionConditionNoWaterSurface 4 PlayerWaterHeightChecker* mWaterHeightChecker
+field PlayerActionConditionCeilingHitFrame 4 PlayerCeilingHitCounter* mCeilingHitCounter
+field PlayerActionConditionCeilingHitFrame 8 s32 mFrame
+field PlayerActionConditionSuperStar 4 PlayerSuperStar* mSuperStar
+field PlayerActionConditionWearBox 4 PlayerWearBox* mWearBox
+field PlayerActionConditionWearPropeller 4 PlayerWearBox* mWearBox
+field PlayerActionConditionTriggerJump 4 PlayerInput* mInput
+field PlayerActionConditionHoldSquat 4 PlayerInput* mInput
+field PlayerActionConditionHoldJump 4 PlayerInput* mInput
+field PlayerActionConditionTriggerAction 4 PlayerInput* mInput
+field PlayerActionConditionTriggerLR 4 PlayerInput* mInput
+field PlayerActionConditionEnableStandUp 4 PlayerStandUpChecker* mStandUpChecker
+field PlayerActionConditionEnterWater 4 PlayerProperty* mProperty
+field PlayerActionConditionEnterWater 8 PlayerAreaChecker* mAreaChecker
+field PlayerActionConditionEnterWater C bool mIsOutOfWater
+field PlayerActionConditionLeaveBackWall 4 PlayerInput* mInput
+field PlayerActionConditionLeaveBackWall 8 PlayerCollision* mCollision
+field PlayerActionConditionLeaveBackWall C s32 mInputAwayFrame
+field PlayerActionConditionLeaveBackWall 10 s32 mNoWallFrame
+field PlayerActionConditionBrakeEndInputBack 4 PlayerInput* mInput
+field PlayerActionConditionBrakeEndInputBack 8 PlayerProperty* mProperty
+field PlayerActionConditionBrakeEndInputBack C PlayerActionBrake_4* mBrake
+field PlayerActionConditionLastDamage 4 PlayerActionBind_C* mBind
+field PlayerActionConditionLastDamage 8 PlayerDamageKeeper* mDamageKeeper
+field PlayerActionConditionDamageSmallEnd 4 IUsePlayerActionEnd* mDamageSmall
+field PlayerActionConditionUpperPunch 4 PlayerUpperPunchTimer* mUpperPunchTimer
+field PlayerActionConditionJumpOnGround 4 PlayerCollision* mCollision
+field PlayerActionConditionJumpOnGround 8 PlayerProperty* mProperty
+field PlayerActionConditionJumpOnGround C PlayerInput* mInput
+field PlayerActionConditionStopOnGround 4 PlayerProperty* mProperty
+field PlayerActionConditionStopOnGround 8 PlayerInput* mInput
+field PlayerActionConditionStopOnGround C PlayerCollision* mCollision
+field PlayerActionConditionSquatOnGround 4 PlayerCollision* mCollision
+field PlayerActionConditionSquatOnGround 8 PlayerProperty* mProperty
+field PlayerActionConditionSquatOnGround C PlayerInput* mInput
+field PlayerActionConditionJumpAtBackWall 4 PlayerInput* mInput
+field PlayerActionConditionJumpAtBackWall 8 PlayerCollision* mCollision
+field PlayerActionConditionHipDropLandJump 4 IUsePlayerAnimator* mAnimator
+field PlayerActionConditionHipDropLandJump 8 PlayerCollision* mCollision
+field PlayerActionConditionHipDropLandJump C PlayerInput* mInput
+field PlayerActionConditionJumpInputBack 4 PlayerInput* mInput
+field PlayerActionConditionJumpInputBack 8 PlayerProperty* mProperty
+field PlayerActionConditionSquatJumpCharged 4 PlayerActionSquat_4* mSquat
+field PlayerActionBindEndSwimStand 34 PlayerBindPuppetInfo* mBindPuppetInfo
+field PlayerActionBindEndSwimStand 38 sead::FixedSafeString<128> mBindEndAnimName
+field PlayerBindEndParam 8 const char* mSwimAnimName
+field PlayerSphereMoveChecker 4 s32 mHitNumMax
+field PlayerSphereMoveChecker 8 s32 mHitNum
+field PlayerSphereMoveChecker C f32* mHitDistances
+field PlayerSphereMoveChecker 10 sead::Vector3f* mHitPositions
+field PlayerSphereMoveChecker 14 al::Triangle* mHitTriangles
+field PlayerSphereMoveChecker 18 al::SphereMoveHitInfo* mHitInfos
+field PlayerSphereMoveChecker 20 s32* mSortedIndices
+field PlayerActionConditionInputSquat 4 PlayerInput* mInput
+slot nw::snd::internal::driver::StreamSoundPlayer_40 08 void onUpdateFrame()
+slot nw::snd::internal::driver::StreamSoundPlayer_40 0C void onUpdateAudioFrame()
+slot nw::snd::internal::driver::StreamSoundPlayer_40 10 void onShutdown()
+slot nw::snd::SoundHeap 08 void* alloc(u32 size)
+slot al::SeadAudioPlayer_4 08 s32 saveHeapState()
+slot al::SeadAudioPlayer_4 0C void loadHeapState(s32 level)
+slot al::SeadAudioPlayer_4 10 s32 getHeapLevel()
+slot nw::gfx::BlendOperationInt 08 bool blend(nw::gfx::AnimResultInt* result, void* work, const nw::gfx::AnimResultInt* source, const f32* weight)
+slot nw::gfx::BlendOperationInt 0C bool normalize(nw::gfx::AnimResultInt* result, void* work)
+slot nw::gfx::BlendOperationInt 14 void copyResultToTarget(s32* target, const nw::gfx::AnimResultInt* result)
+slot nw::gfx::BlendOperationInt 18 void copyTargetToResult(nw::gfx::AnimResultInt* result, const s32* target)
+slot nw::gfx::BlendOperationBool 08 bool blend(nw::gfx::AnimResultBool* result, void* work, const nw::gfx::AnimResultBool* source, const f32* weight)
+slot nw::gfx::BlendOperationBool 14 void copyResultToTarget(bool* target, const nw::gfx::AnimResultBool* result)
+slot nw::gfx::BlendOperationBool 18 void copyTargetToResult(nw::gfx::AnimResultBool* result, const bool* target)
+slot nw::gfx::BlendOperationFloat 08 bool blend(nw::gfx::AnimResultFloat* result, void* work, const nw::gfx::AnimResultFloat* source, const f32* weight)
+slot nw::gfx::BlendOperationFloat 14 void copyResultToTarget(f32* target, const nw::gfx::AnimResultFloat* result)
+slot nw::gfx::BlendOperationFloat 18 void copyTargetToResult(nw::gfx::AnimResultFloat* result, const f32* target)
+slot nw::gfx::BlendOperationTexture 14 void copyResultToTarget(s32* target, const nw::gfx::AnimResultTexture* result)
+slot nw::gfx::BlendOperationTexture 18 void copyTargetToResult(nw::gfx::AnimResultTexture* result, const s32* target)
+slot nw::gfx::BlendOperationVector2 08 bool blend(nw::gfx::AnimResultVector2* result, void* work, const nw::gfx::AnimResultVector2* source, const f32* weight)
+slot nw::gfx::BlendOperationVector2 14 void copyResultToTarget(sead::Vector2f* target, const nw::gfx::AnimResultVector2* result)
+slot nw::gfx::BlendOperationVector2 18 void copyTargetToResult(nw::gfx::AnimResultVector2* result, const sead::Vector2f* target)
+slot nw::gfx::BlendOperationVector3 08 bool blend(nw::gfx::AnimResultVector3* result, void* work, const nw::gfx::AnimResultVector3* source, const f32* weight)
+slot nw::gfx::BlendOperationVector3 14 void copyResultToTarget(sead::Vector3f* target, const nw::gfx::AnimResultVector3* result)
+slot nw::gfx::BlendOperationVector3 18 void copyTargetToResult(nw::gfx::AnimResultVector3* result, const sead::Vector3f* target)
+slot nw::gfx::BlendOperationRgbaColor 08 bool blend(nw::gfx::AnimResultRgbaColor* result, void* work, const nw::gfx::AnimResultRgbaColor* source, const f32* weight)
+slot nw::gfx::BlendOperationRgbaColor 14 void copyResultToTarget(sead::Color4f* target, const nw::gfx::AnimResultRgbaColor* result)
+slot nw::gfx::BlendOperationRgbaColor 18 void copyTargetToResult(nw::gfx::AnimResultRgbaColor* result, const sead::Color4f* target)
+slot nw::font::ResFontBase 08 s32 getWidth()
+slot nw::font::ResFontBase 0C s32 getHeight()
+slot nw::font::ResFontBase 10 s32 getAscent()
+slot nw::font::ResFontBase 14 s32 getDescent()
+slot nw::font::ResFontBase 24 s32 getLineFeed()
+slot nw::font::ResFontBase 38 s32 getCharWidth(s32 code)
+slot nw::font::ResFontBase 3C s32 getCharWidths(s32 code)
+slot nw::font::ResFontBase 40 void getGlyph(nw::font::Glyph* glyph, s32 code)
+slot nw::font::ResFontBase 48 s32 getCharacterEncoding()
+slot nw::font::ResFontBase 4C s32 getBaselinePos()
+slot nw::font::ResFontBase 5C bool isLinearFilterEnabledAtSmall()
+slot nw::font::ResFontBase 60 bool isLinearFilterEnabledAtLarge()
+slot nw::font::ResFontBase 64 s32 getTextureWrapFilterValue()
+slot nw::font::ResFontBase 68 s32 getActiveSheetNum()
+slot PlayerInput 50 bool isHoldPaddle()
+slot PlayerInput 54 bool isTriggerLR()
+slot PlayerBindPuppet 30 IUsePlayerInputFrame* getInputTriggerResetter()
+slot PlayerBindPuppet 68 void updateTouchDamageFloor()
+slot PlayerBindPuppet 80 void requestBindEndNormal()
+slot PlayerBindPuppet 84 void requestBindEndSquat()
+slot PlayerBindPuppetInfo 00 bool isBindEndNormal()
+slot PlayerBindPuppetInfo 04 bool isBindEndSquat()
+slot PlayerBindPuppetInfo 08 bool isTouchDamageFloor()
+slot PlayerActionConditionBindEndSquat 0C void setup()
+slot PlayerActionConditionBindEndFall 0C void setup()
+slot PlayerActionConditionDashFront 0C void setup()
+slot PlayerActionConditionInputFront 0C void setup()
+slot PlayerActionConditionInputTurn 0C void setup()
+slot PlayerActionConditionTouchFrontWall 0C void setup()
+slot PlayerActionConditionTouchUpperFrontWall 0C void setup()
+slot PlayerActionConditionTouchCeiling 0C void setup()
+slot PlayerActionConditionNotNearWaterSurface 0C void setup()
+slot PlayerActionConditionNearWaterSurface 0C void setup()
+slot PlayerActionConditionNoWaterSurface 0C void setup()
+slot PlayerActionConditionCeilingHitFrame 0C void setup()
+slot PlayerActionConditionSuperStar 0C void setup()
+slot PlayerActionConditionWearBox 0C void setup()
+slot PlayerActionConditionWearPropeller 0C void setup()
+slot PlayerActionConditionTriggerJump 0C void setup()
+slot PlayerActionConditionHoldSquat 0C void setup()
+slot PlayerActionConditionHoldJump 0C void setup()
+slot PlayerActionConditionTriggerAction 0C void setup()
+slot PlayerActionConditionTriggerLR 0C void setup()
+slot PlayerActionConditionEnableStandUp 0C void setup()
+slot PlayerActionConditionEnterWater 0C void setup()
+slot PlayerActionConditionLeaveBackWall 0C void setup()
+slot PlayerActionConditionBrakeEndInputBack 0C void setup()
+slot PlayerActionConditionLastDamage 0C void setup()
+slot PlayerActionConditionDamageSmallEnd 0C void setup()
+slot PlayerActionConditionUpperPunch 0C void setup()
+slot PlayerActionConditionJumpOnGround 0C void setup()
+slot PlayerActionConditionStopOnGround 0C void setup()
+slot PlayerActionConditionSquatOnGround 0C void setup()
+slot PlayerActionConditionJumpAtBackWall 0C void setup()
+slot PlayerActionConditionHipDropLandJump 0C void setup()
+slot PlayerActionConditionJumpInputBack 0C void setup()
+slot PlayerActionConditionSquatJumpCharged 0C void setup()
+slot PlayerActionBrake 1C bool isEnd()
+slot PlayerConst 68 s32 getDashFrontKeepFrame()
+slot PlayerConst 16C f32 getWallSlideEndInputFrame()
+slot PlayerConst 2F8 f32 getTurnStartDegree()
+slot PlayerConst 3A8 f32 getSwimSurfaceStartHeight()
+slot PlayerConst 3AC f32 getSwimSurfaceEndHeight()
+slot PlayerConst 3B0 f32 getMiniSwimSurfaceStartHeight()
+slot PlayerConst 3B4 f32 getMiniSwimSurfaceEndHeight()
+slot PlayerSphereMoveChecker 00 bool check(const sead::Vector3f& start, const sead::Vector3f& move, f32 radius)
+slot PlayerActionConditionInputSquat 0C void setup()
+slot WarpLiftNrvWait 08 const char* getActionName()
+func 002C34E0 void nw::snd::internal::driver::HardwareManager::clearEffects(s32 bus, s32 fadeTime)
+func 002C354C void nw::snd::internal::driver::HardwareManager::setDelay(s32 bus, nn::snd::SoftwareDelay* delay)
+func 002C35B0 void nw::snd::internal::driver::HardwareManager::setReverb(s32 bus, nn::snd::SoftwareReverb* reverb)
+func 002C3614 bool nw::snd::internal::driver::HardwareManager::appendEffect(s32 bus, nw::snd::FxBase* effect)
+func 002C36B0 static void nw::snd::internal::driver::HardwareManager::auxCallback(nn::snd::AuxBusData* data, s32 sampleNum, s32 bus)
+func 002C3C30 nw::snd::internal::driver::HardwareManager* nw::snd::internal::driver::HardwareManager::destruct()
+func 002C44D8 bool nw::snd::internal::driver::StreamSoundPlayer::onHeaderLoaded(const nw::snd::internal::StreamDataInfo* dataInfo, const nw::snd::internal::driver::StreamTrackInfo* trackInfos, const nn::snd::DspAdpcmParam* adpcmParams, const nn::snd::AdpcmContext* loopContexts, s32 dataBlockOffset, s32 trackCount, s32 channelCount, s32 requestIndex)
+func 002C48B8 bool nw::snd::internal::driver::StreamSoundPlayer::setupBlocks()
+func 002C4880 void nw::snd::internal::driver::StreamSoundPlayer::setTrackPan(u32 trackFlags, f32 pan)
+func 002C4E20 void nw::snd::internal::driver::StreamSoundPlayer::setTrackVolume(u32 trackFlags, f32 volume)
+func 002C5340 void nw::snd::internal::driver::StreamSoundPlayer::setTrackSurroundPan(u32 trackFlags, f32 pan)
+func 002C4F28 void nw::snd::internal::driver::StreamSoundPlayer::updateTrackVoices(nw::snd::internal::driver::StreamTrack* track)
+func 002C4B98 bool nw::snd::internal::driver::StreamSoundPlayer::onBlockLoaded(s32 bufferBlockIndex, s32 blockIndex, s32 sampleNum, bool isLoopStart, bool isLastBlock)
+func 002C5148 static void nw::snd::internal::driver::StreamSoundPlayer::voiceCallback(nw::snd::internal::driver::MultiVoice* voice, s32 status, nw::snd::internal::driver::StreamChannel* channel)
+func 002C55DC void nw::snd::internal::driver::StreamSoundPlayer::requestLoadBlock()
+func 002C5C5C bool nw::snd::internal::driver::StreamSoundPlayer::prepare(s32 startOffsetType, s32 startOffset, void* streamBuffer, s32 streamBufferSize, nw::snd::SoundArchive* soundArchive, s32 fileId)
+func 003409B8 bool nw::snd::internal::driver::MultiVoice::isPlaying()
+func 002C6370 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackLpfFreq(u32 trackFlags, f32 freq)
+func 002C6388 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackSilence(u32 trackFlags, bool isSilence, s32 fadeTime)
+func 002C640C void nw::snd::internal::driver::SequenceSoundPlayer::setLocalVariable(s32 varNo, s16 value)
+func 002C6418 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackModDepth(u32 trackFlags, f32 depth)
+func 002C6430 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackModSpeed(u32 trackFlags, f32 speed)
+func 002C6448 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackPanRange(u32 trackFlags, f32 range)
+func 002C6460 static void nw::snd::internal::driver::SequenceSoundPlayer::setGlobalVariable(s32 varNo, s16 value)
+func 002C6474 bool nw::snd::internal::driver::SequenceSoundPlayer::setTrackBankIndex(u32 trackFlags, s32 bankIndex)
+func 002C6508 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackTranspose(u32 trackFlags, s8 transpose)
+func 002C6588 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackSurroundPan(u32 trackFlags, f32 pan)
+func 002C65A0 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackBiquadFilter(u32 trackFlags, s32 type, f32 value)
+func 002C6630 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackVelocityRange(u32 trackFlags, f32 range)
+func 002C667C void nw::snd::internal::driver::SequenceSoundPlayer::setUserProcCallback(void* callback, s32 callbackArg)
+func 002C66F8 void nw::snd::internal::driver::SequenceSoundPlayer::skip(s32 offsetType, s32 offset)
+func 002C6BD8 void nw::snd::internal::driver::DisposeCallbackManager::dispose(const void* address, u32 size)
+func 002C6D30 nw::ut::internal::LinkListImpl* nw::ut::internal::LinkListImpl::destruct()
+func 002C6DB8 void nw::snd::internal::driver::MultiVoice::setup(const nw::snd::internal::WaveInfo& waveInfo)
+func 002C6F00 void nw::snd::internal::driver::MultiVoice::setPanMode(u8 panMode)
+func 002C6F64 void nw::snd::internal::driver::MultiVoice::setPanCurve(u8 panCurve)
+func 002C6FDC void nw::snd::internal::driver::MultiVoice::calcMix(s32 channel, nn::snd::MixParam* mix)
+func 002C7398 void nw::snd::internal::driver::MultiVoice::setAdpcmCoefs(s32 channel, s16* coefs)
+func 002C7434 static void nw::snd::internal::driver::MultiVoice::calcAdpcmContext(nn::snd::AdpcmContext* context, s16* coefs, u32 sampleNum, u8* data)
+func 002C7488 void nw::snd::internal::driver::MultiVoice::setInterpolationType(s32 type)
+func 002C7AB4 void nw::snd::internal::driver::MultiVoice::start()
+func 002C7EE0 static nw::snd::internal::driver::Channel* nw::snd::internal::driver::Channel::alloc(s32 voiceNum, s32 priority, s32 callback, s32 callbackArg)
+func 002C7F78 void nw::snd::internal::driver::Channel::setBiquadFilter(s32 type, f32 value)
+func 002C7F84 void nw::snd::internal::driver::Channel::appendWaveBuffers(const nw::snd::internal::WaveInfo& waveInfo, u32 startOffset)
+func 002C81E8 void nw::snd::internal::driver::Channel::start(const nw::snd::internal::WaveInfo& waveInfo, s32 length, u32 startOffset)
+func 002C876C void nw::snd::internal::driver::Channel::initParam(s32 callback, s32 callbackArg)
+func 002C89B0 void nw::snd::internal::CurveLfo::reset()
+func 002C8A34 void* nw::snd::internal::FrameHeap::alloc(u32 size, s32 disposeCallback, s32 callbackArg)
+func 002C8C80 nw::snd::internal::FrameHeap::FrameHeap()
+func 002C8C9C nw::snd::internal::FrameHeap::~FrameHeap()
+func 002C8B6C void nw::snd::internal::FrameHeap::loadState(s32 level)
+func 002C8C34 s32 nw::snd::internal::FrameHeap::saveState()
+func 00341D68 s32 nw::snd::internal::FrameHeap::getCurrentLevel()
+func 002C9190 static void nw::snd::SoundHeap::disposeCallback(const void* address, u32 size, s32 callbackArg)
+func 002C936C s32 nw::snd::SoundHeap::saveState()
+func 002C9364 s32 sead::SoundHeapCtrl::saveState()
+func 002C9310 void sead::SoundHeapCtrl::loadState(s32 level, s32 a2, s32 a3)
+func 00341F7C static bool nw::gfx::blendVector(const void* operation, void* result, const void* source, s32 componentNum, f32 weight)
+func 00342018 static void nw::gfx::copyVectorToResult(const void* operation, void* result, const f32* target, s32 componentNum)
+func 002C9CC8 static f32 nw::anim::clampAtStart(f32 frame, f32 startFrame, f32 endFrame)
+func 002C9CD8 static f32 nw::anim::clampAtEnd(f32 frame, f32 startFrame, f32 endFrame)
+func 002C9D98 static f32 nw::anim::repeatBeforeStart(f32 frame, f32 startFrame, f32 endFrame)
+func 002C9E24 static f32 nw::anim::repeatAfterEnd(f32 frame, f32 startFrame, f32 endFrame)
+func 002C9D48 static f32 nw::anim::repeatMirroredBeforeStart(f32 frame, f32 startFrame, f32 endFrame)
+func 002C9DD4 static f32 nw::anim::repeatMirroredAfterEnd(f32 frame, f32 startFrame, f32 endFrame)
+func 002C9CE8 f32 nw::anim::ResFloatCurve::evaluateSum(f32 frame)
+func 00343978 u16 nw::font::ResFontBase::findGlyphIndex(s32 code)
+func 002CB80C nw::ut::BinaryFileHeader* nw::font::ResFont::removeResource()
+func 002CB8BC u16 nw::font::CharStrmReader::readNextCharSjis()
+func 002CB8F4 u16 nw::font::CharStrmReader::readNextCharUtf8()
+func 002CB960 u16 nw::font::CharStrmReader::readNextCharUtf16()
+func 002CB974 u16 nw::font::CharStrmReader::readNextCharCp1252()
+func 002CC570 nw::font::TextWriterVertex::TextWriterVertex()
+func 002CC398 static void nw::font::loadTexture(u16 width, u16 height, s32 format, const void* image, bool isLinearSmall, bool isLinearLarge)
+func 00321BE4 void SamboBody::startLand()
+func 00321C98 void SamboBody::startWait()
+func 00321E00 bool SamboBody::isBlowDown() const
+func 00321E38 void SamboBody::startMove(s32 index, s32 interval)
+func 00321E84 SamboBody::SamboBody(const sead::SafeString& name)
+func 0032262C void SamboHead::blowDownWithBody(u32 msg)
+func 003227D8 bool SamboHead::isInvincibleEnd() const
+func 003227EC void SamboHead::startInvincible()
+func 003231DC SamboHead::SamboHead(const sead::SafeString& name)
+func 002CCDEC void rp::appearCountUpCoin(al::LiveActor* actor)
+func 0030A374 Tenten::Tenten(const sead::SafeString& name)
+func 00311AB4 void Kinopio::exeWait()
+func 00311CE8 Kinopio::Kinopio(const sead::SafeString& name)
+func 002CD114 void rp::startItemAppearSe(al::IUseAudioKeeper* user, ItemType itemType, s32 kind)
+func 002F87CC void Luigi::onSwitchOnA()
+func 002F87AC void Luigi::onSwitchOffA()
+func 002F8998 Luigi::Luigi(const sead::SafeString& name)
+func 00314770 WoodBox::WoodBox(const sead::SafeString& name)
+func 002CD9C0 bool rp::isSensorHeightInRange(const al::HitSensor* other, const al::HitSensor* self, f32 height)
+func 002D1824 al::CameraTicket* rp::initObjectProgramableCamera(const al::LiveActor* actor, const al::ActorInitInfo& info, const char* name, s32 interpoleFrame)
+func 00324324 void Telescope::startLook()
+func 0032447C void Telescope::updateCamera(const sead::Vector3f& dir, f32 rate)
+func 00324654 void Telescope::updateLook()
+func 00324DCC void Telescope::endLook()
+func 00324FEC Telescope::Telescope(const sead::SafeString& name)
+func 002CE958 void rp::setPuppetInputInvalidFrame(PlayerBindPuppet* puppet, s32 frame)
+func 00319AD4 WarpDoor::WarpDoor(const sead::SafeString& name)
+func 002CF7D0 void rp::changePlayerFigureFireByDoor(al::HitSensor* playerSensor)
+func 002D0FE8 void rp::changePlayerFigureRaccoonDogByDoor(al::HitSensor* playerSensor)
+func 00319D70 WarpLift::WarpLift(const sead::SafeString& name)
+func 002CF1A0 bool rp::isPuppetHoldSquat(const PlayerBindPuppet* puppet)
+func 002CF5C0 void rp::endBindSquatAndPuppetNull(PlayerBindPuppet** puppet)
+func 002CF0C4 void rp::updatePuppetTouchDamageFloor(PlayerBindPuppet* puppet)
+func 002CD0F0 bool rp::isPlayerFire(const al::HitSensor* playerSensor)
+func 002CF17C bool rp::isPlayerRaccoonDog(const al::HitSensor* playerSensor)
+func 002CECC0 bool rp::isPlayerBoomerang(const al::HitSensor* playerSensor)
+func 002CF64C bool rp::isPlayerRaccoonDogSpecial(const al::HitSensor* playerSensor)
+func 002D0D68 bool rp::isPlayerFigureRaccoonDog()
+func 002D0E84 bool rp::isPlayerFigureRaccoonDogSpecial()
+func 002CF464 bool rp::isPlayerFigureRaccoonDogOrSpecial()
+func 002CD390 void rp::enableGuideView3D()
+func 002CE708 bool rp::isEnableGuideView3D()
+func 002CC8F4 bool rp::isPuppetTouchWall(const PlayerBindPuppet* puppet)
+func 002CE980 bool rp::isPlayerEnableWearBox(const al::HitSensor* playerSensor)
+func 002CE9A0 bool al::isDamageFireFloor(const al::Triangle& triangle)
+func 002CF0E8 s32 al::getCameraInterpoleFrame(const al::CameraTicket* ticket)
+func 002CF0D0 s32 rp::getDemoAnimCameraFrameMax(const al::CameraTicket* ticket)
+func 003287D4 f32 al::AnimCamera::getAnimFrameMax() const
+func 002CEEEC void rp::setPaneWorldText(al::LayoutActor* layout, const char* paneName, const CourseId& courseId)
+func 002CF27C void rp::setPaneWorldTextShort(al::LayoutActor* layout, const char* paneName, const CourseId& courseId)
+func 002D113C void rp::setPaneWorldCourseText(al::LayoutActor* layout, const char* paneName, const CourseId& courseId)
+func 002D10CC bool rp::isMsgTailAttackInHeight(u32 msg, const al::HitSensor* other, const al::HitSensor* self)
+func 002D0E18 void rp::calcPlayerMiddleLayoutPos(sead::Vector2f* layoutPos)
+func 002D1768 void rp::appearItemKinokoSuperOrFireFlowerPopUp(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002D1BE8 void rp::appearItemKinokoSuperOrBoomerangFlowerPopUp(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002D0D8C void rp::appearItemBoomerangFlowerPopUpAbove(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002D1598 void rp::appearItemKinokoSuperOrLeafPopUpAbove(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002D12AC void al::endCurrentObjectCamera()
+func 002D197C bool rp::isPlayerWallSlide()
+func 002D19B0 bool rp::isPlayerWallJump(s32 playerIndex)
+func 002D1DA0 AudioVolumeSettingAreaHolder::AudioVolumeSettingAreaHolder()
+func 002D3420 bool al::isNotFloorTriangle(const al::Triangle& triangle)
+func 002D37C8 void al::updateEffectEmitterMtx(al::EffectEmitter* emitter, const al::EffectInfo* info, const sead::Vector3f* pos, const sead::Matrix34f* mtx)
+func 002D1E0C PlayerActionConditionBindEndSquat::PlayerActionConditionBindEndSquat(PlayerBindPuppetInfo* bindPuppetInfo)
+func 002D36D8 PlayerActionConditionBindEndFall::PlayerActionConditionBindEndFall(PlayerBindPuppetInfo* bindPuppetInfo)
+func 002D1F18 PlayerActionConditionDashFront::PlayerActionConditionDashFront(PlayerInput* input, PlayerProperty* property)
+func 002D27A4 PlayerActionConditionInputFront::PlayerActionConditionInputFront(PlayerInput* input, PlayerProperty* property)
+func 002D2BD4 PlayerActionConditionInputTurn::PlayerActionConditionInputTurn(PlayerInput* input, PlayerProperty* property)
+func 002D1F7C PlayerActionConditionTouchFrontWall::PlayerActionConditionTouchFrontWall(PlayerCollision* collision)
+func 002D3754 PlayerActionConditionTouchUpperFrontWall::PlayerActionConditionTouchUpperFrontWall(PlayerCollision* collision)
+func 002D204C PlayerActionConditionNotNearWaterSurface::PlayerActionConditionNotNearWaterSurface(PlayerWaterHeightChecker* waterHeightChecker, PlayerFigureStatus* figureStatus)
+func 002D3584 PlayerActionConditionNearWaterSurface::PlayerActionConditionNearWaterSurface(PlayerWaterHeightChecker* waterHeightChecker, PlayerFigureStatus* figureStatus)
+func 002D35B8 PlayerActionConditionNoWaterSurface::PlayerActionConditionNoWaterSurface(PlayerWaterHeightChecker* waterHeightChecker)
+func 002D26E0 PlayerActionConditionCeilingHitFrame::PlayerActionConditionCeilingHitFrame(PlayerCeilingHitCounter* ceilingHitCounter, s32 frame)
+func 002D27CC PlayerActionConditionSuperStar::PlayerActionConditionSuperStar(PlayerSuperStar* superStar)
+func 002D27F0 PlayerActionConditionWearBox::PlayerActionConditionWearBox(PlayerWearBox* wearBox)
+func 002D2AB8 PlayerActionConditionWearPropeller::PlayerActionConditionWearPropeller(PlayerWearBox* wearBox)
+func 002D2814 PlayerActionConditionTriggerJump::PlayerActionConditionTriggerJump(PlayerInput* input)
+func 002D3148 PlayerActionConditionInputSquat::PlayerActionConditionInputSquat(PlayerInput* input)
+func 002D3654 PlayerActionConditionTriggerAction::PlayerActionConditionTriggerAction(PlayerInput* input)
+func 002D37B4 PlayerActionConditionTriggerLR::PlayerActionConditionTriggerLR(PlayerInput* input)
+func 002D2C00 PlayerActionConditionEnableStandUp::PlayerActionConditionEnableStandUp(PlayerStandUpChecker* standUpChecker)
+func 002D2880 PlayerActionConditionEnterWater::PlayerActionConditionEnterWater(PlayerProperty* property, PlayerAreaChecker* areaChecker)
+func 002D2A18 PlayerActionConditionLeaveBackWall::PlayerActionConditionLeaveBackWall(PlayerInput* input, PlayerCollision* collision)
+func 002D2A7C PlayerActionConditionBrakeEndInputBack::PlayerActionConditionBrakeEndInputBack(PlayerInput* input, PlayerProperty* property, PlayerActionBrake_4* brake)
+func 002D2B0C PlayerActionConditionLastDamage::PlayerActionConditionLastDamage(PlayerDamageKeeper* damageKeeper, PlayerActionBind_C* bind)
+func 002D2C24 PlayerActionConditionDamageSmallEnd::PlayerActionConditionDamageSmallEnd(IUsePlayerActionEnd* damageSmall)
+func 002D2C48 PlayerActionConditionUpperPunch::PlayerActionConditionUpperPunch(PlayerUpperPunchTimer* upperPunchTimer)
+func 002D2CC0 PlayerActionConditionJumpOnGround::PlayerActionConditionJumpOnGround(PlayerCollision* collision, PlayerProperty* property, PlayerInput* input)
+func 002D2D2C PlayerActionConditionStopOnGround::PlayerActionConditionStopOnGround(PlayerProperty* property, PlayerInput* input, PlayerCollision* collision)
+func 002D34C0 PlayerActionConditionSquatOnGround::PlayerActionConditionSquatOnGround(PlayerCollision* collision, PlayerProperty* property, PlayerInput* input)
+func 002D36AC PlayerActionConditionJumpAtBackWall::PlayerActionConditionJumpAtBackWall(PlayerInput* input, PlayerCollision* collision)
+func 002D30DC PlayerActionConditionHipDropLandJump::PlayerActionConditionHipDropLandJump(IUsePlayerAnimator* animator, PlayerCollision* collision, PlayerInput* input)
+func 002D372C PlayerActionConditionJumpInputBack::PlayerActionConditionJumpInputBack(PlayerInput* input, PlayerProperty* property)
+func 002D3790 PlayerActionConditionSquatJumpCharged::PlayerActionConditionSquatJumpCharged(PlayerActionSquat_4* squat)
+func 002D2324 PlayerActionBindEndSwimStand::PlayerActionBindEndSwimStand(PlayerActionParts* parts, PlayerAttack* attack, PlayerTrigger* trigger, PlayerWaterFlow* waterFlow, PlayerBodyTilt* bodyTilt, PlayerVerticalLimitSkipFlag* upperPunchFlag, PlayerBindPuppetInfo* bindPuppetInfo)
+func 002D25E4 PlayerSphereMoveChecker::PlayerSphereMoveChecker(s32 hitNumMax)
+var 003A9B8C s32 sSetSilenceFunc
+var 003A9B90 s32 sSetSilenceAdjust
+var 003A9BAC s32 sSetSurroundPanFunc
+var 003A9BB0 s32 sSetSurroundPanAdjust
+var 003A9BB4 s32 sSetLpfFreqFunc
+var 003A9BB8 s32 sSetLpfFreqAdjust
+var 003A9BBC s32 sSetBiquadFilterFunc
+var 003A9BC0 s32 sSetBiquadFilterAdjust
+var 003A9BC4 s32 sSetPanRangeFunc
+var 003A9BC8 s32 sSetPanRangeAdjust
+var 003A9BCC s32 sSetModDepthFunc
+var 003A9BD0 s32 sSetModDepthAdjust
+var 003A9BD4 s32 sSetModSpeedFunc
+var 003A9BD8 s32 sSetModSpeedAdjust
+var 003A9BDC s32 sSetBankIndexFunc
+var 003A9BE0 s32 sSetBankIndexAdjust
+var 003A9BE4 s32 sSetTransposeFunc
+var 003A9BE8 s32 sSetTransposeAdjust
+var 003A9BEC s32 sSetVelocityRangeFunc
+var 003A9BF0 s32 sSetVelocityRangeAdjust
+var 00425C28 s16 sGlobalVariables[16]
+var 003B65C8 s32 sReadNextCharUtf8
+var 003B65D0 s32 sReadNextCharSjis
+var 003B65D8 s32 sReadNextCharCp1252
+var 003B65E0 s32 sReadNextCharUtf16
+var 003B65E4 s32 sReadNextCharUtf16Adjust
+local 002C34E0 busBase=0,0.1.r4
+local 002C354C busBase=0,0.0.r4
+local 002C35B0 busBase=0,0.0.r4
+local 002C3614 busBase=0,0.0.r5 busEffects=b,0.10.r0
+local 002C36B0 startTick=0,0.3.r0 startTickHigh=0,0.3.r1 endTick=7a,0.3.r0 endTickHigh=7a,0.3.r1 effectList=2c,0.3.r6 effectNode=2c,0.4.r4 busBase=2c,0.2.r0 busBase2=2c,0.2.r0 busBase3=2c,0.2.r0 isAcquired=1f,0.1.r0 isAcquired2=34,0.1.r0 isEmpty=43,1.0.r0 nextNode=48,0.13.r5 isEnd=66,1.0.r0 busTick=7a,0.2.r4
+local 002C3968 busBase=6,0.0.r4 isNeedUpdate=13,0.0.r0 auxFrame=6,0.2.r1 auxCounter=6,0.3.r2 isAuxEnd=b,1.0.r3 fadeCounter=14,0.0.r1 fadeFrame=14,0.1.r2 isFadeEnd=17,1.0.r3 isFadeEndNow=21,1.0.r0 auxFrameNow=2c,0.0.r1 auxCounterNow=2c,0.1.r2 isAuxEndNow=31,1.0.r3 auxVolume=34,1.0.s0 auxOrigin=36,0.2.s0 fadeFrameNow=48,0.0.r1 fadeCounterNow=48,0.1.r2 volume=48,0.4.s2 isFadeOver=4d,1.0.r3 fadeVolume=50,1.0.s0 fadeOrigin=52,0.2.s0 resetCounter=74,0.0.r0 resetCounterNow=7e,0.1.r0 masterVolume=8f,0.0.s0
+local 002C44D8 coefs=b40 trackBase=1f,0.2.r6 trackChannelIndex=1f,0.7.r0 channelNo=35,0.1.r2 nextChannelNo=35,0.9.r1 trackChannels=35,0.6.r2 channelBase=55,0.5.r6 loadedNum=80,0.3.r5 srcCoefs=c2,0.1.r0 dstCoefs=c2,0.2.r1 restNum=c2,0.3.r2 nextCoef=c6,0.0.r12 allocatedVoice=a8,0.3.r0 voiceChannelBase=a8,0.1.r0 freeIndex=b4,0.1.r5 freeChannelBase=d7,0.1.r6 buffer=d7,0.2.r1
+local 002C4880 isTarget=2,0.0.F0
+local 002C48B8 startBlockIndex=b18 startOffsetInBlock=b1c loopCount=b20 offsetInBlock=10,0.0.r0 streamBlockSize=15,0.8.r1 bufferBlockCount=20,0.1.r0 playBlockIndex=2a,0.4.r1
+local 002C49A8 endedBufferBlockIndex=4e,0.1.r2 nextBlockIndex=4e,0.2.r1 nextBufferBlockIndex=72,0.1.r0 isPause=33,0.3.r7 channelVoice=42,0.2.r0
+local 002C4F28 fxSends=b4c volume=8,0.15.s24 pitch=8,0.17.s23 playerPan=8,0.3.s3 trackPan=28,0.6.s16 surroundPan=28,0.11.s22 lowPassFreq=28,0.14.s18 mainSend=28,0.16.s19 busFxSend=39,0.0.r5 playerFxSend=39,0.4.s0 channelPan=72,0.1.s0
+local 002C5AD8 isEmpty=f,1.0.r0 isEnd=28,1.0.r0 taskStatus=13,0.1.r1 task=13,0.2.r5
+local 002C4B98 coefs=b68 coefsBefore=b6a sampleFormat=6,0.2.r0 quotient=10,0.2.r10 restSampleNum=1b,0.5.k-60 channelNum=21,0.1.k-64 channelBase=2c,0.3.r4 blockData=2c,0.5.r7 startData=2c,0.7.r11 sampleFormatNow=4b,0.2.r0 loopContext=7d,0.0.r0 srcCoefs=54,0.7.r0 coef=54,0.11.r3 dstCoefs=54,0.12.r1 nextCoef=61,0.0.r12 prepareCount=96,0.1.r0
+local 002C4E20 isTarget=2,0.0.F0
+local 002C5340 isTarget=2,0.0.F0
+local 002C55DC isLastBlock=13,1.0.r6 blockOffset=14,0.4.r9 taskMemory=14,0.6.r0 task=1d,1.0.r0 loadTask=2d,0.2.r5 taskChannels=51,0.1.r2 channelBase=51,0.2.r1 nextBlockIndex=68,0.3.r0 nextBufferBlockIndex=77,0.1.r0
+local 002C5C5C requestIndex=f,0.9.r1
+local 002C6388 restFlags=0,0.0.r5 func=0,0.6.r6 adjust=0,0.6.r7 track=c,1.1.r0 adjustedTrack=11,0.0.r0
+local 002C6474 restFlags=1c,0.2.r5 func=7,0.3.r7 adjust=7,0.4.r8 track=10,1.1.r0 adjustedTrack=15,0.0.r0
+local 002C6508 restFlags=0,0.0.r5 func=0,0.5.r7 adjust=0,0.6.r8 track=c,1.1.r0 adjustedTrack=11,0.0.r0
+local 002C65A0 restFlags=0,0.0.r5 func=0,0.6.r7 adjust=0,0.7.r8 track=e,1.1.r0 adjustedTrack=13,0.0.r0
+local 002C6BD8 node=16,0.1.r4 currentNode=30,0.0.r0 nextNode=30,0.9.r5 isAcquired=9,0.1.r0 isAcquired2=1b,0.1.r0 isEmpty=2c,1.0.r0 isEnd=4c,1.0.r0
+local 002C6D4C track=0,0.3.r0
+local 002C6DB8 sampleFormat=d,0.4.r1 voiceInterpolationType=31,0.1.r1 voice=a,0.0.r6
+local 002C6F20 mainSend=0,0.1.s0
+local 002C6FDC fxSendA=12,0.0.s21 fxSendB=1b,0.0.s22 rightRatio=6f,0.4.s16 rearRatio=9c,0.9.s19 frontRatio=9c,0.3.s18 leftRatio=a6,0.4.s4 monoRatio=75,0.2.s0
+local 002C73C8 isChanged=e,1.0.r2 prevType=9,0.2.F0
+local 002C7434 samples=b34 decodedNum=0,0.3.r4 adpcmData=0,0.4.r5
+local 002C7488 voiceInterpolationType=a,0.1.r1 voice=7,0.0.r0
+local 002C7D10 channel=0,0.19.r4
+local 002C7DF0 busBase=0,0.1.r1
+local 002C7EE0 newChannel=0,0.6.r4
+local 002C7F84 coefs=b60 coefsBefore=b62 startSample=0,0.0.k-40 channelOffset=23,0.0.r0 channelInfo=23,0.2.r0 data=23,0.4.r9 startSampleCopy=23,0.5.r0 contextBase=30,0.1.r0 coef=37,0.0.r3 srcCoefs=37,0.2.r0 dstCoefs=37,0.3.r1 nextCoef=3c,0.0.r10 waveChannel=65,0.15.r1 isLastBuffer=77,0.1.r3 loopChannel=7f,0.14.r1
+local 002C89C8 nextCounter=4,0.0.r12 phase=c,0.6.s0
+local 002C8A34 block=0,0.9.r0
+local 002C91D0 innerLock=b18 lock=b14 memory=0,0.14.r4
+local 002C939C lockValue=d,0.0.r2 isFailed=d,0.1.r3
+local 002C93F0 lock=b10 innerLock=b14
+local 002C8B6C node=f,0.1.r4 isEnd=13,1.0.r0 callback=17,0.1.r3
+local 002C9310 lock=b10
+local 00336BB0 lockValue=c,0.0.r1 isFailed=f,0.1.r3 level=15,0.5.r5 lockCount=15,0.8.r0 heldValue=28,0.0.r0 isUnlockFailed=28,0.2.r12 result=2f,0.4.r0
+local 002C8C34 level=b,1.1.r0
+local 002C8F74 priority=0,0.6.r5 isEmpty=d,1.0.r0 isEnd=1a,1.0.r0
+local 002C9190 command=0,0.5.r0
+local 002C936C lock=b10 level=0,0.7.r4
+local 003420C0 isFirst=0,0.4.F0 blendedValue=6,0.1.r1 resultValue=a,0.0.r0
+local 002C94B0 offset=b,0.0.s16
+local 0034212C weightedValue=0,0.8.s0
+local 00342174 textureOffset=0,0.0.r3 texture=4,1.0.r2
+local 003421A8 texture=4,1.0.r0
+local 00341ED4 src=0,0.2.r0 flag=0,0.3.r12 dst=10,0.1.r1 isUnset=b,0.2.F0 restPairNum=12,0.0.r3 nextFlag=1a,0.3.r12 secondFlag=14,0.4.r12 isFirstUnset=14,0.3.F0 pairNum=1f,0.1.F0 flags=14,0.1.r4
+local 00341F7C index=0,0.0.F0 num=0,0.0.F1 flag=0,0.3.r12 isSourceSet=b,0.0.F0 weightedValue=d,0.3.s1 isResultSet=12,1.0.r4 resultValue=14,0.1.r4
+local 00342018 flag=0,0.3.r12 resultValue=9,0.4.r4 value=9,0.5.s0
+local 003421E4 weightValue=0,0.2.s0
+local 00341F68 weightValue=0,0.2.s0
+local 002C9534 clampedFrame=0,0.1.s0
+local 003421F8 flags=0,0.3.r12
+local 00342248 isSetR=6,0.0.F0 isSetG=e,0.0.F0 isSetB=16,0.0.F0 isSetA=1c,1.0.r2
+local 003422D0 flag=0,0.3.r2 isSourceSet=a,0.0.F0 weightedValue=c,0.4.s0 isResultSet=12,1.0.r12 resultValue=14,0.1.r12 index=in.0.F0 num=in.0.F1
+local 002C9638 result=0,0.1.r6 textureIndex=0,0.3.r4 null=9,0.0.r7 currentMember=b,0.0.r0 textureOffsets=e,1.0.r0 textureOffset=10,0.0.r1 reference=12,1.0.r0 targetOffset=14,0.0.r1 isResolved=16,1.0.r0 unresolvedMember=1c,0.0.r0 referenceOffsets=20,1.0.r0 referenceOffset=22,0.0.r1
+local 002C9CE8 firstCurve=0,0.0.r1 secondCurve=0,0.3.r4 firstValue=d,0.2.s16
+local 002C9D48 repeatNum=0,0.8.r0 repeatedFrame=0,0.12.s17
+local 002C9DD4 repeatNum=0,0.8.r0 repeatedFrame=0,0.12.s17
+local 002CB71C imageOffset=0,0.8.r6 sheetIndex=0,0.10.r5
+local 002CB7B4 texture=b18 objectOffset=8,0.0.r5 textureName=8,0.1.r1
+local 002CB80C texture=b20 objectOffset=d,0.0.r5 textureName=d,0.1.r1
+local 003438E4 result=bc widthIndex=11,0.2.r0 glyphIndex=0,0.2.r0
+local 00343978 scanBegin=19,0.1.r2 scanEnd=19,0.4.r12 scanNum=2c,0.1.r3 scanEntry=2c,0.4.r3 scanCode=2c,0.6.F0 glyphIndex=21,0.4.r4
+local 00343AC0 glyphIndex=0,0.3.r0 drawGlyphIndex=a,0.5.r4 textureGlyph=a,0.6.r5 sheetIndex=a,0.11.r0 widthIndex=28,0.2.r1 cellIndex=3d,0.7.r0 cellOffsetX=3d,0.13.r2
+local 002CB8BC nextChar=6,1.0.r1 code=0,0.1.r2
+local 002CB8F4 nextChar=f,0.5.r1 code=0,0.1.r2
+local 002CB960 code=0,0.1.r2
+local 002CB974 code=0,0.1.r2
+local 002CC398 glFormat=0,0.5.r1 glType=0,0.6.r2
+local 002CC534 physicalAddr=0,0.1.r0
+local 002CC784 layoutPos=b18
+local 002CC834 wallCode=b18 itemIndex=11,0.5.r0 result=1e,1.0.r0
+local 002CC8F4 isTouch=17,0.3.r0
+local 002CCAB0 gravity=0,0.6.r8
+local 002CCCEC railRate=b28 isSuccess=0,0.4.r0 railHolder=a,0.1.r0 rail=14,0.4.r0 hitRail=1f,0.1.r0 railLength=1f,0.4.s0
+local 002CCDEC actorTrans=0,0.2.r5 itemDirector=0,0.4.r0
+local 00321AF0 isReceived=0,0.5.r0
+local 00321D14 stateBlowDown=0,0.19.r0
+local 00321E00 isBlow=b,0.0.r0
+local 0034F06C upDir=b18 gravity=30,0.1.r0 upY=30,0.7.s0 upZ=30,0.8.s1
+local 002CCEA4 itemQuat=b20 itemDirector=0,0.4.r0 firstOneUp=a,0.13.r0 secondOneUp=17,0.13.r0
+local 0030A068 objectName=b24 stateBlowDown=35,0.10.r0 stateHipDropDown=4a,0.7.r0
+local 0030A2A4 upDir=b1c actorQuat=6,0.2.r5 gravity=12,0.1.r0 upX=12,0.6.s1 upY=12,0.7.s2
+local 002CCFDC targetArea=0,0.1.r5 upOffset=b48 startWork=b24 startPos=b3c downOffset=b1048 endWork=b1024 endPos=b30 isFound=21,0.3.r0
+local 002CD114 seName=22,0.0.r2
+local 003112DC isReceived=66,0.1.r0 isRolling=57,0.1.r0 playerPos=5c,0.0.r0 playerY=5c,0.7.G0 actorTrans=5c,0.3.r0
+local 00311508 isBody=e,0.2.r0 playerPos=14,0.0.r0 playerY=14,0.7.G0 actorTrans=14,0.3.r0
+local 003115C8 colorFrame=b28 argWaitKind=b24 initWaitKind=0,0.22.r0 isUsePropeller=b20 actionName=4c,1.0.r1 actorQuat=6f,0.2.r0
+local 00311840 toPlayer=b302c faceDir=b202c lookAtPos=b1038 initLookAtPos=b38 frontDir=b2c turnDir=b20 playerTrans=19,0.1.r5 playerTrans2=56,0.1.r5 playerTrans3=76,0.1.r5 isFace=63,0.5.r0 faceStep=6c,0.1.r0 dirY=76,0.8.r1 dirZ=76,0.8.r2
+local 00311CE8 unitY=0,0.14.s1 unitZ=0,0.14.s2 unitW=0,0.14.s3
+local 003464B4 seCounter=13,0.1.r0
+local 0034B8BC isStarted=0,0.2.r0 playerTrans=a,0.1.r5 frontDir=b28 isFace=17,0.5.r0 playerTrans2=20,0.1.r5 toPlayer=b1c turnDir=b1028
+local 0034B99C isStarted=0,0.2.r0
+local 0034BA08 turnDir=b18 railDir=0,0.2.r0 dirX=0,0.3.r1 dirY=0,0.3.r2
+local 0034BAA0 actionName=16,1.0.r1
+local 0034BB68 itemTrans=b20 actorTrans=19,0.1.r0 transX=19,0.2.r1 transY=19,0.2.r2
+local 0034BC80 actionName=16,1.0.r1
+local 0034BD48 actionName=16,1.0.r1
+local 0034BE10 turnDir=b18 railDir=0,0.2.r0 dirX=0,0.3.r1 dirY=0,0.3.r2
+local 002CD200 flowArea=0,0.10.r5 flowPower=f,0.0.r0 flowDir=b2c flowWork=b20 areaFlow=b3c
+local 002CD3A8 coinPos=b28 itemDirector=0,0.6.r0
+local 002CD420 actorTrans=0,0.2.r0
+local 002CD444 gravity=3d,0.19.r8 itemDirector=12,0.1.r0 coinPosWork=b2c coinPos=b38
+local 002CD5D8 messageBuffer=b100 messageText=0,0.14.r8 yesBuffer=bb4 yesLabel=0,0.26.r7 noBuffer=b68 noLabel=0,0.37.r5
+local 002CD89C fileName=b148 cameraName=0,0.7.r0 camera=11,0.15.r7
+local 002CD9C0 otherTrans=0,0.2.r0 otherY=0,0.3.s17 selfTrans=0,0.5.r0 heightDiff=0,0.8.s1
+local 00314428 isReceived=67,0.1.r0 actionName=81,0.0.r1
+local 00314658 trace=1f,0.1.r0
+local 0034C8D8 actorQuat=7,0.9.r5 actorTrans=7,0.11.r0
+local 002CDA24 isSuper=3,1.0.r0
+local 002CDD34 screenPos=b28 screenY=37,0.1.s1 isInScreen=42,1.1.r0 cameraPos=0,0.3.r0 diffX=0,0.8.s0 diffY=0,0.9.s1 diffZ=0,0.11.s2 projectedRadius=0,0.25.s16 projection=0,0.32.r8 screenX=0,0.39.s2
+local 002CDE9C workVec=b30 gravity=36,0.1.r0 upY=36,0.8.s0 upZ=36,0.9.s1 popGravity=60,0.7.r8 popTrans=60,0.11.r1 popGravity3=74,0.7.r8 popTrans3=74,0.11.r1 popGravity5=88,0.7.r8 popTrans5=88,0.11.r1 popGravityHigh=9c,0.7.r8 popTransHigh=9c,0.11.r1 popGravity10=b0,0.7.r8 popTrans10=b0,0.11.r1 randomGravity=c4,0.1.r0 randomUpY=c4,0.8.s0 randomUpZ=c4,0.9.s1 itemDirector=26,0.1.r0 itemDirector2=2e,0.1.r0 itemDirector3=4a,0.1.r0 itemDirector4=d8,0.2.r0 itemDirector5=161,0.0.r0 itemDirector6=178,0.2.r0 firstOneUp=de,0.13.r0 secondOneUp=ec,0.13.r0 item=10b,0.3.r0
+local 002D1824 cameraId=0,0.4.r0 camera=8,0.9.r5
+local 00323FC0 frontDir=b1044 standPosWork=b102c frontOffset=b54 initFrontDir=b44 standPos=b38 frontOffsetWork=b2c isReceived=e,0.52.r0 actorTrans=e,0.21.r5
+local 00324324 fovyDegree=0,0.1.s0 zeroX=0,0.23.r2 zeroY=0,0.23.r3 target=24,0.1.r0
+local 0032447C vectors=b70 restRate=0,0.4.s16 actorTrans=0,0.5.r0 positionX=0,0.61.r0 positionY=0,0.61.r1 positionZ=0,0.61.r2 lookAtX=0,0.89.r0 lookAtY=0,0.89.r1 lookAtZ=0,0.89.r2 upX=0,0.98.r2 upY=0,0.98.r3
+local 00324654 lookDir=b38 quatZ=49,0.41.s5 narrowFovy=2f,0.4.s0 wideFovy=d,0.4.s0 zoomRate=49,0.7.s1 magnification=49,0.13.s0 inputDirX=49,0.25.r1 inputDirY=49,0.25.r2 actorQuat=49,0.35.r0 quatY=49,0.36.s6 dirZ=49,0.37.s8 dirX=49,0.38.s10 quatX=49,0.39.s7 dirY=49,0.42.s9 quatW=49,0.46.s4 rotX=49,0.52.s0 rotW=49,0.53.s3 rotY=49,0.54.s1 rotZ=49,0.55.s2 dot=49,0.87.s16 crossX=49,0.89.s2 crossY=49,0.91.s0 crossZ=49,0.91.s1 angle=49,0.96.s0 angleRate=b1,0.0.s2 absAngleRate=b1,0.4.s0 moveVolume=ba,0.3.s0 seVolume=c5,0.1.s17 seTempo=cb,0.2.s16 moveSe=da,0.6.r0
+local 00324AA4 collisionObj=0,0.4.r0 newCollisionObj=0,0.5.r6 spineMtx=a,0.3.r4 visionParam=2f,0.8.r0 targetNum=42,0.13.r0 target=6a,0.1.r0
+local 00324DCC upDir=b1054 frontDir=b1048 standPosWork=b1020 frontOffset=b60 standPos=b54 initFrontDir=b48 frontOffsetWork=b20 standQuat=b30 actorTrans=0,0.11.r4 gravity=0,0.32.r0 upY=0,0.37.s1 upZ=0,0.38.s0 target=4b,0.1.r0
+local 00324FEC zeroY=0,0.30.r3 zeroZ=0,0.30.r12
+local 0034F934 frontDir=b1014 puppetDir=b20 initFrontDir=b14 puppetFront=a,0.9.r0 puppetFrontX=a,0.10.r1 puppetFrontY=a,0.10.r2
+local 0034FA94 frontDir=b1018 initFrontDir=b18
+local 002CE980 wearBox=0,0.2.r0
+local 002CE9A0 isFire=a,0.0.r0
+local 002CEA48 input=a,0.0.s0 isHold=11,1.0.r1 threshold=21,1.0.s1 volumeInput=26,0.2.s0 volumeValue=2a,1.0.s19 pitchInput=40,0.1.s0 pitchValue=43,1.0.s0
+local 002CEEEC text=b50 args=b20 format=0,0.7.r1
+local 002CF5C0 boundPuppet=0,0.1.r0 endedPuppet=0,0.5.r0
+local 0034DF20 toPlayer=b20 playerPos=1e,0.5.r6 puppet=a,0.3.r0
+local 002CF27C text=b50 args=b20 format=0,0.7.r1
+local 002CF368 isAppear=0,0.1.r0
+local 002CF464 figure=0,0.0.r0 isRaccoonDog=6,1.0.r0
+local 002CF524 messageBuffer=b58 messageText=0,0.12.r5
+local 002CF6A8 modelHolder=0,0.5.r0 wearKind=b18
+local 002CF704 upperPunchTimer=0,0.3.r0
+local 002CF7D0 playerSound=0,0.4.r0 figure=b10
+local 002D0FE8 playerSound=0,0.4.r0 figure=b10
+local 00319474 isReceived=33,0.8.r0
+local 003195E8 zeroY=36,0.40.r12 zeroZ=36,0.41.r2 actorTrans=11,0.2.r0 prevDoor=11,0.15.r6 linkNum=11,0.17.r8 exitDoor=31,0.1.r0 unitY=36,0.25.s1 unitZ=36,0.25.s2 unitW=36,0.25.s3 zeroX=36,0.40.r3
+local 00319828 puppetQuat=b50 backQuat=b40 frontOffset=b30 puppetTrans=b24 startTrans=8,0.7.r0
+local 00319988 exitTrans=b20 exitQuat=8,0.3.r0
+local 00319AD4 zeroY=0,0.34.s1 zeroZ=0,0.34.s2 unitY=0,0.19.s1 unitZ=0,0.19.s2 unitW=0,0.19.s3
+local 002F9318 appearPosWork=b201c topPosWork=b101c topOffset=b78 appearQuat=b68 topPos=b58 appearPos=b4c upDir=b40 itemOffset=b34 frontDir=b28 topOffsetWork=b1c quarterTurnNum=9,0.15.r0 actorTrans=22,0.2.r5
+local 00364C70 handStandHeight=16,0.3.s0 animFrame=1c,0.2.s16
+local 002D0578 upDir=b102c itemQuat=b30 popGravity=4d,0.5.r8 popTrans=4d,0.9.r1 popGravity3=5f,0.5.r8 popTrans3=5f,0.9.r1 popGravity5=71,0.5.r8 popTrans5=71,0.9.r1 popGravityHigh=83,0.5.r8 popTransHigh=83,0.9.r1 popGravity10=95,0.5.r8 popTrans10=95,0.9.r1 randomGravity=a7,0.1.r0 randomUpY=a7,0.8.s0 randomUpZ=a7,0.9.s1 itemDirector=27,0.1.r0 itemDirector2=2f,0.1.r0 itemDirector3=37,0.1.r0 itemDirector4=bc,0.1.r0 itemDirector5=139,0.1.r0 quatY=c1,0.0.r1 quatZ=c1,0.0.r2 quatW=c1,0.0.r3 firstOneUp=c1,0.13.r0 secondOneUp=cf,0.13.r0 item=e8,0.3.r0
+local 002D0D68 isRaccoonDog=3,1.0.r0
+local 002D0E18 middlePosWork=b1014 posSum=b38 middlePos=b2c headPos=b20 posSumWork=b14
+local 002D0E84 isSpecial=3,1.0.r0
+local 002D0E9C text=b48
+local 002D10CC isMatch=0,0.2.r0 otherTrans=7,0.1.r0 otherY=7,0.2.s16 selfTrans=7,0.4.r0 heightDiff=7,0.7.s0
+local 002D113C text=0,0.5.r0
+local 002D12AC ticketKind=0,0.1.r0
+local 002D188C isBoomerang=7,0.0.r0 isPowerUp=a,0.0.r0
+local 002D18C8 stateInfo=0,0.1.r0
+local 002D197C stateInfo=0,0.1.r0
+local 002D1D50 isSuper=0,0.0.r0 isSuperOrMini=4,0.0.r0
+local 002D1E20 inputDir=b18 noDashFrame=25,1.0.r0 inputX=0,0.5.r1 inputY=0,0.5.r2 isMove=0,0.15.r0 isHoldDash=13,0.3.r0 frontVec=19,0.3.r0
+local 002D1FA0 getHeightFunc=12,0.2.r1 isNotNear=20,1.0.r0 waterHeight=9,0.5.s16
+local 002D2064 animName=b30 newAnimName=f,0.9.r0 copyLength=a0,0.9.r0 clearedText2=1f,0.7.r0 clearedLength2=1f,0.8.r11 defaultAnimName=65,0.10.r0 clearedText=76,0.7.r0 clearedLength=76,0.8.r11 defaultText=89,0.4.r0 defaultLength=89,0.5.r5 newText=32,0.4.r0 newLength=32,0.5.r5
+local 002D23AC isHit=88,0.0.r0 srcTriangle=12,0.22.r1 index=68,0.1.r0 nearestIndex=68,0.2.r12 prevSortedIndex=7d,0.2.r1
+local 002D25E4 hitPositions=0,0.13.r0 hitTriangles=15,0.3.r0 hitInfos=21,0.3.r0
+local 002D2714 inputDir=b18 isFront=0,0.4.r0 inputX=9,0.4.r1 inputY=9,0.4.r2 frontVec=9,0.14.r0
+local 002D2828 isOut=e,1.0.r0
+local 002D28A0 inputDir=b34 wallHit=b28 inputX=8,1.6.s0 inputY=8,1.9.s1 inputZ=8,1.9.s2 awayInput=1a,0.3.r0 awayInputX=1a,0.4.r1 awayInputY=1a,0.4.r2 endInputFrame=3f,0.6.s0 noWallFrame=4c,0.1.r0
+local 002D2A48 isEnd=0,0.4.r0
+local 002D2A94 wearKind=b8
+local 002D2ACC isEnableEnd=5,0.2.r0
+local 002D2B24 inputDir=b20 isTurn=25,1.0.r0 inputX=0,0.5.r1 inputY=15,0.14.G0 turnStartDegree=15,0.3.s0 frontVec=15,0.6.r0 dot=15,0.12.s16
+local 002D2C6C isJump=11,1.0.r0
+local 002D2CD8 isStop=11,1.0.r0
+local 002D3038 actionName=b10 isJump=20,1.0.r0
+local 002D3420 downDir=b10 downX=0,0.4.s1 downY=0,0.5.s2
+local 002D346C isSquat=11,1.0.r0
+local 002D34D8 getHeightFunc=1a,0.2.r1 isNear=0,0.4.r0 waterHeight=11,0.5.s16
+local 002D3668 isJump=d,1.0.r0
+local 002D36EC isJump=c,1.0.r0
+local 002D3768 isCharged=7,1.0.r0
+local 002D37C8 emitPos=b70 mtxTrans=b64 rotateMtx=b58 addOffset=c,0.15.r2 dstPos=c,0.24.r0 basePos=c,0.25.r1 transX=51,0.3.s17 transY=51,0.5.s18 transZ=51,0.6.s19

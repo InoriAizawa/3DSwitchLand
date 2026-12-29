@@ -1,0 +1,7 @@
+# Functions of the headers' templates. With T, a line stands for every copy that the game has of a function.
+template 0021F214 sead::FixedSafeString<96>::FixedSafeString()
+template 0021F25C sead::FixedSafeString<64>::FixedSafeString()
+template 00221CB0 sead::FixedSafeString<32>::FixedSafeString()
+template 0028AEA0 sead::FixedSafeString<128>::FixedSafeString()
+template 0028CB30 sead::FormatFixedSafeString<128>::FormatFixedSafeString(const char* format, ...)
+template 0027AD34 sead::FormatFixedSafeString<64>::FormatFixedSafeString(const char* format, ...)

@@ -1,0 +1,727 @@
+class 003CCC68 PlayerRollingParamSquat
+class 003CE240 PlayerRollingParamSlide
+class 003CBAD4 PlayerRollingParamDash
+class 003D11C4 PlayerRollingParamTailSquat
+class 003D14CC PlayerRollingParamTailSlide
+class 003D119C PlayerRollingParamTailDash
+class 003D0718 PlayerRollingJumpParamSquat
+class 003D0BA0 PlayerRollingJumpParamSlide
+class 003D0344 PlayerRollingJumpParamDash
+class 003D1924 PlayerRollingJumpParamTailSquat
+class 003D1B64 PlayerRollingJumpParamTailSquatFast
+class 003BAB58 ChoropuNrvWait
+class 003B80F4 Guide3DNrvEnd
+class 003B80D4 Guide3DNrvOn
+class 003B80E4 Guide3DNrvOff
+class 003BF958 TriliftNrvWait
+class 003BF96C TriliftNrvRotate
+class 003BBEB4 NokonokoNrvFall
+class 003BBEC4 NokonokoNrvLand
+class 003BBED4 NokonokoNrvTurn
+class 003BBEA4 NokonokoNrvFallStart
+class 003B7394 PoleGoalNrvPoseWait
+class 003BFB7C WarpCubeNrvWaitArrive
+class 003BFC04 WarpDoorNrvWaitArrive
+class 003BFC48 WarpLiftNrvMove
+class 003B2860 WipeBookNrvIn
+class 003B28B0 WipeBookNrvOut
+class 003B2870 WipeBookNrvOpen
+class 003B2850 WipeBookNrvHide
+class 003B2890 WipeBookNrvClose
+class 003B2880 WipeBookNrvUnused
+class 003B28A0 WipeBookNrvNeverSet
+class 003B93E8 MarioFlagNrvUp
+class 003B93F8 MarioFlagNrvStop
+class 003B8150 GameOneUpNrvWait
+class 003B8214 PauseMenuNrvEndTitle
+class 003B8204 PauseMenuNrvEndCourseSelect
+class 003BC3CC SamboBodyNrvAppear
+class 003BC4AC SamboHeadNrvBrake
+class 003B25B4 TitleLogoNrvBegin
+class 003B2584 TitleLogoNrvEnd
+class 003B2594 TitleLogoNrvFileAppear
+class 003B25A4 TitleLogoNrvFileWait
+class 003AEA94 al::BgmLineNrvWait
+class 003AEAA4 al::BgmLineNrvStartAfterStop
+class 003AEA74 al::BgmLineNrvStartPaused
+class 003AEA84 al::BgmLineNrvStartDelayed
+class 003A2990 GameSystemNrvRun
+class 003BF878 TrampolineNrvUnused
+class 003BFD5C WarpPorterNrvUnused
+class 003BBDA4 KuriboTailSearchNrvUnused
+class 003B6E7C KinokoOneUpNrvLand
+class 003B6E8C KinokoOneUpNrvAppearOnSpot
+class 003B6ECC KinokoOneUpNrvMove
+class 003B6EBC KinokoOneUpNrvPopUpStop
+class 003B6E9C KinokoOneUpNrvPopUpAbove
+class 003B6EAC KinokoOneUpNrvPopUpFront
+class 003B6FF0 KinokoSuperNrvLand
+class 003B7000 KinokoSuperNrvAppearOnSpot
+class 003B7050 KinokoSuperNrvMove
+class 003B7040 KinokoSuperNrvTakeOut
+class 003B7030 KinokoSuperNrvPopUpStop
+class 003B7010 KinokoSuperNrvPopUpAbove
+class 003B7020 KinokoSuperNrvPopUpFront
+class 003B8308 PhotoLayoutNrvUnused
+class 003B8318 PhotoLayoutNrvAlbumAppear
+class 003BE124 GyroLauncherNrvDokanOut
+class 003BE114 GyroLauncherNrvCancel
+class 003B7F88 FileSelectMenuNrvEnd
+class 003B8068 FileSelectMenuNrvDelay
+class 003B8028 FileSelectMenuNrvDeleteFile
+class 003B8058 FileSelectMenuNrvSaveMii
+class 003B8048 FileSelectMenuNrvSaveNewFile
+class 003B7F98 FileSelectMenuNrvCancelCopy
+class 003B7F58 FileSelectMenuNrvDecideFile
+class 003B7FA8 FileSelectMenuNrvOpenFileInfo
+class 003B8008 FileSelectMenuNrvMessageWindow
+class 003B8078 FileSelectMenuNrvWaitDecidedButton
+class 003B7F78 FileSelectMenuNrvBack
+class 003B7F68 FileSelectMenuNrvDecideCreatedFile
+class 003B8018 FileSelectMenuNrvCloseHead
+class 003A8D98 PlayerFireBallNrvDead
+class 003A8DC0 PlayerFireBallNrvDeadNoEffect
+class 003A8DAC PlayerFireBallNrvDeadDeathCode
+class 003B7DD8 CourseSelectMapNrvUnused
+class 003BE3A8 KeyMoveMapPartsNrvStop
+class 003BE358 KeyMoveMapPartsNrvWait
+class 003BE344 KeyMoveMapPartsNrvActivate
+class 003BE36C KeyMoveMapPartsNrvMoveSign
+class 003BE394 KeyMoveMapPartsNrvStopSign
+class 003BD890 CollapseMapPartsNrvFall
+class 003B8B30 CourseRoadNrvHide
+class 003B8B50 CourseRoadNrvOpen
+class 003BFFD0 LuigiNrvWaitSwitch
+class 003B193C DemoSceneNrvPlay
+class 003B8D10 DemoEndRollNrvCloseWipe
+class 003C0D54 TentenNrvWalk
+class 003C0D64 TentenNrvTurn
+class 003C2A8C BarrelNrvFall
+class 003C2AA0 BarrelNrvMove
+class 003C2A78 BarrelNrvFallFirst
+class 003C167C StaffRollFinNrvWait
+class 003C168C StaffRollFinNrvUnused
+class 003C16AC StaffRollJobNrvWait
+class 003C16BC StaffRollJobNrvUnused
+class 003C16DC StaffRollNameNrvWait
+class 003C16EC StaffRollNameNrvUnused
+class 003C01A8 al::SwingMovementNrvMove
+class 003C01B8 al::SwingMovementNrvStop
+class C_003D585C PunpunStateMoveNrvJump
+class C_003D584C PunpunStateMoveNrvFall
+class C_003D583C PunpunStateMoveNrvLand
+class C_003D591C WalkerStateFindNrvFind
+class C_003D594C WalkerStateFindNrvJumpStart
+class C_003D592C WalkerStateFindNrvJumpLoop
+class C_003D593C WalkerStateFindNrvJumpEnd
+class 003AE6F4 ProductStateStageNrvEndClear
+class 003AE704 ProductStateStageNrvEndGameOver
+class 003AE714 ProductStateStageNrvEndGameOverEnd
+class 003AE724 ProductStateStageNrvEndGoBackCourseSelect
+class 003AE734 ProductStateStageNrvEndGoBackTitle
+class 003AE744 ProductStateStageNrvEndLastClear
+class 003AE754 ProductStateStageNrvEndWorldWarp
+class 003AE55C ProductStateMysteryBoxNrvEndClear
+class 003AE56C ProductStateMysteryBoxNrvEndMiss
+class 003AE57C ProductStateMysteryBoxNrvEndGameOver
+class 003AE58C ProductStateMysteryBoxNrvEndGameOverEnd
+class 003AE59C ProductStateMysteryBoxNrvEndGoBack
+class C_003CFE4C EnemyStateDownActionFireBall
+class C_003CFE78 EnemyStateDownActionTail
+class C_003D05EC EnemyStateDownActionPress
+class C_003D0618 EnemyStateDownActionDie
+class C_003D0A68 EnemyStateDownActionDiePress
+class C_003D0D1C EnemyStateAirDamageHit
+class C_003D1604 EnemyStateAirDamageTrampled
+class C_003D74A4 al::CollisionPartsFilterActor
+class C_003D76B4 al::CollisionPartsFilterOr
+class C_003D78B8 al::CollisionPartsFilterSpecialPurpose
+class C_003D6DF0 al::TriangleFilterFunc
+class C_003D7314 al::MessageTagReplacerNoIcon
+class C_003D760C al::SoundSourceBox2f
+class C_003D7688 al::SoundSourceRadius
+class C_003D7798 al::SoundSourceVector3f
+class C_003D1B7C SoundListenerTargetPlayer
+class 003BF274 RotateMapPartsNrvStandBy
+class S_0033130C_ al::ByamlHashPair
+class S_0033E5B0 nw::snd::internal::WaveSoundInfoBlock
+class S_0033E5E0 nw::snd::internal::WaveSoundData
+class S_0033E7D8 nw::snd::internal::WaveSoundFileNote
+class S_0033E76C nw::snd::internal::WaveSoundFileInfo
+class S_002BFF24_0 nw::snd::internal::GroupFileInfoBlock
+class S_0033EC30 nw::snd::internal::GroupFileExtraInfoBlock
+class S_0033EC40 nw::snd::internal::GroupItemExtraInfo
+class S_0033F754 nw::snd::internal::SoundArchiveFileEntry
+class S_00340030_ nw::snd::SoundArchiveGroupInfo
+parent C_003D585C al::Nerve
+parent C_003D584C al::Nerve
+parent C_003D583C al::Nerve
+parent C_003D591C al::Nerve
+parent C_003D594C al::Nerve
+parent C_003D592C al::Nerve
+parent C_003D593C al::Nerve
+parent C_003CEF50 C_003CD678
+same S_0032FA28 al::LayoutActor
+same S_0033130C al::ByamlHashIter
+same S_003314E4 al::MessageHolder
+same S_0033770C nn::fs::FileInputStream
+same S_00338688 nn::jpeg::JpegMpoDecoder
+same S_0033E5A4 nw::snd::internal::WaveSoundInfoBlock
+same S_002C17F8 nw::snd::SoundArchivePlayer
+same S_0033F070 nw::snd::internal::SoundArchiveInfoBlock
+same S_0033F24C nw::snd::internal::SoundArchiveInfoBlock
+same S_0033F494 nw::snd::internal::SoundArchiveInfoBlock
+same S_0033FC00 nw::snd::internal::PlayerHeapDataManager
+same S_0033FEE8 nw::snd::SoundArchive
+same S_00357398 PlayerFireBallThrowerRef
+same S_003573A8 PlayerBoomerangThrowerRef
+enum Library/Nw/SoundArchiveFileLocation s32 { cSoundArchiveFileLocation_Internal = 0, cSoundArchiveFileLocation_External = 1, cSoundArchiveFileLocation_None = 2 }
+struct PlayerWallNoFilter 4
+struct nw::gfx::ResTextureSampler 1C
+struct nw::snd::internal::WaveSoundCallbackInfo 14
+struct nw::snd::internal::GroupItemLocationInfo 8
+struct nw::snd::internal::SoundArchiveGroupEntry 8
+struct nw::snd::internal::SoundArchiveInternalFileInfo C
+struct al::TriangleFilterMoveDir C al::TriangleFilterBase
+struct nw::gfx::TextureMapperCommands 8
+file C_003CCC68 Player/PlayerRollingParamSquat
+file C_003CE240 Player/PlayerRollingParamSlide
+file C_003CBAD4 Player/PlayerRollingParamDash
+file C_003D11C4 Player/PlayerRollingParamTailSquat
+file C_003D14CC Player/PlayerRollingParamTailSlide
+file C_003D119C Player/PlayerRollingParamTailDash
+file C_003D0718 Player/PlayerRollingJumpParamSquat
+file C_003D0BA0 Player/PlayerRollingJumpParamSlide
+file C_003D0344 Player/PlayerRollingJumpParamDash
+file C_003D1924 Player/PlayerRollingJumpParamTailSquat
+file C_003D1B64 Player/PlayerRollingJumpParamTailSquatFast
+file C_003CC4B4 Player/PlayerConst
+file C_003D04E8 Player/PlayerUpperPunchChecker
+file C_003D092C Player/PlayerCollisionPartsMtxGetter
+file C_003D0BE8 Player/PlayerBindPuppetInfo
+file C_003A2990 System/GameSystemNrvRun
+file NrvAppearStep::AppearStepNrvWait MapObj/AppearStepNrvWait
+file NrvAppearStep::AppearStepNrvEnd MapObj/AppearStepNrvEnd
+file NrvAppearStep::AppearStepNrvAppear MapObj/AppearStepNrvAppear
+file NrvAppearStep::AppearStepNrvDisappear MapObj/AppearStepNrvDisappear
+file F_0032B708 Sequence/ProductStateStageEnd
+file F_0032E030 Sequence/ProductStateMysteryBoxEnd
+file C_003CFE4C Enemy/EnemyStateDownActionFireBall
+file C_003CFE78 Enemy/EnemyStateDownActionTail
+file C_003D05EC Enemy/EnemyStateDownActionPress
+file C_003D0618 Enemy/EnemyStateDownActionDie
+file C_003D0A68 Enemy/EnemyStateDownActionDiePress
+file C_003D0D1C Enemy/EnemyStateAirDamageHit
+file C_003D1604 Enemy/EnemyStateAirDamageTrampled
+file C_003D74A4 Library/Collision/CollisionPartsFilterActor
+file C_003D76B4 Library/Collision/CollisionPartsFilterOr
+file C_003D78B8 Library/Collision/CollisionPartsFilterSpecialPurpose
+file C_003D6DF0 Library/Collision/TriangleFilterFunc
+file C_003D7314 Library/Message/MessageTagReplacerNoIcon
+file C_003D760C Library/Sound/SoundSourceBox2f
+file C_003D7688 Library/Sound/SoundSourceRadius
+file C_003D7798 Library/Sound/SoundSourceVector3f
+file C_003D7620 Library/Execute/ExecutorListIUseExecutorBase
+file C_003D1B7C Library/Sound/SoundListenerTargetPlayer
+file C_003D0040 Demo/StartEventLuigiPrisonCinemaFrame
+file C_003CC49C Player/PlayerActionWallSlideJumpDir
+file KoopaLastStageStartParam Sequence/KoopaLastStageStartParam
+file al::FunctorV0F Library/Thread/FunctorV0F
+file F_003295D0 Save/CourseListStageCourse
+file F_00329798 Save/CourseListSerialIndex
+file F_0032990C Save/KinopioHousePresentDataWrite
+file F_0032AEF4 Save/PlaySessionBonus
+file F_0032B2EC Scene/CourseSelectCursorChangePlayer
+file F_0032B348 MapObj/CourseSelectWorldIsWait
+file F_0032B970 Layout/WipeCurtainIsResultWait
+file F_0032BBC0 Scene/CourseSelectPlayerRunDirection
+file F_0032BD38 Scene/CourseSelectPlayerCoursePos
+file F_0032C3E0 Item/ItemStockDirectorPatapataWing
+file F_0032C73C Player/PlayerAnimFrameCtrlCurrentFrame
+file F_0032C778 Player/PlayerWallNoFilter
+file F_0032C7F0 Npc/KinopioTelescopeStateWaitFoundIsFound
+file F_0032D9B4 Boss/PunpunStateShellAttackRecoverShell
+file F_0032DDD4 Boss/BunbunStateKouraAttackChangeShell
+file F_0032E090 Save/SaveDataAccessSequenceLayout
+file F_0032E408 Player/PlayerBlockRemoveInfo
+file F_0032F3C0 Library/Resource/FileLoaderIsExist
+file F_0032F620 Library/Rail/BezierRailPartCalc
+file F_0032FA80 Library/Rail/RailSectionCalc
+file F_0032FD4C Library/Nerve/NerveKeeperCurrentNerve
+file F_0032FFD8 Library/Sound/AudioKeeperIsPlayingSe
+file F_0033012C Library/Clipping/ViewFrustumIsInFrustum
+file F_0033044C Library/Layout/LayoutKeeperFindAnim
+file F_003305E4 Library/Sound/SeEmitterName
+file F_003306F4 Library/Model/AnimPlayerMatIsEnd
+file F_0033130C Library/Resource/ByamlHashIter
+file F_0033145C Library/Clipping/ClippingJudgeIsOutOfFrustum
+file F_00331480 Library/KeyPose/KeyPoseKeeperIsLastKey
+file F_003314CC Library/Message/MessageSystemLayoutMessage
+file F_00331520 Library/Math/ParabolicPathLength
+file F_00331704 Library/Action/ActionAnimCtrlFrameMax
+file F_00331A6C Library/Action/ActionAnimCtrlPlayingAction
+file F_00332838 Library/Scene/SceneObjHolderGetObj
+file F_00332A40 Library/Layout/LayoutPaneGroupAnimEnd
+file F_00333BE8 Library/Layout/LayoutAnimatorIsAnimEnd
+file F_00333C64 Library/Controller/PadReplayIsPlaying
+file F_00333CCC Library/Controller/PadReplayRestNum
+file F_00334170 Library/Sound/SoundBankListTableFind
+file F_0033427C Library/Clipping/ClippingActorInfoIsGroup
+file F_00334348 Library/Sound/SoundActionInfoFind
+file F_00334588 Library/Sound/SoundUserInfoActionInfo
+file F_00334798 Library/Sound/SeEmitterFind
+file F_00334E78 Library/System/StreetPassSystemCheck
+file F_003350F0 Item/ItemStateScaleIsReaction
+file F_00335264 Library/Stage/StageSwitchAccesserIsSame
+file F_0033530C Library/Memory/GfxMemoryMgrVideoMemory
+file F_00335364 Library/Sound/SoundResourceLoaderIsExistLevel
+file F_003360F0 Library/Execute/ExecuteTableHolderUpdateExecute
+file F_00336CC4 Library/Audio/BgmLineKeyNumber
+file F_00336D1C Library/Audio/BgmLinePlayerTick
+file F_00336E48 Library/Rail/RailPoint
+file F_00336F68 Library/Effect/EffectIsEmitting
+file F_003370AC Library/Collision/ColliderCheckPos
+file F_00337604 Library/Rail/RailRiderIsReachedGoal
+file F_0033769C Library/Rail/RailRiderIsReachedEnd
+file F_003376E4 Library/Rail/RailRiderIsReachedStart
+file F_00337EE4 Library/Nn/TextureSubUnitCommand
+file F_00338234 Library/Nn/MessageBoxMetaInfo
+file F_00338414 Library/Nn/CecMessageRead
+file F_00338688 Library/Nn/JpegMpoDecoderTag
+file F_00338918 Library/Nw/SceneBuilderChildren
+file F_00338D78 Library/Nw/SkeletonUpdaterUpdate
+file F_0033A670 Library/Nw/FrameBufferObjectSend
+file F_0033A904 Library/Nw/CalculatedTransformWorld
+file F_0033C978 Library/Nw/TextureMapperCommands
+file F_0033CA9C Library/Nw/CameraNearFar
+file F_0033CB28 Library/Nw/AnimTransformIsLoop
+file F_0033E084 Library/Nw/SoundArchiveExtStream
+file C_003D8CE8 Library/Nw/WaveSoundCallback
+file F_0033E448 Library/Nw/SoundArchivePlayerFileAddress
+file F_0033E468 Library/Nw/EnvGeneratorValue
+file F_0033E52C Library/Nw/WaveSoundInfoBlock
+file F_0033E7D8 Library/Nw/WaveSoundFileNote
+file F_0033EC30 Library/Nw/GroupFileReaderItem
+file F_0033EEB8 Library/Nw/WaveArchiveFileBlock
+file F_0033F018 Library/Nw/SoundArchiveInfoBlock
+file F_0033F24C Library/Nw/SoundArchiveInfoBlockStringId
+file F_0033F494 Library/Nw/SoundArchiveInfoBlockFileTable
+file F_0033F754 Library/Nw/SoundArchiveEntry
+file F_0033F888 Library/Nw/SoundArchiveSoundEntryActorPlayer
+file F_0033FAA4 Library/Nw/SoundArchiveLoaderIsAvailable
+file F_0033FC00 Library/Nw/PlayerHeapDataManagerFileAddress
+file F_0033FE74 Library/Nw/WaveArchiveFileReaderWave
+file F_0033FF0C Library/Nw/SoundArchiveReadSound
+file F_0033FFAC Library/Nw/SoundArchiveReadFile
+file F_00340508 Library/Nw/MultiVoiceManagerVoiceNum
+file F_0034180C Library/Nw/BankFileInfoBlock
+file F_00341C64 Library/Nw/WaveFileBlock
+file F_00341D74 Library/Nw/GroupFileBlock
+file F_00342FA0 Library/Nw/LightAnimValue
+file F_00343C6C Library/Nw/CharStrmReaderInitialize
+file F_00357398 Player/PlayerThrowerRefIsThrowable
+file F_0035D6B8 Player/PlayerCollisionContact
+file F_0036110C Library/Collision/SphereMoveTriangleFilter
+file F_003299E4 Scene/PatapataWingWarperIsStart
+file F_003339F8 Library/Collision/KCollisionServerPrism
+file al::NrvWipeSimple::WipeSimpleNrvOpen Library/Layout/WipeSimpleNrvOpen
+file al::NrvWipeSimple::WipeSimpleNrvClose Library/Layout/WipeSimpleNrvClose
+file al::NrvWipeSimple::WipeSimpleNrvWait Library/Layout/WipeSimpleNrvWait
+note C_003CCC68 The roll out of a squat on the spot.
+note C_003CE240 The roll out of a slide after its first frames, or out of a squat that is charged or still moving.
+note C_003CBAD4 The roll out of the first frames of a dash's slide: the fastest one.
+note C_003D11C4 A raccoon's tail attack out of a squat on the spot; the player stays there.
+note C_003D14CC The roll of a raccoon figure after the slide's first frames, with the tail out.
+note C_003D119C A raccoon's roll out of the first frames of a dash's slide.
+note C_003D0718 The jump out of the roll that began with a squat on the spot.
+note C_003D0BA0 The jump out of the roll that began with a slide or a charged squat, also for a raccoon.
+note C_003D0344 The jump out of the roll that began with a dash's slide, also for a raccoon.
+note C_003D1924 The jump out of a raccoon's tail attack on the spot.
+note C_003D1B64 The jump out of a raccoon's tail attack on the spot, with the squat charged or the player still moving.
+note C_003D74A4 Leaves out the collision parts of one actor.
+note C_003D76B4 Leaves out what one of two filters doesn't want.
+note C_003D78B8 Leaves out the collision parts that are for another special purpose than the given one.
+note C_003D6DF0 Asks a function whether a triangle is to be left out.
+note C_003D7314 The replacer that puts nothing in the place of the player's icon.
+note C_003D1B7C For scenes with a player.
+note PlayerWallNoFilter Takes a wall in any direction.
+note 0032E090 Whether the saving message or one of the curtains around it is still on the screen.
+note 0032F8D4 Tries a point of the curve every few units; the result is the square of the smallest distance.
+note 0032FBBC The result is the square of the distance.
+note al::ByamlHashPair The lower 24 bits of mKeyAndType are the number of the key's name, the upper 8 the type of the value.
+note 00334E8C Opens and closes the box: 0 if that works, 1 if there is no box, 5 for any other error.
+note nw::gfx::ResTextureSampler Both offsets count from their own place in the file; mMapperOffset leads back to the ResTextureMapper.
+note 0033C978 The commands of the mapper to which the sampler belongs, and how many bytes they are.
+note 0033E084 A path that does not begin with a slash is looked for in the folder of the external files.
+note nw::snd::internal::WaveSoundCallbackInfo Which wave sound a player wants to know about.
+note nw::snd::internal::WaveSoundCallback Looks up a wave sound for its player: how it is played, its note and the wave.
+note al::TriangleFilterMoveDir Leaves out the triangles that face where the mover is going, and what another filter doesn't want.
+note C_003D760C For a sound source that is a flat rectangle.
+note C_003D7688 For a sound source that is a sphere or a ring.
+note C_003D7798 For a sound source that is a line: from its own place to there.
+note C_003B2880 Does nothing and is never set.
+note C_003B28A0 Does nothing; it is asked for, but never set.
+note C_003A2990 The game's one state; it runs the sequence.
+note C_003C2A78 The first fall out of the thrower's hands: until the barrel lies on the ground.
+note C_003BBEA4 The first ten frames off the edge; then it falls for good.
+note C_003BE7D4 Until the stage switch turns it on.
+note C_003BD9D4 Lets the effect run for a second, then turns it off.
+note C_003AEA84 Starts the music once the given number of frames is over.
+note C_003AEAA4 Starts the next music once the last one has faded out.
+note C_003AE6F4 One of the states that say how the stage ended; the ProductSequence asks for them to choose what comes next.
+note C_003AE744 The last course is cleared: the ending follows.
+note C_003BF274 Until the stage switch lets it turn.
+note F_0032B708 Which of its last states the stage ended with.
+field C_003D74A4 4 al::LiveActor* mActor
+field C_003D76B4 4 const al::CollisionPartsFilterBase* mFilterA
+field C_003D76B4 8 const al::CollisionPartsFilterBase* mFilterB
+field C_003D78B8 4 const char* mSpecialPurpose
+field C_003D6DF0 4 void* mFunc
+field WalkerStateFindParam 0 s32 mFindTime
+field WalkerStateFindParam 4 f32 mJumpPower
+field WalkerStateFindParam 8 f32 mTurnSpeedDegree
+field WalkerStateFindParam C sead::FixedSafeString<32> mFindActionName
+field al::FunctorV0F 4 void* mFunc
+field al::ByamlHashPair 0 u32 mKeyAndType
+field al::ByamlHashPair 4 s32 mValue
+field nw::gfx::ResTextureSampler 4 s32 mMapperOffset
+field nw::gfx::ResTextureSampler C sead::Color4f mBorderColor
+field nw::snd::internal::WaveSoundCallbackInfo 0 const void* mWaveSoundFile
+field nw::snd::internal::WaveSoundCallbackInfo 4 s32 mIndex
+field nw::snd::internal::WaveSoundCallbackInfo 8 s32 mNoteIndex
+field nw::snd::internal::WaveSoundCallbackInfo C s32 mCallbackArg
+field nw::snd::internal::WaveSoundCallbackInfo 10 nw::snd::internal::PlayerHeapDataManager* mPlayerHeapDataManager
+field nw::snd::internal::WaveSoundInfoBlock 4 s32 mWaveIdTableOffset
+field nw::snd::internal::WaveSoundInfoBlock C s32 mWaveSoundTableOffset
+field nw::snd::internal::WaveSoundData 4 s32 mInfoOffset
+field nw::snd::internal::WaveSoundData 14 s32 mNoteTableOffset
+field nw::snd::internal::WaveSoundFileNote 0 s32 mWaveIdIndex
+field nw::snd::internal::WaveSoundFileNote 4 nw::snd::internal::OptionalParameters mOptions
+field nw::snd::internal::WaveSoundFileInfo 0 nw::snd::internal::OptionalParameters mOptions
+field nw::snd::internal::WaveSoundNoteInfo D u8 mOriginalKey
+field nw::snd::internal::GroupFileInfoBlock 0 u32 mItemNum
+field nw::snd::internal::GroupFileExtraInfoBlock 0 u32 mItemNum
+field nw::snd::internal::GroupItemExtraInfo 0 u32 mItemId
+field nw::snd::internal::GroupItemExtraInfo 4 u32 mLoadFlag
+field nw::snd::internal::GroupItemLocationInfo 0 u32 mFileId
+field nw::snd::internal::GroupItemLocationInfo 4 s32 mAddress
+field nw::snd::internal::SoundArchiveFileEntry 0 u16 mLocationType
+field nw::snd::internal::SoundArchiveFileEntry 4 s32 mLocationOffset
+field nw::snd::internal::SoundArchiveGroupEntry 0 s32 mFileId
+field nw::snd::internal::SoundArchiveGroupEntry 4 nw::snd::internal::OptionalParameters mOptions
+field nw::snd::internal::SoundArchiveInternalFileInfo 4 s32 mOffsetFromFileBlock
+field nw::snd::internal::SoundArchiveInternalFileInfo 8 s32 mFileSize
+field nw::snd::SoundArchiveGroupInfo 0 s32 mFileId
+field al::TriangleFilterMoveDir 4 const sead::Vector3f* mMoveDir
+field al::TriangleFilterMoveDir 8 const al::TriangleFilterBase* mFilter
+field C_003D760C 8 al::SoundRect mRect
+field C_003D7688 8 f32 mRadius
+field C_003D7798 8 sead::Vector3f mVector
+field nw::gfx::TextureMapperCommands 0 s32 mSize
+field nw::gfx::TextureMapperCommands 4 u32* mCommands
+slot PlayerConst 1D8 f32 getRollingSquatStartSpeed()
+slot PlayerConst 1DC u32 getRollingSquatBrakeStartFrame()
+slot PlayerConst 1E0 f32 getRollingSquatFrontBrakeRate()
+slot PlayerConst 1E4 f32 getRollingSquatSideBrakeRate()
+slot PlayerConst 1E8 f32 getRollingSquatSideAccel()
+slot PlayerConst 1EC f32 getRollingSquatSideSpeedMax()
+slot PlayerConst 1F0 f32 getRollingSlideStartSpeed()
+slot PlayerConst 1F4 u32 getRollingSlideBrakeStartFrame()
+slot PlayerConst 1F8 f32 getRollingSlideFrontBrakeRate()
+slot PlayerConst 1FC f32 getRollingSlideSideBrakeRate()
+slot PlayerConst 200 f32 getRollingSlideSideAccel()
+slot PlayerConst 204 f32 getRollingSlideSideSpeedMax()
+slot PlayerConst 208 f32 getRollingDashStartSpeed()
+slot PlayerConst 20C u32 getRollingDashBrakeStartFrame()
+slot PlayerConst 210 f32 getRollingDashFrontBrakeRate()
+slot PlayerConst 214 f32 getRollingDashSideBrakeRate()
+slot PlayerConst 218 f32 getRollingDashSideAccel()
+slot PlayerConst 21C f32 getRollingDashSideSpeedMax()
+slot PlayerConst 220 f32 getRollingTailSquatStartSpeed()
+slot PlayerConst 224 u32 getRollingTailSquatBrakeStartFrame()
+slot PlayerConst 228 f32 getRollingTailSquatFrontBrakeRate()
+slot PlayerConst 22C f32 getRollingTailSquatSideBrakeRate()
+slot PlayerConst 230 f32 getRollingTailSquatSideAccel()
+slot PlayerConst 234 f32 getRollingTailSquatSideSpeedMax()
+slot PlayerConst 238 f32 getRollingTailSlideStartSpeed()
+slot PlayerConst 23C u32 getRollingTailSlideBrakeStartFrame()
+slot PlayerConst 240 f32 getRollingTailSlideFrontBrakeRate()
+slot PlayerConst 244 f32 getRollingTailSlideSideBrakeRate()
+slot PlayerConst 248 f32 getRollingTailSlideSideAccel()
+slot PlayerConst 24C f32 getRollingTailSlideSideSpeedMax()
+slot PlayerConst 250 f32 getRollingTailDashStartSpeed()
+slot PlayerConst 254 u32 getRollingTailDashBrakeStartFrame()
+slot PlayerConst 258 f32 getRollingTailDashFrontBrakeRate()
+slot PlayerConst 25C f32 getRollingTailDashSideBrakeRate()
+slot PlayerConst 260 f32 getRollingTailDashSideAccel()
+slot PlayerConst 264 f32 getRollingTailDashSideSpeedMax()
+slot PlayerConst 268 f32 getRollingJumpSquatGravityAccel()
+slot PlayerConst 26C f32 getRollingJumpSquatUpSpeed()
+slot PlayerConst 270 f32 getRollingJumpSquatFrontSpeed()
+slot PlayerConst 274 f32 getRollingJumpSlideGravityAccel()
+slot PlayerConst 278 f32 getRollingJumpSlideUpSpeed()
+slot PlayerConst 27C f32 getRollingJumpSlideFrontSpeed()
+slot PlayerConst 280 f32 getRollingJumpDashGravityAccel()
+slot PlayerConst 284 f32 getRollingJumpDashUpSpeed()
+slot PlayerConst 288 f32 getRollingJumpDashFrontSpeed()
+slot PlayerConst 28C f32 getRollingJumpTailSquatGravityAccel()
+slot PlayerConst 290 f32 getRollingJumpTailSquatUpSpeed()
+slot PlayerConst 294 f32 getRollingJumpTailSquatFrontSpeed()
+slot PlayerConst 298 f32 getRollingJumpTailSquatFastGravityAccel()
+slot PlayerConst 29C f32 getRollingJumpTailSquatFastUpSpeed()
+slot PlayerConst 2A0 f32 getRollingJumpTailSquatFastFrontSpeed()
+slot PlayerConst 70 f32 getJumpSpeedStand()
+slot PlayerConst 74 f32 getJumpSpeedWalk()
+slot PlayerConst 94 f32 getJumpSpeedDashAddRate()
+slot PlayerConst 7C u32 getAirFullSpeedFrame()
+slot PlayerConst 80 u32 getAirAccelFrame()
+slot PlayerConst 84 f32 getJumpReleaseSpeedRate()
+slot PlayerConst AC f32 getJumpExtendGravityRate()
+slot PlayerConst B0 f32 getAirSideSpeedRate()
+slot PlayerConst B4 f32 getAirSideInputBrakeRate()
+slot PlayerConst B8 f32 getAirFrontLerpRate()
+slot PlayerConst 10C f32 getSquatSpeedWalkRate()
+slot PlayerConst 128 f32 getSquatWalkSpeed()
+slot PlayerConst 12C f32 getSquatWalkFrontKeepRate()
+slot PlayerConst 130 u32 getSquatJumpChargeFrame()
+slot PlayerConst 134 f32 getJumpBackGravityAccel()
+slot PlayerConst 138 f32 getJumpBackUpSpeed()
+slot PlayerConst 13C f32 getJumpBackHighUpSpeed()
+slot PlayerConst 140 f32 getJumpBackBackSpeed()
+slot PlayerConst 144 f32 getJumpBackTrampleSpeed()
+slot PlayerConst 158 f32 getWallSlideAccel()
+slot PlayerConst 15C f32 getWallSlideSpeedMax()
+slot PlayerConst 174 f32 getWallSlideSideSpeedMax()
+slot PlayerConst 178 f32 getWallSlideSideAccel()
+slot PlayerConst 184 u32 getWallJumpReflectFrame()
+slot PlayerConst 2BC f32 getRollingTrampleFallSpeed()
+slot PlayerConst 2D4 s32 getSuperStarFrame()
+slot PlayerConst 330 s32 getSwimStrokeFrame()
+slot PlayerConst 344 f32 getSwimWalkAnimRateMin()
+slot PlayerConst 348 f32 getSwimWalkAnimRateMax()
+slot PlayerConst 34C f32 getSwimWalkAnimSpeedMax()
+slot PlayerConst 390 f32 getSwimDiveSpeedMax()
+slot PlayerConst 394 f32 getSwimDiveBrakeAccel()
+slot PlayerConst 398 f32 getSwimDiveEndSpeed()
+slot PlayerConst 39C f32 getSwimStandTrampleSpeed()
+slot PlayerConst 434 f32 getWalkSeVolumeRate()
+slot PlayerConst 438 f32 getWalkSePitchOffset()
+slot PlayerConst 43C f32 getDashSePitchOffset()
+slot PlayerConst 440 f32 getDashSeVolumeOffset()
+slot C_003D74A4 00 bool isInvalidParts(const al::CollisionParts* parts)
+slot C_003D76B4 00 bool isInvalidParts(const al::CollisionParts* parts)
+slot C_003D78B8 00 bool isInvalidParts(const al::CollisionParts* parts)
+slot C_003D6DF0 00 bool isInvalidTriangle(const al::Triangle& triangle)
+slot C_003D7314 00 s32 replacePlayerIcon(char16* out, al::MessageTag* tag, const s32* args)
+slot C_003D1B7C 00 const sead::Vector3f& getCameraPos()
+slot C_003D1B7C 04 const sead::Matrix34f* getCameraViewMtx()
+slot C_003D1B7C 08 f32 getCameraFovyDegree()
+slot C_003D1B7C 0C const sead::Vector3f& getTargetPos()
+slot C_003BF274 08 const char* getActionName()
+slot al::FunctorV0F 00 void call()
+slot al::FunctorV0F 04 al::FunctorV0F* clone()
+slot nw::snd::internal::WaveSoundCallback 08 bool getWaveSoundData(nw::snd::internal::WaveSoundParam* outParam, nw::snd::internal::WaveSoundNoteInfo* outNoteInfo, nw::snd::internal::WaveInfo* outWaveInfo, const nw::snd::internal::WaveSoundCallbackInfo* info)
+slot C_003BF958 08 const char* getActionName()
+slot C_003BF96C 08 const char* getActionName()
+slot C_003BFC48 08 const char* getActionName()
+slot C_003BD000 08 const char* getActionName()
+slot C_003BCFD8 08 const char* getActionName()
+slot C_003BF424 08 const char* getActionName()
+slot C_003BF3E8 08 const char* getActionName()
+slot C_003BF3D4 08 const char* getActionName()
+slot C_003C2A8C 08 const char* getActionName()
+slot C_003C2AA0 08 const char* getActionName()
+slot C_003C2A78 08 const char* getActionName()
+slot C_003BE624 08 const char* getActionName()
+slot C_003BE610 08 const char* getActionName()
+slot C_003BE638 08 const char* getActionName()
+slot C_003BD448 08 const char* getActionName()
+slot C_003BD434 08 const char* getActionName()
+slot C_003C2354 08 const char* getActionName()
+slot C_003C2340 08 const char* getActionName()
+slot C_003C2318 08 const char* getActionName()
+slot C_003C232C 08 const char* getActionName()
+slot C_003BF308 08 const char* getActionName()
+slot C_003BF2F4 08 const char* getActionName()
+slot C_003BE824 08 const char* getActionName()
+slot C_003BE810 08 const char* getActionName()
+slot C_003BE7FC 08 const char* getActionName()
+slot C_003BE7D4 08 const char* getActionName()
+slot C_003BE7E8 08 const char* getActionName()
+slot C_003A8D98 08 const char* getActionName()
+slot C_003A8DC0 08 const char* getActionName()
+slot C_003A8DAC 08 const char* getActionName()
+slot C_003BDAE8 08 const char* getActionName()
+slot C_003BDAC0 08 const char* getActionName()
+slot C_003BDAD4 08 const char* getActionName()
+slot C_003BE3A8 08 const char* getActionName()
+slot C_003BE358 08 const char* getActionName()
+slot C_003BE344 08 const char* getActionName()
+slot C_003BE36C 08 const char* getActionName()
+slot C_003BE394 08 const char* getActionName()
+slot C_003BD890 08 const char* getActionName()
+func 0032B760 bool ProductStateStage::isEndByClear() const
+func 0032B708 bool ProductStateStage::isEndByGameOver() const
+func 0032B738 bool ProductStateStage::isEndByGameOverEnd() const
+func 0032B72C bool ProductStateStage::isEndByGoBackCourseSelect() const
+func 0032B720 bool ProductStateStage::isEndByGoBackTitle() const
+func 0032B76C bool ProductStateStage::isEndByLastClear() const
+func 0032B714 bool ProductStateStage::isEndByWorldWarp() const
+func 0032E030 bool ProductStateMysteryBox::isEndByGameOver() const
+func 0032E03C bool ProductStateMysteryBox::isEndByGameOverEnd() const
+func 0032E064 bool ProductStateMysteryBox::isEndByMiss() const
+func 0032DD60 bool StartEventLuigiPrison::isUseCinemaFrame()
+func 00153E64 void RotateMapParts::startRotateByStageSwitch()
+func 00329670 const char* getCourseMiniatureName(s32 unused, s32 serialIndex)
+func 0032B348 bool CourseSelectWorld::isWait() const
+func 0032C778 bool PlayerWallNoFilter::isPass(const sead::Vector3f& normal)
+func 0032D9B4 bool PunpunStateShellAttack::isStartRecoverShell() const
+func 0032E090 bool isAliveSaveDataAccessLayout()
+func 0032F8D4 f32 al::BezierRailPart::calcNearestLength(f32* outLength, const sead::Vector3f& pos, f32 length, f32 interval) const
+func 0032FA28 bool al::isExistPaneImpl(const al::LayoutActor* actor, const sead::SafeString& paneName)
+func 0032FA80 F2 GuideMiiPresent::getRootPaneTrans2D() const
+func 0032FA84 F3 GuideMiiPresent::getRootPaneTrans() const
+func 0032FAE4 void al::RailSection::calcEnd(sead::Vector3f* pos) const
+func 0032FB14 void al::RailSection::calcStart(sead::Vector3f* pos) const
+func 0032FBBC f32 al::RailSection::calcNearestLength(f32* outLength, const sead::Vector3f& pos, f32 length, f32 interval) const
+func 0032FFD8 bool al::AudioKeeper::isPlayingSe(const sead::SafeString& name) const
+func 003305E4 const char* al::SeEmitter::getName() const
+func 003306F4 bool al::isMatAnimEnd(const al::LiveActor* actor, s32 index)
+func 0033130C const al::ByamlHashPair* al::ByamlHashIter::getPairByIndex(s32 index) const
+func 003314E4 al::MessageHolder* al::MessageSystem::findLayoutMessage(const char* layoutName) const
+func 00331724 bool al::ActionAnimCtrl::isExistAction(const char* actionName) const
+func 00331A6C const char* al::ActionAnimCtrl::getPlayingActionName() const
+func 00333BF8 bool al::LayoutAnimator::isAnimEnd() const
+func 0033427C bool al::ClippingActorInfo::isGroupClipping() const
+func 00334588 al::SoundActionInfo* al::SoundUserInfo::getActionInfo(s32 index) const
+func 00334E78 s32 al::checkStreetPassBox()
+func 00334E8C s32 al::StreetPassSystem::checkMessageBox()
+func 00335364 bool al::isExistSoundResourceLevel(const sead::SafeString& levelName)
+func 0033537C bool al::SoundResourceLoader::isExistLevel(const sead::SafeString& levelName) const
+func 0033770C s64 nn::fs::FileInputStream::getSize()
+func 00338688 s32 nn::jpeg::JpegMpoDecoder::getDateTime(char* dateTime, s32 a2, s32 a3)
+func 00338704 const char* PhotoJpegReader::getSoftware() const
+func 00338758 s32 PhotoJpegReader::getUserDataSize() const
+func 00338808 s32 nn::jpeg::JpegMpoEncoder::getError() const
+func 0033CA9C f32 nw::gfx::Camera::getFar() const
+func 0033CABC f32 nw::gfx::Camera::getNear() const
+func 0033E084 nw::snd::internal::RomFileStream* nw::snd::SoundArchive::openExtStreamImpl(void* buffer, u32 bufferSize, const char* path, s32 startOffset, u32 length)
+func 0033E5B0 const nw::snd::internal::WaveSoundData* nw::snd::internal::WaveSoundInfoBlock::getWaveSoundData(u32 index) const
+func 0033E5A4 const void* nw::snd::internal::WaveSoundInfoBlock::getWaveIdTable() const
+func 0033E5E0 const nw::snd::internal::WaveSoundFileNote* nw::snd::internal::WaveSoundData::getNote(u32 index) const
+func 0033E614 const nw::snd::internal::WaveSoundFileInfo* nw::snd::internal::WaveSoundData::getInfo() const
+func 0033E620 void nw::snd::internal::WaveSoundFileInfo::getSendValue(u8* outMainSend, u8* outFxSends, u32 fxNum) const
+func 0033E6E8 const nw::snd::internal::AdshrCurve* nw::snd::internal::WaveSoundFileInfo::getAdshrCurve() const
+func 0033E724 s32 nw::snd::internal::WaveSoundFileInfo::getSurroundPan() const
+func 0033E748 s32 nw::snd::internal::WaveSoundFileInfo::getPan() const
+func 0033E76C f32 nw::snd::internal::WaveSoundFileInfo::getPitch() const
+func 0033E7D8 const nw::snd::internal::AdshrCurve* nw::snd::internal::WaveSoundFileNote::getAdshrCurve() const
+func 0033E818 s32 nw::snd::internal::WaveSoundFileNote::getOriginalKey() const
+func 0033E840 s32 nw::snd::internal::WaveSoundFileNote::getSurroundPan() const
+func 0033E868 s32 nw::snd::internal::WaveSoundFileNote::getPan() const
+func 0033E890 f32 nw::snd::internal::WaveSoundFileNote::getPitch() const
+func 0033E900 s32 nw::snd::internal::WaveSoundFileNote::getVolume() const
+func 0033E448 const void* nw::snd::SoundArchivePlayer::getFileAddress(u32 fileId) const
+func 0033EC30 u32 nw::snd::internal::GroupFileReader::getGroupItemExtraInfoNum() const
+func 0033EC40 bool nw::snd::internal::GroupFileReader::readGroupItemExtraInfo(nw::snd::internal::GroupItemExtraInfo* outInfo, u32 index) const
+func 0033EC84 bool nw::snd::internal::GroupFileReader::readGroupItemLocationInfo(nw::snd::internal::GroupItemLocationInfo* outInfo, u32 index) const
+func 0033EF18 static s32 nw::snd::internal::getWaveArchiveInfoBlockOffset(const void* waveArchiveFile)
+func 0033F04C const nw::snd::internal::SoundArchiveFileEntry* nw::snd::internal::SoundArchiveInfoBlock::getFileInfo(u32 fileId) const
+func 0033F070 const nw::snd::internal::SoundArchiveGroupEntry* nw::snd::internal::SoundArchiveInfoBlock::getGroupInfo(u32 groupId) const
+func 0033F24C s32 nw::snd::internal::SoundArchiveInfoBlock::getItemStringId(u32 itemId) const
+func 0033F494 const s32* nw::snd::internal::SoundArchiveInfoBlock::getFileTable() const
+func 0033F754 const char* nw::snd::internal::SoundArchiveFileEntry::getExternalFilePath() const
+func 0033F780 SoundArchiveFileLocation nw::snd::internal::SoundArchiveFileEntry::getLocation() const
+func 0033F7A4 const nw::snd::internal::SoundArchiveInternalFileInfo* nw::snd::internal::SoundArchiveFileEntry::getInternalFileInfo() const
+func 0033FAA4 bool nw::snd::internal::SoundArchiveLoader::isAvailable() const
+func 0033FC00 const void* nw::snd::internal::PlayerHeapDataManager::getFileAddress(u32 fileId) const
+func 0033FEE8 s32 nw::snd::SoundArchive::getFileNum() const
+func 0033FFAC bool nw::snd::internal::SoundArchiveFileReader::readFileInfo(u32 fileId, nw::snd::SoundArchiveFileInfo* outInfo) const
+func 00340030 bool nw::snd::SoundArchive::readGroupInfo(u32 groupId, nw::snd::SoundArchiveGroupInfo* outInfo) const
+func 00340038 bool nw::snd::internal::SoundArchiveFileReader::readGroupInfo(u32 groupId, nw::snd::SoundArchiveGroupInfo* outInfo) const
+func 00341C64 static const void* nw::snd::internal::getWaveDataBlock(const nw::ut::BinaryFileHeader* waveFile)
+func 00341CD0 static const void* nw::snd::internal::getWaveInfoBlock(const nw::ut::BinaryFileHeader* waveFile)
+func 00341D74 static const void* nw::snd::internal::getGroupFileBlock(const nw::ut::BinaryFileHeader* groupFile)
+func 00341DE0 static const void* nw::snd::internal::getGroupInfoBlock(const nw::ut::BinaryFileHeader* groupFile)
+func 00341E44 static const void* nw::snd::internal::getGroupExtraInfoBlock(const nw::ut::BinaryFileHeader* groupFile)
+func 00357398 bool PlayerFireBallThrowerRef::isThrowable()
+func 003573A8 bool PlayerBoomerangThrowerRef::isThrowable()
+func 00364D2C bool al::TriangleFilterMoveDir::isInvalidTriangle(const al::Triangle& triangle)
+func 00332A74 al::Nerve* al::NerveActionCtrl::findNerve(const char* actionName) const
+func 00331348 const al::ByamlHashPair* al::ByamlHashIter::findPair(s32 keyIndex) const
+func 00337604 bool al::isRailReachedGoal(const al::LiveActor* actor)
+func 0033C978 static void nw::gfx::getTextureMapperCommands(nw::gfx::TextureMapperCommands* outCommands, nw::gfx::ResTextureSampler** sampler)
+var 003F1C68 PeachNrvCaptivityWait sPeachNrvCaptivityWait
+var 003F1C6C PeachNrvCaptivityWaitL sPeachNrvCaptivityWaitL
+var 003F1C70 PeachNrvCaptivityWaitR sPeachNrvCaptivityWaitR
+var 003F348C al::Nerve sPunpunStateMoveNrvJump
+var 003F3490 al::Nerve sPunpunStateMoveNrvFall
+var 003F3494 al::Nerve sPunpunStateMoveNrvLand
+var 003F30C8 al::Nerve sWalkerStateFindNrvFind
+var 003F30CC al::Nerve sWalkerStateFindNrvJumpStart
+var 003F30D0 al::Nerve sWalkerStateFindNrvJumpLoop
+var 003F30D4 al::Nerve sWalkerStateFindNrvJumpEnd
+local 0032F8D4 curvePos=b40 curLength=0,0.4.s16 minDistanceSq=0,0.5.s17 nearestLength=0,0.6.s22 rate=d,0.22.s4 diffX=d,0.24.s1 diffY=d,0.3.s18 diffZ=d,0.8.s19 distanceSq=d,0.31.s1 prevMinDistanceSq=d,0.33.G3 rate=d,0.2.s0 diffY=d,0.26.s2 diffZ=d,0.28.s0
+local 0032F6D8 velocity=b40 rate=0,0.5.s16 firstLength=0,0.8.s0 curLength=0,0.9.s20 error=0,0.10.s0 velocityX=19,0.13.s0 nextRate=19,0.21.s0 newLength=38,0.5.s0 newError=38,0.7.s0
+local 0032F854 velocity=b20 velocityX=0,0.17.s0
+local 00331520 length=12,0.15.s5 rateStep=2,0.9.s7 stepWidth=2,0.11.s2 prevHeight=12,0.12.s1 curRate=12,0.6.s3 height=12,0.9.s3 heightDiff=12,0.11.s6 nextIndex=12,0.1.s2
+local 00336EA4 nearestLength=b30 nearestCoord=0,0.5.s16 minDistanceSq=0,0.8.s17 coord=c,1.0.s0 distanceSq=e,0.9.s0 nearestSectionIndex=0,0.1.r7 sectionIndex=0,0.6.r4 sectionOffset=e,0.1.r6 sectionLength=e,0.3.s0
+local 0032FBBC startToPos=b34 nearestPos=b28 rate=27,0.5.s5 diffX=27,0.9.s0 diffY=27,0.11.s2 diffZ=27,0.13.s1 partLength=5,0.18.s1 rate=22,1.0.s16
+local 0032C7F0 screenRadius=b34 judgePos=b30 kinopioTrans=0,0.6.r5
+local 0033E620 offset=b18 sendNum=19,0.4.r2 outFxSend=22,0.1.r1
+local 0033E084 fullPath=b124 pathLength=b,0.2.r6 rootLength=b,0.4.r0
+local 00346C28 toPlayerDir=b103c lookAtPos=b40 frontDir=b28 toPlayer=b1c frontDot=a,0.36.s0 playerPos=a,0.11.r5
+local 00346AEC toPlayerDir=b103c lookAtPos=b40 frontDir=b28 toPlayer=b1c frontDot=a,0.37.s0 playerPos=a,0.11.r5
+local 00346D5C toPlayerDir=b2030 lookAtPos=b1030 frontDir=b24 toPlayer=b18 frontDot=a,0.35.s0 playerPos=a,0.11.r5
+local 003295E8 firstIndex=0,0.2.r3 worldIndex=0,0.3.r2 worldNum=6,1.0.r14 courseNum=b,1.0.r4
+local 00329670 firstIndex=0,0.5.r2 worldIndex=0,0.6.r0 worldNum=c,1.0.r4 courseNum=11,1.2.r12
+local 00329798 restNum=0,0.1.r7 worldIndex=0,0.3.r8
+local 00331348 low=0,0.1.r3 high=13,1.0.r0 middle=b,0.2.r2 diff=b,0.6.F0
+local 003328A4 low=0,0.0.r6 middle=7,0.2.r4 order=7,0.8.F0
+local 00333A6C maxX=30,0.3.r3 maxY=36,0.3.r3 maxZ=3c,0.3.r0
+local 00338234 readSize=b10 result=19,0.9.r0
+local 0033E358 waveFileReader=b1020 waveSoundFileReader=b20 waveFile=1d,0.4.r0
+local 00372930 courseId=b18 isSpecialWorld=9,0.8.r0 worldIndex=1c,0.3.r0
+local 00344250 trans=b18 baseY=0,0.14.s0
+local 0034439C trans=b20 baseY=0,0.14.s1
+local 00349018 railDir=b20 frontDir=b14
+local 003490BC railDir=b18
+local 0034D060 layoutPos=b1038 layoutTrans=b24
+local 0034EBD0 topTrans=b18 baseY=16,0.3.r1 baseZ=16,0.3.r2
+local 003532A4 rate=12,0.3.s16 quatRate=12,0.17.s16 nextKeyTrans=12,0.6.r5
+local 003533A0 moveDistance=7,0.4.s0 rate=f,0.4.s16 transRate=f,0.7.s17 quatRate=f,0.16.s16
+local 003569A8 cameraLookDir=b28 cameraToBarrel=b1c isOnGround=1f,0.2.r0
+local 0035D2F0 actionName=c,1.0.r1 jumpType=11,0.1.r0
+local 0032BC20 rotateY=22,0.2.r0 prevIndex=10,0.3.F0 courseIndex=10,0.3.F1
+local 0034C834 rate=0,0.3.s0 degree=0,0.11.s0
+local 0035A69C rate=0,0.3.s0 degree=0,0.11.s0
+local 0034D668 poseType=0,0.1.r0
+local 0034F7B8 dir=b18 velocity=8,0.1.r0
+local 0034F834 dir=b18 velocity=8,0.1.r0
+local 00356020 coinNum=7,0.0.r0
+local 0035E1D8 height=1a,0.1.s0 jumpStep=1a,0.7.r5 offsetY=1a,0.11.s16
+local 0032C250 targetPos=b18
+local 003386B4 userData=bc
+local 00338704 software=bc
+local 00338758 userData=bc
+local 003387B0 userData=bc
+local 0033E748 pan=b8
+local 0033E868 pan=b8
+local 0033E818 originalKey=b8
+local 0033E900 volume=b8
+local 0033F818 userParam=b8
+local 0033EC40 extraInfo=5,1.2.r0
+local 0033EC84 locationInfo=5,1.2.r2 offset=d,0.3.r0
+local 0033F018 bankInfo=b,0.0.r0
+local 0033F070 groupInfo=b,0.0.r0
+local 0033C978 mapper=3,1.0.r1 size=5,0.0.r2
+local 0032FA28 isExist=0,0.13.r0
+local 0033530C freeSize=f,1.0.r0
+local 00336E48 sectionOffset=0,0.6.r3
+local 00338414 exHeader=c,0.1.r0
+local 0033E5E0 reference=4,0.0.r1 note=b,0.0.r0
+local 0033E5B0 reference=4,0.0.r1 waveSoundData=a,0.0.r0
+local 0033F0A4 fileId=0,0.1.r2 info=0,0.2.r12 soundGroupTable=40,0.2.r1 soundGroupInfo=45,1.2.r1 firstSoundId=4c,0.0.r1
+local 0033F24C stringId=b10 info=0,0.4.r12
+local 00356A98 isOnGround=0,0.3.r0
+local 00356938 isOnGround=0,0.3.r0

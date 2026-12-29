@@ -1,0 +1,1069 @@
+class S_00325B3C WorldEntry
+class S_00325B3C_0_0 CourseEntry
+class S_001390E8_0 WorldTable
+class S_0014C560 GameDataHolder
+class S_0014C264 GameDataCommon
+class S_00138CC8 GameDataFile
+class S_00176A08 PlaySession
+class S_0015B478 NamedFlags
+class C_003CA4BC SoundSystem
+class C_003D65C8 al::AudioSystem
+class C_003D5FA4 al::AudioSystemBase
+class C_003D6484 al::SeadAudioPlayer
+class C_003D7024 al::SoundResourceLoader
+class C_003D0E78 GameSoundResourceLoader
+class C_003D6B34 al::SoundDataBase
+class C_003D6B48 al::SoundUserInfo
+class C_003D6B24 al::SoundActionInfo
+class C_003D6D64 al::SoundEmitterInfo
+class S_001D2300 al::SoundPlayInfo
+class S_001BCAFC al::SoundProperty
+class S_001D22B4 al::SoundBankListTable
+class S_001CD428 al::SoundBankList
+class S_001D6D08 al::SoundSource
+class S_00260418 al::SoundDataBaseHolder
+class S_001C511C al::SoundListener
+class C_003D6BF0 al::SoundListenerPoser
+class C_003D69E8 al::SoundLimiter
+class C_003D7280 al::SoundLimiterPlayingNum
+class C_003D7704 al::SoundLimiterFrame
+class S_00178238 HeadphoneFilter
+class C_003D65BC al::MicInput
+class S_001A35DC_8_0 VolumeFader
+class S_001A35DC MasterVolume
+class S_001D2388 al::SoundDirector
+class S_00103908 al::ArchiveEntryList
+class S_00103978 al::SoundItemEntryList
+class C_003D6C08 al::SoundHeapLevel
+class S_001EFACC nn::os::SharedMemoryBlock
+class C_003D62E8 al::FileLoadEntry
+class C_003D6118 al::ArchiveEntry
+class S_0011B688 PhotoWriter
+class S_001BBC0C al::FontHolder
+class S_001D0BFC al::LayoutSystem
+class S_001C71D4 al::MessageSystem
+class S_001DA7AC al::StreetPassSystem
+class S_001D4C00 al::MiiShader
+class C_003D67E0 al::MessageProject
+class S_00110690 LmsBinary
+class S_00110690_C LmsBlock
+class S_00110BC8 nw::ut::BinaryFileHeader
+class S_001D2608_4 al::LayoutShaderPathConverter
+class C_003D92EC nw::font::ResFont
+class C_003D9248 nw::font::ResFontBase
+class S_002B5940 nw::lyt::GraphicsResource
+class S_002CC050 nw::font::TextWriterResource
+class C_003D8830 nw::lyt::Drawer
+class C_003D9688 al::LayoutAllocator
+class C_003D6AD4 HomeNixSign
+class S_001072F0 sead::StrTreeMap
+class S_001072F0_ sead::StrTreeMapNode
+class S_002DDA24 al::MessageSet
+class S_00110690_C_0 LmsBlockData
+class S_0014C264_8 CourseRecordTable
+class C_003D8784 nw::lyt::ArcResourceAccessor
+class C_003D8738 nw::lyt::ResourceAccessor
+class S_0022CE48 nw::lyt::ArcHandle
+class S_0022CE48_4 nw::lyt::ArcEntry
+class S_0022CDA4 nw::lyt::ArcDirEntry
+class S_0022CDA4_ nw::lyt::ArcDir
+class S_0022DBA8 nw::lyt::ArcFileInfo
+class S_001D2608 al::BufferedWideString
+class S_00100048 PrintfState
+class S_0010CA38 WidePrintBuffer
+class C_003D18AC PlayerSoundReplacer
+class C_003D1894 LuigiSoundReplacer
+class S_001D9C74 sead::SoundPlayerHandle
+same S_0032957C CourseList
+same S_0026AFCC_ CourseList
+same S_0026AFE8_ CourseList
+same S_0026AF98 CourseList
+same S_0026AF2C CourseList
+same S_0026B0BC CourseList
+same S_0026AE10 CourseList
+same S_0026AD7C CourseList
+same S_0026AD50 CourseList
+same S_003295E8 CourseList
+same S_00216EF8 CourseList
+same S_0014C530 S_0014C560
+same S_0014C488 S_0014C560
+same S_0026B03C S_0014C264
+same S_0026B170 S_0014C264
+same S_00139278 S_00138CC8
+same S_0011A710 GameSystem
+same S_0011A8B0 GameSystem
+same S_001EC3E4 al::SystemKit
+same S_001C0DA0 al::MemorySystem
+same S_00100D50_0 al::MemorySystem
+same S_0015C5A0 SoundSystem
+same S_0015C9C8 SoundSystem
+same S_001B71C8 C_003D6484
+same S_001DF5B4 C_003D7024
+same S_0024AA7C C_003D0E78
+same S_001D65AC C_003D6B34
+same S_001D6F70 C_003D6B48
+same S_001E2F7C C_003D6B48
+same S_00260350 C_003D6B48
+same S_0025FBBC C_003D6B48
+same S_001D6578 C_003D6B24
+same S_001DEE40 C_003D6B24
+same S_001D9D14 C_003D6D64
+same S_003343AC S_00260418
+same S_001A3590 S_001A35DC
+same S_001A3590_8_0 S_001A35DC_8_0
+same S_001CE274 C_003D65BC
+same S_001CE2D4 C_003D65BC
+same S_00101B64 S_00101BCC
+same S_001BB8FC S_00101BCC
+same S_001BB980 S_00101BCC
+same S_001BBB40 S_00101BCC
+same S_001BBBBC S_00101BCC
+same S_00289C3C S_001039E8
+same S_001C4EA0 S_00103908
+same S_00289C50 S_00103908
+same S_001CD458 S_00103978
+same S_002513F8 S_00103978
+same S_00289C18 S_001BF804
+same S_0010B1F4 nn::os::SharedMemoryBlock
+same S_001D7D78 al::SoundHeapLevel
+same S_001D7DD4 al::SoundHeapLevel
+same S_0010B7F8 al::ArchiveEntry
+same S_0011B750 PhotoWriter
+same S_0011B5B4 PhotoWriter
+same S_0011B5C8 PhotoWriter
+same S_001ECB58 PhotoWriter
+same S_0011B7F8 PhotoWriter
+same S_001DA570 al::StreetPassSystem
+same S_001D106C al::MessageProject
+same S_001107E4 LmsBinary
+same S_002B5600 nw::lyt::GraphicsResource
+same S_002CBA00 nw::font::TextWriterResource
+same S_002B7574 nw::lyt::Drawer
+same S_002B5478_ nw::font::ResFont
+same S_0011B688_1C PhotoData
+same S_0011B7F8_1C PhotoData
+same S_0024D6F4 sead::StrTreeMap
+same S_00266DD4_4 al::MessageSet
+same S_C_003D62F4_4 al::MessageSet
+same S_00110A00 LmsBinary
+same S_00110770 LmsColor
+same S_0026B170_8 CourseRecordTable
+same S_002B671C nw::lyt::ArcResourceAccessor
+same S_001CA0D4 nw::lyt::ResourceAccessor
+same S_002B5C4C_ nw::ut::internal::LinkListImpl
+same S_002B5478 nw::ut::internal::LinkListImpl
+same S_002B5C4C nw::lyt::TextureLink
+same S_002C3958 nw::snd::internal::driver::HardwareManager
+same S_0010AED4 PrintfState
+same S_0010CA24 PrintfState
+same S_00289A90 PrintfState
+same S_00289AE4 PrintfState
+enum Stage/CourseType s32 { cCourseType_Normal = 0, cCourseType_KoopaCastle = 1, cCourseType_KoopaFortress = 2, cCourseType_KoopaBattleShip = 3, cCourseType_Championship = 4, cCourseType_KinopioHousePresent = 5, cCourseType_KinopioHouseAlbum = 6, cCourseType_MysteryBox = 7, cCourseType_Dokan = 8, cCourseType_Empty = 10 }
+enum Sound/AudioModule s32 { cAudioModule_ResourceLoader = 0, cAudioModule_DataBaseHolder = 1, cAudioModule_SoundDirector = 2 }
+enum System/PhotoWriteState u8 { cPhotoWriteState_None = 0, cPhotoWriteState_Success = 1, cPhotoWriteState_NoCard = 2, cPhotoWriteState_Failure = 3, cPhotoWriteState_Writing = 4 }
+struct PlayerCharacter 1
+struct al::MapSoundCode 10
+struct al::MapSoundCodeItem 8
+struct al::SoundListenerList C
+struct al::SoundLimiterList C
+struct al::SoundModifier 4
+struct PhotoData 8
+struct al::MessageStyle 10
+struct al::MessageAttribute 8
+struct LmsColor 4
+struct nw::lyt::TextureInfo 14
+struct nw::lyt::TextureLink 9C
+struct nw::lyt::FontLink 90
+size al::SoundPlayInfo 1C
+size al::SoundProperty 14
+size al::SoundBankList C
+size al::SoundListener 50
+size al::SoundDirector 24
+size al::ISceneObj 4
+size sead::StrTreeMapNode 44
+size nw::ut::BinaryFileHeader 14
+size nw::lyt::ArcEntry C
+file C_003CA4BC Sound/SoundSystem
+file GameSystem System/GameSystem
+file sead::Mutex Library/Sead/Mutex
+file C_003D8784 Library/Nw/ArcResourceAccessor
+file F_0010C574 Library/Nn/SvcMemoryBlock
+file F_0010C5A8 Library/Crt/String
+file F_0010C774 Library/Crt/WideTokenizer
+file F_0010C924 Library/Crt/WideString
+note GameSystem Owns what outlives the sequences: layouts, messages, save data, the list of courses.
+note CourseList The worlds and their courses, from "CourseList" in GameSystemDataTable.
+note CourseEntry One spot of a world's map: a course, a Toad house, a mystery box or a warp pipe.
+note GameDataHolder The three save files and what they share.
+note PlaySession Times are in units of 1/22 of a second on the course's clock; mElapsedTime is -1 when the player started at a checkpoint.
+note NamedFlags Up to 31 flags that are looked up by name.
+note 0011A5F4 Replaces the current sequence if it can be disposed of.
+note 0032957C Counts all entries, not only the courses with a stage.
+note 0026AF2C Numbers the courses of all worlds in one row.
+note SoundSystem The game's sound: resources, database of sound effects, 3D sound, music, microphone, volume.
+note al::SoundDataBase What the data says about sounds, from the files in "SoundData/SoundDataBase".
+note al::SoundProperty How often one sound may play at the same time or within some frames.
+note al::SoundUserInfo The sounds of one kind of actor: which actions play what, and where on it they come from.
+note al::SoundPlayInfo A sound that an action plays, and when.
+note al::SoundDirector Updates all 3D sounds and stops those over the limits.
+note al::SoundListener From where the 3D sound is heard; one of several posers works that out from the camera.
+note al::SoundLimiterPlayingNum Stops sounds of which more than LimitPlayingNum play.
+note al::SoundLimiterFrame Stops sounds of which more than LimitFramePlayingNum started within LimitFrameFrame frames.
+note HeadphoneFilter Changes the sound of most players' groups while headphones are plugged in.
+note MasterVolume The volume of everything: a base volume times those of two faders.
+note VolumeFader Moves a volume to a target in steps, and back again if nobody asks for it any more.
+note al::MicInput Samples the microphone and notices whether something was blown or said into it.
+note al::MapSoundCode The variants of a user's sounds for one kind of ground.
+note al::SoundHeapLevel What was loaded into the sound heap since a point to which it can go back.
+note al::SoundListenerPoser Works out the listener's matrix and center from the camera.
+note al::FileLoadEntry Something that the file loader's thread loads; whoever needs it waits for its message.
+note al::FileLoader Loads files, on a thread of its own when they were requested in advance.
+note al::ArchiveEntryList The archives that were requested in advance.
+note al::SoundItemEntryList The sounds that were requested in advance.
+note PhotoWriter Writes one of the game's 3D pictures as a photo to the SD card, on a thread of its own.
+note HomeNixSign The icon that says that the HOME button does nothing just now.
+note al::FontHolder The fonts for layouts, by name.
+note al::LayoutSystem What drawing layouts needs: shaders, the drawer and the matrices for both screens.
+note al::MessageSystem All the game's texts: one set for the system and one for the layouts.
+note al::MessageProject The colors, styles and attributes that all message files use.
+note al::StreetPassSystem Keeps the game's StreetPass box; its settings come from a file.
+note LmsBinary 14 is the colors' block in a project and the texts' block in a message file.
+note al::MiiShader The shader, with its light, that pictures of Miis are drawn with.
+note al::MessageSet One message file.
+note sead::StrTreeMap A map from strings to pointers: a red-black tree with room for a fixed number of nodes.
+note CourseRecordTable The best times of all courses and the Miis of the players they are from.
+note nw::lyt::ArcHandle An archive in memory; an entry is a file or a folder, which lists its files behind it.
+note nw::lyt::ArcResourceAccessor Finds a layout's files in an archive and remembers the fonts and textures it made of them.
+note nw::lyt::ArcEntry For a folder, mOffset is its parent and mSize the entry behind its last one.
+note PrintfState What the C library's printf keeps while it works through a format.
+note 0010C6D4 Copies four letters at a time where it can.
+note PlayerSoundReplacer Does nothing itself: Mario's sounds are played as they are.
+note LuigiSoundReplacer Plays Luigi's sounds instead of Mario's.
+field PlayerCharacter 0 bool mIsLuigi
+field CourseList 0 WorldTable* mWorldTable
+field CourseList 4 s32 mStageCourseNum
+field WorldTable 0 WorldEntry** mWorlds
+field WorldTable 4 s32 mWorldNum
+field WorldEntry 0 CourseEntry** mCourses
+field WorldEntry 4 s32 mCourseNum
+field WorldEntry 8 bool mIsSpecial
+field CourseEntry 0 CourseType mType
+field CourseEntry 4 const char* mStageName
+field CourseEntry 8 s32 mScenario
+field CourseEntry C const char* mMiniatureName
+field CourseEntry 10 s32 mCollectCoinNum
+field NamedFlags 0 u32 mFlags
+field NamedFlags 4 const char** mNames
+field NamedFlags 8 s32 mNum
+field GameSystem 8 al::Sequence* mSequence
+field GameSystem 14 al::LayoutKit* mLayoutKit
+field GameSystem 20 GameDataHolder* mGameDataHolder
+field GameSystem 24 PlaySession* mPlaySession
+field GameSystem 28 CourseList* mCourseList
+field GameSystem 2C PlayerCharacter* mPlayerCharacter
+field GameDataHolder 0 GameDataCommon* mCommonData
+field GameDataHolder 4 GameDataFile* mFiles
+field GameDataHolder 8 s32 mFileIndex
+field GameDataCommon 0 NamedFlags* mFlags
+field al::AudioSystemBase 4 al::SeadAudioPlayer* mAudioPlayer
+field al::AudioSystem 14 al::SoundResourceLoader* mResourceLoader
+field al::AudioSystem 18 al::SoundDataBaseHolder* mDataBaseHolder
+field al::AudioSystem 1C al::SoundDataBase* mDataBase
+field al::AudioSystem 20 al::SoundListenerList* mListenerList
+field al::AudioSystem 24 C_003D72DC* unk24
+field al::AudioSystem 28 al::SoundDirector* mSoundDirector
+field SoundSystem 2C bool mIsInitialized
+field SoundSystem 30 C_003CA4F4* mBgmPlayer
+field SoundSystem 34 C_003C7028* mMicInput
+field SoundSystem 38 HeadphoneFilter* mHeadphoneFilter
+field SoundSystem 3C MasterVolume* mMasterVolume
+field al::SeadAudioPlayer C sead::AudioSystemArg* mAudioSystemArg
+field al::SeadAudioPlayer 10 sead::Audio3DMgr* mAudio3DMgr
+field al::SeadAudioPlayer 14 sead::AudioPlayer* mAudioPlayer
+field al::SeadAudioPlayer 1C bool mIsInitialized
+field al::SoundResourceLoader 4 sead::PtrArray<al::SoundHeapLevel> mLevels
+field al::SoundResourceLoader 10 s32 mLevel
+field al::SoundDataBase 10 sead::PtrArray<al::SoundProperty> mProperties
+field al::SoundDataBase 1C sead::PtrArray<al::SoundUserInfo> mUserInfos
+field al::SoundDataBase 28 al::SoundBankListTable* mBankLists
+field al::SoundDataBaseHolder 0 al::SoundDataBase* mDataBase
+field al::SoundProperty 0 s32 mSoundId
+field al::SoundProperty 4 s32 mBitFlag
+field al::SoundProperty 8 s32 mLimitPlayingNum
+field al::SoundProperty C s32 mLimitFrameFrame
+field al::SoundProperty 10 s32 mLimitFramePlayingNum
+field al::SoundBankListTable 0 al::SoundBankList* mLists
+field al::SoundBankListTable 4 s32 mNum
+field al::SoundBankList 0 const char* mName
+field al::SoundBankList 4 s32* mItemIds
+field al::SoundBankList 8 s32 mItemNum
+field al::SoundUserInfo 4 const char* mName
+field al::SoundUserInfo 8 sead::PtrArray<al::SoundEmitterInfo> mEmitterInfos
+field al::SoundUserInfo 14 sead::PtrArray<al::SoundActionInfo> mActionInfos
+field al::SoundUserInfo 20 bool mIsUseMapSoundCode
+field al::SoundUserInfo 24 sead::PtrArray<al::MapSoundCode>* mMapSoundCodes
+field al::MapSoundCode 0 const char* mName
+field al::MapSoundCode 4 sead::PtrArray<al::MapSoundCodeItem> mItems
+field al::MapSoundCodeItem 0 s32 mBaseSoundId
+field al::MapSoundCodeItem 4 s32 mSoundId
+field al::SoundEmitterInfo 4 const char* mName
+field al::SoundEmitterInfo 8 const char* mJointName
+field al::SoundEmitterInfo C sead::Vector3f mOffset
+field al::SoundEmitterInfo 18 al::SoundSource* mSoundSource
+field al::SoundActionInfo 4 const char* mActionName
+field al::SoundActionInfo 8 const char* mActionGroupName
+field al::SoundActionInfo C sead::PtrArray<al::SoundPlayInfo> mPlayInfos
+field al::SoundPlayInfo 4 s32 mSoundId
+field al::SoundPlayInfo 8 f32 mStartFrame
+field al::SoundPlayInfo C f32 mEndFrame
+field al::SoundPlayInfo 10 bool mIsLevel
+field al::SoundPlayInfo 11 bool mIsOneTime
+field al::SoundPlayInfo 14 const char* mEmitterName
+field al::SoundPlayInfo 18 al::SoundProperty* mProperty
+field al::SoundSource 4 const char* mName
+field al::SoundListener 0 sead::PtrArray<al::SoundListenerPoser> mPosers
+field al::SoundListener C s32 mPoserIndex
+field al::SoundListener 10 sead::Matrix34f mMatrix
+field al::SoundListener 40 sead::Vector3f mCenter
+field al::SoundListener 4C al::SoundLimiterList* mLimiterList
+field HeadphoneFilter 0 sead::AudioPlayer* mAudioPlayer
+field HeadphoneFilter 4 bool mIsHeadphone
+field HeadphoneFilter 8 bool* mIsFiltered
+field HeadphoneFilter C s32 mPlayerNum
+field MasterVolume 0 sead::PtrArray<VolumeFader> mFaders
+field MasterVolume C f32 mBaseVolume
+field MasterVolume 10 f32 mVolume
+field VolumeFader 0 f32 mVolume
+field VolumeFader 4 f32 mTargetVolume
+field VolumeFader 8 s32 mStep
+field VolumeFader C f32 mRestoreVolume
+field VolumeFader 10 s32 mRestoreStep
+field VolumeFader 14 s32 mHoldFrame
+field al::MicInput 4 u8* mBuffer
+field al::MicInput 8 u32 mBufferSize
+field al::MicInput C s32 mSampleNum
+field al::MicInput 10 s32 mPrevAddress
+field al::MicInput 14 s32 mCurrentAddress
+field al::MicInput 18 bool mIsSampling
+field al::MicInput 19 bool mIsStartFailed
+field al::MicInput 1A bool mIsStopFailed
+field al::MicInput 1C s32 mNoiseMin
+field al::MicInput 20 s32 mNoiseMax
+field al::MicInput 24 u8 mPrevAmpGain
+field al::SoundDirector 0 sead::ListNode mList
+field al::SoundDirector 8 s32 mSoundNum
+field al::SoundDirector C al::SoundListenerList* mListenerList
+field al::SoundDirector 10 s32 mPlayingBitFlag
+field al::SoundDataBase 2C s32 mObjectNum
+field al::SoundDataBase 30 const char** mObjectNames
+field al::SoundListenerList 0 sead::PtrArray<al::SoundListener> mListeners
+field al::SoundLimiterList 0 sead::PtrArray<al::SoundLimiter> mLimiters
+field al::SoundDirector 14 PlayerSoundReplacer* mPlayerSoundReplacer
+field al::SoundDirector 18 sead::PtrArray<al::SoundModifier> mModifiers
+field al::SoundHeapLevel 4 sead::SafeString mName
+field al::SoundHeapLevel C al::SeadAudioPlayer* mAudioPlayer
+field al::SoundHeapLevel 10 s32* mItemIds
+field al::SoundHeapLevel 14 s32 mMaxItemNum
+field al::SoundHeapLevel 1C s32 mItemNum
+field nn::os::SharedMemoryBlock 8 s32 mAddress
+field nn::os::SharedMemoryBlock C s32 mSize
+field nn::os::SharedMemoryBlock 14 s32 mHandle
+field al::FileLoadEntry 50 FileLoadState mState
+field al::SoundItemEntry 8C s32 mItemId
+field al::SoundItemEntry 90 s32 mLoadFlag
+field al::SoundItemEntry 94 al::SeadAudioPlayer* mAudioPlayer
+field al::SoundItemEntry 98 bool mIsLoaded
+field al::ArchiveEntryList 8 s32 mEntryNum
+field al::SoundItemEntryList 8 s32 mEntryNum
+field al::FileLoaderThread 0 sead::DelegateThread* mThread
+field al::FileLoader 4 al::ArchiveEntryList* mArchiveEntries
+field al::FileLoader 8 al::SoundItemEntryList* mSoundItemEntries
+field al::FileLoader C bool mIsRequested
+field al::ArchiveEntryList 0 s32 mMaxEntryNum
+field al::ArchiveEntryList 4 al::ArchiveEntry* mEntries
+field al::SoundItemEntryList 0 s32 mMaxEntryNum
+field al::SoundItemEntryList 4 al::SoundItemEntry* mEntries
+field PhotoWriter 4 u8* mWorkBuffer
+field PhotoWriter 8 S_0027ADA0* mThread
+field PhotoWriter C PhotoWriteState mState
+field PhotoWriter 10 s32 mError
+field PhotoWriter 14 s32 mPhotoIndex
+field PhotoWriter 18 s32 mPhotoNum
+field PhotoWriter 1C PhotoData* mPhotos
+field PhotoWriter 20 bool mIsErrorShown
+field PhotoWriter 21 bool mIsSleepDisabled
+field PhotoData 0 void* mLeft
+field PhotoData 4 void* mRight
+field GameSystem C al::LayoutAllocator* mLayoutAllocator
+field GameSystem 10 al::FontHolder* mFontHolder
+field GameSystem 18 al::LayoutSystem* mLayoutSystem
+field GameSystem 1C al::MessageSystem* mMessageSystem
+field GameSystem 30 PhotoWriter* mPhotoWriter
+field GameSystem 34 HomeNixSign* mHomeNixSign
+field al::LayoutAllocator 4 sead::Heap* mHeap
+field al::FontHolder 4 al::Resource* mResource
+field al::LayoutSystem 4 nw::lyt::GraphicsResource* mGraphicsResource
+field al::LayoutSystem 8 nw::lyt::DrawInfo* mDrawInfo
+field al::LayoutSystem C nw::lyt::Drawer* mDrawer
+field al::LayoutSystem 50 C_003D74E8* unk50
+field al::LayoutSystem 54 C_003D74E8* unk54
+field al::MessageSystem 0 al::MessageProject* mProject
+field al::MessageSystem 4 S_0024D6F4 mSystemMessages
+field al::MessageSystem 18 S_0024D6F4 mLayoutMessages
+field al::SystemKit 10 al::StreetPassSystem* mStreetPassSystem
+field al::SystemKit 18 al::MiiShader* mMiiShader
+field al::MessageStyle 0 s32 mRegionWidth
+field al::MessageStyle 4 s32 mLineNum
+field al::MessageStyle 8 s32 mFontIndex
+field al::MessageStyle C s32 mBaseColorIndex
+field al::MessageAttribute 0 u8 mType
+field al::MessageAttribute 4 s32 mOffset
+field al::MessageProject 4 LmsBinary* mBinary
+field al::MessageProject 8 s32 mColorNum
+field al::MessageProject 10 s32 mStyleNum
+field al::MessageProject 14 al::MessageStyle* mStyles
+field al::MessageProject 18 s32 mAttributeNum
+field al::MessageProject 1C al::MessageAttribute* mAttributes
+field al::MessageProject 20 s32 mContentNum
+field al::MessageSet 4 LmsBinary* mBinary
+field al::MessageSet 8 s32 mTextNum
+field LmsBinary 0 u8* mData
+field LmsBinary 4 s32 mFileSize
+field LmsBinary 8 u8 mEncoding
+field LmsBinary A u16 mBlockNum
+field LmsBinary C LmsBlock* mBlocks
+field LmsBinary 10 s32 mLabelBlock
+field LmsBinary 14 s32 mDataBlock
+field LmsBinary 18 s32 mAttributeLabelBlock
+field LmsBinary 1C s32 mAttributeBlock
+field LmsBinary 20 s32 mAttributeListBlock
+field LmsBinary 24 s32 mTagGroupBlock
+field LmsBinary 28 s32 mTagBlock
+field LmsBinary 2C s32 mTagParameterBlock
+field LmsBinary 30 s32 mTagListBlock
+field LmsBinary 34 s32 mStyleBlock
+field LmsBinary 38 s32 mStyleLabelBlock
+field LmsBinary 3C s32 mContentBlock
+field LmsBlock 0 S_00110690_C_0* mData
+field LmsBlock 4 char mMagic[4]
+field LmsBlock 8 s32 mSize
+field S_00110690_C_0 0 s32 mNum
+field sead::StrTreeMap 0 sead::StrTreeMapNode* mRoot
+field sead::StrTreeMap 4 sead::StrTreeMapNode* mFreeNodes
+field sead::StrTreeMap 8 void* mWork
+field sead::StrTreeMap C s32 mNodeNum
+field sead::StrTreeMap 10 s32 mMaxNodeNum
+field sead::StrTreeMapNode 4 sead::StrTreeMapNode* mLeft
+field sead::StrTreeMapNode 8 sead::StrTreeMapNode* mRight
+field sead::StrTreeMapNode 10 sead::SafeString mKey
+field sead::StrTreeMapNode 18 void* mValue
+field sead::StrTreeMapNode 1C sead::StrTreeMap* mMap
+field sead::StrTreeMapNode 20 char mKeyBuffer[36]
+field al::StreetPassSystem 0 S_001EFE6C* mAllocator
+field al::StreetPassSystem 4 al::Resource* mResource
+field al::StreetPassSystem 8 s32 mTitleId
+field al::StreetPassSystem C char16* mBoxTitle
+field al::StreetPassSystem 10 char16* mMessageInfo
+field al::StreetPassSystem 14 s32 mMaxOutBoxMessageNum
+field al::StreetPassSystem 18 s32 mMaxInBoxMessageNum
+field al::StreetPassSystem 1C s32 mMaxMessageSize
+field al::StreetPassSystem 20 u16 mVersion
+field al::StreetPassSystem 24 void* mLargeIcon
+field al::StreetPassSystem 28 void* mSmallIcon
+field al::StreetPassSystem 2C u8* mMessageBuffer
+field al::StreetPassSystem 30 nn::cec::MessageBox* mMessageBox
+field al::MiiShader 0 s32 mProgram
+field al::MiiShader 4 s32 mVertexShader
+field al::MiiShader 8 s32 mSpecularTexture
+field al::MiiShader C f32 mSpecularTable[512]
+field LmsColor 0 u8 mR
+field LmsColor 1 u8 mG
+field LmsColor 2 u8 mB
+field LmsColor 3 u8 mA
+field al::MessageProject C u32* mColors
+field CourseRecordTable 0 s32 mCourseNum
+field CourseRecordTable 4 cfl::StoreData* mMiis
+field CourseRecordTable 8 u16* mTimes
+field GameDataCommon 8 CourseRecordTable* mCourseRecords
+field GameDataCommon 3C bool mIsBestTimeUpdated
+field GameDataFile 4 s8 mCoinNum
+field GameDataFile 8 s8 mStockItem
+field GameDataFile C s32 mTotalCoinNum
+field GameDataFile 10 bool mIsLuigi
+field GameDataFile 3E s16 mPlayerLeft
+field GameDataCourse C u16 mMissNums[2]
+field PlaySession 0 s32 mCoinNum
+field PlaySession 4 s32 mPowerUp
+field PlaySession 8 s32 mStockItem
+field PlaySession C bool mCollectCoins[3]
+field PlaySession 14 s32 mCheckpointIndex
+field PlaySession 1C s32 mElapsedTime
+field PlaySession 20 const char* mDemoStageName
+field PlaySession 24 s32 mCourseIndex
+field PlaySession 28 s32 mMissNum
+field PlaySession 2C NamedFlags* mFlags
+field PlaySession 30 MysteryBoxData* mMysteryBox
+field PlaySession 34 KinopioHousePresentData* mKinopioHousePresent
+field nw::ut::BinaryFileHeader 0 u32 mSignature
+field nw::ut::BinaryFileHeader 4 u16 mByteOrder
+field nw::ut::BinaryFileHeader 6 u16 mHeaderSize
+field nw::ut::BinaryFileHeader 8 u32 mVersion
+field nw::ut::BinaryFileHeader C u32 mFileSize
+field nw::ut::BinaryFileHeader 10 u16 mBlockNum
+field nw::lyt::TextureInfo 0 s32 mTexture
+field nw::lyt::TextureInfo 4 void* mAddress
+field nw::lyt::TextureInfo 8 u16 mWidth
+field nw::lyt::TextureInfo A u16 mHeight
+field nw::lyt::TextureInfo C u16 mBufferWidth
+field nw::lyt::TextureInfo E u16 mBufferHeight
+field nw::lyt::TextureInfo 10 u8 mFormat
+field nw::lyt::TextureLink 0 nw::ut::internal::LinkListNode mNode
+field nw::lyt::TextureLink 8 char mName[128]
+field nw::lyt::TextureLink 88 nw::lyt::TextureInfo mTexture
+field nw::lyt::FontLink 0 nw::ut::internal::LinkListNode mNode
+field nw::lyt::FontLink 8 char mName[128]
+field nw::lyt::FontLink 88 nw::font::ResFont* mFont
+field nw::lyt::FontLink 8C bool mIsOwned
+field nw::lyt::ArcEntry 0 u32 mTypeAndName
+field nw::lyt::ArcEntry 4 s32 mOffset
+field nw::lyt::ArcEntry 8 s32 mSize
+field nw::lyt::ArcHandle 0 u8* mArchive
+field nw::lyt::ArcHandle 4 nw::lyt::ArcEntry* mEntries
+field nw::lyt::ArcHandle 8 u8* mFileData
+field nw::lyt::ArcHandle C s32 mEntryNum
+field nw::lyt::ArcHandle 10 char16* mNames
+field nw::lyt::ArcHandle 18 s32 mCurrentDir
+field nw::lyt::ArcDir 0 nw::lyt::ArcHandle* mHandle
+field nw::lyt::ArcDir 4 s32 mEntryIndex
+field nw::lyt::ArcDir 8 s32 mPosition
+field nw::lyt::ArcDir C s32 mEndIndex
+field nw::lyt::ArcDirEntry 0 nw::lyt::ArcHandle* mHandle
+field nw::lyt::ArcDirEntry 4 s32 mEntryIndex
+field nw::lyt::ArcDirEntry 8 bool mIsDir
+field nw::lyt::ArcDirEntry C char16* mName
+field nw::lyt::ArcFileInfo 0 nw::lyt::ArcHandle* mHandle
+field nw::lyt::ArcFileInfo 4 s32 mOffset
+field nw::lyt::ArcFileInfo 8 s32 mSize
+field nw::lyt::ArcResourceAccessor 4 nw::lyt::ArcHandle mHandle
+field nw::lyt::ArcResourceAccessor 3C char16 mRootDir[64]
+field nw::lyt::ArcResourceAccessor BC char16 mNameBuffer[64]
+field al::BufferedWideString 4 char16* mStringTop
+field al::BufferedWideString 8 s32 mBufferSize
+field al::LayoutShaderPathConverter 0 char16 mBuffer[64]
+field al::LayoutShaderPathConverter 80 nw::lyt::GraphicsResource* mGraphicsResource
+field al::LayoutShaderPathConverter 84 al::Resource* mResource
+field nw::lyt::GraphicsResource 0 void* mFontShader
+field nw::lyt::GraphicsResource 4 s32 mFontShaderSize
+field nw::lyt::GraphicsResource 8 nw::font::TextWriterResource mTextWriterResource
+field nw::lyt::GraphicsResource 154 s32 mProgram
+field nw::lyt::GraphicsResource 158 s32 mSimpleProgram
+field nw::lyt::GraphicsResource 15C sead::Matrix34f mMatrix
+field nw::lyt::GraphicsResource 19C s32 mUniforms[79]
+field nw::lyt::GraphicsResource 2DB bool mIsInitialized
+field nw::font::TextWriterResource 0 s32 mProgram
+field nw::font::TextWriterResource 4 s32 mTexture
+field nw::font::TextWriterResource 58 s32 mUniforms[33]
+field nw::font::TextWriterResource E4 bool mIsInitialized
+field nw::lyt::ArcResourceAccessor 24 nw::ut::internal::LinkListImpl mFonts
+field nw::lyt::ArcResourceAccessor 30 nw::ut::internal::LinkListImpl mTextures
+field al::FontHolder 0 nw::ut::internal::LinkListImpl* mFonts
+field nw::font::ResFontBase 4 nw::ut::BinaryFileHeader* mFile
+field nw::font::ResFontBase C void* mDrawBuffer
+field PrintfState 0 u32 mFlags
+field PrintfState 4 void* mPutLetter
+field PrintfState 8 void* mPutLetterArg
+field PrintfState C void* mGetLetter
+field PrintfState 10 const void* mFormat
+field PrintfState 14 s32 mIsWide
+field PrintfState 18 s32 mWidth
+field PrintfState 1C s32 mPrecision
+field PrintfState 20 s32 mLetterNum
+field WidePrintBuffer 0 char16* mPosition
+field WidePrintBuffer 4 char16* mEnd
+field sead::Mutex 10 nn::Handle mHandle
+field GameSoundResourceLoader 18 PlayerSoundReplacer* mPlayerSoundReplacer
+field sead::SoundPlayerHandle 4 s32 mPlayerId
+slot al::AudioSystemBase 04 void init()
+slot SoundSystem 08 void finalize()
+slot SoundSystem 0C void update()
+slot SoundSystem 10 void stopAll(s32 fadeFrames)
+slot SoundSystem 1C void createResourceLoader()
+slot SoundSystem 20 void createDataBase()
+slot SoundSystem 24 void createListeners()
+slot SoundSystem 2C void createSoundDirector()
+slot al::SoundListenerPoser 08 void calcPose(sead::Matrix34f* matrix, sead::Vector3f* center, S_001E4268_* camera)
+slot al::SoundListenerPoser 0C const sead::SafeString& getName()
+slot al::SoundLimiter 08 void limit(al::SoundDirector* director)
+slot al::SoundLimiter 0C void doLimit(al::SoundDirector* director)
+slot al::SoundDataBase 08 al::SoundProperty* findProperty(s32 soundId)
+slot al::SoundResourceLoader 08 bool loadItem(s32 itemId, s32 loadFlag)
+slot al::SoundHeapLevel 08 bool loadItem(s32 itemId, s32 loadFlag)
+slot al::MicInput 00 void update()
+slot GameSystem 0C void init()
+slot GameSystem 10 void update()
+slot GameSystem 14 void drawMain()
+slot GameSystem 18 void drawSub()
+slot GameSystem 1C void drawBottom()
+slot al::LayoutAllocator 08 void* alloc(s32 size, s32 alignment)
+slot al::LayoutAllocator 0C void free(void* ptr)
+slot nw::lyt::ResourceAccessor 08 void* getResource(u32 type, const char* name, u32* size)
+slot nw::lyt::ResourceAccessor 0C nw::font::ResFont* getFont(const char* name)
+slot nw::lyt::ResourceAccessor 10 nw::lyt::TextureInfo getTexture(const char* name)
+slot nw::lyt::ResourceAccessor 14 nw::lyt::TextureInfo loadTexture(const char* name)
+slot nw::lyt::ResourceAccessor 18 nw::font::ResFont* loadFont(const char* name)
+slot PlayerSoundReplacer 08 void replace(S_003448C8* sound)
+func 0011A5F4 bool GameSystem::tryCreateSequence(const sead::SafeString& name)
+func 0011A734 void GameSystem::createProductSequence()
+func 0016A2AC CourseList::CourseList()
+func 00325B3C WorldEntry::WorldEntry(const al::ByamlIter& iter)
+func 0026AFCC s32 CourseList::getCourseNum(s32 worldIndex)
+func 0026AFE8 s32 CourseList::getWorldNum()
+func 0032957C s32 CourseList::getTotalCourseNum()
+func 0026AF98 const char* CourseList::getStageName(s32 worldIndex, s32 courseIndex)
+func 0026AF2C s32 CourseList::calcSerialIndex(s32 worldIndex, s32 courseIndex)
+func 0026B0BC CourseType CourseList::getCourseType(s32 serialIndex)
+func 0026AE10 bool CourseList::findWorldAndCourse(s32* worldIndex, s32* courseIndex, s32 serialIndex)
+func 0026AD7C s32 CourseList::getCollectCoinNum(s32 serialIndex)
+func 0026AD50 bool CourseList::isSpecialWorld(s32 worldIndex)
+func 003295E8 bool CourseList::isStage(s32 serialIndex)
+func 0025BD10 bool isCourseTypeStage(CourseType type)
+func 002645A4 CourseList* rp::getCourseList()
+func 0014C560 GameDataHolder::GameDataHolder(CourseList* courseList)
+func 0014C264 GameDataCommon::GameDataCommon(CourseList* courseList)
+func 00139278 GameDataFile::GameDataFile()
+func 001390E8 void GameDataFile::init(CourseList* courseList)
+func 0026B254 void GameDataFile::clear()
+func 0026AD14 NamedFlags::NamedFlags(const char** names, s32 num)
+func 0015B478 void NamedFlags::off(const char* name)
+func 0026B044 bool NamedFlags::isOn(const char* name)
+func 0026B42C void NamedFlags::on(const char* name)
+func 0026AE90 void NamedFlags::clear()
+func 00176CB8 PlaySession::PlaySession()
+func 0025B608 void PlaySession::clear()
+func 0019FAD8 PlayerCharacter::PlayerCharacter()
+func 00252844 static PlayerCharacter* getPlayerCharacter()
+func 002913C4 static GameDataHolder* getGameDataHolder()
+func 0025BB58 static PlaySession* getPlaySession()
+func 0025BB48 GameDataFile* GameDataHolder::getCurrentFile()
+func 0027AD0C static GameSystem* getGameSystem()
+func 0011A710 void GameSystem::destroySdCardAccess()
+func 0011A8B0 void GameSystem::createSdCardAccess(bool isInit)
+func 00291014 bool al::ByamlIter::tryGetStringByKey(const char** out, const char* key)
+func 00290FA8 bool al::ByamlIter::tryGetIterByKey(al::ByamlIter* out, const char* key)
+func 00291074 bool al::ByamlIter::tryGetIterByIndex(al::ByamlIter* out, s32 index)
+func 00290EF8 bool al::ByamlIter::tryGetStringByIndex(const char** out, s32 index)
+func 00271208 bool al::ByamlIter::isExistKey(const char* key)
+func 00290638 const u8* al::Resource::getByml(const sead::SafeString& name)
+func 0027AD20 void* al::Resource::getFile(const sead::SafeString& path)
+func 0024C458 u32 al::Resource::getFileSize(const sead::SafeString& path)
+func 002512E8 s32 al::Resource::getEntryNum(const sead::SafeString& path)
+func 002511FC void al::Resource::getEntryName(sead::BufferedSafeString* out, const sead::SafeString& path, s32 index)
+func 00243258 al::Resource* al::findOrCreateResource(const sead::SafeString& path)
+func 00243274 al::Resource* al::ResourceSystem::findOrCreateResource(const sead::SafeString& path)
+func 0029082C void al::addResourceCategory(const sead::SafeString& name, s32 num, sead::Heap* heap)
+func 00290858 void* al::ResourceSystem::addCategory(const sead::SafeString& name, s32 num, sead::Heap* heap)
+func 001CAF9C void al::setCurrentCategoryName(const char* name)
+func 001CADB0 void al::removeResourceCategory(const sead::SafeString& name)
+func 001CADCC void al::ResourceSystem::removeCategory(const sead::SafeString& name)
+func 001F57A8 s32 nn::mic::Initialize()
+func 002603E8 void al::AudioSystem::setModule(const AudioModule* kind, void* module)
+func 00242ED4 void* al::AudioSystem::getModule(const AudioModule* kind)
+func 00268E5C static SoundSystem* getSoundSystem()
+func 0015C5A0 void SoundSystem::setPlayerSoundMario()
+func 0015C5CC void SoundSystem::initAfterResourceLoad()
+func 0015C7B8 void SoundSystem::loadUserInfos()
+func 0015C7F0 void SoundSystem::loadTables()
+func 0015C828 void SoundSystem::requestStationedBanks()
+func 0015C860 void SoundSystem::requestObjectSounds()
+func 001784B8 HeadphoneFilter::HeadphoneFilter()
+func 00178370 void HeadphoneFilter::init(sead::AudioPlayer* player)
+func 0017848C void HeadphoneFilter::update()
+func 00178238 void HeadphoneFilter::apply(bool isHeadphone)
+func 001A387C MasterVolume::MasterVolume(f32 volume)
+func 001A3728 void MasterVolume::update()
+func 001A35DC void MasterVolume::reset()
+func 001A35C8 static void resetMasterVolume()
+func 001A3590 void MasterVolume::fadeOut(s32 index, s32 step)
+func 001A36E8 void MasterVolume::fadeOutAndRestore(s32 index, s32 step, s32 restoreStep)
+func 002521D4 bool MasterVolume::isSilent(s32 index)
+func 002DC85C void al::SeadAudioPlayer::stopAll(s32 fadeFrames)
+func 002BA678 void al::SeadAudioPlayer::finalize()
+func 002E1628 void al::SeadAudioPlayer::createSystem(s32 a1)
+func 001DF5B4 void al::SoundResourceLoader::popLevel()
+func 002602EC s32 al::SoundResourceLoader::pushLevel(const sead::SafeString& name)
+func 001D7DD4 void al::SoundHeapLevel::reset(const sead::SafeString& name)
+func 001D7D78 bool al::SoundHeapLevel::isLoaded(s32 itemId)
+func 002602D4 static void al::pushSoundHeapLevel(const sead::SafeString& name)
+func 001DF59C static void al::popSoundHeapLevel(const sead::SafeString& name)
+func 001DF6E0 static bool al::tryPopSoundHeapLevel(const sead::SafeString& name)
+func 0025FC44 void al::SoundDataBase::loadTables(const sead::SafeString& path)
+func 0025FEA4 void al::SoundDataBase::loadUserInfos(const sead::SafeString& path)
+func 0025FE84 void al::SoundDataBase::load(const sead::SafeString& path)
+func 001D6B70 void al::SoundDataBase::loadProperties(const al::ByamlIter& iter)
+func 001D65AC al::SoundUserInfo* al::SoundDataBase::createUserInfo(const al::ByamlIter& iter, const sead::SafeString& name)
+func 00334430 void al::SoundDataBase::requestBankList(const sead::SafeString& name)
+func 00334470 void al::SoundDataBase::requestObjects()
+func 0024AA8C void al::SoundDataBase::loadStationed(al::SoundResourceLoader* loader)
+func 0024AA7C void al::SoundResourceLoader::loadStationed(al::SoundDataBase* dataBase)
+func 001D22B4 al::SoundBankListTable::SoundBankListTable(s32 num)
+func 00334170 al::SoundBankList* al::SoundBankListTable::find(const sead::SafeString& name)
+func 001CD428 void al::SoundBankList::allocItems(s32 num)
+func 00260418 al::SoundDataBaseHolder::SoundDataBaseHolder()
+func 003343AC al::SoundUserInfo* al::SoundDataBaseHolder::findUserInfo(const sead::SafeString& name)
+func 00260350 void al::SoundUserInfo::loadSounds(al::SoundResourceLoader* loader, const char* actionGroupName)
+func 0025FBBC void al::SoundUserInfo::requestSounds(const char* actionGroupName)
+func 001D7524 void al::SoundUserInfo::clear()
+func 001D73A8 void al::SoundUserInfo::allocEmitterInfos(s32 num)
+func 001D7398 void al::SoundUserInfo::allocActionInfos(s32 num)
+func 001D73B8 void al::SoundUserInfo::initMapSoundCodes()
+func 001D6F70 void al::SoundUserInfo::addMapSoundCode(s32 soundId)
+func 001D6578 void al::SoundActionInfo::clear()
+func 0026AC4C void al::SoundActionInfo::allocPlayInfos(s32 num, sead::Heap* heap)
+func 002501D0 al::SoundPlayInfo* al::SoundActionInfo::getPlayInfo(s32 index)
+func 00334388 bool al::SoundActionInfo::isInGroup(const char* groupName)
+func 001D2300 void al::SoundPlayInfo::clear()
+func 001D233C al::SoundPlayInfo::SoundPlayInfo()
+func 001D9D14 void al::SoundEmitterInfo::clear()
+func 001D6D08 static al::SoundSource* al::createSoundSource(const al::ByamlIter& iter)
+func 0025215C static s32 al::getSoundId(const sead::SafeString& name)
+func 002513DC static s32 al::getSoundItemId(const sead::SafeString& name)
+func 00252178 static const char* al::getSoundName(s32 soundId)
+func 001E3FCC static al::SoundListenerList* al::createSoundListeners()
+func 001DF4F0 al::SoundListenerList::SoundListenerList(s32 maxNum)
+func 001DF4CC void al::SoundListenerList::add(al::SoundListener* listener)
+func 00251624 al::SoundListener* al::SoundListenerList::getListener(s32 index)
+func 001C5188 void al::SoundListenerList::update(S_001E4268_* camera)
+func 001C51D4 al::SoundListener::SoundListener(s32 maxPoserNum)
+func 002416B8 void al::SoundListener::addPoser(al::SoundListenerPoser* poser)
+func 001C511C void al::SoundListener::setPoser(const sead::SafeString& name)
+func 00331234 al::SoundListenerPoser* al::SoundListener::getCurrentPoser()
+func 001D2388 void al::SoundListener::limitSounds(al::SoundDirector* director)
+func 001D2498 al::SoundLimiterList::SoundLimiterList(s32 maxNum)
+func 001D23EC void al::SoundLimiterList::add(al::SoundLimiter* limiter)
+func 00241670 al::SoundListenerPoser::SoundListenerPoser(const sead::SafeString& name)
+func 001E42C0 al::SoundListenerPoserCamera::SoundListenerPoserCamera(const sead::SafeString& name)
+func 001E59FC al::SoundListenerPoserFront::SoundListenerPoserFront(const sead::SafeString& name)
+func 001E8578 al::SoundListenerPoserFrontFovy::SoundListenerPoserFrontFovy(const sead::SafeString& name)
+func 00241690 al::SoundListenerPoserCameraOffset::SoundListenerPoserCameraOffset(const sead::SafeString& name, const sead::Vector3f& offset)
+func 001E89E0 al::SoundListenerPoserCameraOffsetFovy::SoundListenerPoserCameraOffsetFovy(const sead::SafeString& name)
+func 001DE280 al::SoundDirector::SoundDirector(s32 maxModifierNum)
+func 001DE088 void al::SoundDirector::addModifier(al::SoundModifier* modifier)
+func 001DE0D8 void al::SoundDirector::update()
+func 001D2410 static s32 al::compareSoundPriority(const S_001D2410* a, const S_001D2410* b)
+func 00260440 void C_003CA4F4::stop(s32 fadeFrames)
+func 00260424 static void stopBgm(s32 fadeFrames)
+func 001CE388 void al::MicInput::init()
+func 001CE2D4 void al::MicInput::start()
+func 001CE274 void al::MicInput::stop()
+func 001CE66C void al::MicInput::finalize()
+func 001F7EFC static bool isHeadphoneConnected()
+func 0024FBCC void al::FileLoadEntry::finishLoad()
+func 00288D2C void al::FileLoadEntry::setRequested()
+func 0010B7F8 void al::FileLoadEntry::setPath(const sead::SafeString& path)
+func 0028969C void al::FileLoadEntry::clear()
+func 001CB654 void al::SoundItemEntry::request(s32 itemId, s32 loadFlag, al::SeadAudioPlayer* player)
+func 001CB660 void al::SoundItemEntry::clear()
+func 00103908 al::ArchiveEntryList::ArchiveEntryList()
+func 00103978 al::SoundItemEntryList::SoundItemEntryList()
+func 001C4EA0 void al::ArchiveEntryList::clear()
+func 001CD458 void al::SoundItemEntryList::clear()
+func 002514BC al::SoundItemEntry* al::SoundItemEntryList::find(s32 itemId)
+func 002513F8 al::SoundItemEntry* al::SoundItemEntryList::add(s32 itemId, s32 loadFlag, al::SeadAudioPlayer* player)
+func 00289C3C void al::FileLoaderThread::request(al::FileLoadEntry* entry)
+func 001BB8E8 static void al::clearFileLoaderEntries()
+func 001BB8FC void al::FileLoader::clearEntries()
+func 001BB920 static void al::setFileLoaderThreadPriority(s32 priority)
+func 001BB950 static void al::requestPreLoadFiles(const al::ByamlIter& list, sead::Heap* heap)
+func 001BB980 void al::FileLoader::requestPreLoadFiles(const al::ByamlIter& list, sead::Heap* heap, al::SeadAudioPlayer* player)
+func 001BBB40 bool al::FileLoader::requestLoadArchive(const sead::SafeString& path, sead::Heap* heap, sead::FileDevice* device)
+func 001BBB94 static void al::requestLoadSoundItem(s32 itemId)
+func 001BBBBC bool al::FileLoader::requestLoadSoundItem(s32 itemId, al::SeadAudioPlayer* player)
+func 002519D4 static al::SeadAudioPlayer* al::getSeadAudioPlayer()
+func 00252AF8 static SoundSystem* al::getAudioSystem()
+func 00251614 static al::SoundListenerList* al::getSoundListenerList()
+func 001CE900 void SoundSystem::createDefaultResourceLoader()
+func 001CE7BC void SoundSystem::createAndLoadDataBase()
+func 00288CF0 void al::ArchiveEntry::request(const sead::SafeString& path, sead::Heap* heap, sead::FileDevice* device)
+func 001BF804 void al::ArchiveEntry::clear()
+func 00289E14 al::ArchiveEntry* al::ArchiveEntryList::find(const sead::SafeString& path)
+func 00289C50 al::ArchiveEntry* al::ArchiveEntryList::add(const sead::SafeString& path, sead::Heap* heap, sead::FileDevice* device)
+func 0011B990 PhotoWriter::PhotoWriter()
+func 0011B688 void PhotoWriter::loadPhoto(s32 index, const char* objectName)
+func 0011B750 PhotoWriteState PhotoWriter::updateState()
+func 0011B5B4 bool PhotoWriter::isWriting()
+func 0011B5C8 void PhotoWriter::startWrite(s32 index)
+func 001ECB58 void PhotoWriter::finalize()
+func 0011B7F8 void PhotoWriter::write()
+func 001BBC0C al::FontHolder::FontHolder()
+func 001D0E0C al::LayoutSystem::LayoutSystem()
+func 001D0BFC void al::LayoutSystem::loadShaders()
+func 001C71D4 al::MessageSystem::MessageSystem()
+func 001D106C void al::MessageProject::load()
+func 001DA7AC al::StreetPassSystem::StreetPassSystem(s32 uniqueId, const char* configPath)
+func 001D55D8 al::MiiShader::MiiShader()
+func 001D4C00 void al::MiiShader::createProgram()
+func 0018920C static void setDefaultClearColor()
+func 001297C4 static void createEffectSystem()
+func 001DB124 static void al::createSequenceHeap()
+func 001DCF40 static void al::recreateSequenceHeap()
+func 001EC488 void al::SystemKit::createMiiShader()
+func 001EC4BC void al::SystemKit::createStreetPassSystem(s32 uniqueId, const char* configPath)
+func 001D4DC0 void al::MiiShader::use()
+func 001D53CC void al::MiiShader::setCombiners()
+func 001D53B8 static void al::setMiiShaderCombiners()
+func 002DD764 bool al::MessageProject::init(const void* data, sead::Heap* heap)
+func 002DDA24 bool al::MessageSet::init(const void* data, sead::Heap* heap)
+func 0024D6F4 bool al::MessageSystem::tryAddMessageHolder(sead::StrTreeMap* holders, const char* path, const char* archiveName, const char* pattern)
+func 0024D9A4 void** sead::StrTreeMap::find(const sead::SafeString& key)
+func 0028E424 sead::StrTreeMapNode* sead::StrTreeMap::insert(sead::StrTreeMapNode* root, sead::StrTreeMapNode* node)
+func 00110BC8 static LmsBinary* LMS_InitProject(const void* data)
+func 00110B24 static LmsBinary* LMS_InitMessage(const void* data)
+func 00110D4C static s32 LMSi_AnalyzeMessageBinary(LmsBinary* binary)
+func 00284270 static s32 LMSi_SearchBlockByName(LmsBinary* binary, const char* name)
+func 00110A00 static s32 LMS_GetTextNum(LmsBinary* message)
+func 00110E50 static void LMS_CloseMessage(LmsBinary* message)
+func 001107C8 static s32 LMS_GetColorNum(LmsBinary* project)
+func 00110690 static s32 LMS_GetAttrInfoNum(LmsBinary* project)
+func 001106E8 static s32 LMS_GetAttrType(LmsBinary* project, s32 index)
+func 001106AC static s32 LMS_GetAttrOffset(LmsBinary* project, s32 index)
+func 00110900 static s32 LMS_GetStyleNum(LmsBinary* project)
+func 001108C4 static s32 LMS_GetStyleRegionWidth(LmsBinary* project, s32 index)
+func 00110888 static s32 LMS_GetStyleLineNum(LmsBinary* project, s32 index)
+func 0011083C static s32 LMS_GetStyleFontIndex(LmsBinary* project, s32 index)
+func 00110724 static s32 LMS_GetStyleBaseColorIndex(LmsBinary* project, s32 index)
+func 00110820 static s32 LMS_GetContentNum(LmsBinary* project)
+func 001107E4 static const char* LMS_GetContentPath(LmsBinary* project, s32 index)
+func 001DA570 s32 al::StreetPassSystem::deleteMessage(s32 a1, s32 a2)
+func 001EFE6C static s32 nn::cec::initialize(S_001EFE6C* allocator)
+func 001EFEF4 static s32 nn::cec::makeCecTitleId(s32 uniqueId, s32 variation)
+func 001EFB24 void nn::os::SharedMemoryBlock::initialize(s32 address, s32 size, s32 myPermission, s32 otherPermission)
+func 001FB504 static s32 nn::srv::ipcUnsubscribe(u32 notificationId)
+func 00296228 static s32 nn::gxlow::ipcSetInternalPriorities(s32 priority0, s32 priority1)
+func 00391004 static void nngxSetInternalDriverPrioMode(s32 mode)
+func 001F57BC static s32 nn::mic::ResetBuffer()
+func 001F5DB4 static s32 nn::mic::Finalize()
+func 001F5E34 static s32 nn::mic::SetBuffer(void* buffer, s32 size)
+func 001F5834 static s32 nn::mic::StartSampling(s32 type, s32 rate, s32 offset, s32 size, bool isLoop)
+func 001F5C14 static s32 nn::mic::ipcStartSampling(s32 type, s32 rate, s32 offset, s32 size, bool isLoop)
+func 001F5BE4 static s32 nn::mic::ipcStopSampling()
+func 001F5B60 static s32 nn::mic::ipcIsSampling(bool* isSampling)
+func 001F5B30 static s32 nn::mic::ipcUnmapSharedMemory()
+func 001F5C68 static s32 nn::mic::ipcMapSharedMemory(s32 handle, s32 size)
+func 001F5CA8 static s32 nn::mic::ipcSetIirFilter(const void* filter, s32 size)
+func 001F5BA0 static s32 nn::mic::SetAmp(bool isOn)
+func 001F5BA4 static s32 nn::mic::ipcSetPower(bool isOn)
+func 001F5D34 static s32 nn::mic::SetAmpGain(u8 gain)
+func 001F5CF0 static s32 nn::mic::GetAmpGain(u8* gain)
+func 001F5CF4 static s32 nn::mic::ipcGetGain(u8* gain)
+func 001F5D74 static s32 nn::mic::SetClamp(bool isClamp)
+func 001F5A24 static s32 nn::mic::GetSamplingBufferSize(s32* size)
+func 0024AC10 static s32 nn::mic::GetLastSamplingAddress(s32* address)
+func 001F58E8 static bool nn::mic::GetBottomNoiseRange(s32* max, s32* min, s32 type, u8 gain)
+func 001CE708 al::MicInput::MicInput(u32 bufferSize)
+func 00110770 static s32 LMS_GetColor(LmsBinary* project, s32 index, LmsColor* color)
+func 0010C740 static char16* wcsncpy(char16* dst, const char16* src, s32 num)
+func 0026B03C bool GameDataCommon::isFlagOn(const char* name)
+func 0026B170 void GameDataCommon::read(sead::Stream* stream)
+func 0016A114 void CourseList::init(al::Resource* resource)
+func 002B5B88 nw::font::ResFont* nw::lyt::ResourceAccessor::loadFont(const char* name)
+func 002B683C nw::lyt::ArcResourceAccessor::ArcResourceAccessor()
+func 0010C84C static s32 nw::lyt::compareNoCase(const char16* a, const char16* b)
+func 002884D8 static s32 towlower(s32 letter)
+func 0022CDA4 static bool nw::lyt::ArcReadDir(nw::lyt::ArcDir* dir, nw::lyt::ArcDirEntry* entry)
+func 0022CE48 static bool nw::lyt::ArcChangeDir(nw::lyt::ArcHandle* handle, const char16* path)
+func 0022DBA8 static s32 nw::lyt::ArcConvertPathToEntryNum(nw::lyt::ArcHandle* handle, const char16* path)
+func 002B4EB8 static bool nw::lyt::ArcOpenDir(nw::lyt::ArcHandle* handle, const char16* path, nw::lyt::ArcDir* dir)
+func 002B4F10 static bool nw::lyt::ArcFastOpen(nw::lyt::ArcHandle* handle, s32 entryIndex, nw::lyt::ArcFileInfo* file)
+func 002B6878 static void* nw::lyt::ArcGetStartAddrInMem(nw::lyt::ArcFileInfo* file)
+func 002B739C static s32 nw::lyt::findNameResource(nw::lyt::ArcHandle* handle, const char16* name)
+func 002B71B8 static void* nw::lyt::getResourceSub(nw::lyt::ArcHandle* handle, const char16* rootDir, u32 type, const char16* name, u32* size)
+func 002B5C4C static nw::lyt::TextureLink* nw::lyt::registerTexture(nw::ut::internal::LinkListImpl* list, const char* name, const nw::lyt::TextureInfo* texture)
+func 002B5D0C static void nw::lyt::findTexture(nw::lyt::TextureInfo* texture, nw::ut::internal::LinkListImpl* list, const char* name)
+func 002B5478 static nw::lyt::FontLink* nw::lyt::registerFont(nw::ut::internal::LinkListImpl* list, const char* name, nw::font::ResFont* font, bool isOwned)
+func 001D2608 void al::BufferedWideString::copyBaseName(const sead::SafeString& path)
+func 002CC0A0 bool nw::font::ResFont::setResource(nw::ut::BinaryFileHeader* data)
+func 002CC270 void* nw::font::ResFont::setDrawBuffer(void* buffer)
+func 002CC2B4 static u32 nw::font::ResFont::getDrawBufferSize(nw::ut::BinaryFileHeader* data)
+func 002CB7B4 void nw::font::ResFont::deleteTextures()
+func 002CB71C void nw::font::ResFont::initTextures()
+func 002CC050 nw::font::TextWriterResource::TextWriterResource()
+func 002CBA00 void nw::font::TextWriterResource::init(const void* shader, s32 size)
+func 002B5AB0 nw::lyt::GraphicsResource::GraphicsResource()
+func 002B5600 void nw::lyt::GraphicsResource::finishSetup()
+func 002B5710 void nw::lyt::GraphicsResource::setResource(s32 index, void* data, s32 size, bool isDelete)
+func 002B5940 const char16* nw::lyt::GraphicsResource::getResourcePath(s32 index)
+func 002B5A28 void nw::lyt::GraphicsResource::createVertexBuffers()
+func 002B7574 void nw::lyt::Drawer::init(nw::lyt::GraphicsResource* resource, void* buffer)
+func 002CA4A4 void nw::lyt::Drawer::initWithBuffer(void* buffer, const void* shader, s32 size)
+func 002CA540 void nw::lyt::Drawer::initWithBuffers(void* vertexBuffer, void* buffer, const void* shader, s32 size)
+func 002C38D8 void nw::snd::internal::driver::HardwareManager::setMasterVolume(s32 fadeFrames, f32 volume)
+func 002C3958 void nw::snd::internal::driver::HardwareManager::setBiquadFilterCallback(s32 type, void* callback)
+func 002B5520 static nw::font::ResFont* nw::lyt::findFont(nw::ut::internal::LinkListImpl* list, const char* name)
+func 0022D924 static bool nw::ut::isValidBinaryFile(const nw::ut::BinaryFileHeader* header, u32 signature, u32 version, u16 minBlockNum)
+func 0010C654 static void strncat(char* dst, const char* src, s32 num)
+func 0010C690 static const char* strstr(const char* text, const char* part)
+func 0010C6D4 static void strcpy(void* dst, const char* src)
+func 0010C774 static char16* wcstok(char16* text, const char16* separators, char16** next)
+func 0010CA24 static s32 readWideFormatLetter(PrintfState* state)
+func 0010CA38 static s32 vwprintfToBuffer(const char16* format, WidePrintBuffer* buffer, va_list args, void* putLetter)
+func 0010CA78 static void putWideLetter(s32 letter, WidePrintBuffer* buffer)
+func 0010CA90 static char16* wmemcpy(char16* dst, const char16* src, s32 num)
+func 0010CAEC static void constructDirectoryEntries()
+func 00220480 static s32 vswprintf(char16* buffer, s32 size, const char16* format, va_list args)
+func 00245608 static s32 glGetUniformLocation(s32 program, const char* name)
+func 00245748 static s32 glGetAttribLocation(s32 program, const char* name)
+func 0024589C static void glUseProgram(s32 program)
+func 002455B0 static void glUniform1i(s32 location, s32 x)
+func 0024558C static void glUniform3i(s32 location, s32 x, s32 y, s32 z)
+func 002455CC static void glUniform4f(s32 location, f32 x, f32 y, f32 z, f32 w)
+func 00390818 static void glUniform1f(s32 location, f32 x)
+func 00390848 static void glUniform2i(s32 location, s32 x, s32 y)
+func 00248B84 static s32 glCreateProgram()
+func 00248A40 static s32 glCreateShader(s32 type)
+func 002478D0 static void glShaderBinary(s32 num, const s32* shaders, s32 format, const void* data, s32 size)
+func 00247810 static void glAttachShader(s32 program, s32 shader)
+func 002476C4 static void glBindAttribLocation(s32 program, s32 index, const char* name)
+func 00245D48 static void glLinkProgram(s32 program)
+func 00282D18 static void glBindTexture(s32 target, s32 texture)
+func 002457F0 static void glTexImage1D(s32 target, s32 level, s32 internalFormat, s32 width, s32 border, s32 format, s32 type, const void* data)
+func 0022D814 static void glDeleteShader(s32 shader)
+func 0038F888 static void glGenBuffers(s32 num, s32* buffers)
+func 0022D300 static void glBindBuffer(s32 target, s32 buffer)
+func 0022D194 static void glBufferData(s32 target, s32 size, const void* data, s32 usage)
+func 0038F230 static void glDepthFunc(s32 func)
+func 0038F7C4 static void glFrontFace(s32 mode)
+func 002819A0 static void nngxGetCommandGenerationMode(s32* mode)
+func 00281970 static void nngxSetCommandGenerationMode(s32 mode)
+func 0024CEE8 static void nngxValidateState(s32 mask, bool isValid)
+func 0038EA58 static void glEnable(s32 capability)
+func 002B8368 static void nw::lyt::setAllocator(al::LayoutAllocator* allocator)
+func 002B84B8 static void al::setLayoutAllocator(al::LayoutAllocator* allocator, al::LayoutAllocator* sameAllocator)
+func 00258710 sead::SoundPlayerHandle::SoundPlayerHandle()
+func 002586E4 sead::SoundPlayerHandle* sead::AudioPlayer::getPlayerHandle(sead::SoundPlayerHandle* handle, s32 index)
+func 002B9E84 void sead::SoundPlayerHandle::setBiquadFilter(s32 type, f32 value)
+func 001891EC static void createSdCardAccess(bool isInit)
+var 003A2A64 s32 cInvalidSoundId
+var 003E26FC const char* cSoundDataPath
+var 003E2AE0 const char* cDefaultSoundDataPath
+var 003FAF60 sead::Color4f cDefaultClearColor
+var 003E2A7C s32 cFileLoadPriorityBoot
+var 003E2A80 s32 cFileLoadPriorityPlay
+var 003F0378 s32 sMicSession
+var 003EF69C bool sIsMicInitialized
+var 003EF69D bool sIsMicBufferSet
+var 003EF69E bool sIsMicFilterUsed
+var 003EF69F u8 sMicRate
+var 003EF6A0 s32 sMicSamplingBufferSize
+var 00425044 nn::os::SharedMemoryBlock sMicSharedMemory
+var 003EF838 al::LayoutAllocator* sLayoutAllocator
+var 003FAFA0 sead::DirectoryEntry sDirectoryEntries[512]
+var 003E2700 PlayerSoundReplacer sPlayerSoundReplacer
+var 003A87CC s32 cSpeakerFilterType
+var 003A87D0 f32 cSpeakerFilterValue
+var 003A87D4 s32 cHeadphoneFilterType
+var 003A87D8 f32 cHeadphoneFilterValue
+local 0015C544 module=b10 dataBase=c,1.2.r0
+local 0015C738 module=b10 loader=0,0.3.r0
+local 00178238 type=28,0.3.r7 value=28,0.4.s16 headphoneType=8,0.3.r7 headphoneValue=8,0.4.s16
+local 0017848C isHeadphone=0,0.3.r1
+local 001A3728 fader=9,0.1.r0
+local 001A387C fader=12,0.1.r0
+local 001CE274 stopResult=0,0.3.r0
+local 001CE66C ampResult=0,0.2.r0 gainResult=c,0.1.r0 resetResult=18,0.0.r0
+local 001CE894 module=b10 director=0,0.3.r0
+local 001CE900 module=b1c loader=0,0.3.r0
+local 001D2388 limiter=d,0.1.r0
+local 001D2410 priorityA=0,0.6.r6 priorityA2=f,0.4.r6 order=d,1.0.r0
+local 001DE0D8 sound=c,0.0.r4 isFinished=c,0.4.r0 playedSound=2e,0.0.r6 isStarting=2e,0.4.r0 isPlaying=51,0.8.r0 property=5c,0.3.r0
+local 001E3FCC listenerList=7,1.0.r6 listener=10,1.0.r5 cameraPoser=15,0.4.r0 middlePoser=23,0.4.r0 courseSelectPoser=32,0.4.r0 cameraOffsetPoser=45,0.4.r0 fovyOffsetPoser=57,0.4.r0 limiterList=6c,1.0.r4 playingNumLimiter=71,0.1.r0 frameLimiter=77,0.4.r0
+local 001F57BC isSampling=b10 samplingResult=5,0.0.r0 unmapResult=11,0.1.r5
+local 001F5DB4 isSampling=b10
+local 002602EC level=13,0.1.r0 heapLevel=0,0.8.r0
+local 00260350 actionInfo=8,0.2.r5
+local 002E1628 system=6,1.0.r5
+local 002F0434 createResult=0,0.11.r0
+local 0010C654 end=0,0.0.r3 letter=1,0.0.r12 copiedLetter=5,0.0.r12
+local 0010C690 start=0,0.0.r4 partLetter=2,0.0.r3 textLetter=2,0.1.r2
+local 0010C6D4 dstLetter=0,0.1.r2 nextSrc=11,0.1.r1 misalignment=0,0.2.F0 nextDst=11,0.4.r2 word=e,1.0.r3 zeroBytes=c,0.1.F0
+local 0010C740 result=0,0.0.r12
+local 001106AC entryOffset=8,0.1.r1 attributeOffset=b,1.0.r0
+local 001106E8 entryOffset=8,0.1.r1 type=b,1.0.r0
+local 00110724 entryOffset=8,0.1.r1 colorIndex=c,0.0.r0
+local 00110770 result=a,0.10.r0 colorOffset=a,0.1.r1
+local 0011083C entryOffset=8,0.1.r1 fontIndex=c,0.0.r0
+local 00110888 entryOffset=8,0.1.r1 lineNum=b,1.0.r0
+local 001108C4 entryOffset=8,0.1.r1 regionWidth=b,1.0.r0
+local 00110BC8 project=0,0.2.r0
+local 0011A5F4 canDispose=3d,0.0.r0 sequenceHeap=14,0.2.r1 prevHeap=18,1.0.r6 sequenceName=1d,0.5.r5 newSequence=29,0.1.r0
+local 0011A734 buffer=22,0.3.r7 oldName=22,0.6.r0 newName=34,0.4.r0 bufferSize=44,0.0.r0 length=4b,0.9.r0
+local 0011A8B0 photoWriter=0,0.3.r0
+local 0011A8E4 layoutAllocator=2c,0.2.r0 layoutSystem=3b,0.2.r0 layoutKit=47,0.2.r0
+local 001297C4 table=0,0.3.r0
+local 001390E8 courses=d,0.5.r0 stageName=22,0.4.r7 mysteryBox=3b,0.1.r0 presentData=47,0.1.r0 worldIndex=14,0.2.r8 serialIndex=22,0.10.r1
+local 0014C264 courseRecordTable=1e,0.2.r0 recordNum=25,0.12.r1
+local 0014C560 files=e,0.2.r0
+local 0015C5CC micInput=e,0.2.r0 headphoneFilter=14,0.5.r0
+local 0016A114 table=a,0.0.r5
+local 0016D1D4 mii=0,0.15.r0
+local 00178370 playerCount=1f,0.1.r0
+local 001A35DC fader=a,0.1.r1
+local 001BB980 type=b40 name=b54 itemId=1f,0.8.r0
+local 001BBB40 isRequested=c,0.7.r0
+local 001BBBBC isRequested=7,1.0.r0
+local 001BBC0C fontList=0,0.24.r0 resFont=40,1.0.r11 fontName=44,0.36.r0
+local 001C71D4 messageProject=0,0.16.r0 systemNodes=1b,0.2.r0 layoutNodes=35,0.2.r0 path=53,1.0.r7 systemNodeRest=25,1.1.r3 layoutNodeRest=40,1.1.r3 contentIndex=4f,0.1.r1
+local 001CE2D4 startResult=0,0.11.r0 addressResult=1b,0.2.r0
+local 001CE388 bufferSize=bc initResult=0,0.1.r0 setBufferResult=c,0.1.r0 getSizeResult=18,0.1.r0 getGainResult=24,0.4.r0 setGainResult=33,0.1.r0 ampResult=3f,0.1.r0 clampResult=4b,0.1.r0 gain=b10
+local 001D0BFC pathLetters=1a,0.24.r0 srcLetters=45,0.2.r0 src=4a,0.1.r0 dst=4a,0.2.r1 pairNum=50,0.0.r2 fileSize=58,0.4.r4
+local 001D0E0C drawInfo=b,0.2.r0
+local 001D22B4 lists=0,0.7.r0
+local 001D4C00 texCoord=29,0.22.r6 normal=29,0.26.r5 position=29,0.53.k-48 texMtx=29,0.34.r7 nrmMtx=29,0.38.r11 posMtx=29,0.42.r9 projMtx=29,0.45.r0
+local 001D4DC0 texCoord=d,0.20.r5 normal=d,0.24.r6 position=d,0.28.r7 texMtx=d,0.32.r8 nrmMtx=d,0.36.r10 posMtx=d,0.40.r9 projMtx=d,0.43.r0
+local 001D53CC prevMode=b18 operands=9,0.14.r6
+local 001D55D8 tableEntry=0,0.17.r1 prevValue=0,0.14.s0 value=15,0.1.s1 difference=15,0.7.s2 differences=15,0.3.r3
+local 001D65AC userInfo=0,0.4.r0 nameLetters=7,0.6.r1 nameBuffer=19,0.3.r5 firstEmitterName=b64 emitterNum=19,0.24.r4 hasDefaultEmitter=19,0.25.r5 defaultEmitter=53,1.0.r4 emitterInfo=6d,1.0.r4 actionInfo=ce,1.0.r7 playInfo=fa,1.0.r4 soundName=b38 defaultIndex=57,0.5.r0 emitterIndex=a5,0.3.r1 actionIndex=14c,0.3.r1 playIndex=fe,0.42.r1 playInfos=fe,0.41.r0
+local 001D6B70 newProperty=10,0.7.r0 property=1a,1.0.r5 soundName=b3c isOn=b30 bitFlag=34,0.5.r1
+local 001D6D08 radius=b2c source=0,0.1.r4 boxSource=44,0.1.r0 sphereSource=10,0.1.r0
+local 001D73B8 soundCodes=0,0.4.r0 actionInfo=15,0.2.r5
+local 001DA7AC version=b44 allocator=35,0.11.r0 boxTitle=65,0.8.r0 messageInfo=65,0.15.r0 largeIconSize=65,0.29.r6 smallIconSize=65,0.51.r6 largeIconFile=65,0.39.r0 smallIconFile=65,0.61.r0
+local 001ECB58 unsubscribeResult=10,0.2.r0
+local 001EFB24 result=c,1.0.r0
+local 001EFE6C connectResult=7,0.0.r0 ndmResult=a,0.2.r0 isRestricted=e,0.1.r0
+local 001F29D8 configInfo=b8 configResult=5,0.3.r0
+local 001F5834 filterResult=b,0.0.r0 startResult=1f,0.5.r0
+local 001F58E8 gainLevel=a,1.0.r3 minValue=30,0.2.r0
+local 001F5A24 result=3,1.2.r0
+local 001F5E34 mapResult=10,0.9.r0
+local 0024AA8C objectIndex=1c,0.2.r4 userInfoIndex=24,0.34.r0
+local 0024D6F4 isMatched=0,0.7.r0 holder=1b,1.0.r6 foundValue=9b,0.2.r0 keyBuffer=58,0.3.r9 keyBufferSize=7b,0.0.r0 keyLength=82,0.10.r0
+local 0024D9A4 searchedKey=6,0.10.r8 nodeKey=6,0.14.r3 value=2a,1.0.r0 keyLetter=19,0.0.r1 nodeLetter=20,0.0.r12
+local 0025FBBC actionInfo=7,0.2.r5
+local 0025FC44 itemName=b28 objectNames=72,0.4.r0
+local 0025FEA4 fileName=6c,0.13.k-140 nameLetters=6c,0.34.r0 extensionPos=ab,0.4.k-128 hasExtension=dd,0.0.r0
+local 00296228 session=0,0.2.r0
+local 002B5600 uniformName=30,0.0.r1
+local 002B5710 vertexShader=b1c fontShader=2e,0.2.r0
+local 002B5940 dirPath=6,0.0.r4 pathBuffer=9,0.0.r3 fileNameBuffer=18,0.1.r8 fileName=18,0.5.r2
+local 002B7574 workBuffer=a,0.2.r0
+local 002C38D8 command=f,0.3.r0
+local 002CBA00 vertexShader=b14
+local 002CC0A0 fontInfo=0,0.2.r2 blockIndex=24,0.3.r3 block=24,0.5.r0 blockSignature=30,0.0.r1 searchedBlock=b,0.3.r0
+local 002CC2B4 textureGlyph=0,0.3.r4 block=e,0.3.r0 sheetNum=1f,1.0.r0 bufferSize=1f,1.2.r0
+local 002DD764 colorCount=0,0.18.r0 colors=14,1.4.r0 color=2d,0.7.r0 styleCount=3f,0.1.r0 styles=42,1.4.r0 fontIndex=52,0.14.r0 baseColorIndex=6b,0.2.r0 attributeCount=7c,0.1.r0 attributes=81,0.4.r0 attributeOffset=8f,0.10.r0 contentNum=9f,0.1.r0
+local 002DDA24 textNum=0,0.10.r0
+local 00325B3C worldType=b3c course=3a,1.0.r5 courseType=b40 typeValue=66,1.0.r0
+local 0032957C totalNum=0,0.2.r0 worldNum=5,1.0.r3 worldIndex=e,0.0.r1
+local 00334470 userInfoIndex=d,0.34.r0
+local 00391004 priority0=0,0.2.r0 priority1=0,0.3.r1
+local 0010C774 token=18,1.0.r4
+local 0010C84C letterA=5,0.3.r8 letterB=5,0.6.r0 letterPtrA=5,0.0.r5
+local 0022CDA4 isDir=d,0.4.r3 entryName=13,0.4.r3
+local 0022CE48 entryIndex=0,0.1.r0 isChanged=c,0.0.r0
+local 0022DBA8 letters=0,0.1.r10 letter=7,0.0.r1 secondLetter=10,0.0.r1 thirdLetter=13,0.0.r1 nameEnd=26,0.0.r1 endLetter=29,0.0.r2 isDir=2b,1.0.r11 entryIndex=66,1.1.r7 nameLength=30,0.6.k-52 typeAndName=3a,0.1.r0 entryLetters=40,0.3.r4 nameLetters=4a,0.1.r5 nameLetter=4d,0.0.r0 lastLetter=58,0.0.r0
+local 002B4EB8 entryIndex=0,0.2.r0
+local 002B4F10 entry=b,0.1.r0
+local 002B5C4C nameLetters=0,0.0.r4 buffer=0,0.5.r0 link=13,0.0.r6 nameBuffer=15,0.0.r1
+local 002B5D0C isEnd=7,1.0.r0 difference=c,0.2.r0
+local 002B6790 buffer=0,0.0.r12 letter=a,0.0.r5
+local 002B71B8 file=61,0.7.r4
+local 0010C930 textIndex=0,0.9.r5

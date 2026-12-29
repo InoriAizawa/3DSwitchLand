@@ -1,0 +1,23 @@
+# What lies on the stack where the code alone doesn't tell how big it is.
+struct nn::fs::FileOutputStream 18
+field nn::fs::FileOutputStream 4 nn::fs::FileBase mFile
+stack 0010CDB8 b34 nn::fs::FileInputStream
+stack 0010D3B8 b34 nn::fs::FileInputStream
+stack 001111B8 b48 nn::fs::FileInputStream
+stack 001111B8 b68 nn::fs::FileOutputStream
+stack 001FB574 b40 nn::fs::FileInputStream
+stack 001FB9CC b28 nn::fs::FileOutputStream
+stack 0021B730 b34 nn::fs::FileInputStream
+stack 0021CDE8 b40 nn::fs::FileInputStream
+stack 00129470 b58 al::LayoutAllocator
+stack 00159050 b68 al::LayoutAllocator
+stack 001BDD94 b28 al::LayoutAllocator
+stack 001C6408 b58 al::LayoutAllocator
+stack 0013B1D0 b40 sead::SafeString
+stack 002DB588 b38 sead::TaskEvent
+stack 002E4E10 b220 s32[121]
+stack 002E0D24 b129c s32[1171]
+stack 0023B8D0 b13c sead::Vector3f
+stack 001C105C b338 s32[140]
+stack 002BCAF0 b68 nw::snd::internal::LoadItemInfo[4]
+stack 001D41F8 b40 al::ArrowCheckInfo

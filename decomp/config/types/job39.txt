@@ -1,0 +1,543 @@
+class C_003D8118 nw::gfx::FragmentLight
+class C_003D8154 nw::gfx::ParticleModel
+class C_003D8034 nw::gfx::ParticleSet
+class C_003D8188 nw::gfx::ParticleShape
+class C_003D8384 nw::gfx::ParticleCollection
+class C_003D8348 nw::gfx::BufferedMaterialActivator
+class C_003D8064 nw::gfx::VertexLight
+class C_003D80A0 nw::gfx::AmbientLight
+class C_003D8224 nw::gfx::HemiSphereLight
+class C_003D81BC nw::gfx::SkeletalModel
+class C_003D9134 nw::gfx::BlendOperationBool
+class C_003D9110 nw::gfx::BlendOperationInt
+class C_003D9158 nw::gfx::BlendOperationFloat
+class C_003D91F8 nw::gfx::BlendOperationRgbaColor
+class C_003D91A0 nw::gfx::BlendOperationVector2
+class C_003D91C4 nw::gfx::BlendOperationVector3
+class C_003D917C nw::gfx::BlendOperationTexture
+class S_0022EC48 nw::math::Transform3
+class S_0022EC48_ nw::anim::ResTransformAnim
+class S_0033B6D8 nw::anim::ResBakedTransformAnim
+class S_002A609C nw::anim::ResAnim
+class S_00230624_ nw::anim::ResAnimGroup
+class S_00298C50 nw::gfx::ResParticleSet
+class S_002A4514 nw::gfx::ResParticleCollection
+class S_0029ED54 nw::gfx::ResParticleShape
+class S_002306BC nw::gfx::ResTransformNode
+class S_0029B574_0 nw::gfx::ResParticleInitializer
+class S_0029AFE0_0 nw::gfx::ResParticleUpdater
+class S_C_003D8034_58 nw::gfx::ParticleInitializer
+class S_C_003D8034_6C nw::gfx::ParticleUpdater
+class S_00392AF8 nw::gfx::CalculatedTransformArray
+same S_0023078C_ nw::os::MemorySizeCalculator
+same S_002A3740 nw::gfx::AnimGroup
+same S_00231C50_170 nw::gfx::AnimGroup
+same S_002A3740_8 nw::anim::ResAnimGroup
+same S_00231C50_170_8 nw::anim::ResAnimGroup
+same S_002319EC nw::anim::ResAnimGroup
+same S_0029BB34_0 nw::gfx::ResParticleInitializer
+same S_C_003D8034_58_4 nw::gfx::ResParticleInitializer
+same S_0029B688_0 nw::gfx::ResParticleUpdater
+same S_C_003D8034_6C_4 nw::gfx::ResParticleUpdater
+same S_002988C0_ nw::gfx::ResParticleSet
+same S_002A3FF0 nw::gfx::ResParticleCollection
+same S_002A4514_ nw::gfx::ParticleCollection
+same S_002A442C nw::gfx::ParticleCollection
+same S_0022F354 nw::gfx::ParticleShape
+same S_0022F460 nw::gfx::ParticleShape
+same S_0029E618 nw::gfx::ParticleShape
+same S_00298C50_ nw::gfx::ParticleShape
+same S_0022F5A8 nn::math::MTX33
+same S_002988C0 nw::gfx::ParticleSetDescription
+same S_00298C50__ nw::gfx::ParticleSetDescription
+same S_0029D0F8 nw::gfx::ParticleModelDescription
+same S_00231630 nw::gfx::Light
+same S_00231C50 nw::gfx::Light
+same S_0029C320 nw::gfx::Light
+same S_0029C320_8 nw::gfx::ResFragmentLight
+same S_0029C320_148 nw::gfx::ResFragmentLight
+enum Library/Nw/BlendOperationType s32 { cBlendOperationType_Bool = 0, cBlendOperationType_Int = 1, cBlendOperationType_Float = 2, cBlendOperationType_RgbaColor = 3, cBlendOperationType_Transform = 4, cBlendOperationType_Vector2 = 5, cBlendOperationType_Vector3 = 6, cBlendOperationType_Texture = 7, cBlendOperationType_TransformStandard = 8, cBlendOperationType_TransformSlerp = 9, cBlendOperationType_TransformAccurateScale = 10, cBlendOperationType_TransformAccurateScaleSlerp = 11 }
+struct nw::gfx::BlendOperation 8
+struct nw::gfx::ResFragmentLight 134
+struct nw::gfx::AnimFrameController 20
+struct nw::gfx::ParticleStream C
+struct nw::gfx::ParticleVertexStream 1C
+struct nw::gfx::ParticleSetDescription 18 nw::gfx::SceneNodeDescription
+struct nw::gfx::ParticleModelDescription 20 nw::gfx::ModelDescription
+struct nw::math::SinCosSample 10
+struct nw::gfx::IMaterialActivator 8
+struct nw::anim::ResMatrixCurve 3C
+struct nw::anim::ResVectorCurveKey 10
+struct nw::anim::ResVectorCurve 20
+struct nw::anim::ResQuatCurveKey 14
+struct nw::anim::ResQuatCurve 24
+struct nw::gfx::ResParticleModel E8 nw::gfx::ResModel
+size nw::gfx::FragmentLight 188
+size nw::gfx::ParticleModel 270
+size nw::gfx::ParticleShape 210
+size nw::gfx::ParticleCollection 1C0
+size nw::gfx::BufferedMaterialActivator 8
+size nw::gfx::ResTransformNode B4
+size nw::anim::ResAnimGroup 24
+size nw::gfx::TransformAnimEvaluator 70
+size C_003D81F0 148
+size nw::gfx::BlendOperationBool 8
+size nw::gfx::BlendOperationInt 8
+size nw::gfx::BlendOperationFloat 8
+size nw::gfx::BlendOperationRgbaColor 8
+size nw::gfx::BlendOperationVector2 8
+size nw::gfx::BlendOperationVector3 8
+size nw::gfx::BlendOperationTexture 8
+size nw::gfx::BlendOperationTransform 10
+size nw::gfx::TransformBlendOperationStandard 8
+size nw::gfx::TransformBlendOperationAccurateScale 8
+size nw::gfx::TransformBlendOperationSlerp 8
+size nw::gfx::TransformBlendOperationAccurateScaleSlerp 8
+file C_003D8414 Library/Nw/TransformAnimEvaluator
+file C_003D8154 Library/Nw/ParticleModel
+file F_0022F5A8 Library/Nw/MathTransform
+file F_0022F7F8 Library/Nw/AnimGroupInitialize
+file C_003D86F8 Library/Nw/AnimGroup
+file C_003D8118 Library/Nw/FragmentLight
+note nw::gfx::AnimGroup What one kind of animation can change of a node: for each member where its value lies, in which object, and the value it has without an animation.
+note nw::gfx::AnimFrameController Advances the frame of an animation; the play policy is the function that says what comes after the last frame.
+note nw::gfx::CalculatedTransformArray The upper two bits of the capacity say where the memory comes from: only at 1 can the array grow.
+note nw::gfx::ParticleVertexStream A vertex attribute of the particles: a value for each particle in two buffers that take turns, or one value for all.
+note nw::gfx::ParticleShape How the particles of a set are drawn: the vertex attributes, the indices and the graphics commands for them, twice, as the CPU writes one while the GPU reads the other.
+note nw::gfx::ParticleCollection The particles themselves: for each of 16 usages a buffer with a value for every particle or one value for all. Usage 13 holds the indices of the living particles, usage 14 the free ones.
+note nw::gfx::ParticleSet A group of particles of one shape, with what sets up a new particle and what changes the living ones.
+note nw::gfx::ParticleModel A model whose shapes are particles.
+note nw::gfx::BaseAnimEvaluator Plays one animation. The animation index is that of a member of the group in the animation, the member index the other way around; both are -1 where there is none.
+note nw::gfx::TransformAnimEvaluator Plays an animation of joints. If it has a cache, each joint is worked out only once per frame.
+note nw::gfx::FragmentLight A light that is worked out for each pixel.
+note nw::gfx::ResTransformNode A node as it lies in a graphics file. The bits of its type say what kind of node it is; offsets count from where they stand.
+note 0022EC48 Works out scale, rotation and translation from their curves; what has neither a curve nor a constant keeps its original value, if that is asked for.
+note 0022F300 A part that is ignored counts as missing.
+note 00291424 The curve holds a finished matrix for each frame.
+note 002C9704 The curve holds one value for each frame; frames outside of it repeat as the curve says.
+note 002C99D4 The curve holds a quaternion for each frame, which is made into a matrix.
+note 002A61F8 Gives the original value back to the parts of a joint that the animation has no curve for.
+note 0033B4A4 Returns NULL if the animation has nothing for this joint.
+note 0022F7F8 Does nothing.
+note 0022F354 Takes two buffers, one to write while the other is drawn, from the given memory and clears them.
+note 0022F460 Copies the value that all particles share into the given memory.
+note 002A442C Puts all the particles on the list of the free ones.
+note 0029AFE0 Copies the resource with all its curves, so that the set can change it.
+note 0029B574 Copies the resource, so that the set can change it.
+note 0029C220 Makes a light without a graphics file; its resource is made here, too.
+note 0029C320 Keeps a copy of the resource, which an animation blends with and falls back to.
+note nw::gfx::BufferedMaterialActivator For the models whose materials have several buffers.
+note 0022F7FC The blend operations are made once, when the first group needs them.
+note nw::anim::ResVectorCurve One key for each frame; the first bit of the flags says that there is only one.
+note nw::anim::ResQuatCurve One key for each frame; the first bit of the flags says that there is only one.
+note nw::anim::ResMatrixCurve One matrix for each frame.
+note 002C94B0 A frame past the end goes on from the start, one before the start from the end.
+note 002C9534 Stops at the start or the end.
+note 0029C4A4 The parameters after the resource are a SceneNodeDescription passed by value.
+field nw::gfx::BlendOperation 4 bool mCanBlend
+field nw::gfx::BlendOperation 5 bool mNeedsNormalization
+field nw::gfx::BlendOperationBool 4 bool mCanBlend
+field nw::gfx::BlendOperationBool 5 bool mNeedsNormalization
+field nw::gfx::BlendOperationInt 4 bool mCanBlend
+field nw::gfx::BlendOperationInt 5 bool mNeedsNormalization
+field nw::gfx::BlendOperationFloat 4 bool mCanBlend
+field nw::gfx::BlendOperationFloat 5 bool mNeedsNormalization
+field nw::gfx::BlendOperationRgbaColor 4 bool mCanBlend
+field nw::gfx::BlendOperationRgbaColor 5 bool mNeedsNormalization
+field nw::gfx::BlendOperationVector2 4 bool mCanBlend
+field nw::gfx::BlendOperationVector2 5 bool mNeedsNormalization
+field nw::gfx::BlendOperationVector3 4 bool mCanBlend
+field nw::gfx::BlendOperationVector3 5 bool mNeedsNormalization
+field nw::gfx::BlendOperationTexture 4 bool mCanBlend
+field nw::gfx::BlendOperationTexture 5 bool mNeedsNormalization
+field nw::math::SinCosSample 0 f32 mSin
+field nw::math::SinCosSample 4 f32 mCos
+field nw::math::SinCosSample 8 f32 mSinDelta
+field nw::math::SinCosSample C f32 mCosDelta
+field nw::math::Transform3 0 sead::Vector3f mScale
+field nw::math::Transform3 C sead::Vector3f mRotate
+field nw::math::Transform3 18 sead::Vector3f mTranslate
+field nw::anim::ResTransformAnim 0 u32 mFlags
+field nw::anim::ResTransformAnim 8 s32 mPrimitiveType
+field nw::anim::ResTransformAnim C f32 mScaleX
+field nw::anim::ResTransformAnim 10 f32 mScaleY
+field nw::anim::ResTransformAnim 14 f32 mScaleZ
+field nw::anim::ResTransformAnim 18 f32 mRotateX
+field nw::anim::ResTransformAnim 1C f32 mRotateY
+field nw::anim::ResTransformAnim 20 f32 mRotateZ
+field nw::anim::ResTransformAnim 28 f32 mTranslateX
+field nw::anim::ResTransformAnim 2C f32 mTranslateY
+field nw::anim::ResTransformAnim 30 f32 mTranslateZ
+field nw::anim::ResBakedTransformAnim 0 u32 mFlags
+field nw::anim::ResBakedTransformAnim 8 s32 mPrimitiveType
+field nw::anim::ResBakedTransformAnim C s32 mRotateOffset
+field nw::anim::ResBakedTransformAnim 10 s32 mTranslateOffset
+field nw::anim::ResBakedTransformAnim 14 s32 mScaleOffset
+field nw::anim::ResAnim 10 u8 mLoopMode
+field nw::anim::ResAnim 14 f32 mFrameNum
+field nw::anim::ResAnim 18 s32 mMemberNum
+field nw::anim::ResAnim 1C s32 mMembersOffset
+field nw::anim::ResAnimGroup 4 u32 mFlags
+field nw::anim::ResAnimGroup 8 s32 mNameOffset
+field nw::anim::ResAnimGroup C s32 mType
+field nw::anim::ResAnimGroup 10 s32 mMemberNum
+field nw::anim::ResAnimGroup 14 s32 mMembersOffset
+field nw::anim::ResAnimGroup 18 s32 mBlendOperationNum
+field nw::anim::ResAnimGroup 1C s32 mBlendOperationsOffset
+field nw::anim::ResAnimGroup 20 s32 mEvaluationTiming
+field nw::gfx::AnimGroup 4 nw::os::IAllocator* mAllocator
+field nw::gfx::AnimGroup 8 const nw::anim::ResAnimGroup* mResAnimGroup
+field nw::gfx::AnimGroup C nw::os::IAllocator* mBlendOperationAllocator
+field nw::gfx::AnimGroup 18 u32 mBlendOperationCapacity
+field nw::gfx::AnimGroup 1C C_003D81F0* mNode
+field nw::gfx::AnimGroup 20 nw::os::IAllocator* mTargetIndexAllocator
+field nw::gfx::AnimGroup 24 s32* mTargetIndicesBegin
+field nw::gfx::AnimGroup 28 s32* mTargetIndicesEnd
+field nw::gfx::AnimGroup 2C u32 mTargetIndexCapacity
+field nw::gfx::AnimGroup 30 nw::os::IAllocator* mTargetObjectAllocator
+field nw::gfx::AnimGroup 34 void** mTargetObjectsBegin
+field nw::gfx::AnimGroup 38 void** mTargetObjectsEnd
+field nw::gfx::AnimGroup 3C u32 mTargetObjectCapacity
+field nw::gfx::AnimGroup 40 nw::os::IAllocator* mTargetAllocator
+field nw::gfx::AnimGroup 44 void** mTargetsBegin
+field nw::gfx::AnimGroup 48 void** mTargetsEnd
+field nw::gfx::AnimGroup 4C u32 mTargetCapacity
+field nw::gfx::AnimGroup 50 nw::os::IAllocator* mOriginalValueAllocator
+field nw::gfx::AnimGroup 58 void** mOriginalValuesEnd
+field nw::gfx::AnimGroup 5C u32 mOriginalValueCapacity
+field nw::gfx::AnimGroup 64 bool mIsTargetWorldMatrix
+field nw::gfx::AnimFrameController 4 f32 mFrame
+field nw::gfx::AnimFrameController 8 f32 mLastFrame
+field nw::gfx::AnimFrameController C f32 mStepFrame
+field nw::gfx::AnimFrameController 10 f32 mStartFrame
+field nw::gfx::AnimFrameController 14 f32 mEndFrame
+field nw::gfx::AnimFrameController 18 void* mPlayPolicy
+field nw::gfx::AnimFrameController 1C void* mUserData
+field nw::gfx::CalculatedTransformArray 0 nw::os::IAllocator* mAllocator
+field nw::gfx::CalculatedTransformArray 4 nw::gfx::CalculatedTransform* mBegin
+field nw::gfx::CalculatedTransformArray 8 nw::gfx::CalculatedTransform* mEnd
+field nw::gfx::CalculatedTransformArray C u32 mCapacity
+field nw::gfx::ParticleStream 0 s32 mUsage
+field nw::gfx::ParticleStream 4 bool mIsPerParticle
+field nw::gfx::ParticleStream 8 void* mBuffer
+field nw::gfx::ParticleVertexStream 0 s32 mUsage
+field nw::gfx::ParticleVertexStream 4 s32 mFormat
+field nw::gfx::ParticleVertexStream 8 u8 mDimension
+field nw::gfx::ParticleVertexStream 9 bool mIsPerParticle
+field nw::gfx::ParticleVertexStream C void* mBuffers[2]
+field nw::gfx::ParticleVertexStream 14 void* mCommands[2]
+field nw::gfx::ParticleShape 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ParticleShape 8 const nw::gfx::ResParticleShape* mResource
+field nw::gfx::ParticleShape C void* mVertexCommands[2]
+field nw::gfx::ParticleShape 14 s32 mVertexCommandSizes[2]
+field nw::gfx::ParticleShape 1C void* mResetCommand
+field nw::gfx::ParticleShape 20 s32 mResetCommandSize
+field nw::gfx::ParticleShape 24 void* mDrawCommand
+field nw::gfx::ParticleShape 28 s32 mDrawCommandSize
+field nw::gfx::ParticleShape 2C s32 mCapacity
+field nw::gfx::ParticleShape 30 bool mIsBufferSwapped
+field nw::gfx::ParticleShape 34 s32 mVertexStreamNum
+field nw::gfx::ParticleShape 38 nw::gfx::ParticleVertexStream mVertexStreams[16]
+field nw::gfx::ParticleShape 1F8 u16* mIndices[2]
+field nw::gfx::ParticleShape 200 s32 mIndexVramOffsets[2]
+field nw::gfx::ParticleShape 208 nw::os::IAllocator* mDeviceAllocator
+field nw::gfx::ParticleShape 20C void* mDeviceBuffer
+field nw::gfx::ParticleCollection 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ParticleCollection 8 nw::gfx::ParticleStream mStreams[16]
+field nw::gfx::ParticleCollection C8 s32 mCapacity
+field nw::gfx::ParticleCollection CC s32 mParticleNum
+field nw::gfx::ParticleCollection D0 bool mIsBufferSwapped
+field nw::gfx::ParticleCollection D1 bool mIsPerParticle[16]
+field nw::gfx::ParticleCollection E4 void* mStreamBuffers[32]
+field nw::gfx::ParticleCollection 164 s32 mStreamStrides[16]
+field nw::gfx::ParticleCollection 1A4 u16 mMinIndex
+field nw::gfx::ParticleCollection 1A6 u16 mMaxIndex
+field nw::gfx::ParticleCollection 1A8 const nw::gfx::ResParticleCollection* mResource
+field nw::gfx::ParticleCollection 1AC nw::gfx::ParticleShape* mShape
+field nw::gfx::ParticleCollection 1B0 nw::gfx::ParticleSet* mParticleSet
+field nw::gfx::ParticleCollection 1B4 nw::os::IAllocator* mDeviceAllocator
+field nw::gfx::ParticleCollection 1B8 void* mDeviceBuffer
+field nw::gfx::ParticleInitializer 0 bool mIsResourceOwner
+field nw::gfx::ParticleInitializer 4 nw::gfx::ResParticleInitializer* mResource
+field nw::gfx::ParticleInitializer C s32 mResourceType
+field nw::gfx::ParticleInitializer 10 void* mTargetBuffers[2]
+field nw::gfx::ParticleUpdater 0 bool mIsResourceOwner
+field nw::gfx::ParticleUpdater 4 nw::gfx::ResParticleUpdater* mResource
+field nw::gfx::ParticleUpdater C s32 mResourceType
+field nw::gfx::ParticleUpdater 10 void* mTargetBuffers[2]
+field nw::gfx::ParticleSet 4C nw::gfx::ParticleCollection* mParticleCollection
+field nw::gfx::ParticleSet 54 nw::os::IAllocator* mInitializerAllocator
+field nw::gfx::ParticleSet 58 nw::gfx::ParticleInitializer* mInitializersBegin
+field nw::gfx::ParticleSet 5C nw::gfx::ParticleInitializer* mInitializersEnd
+field nw::gfx::ParticleSet 60 u32 mInitializerCapacity
+field nw::gfx::ParticleSet 64 nw::os::IAllocator* mUpdaterAllocator
+field nw::gfx::ParticleSet 68 nw::gfx::ParticleUpdater* mUpdatersBegin
+field nw::gfx::ParticleSet 6C nw::gfx::ParticleUpdater* mUpdatersEnd
+field nw::gfx::ParticleSet 70 u32 mUpdaterCapacity
+field nw::gfx::ResParticleSet 0 s32 mTypeInfo
+field nw::gfx::ResParticleSet 18 u32 mFlags
+field nw::gfx::ResParticleSet 28 s32 mAnimGroupNum
+field nw::gfx::ResParticleSet 30 s32 mParticleCollectionOffset
+field nw::gfx::ResParticleSet 34 s32 mInitializerNum
+field nw::gfx::ResParticleSet 38 s32 mInitializersOffset
+field nw::gfx::ResParticleSet 3C s32 mUpdaterNum
+field nw::gfx::ResParticleSet 40 s32 mUpdatersOffset
+field nw::gfx::ResParticleCollection 0 s32 mCapacity
+field nw::gfx::ResParticleCollection 4 s32 mStreamNum
+field nw::gfx::ResParticleCollection 8 s32 mStreamsOffset
+field nw::gfx::ResParticleShape 0 s32 mTypeInfo
+field nw::gfx::ResParticleInitializer 0 s32 mTypeInfo
+field nw::gfx::ResParticleInitializer 4 bool mIsDynamic
+field nw::gfx::ResParticleInitializer 8 s32 mTargetUsage
+field nw::gfx::ResParticleUpdater 0 s32 mTypeInfo
+field nw::gfx::ResParticleUpdater 4 bool mIsDynamic
+field nw::gfx::ResParticleUpdater 8 s32 mTargetUsage
+field nw::gfx::ParticleSetDescription 10 s32 mMaxInitializerNum
+field nw::gfx::ParticleSetDescription 14 s32 mMaxUpdaterNum
+field nw::gfx::ParticleModelDescription 1C s32 mMaxParticleSetNum
+field nw::gfx::ParticleModel 220 s32 mMaxParticleSetNum
+field nw::gfx::ParticleModel 224 s32 mParticleSetNum
+field nw::gfx::ParticleModel 228 nw::os::IAllocator* mParticleSetAllocator
+field nw::gfx::ParticleModel 22C nw::gfx::ParticleSet** mParticleSetsBegin
+field nw::gfx::ParticleModel 230 nw::gfx::ParticleSet** mParticleSetsEnd
+field nw::gfx::ParticleModel 234 u32 mParticleSetCapacity
+field nw::gfx::ParticleModel 238 s32 mParticleShapeNum
+field nw::gfx::ParticleModel 23C nw::os::IAllocator* mParticleShapeAllocator
+field nw::gfx::ParticleModel 240 nw::gfx::ParticleShape** mParticleShapesBegin
+field nw::gfx::ParticleModel 244 nw::gfx::ParticleShape** mParticleShapesEnd
+field nw::gfx::ParticleModel 248 u32 mParticleShapeCapacity
+field nw::gfx::ParticleModel 250 nw::gfx::AnimFrameController mAnimFrameController
+field nw::gfx::BaseAnimEvaluator 4 nw::os::IAllocator* mAllocator
+field nw::gfx::BaseAnimEvaluator 8 nw::gfx::AnimGroup* mAnimGroup
+field nw::gfx::BaseAnimEvaluator C s32 mAnimType
+field nw::gfx::BaseAnimEvaluator 10 nw::os::IAllocator* mAnimIndexAllocator
+field nw::gfx::BaseAnimEvaluator 14 s32* mAnimIndicesBegin
+field nw::gfx::BaseAnimEvaluator 18 s32* mAnimIndicesEnd
+field nw::gfx::BaseAnimEvaluator 1C u32 mAnimIndexCapacity
+field nw::gfx::BaseAnimEvaluator 20 nw::os::IAllocator* mMemberIndexAllocator
+field nw::gfx::BaseAnimEvaluator 24 s32* mMemberIndicesBegin
+field nw::gfx::BaseAnimEvaluator 28 s32* mMemberIndicesEnd
+field nw::gfx::BaseAnimEvaluator 2C u32 mMemberIndexCapacity
+field nw::gfx::BaseAnimEvaluator 34 nw::gfx::AnimFrameController mAnimFrameController
+field nw::gfx::BaseAnimEvaluator 54 const nw::anim::ResAnim* mResAnim
+field nw::gfx::TransformAnimEvaluator 60 nw::gfx::CalculatedTransformArray mCache
+field nw::gfx::Light 148 void* mOriginalValue
+field nw::gfx::Light 14C nw::math::Transform3 mOriginalTransform
+field nw::gfx::Light 174 nw::gfx::ResTransformNode* mDynamicResource
+field nw::gfx::Light 178 nw::os::IAllocator* mDynamicResourceAllocator
+field nw::gfx::FragmentLight 17C sead::Vector3f mOriginalDirection
+field nw::gfx::ResTransformNode 0 s32 mTypeInfo
+field nw::gfx::ResTransformNode 4 u32 mSignature
+field nw::gfx::ResTransformNode 8 u32 mRevision
+field nw::gfx::ResTransformNode C s32 mNameOffset
+field nw::gfx::ResTransformNode 10 s32 mMetaDataNum
+field nw::gfx::ResTransformNode 14 s32 mMetaDataOffset
+field nw::gfx::ResTransformNode 18 u32 mFlags
+field nw::gfx::ResTransformNode 20 s32 mChildNum
+field nw::gfx::ResTransformNode 24 s32 mChildrenOffset
+field nw::gfx::ResTransformNode 28 s32 mAnimGroupNum
+field nw::gfx::ResTransformNode 2C s32 mAnimGroupsOffset
+field nw::gfx::ResTransformNode 30 sead::Vector3f mScale
+field nw::gfx::ResTransformNode 3C sead::Vector3f mRotate
+field nw::gfx::ResTransformNode 48 sead::Vector3f mTranslate
+field nw::gfx::ResTransformNode 54 sead::Matrix34f mLocalMtx
+field nw::gfx::ResTransformNode 84 sead::Matrix34f mWorldMtx
+field nw::gfx::ResFragmentLight 0 s32 mTypeInfo
+field nw::gfx::ResFragmentLight 4 u32 mSignature
+field nw::gfx::ResFragmentLight 8 u32 mRevision
+field nw::gfx::ResFragmentLight C s32 mNameOffset
+field nw::gfx::ResFragmentLight 10 s32 mMetaDataNum
+field nw::gfx::ResFragmentLight 14 s32 mMetaDataOffset
+field nw::gfx::ResFragmentLight 18 u32 mFlags
+field nw::gfx::ResFragmentLight 20 s32 mChildNum
+field nw::gfx::ResFragmentLight 24 s32 mChildrenOffset
+field nw::gfx::ResFragmentLight 28 s32 mAnimGroupNum
+field nw::gfx::ResFragmentLight 2C s32 mAnimGroupsOffset
+field nw::gfx::ResFragmentLight 30 sead::Vector3f mScale
+field nw::gfx::ResFragmentLight 3C sead::Vector3f mRotate
+field nw::gfx::ResFragmentLight 48 sead::Vector3f mTranslate
+field nw::gfx::ResFragmentLight 54 sead::Matrix34f mLocalMtx
+field nw::gfx::ResFragmentLight 84 sead::Matrix34f mWorldMtx
+field nw::gfx::ResFragmentLight B4 bool mIsLightEnabled
+field nw::gfx::ResFragmentLight BC f32 mAmbientColor[4]
+field nw::gfx::ResFragmentLight CC f32 mDiffuseColor[4]
+field nw::gfx::ResFragmentLight DC f32 mSpecularColor0[4]
+field nw::gfx::ResFragmentLight EC f32 mSpecularColor1[4]
+field nw::gfx::ResFragmentLight 10C sead::Vector3f mDirection
+field nw::gfx::ResFragmentLight 118 s32 mDistanceSamplerOffset
+field nw::gfx::ResFragmentLight 11C s32 mAngleSamplerOffset
+field nw::gfx::ResFragmentLight 120 f32 mAttenuationStart
+field nw::gfx::ResFragmentLight 124 f32 mAttenuationEnd
+field nw::gfx::ResParticleUpdater C s32 mCurveOffset
+field nw::gfx::ResParticleUpdater 10 s32 mNameOffset
+field nw::gfx::AnimGroup 60 void* mTargetFilter
+field nw::gfx::TransformBlendOperationAccurateScale 4 bool mCanBlend
+field nw::gfx::TransformBlendOperationAccurateScale 5 bool mNeedsNormalization
+field nw::gfx::TransformBlendOperationSlerp 4 bool mCanBlend
+field nw::gfx::TransformBlendOperationSlerp 5 bool mNeedsNormalization
+field nw::gfx::TransformBlendOperationAccurateScaleSlerp 4 bool mCanBlend
+field nw::gfx::TransformBlendOperationAccurateScaleSlerp 5 bool mNeedsNormalization
+field nw::gfx::TransformAnimEvaluator 58 bool mIsCacheDirty
+field nw::gfx::TransformAnimEvaluator 59 bool mIsCacheSizeFixed
+field nw::gfx::AnimEvaluator 58 bool mIsCacheDirty
+field nw::gfx::AnimEvaluator 59 bool mIsCacheSizeFixed
+field nw::anim::ResMatrixCurve 0 f32 mStartFrame
+field nw::anim::ResMatrixCurve 4 f32 mEndFrame
+field nw::anim::ResMatrixCurve 8 u8 mPreRepeatMethod
+field nw::anim::ResMatrixCurve 9 u8 mPostRepeatMethod
+field nw::anim::ResMatrixCurve C sead::Matrix34f mMatrices[1]
+field nw::anim::ResVectorCurveKey 0 sead::Vector3f mValue
+field nw::anim::ResVectorCurveKey C u32 mFlags
+field nw::anim::ResVectorCurve 0 f32 mStartFrame
+field nw::anim::ResVectorCurve 4 f32 mEndFrame
+field nw::anim::ResVectorCurve 8 u8 mPreRepeatMethod
+field nw::anim::ResVectorCurve 9 u8 mPostRepeatMethod
+field nw::anim::ResVectorCurve C u32 mFlags
+field nw::anim::ResVectorCurve 10 nw::anim::ResVectorCurveKey mKeys[1]
+field nw::anim::ResQuatCurveKey 0 sead::Quatf mValue
+field nw::anim::ResQuatCurveKey 10 u32 mFlags
+field nw::anim::ResQuatCurve 0 f32 mStartFrame
+field nw::anim::ResQuatCurve 4 f32 mEndFrame
+field nw::anim::ResQuatCurve 8 u8 mPreRepeatMethod
+field nw::anim::ResQuatCurve 9 u8 mPostRepeatMethod
+field nw::anim::ResQuatCurve C u32 mFlags
+field nw::anim::ResQuatCurve 10 nw::anim::ResQuatCurveKey mKeys[1]
+field nw::gfx::ResParticleModel E0 s32 mParticleSetNum
+field nw::gfx::ResParticleModel E4 s32 mParticleSetsOffset
+field nw::gfx::ParticleUpdater 18 bool mHasCurveTable
+slot nw::gfx::BaseAnimEvaluator 08 nw::ut::internal::RuntimeTypeInfo* getRuntimeTypeInfo()
+slot nw::gfx::BaseAnimEvaluator 0C s32 tryBind(nw::gfx::AnimGroup* animGroup)
+slot nw::gfx::BaseAnimEvaluator 10 void release()
+slot nw::gfx::BaseAnimEvaluator 14 void updateFrame()
+slot nw::gfx::BaseAnimEvaluator 18 void* getResult(void* out, s32 memberIndex)
+slot nw::gfx::BaseAnimEvaluator 1C bool hasMemberAnim(s32 memberIndex)
+slot nw::gfx::BaseAnimEvaluator 20 void updateCache()
+slot nw::gfx::TransformAnimEvaluator 24 void changeAnim(const nw::anim::ResAnim* resAnim)
+func 0022EC48 nw::gfx::CalculatedTransform* nw::gfx::TransformAnimEvaluator::evaluateTransformAnim(nw::gfx::CalculatedTransform* out, const nw::anim::ResTransformAnim* anim, const nw::math::Transform3* original, f32 frame, bool isUseOriginal)
+func 0022F300 void nw::gfx::TransformAnimEvaluator::updateIgnoreFlags(nw::gfx::CalculatedTransform* transform)
+func 00291424 nw::gfx::CalculatedTransform* nw::gfx::evaluateMatrixCurve(nw::gfx::CalculatedTransform* out, const nw::anim::ResMatrixCurve* curve, f32 frame)
+func 002A61F8 void nw::gfx::TransformAnimEvaluator::resetMissingCurves(nw::gfx::AnimGroup* animGroup, const nw::anim::ResAnim* resAnim)
+func 002C9704 void nw::gfx::evaluateScaleCurve(sead::Vector3f* out, u32* flags, const nw::anim::ResVectorCurve* curve, f32 frame)
+func 002C9854 void nw::gfx::evaluateTranslateCurve(nw::gfx::CalculatedTransform* out, u32* flags, const nw::anim::ResVectorCurve* curve, f32 frame)
+func 002C99D4 void nw::gfx::evaluateRotateCurve(nw::gfx::CalculatedTransform* out, u32* flags, const nw::anim::ResQuatCurve* curve, f32 frame)
+func 002C99A4 void nw::gfx::CalculatedTransform::setIdentityFlags(u32 flags)
+func 0033B49C void nw::gfx::TransformAnimEvaluator::evaluateToTarget(nw::gfx::CalculatedTransform* target, s32 memberIndex)
+func 0033B4A4 nw::gfx::CalculatedTransform* nw::gfx::TransformAnimEvaluator::evaluateMember(nw::gfx::CalculatedTransform* out, s32 memberIndex, bool isUseOriginal)
+func 0033B6D8 nw::gfx::CalculatedTransform* nw::gfx::TransformAnimEvaluator::evaluateBakedTransformAnim(nw::gfx::CalculatedTransform* out, const nw::anim::ResBakedTransformAnim* anim, const nw::math::Transform3* original, f32 frame, bool isUseOriginal)
+func 00392AF8 bool nw::gfx::CalculatedTransformArray::resize(s32 num)
+func 0022F5A8 void nw::math::VEC3Transform(sead::Vector3f* out, const nn::math::MTX33* mtx, const sead::Vector3f* vec)
+func 0022F5DC void nw::math::MTX34RotXYZRad(sead::Matrix34f* out, f32 x, f32 y, f32 z)
+func 0022F7DC void nw::math::MTX34ToMTX33(nn::math::MTX33* out, const sead::Matrix34f* mtx)
+func 0022F7F4 nw::gfx::BufferedMaterialActivator::~BufferedMaterialActivator()
+func 0022F7F8 void nw::gfx::IMaterialActivator::finalize()
+func 0022F7FC s32 nw::gfx::AnimGroup::initialize(bool isCreateOriginalValues)
+func 00230624 nw::gfx::AnimGroup::AnimGroup(const nw::anim::ResAnimGroup* resAnimGroup, C_003D81F0* node, nw::os::IAllocator* allocator)
+func 00231630 void nw::gfx::Light::destroyOriginalValue()
+func 0022F354 nw::gfx::ParticleVertexStream* nw::gfx::ParticleShape::addParticleStream(s32 usage, s32 format, s32 dimension, s32 capacity, u8** buffer)
+func 0022F460 nw::gfx::ParticleVertexStream* nw::gfx::ParticleShape::addParameter(s32 usage, s32 format, s32 dimension, const void* value, u8** buffer)
+func 0022F54C static s32 nw::gfx::ParticleShape::addParticleStreamSize(s32 format, s32 dimension, s32 capacity, s32 size)
+func 0022F588 static s32 nw::gfx::ParticleShape::addParameterSize(s32 format, s32 dimension, s32 size)
+func 0029E618 void nw::gfx::ParticleShape::setupCommands(nw::gfx::ParticleSet* particleSet)
+func 0029EC98 static void nw::gfx::ParticleShape::getMemorySize(nw::os::MemorySizeCalculator* calculator)
+func 0029ECE0 static void nw::gfx::ParticleShape::getDeviceMemorySize(nw::os::MemorySizeCalculator* calculator, s32 capacity)
+func 0029ED54 static nw::gfx::ParticleShape* nw::gfx::ParticleShape::create(const nw::gfx::ResParticleShape* resource, s32 capacity, nw::os::IAllocator* allocator, nw::os::IAllocator* deviceAllocator)
+func 002988C0 static void nw::gfx::ParticleSet::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResParticleSet* resource, const nw::gfx::ParticleSetDescription* description)
+func 00298C50 static nw::gfx::ParticleSet* nw::gfx::ParticleSet::create(C_003D81F0* parent, const nw::gfx::ResParticleSet* resource, const nw::gfx::ParticleSetDescription* description, nw::os::IAllocator* allocator, nw::os::IAllocator* deviceAllocator, nw::gfx::ParticleShape* shape)
+func 0029AFE0 nw::gfx::ResParticleUpdater* nw::gfx::cloneParticleUpdater(nw::gfx::ResParticleUpdater** resource, nw::os::IAllocator* allocator)
+func 0029B574 nw::gfx::ResParticleInitializer* nw::gfx::cloneParticleInitializer(nw::gfx::ResParticleInitializer** resource, nw::os::IAllocator* allocator)
+func 0029B688 void nw::gfx::addParticleUpdaterMemorySize(nw::os::MemorySizeCalculator* calculator, nw::gfx::ResParticleUpdater** resource)
+func 0029BB34 void nw::gfx::addParticleInitializerMemorySize(nw::os::MemorySizeCalculator* calculator, nw::gfx::ResParticleInitializer** resource)
+func 0029D0F8 static void nw::gfx::ParticleModel::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResParticleModel* resource, const nw::gfx::ParticleModelDescription* description)
+func 0029D20C static void nw::gfx::ParticleModel::addInitializeMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResParticleModel* resource, const nw::gfx::ParticleModelDescription* description)
+func 0029D790 static void nw::gfx::ParticleModel::getDeviceMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResParticleModel* resource)
+func 0029D84C static nw::gfx::ParticleModel* nw::gfx::ParticleModel::create(C_003D81F0* parent, const nw::gfx::ResParticleModel* resource, const nw::gfx::ParticleModelDescription* description, nw::os::IAllocator* allocator, nw::os::IAllocator* deviceAllocator)
+func 002A3FF0 static void nw::gfx::ParticleCollection::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResParticleCollection* resource)
+func 002A42C0 static void nw::gfx::ParticleCollection::getDeviceMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResParticleSet* resParticleSet)
+func 002A442C void nw::gfx::ParticleCollection::clear()
+func 002A4514 static nw::gfx::ParticleCollection* nw::gfx::ParticleCollection::create(nw::gfx::ParticleSet* particleSet, const nw::gfx::ResParticleCollection* resource, nw::os::IAllocator* allocator, nw::os::IAllocator* deviceAllocator, nw::gfx::ParticleShape* shape)
+func 002306BC void nw::gfx::destroyResFragmentLight(nw::os::IAllocator* allocator, nw::gfx::ResFragmentLight* resource)
+func 0029C5BC nw::gfx::ResFragmentLight* nw::gfx::createResFragmentLight(nw::os::IAllocator* allocator, const char* name)
+func 0029C220 static nw::gfx::FragmentLight* nw::gfx::FragmentLight::createDynamic(const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 0029C320 s32 nw::gfx::FragmentLight::createOriginalValue(nw::os::IAllocator* allocator)
+func 0029C4A4 static void nw::gfx::FragmentLight::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource, u32 nodeFlags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 0029C8D4 static nw::gfx::FragmentLight* nw::gfx::FragmentLight::create(C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 00231C50 s32 nw::gfx::Light::createAnimGroup(nw::os::IAllocator* allocator)
+func 002C94B0 f32 nw::gfx::playPolicyLoop(f32 startFrame, f32 endFrame, f32 frame)
+func 002C9534 f32 nw::gfx::playPolicyOnetime(f32 startFrame, f32 endFrame, f32 frame)
+var 003F06C8 nw::gfx::BlendOperationBool sBlendOperationBool
+var 003F06D0 nw::gfx::BlendOperationInt sBlendOperationInt
+var 003F06D8 nw::gfx::BlendOperationFloat sBlendOperationFloat
+var 003F06E0 nw::gfx::BlendOperationVector2 sBlendOperationVector2
+var 003F06E8 nw::gfx::BlendOperationVector3 sBlendOperationVector3
+var 003F06F0 nw::gfx::BlendOperationRgbaColor sBlendOperationRgbaColor
+var 003F06F8 nw::gfx::BlendOperationTexture sBlendOperationTexture
+var 003F0700 nw::gfx::TransformBlendOperationStandard sTransformBlendOperationStandard
+var 003F0708 nw::gfx::TransformBlendOperationAccurateScale sTransformBlendOperationAccurateScale
+var 003F0710 nw::gfx::TransformBlendOperationSlerp sTransformBlendOperationSlerp
+var 003F0718 nw::gfx::TransformBlendOperationAccurateScaleSlerp sTransformBlendOperationAccurateScaleSlerp
+var 0042A4B0 nw::gfx::BlendOperationTransform sBlendOperationTransform
+var 003F06C4 s32 sBlendOperationBoolGuard
+var 003F06C0 s32 sBlendOperationIntGuard
+var 003F06BC s32 sBlendOperationFloatGuard
+var 003F06B8 s32 sBlendOperationVector2Guard
+var 003F06B4 s32 sBlendOperationVector3Guard
+var 003F06B0 s32 sBlendOperationRgbaColorGuard
+var 003F06AC s32 sBlendOperationTextureGuard
+var 003F06A8 s32 sTransformBlendOperationStandardGuard
+var 003F06A4 s32 sTransformBlendOperationAccurateScaleGuard
+var 003F06A0 s32 sTransformBlendOperationSlerpGuard
+var 003F069C s32 sTransformBlendOperationAccurateScaleSlerpGuard
+var 003F0698 s32 sBlendOperationTransformGuard
+var 003B65E8 s32 sNotFoundIndex
+var 003F389C s32 sIdentityMtx34Guard
+var 003A48F4 nw::math::SinCosSample sNwSinCosTable[256]
+var 003F146C nw::ut::internal::RuntimeTypeInfo sFragmentLightTypeInfo
+var 003F151C nw::ut::internal::RuntimeTypeInfo sTransformAnimEvaluatorTypeInfo
+var 003F1A98 nw::ut::internal::RuntimeTypeInfo sParticleShapeTypeInfo
+var 003BA150 const f32 sDefaultParticleParameterOne[4]
+local 0022EC48 transform=b60 newRotateX=f7,1.0.s18 newRotateY=107,1.0.s17 newRotateZ=117,1.0.s0 oldTranslateX=125,0.3.s20 oldTranslateY=125,0.4.s21 oldTranslateZ=125,0.5.s19 usedScaleX=15,1.0.s0 usedScaleY=25,1.0.s0 usedScaleZ=35,1.0.s0 usedRotateX=4d,1.0.s0 usedRotateY=69,0.0.s0 usedRotateZ=6d,1.0.s0 usedTranslateX=85,1.0.s0 usedTranslateY=95,1.0.s0 usedTranslateZ=a5,1.0.s0 newTranslateY=b4,0.10.s1 newTranslateZ=b4,0.11.s2 hasRotateCurve=163,0.8.F0 hasTranslateCurve=16e,0.2.F0 isIgnoreRotate=f0,0.1.F0 scaleXOffset=cb,0.0.r1 scaleYOffset=da,0.0.r1 scaleZOffset=e9,0.0.r1 rotateXOffset=ff,0.0.r1 rotateYOffset=10f,0.0.r1 rotateZOffset=11f,0.0.r1 translateXOffset=13e,0.0.r1 translateYOffset=14d,0.0.r1 translateZOffset=15b,0.0.r1
+local 0022F300 clearedFlags=0,0.1.r2 newFlags=b,1.0.r2
+local 00291424 wrappedFrame=0,0.3.s0 matrixIndex=0,0.5.r0
+local 002A609C playPolicy=18,1.0.r0
+local 002A6158 animIndex=12,0.2.r1
+local 002A61F8 animIndex=8,0.3.r7 members=11,1.0.r0 member=15,0.0.r0 memberOffset=15,0.1.r1 memberAnim=18,1.0.r1 primitiveType=1b,0.0.r0 animFlags=1f,0.3.r11 rotateTranslateMask=25,1.0.r0 scaleMask=25,1.1.r10 target=1f,0.4.r4 originalValue=1f,0.5.r5 isTargetChanged=29,0.1.r1 translateY=2c,0.6.s1 translateZ=2c,0.7.s0 targetFlags=46,0.3.r0 scaleX=4d,0.2.s0 uniformScaleFlags=58,0.0.r0
+local 002A69E0 result=0,0.2.r0 bindResult=0,0.5.r6
+local 002C9704 currentFrame=7,1.0.s0 keyIndex=b,0.1.r0 key=b,0.4.r5 ratio=b,0.6.s16 nextFrame=33,0.3.s0 valueX=33,0.6.s0 valueY=33,0.14.s0 valueZ=33,0.19.s0 nextKey=33,0.8.r0 lastKey=24,0.2.r0 newFlags=16,0.8.r0
+local 002C9854 currentFrame=7,1.0.s0 keyIndex=b,0.1.r0 key=b,0.4.r5 ratio=b,0.6.s16 nextFrame=33,0.3.s0 valueX=33,0.7.s0 valueY=33,0.5.s2 valueZ=33,0.17.s1 nextValueZ=33,0.11.s3 translateY=33,0.16.s2 nextKey=33,0.9.r0 lastKey=24,0.2.r0 newFlags=16,0.8.r0
+local 002C99A4 missingFlags=0,0.2.F0 newFlags=0,0.4.r2 oldFlags=0,0.3.r3
+local 002C99D4 currentFrame=0,0.4.s0 keyIndex=b,0.7.r0 key=b,0.11.r6 ratio=74,0.14.s4 nextFrame=74,0.2.s0 nextKey=74,0.12.r0 nextKeyIndex=74,0.8.r0 newFlags=74,0.27.r0 lastKey=4b,0.4.r0 m00=74,0.55.s0 m01=74,0.51.s1 m02=74,0.50.s2 m10=74,0.52.s3 m11=74,0.56.s4 m12=74,0.46.s5 m20=74,0.53.s6 m21=74,0.54.s7 m22=74,0.57.s8 quatX=74,0.24.s0 quatY=74,0.26.s1 quatZ=74,0.28.s3 quatW=74,0.25.s2 scale=74,0.33.s4 ratio=b,0.13.s18
+local 0033B4A4 result=0,0.8.r0 originalValue=1e,0.4.r6 animIndex=24,0.3.r3 translateY=56,0.11.s1 translateZ=56,0.12.s2 scaleX=6e,0.2.s0 uniformScaleFlags=79,0.0.r0 members=29,1.0.r0 matrixCurve=24,0.5.r1 member=2e,0.0.r0 memberOffset=2e,0.1.r2 memberAnim=2c,1.0.r2 curveOffset=3a,0.0.r3 curveOffsetPtr=3a,0.1.r2 cachedTransform=15,0.2.r5
+local 0033B6D8 newFlags=b34 rotateFrame=12,0.1.s0 translateFrame=26,0.1.s0 translateX=59,0.3.s19 translateY=59,0.4.s18 translateZ=59,0.5.s16 originalTranslateY=76,0.1.s1 originalTranslateZ=76,0.2.s2 scaleX=8e,0.8.s0 uniformScaleFlags=9c,0.1.r0 finalFlags=a4,0.0.r5
+local 00392AF8 isEnough=0,0.1.r9 usedSize=0,0.4.r2 newNum=14,0.1.r8 newMemory=22,0.5.r0 newBuffer=22,0.7.r11 oldNum=22,0.8.r5 dest=2d,0.0.r5 i=8a,0.0.r5 element=5b,0.1.r7 newEnd=8d,0.1.r0 destroyIndex=c,0.1.r0 source=22,0.6.r4 sourceEnd=22,0.6.r10
+local 0022F354 componentSize=0,0.10.r0 streamBuffer=0,0.12.r6 bufferSize=f,0.1.r5 newStreamNum=f,0.46.r0
+local 0022F460 valueSize=9,0.1.r2 valueBuffer=9,0.5.r5 newStreamNum=9,0.44.r0
+local 0022F54C bufferSize=6,0.2.r0
+local 002988C0 resUpdater=b1038 resInitializer=b38 nodeDescription=b34 nodeDescriptionFlags=b44 entry=in.0.r6 initializerWordPairNum=10,0.1.r1 updaterWordNum=10,0.2.r0 initializersEnd=49,0.0.r11 isInitializersEmpty=4b,1.0.r0 initializerEntry=4f,0.0.r5 initializerOffset=4f,0.2.r0 nextInitializerEntry=4f,0.3.r7 initializer=54,1.0.r0 isInitializerDynamic=56,0.1.r0 isInitializersEnd=5f,1.0.r0 updatersEnd=69,0.0.r11 isUpdatersEmpty=6b,1.0.r0 updaterEntry=6f,0.0.r5 updaterOffset=6f,0.2.r0 nextUpdaterEntry=6f,0.3.r7 updater=74,1.0.r0 isUpdaterDynamic=76,0.1.r0 isUpdatersEnd=7f,1.0.r0 maxCallbackNum=83,0.10.r3 maxChildNum=83,0.10.r5 maxAnimObjectNumPerGroup=83,0.10.r6 sizeWithCallbackArray=af,0.7.r1 newSize=a7,0.6.r0
+local 00298C50 work=b64 dynamicInitializer=b6c dynamicUpdater=b68 isUpdaterOwned=b84 resSet=c,0.1.r1 initializerWordPairNum=18,0.0.r0 initializeResult=28,0.12.r0 grandParent=46,0.0.r0 isAttachable=68,0.0.r0 newChildCapacity=5c,1.0.r6 newMemory=6a,0.5.r0 newChildren=6a,0.8.r8 oldChildNum=6a,0.9.r10 childDest=76,0.0.r0 initializerBuffer=9b,0.4.r4 initializerArrayCapacity=9b,0.8.r1 isSuccess=9b,0.10.r11 initializerEntry=df,0.2.k-104 initializerEntriesEnd=df,0.0.r1 initializerEntries=dd,1.0.r0 currentInitializerEntry=e7,0.0.r0 initializerOffset=e7,0.4.r2 resInitializer=ed,1.0.r0 isInitializerDynamic=ef,0.1.r2 ownerFlag=f5,0.1.r10 clonedInitializer=f5,0.4.r0 usedInitializer=fc,0.0.k-120 isInitializerAddable=101,0.1.r1 newInitializerCapacity=113,1.0.r8 newInitializerMemory=120,0.6.r0 newInitializers=120,0.8.r9 oldInitializerNum=120,0.9.r5 initializerDest=12c,0.0.r5 newInitializer=152,0.0.r0 isInitializersEnd=164,1.0.r0 updaterBuffer=168,0.4.r1 updaterEntry=1a8,0.3.r10 updaterEntriesEnd=1ad,0.1.r0 currentUpdaterEntry=1b5,0.0.r0 updaterOffset=1b5,0.3.r1 resUpdater=1ba,1.0.r0 isUpdaterDynamic=1bc,0.1.r1 clonedUpdater=1c4,0.4.r0 usedUpdater=1c1,1.1.k-128 hasCurveTable=1cc,0.3.k-108 updaterTypeInfo=1cc,0.4.r0 curve=1dc,1.0.r2 curveTable=1e4,1.0.r2 newUpdaterCapacity=1fe,1.0.r8 isUpdaterAddable=202,1.0.r0 newUpdaters=20c,0.7.r9 oldUpdaterNum=20c,0.10.r5 updaterDest=219,0.0.r5 newUpdater=240,0.0.r0 isUpdatersEnd=24b,1.0.r0 targetBuffer=276,0.3.r3 targetBuffer2=2ad,0.3.r3 bufferIndex=291,0.2.r3 bufferIndex2=27f,0.2.r3 bufferIndex3=2c8,0.2.r3 bufferIndex4=2b6,0.2.r3 initializerIter=266,0.3.r2 initializerIterEnd=266,0.4.r12 updaterIter=2a0,0.0.r2 updaterIterEnd=2a0,0.1.r12
+local 0029AFE0 resourceSize=0,0.0.r4 nameSize=0,0.5.r10 firstValueSize=0,0.6.r5 secondValueSize=0,0.8.r8 zero=0,0.9.r6 nameOffset=4b,0.1.r1 firstValue=57,1.0.r0 secondValueOffset=59,0.0.r2 secondValue=5c,1.0.r1 firstValueType=61,0.0.r0 secondValueType=79,0.0.r0 curveValueSize=86,0.1.r7 curveSize=86,0.2.k-68 curveByteNum=86,0.3.k-72 curveTableSize=86,0.4.k-76 curve=8e,1.0.r0 curveTableNum=93,0.3.r3 curveValueOffset=93,0.7.r12 curveValue=9c,1.0.r0 curveValueType=a0,0.0.r0 alignedResourceSize=ab,0.2.r0 paddedCurveSize=ab,0.4.r1 paddedCurveByteNum=ab,0.11.r0 alignedCurveTableSize=ab,0.16.r0 alignedCurveValueSize=ab,0.20.r0 alignedCurveTableSize=ab,0.7.k-40 alignedFirstValueSize=ab,0.28.r0 alignedNameSize=ab,0.24.r0 newResource=ab,0.39.k-80 dest=d4,0.6.r4 newCurve=de,0.1.r11 sourceCurve=e2,1.0.r0 sourceCurveOffset=de,0.2.r1 curveBytesOffset=f4,0.2.r1 curveTableOffset=106,0.2.r1 sourceFirstValueOffset=140,0.2.r1 sourceSecondValueOffset=151,0.2.r1 curveEntryNum=93,0.0.r2 sourceCurveValueOffset=117,0.2.r1 firstValueOffset=50,0.4.r2
+local 0029CCBC newArray=b30 result=0,0.4.r0 resultFlags=0,0.7.r6 setMemory=d,0.6.r1 setArrayCapacity=17,0.8.r1 newSetsEnd=79,0.1.r0 newShapesEnd=c6,0.0.r0 newSets=54,0.6.r10 oldSetNum=68,0.3.r5 setDest=65,0.1.r5 shapeMemory=8c,0.6.r1 shapeArrayCapacity=96,0.8.r1 newShapeMemory=d7,0.5.r0 newShapes=d7,0.8.r8 oldShapeNum=d7,0.9.r9 shapeDest=e3,0.0.r0 movedSet=54,0.5.r3 movedShape=d7,0.5.r12
+local 0029D0F8 resParticleSet=in.0.r8 sets=19,1.0.r0 setOffset=1b,0.0.r1 setEntry=1b,0.1.r0 shapes=22,1.0.r0 shapeOffset=24,0.0.r1 shape=26,1.0.r0 hasShape=28,0.0.r1
+local 0029D20C nodeDescription=b5c nodeDescriptionCopy=b7c nodeDescriptionFlags=b8c sceneNodeFlags=b9c maxCallbackNum=0,0.12.r2 maxChildNum=0,0.12.r3 maxAnimObjectNumPerGroup=0,0.12.r4 bufferOption=0,0.12.r7 sharedMaterialModel=0,0.12.r9 sizeWithCallbackArray=44,0.8.r1 sizeWithCallbacks=3b,0.7.r1 sizeWithAnimGroups=5b,0.16.r2 sizeWithSecondCallbackArray=80,0.8.r2 sizeWithSecondCallbacks=77,0.7.r1 sizeWithMeshes=90,0.36.r0 mainBufferOption=c6,0.3.r11 materialEntry=db,0.0.r0 materialOffset=db,0.1.r1 sizeWithPreRenderCallbacks=fb,0.14.r2 sizeWithPostRenderArray=fb,0.22.r2 sizeWithRenderCallbacks=eb,0.14.r1 sizeWithEmptyArray=eb,0.7.r2 animGroups=123,1.0.r0 animGroupEntry=128,0.0.r0 animGroupOffset=128,0.1.r1 sizeWithParticleSets=14f,0.8.r2
+local 0029D790 resParticleSet=in.0.r8 sets=c,1.0.r0 setOffset=e,0.0.r1 setEntry=e,0.1.r0 shapes=15,1.0.r0 shapeOffset=17,0.0.r1 shape=19,1.0.r0 hasShape=1b,0.0.r1
+local 0029D84C resSet=e2,1.0.r8 model=d,0.7.r0 result=157,0.0.r0 initializeResult=a6,0.31.r0 sets=de,1.0.r0 setOffset=e0,0.0.r1 setEntry=e0,0.1.r0 shapes=e7,1.0.r0 shapeOffset=e9,0.0.r1 resShape=eb,1.0.r0 hasShape=ef,0.0.F0 collectionOffset=f6,0.0.r2 shapeArray=102,0.0.r0 setArray=12b,0.0.r1 setNum=12b,0.2.r3 setPtr=140,0.1.r8 createdSet=140,0.2.r6 grandParent=15e,0.0.r0 isAttachable=16b,0.3.r0 newChildCapacity=174,1.0.r8 newChildren=182,0.6.r7 oldChildNum=182,0.9.r5 childDest=18e,0.0.r5 childSlot=1aa,0.0.r1
+local 0029DF20 zero=0,0.2.r5 shapePtr=c,0.1.r8 shape=c,0.2.r7
+local 0029E618 work=b60 streamBuffer=6d,1.0.r0 streamIndex=90,0.1.r10 attributeNum=8b,0.3.r4 commandPos=8b,0.2.r5 parameterIndex=ab,0.0.r8 component=ca,0.1.r0 bufferSide=0,0.2.r0 sideFields=5,0.14.r0 command=5,0.16.r6 lastAttributeIndex=5,0.20.r0 attributeNumTotal=5,0.34.r0 streamFields=43,0.1.r9 roundedIndex=48,0.2.r3 shaderInputCommand=48,0.5.r1 bitShift=48,0.9.r2 format=48,0.12.r11 dimension=86,1.0.r8 formatCode=48,0.14.r0 formatCommand=62,0.4.r0 bufferIndex=71,1.1.r0 physicalAddr=75,0.0.r0 stridePos=75,0.10.r1 unusedNum=94,0.1.r1 unusedWordNum=94,0.2.r3 isOddLength=a6,0.0.F0 fillDest=99,0.2.r0 fillPairNum=9e,0.0.r1 parameterFields=af,0.1.r14 parameterGroupBase=b4,0.3.r1 parameterInputCommand=b4,0.6.r0 parameterValue=c8,1.0.r11 valueBits=cd,0.0.r1 float24=cd,0.1.r2 exponent=d2,0.0.r1 parameterCommand=e2,0.1.r0 fixedAttributeBit=e2,0.25.r1 tailCommand=106,0.4.r0 streamNum=118,0.2.r2 resetPos=118,0.4.r1 vertexStreamIndex=11e,0.0.r0 resetDest=135,0.0.r0 resetIndex=135,0.1.r12 resetLeft=135,0.2.r14 billboardType=154,0.0.r1 secondHeader=160,0.5.r8 firstHeader=160,0.31.r12
+local 0029B574 resourceSize=0,0.3.r4 result=34,0.5.r0 newResource=34,0.6.r6
+local 0029B688 resourceSize=0,0.1.r5 nameSize=0,0.5.r2 firstValueSize=0,0.7.r6 secondValueSize=0,0.8.r7 curveValue=0,0.11.r8 firstValueOffset=50,0.4.r3 firstValue=57,1.0.r0 secondValueOffset=59,0.0.r3 secondValue=5c,1.0.r1 firstValueType=61,0.0.r0 secondValueType=79,0.0.r0 curveSize=86,0.1.r10 curveByteNum=86,0.2.r12 curveTableSize=86,0.3.r14 curveValueSize=86,0.6.r0 curve=8d,1.0.r1 curveTableNum=92,0.0.r9 curveValueOffset=92,0.1.r10 curveValueType=9b,0.0.r1
+local 0029BB34 resourceSize=0,0.1.r2
+local 0029ECE0 indexBufferSize=0,0.1.r2 deviceBufferSize=6,0.5.r12
+local 0029ED54 indexBufferSize=d,0.1.r7 deviceBuffer=d,0.10.r0 devicePos=d,0.11.r8 shape=1a,0.5.r0 streamWordNum=36,0.0.r2 streamBase=36,0.2.r2 commandPos=3f,0.8.r9 indexBuffer=49,0.1.r0 indexSide=49,0.2.r6 vramBase=49,0.8.r10 commandSide=5c,0.1.r2 vertexCommand=5c,0.2.r1 resetCommand=64,0.1.r0
+local 002A3FF0 isUsageSet=b34 streamEntry=in.0.r5 memorySize=0,0.24.r2 streamsEnd=20,0.0.r8 isEmpty=22,1.0.r0 streamOffset=27,0.0.r0 usage=2b,0.0.r4 sameStreamOffset=2b,0.1.r0 stream=2e,1.0.r0 isEnd=77,1.0.r0 newSize=a7,0.6.r2
+local 002A42C0 streamEntry=in.0.r4 resCollection=2,1.0.r1 deviceMemorySize=4,0.2.r3 streamsOffset=4,0.3.r2 zero=4,0.4.r7 capacity=4,0.5.r8 streamNum=f,0.0.r0 streamsEnd=11,0.0.r6 isEmpty=13,1.0.r0 streamOffset=18,0.0.r0 usage=1c,0.0.r1 sameStreamOffset=1c,0.1.r0 stream=1f,1.0.r0 isEnd=45,1.0.r0 newSize=4f,0.6.r2
+local 002A442C indexBuffer=f,1.0.r0 side=0,0.8.r4 bufferIndex=c,0.1.r0 freeList=1d,0.1.r0 writtenNum=2a,0.2.r1 pairNum=30,0.0.r2 particleIndex=32,0.0.r3
+local 002A4514 ones=b7c zeros=b6c memoryPos=b5c devicePos=b58 work=b54 freeListSize=0,0.19.r1 floatStreamSize=0,0.27.r1 memorySize=0,0.30.r4 sizeEntry=8e,0.0.r6 sizeEntriesEnd=22,0.0.r7 isEmpty=24,1.0.r0 sizeStreamOffset=28,0.0.r0 sizeUsage=2c,0.0.r5 sameSizeStreamOffset=2c,0.1.r0 sizeStream=2f,1.0.r0 isSizeEntriesEnd=90,1.0.r0 deviceMemory=c0,0.6.r0 deviceBuffer=df,0.1.r2 streamBase=f2,0.1.r2 bufferBase=f2,0.9.r2 dataPos=100,0.6.r2 freeListBytes=11b,0.3.r1 freeList=11b,0.5.r6 streamEntry=11b,0.22.r7 usage15Size=11b,0.26.r1 usage15Buffer=11b,0.28.r6 streamEntriesEnd=14f,0.0.r0 hasNoStream=151,1.0.r1 streamOffset=156,0.0.r0 usage=15a,0.0.r5 sameStreamOffset=15a,0.1.r0 stream=15d,1.0.r0 floatBufferSize=1d7,0.1.r1 floatStream=1d7,0.2.r11 floatBuffer=1d7,0.6.r8 floatStreamBuffers=1d7,0.14.r0 vectorBufferSize=1ee,0.2.r1 vectorBuffer=1ee,0.7.r8 parameterOffset=162,0.0.r0 parameter=165,1.0.r6 parameterBuffer=162,0.1.r11 vectorValueOffset=1a0,0.0.r1 floatValueOffset=191,0.0.r1 pairValueOffset=1af,0.0.r1 singleValueOffset=176,0.9.r1 sameSingleValueOffset=184,0.5.r2 parameterBuffers=1bc,0.5.r0 isStreamEntriesEnd=23e,1.0.r0 defaultBuffer=24b,0.13.r0 defaultBuffers=29f,0.3.r1 unusedDeviceMemory=d4,0.0.r1
+local 0022F5A8 resultY=0,0.9.s13 resultZ=0,0.10.s14
+local 0022F5DC scaledX=0,0.1.s0 scaledZ=0,0.2.s3 scaledY=0,0.3.s1 isNegativeX=b,1.0.r2 isNegativeY=11,1.0.r3 isNegativeZ=16,1.0.r12 indexX=0,0.8.s2 indexY=2c,0.13.s6 indexZ=2c,0.29.s7 sampleX=2c,0.19.r1 sampleY=2c,0.28.r1 sampleZ=2c,0.35.r1 fractionX=2c,0.38.s8 fractionY=2c,0.22.s3 fractionZ=5b,0.3.s10 sinX=60,0.12.s11 cosX=2c,0.31.s2 sinY=2c,0.36.s0 cosY=2c,0.39.s1 sinZ=2c,0.41.s5 cosZ=58,0.1.s3 sinXCosY=5b,0.2.s9
+local 0022F7FC work=b70 operationMemory=0,0.12.r0 resultFlags=0,0.14.r1 operationType=63,0.0.r11 operation=159,0.0.r0 memberBytes=17b,0.5.r7 indexMemory=17b,0.8.r0 result=188,0.0.r10 indexCapacity=1bb,0.1.r8 newIndices=1ca,0.6.r9 oldIndexNum=1ca,0.9.r5 indexDest=1d6,0.0.r5 newIndicesEnd=1b9,0.0.r0 objectMemory=1f2,0.6.r0 objectCapacity=22f,0.1.r8 newObjects=23e,0.6.r9 oldObjectNum=23e,0.9.r5 objectDest=24a,0.0.r5 newObjectsEnd=22d,0.0.r0 targetMemory=266,0.6.r0 targetCapacity=2a6,0.1.r8 newTargets=2b5,0.6.r9 oldTargetNum=2b5,0.9.r5 targetDest=2c1,0.0.r5 newTargetsEnd=2a4,0.0.r0 originalValueMemory=2e1,0.5.r0 originalValueResult=2e8,1.0.r1 newOriginalMemory=32e,0.5.r0 newOriginalValues=32e,0.8.r5 oldOriginalValueNum=32e,0.9.r7 originalValueDest=33a,0.0.r2 movedIndex=1ca,0.5.r3 movedObject=23e,0.5.r3 movedTarget=2b5,0.5.r3 movedOriginalValue=32e,0.5.r12
+local 002306BC originalOffset=0,0.5.F0 angleSampler=f,1.0.r7 samplerTableOffset=11,0.1.r2 samplerTable=15,0.0.r1 name=26,0.0.r1
+local 0029C1C8 result=0,0.4.r0 nodeResult=0,0.7.r4 originalValueResult=9,0.6.r4
+local 0029C320 newMemory=0,0.8.r5 newValue=a,1.0.r5
+local 0029C5BC copyLength=in.0.r10 nameBuffer=1c,1.0.r0 clearPos=0,0.9.r0 resource=0,0.10.r4 nameLength=1e,0.1.r0 newName=24,0.4.r0 distanceClearPos=79,0.26.r0 distanceSampler=79,0.27.r5 angleClearPos=8d,0.9.r0 angleSampler=8d,0.10.r6 tableClearPos=9c,0.5.r0 angleTable=9c,0.6.r2
+local 0029C8D4 resLight=c,0.1.r4 light=c,0.6.r0 result=23,0.0.r4
+local 0029C220 resLight=0,0.5.k-36 light=0,0.12.r0 isCreated=0,0.13.r5 zero=0,0.15.r4 ownedResLight=12,0.3.k-28 resLightAllocator=in.0.k-24 unownedResLight=in.0.k-28 result=2a,0.1.r4 leftResLight=2c,1.0.r0 leftResLight2=32,0.5.r0
+local 0029C4A4 nodeDescriptionFlags=b8 animGroups=2c,1.0.r0 animGroupOffset=31,0.0.r1

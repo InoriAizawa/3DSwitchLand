@@ -1,0 +1,552 @@
+class C_003D3330 Choropu
+class 003BABA8 ChoropuNrvLand
+class 003BAB78 ChoropuNrvTurn
+class 003BAB98 ChoropuNrvFall
+class 003BAB68 ChoropuNrvWalk
+class 003BABC8 ChoropuNrvPressDown
+class 003BABD8 ChoropuNrvBlowDown
+class 003BABB8 ChoropuNrvAttackHit
+class 003BAB88 ChoropuNrvAppear
+class 003C10CC CoinRedNrvTimeUp
+class 003C10AC CoinRedNrvWait
+class 003C109C CoinRedNrvAppear
+class 003C10BC CoinRedNrvGot
+class C_003D35B8 Guide3D
+class 003B80C4 Guide3DNrvAppear
+class 003BB65C KabeheiNrvLandEnd
+class 003BB5DC KabeheiNrvSleepStart
+class 003BB61C KabeheiNrvWalk
+class 003BB62C KabeheiNrvJumpStart
+class 003BB60C KabeheiNrvWait
+class 003BB5FC KabeheiNrvAwake
+class 003BB63C KabeheiNrvJump
+class 003BB5EC KabeheiNrvSleep
+class 003BB66C KabeheiNrvBreak
+class 003BB64C KabeheiNrvLandStart
+class C_003D3900 PeraObj
+class 003BED5C PeraObjNrvWait
+class 003BED6C PeraObjNrvBreak
+class 003BED7C PeraObjNrvBreakFire
+class C_003D3A30 Seagull
+class 003BF2A4 SeagullNrvWait
+class C_003D3B60 Trilift
+class C_003D3C90 Chorobon
+class 003BAABC ChorobonNrvWait
+class C_003D3E78 Garigari
+class 003BDB8C GarigariNrvSwitchWait
+class 003BDB9C GarigariNrvWait
+class 003BDBAC GarigariNrvRotateStart
+class 003BDBBC GarigariNrvRotateLoop
+class 003BDBCC GarigariNrvFall
+class 003B6D70 GoalDoorNrvWait
+class 003B6D80 GoalDoorNrvBind
+class 003B6D90 GoalDoorNrvIn
+class 003B6DA0 GoalDoorNrvEnd
+class C_003D4018 Nokonoko
+class 003BBEE4 NokonokoNrvBlowDown
+class 003BBEF4 NokonokoNrvTrample
+class 003BBF04 NokonokoNrvTailAttack
+class 003BBF14 NokonokoNrvKill
+class 003BBE94 NokonokoNrvWalk
+class C_003B7374 PoleGoalNrvJump
+class C_003B7364 PoleGoalNrvTurn
+class C_003D43D8 WarpCube
+class 003BFB1C WarpCubeNrvWait
+class 003BFB2C WarpCubeNrvIn
+class 003BFB3C WarpCubeNrvWarp
+class 003BFB4C WarpCubeNrvOutSign
+class 003BFB5C WarpCubeNrvOut
+class 003BFB6C WarpCubeNrvCoolDown
+class C_003AE4B8 ProductStateKinopioHouseNrvDestroyPhotoAlbum
+class C_003AE498 ProductStateKinopioHouseNrvLoadPhotoAlbum
+class C_003AE4A8 ProductStateKinopioHouseNrvPlayPhotoAlbum
+class C_003D45A0 WipeBook
+class C_003D4A44 FallStone
+class 003BDA88 FallStoneNrvWait
+class 003BDA98 FallStoneNrvFall
+class C_003D4DE0 KoopaDoor
+class 003BA33C KoopaDoorNrvWait
+class 003BA35C KoopaDoorNrvOpen
+class 003BA34C KoopaDoorNrvEnter
+class 003BA36C KoopaDoorNrvStartDemo
+class 003BA37C KoopaDoorNrvRestart
+class 003C04A4 KoopaFireNrvFly
+class C_003D4F10 MagicBall
+class 003C0C00 MagicBallNrvFly
+class 003C0C10 MagicBallNrvDisappear
+class 003B93D8 MarioFlagNrvWait
+class C_003D50D8 GameOneUp
+class 003B8160 GameOneUpNrvAppear
+class C_003B99B8 PaneMovementBoundNrvBound
+class C_003B99E8 PaneMovementSwingNrvSwing
+class 003B81B4 PauseMenuNrvAppear
+class 003B81C4 PauseMenuNrvSelect
+class 003B81D4 PauseMenuNrvConfirmCourseSelect
+class 003B81E4 PauseMenuNrvConfirmTitle
+class 003B81F4 PauseMenuNrvEnd
+class 003BC44C SamboHeadNrvSwitchWait
+class 003BC45C SamboHeadNrvRise
+class 003BC46C SamboHeadNrvAppear
+class 003BC47C SamboHeadNrvStand
+class 003BC4BC SamboHeadNrvBlowDown
+class 003BC4CC SamboHeadNrvFall
+class 003BC4DC SamboHeadNrvLand
+class 003BC48C SamboHeadNrvTurnWait
+class 003BC40C SamboBodyNrvLand
+class 003B7474 SuperLeafSpecialNrvOnGround
+class C_003B74F0 SuperStarNrvBound
+class 003B2564 TitleLogoNrvAppear
+class 003B2574 TitleLogoNrvWait
+class C_003CDE10 WaterFlowChecker
+parent C_003CAAB4 C_003CC4B4
+same S_003100AC CoinRed
+same S_C_003D3460_6C LifeTimer
+same S_003200EC GameOneUp
+same S_00321310 PauseMenu
+same S_00321CA4 SamboBody
+same S_00327BA4 FileSelectMenu
+same S_00327C34 GameDataCommon
+same S_00327C34_8 CourseRecordTable
+same S_00327D80 GameDataHolder
+same S_0032887C DemoCamera
+file F_0030D3F4 Enemy/WanwanExeReturn
+file F_0030EB54 Enemy/BombHeiExeWander
+file C_003D3330 Enemy/Choropu
+file F_0030F094 Enemy/ChoropuExeTurn
+file F_0030F8F4 MapObj/CoinBoxExeBlow
+file F_0030FAB4 MapObj/CoinBoxExeAttach
+file C_003D3460 Item/CoinRed
+file C_003D35B8 Layout/Guide3D
+file C_003D3608 Enemy/Kabehei
+file F_00311114 Enemy/KabeheiExeBreak
+file F_00311AB4 Npc/KinopioExeWait
+file NrvNoteObjGenerator::NoteObjGeneratorNrvSuccess MapObj/NoteObjGeneratorNrvSuccess
+file F_00312C5C MapObj/NutLiftExeMove
+file C_003D3900 MapObj/PeraObj
+file RailDot MapObj/RailDot
+file C_003D3A30 MapObj/Seagull
+file F_00313EEC Enemy/SokutenExeWait
+file C_003D3B60 MapObj/Trilift
+file C_003D3C90 Enemy/Chorobon
+file C_003D3E78 Enemy/Garigari
+file C_003D3F10 MapObj/GoalDoor
+file F_0031588C MapObj/GoalDoorExeBind
+file C_003D4018 Enemy/Nokonoko
+file F_00316444 Enemy/NokonokoExeWalk
+file C_003D40B0 MapObj/PatanBox
+file F_00316B0C MapObj/PoleGoalExePoleWait
+file F_00317364 MapObj/PoleGoalExeJump
+file C_003D4298 MapObj/RailLine
+file C_003D43D8 MapObj/WarpCube
+file F_00319034 MapObj/WarpCubeExeIn
+file C_003D4508 MapObj/WarpLift
+file C_003D45A0 Layout/WipeBook
+file al::EffectObj Library/Effect/EffectObj
+file C_003D4A44 MapObj/FallStone
+file FlowerPot MapObj/FlowerPot
+file F_0031B870 MapObj/GrassMikeAppearItem
+file F_0031BC1C MapObj/GrassMikeExeReaction
+file C_003C4FB8 Enemy/PooSpannerThrow
+file F_0031D244 Item/KickKouraExeWait
+file C_003D4DE0 MapObj/KoopaDoor
+file C_003D4E78 Boss/KoopaFire
+file C_003D4F10 Enemy/MagicBall
+file C_003D4FA8 MapObj/MarioFlag
+file C_003D50D8 Layout/GameOneUp
+file F_003200EC Layout/GameOneUpExeAppear
+file C_003D51C4 Layout/PaneMovementBound
+file F_00321310 Layout/PauseMenuUpdateConfirm
+file C_003D520C Layout/PauseMenu
+file PeachRope MapObj/PeachRope
+file C_003D538C Enemy/SamboHead
+file F_0032224C Enemy/SamboHeadExeFall
+file C_003BC48C Enemy/SamboHeadMoveRail
+file C_003BC40C Enemy/SamboHeadAppear
+file F_00323A54 Item/SuperStarExeBound
+file F_00323E0C MapObj/SwingLiftExeSwing
+file F_00325090 Layout/TitleLogoBegin
+file C_003D5734 Layout/TitleLogo
+file F_00325794 Enemy/TogeMetboExeAttackJump
+file F_00326184 Player/PlayerPuppetActionEnd
+file F_003265A0 MapObj/SpikeStickMoveTime
+file F_003267CC System/ClearTopScreenDepth
+file F_00326808 Layout/CounterCoinEnd
+file F_00326844 Boss/KoopaSwitchPressEnd
+file F_00326A24 Layout/PhotoLayoutEnableSkip
+file F_00326D80 Player/PlayerPuppetActive
+file F_00326DCC Save/CoinNum
+file F_00326E50 Save/CourseState
+file F_0032707C Save/GameDataFileSerialIndex
+file F_003270C4 Save/CourseCollectCoinNumGet
+file F_00327104 Save/CollectCoin
+file F_0032742C MapObj/GeneratorBoxHurry
+file F_00327618 Library/Camera/CameraRotateEnable
+file F_00327680 MapObj/KoopaDoorLastEntered
+file F_00327694 MapObj/BlockStateItemEnd
+file F_00327AA8 MapObj/BlockRailRiderOnRail
+file F_00327AC0 Player/PlayerBoomerangVirtuals
+file F_00327BA4 Layout/FileSelectMenuDecideTiming
+file F_00327C34 Save/GameDataCommonWrite
+file F_00327D80 Save/GameDataHolderWrite
+file F_00327E88 Save/MysteryBoxReceived
+file F_003286D0 Enemy/WalkerWanderAreaTarget
+file F_003287D4 Library/Camera/AnimCameraFrame
+file F_00328850 Demo/DemoCameraEnd
+file C_003CC1B0 Layout/ButtonBaseState
+file F_003289F4 Boss/KoopaMoveEnd
+file F_00328AA4 Boss/KoopaMoveTrans
+file F_00329370 Boss/PunpunBoomerangCatchable
+file C_003CDE10 MapObj/WaterFlowChecker
+file F_00329508 Save/CourseIdNumber
+file C_003CAAB4 Player/PlayerConstLuigi
+note Choropu The mole enemy: it walks from rail point to rail point and looks around between them.
+note CoinRed One of the red coins that a CoinRedStarter makes appear for a limited time.
+note Kabehei The wall enemy that moves sideways to stand in the player's way.
+note PeraObj A flat picture of an enemy that breaks when it is hit and may hold a coin or a 1-Up.
+note Trilift A lift with three steps that turns by a fixed angle, waits and turns on; the steps stay level.
+note GoalDoor The door at the end of a Toad House, which the player leaves through.
+note WarpCube A box that takes the player to the other box it is linked to.
+note WipeBook A wipe on both screens that looks like the photo album: it slides in, opens, closes and slides out.
+note KoopaDoor The gate to Bowser that opens when the player walks into it and starts the demo behind it.
+note MagicBall The magic that Kameck shoots at the player.
+note GameOneUp The 1UP mark over the player's head when the number of lives goes up.
+note PaneMovementBound Makes a pane in the photo jump and bounce.
+note SamboHead The head on top of a tower of cactus parts: it moves along a rail and comes down when parts below it are knocked away.
+note WaterFlowChecker Tells the player's water flow what the flows of the stage add up to at a place.
+note PlayerConstLuigi Luigi's values: he can hold a jump longer than Mario and slides longer before he stops; everything else is PlayerConst's.
+note Chorobon An iron ball on a rail; a ChorobonGenerator can send out a row of them.
+note Nokonoko The Koopa Troopa; trampled, it leaves its shell, which can be kicked.
+note Garigari The saw that rolls along a rail, cutting the floor, and falls at the end.
+note Seagull A seagull that flies along a rail.
+note FallStone A stone that waits unseen, then falls for a set time and is gone.
+note PatanBox A box whose lid opens when the player stands on it, and closes again when its switch goes off.
+note RailLine Draws the line of a rail.
+note WarpLift A lift that holds the player and takes them from point to point.
+note Guide3D The hint about the 3D effect: it shows whether 3D is on or off.
+field Choropu 60 sead::Vector3f mClippingTrans
+field Choropu 6C EnemyStateBlowDown* mStateBlowDown
+field Choropu 70 RailPointList* mRailPoints
+field CoinRed 68 al::MtxConnector* mMtxConnector
+field CoinRed 6C LifeTimer* mLifeTimer
+field CoinRed 70 sead::Quatf mInitQuat
+field CoinRed 80 sead::Vector3f mInitTrans
+field Kabehei 60 sead::Vector3f mInitTrans
+field Kabehei 88 f32 mMoveSpeed
+field Kabehei 90 s32 mStopFrame
+field Kabehei 94 s32 mMoveDir
+field Kabehei 98 bool mIsJumpLoop
+field PeraObj 60 al::MtxConnector* mMtxConnector
+field PeraObj 64 al::BreakModel* mBreakModel
+field PeraObj 68 sead::Vector3f mInitTrans
+field PeraObj 74 sead::Quatf mInitQuat
+field PeraObj 84 bool mIsCoin
+field PeraObj 85 bool mIsOneUp
+field Seagull 60 sead::Vector3f mRailOffset
+field Seagull 6C f32 mMoveSpeed
+field Seagull 70 f32 mTurnDegree
+field Trilift 60 al::CollisionObj* mCollisionStepB
+field Trilift 64 al::CollisionObj* mCollisionStepC
+field Trilift 68 sead::Quatf mInitQuat
+field Trilift 78 s32 mRotateAxis
+field Trilift 7C f32 mRotateDegree
+field Trilift 80 s32 mRotateCount
+field Trilift 84 s32 mWaitTime
+field Trilift 88 s32 mRotateTime
+field Trilift 8C f32 mStepRotateZ
+field Chorobon 60 f32 mMoveSpeed
+field Chorobon 68 sead::Vector3f mClippingTrans
+field Garigari 60 f32 mMoveSpeed
+field Garigari 64 s32 mMoveTime
+field Garigari 68 s32 mStartWaitTime
+field Garigari 6C s32 mCutStartFrame
+field Garigari 70 s32 mCutEndFrame
+field Garigari 74 s32 mCutFrame
+field GoalDoor 64 PlayerBindPuppet* mPuppet
+field GoalDoor 68 sead::Quatf mPuppetQuat
+field GoalDoor 78 sead::Vector3f mPuppetTrans
+field GoalDoor 84 sead::Vector3f mInitTrans
+field GoalDoor 90 sead::Vector3f mDoorFrontTrans
+field GoalDoor 9C s32 mWallTouchTimer
+field GoalDoor A0 bool mIsCaught
+field Nokonoko 60 EnemyStateBlowDown* mStateBlowDown
+field Nokonoko 64 KickKoura* mKickKoura
+field Nokonoko 68 f32 mRotateSpeed
+field Nokonoko 6C sead::Vector3f mClippingTrans
+field Nokonoko 78 sead::Vector3f mFrontDir
+field Nokonoko 84 al::JointLookAtController* mLookAtController
+field PoleGoal AC sead::Vector3f mJumpStartTrans
+field WarpCube 60 PlayerBindPuppet* mPuppet
+field WarpCube 64 WarpCube* mDestCube
+field WarpCube 68 al::CameraTicket* mCamera
+field WarpCube 6C sead::Vector3f mShadowSize
+field WarpCube 78 sead::Quatf mPuppetQuat
+field WarpCube 88 sead::Vector3f mPuppetTrans
+field WarpCube 94 s32 mCoolTime
+field WarpCube 98 s32 mSeType
+field WarpCube 9C bool mIsOpen
+field WarpCube 9D bool mIsOnce
+field WipeBook 8 al::LayoutActor* mUpperLayout
+field WipeBook C al::LayoutActor* mLowerLayout
+field WipeBook 10 al::AudioKeeper* mAudioKeeper
+field al::EffectObj 60 sead::Matrix34f mBaseMtx
+field FallStone 60 s32 mWaitTime
+field FallStone 64 s32 mFallTime
+field FallStone 68 f32 mFallSpeed
+field KoopaDoor 60 PlayerBindPuppet* mPuppet
+field KoopaDoor 64 DemoStarter* mDemoStarter
+field KoopaDoor 68 sead::Vector3f mStartTrans
+field KoopaDoor 74 sead::Quatf mStartQuat
+field KoopaDoor 84 f32 mRunSpeed
+field KoopaDoor 88 bool mIsStartDemo
+field KoopaFire 68 s32 mHitPlayerTimer
+field KoopaFire 6C s32 mHitEnemyTimer
+field KoopaFire 70 bool mIsLong
+field KoopaFire 71 bool mIsCheckBreak
+field KoopaFire 72 bool mIsBreakOnce
+field KoopaFire 73 bool mIsKillOnCollide
+field KoopaFire 74 al::ViewFrustum* mViewFrustum
+field GameOneUp 30 s32 mPlayerLeftNum
+field PaneMovementBound C const char* mPaneName
+field PaneMovementBound 10 PaneMovementSound* mSoundJump
+field PaneMovementBound 14 PaneMovementSound* mSoundLand
+field PaneMovementBound 18 sead::Vector3f mPaneTrans
+field PaneMovementBound 24 f32 mVelocity
+field PaneMovementBound 28 f32 mHeight
+field PaneMovementBound 2C f32 mAccel
+field PaneMovementBound 30 f32 mGravity
+field PaneMovementBound 34 f32 mMaxHeight
+field PaneMovementBound 38 f32 mReboundRate
+field PaneMovementBound 3C f32 mFriction
+field PaneMovementBound 40 s32 mShakeCount
+field PaneMovementBound 44 s32 mTriggerTiming
+field PaneMovementBound 48 s32 mTriggerCycle
+field PauseMenu 30 ButtonGroup* mButtonGroup
+field PauseMenu 38 WindowConfirm* mConfirmWindow
+field PauseMenu 3C bool mIsDisableCourseSelect
+field PauseMenu 3D bool mIsDisableTitle
+field SamboHead 60 SamboBody** mBodies
+field SamboHead 64 al::MtxConnector* mMtxConnector
+field SamboHead 68 sead::Vector3f mInitTrans
+field SamboHead 74 s32 mBodyNum
+field SamboHead 78 s32 mLandBodyIndex
+field SamboHead 7C sead::Matrix34f mLandMtx
+field SamboHead AC f32 mMoveSpeed
+field SamboHead B0 s32 mTurnWaitTime
+field SamboHead B8 sead::Vector3f mPrevTrans
+field SamboHead C4 sead::Vector3f mMoveEffectTrans
+field SamboHead D4 bool* mIsBodyBlownDown
+field Chorobon 64 ChorobonGenerator* mGenerator
+field PatanBox 60 s32 mTimer
+slot GameOneUp 28 void appearAt(const sead::Vector3f& worldPos)
+func 0030F4C0 Choropu::Choropu(const sead::SafeString& name)
+func 0030F094 void Choropu::exeTurn()
+func 00328674 bool RailPointList::isEdgePoint()
+func 003100AC void CoinRed::start(s32 time)
+func 0031095C Guide3D::Guide3D(const al::LayoutInitInfo& info)
+func 00310918 bool Guide3D::tryEnd()
+func 00311258 Kabehei::Kabehei(const sead::SafeString& name)
+func 00311114 void Kabehei::exeBreak()
+func 00312AF0 void NutLift::startMoveBySwitch()
+func 003133E8 PeraObj::PeraObj(const sead::SafeString& name)
+func 003134C0 RailDot::RailDot(const sead::SafeString& name)
+func 0031357C Seagull::Seagull(const sead::SafeString& name)
+func 003143B0 Trilift::Trilift(const sead::SafeString& name)
+func 00314A38 Chorobon::Chorobon(const sead::SafeString& name)
+func 0031536C void Garigari::updateFallVelocity()
+func 003156D8 Garigari::Garigari(const sead::SafeString& name)
+func 0031588C void GoalDoor::exeBind()
+func 003159E4 GoalDoor::GoalDoor(const sead::SafeString& name)
+func 003165CC Nokonoko::Nokonoko(const sead::SafeString& name)
+func 00316228 void Nokonoko::exeTrample()
+func 00316444 void Nokonoko::exeWalk()
+func 0031674C PatanBox::PatanBox(const sead::SafeString& name)
+func 00317364 void PoleGoal::exeJump()
+func 0031874C RailLine::RailLine(const sead::SafeString& name)
+func 003193F4 WarpCube::WarpCube(const sead::SafeString& name)
+func 00319034 void WarpCube::exeIn()
+func 0031A03C WipeBook::WipeBook(const char* name, const al::LayoutInitInfo& info)
+func 00319DCC void WipeBook::startCloseBook()
+func 00319F28 void WipeBook::startIn()
+func 00319FD8 void WipeBook::startOpenBook()
+func 00375A9C bool WipeBook::isInEnd()
+func 0031A44C BeatBlock::BeatBlock(const sead::SafeString& name)
+func 0031B564 al::EffectObj::EffectObj(const sead::SafeString& name)
+func 0031B6A0 FallStone::FallStone(const sead::SafeString& name)
+func 0031B74C FlowerPot::FlowerPot(const sead::SafeString& name)
+func 0031F00C KoopaDoor::KoopaDoor(const sead::SafeString& name)
+func 0031F668 KoopaFire::KoopaFire(const sead::SafeString& name)
+func 003300AC bool al::ViewFrustum::isInsideTop(const sead::Vector3f& pos, f32 radius)
+func 0031F808 void MagicBall::shoot(const sead::Vector3f& trans, const sead::Vector3f& dir)
+func 0031F938 MagicBall::MagicBall(const sead::SafeString& name)
+func 003200EC void GameOneUp::exeAppear()
+func 003201F4 GameOneUp::GameOneUp(const char* name, const al::LayoutInitInfo& info)
+func 00320E8C PaneMovementBound::PaneMovementBound(PhotoLayout* layout)
+func 0031B454 void initActorEffectObj(al::EffectObj* actor, const al::ActorInitInfo& info, const char* effectName)
+func 00321310 bool PauseMenu::updateConfirm(al::Nerve* nextNerve)
+func 003218AC PauseMenu::PauseMenu(const char* name, const al::LayoutInitInfo& info)
+func 00321AC4 PeachRope::PeachRope(const sead::SafeString& name)
+func 00321CA4 void SamboBody::blowDownByHead(s32 index, u32 msg)
+func 00322038 void SamboHead::updateBodyTrans()
+func 0032224C void SamboHead::exeFall()
+func 0032213C void SamboHead::appearBySwitch()
+func 00321FF4 void SamboHead::disappearBySwitch()
+func 0032380C void SuperStar::appearBySwitch()
+func 00323A54 void SuperStar::exeBound()
+func 00325090 void TitleLogo::startBegin()
+func 003251E4 TitleLogo::TitleLogo(const al::LayoutInitInfo& info)
+func 00326740 bool WindowSave::isEndTiming()
+func 00326D80 bool rp::isPlayerPuppetActive()
+func 00326E90 bool GameDataFile::isCourseNew(s32 courseIndex)
+func 00326ED4 bool GameDataFile::isGetCollectCoin(s32 courseIndex, s32 coinIndex)
+func 00326EB0 bool rp::isGetCollectCoin(s32 courseIndex, s32 coinIndex)
+func 00327184 s32 rp::calcClearedCourseNum()
+func 00327218 bool rp::isGetAllCollectCoinInWorld(s32 worldIndex)
+func 00327234 bool GameDataFile::isGetAllCollectCoinInWorld(s32 worldIndex)
+func 00327328 bool rp::isGetMysteryBoxCollectCoin(s32 stageType, s32 coinIndex)
+func 003273BC s32 GameDataFile::calcLastCastleIndex()
+func 00327BA4 bool FileSelectMenu::isFileDecideTiming()
+func 00327C34 void GameDataCommon::write(sead::Stream* stream)
+func 00327D80 void GameDataHolder::write()
+func 0032887C bool DemoCamera::isCutEnd(s32 cut)
+func 00328898 s32 DemoCamera::getCutFrameMax(s32 cut)
+var 003F2394 SamboHeadNrvMoveRail sSamboHeadNrvMoveRail
+var 003F237C s32 sSamboBodyMoveInterval
+var 003F254C const char* sBeatBlockColorNames[3]
+var 003F009C s32 sPhotoAlbumInitThreadPriority
+local 0030D3F4 toRoot=b24 pullDir=b30 pullAccel=b3c pullWork=b1024 trans=a,0.37.r0 curTrans=a,0.42.r0 rootDistance=4b,0.2.s0 halfVelocityY=5f,0.5.s0 toRootZ=a,0.8.r1
+local 0030EB54 isPlayerStatue=0,0.2.r0 player=8,0.0.r0 isNearPlayer=8,0.4.r0 playerTrans=f,0.1.r5 eyeWork=b40 eyeTrans=b2c toPlayer=b1040 toPlayerX=f,0.16.s16 toPlayerY=f,0.29.G0 toPlayerZ=f,0.16.s18 gravity=f,0.18.r0
+local 0030EDA8 isReceived=12,0.0.r0
+local 0030EF3C stateBlowDown=10,0.11.r0
+local 0030F230 speedRate=51,0.7.s0 isNearRailPoint=11,0.4.r0 railPoint=29,0.1.r5 toPointWork=b34 moveDir=b40 toPointX=29,0.18.s0 toPointY=29,0.20.s1 toPointZ=29,0.20.s2 pointDistance=29,0.24.s17 dirX=51,0.0.s0 dirY=51,0.2.s1 dirZ=51,0.2.s2 speed=66,1.0.s16 front=67,0.2.r0 frontDot=67,0.12.s17 velocityWork=b28 velocity=b1034
+local 0030F4C0 zeroX=0,0.22.r2 zeroY=0,0.22.r3 zeroZ=0,0.22.r12
+local 0030F094 railPoint=c,0.2.r5 toPointWork=b24 toPoint=b30 toPointX=c,0.19.s0 toPointY=29,0.14.G0 toPointZ=c,0.22.s2 front=29,0.2.r0 frontDot=29,0.12.s16
+local 0030F8F4 velocity=b,0.1.r0 gravityAccel=b30 curVelocity=b,0.11.r0 groundVelocity=38,0.1.r0 stopVelocity=3e,0.1.r0 trans=4f,0.2.r5 oneUpOffsetWork=b24 oneUpOffset=b40
+local 0030FAB4 trans=15,0.17.r0 transX=15,0.18.r1 moveX=7b,0.13.s0 moveY=7b,0.15.s1 moveZ=7b,0.15.s2 coinTrans=b3,0.2.r5 curTrans=f4,0.2.r0
+local 0034B0B8 rotateDegree=0,0.5.s0
+local 0034B388 offsetWork=b18 offset=b38 transWork=b1018 trans=b24
+local 0034B45C player=d,0.24.r0 offsetWork=b18 offset=b38 transWork=b1018 trans=b24
+local 0034B580 isAwakeEnd=9,0.3.r0
+local 0034B608 playerOffset=b18 zeroX=16,0.1.r0 zeroY=16,0.12.G0 zeroZ=16,0.1.r2 playerOffsetZ=16,0.11.s0
+local 0034B6E0 isEnableJump=9,0.6.r0
+local 0034B784 offsetWork=b18 offset=b38 transWork=b1018 trans=b24
+local 003285A4 point=d,1.0.r4 queueIndex=f,0.2.r0 toPointWork=b20 toPoint=b2c toPointH=b38 toPointX=16,0.16.s0 toPointY=16,0.23.G0 toPointZ=16,0.19.s0
+local 00328674 pointNum=9,0.1.r0
+local 00310100 upDir=b3c trans=6,0.5.r5 startOffsetWork=b18 offset=b48 startWork=b1018 startTrans=b30 lineWork=b2018 lineX=6,0.26.r0 lineY=6,0.26.r1 lineZ=6,0.26.r2 lineOffset=b24
+local 003101D4 shadowLength=b28 isConnectMtx=b18 quat=0,0.5.r0 quatX=0,0.6.r1 quatY=0,0.6.r2 quatZ=0,0.6.r3 trans=0,0.16.r0 transX=0,0.17.r1 transY=0,0.17.r2 shadowSizePtr=2b,0.2.r0 shadowX=2b,0.3.r1 shadowY=2b,0.3.r2 shadowSize=b24
+local 00310354 quatX=0,0.27.r5 quatY=0,0.29.r2 quatZ=0,0.29.r12
+local 003109EC zero=b20 attackerOffset=b1020 offsetX=21,0.11.s0 offsetY=33,0.0.s0 offsetZ=3a,0.0.s0 breakModel=42,0.5.r0
+local 00310B5C zero=b20 playerOffset=b1020 offsetX=27,0.11.s0 offsetY=39,0.0.s0 offsetZ=40,0.0.s0 pushOffsetZ=4e,0.0.r0
+local 00310CE8 shadowType=b18 shadowName=22,1.0.r2 shadowKind=0,0.32.r0 trans=0,0.10.r0
+local 00310DF8 jumpHeight=13,0.11.s0 heightWork=b20 heightOffset=b54 jumpTransWork=b1020 jumpTrans=b3c sideWork=b2020 sideOffset=b48 transWork=b3020 trans=b2c
+local 00310F60 isFirst=0,0.2.r0 nextMoveDir=10,0.4.r0 offsetWork=b1c offset=b38 transWork=b101c trans=b28 isPlayerJump=33,0.20.r0 isPlayerFront=51,0.1.r0 player=33,0.19.r0
+local 00311114 breakTraceModel=6,0.3.r5 appearAction=c,1.0.r1 offsetWork=b20 offset=b3c transWork=b1020 appearTrans=b30 trans=e,0.30.r5 coinOffsetWork=b2024 coinOffset=b103c coinTransWork=b3024 coinTrans=b1030
+local 00311AB4 zero=b28 lookAtPos=b1028 playerTrans=16,0.1.r5 front=b1c curPlayerTrans=53,0.1.r5 curFront=b201c faceStep=6c,0.1.r0
+local 00312C5C touchMove=b24 touchMoveH=b30 touchPosH=b3c cross=b48 accel=b,0.5.s16 crossY=2e,0.2.G0 touchMoveZ=b,0.6.r1 rotateSpeedAbs=33,0.4.s0 pitchSpeed=3c,0.4.s2 pitch=43,0.0.s17 volume=43,0.1.s16
+local 00312ED8 isReceived=0,0.3.r0
+local 00313118 upDir=b50 lineWork=b1c lineOffset=b28 trans=0,0.19.r5 startOffsetWork=b101c startOffset=b40 startWork=b201c startTrans=b34 curTrans=0,0.43.r0 transX=0,0.44.r1 transY=0,0.44.r2 quat=0,0.51.r0 quatX=0,0.52.r1 quatY=0,0.52.r2 quatZ=0,0.52.r3
+local 0031320C breakModelName=bbc objectName=b28 archiveName=b,1.0.r0 breakModel=20,0.6.r0 newBreakModel=20,0.7.r6 isShowShadow=b20
+local 003133E8 quatZ=0,0.23.s0 quatW=0,0.23.s1
+local 003134EC railOffset=b18
+local 00313EEC isFirst=0,0.1.r0 isWaitEnd=c,0.2.r0 isOnRail=12,0.2.r0 isFoundOnRail=18,0.1.r0 gridX=22,0.2.r0 nextGridX=27,1.0.r1 axisX=b3c axisY=b48 axisZ=b30 frontDir=4c,0.6.r2 upDir=4c,0.7.r1 dirWork=b24 jumpStartQuat=4c,0.11.r0 frontY=4c,0.4.s0 frontZ=4c,0.5.s2 sideZ=59,0.5.s2 sideY=59,0.6.s1
+local 0031420C quat=0,0.11.r0 quatX=0,0.12.r1 quatY=0,0.12.r2 quatZ=0,0.12.r3 stepB=0,0.31.r0 newStepB=0,0.32.r7 stepBMtx=22,0.3.r5 stepC=2f,0.2.r0 newStepC=2f,0.3.r7 stepCMtx=36,0.3.r5
+local 003143B0 quatY=0,0.20.s2 quatZ=0,0.20.s3 quatW=0,0.20.s4
+local 003147C8 isReceived=25,0.3.r0 coinWork=b1c coinTrans=b28
+local 00314928 shadowSizePtr=0,0.16.r0 shadowX=0,0.17.r1 shadowY=0,0.17.r2 shadowSize=b28
+local 00315008 sideDir=b38 offset=b24 offsetX=0,0.9.r1 offsetY=0,0.9.r2 sideDistance=0,0.30.s0
+local 00315104 sideDir=b30 offset=b1c offsetX=d,0.7.r1 offsetY=d,0.7.r2 sideDistance=d,0.28.s0
+local 00315210 railDir=20,0.4.r0 dirX=20,0.5.r1 dirY=20,0.5.r2 moveDir=b1c
+local 0031536C gravityZ=0,0.10.s3 gravityY=0,0.11.s2 gravityDir=b38 accelWork=b20 accel=b2c
+local 003153F4 functor=b20 functorAdjust=0,0.16.r0 railLength=43,0.1.s0
+local 00315728 isReceived=19,0.1.r0
+local 003157E0 trans=0,0.11.r0
+local 003159E4 quatY=0,0.19.s1 quatZ=0,0.19.s2 quatW=0,0.19.s3 zeroX=0,0.34.r3 zeroY=0,0.34.r12 zeroZ=0,0.35.r2
+local 0031588C puppetTrans=6,0.5.r0 frontOffset=b30 bindTrans=b24 doorQuat=b40 bindQuat=b50
+local 00315C64 isReceived=94,0.1.r0 quat=2f,0.2.r5 trans=2f,0.4.r0
+local 0031600C kickKoura=1e,0.1.r0 kickKoura2=29,0.5.r0 axisY=29,0.21.s1 axisZ=29,0.22.s0 lookAxis=b20 rangeY=b28 rangeX=b30 stateBlowDown=29,0.50.r0
+local 00316228 trampleVelocity=19,0.5.r5 trampleJump=b18 tailVelocity=b,0.5.r5 tailJump=b1018 quat=3f,0.2.r5 trans=3f,0.4.r0
+local 00316394 zero=b18 lookAtPos=b1018
+local 003165CC frontX=0,0.25.r2 frontY=0,0.25.r3 frontZ=0,0.25.r12
+local 00316444 velocity=27,0.3.r5 walkWork=b24 walkVelocity=b30 velocity2=27,0.17.r5 gravityWork=b1024 gravityAccel=b1030
+local 0034C2A4 quat=a,0.9.r5
+local 0034C408 quat=a,0.9.r5
+local 0034C4E4 railDirBack=13,0.0.r0 railDir=f,0.0.r0 dirX=f,0.1.s0 dirY=f,0.1.s1 dirZ=f,0.1.s2 moveDir=b24 front=19,0.7.r0 transWork=b18 trans=b30
+local 0034DA94 isFirst=0,0.2.r0 coolTime=16,0.1.r1 endedCube=16,0.4.r0
+local 0034DBB8 isFirst=0,0.2.r0 destTrans=6,0.1.r0 destQuat=6,0.7.r0 cameraFrame=1d,0.1.r1 interpoleFrame=22,0.0.r0 isWarpEnd=25,0.1.r0
+local 0034E404 transY=0,0.3.r0
+local 0034E454 fallKind=7,0.6.r0
+local 00372498 scene=9,0.0.r0
+local 0037238C functor=b18 scene=7,0.7.r0 functorMember=12,0.3.r2 functorAdjust=12,0.4.r1
+local 00375A9C isEnd=a,0.1.r0
+local 003721D4 scene=6,0.5.r0 curScene=f,0.0.r0
+local 00316698 functor=b18
+local 00316B0C trans=6,0.3.r0 curTrans=16,0.1.r0 transX=16,0.5.s1 grabRate=16,0.6.s0 transZ=16,0.7.s2 coinNum=16,0.9.r2 coinTrans=b18
+local 00317364 puppetFront=2d,0.1.r0 backX=2d,0.6.s1 backY=2d,0.7.s2 puppetBack=b38 puppetTrans=2d,0.18.r0 trans=47,0.1.r0 transX=47,0.2.r1 transY=47,0.2.r2 landTrans=b44 sideDir=b20 jumpTrans=b50 jumpHeight=60,0.12.s0
+local 00317838 sideDir=b40 frontDir=b28 frontWork=b1c frontHalf=b58 dirWork=b101c turnDir=b1040 dirZ=0,0.31.s2 dirY=0,0.32.s1 puppetDir=b34 goalType=2d,0.0.r0
+local 0031874C zeroX=0,0.28.r2 zeroY=0,0.28.r3
+local 00318DD4 linkNum=0,0.19.r8 lastCube=0,0.21.r6 cube=39,0.1.r0 quatY=3e,0.27.s1 quatZ=3e,0.27.s2 quatW=3e,0.27.s3 zeroY=3e,0.33.s1 zeroZ=3e,0.33.s2
+local 00319238 destFront=b28 upWork=b1c upVelocity=b54 frontWork=b101c frontVelocity=b68 velocityWork=b201c velocity=b40 seNamePtr=42,0.2.r1 seName=b48 audioUser=42,0.4.r0
+local 003193F4 zeroY=0,0.19.s1 zeroZ=0,0.19.s2 quatY=0,0.24.s1 quatZ=0,0.24.s2 quatW=0,0.24.s3 zeroY2=0,0.29.s1 zeroZ2=0,0.29.s2
+local 00319034 player=b,0.0.r0 puppetTrans=b,0.9.r0 moveRate=47,0.3.s16 rotateRate=47,0.7.s17 bindTrans=b30 bindQuat=b40
+local 00319B5C isReceived=0,0.4.r0 transWork=b24 puppetTrans=b30
+local 00319BF0 pointNum2=0,0.14.r4 transes=0,0.18.r0 quats=1b,0.3.r0 trans=27,0.3.r0 quat=27,0.12.r0
+local 0031A03C upper=0,0.10.r0 lower=11,0.10.r0
+local 0031B3A4 objectName=b1c effectName=0,0.6.r6 archivePath=ba8
+local 0031B5A0 functor=b28 functorAdjust=1e,0.3.r0
+local 0031B870 transWork=b20 itemBaseTrans=b70 dirWork=b1020 dirOffset=b7c itemPosWork=b2020 itemQuat=b60
+local 0031BC1C actionName=b60 isPlayerInside=17,0.0.r0 isPlayerStill=1a,0.4.r0
+local 0031D244 wallNormalPtr=10,0.1.r0 normalX=10,0.2.r1 normalY=10,0.2.r2 wallNormal=b38 velocity=10,0.8.r0 pushWork=b14 push=b2c reboundWork=b1014 rebound=b20
+local 0031EB24 isOpen=a,0.2.r0 isReceived=64,0.1.r0 puppetVelocity=49,0.1.r0 velocityX=49,0.2.s0 velocityY=49,0.4.s1 velocityZ=49,0.4.s2
+local 0031ED2C demoStarter=16,1.0.r5
+local 0031EE18 puppetFrontPtr=9,0.1.r0 frontX=9,0.3.r2 frontZ=9,0.4.r0 puppetFront=b40 doorFront=b24 doorTrans=9,0.13.r5 farWork=b18 farOffset=b58 targetWork=b1018 target=b4c toTargetWork=b2018 toTarget=b34 toTargetDir=b1024 puppetTrans=9,0.56.r5 moveWork=b3018 move=b1058 nextTransWork=b4018 nextTrans=b1034
+local 0031F00C quatX=0,0.21.r2 quatY=0,0.21.r3 quatZ=0,0.21.r12
+local 0031F168 front=0,0.18.r7 curFront=1d,0.2.r7
+local 0031F328 radius=16,0.2.s16 wallSensor=2b,0.3.r5 trans=3f,0.4.r5 aspect=6d,0.1.s16 fovy=6d,0.3.s17 viewMtx=6d,0.4.r0
+local 0031F6C0 isReceived=d,0.0.r0
+local 0031F808 gravity=0,0.8.r0 upZ=0,0.13.s2 upY=0,0.14.s1 upDir=b20
+local 0031FB0C objectName=b28
+local 0031FC38 minHeight=e,1.0.s0 maxHeight=12,0.17.s2 trans=b20 poleY=2c,0.0.G0 poleZ=12,0.3.r2 poleBottomY=12,0.14.s1 moveFrame=12,0.24.r0 moveHeight=12,0.27.s0 animName=3b,1.0.r1
+local 0031FE5C zeroX=0,0.23.r2 zeroY=0,0.23.r3
+local 00320088 layoutPos=b18
+local 003200EC curPlayerLeftNum=6,0.15.r6
+local 00320B60 soundJumpIter=b1020 soundLandIter=b1018 soundJump=14,0.1.r0 soundLand=24,0.1.r0 paneX=4f,0.5.s0 paneY=4f,0.5.s1 paneZ=4f,0.5.s2
+local 00320D98 height=0,0.4.s2 maxHeight=0,0.6.s3 velocity=0,0.9.s0 landSpeed=18,0.0.s0 landVelocity=18,0.3.G2 audioUser=1d,0.0.r0 soundLand=1f,0.0.r1 paneY=2a,0.1.r1 paneZ=2a,0.1.r2 paneTrans=b20
+local 00321188 prevRotate=0,0.4.s2 maxRotate=0,0.6.s3 velocity=0,0.8.s0 rotate=0,0.6.s4 audioUser=25,0.0.r0 soundSwing=25,0.1.r1 paneY=2a,0.1.r1 paneZ=2a,0.1.r2 paneRotate=b20
+local 00321310 buttonIndex=25,0.0.r0 isEnableCourseSelect=2e,0.0.r0 isEnableTitle=43,0.0.r0
+local 00321688 buttonIndex=d,0.0.r0 isEnableCourseSelect=16,0.0.r0 isEnableTitle=2b,0.0.r0 buttonIndex2=4c,0.0.r0 isEnableCourseSelect2=55,0.0.r0 isEnableTitle2=6a,0.0.r0
+local 0034E9D0 playerTrans=0,0.2.r5 toPlayerWork=b28 toPlayer=b1c
+local 0034EA4C frontDir=b18 velocityWork=b30 velocity=b3c
+local 00321CA4 blowDir=b18
+local 00321EC4 isReceived=d,0.0.r0
+local 00322640 upDir=b48 lineWork=b24 lineOffset=b30 trans=40,0.8.r5 startOffsetWork=b1024 startOffset=b54 startWork=b2024 startTrans=b3c towerLineWork=b3024 towerLineOffset=b1030 curTrans=1d,0.9.r5 towerStartOffsetWork=b4024 towerStartOffset=b1054 towerStartWork=b5024 towerStartTrans=b103c
+local 00322970 trans=1f,0.21.r0 transX=1f,0.22.r1 transY=1f,0.22.r2 bodyZ=90,0.3.r1 headTrans=b6c initTrans=1f,0.29.r0 body=52,0.1.r0 newBody=52,0.2.r2 bodyTrans=b105c stateBlowDown=bc,0.1.r0 offFunctor=b50 onFunctor=b30 onFunctorMember=c7,0.13.r0 onFunctorAdjust=c7,0.13.r1
+local 00322D78 gravity=0,0.1.r0 upZ=0,0.5.s2 upY=0,0.6.s1 upDir=b18
+local 00322DC8 poseWork=b38 searchIndex=40,0.1.r5 upperNum=67,0.13.r7 lowestIndex=40,0.4.r8 trans=52,0.1.r0 transX=52,0.2.r1 transY=52,0.2.r2 lowestTrans=52,0.9.r0 lowestY=52,0.10.s16 bodyIndex=75,0.1.r5 transZ=67,0.3.r1 quat=88,0.4.r0 quatX=88,0.5.r1 quatY=88,0.5.r2 quatZ=88,0.5.r3
+local 00322038 aliveNum=0,0.1.r6 trans=0,0.2.r0 transX=0,0.3.r1 transY=0,0.3.r2 baseY=0,0.8.k-44 railPos=e,0.1.r0 transZ=1d,0.3.r1 bodyTrans=b24 headTrans=b30
+local 0032213C trans=0,0.1.r0 transX=0,0.2.r1 transY=0,0.2.r2 transZ=e,0.5.r1 bodyTrans=b24 headTrans=b30
+local 003227F8 riseVelocity=b24 bodyVelocity=b40 trans=1e,0.1.r0 transX=1e,0.2.r1 transY=1e,0.2.r2 headTrans=b34 bodyNum=1e,0.9.r0 baseY=33,0.4.s0 transZ=33,0.6.r0 bodyTrans=b1028
+local 0032224C upperIndex=13,0.3.r5 poseWork=b48 trans=4b,0.4.r0 headY=4b,0.5.s21 quat=57,0.4.r0 quatX=57,0.5.r1 quatY=57,0.5.r2 quatZ=57,0.5.r3 curTrans=67,0.1.r0 baseX=67,0.2.s19 baseY=67,0.3.s16 baseZ=67,0.4.s20 railPos=71,0.1.r0 aliveNum=74,0.1.r6 bodyIndex=74,0.4.r5 bodyTrans=80,0.2.r0 bodyVelocity=8d,0.2.r0 headTransZ=a5,0.1.r0 headZ=a5,0.2.s23 headTransX=a5,0.4.r0 headTrans=a5,0.11.r0 headVelocity=ba,0.1.r0 lastTrans=e4,0.2.r0
+local 00323050 bodyTrans=26,0.3.r0 headTrans=1a,0.2.r0 step=36,0.1.r0 edgeDistance=46,0.1.s0
+local 0032380C upDir=b20 frontDir=b14 quat=b30
+local 00323A54 velocity=1a,0.1.r0 boundRate=1a,0.5.s1 volume=1a,0.6.s0 curVelocity=32,0.1.r0 velocityX=32,0.2.r1 velocityY=32,0.2.r2 boundDir=b1028
+local 00323E0C angleSpeed=0,0.7.s5 volume=13,0.1.s0 pitch=1c,0.1.s1
+local 00325794 velocity=7,0.5.r4 frontWork=b20 frontVelocity=b38 upVelocity=b2c jumpVelocity=b1020 velocityXZ=23,0.1.r0 velocityY=23,0.8.r0 velocityZ=23,0.15.r0
+local 003265AC moveTime=0,0.5.r0 moveSpeed=a,0.1.s0 speed=12,0.2.s3 nextTrans=12,0.0.r0 offsetX=12,0.3.s0 offsetY=12,0.4.s1 offsetZ=12,0.5.s2
+local 00326740 isTiming=b,0.0.r0
+local 00326A24 isWait=0,0.2.r0
+local 00326ED4 flagName=b40 flagNameStr=0,0.13.r1
+local 00326F2C castleIndex=0,0.6.r0 course=d,1.1.r0
+local 00327104 flagName=b40 isGet=14,0.1.r0 flagNameStr=5,0.10.r0
+local 00327184 courseId=b18 clearedNum=0,0.4.r6 courseIndex=0,0.6.r4 isStageCourse=d,0.5.r0 course=18,1.1.r0
+local 00327234 flagName=b60 courseId=b30 isGet=2e,0.1.r0 courseNum=0,0.4.r9 firstIndex=0,0.10.r10 isStageCourse=f,0.5.r0 courseIndex=1c,1.0.r6 flagNameStr=1f,0.10.r0
+local 00327328 isGet=c,0.1.r0 longBoxFlag=10,0.3.r1 isGetFirst=1d,0.1.r0
+local 00327618 isEnable=12,1.0.r0
+local 00327BA4 isTiming=12,1.0.r0
+local 00327D80 stream=b30
+local 003286D0 targetX=0,0.3.r1 targetY=0,0.3.r2 toTarget=b20 toTargetX=0,0.21.s0 toTargetY=0,0.22.s2 toTargetZ=0,0.24.s0
+local 003287F8 animBinding=0,0.2.r1 animObject=0,0.7.r2
+local 00329370 isCatchable=f,1.0.r0
+local 003293C0 isThrown=10,0.2.r0
+local 00329490 flowNum=18,0.2.F0 index=18,0.2.F1 flow=5,1.1.r5 isFlowDead=8,0.3.r0
+local 00329508 courseNum=0,0.4.r3 courseNumber=16,0.0.r4 course=f,0.0.r12
+local 003709CC isFirst=0,0.2.r0 windowSave=7,0.0.r0 audioUser=11,1.0.r0 isSaveEnd=16,0.1.r0 upperDarkWipe=1b,0.0.r0 lowerDarkWipe=1f,0.0.r0
+local 003300AC offset=b20 offsetX=0,0.5.s2 offsetY=0,0.5.s3 offsetZ=0,0.11.s0

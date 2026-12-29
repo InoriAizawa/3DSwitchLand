@@ -1,0 +1,1102 @@
+class S_00100318 Application
+class 003D581C ApplicationDisposer
+class 003D4330 RootTask
+class S_00101BCC al::FileLoader
+class S_001039E8 al::FileLoaderThread
+class S_001020C0 al::ResourceSystem
+class S_00290B10 al::ResourceCategory
+class S_001027D0 al::SaveDataDirector
+class S_002914C0 nn::os::LightEvent
+class S_00102960 al::CommandListPatcher
+class S_0024BE18__4 al::ResourceCategoryBuffer
+class S_00290690 al::ResourceCategoryIter
+class 003DAAF8 sead::Viewport
+class 003D8F50 nw::snd::internal::driver::BasicSoundPlayer
+class 003D8EF0 nw::snd::internal::driver::WaveSoundPlayer
+class 003D8FB0 nw::snd::internal::driver::StreamSoundPlayer
+class 003D8FFC nw::snd::internal::driver::SequenceSoundPlayer
+class S_00228FE0 nw::snd::internal::driver::PlayerCallback
+class S_0021EA04 sead::TaskMgr
+class S_00292DC8 sead::TaskCreateArg
+class S_0010480C sead::TaskHeapPolicy
+class S_0036DDB4 sead::TaskClassID
+class S_0036DDB4_ sead::TaskConstructArg
+class S_0021EBD4 sead::HeapArray
+class S_002F1854 sead::TaskMgrInitializeArg
+class S_001CEFB4 sead::CreateSystemTaskArg
+class S_001008D8 sead::FrameworkInitializeArg
+class S_003E23EC sead::GfxMemoryMgrCtr
+class S_0010488C sead::ResourceMgr
+class S_0024D124 al::CommandListCache
+class S_0023D69C nn::os::AddressSpaceManager
+class S_00220A64 nn::gr::BindSymbol
+class S_001EEBA0__ nn::gr::Shader
+class S_00220BC8 nn::gr::ShaderBinary
+class S_001EF92C nn::gr::Vertex
+class S_0028D184 nn::gr::VertexStream
+class S_0028E690 sead::PrimitiveMesh
+class S_00220FA0_ nn::gr::IndexStream
+class S_0028E750 nn::gr::Combiner
+class S_0021662C nn::gr::Texture
+class S_0027C1CC sead::Vector4f
+class S_002E226C sead::PrimitiveVertex
+class S_004304C4 CLocale
+class S_00293410 nn::srv::NotificationHandler
+class S_0041D0D0 nngx::DisplayBuffer
+class S_0021EA04_88 sead::TaskCreateContextMgr
+class S_00295F7C_0 nn::gxlow::FrameBufferInfoSet
+same S_00106198 Application
+same S_00101B64 al::FileLoader
+same S_001D18C8 al::SaveDataDirector
+same S_001D1790 al::SaveDataDirector
+same S_001D1838 al::SaveDataDirector
+same S_00101C8C al::MemorySystem
+same S_001C0ED4 al::MemorySystem
+same S_001C0E20 al::MemorySystem
+same S_0024F208 al::MemorySystem
+same S_0024F28C al::MemorySystem
+same S_0024F1D4 al::MemorySystem
+same S_0028BB14 nn::os::LightEvent
+same S_001DC530 al::CommandListPatcher
+same S_001DC6AC al::CommandListPatcher
+same S_001DC56C al::CommandListPatcher
+same S_0033518C al::CommandListPatcher
+same S_002930A0 sead::Viewport
+same S_00103850 nn::os::FunctionArgument
+same S_00291E90 nn::os::ThreadArgumentInfo
+same S_001F79E0 nw::snd::internal::driver::SoundThread
+same S_002F1A70 sead::TaskMgr
+same S_0021EBD4_ sead::TaskCreateArg
+same S_002235E0 sead::TaskCreateArg
+same S_0024A5E0 sead::TaskCreateArg
+same S_00100AA4_ sead::TaskClassID
+same S_00101AEC sead::TaskConstructArg
+same S_00101AEC_0 sead::HeapArray
+same S_0021E964 sead::TaskBase
+same S_0021EBD4__4C sead::TaskBase
+same S_00100AA4 sead::GameFrameworkCtrStereo
+same S_00102270 sead::GameFrameworkCtrStereo
+same S_001CF1B0 sead::GameFrameworkCtrStereo
+same S_00221AD4 sead::MethodTreeMgrCtrStereo
+same S_00104E80 sead::GraphicsCtr
+same S_002126B0_ sead::FrameBufferCtr
+same S_002930A0_ sead::FrameBufferCtr
+same S_001019B8 sead::PrimitiveRenderer
+same S_00106030 sead::ThreadMgr
+same S_00220A64_ nn::gr::Shader
+same S_002166C8 nn::gr::Shader
+same S_00220DB8_ nn::gr::Vertex
+same S_001EF824 nn::gr::Vertex
+same S_00220EFC sead::PrimitiveMesh
+same S_002206D8 sead::PrimitiveMesh
+same S_00220FA0 sead::PrimitiveMesh
+same S_002204F4 nn::gr::Combiner
+same S_001EFA1C nn::gr::Combiner
+same S_001EFA6C nn::gr::Combiner
+same S_0022107C sead::TextureCtr
+same S_0027C1CC_ sead::Matrix44f
+same S_00222488 sead::Matrix44f
+same S_00221044_ sead::Color4f
+same S_00220D2C sead::Vector2f
+same S_002126B0 sead::Vector2f
+same S_0028F134 sead::Vector2f
+same S_0028F134_ nn::gr::RenderBuffer
+same S_0033778C nn::gr::RenderBuffer
+same S_002DAD28 sead::ControllerMgr
+same S_002F2D10 C_003DAB08
+same S_00101B64_ sead::FileDevice
+same S_0024BE18_ al::ResourceCategoryIter
+same S_002DA254 sead::ResourceMgr
+same S_002DA2E4 sead::ResourceMgr
+same S_00222D18 sead::ResourceMgr
+same S_00222CDC sead::ResourceMgr
+enum Library/Sead/TaskState u8 { cTaskState_Created = 0, cTaskState_Prepare = 1, cTaskState_PrepareDone = 2, cTaskState_Sleep = 3, cTaskState_Running = 4, cTaskState_Dying = 5, cTaskState_Destroyable = 6, cTaskState_Dead = 7 }
+enum Library/Sead/MethodType s32 { cMethodType_SysCalc = 0, cMethodType_AppCalc = 1, cMethodType_SysDraw = 2, cMethodType_AppDraw = 3, cMethodType_AppDrawFinal = 4, cMethodType_TopSysDraw = 5, cMethodType_TopAppDraw = 6, cMethodType_TopAppDrawFinal = 7, cMethodType_BottomSysDraw = 8, cMethodType_BottomAppDraw = 9, cMethodType_BottomAppDrawFinal = 10, cMethodType_TopLeftSysDraw = 11, cMethodType_TopLeftAppDraw = 12, cMethodType_TopLeftAppDrawFinal = 13, cMethodType_TopRightSysDraw = 14, cMethodType_TopRightAppDraw = 15, cMethodType_TopRightAppDrawFinal = 16 }
+enum Library/Sead/PrimitiveDrawMode u8 { cPrimitiveDrawMode_Color = 0, cPrimitiveDrawMode_Texture = 1, cPrimitiveDrawMode_Line = 2, cPrimitiveDrawMode_None = 3 }
+struct al::CommandListPatch C
+struct nn::os::FunctionArgument 4
+struct nn::os::ThreadArgumentInfo 10
+struct sead::GameFrameworkCtrCreateArg 50
+struct nn::gr::TextureUnit 1C
+struct nn::gr::CombinerUnit 18
+struct nn::gr::VertexConstant 14
+struct nn::gr::TextureSubUnit 24
+size al::ResourceCategoryBuffer 10
+size nn::gr::Vertex 790
+size sead::PrimitiveMesh 7AC
+size nn::gr::Combiner 94
+size nn::gr::Texture A8
+size nn::gr::IndexStream C
+size nn::gr::VertexStream 70
+size nn::gr::Shader 128E8
+size nn::gr::BindSymbol 8
+size nn::gr::RenderBuffer 48
+size sead::Vector4f 10
+size sead::PrimitiveVertex 24
+file F_00100000 System/Application
+file F_00101BCC Library/System/SystemKit
+file C_003D4330 System/RootTask
+file F_00103908 Library/Resource/FileLoader
+file C_003D8F50 Library/Nw/BasicSoundPlayer
+file F_001027D0 Library/Nn/Startup
+file F_00103850 Library/Nn/Os/ThreadArgument
+file F_00103738 Library/Sead/Framework
+file sead::GameFrameworkCtrStereo Library/Sead/GameFrameworkCtr
+file sead::PrimitiveRendererCtr Library/Sead/PrimitiveRendererCtr
+note Application The whole program: makes the kit of systems and the framework, then runs the root task.
+note RootTask The one task that the game has: it owns the sound and the GameSystem and passes calculating and drawing on to them.
+note al::ResourceSystem Archives by categories; what belongs to one is loaded and freed together.
+note al::ResourceCategory The archives of one category, by name, and the heap they lie in.
+note al::CommandListPatcher Fills in how long the parts of a command list are once that is known, and flushes the memory of commands.
+note al::FileLoader Loads archives and sound items on a thread of its own.
+note al::SaveDataDirector Reads, writes and formats the save data on a thread of its own, one at a time.
+note nn::os::LightEvent 0 and 1 mean signaled, -1 and -2 not; the first of both resets by itself for one waiting thread, the second stays.
+note nn::os::ThreadArgumentInfo How a thread's argument gets onto its stack, to its function and away again.
+note nw::snd::internal::driver::BasicSoundPlayer What the players of waves, sequences and streams share: whether one runs and how it is to sound.
+note sead::TaskMgr Makes the tasks, keeps them in a list for each state and takes them away again.
+note sead::TaskCreateArg What a task is to be made of: its class, its heaps, its parent and a parameter for it.
+note sead::GameFrameworkCtrStereo Runs the game's frames: calculates, draws both screens (the upper one for each eye) and swaps at the V-blank.
+note al::CommandListCache A command list of its own that is recorded once and then added to the frame's list again and again.
+note 00102C50 The applet thread: takes HOME, sleep, shutdown and power button notifications and tells the main thread about them.
+note nn::gr::BindSymbol Where the shader keeps an input or a uniform that was looked up by its name.
+note sead::PrimitiveRendererCtr Draws simple shapes with a shader of its own: quads, lines, cubes, spheres, disks and cylinders.
+note 00100078 Goes on with the comparisons of _printf_percent for the rest of the conversions.
+note 001CEFAC Empty in this game, like the other three that createSystemTasks calls: only the controllers get a task of their own.
+field Application 10 nn::os::LightEvent* mAwakeEvent
+field Application 14 sead::GameFrameworkCtrStereo* mFramework
+field Application 18 al::SystemKit* mSystemKit
+field al::SystemKit 0 al::MemorySystem* mMemorySystem
+field al::SystemKit 4 al::FileLoader* mFileLoader
+field al::SystemKit 8 al::ResourceSystem* mResourceSystem
+field al::SystemKit C al::SaveDataDirector* mSaveDataDirector
+field al::SystemKit 28 al::CommandListPatcher* mCommandListPatcher
+field al::MemorySystem 0 sead::Heap* mStationedHeap
+field al::MemorySystem 4 sead::Heap* mStationed2ndHeap
+field al::MemorySystem 8 sead::Heap* mSequenceHeap
+field al::MemorySystem C sead::Heap* mSceneResourceHeap
+field al::MemorySystem 10 sead::Heap* mSceneHeap
+field al::MemorySystem 14 sead::Heap* mPlayerHeap
+field al::MemorySystem 18 sead::Heap* mCourseSelectResourceHeap
+field al::MemorySystem 1C sead::Heap* mCourseSelectHeap
+field al::MemorySystem 24 C_003D6FCC* mGfxMemoryMgr
+field al::FileLoader 0 al::FileLoaderThread* mThread
+field al::FileLoader 10 sead::FileDevice* mFileDevice
+field al::FileLoader 14 sead::CriticalSection mCriticalSection
+field al::ResourceCategory 0 sead::FixedSafeString<128> mName
+field al::ResourceCategory 8C sead::Heap* mHeap
+field al::ResourceCategoryBuffer 0 al::ResourceCategory** mBuffer
+field al::ResourceCategoryBuffer 4 s32 mCapacity
+field al::ResourceCategoryBuffer 8 s32 mHead
+field al::ResourceCategoryBuffer C s32 mSize
+field al::ResourceCategoryIter 0 s32 mIndex
+field al::ResourceCategoryIter 4 al::ResourceCategoryBuffer* mBuffer
+field al::ResourceSystem 0 al::ResourceCategoryBuffer mCategories
+field al::ResourceSystem 10 al::ResourceCategory* mCategoryStorage[16]
+field al::ResourceSystem 50 al::ByamlIter* mCategoryTable
+field al::ResourceSystem 54 const char* mCurrentCategoryName
+field al::SaveDataDirector 0 al::SaveDataSequenceBase* mSequence
+field al::SaveDataDirector 4 al::SaveDataSequenceFormat* mFormatSequence
+field al::SaveDataDirector 8 al::SaveDataSequenceRead* mReadSequence
+field al::SaveDataDirector C al::SaveDataSequenceWrite* mWriteSequence
+field al::SaveDataDirector 14 u32 mWorkBufferSize
+field al::SaveDataDirector 18 u8* mWorkBuffer
+field al::SaveDataDirector 1C sead::FixedSafeString<64> mFileName
+field al::SaveDataDirector 68 C_003D6BE0* mThread
+field al::SaveDataDirector 6C s32 mResult
+field al::CommandListPatch 0 u32* mAddress
+field al::CommandListPatch 4 s32 mCommandList
+field al::CommandListPatch 8 s32 mRequestIndex
+field al::CommandListPatcher 0 al::CommandListPatch* mPatches
+field al::CommandListPatcher 4 s32 mMaxPatchNum
+field al::CommandListPatcher 8 s32 mPatchNum
+field al::CommandListPatcher C u8* mFlushStart
+field al::CommandListPatcher 10 u8* mFlushEnd
+field nn::os::ThreadArgumentInfo 0 u32 mSize
+field nn::os::ThreadArgumentInfo 4 void* mCopy
+field nn::os::ThreadArgumentInfo 8 void* mDestroy
+field nn::os::ThreadArgumentInfo C void* mInvoke
+field nw::snd::internal::driver::BasicSoundPlayer 4 nn::os::LightEvent mFinalizedEvent
+field nw::snd::internal::driver::BasicSoundPlayer 8 bool mIsActive
+field nw::snd::internal::driver::BasicSoundPlayer 9 bool mIsStarted
+field nw::snd::internal::driver::BasicSoundPlayer A bool mIsPaused
+field nw::snd::internal::driver::BasicSoundPlayer B bool mIsFinished
+field nw::snd::internal::driver::BasicSoundPlayer 10 f32 mVolume
+field nw::snd::internal::driver::BasicSoundPlayer 14 f32 mPitch
+field nw::snd::internal::driver::BasicSoundPlayer 18 f32 mPan
+field nw::snd::internal::driver::BasicSoundPlayer 1C f32 mSurroundPan
+field nw::snd::internal::driver::BasicSoundPlayer 20 f32 mLpfFreq
+field nw::snd::internal::driver::BasicSoundPlayer 24 f32 mBiquadFilterValue
+field nw::snd::internal::driver::BasicSoundPlayer 28 u8 mBiquadFilterType
+field nw::snd::internal::driver::BasicSoundPlayer 2C f32 mMainSend
+field nw::snd::internal::driver::BasicSoundPlayer 30 u8 mPanMode
+field nw::snd::internal::driver::BasicSoundPlayer 31 u8 mPanCurve
+field nw::snd::internal::driver::BasicSoundPlayer 34 f32 mFxSend[2]
+field sead::TaskHeapPolicy 0 sead::Heap* mParent
+field sead::TaskHeapPolicy 4 u32 mSize
+field sead::TaskHeapPolicy 8 u32 mAdjustMargin
+field sead::TaskHeapPolicy C bool mIsAdjusted
+field sead::TaskHeapPolicy D bool mIsBackward
+field sead::TaskHeapPolicy E bool mIsNotCreated
+field sead::TaskClassID 0 u8 mType
+field sead::TaskClassID 4 void* mFactory
+field sead::TaskCreateArg 0 sead::TaskClassID mClassID
+field sead::TaskCreateArg 8 sead::TaskHeapPolicy mHeapPolicies[4]
+field sead::TaskCreateArg 48 s32 mPrimaryHeapIndex
+field sead::TaskCreateArg 4C sead::TaskBase* mParent
+field sead::TaskCreateArg 50 void* mParameter
+field sead::TaskCreateArg 5C sead::TaskBase** mCreatedTask
+field sead::TaskCreateArg 68 u8 mTag
+field sead::TaskCreateArg 6C void* mCreatedCallback
+field sead::HeapArray 0 sead::Heap* mHeaps[4]
+field sead::HeapArray 10 bool mIsAdjusted[4]
+field sead::HeapArray 14 s32 mPrimaryHeapIndex
+field sead::TaskConstructArg 0 sead::HeapArray* mHeapArray
+field sead::TaskConstructArg 4 sead::TaskMgr* mTaskMgr
+field sead::TaskConstructArg 8 void* mParameter
+field sead::TaskMgrInitializeArg 0 s32 mCreateQueueSize
+field sead::TaskMgrInitializeArg 4 u32 mPrepareStackSize
+field sead::TaskMgrInitializeArg 8 const sead::TaskCreateArg* mRootTaskCreateArg
+field sead::TaskMgrInitializeArg C sead::Heap* mHeap
+field sead::TaskMgrInitializeArg 10 sead::Framework* mParentFramework
+field sead::TaskMgr 0 sead::CriticalSection mCriticalSection
+field sead::TaskMgr 1C sead::Framework* mParentFramework
+field sead::TaskMgr 28 sead::ListImpl mPrepareList
+field sead::TaskMgr 40 sead::ListImpl mActiveList
+field sead::TaskMgr 64 sead::ListImpl mDestroyableList
+field sead::TaskMgr 70 sead::HeapArray mHeapArray
+field sead::TaskMgr 90 sead::TaskBase* mRootTask
+field sead::TaskMgr 94 sead::TaskCreateArg mRootTaskCreateArg
+field sead::TaskMgr 104 sead::TaskMgrInitializeArg mInitializeArg
+field sead::TaskMgr 118 sead::MethodTreeNode mMethodTreeNode
+field sead::TaskBase 44 sead::HeapArray mHeapArray
+field sead::TaskBase 5C sead::TaskMgr* mTaskMgr
+field sead::TaskBase 60 TaskState mState
+field sead::TaskBase 61 u8 mTag
+field sead::TaskBase 64 sead::TaskClassID mClassID
+field sead::Framework 1C sead::TaskMgr* mTaskMgr
+field sead::Framework 20 sead::MethodTreeMgrCtrStereo* mMethodTreeMgr
+field sead::Framework 24 sead::Heap* mMethodTreeMgrHeap
+field sead::FrameworkInitializeArg 0 u32 mHeapSize
+field sead::FrameworkInitializeArg 4 sead::Arena* mArena
+field sead::GameFrameworkCtrCreateArg 0 s32 mUpperWidth
+field sead::GameFrameworkCtrCreateArg 4 s32 mUpperHeight
+field sead::GameFrameworkCtrCreateArg 8 s32 mLowerWidth
+field sead::GameFrameworkCtrCreateArg C s32 mLowerHeight
+field sead::GameFrameworkCtrCreateArg 10 s32 mUpperX
+field sead::GameFrameworkCtrCreateArg 14 s32 mUpperY
+field sead::GameFrameworkCtrCreateArg 18 s32 mLowerX
+field sead::GameFrameworkCtrCreateArg 1C s32 mLowerY
+field sead::GameFrameworkCtrCreateArg 20 s32 mVSyncInterval
+field sead::GameFrameworkCtrCreateArg 24 sead::Color4f mClearColor
+field sead::GameFrameworkCtrCreateArg 34 s32 mCommandBufferSize
+field sead::GameFrameworkCtrCreateArg 38 s32 mCommandRequestNum
+field sead::GameFrameworkCtrCreateArg 3C sead::GfxMemoryMgrCtr* mGfxMemoryMgr
+field sead::GameFrameworkCtrCreateArg 40 u32 mGfxHeapSize
+field sead::GameFrameworkCtrCreateArg 44 s32 mDisplayBufferFormat
+field sead::GameFrameworkCtrStereo 28 u32 mLowerDisplayBufferAddresses[3]
+field sead::GameFrameworkCtrStereo 34 u8 mDisplayState
+field sead::GameFrameworkCtrStereo 3C sead::GameFrameworkCtrCreateArg mCreateArg
+field sead::GameFrameworkCtrStereo 8C s32 mLastVSyncCount
+field sead::GameFrameworkCtrStereo 90 nn::gr::RenderBuffer mRenderBuffer
+field sead::GameFrameworkCtrStereo D8 sead::FrameBufferCtr* mUpperFrameBuffer
+field sead::GameFrameworkCtrStereo DC sead::FrameBufferCtr* mLowerFrameBuffer
+field sead::GameFrameworkCtrStereo E0 s32 mDisplayBufferIndex
+field sead::GameFrameworkCtrStereo E4 s32 mCommandLists[2]
+field sead::GameFrameworkCtrStereo EC s32 mUpperLeftDisplayBuffers[3]
+field sead::GameFrameworkCtrStereo F8 s32 mUpperRightDisplayBuffers[3]
+field sead::GameFrameworkCtrStereo 104 s32 mLowerDisplayBuffers[3]
+field sead::GameFrameworkCtrStereo 110 s32 mCommandListIndex
+field sead::GameFrameworkCtrStereo 114 s32 mStartupFrameCount
+field sead::MethodTreeMgrCtr 20 sead::MethodTreeNode mRootCalcNode
+field sead::MethodTreeMgrCtr 70 sead::MethodTreeNode mSysCalcNode
+field sead::MethodTreeMgrCtr C0 sead::MethodTreeNode mAppCalcNode
+field sead::MethodTreeMgrCtr 110 sead::MethodTreeNode mTopRootDrawNode
+field sead::MethodTreeMgrCtr 160 sead::MethodTreeNode mTopSysDrawNode
+field sead::MethodTreeMgrCtr 1B0 sead::MethodTreeNode mTopAppDrawNode
+field sead::MethodTreeMgrCtr 200 sead::MethodTreeNode mTopAppDrawFinalNode
+field sead::MethodTreeMgrCtr 250 sead::MethodTreeNode mBottomRootDrawNode
+field sead::MethodTreeMgrCtr 2A0 sead::MethodTreeNode mBottomSysDrawNode
+field sead::MethodTreeMgrCtr 2F0 sead::MethodTreeNode mBottomAppDrawNode
+field sead::MethodTreeMgrCtr 340 sead::MethodTreeNode mBottomAppDrawFinalNode
+field sead::MethodTreeMgrCtrStereo 394 sead::MethodTreeNode mRightRootDrawNode
+field sead::MethodTreeMgrCtrStereo 3E4 sead::MethodTreeNode mRightSysDrawNode
+field sead::MethodTreeMgrCtrStereo 434 sead::MethodTreeNode mRightAppDrawNode
+field sead::MethodTreeMgrCtrStereo 484 sead::MethodTreeNode mRightAppDrawFinalNode
+field sead::GraphicsCtr 10 s32 mOwnerThread
+field sead::GraphicsCtr 14 s32 mLockCount
+field sead::GraphicsCtr 18 sead::CriticalSection mCriticalSection
+field RootTask 1AC SoundSystem* mSoundSystem
+field RootTask 1B0 GameSystem* mGameSystem
+field RootTask 1B8 sead::SafeString mSoundArchivePath
+field Application 1C sead::Viewport mUpperViewport
+field Application 34 sead::Viewport mLowerViewport
+field Application 4C al::Scene* mCurrentScene
+field Application 50 al::SceneObjHolder* mSceneObjHolder
+field Application 54 al::LiveActorKit* mLiveActorKit
+field Application 58 S_002715E0* mEffectDataTable
+field Application 5C al::LiveActor* mPlayer
+field al::CommandListCache 0 s32 mCommandList
+field al::CommandListCache 4 s32 mPrevCommandList
+field al::CommandListCache 8 s32 mBufferOffset
+field al::CommandListCache C u32 mBufferSize
+field al::CommandListCache 10 s32 mRequestIndex
+field al::CommandListCache 14 s32 mRequestNum
+field al::SystemKit 20 al::CommandListCache* mCommandListCaches[2]
+field sead::ResourceMgr 40 sead::ResourceFactory* mDefaultFactory
+field sead::PrimitiveRenderer 20 sead::PrimitiveRendererCtr* mRendererImpl
+field sead::PrimitiveRenderer 24 sead::Matrix34f mModelMatrix
+field nn::os::AddressSpaceManager 0 u32 mStart
+field nn::os::AddressSpaceManager 4 u32 mEnd
+field nn::os::AddressSpaceManager C nn::os::CriticalSection mLock
+field sead::MethodTreeMgrCtr 390 bool mIsSysDrawOnBottom
+field sead::MethodTreeMgrCtr 391 bool mIsAppDrawOnBottom
+field sead::MethodTreeNode 48 S_C_003D9BD8_48* mPauseFlagCallback
+field sead::MethodTreeNode 2C sead::MethodTreeNodeDelegate mDelegate
+field RootTask 1B4 S_002F2D10* mAudioMgrTask
+field nn::gr::BindSymbol 0 u8 mShaderType
+field nn::gr::BindSymbol 1 u8 mSymbolType
+field nn::gr::BindSymbol 2 u8 mStart
+field nn::gr::BindSymbol 3 u8 mEnd
+field nn::gr::BindSymbol 4 const char* mName
+field nn::gr::ShaderBinary 0 u32 mMagic
+field nn::gr::ShaderBinary 4 s32 mInfoNum
+field nn::gr::Shader 0 s32 mVertexIndex
+field nn::gr::Shader 4 s32 mGeometryIndex
+field nn::gr::Shader 8 u8 mInfoNum
+field nn::gr::Shader C u8* mInfos[32]
+field nn::gr::Shader 8C const u32* mProgram
+field nn::gr::Shader 90 u32 mProgramSize
+field nn::gr::Shader 94 u32 mSwizzles[128]
+field nn::gr::Shader 294 u32 mSwizzleNum
+field nn::gr::Shader 298 u8 mPrimitiveMode
+field nn::gr::Shader 29C u32 mVertexBoolFlags
+field nn::gr::Shader 2A0 u32 mGeometryBoolFlags
+field nn::gr::Shader 2A4 u32 mOutputMapCommand[48]
+field nn::gr::Shader 364 s32 mOutputMapCommandNum
+field nn::gr::Shader 368 u32 mConstantCommands[18752]
+field nn::gr::Shader 12868 s32 mConstantCommandNums[32]
+field nn::gr::Vertex 0 s32 mEnableCommandNum
+field nn::gr::Vertex 4 u32 mEnableCommand[84]
+field nn::gr::Vertex 154 bool mIsEnabled[12]
+field nn::gr::Vertex 160 nn::gr::VertexStream mStreams[12]
+field nn::gr::VertexStream 0 u32 mAddress
+field nn::gr::VertexStream 4 u8 mFormats[12]
+field nn::gr::VertexStream 10 s32 mSizes[12]
+field nn::gr::VertexStream 40 s32 mRegisters[12]
+field nn::gr::IndexStream 0 u32 mAddress
+field nn::gr::IndexStream 4 s32 mCount
+field nn::gr::IndexStream 8 bool mIsByte
+field sead::PrimitiveMesh 790 u16* mIndices
+field sead::PrimitiveMesh 794 nn::gr::IndexStream mIndexStream
+field sead::PrimitiveMesh 7A0 sead::Vector3f* mPositions
+field sead::PrimitiveMesh 7A4 sead::Vector2f* mTexCoords
+field sead::PrimitiveMesh 7A8 f32* mColorRates
+field sead::PrimitiveVertex 0 sead::Vector3f mPosition
+field sead::PrimitiveVertex C sead::Vector2f mTexCoord
+field sead::PrimitiveVertex 14 sead::Color4f mColorRate
+field nn::gr::Combiner 90 u8 mBufferRed
+field nn::gr::Combiner 91 u8 mBufferGreen
+field nn::gr::Combiner 92 u8 mBufferBlue
+field nn::gr::Combiner 93 u8 mBufferAlpha
+field nn::gr::TextureUnit 0 u32 mAddress
+field nn::gr::TextureUnit 4 u16 mWidth
+field nn::gr::TextureUnit 6 u16 mHeight
+field nn::gr::TextureUnit 8 u8 mFormat
+field nn::gr::Texture 0 nn::gr::TextureUnit mUnit0
+field nn::gr::Texture 3C nn::gr::TextureSubUnit mUnit1
+field nn::gr::Texture 60 nn::gr::TextureSubUnit mUnit2
+field nn::gr::Texture 84 nn::gr::TextureSubUnit mUnit3
+field sead::Vector4f 0 f32 x
+field sead::Vector4f 4 f32 y
+field sead::Vector4f 8 f32 z
+field sead::Vector4f C f32 w
+field sead::Projection 4 bool mIsDirty
+field sead::Projection 5 bool mIsDeviceDirty
+field sead::Projection 8 sead::Matrix44f mMatrix
+field sead::Projection 48 sead::Matrix44f mDeviceMatrix
+field sead::Projection 88 u8 mDevicePosture
+field sead::Camera 4 sead::Matrix34f mMatrix
+field sead::Viewport 4 f32 mMinX
+field sead::Viewport 8 f32 mMinY
+field sead::Viewport C f32 mMaxX
+field sead::Viewport 10 f32 mMaxY
+field sead::Viewport 14 u8 mDevicePosture
+field sead::FrameBufferCtr 4 sead::Vector2f mVirtualSize
+field sead::FrameBufferCtr C f32 mMinX
+field sead::FrameBufferCtr 10 f32 mMinY
+field sead::FrameBufferCtr 14 f32 mMaxX
+field sead::FrameBufferCtr 18 f32 mMaxY
+field sead::FrameBufferCtr 1C nn::gr::RenderBuffer mRenderBuffer
+field sead::PrimitiveRendererCtr 4 u32* mShaderCommand
+field sead::PrimitiveRendererCtr 8 s32 mShaderCommandNum
+field sead::PrimitiveRendererCtr C nn::gr::BindSymbol mWvpSymbol
+field sead::PrimitiveRendererCtr 14 nn::gr::BindSymbol mUserSymbol
+field sead::PrimitiveRendererCtr 1C nn::gr::BindSymbol mColor0Symbol
+field sead::PrimitiveRendererCtr 24 nn::gr::BindSymbol mColor1Symbol
+field sead::PrimitiveRendererCtr 2C nn::gr::BindSymbol mUvSrcSymbol
+field sead::PrimitiveRendererCtr 34 nn::gr::BindSymbol mUvSizeSymbol
+field sead::PrimitiveRendererCtr 3C nn::gr::BindSymbol mVertexSymbol
+field sead::PrimitiveRendererCtr 44 nn::gr::BindSymbol mTexCoordSymbol
+field sead::PrimitiveRendererCtr 4C nn::gr::BindSymbol mColorRateSymbol
+field sead::PrimitiveRendererCtr 54 u32* mLineShaderCommand
+field sead::PrimitiveRendererCtr 58 s32 mLineShaderCommandNum
+field sead::PrimitiveRendererCtr 5C nn::gr::BindSymbol mLineWvpSymbol
+field sead::PrimitiveRendererCtr 64 nn::gr::BindSymbol mLineUserSymbol
+field sead::PrimitiveRendererCtr 6C nn::gr::BindSymbol mLineColor0Symbol
+field sead::PrimitiveRendererCtr 74 nn::gr::BindSymbol mLineColor1Symbol
+field sead::PrimitiveRendererCtr 7C nn::gr::BindSymbol mLineUvSrcSymbol
+field sead::PrimitiveRendererCtr 84 nn::gr::BindSymbol mLineUvSizeSymbol
+field sead::PrimitiveRendererCtr 8C nn::gr::BindSymbol mLineVertexSymbol
+field sead::PrimitiveRendererCtr 94 nn::gr::BindSymbol mLineTexCoordSymbol
+field sead::PrimitiveRendererCtr 9C nn::gr::BindSymbol mLineColorRateSymbol
+field sead::PrimitiveRendererCtr A4 nn::gr::BindSymbol mLineWidthSymbol
+field sead::PrimitiveRendererCtr AC nn::gr::Texture mNoTexture
+field sead::PrimitiveRendererCtr 154 nn::gr::Texture mTexture
+field sead::PrimitiveRendererCtr 1FC nn::gr::Combiner mColorCombiner
+field sead::PrimitiveRendererCtr 290 nn::gr::Combiner mTextureCombiner
+field sead::PrimitiveRendererCtr 324 PrimitiveDrawMode mDrawMode
+field sead::PrimitiveRendererCtr 328 sead::TextureCtr* mCurrentTexture
+field sead::PrimitiveRendererCtr 32C sead::PrimitiveMesh mQuadMesh
+field sead::PrimitiveRendererCtr AD8 sead::PrimitiveMesh mLineMesh
+field sead::PrimitiveRendererCtr 1284 sead::PrimitiveMesh mCubeMesh
+field sead::PrimitiveRendererCtr 1A30 sead::PrimitiveMesh mSphereSmallMesh
+field sead::PrimitiveRendererCtr 21DC sead::PrimitiveMesh mSphereLargeMesh
+field sead::PrimitiveRendererCtr 2988 sead::PrimitiveMesh mDiskSmallMesh
+field sead::PrimitiveRendererCtr 3134 sead::PrimitiveMesh mDiskLargeMesh
+field sead::PrimitiveRendererCtr 38E0 u16* mBoxIndices
+field sead::PrimitiveRendererCtr 38E4 nn::gr::IndexStream mBoxIndexStream
+field sead::PrimitiveRendererCtr 38F0 u16* mCircleSmallIndices
+field sead::PrimitiveRendererCtr 38F4 nn::gr::IndexStream mCircleSmallIndexStream
+field sead::PrimitiveRendererCtr 3900 u16* mCircleLargeIndices
+field sead::PrimitiveRendererCtr 3904 nn::gr::IndexStream mCircleLargeIndexStream
+field sead::PrimitiveRendererCtr 3910 sead::PrimitiveMesh mCylinderSmallMesh
+field sead::PrimitiveRendererCtr 40BC sead::PrimitiveMesh mCylinderLargeMesh
+field sead::PrimitiveRendererCtr 4868 sead::PrimitiveMesh* mCurrentMesh
+field sead::PrimitiveRendererCtr 486C u32* mCommand
+field sead::PrimitiveRendererCtr 4870 u32* mCommandStart
+field sead::PrimitiveRendererCtr 4874 sead::Matrix34f mViewMatrix
+field sead::PrimitiveRendererCtr 48A4 sead::Matrix44f mProjectionMatrix
+field sead::PrimitiveRendererCtr 48E4 sead::Vector2f mViewportSize
+field sead::PrimitiveMesh 0 nn::gr::Vertex mVertex
+field nn::gr::CombinerUnit 0 u8 mCombineRgb
+field nn::gr::CombinerUnit 1 u8 mOperandsRgb[3]
+field nn::gr::CombinerUnit 4 u8 mSourcesRgb[3]
+field nn::gr::CombinerUnit 7 u8 mScaleRgb
+field nn::gr::CombinerUnit 8 u8 mBufferInputRgb
+field nn::gr::CombinerUnit 9 u8 mCombineAlpha
+field nn::gr::CombinerUnit A u8 mOperandsAlpha[3]
+field nn::gr::CombinerUnit D u8 mSourcesAlpha[3]
+field nn::gr::CombinerUnit 10 u8 mScaleAlpha
+field nn::gr::CombinerUnit 11 u8 mBufferInputAlpha
+field nn::gr::CombinerUnit 12 u8 mConstantRed
+field nn::gr::CombinerUnit 13 u8 mConstantGreen
+field nn::gr::CombinerUnit 14 u8 mConstantBlue
+field nn::gr::CombinerUnit 15 u8 mConstantAlpha
+field nn::gr::CombinerUnit 16 u16 mRegister
+field nn::gr::Combiner 0 nn::gr::CombinerUnit mUnits[6]
+field nn::gr::VertexConstant 0 bool mIsEnabled
+field nn::gr::VertexConstant 4 f32 mValues[4]
+field nn::gr::Vertex 6A0 nn::gr::VertexConstant mConstants[12]
+field nn::gr::TextureUnit 9 u8 mWrapT
+field nn::gr::TextureUnit A u8 mWrapS
+field nn::gr::TextureUnit B u8 mMagFilter
+field nn::gr::TextureUnit C u8 mMinFilter
+field nn::gr::TextureUnit 10 f32 mLodBias
+field nn::gr::TextureUnit 14 u8 mMinLevel
+field nn::gr::TextureUnit 15 u8 mMaxLevel
+field nn::gr::TextureUnit 16 u8 mBorderRed
+field nn::gr::TextureUnit 17 u8 mBorderGreen
+field nn::gr::TextureUnit 18 u8 mBorderBlue
+field nn::gr::TextureUnit 19 u8 mBorderAlpha
+field nn::gr::TextureSubUnit 0 nn::gr::TextureUnit mUnit
+field nn::gr::TextureSubUnit 1C u8 mIsEnabled
+field nn::gr::TextureSubUnit 1D u8 mTexCoordSource
+field nn::gr::TextureSubUnit 20 nn::gr::Texture* mTexture
+field nn::gr::Texture 1C u8 mUnit0Type
+field nn::gr::Texture 20 u32 mCubeFaceAddresses[5]
+field nn::gr::Texture 38 nn::gr::Texture* mTexture
+field nn::gr::RenderBuffer 5 bool mIsBlock32
+field nn::gr::RenderBuffer 40 s32 mWidth
+field nn::gr::RenderBuffer 44 s32 mHeight
+field sead::ControllerMgr BC bool mIsInstance
+field C_003DAB08 BC bool mIsInstance
+field CLocale 4 s32 mCtype
+field nn::srv::NotificationHandler C u32 mNotificationId
+field nngx::DisplayBuffer 4 u32 mAddress
+field nngx::DisplayBuffer 8 s32 mFormat
+field nngx::DisplayBuffer C s32 mWidth
+field nngx::DisplayBuffer 10 s32 mHeight
+field nn::Handle 0 s32 mValue
+field nn::os::LightEvent 0 s32 mState
+field GameDataCommon 30 sead::DateTime mDate
+field sead::TaskCreateArg 60 void* mCreatedSlot
+field sead::TaskCreateContextMgr 0 sead::ListImpl mContextList
+field sead::TaskCreateContextMgr C void* mFreeContexts
+field sead::TaskCreateContextMgr 10 void* mContexts
+field sead::TaskCreateContextMgr 14 s32 mMaxContextNum
+field sead::TaskMgr 88 sead::TaskCreateContextMgr* mCreateContextMgr
+field sead::ResourceMgr 10 sead::ListImpl mFactories
+field sead::ResourceMgr 34 sead::ListImpl mDecompressors
+field sead::ResourceFactory 10 sead::ListNode mListNode
+field sead::ResourceFactory 20 sead::BufferedSafeString mExtension
+field nn::gxlow::FrameBufferInfoSet 0 u8 mActiveSet
+field sead::ResourceMgr 1C sead::ListImpl mResources
+field sead::ResourceMgr 28 sead::ListImpl mPostCreateResources
+field sead::GfxMemoryMgrCtr 4 bool mIsInitializing
+slot nw::snd::internal::driver::BasicSoundPlayer 08 void initialize()
+slot nw::snd::internal::driver::BasicSoundPlayer 0C void finalize()
+slot nw::snd::internal::driver::BasicSoundPlayer 10 void start()
+slot nw::snd::internal::driver::BasicSoundPlayer 14 void stop()
+slot nw::snd::internal::driver::BasicSoundPlayer 18 void pause(bool isPaused)
+slot sead::Framework 0C void run(sead::Heap* heap, const sead::TaskCreateArg& createArg)
+slot sead::Framework 10 void createSystemTasks(sead::TaskBase* rootTask, const sead::CreateSystemTaskArg& arg)
+slot sead::Framework 14 sead::FrameBufferCtr* getMethodFrameBuffer(MethodType methodType)
+slot sead::Framework 20 void initRun_(sead::Heap* heap)
+slot sead::Framework 24 void runImpl_()
+slot sead::Framework 28 sead::MethodTreeMgr* createMethodTreeMgr_(sead::Heap* heap)
+slot sead::GameFrameworkCtrStereo 30 void createControllerMgr(sead::TaskBase* rootTask)
+slot sead::GameFrameworkCtrStereo 54 void waitStartDisplayLoop_()
+slot sead::GameFrameworkCtrStereo 58 void mainLoop_()
+slot sead::GameFrameworkCtrStereo 5C void procFrame_()
+slot sead::GameFrameworkCtrStereo 60 void procDraw_()
+slot sead::GameFrameworkCtrStereo 64 void procCalc_()
+slot sead::GameFrameworkCtrStereo 68 void transferUpperLeft_()
+slot sead::GameFrameworkCtrStereo 6C void transferUpperRight_()
+slot sead::GameFrameworkCtrStereo 74 void transferLower_()
+slot sead::GameFrameworkCtrStereo 78 void waitForCommandList_()
+slot sead::GameFrameworkCtrStereo 7C void waitVSyncAndSwapBuffers_()
+slot sead::GameFrameworkCtrStereo 80 void clearFrameBuffer_(MethodType methodType)
+slot sead::GameFrameworkCtrStereo 8C void onCommandListDone_()
+slot sead::GraphicsCtr 08 void initializeImpl_()
+slot sead::GraphicsCtr 0C void clearImpl_(u32 flags, const sead::Color4f& color, s32 stencil, f32 depth)
+slot sead::GraphicsCtr 3C void lockImpl_()
+slot sead::GraphicsCtr 40 void unlockImpl_()
+slot sead::GraphicsCtr 44 void waitForVBlankImpl_()
+slot sead::TaskBase 24 void prepare()
+slot sead::TaskBase 28 void enterCommon()
+slot sead::TaskBase 0C void pauseCalc(bool isPaused)
+slot sead::TaskBase 10 void pauseDraw(bool isPaused)
+slot sead::TaskBase 38 void attachCalcImpl()
+slot sead::TaskBase 3C void attachDrawImpl()
+slot sead::TaskBase 40 void detachCalcImpl()
+slot sead::TaskBase 44 void detachDrawImpl()
+slot sead::TaskBase 4C sead::MethodTreeNode* getMethodTreeNode(s32 methodType)
+slot sead::TaskCtr 54 void calc()
+slot sead::TaskCtr 58 void drawTop()
+slot sead::TaskCtr 5C void drawBottom()
+slot sead::TaskCtrStereo 60 void drawTopLeft()
+slot sead::TaskCtrStereo 64 void drawTopRight()
+slot sead::DefaultGfxMemoryMgrCtr 04 void* alloc(s32 area, s32 aim, s32 id, u32 size)
+slot sead::DefaultGfxMemoryMgrCtr 08 void free(s32 area, s32 aim, s32 id, void* memory)
+slot sead::MethodTreeMgr 14 void pauseAll(bool isPaused)
+slot sead::PrimitiveRendererCtr 00 void prepare(sead::Heap* heap, const void* shaderBinary, u32 shaderBinarySize)
+slot sead::PrimitiveRendererCtr 08 void setCamera(const sead::Camera& camera)
+slot sead::PrimitiveRendererCtr 0C void setProjection(sead::Projection& projection)
+slot sead::PrimitiveRendererCtr 10 void setViewport(const sead::Viewport& viewport)
+slot sead::PrimitiveRendererCtr 14 void begin()
+slot sead::PrimitiveRendererCtr 18 void end()
+slot sead::PrimitiveRendererCtr 1C void drawQuad(const sead::Matrix34f& model, const sead::Color4f& color0, const sead::Color4f& color1)
+slot sead::PrimitiveRendererCtr 20 void drawTexturedQuad(const sead::Matrix34f& model, sead::TextureCtr* texture, const sead::Color4f& color0, const sead::Color4f& color1, const sead::Vector2f& uvSrc, const sead::Vector2f& uvSize)
+slot sead::FrameBufferCtr 08 void bindImpl_()
+slot sead::TextureCtr 0C s32 getWidth()
+slot sead::TextureCtr 10 s32 getHeight()
+slot sead::TextureCtr 14 u32 getAddress()
+slot sead::TextureCtr 18 s32 getFormat()
+slot sead::TextureCtr 1C s32 getMaxLevel()
+slot sead::MethodTreeMgr 00 const sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot sead::TextureCtr 00 const sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+func 00100318 void Application::run()
+func 00100354 void Application::init()
+func 0028E680 Application* al::getApplication()
+func 0028E670 RootTask* Application::getRootTask()
+func 00106198 bool Application::isExistRootTask()
+func 00100B00 sead::GameFrameworkCtrStereo* al::createGameFramework(s32 vsyncInterval)
+func 00101148 al::SystemKit::SystemKit()
+func 00100D78 void al::SystemKit::createMemorySystem(sead::Heap* heap)
+func 00100D50 void al::SystemKit::createFileLoader(s32 threadPriority)
+func 00100E48 void al::SystemKit::createResourceSystem()
+func 001010F0 void al::SystemKit::createSaveDataSystem(u32 workBufferSize, s32 threadPriority)
+func 00101124 void al::SystemKit::createCommandListPatcher()
+func 00101C8C al::MemorySystem::MemorySystem(sead::Heap* rootHeap)
+func 002911E0 void al::createHeap(sead::Heap** out, u32 size, const char* name, sead::Heap* parent, s32 direction, s32 a5)
+func 00293280 sead::Heap* al::getStationed2ndHeap()
+func 00101BCC al::FileLoader::FileLoader(s32 threadPriority)
+func 00101B64 u8* al::FileLoader::loadFile(const sead::SafeString& path, s32 alignment, sead::FileDevice* device)
+func 00101B3C u8* al::loadFile(const sead::SafeString& path, s32 alignment)
+func 001039E8 al::FileLoaderThread::FileLoaderThread(s32 priority)
+func 001020C0 al::ResourceSystem::ResourceSystem()
+func 00290858 al::ResourceCategory* al::ResourceSystem::addCategory(const sead::SafeString& name, s32 maxResourceNum, sead::Heap* heap)
+func 0029082C void al::addResourceCategory(const sead::SafeString& name, s32 maxResourceNum, sead::Heap* heap)
+func 0029323C void al::createPlayerResourceCategory(const sead::SafeString& name)
+func 00101E64 void al::createCategoryResourceAll(const sead::SafeString& categoryName)
+func 00290690 al::Resource* al::ResourceSystem::findResourceCore(const sead::SafeString& name, al::ResourceCategoryIter* categoryIter)
+func 00290B10 al::Resource* al::ResourceSystem::createResource(const sead::SafeString& name, al::ResourceCategory* category)
+func 001027D0 al::SaveDataDirector::SaveDataDirector(u32 workBufferSize, s32 threadPriority)
+func 00102960 al::CommandListPatcher::CommandListPatcher(s32 maxPatchNum)
+func 001DC530 void al::CommandListPatcher::flush()
+func 001DC56C void al::CommandListPatcher::addFlushRange(void* address, u32 size)
+func 001DC6AC void al::CommandListPatcher::apply(s32 commandList)
+func 00100108 void nnMain()
+func 00100714 void initializeFramework()
+func 00100750 u32 nn::os::getAppMemorySize()
+func 00100760 u32 nn::os::getUsingMemorySize()
+func 001007B4 void nninitStartUp()
+func 001007D4 s32 nn::os::setDeviceMemorySize(u32 size)
+func 00293070 u32 nn::os::getDeviceMemorySize()
+func 00293478 void nn::os::initialize()
+func 0010123C void nn::os::initializeAddressArbiter()
+func 001012A0 void nn::os::initializeSharedMemoryAddressSpace()
+func 001012B4 void nn::os::initializeMemoryBlockAddressSpace()
+func 0010117C void al::setRegionByName(const char* name)
+func 00100C7C void al::initializeLanguage()
+func 0024AC54 u8 al::getLanguage()
+func 00101A18 void initializeCrc16Table()
+func 00101278 void nninitSetupServices()
+func 00292EFC s32 nn::srv::initialize()
+func 00102AF8 s32 nn::srv::ipcRegisterClient()
+func 00102B34 s32 nn::srv::ipcEnableNotification(nn::Handle* semaphore)
+func 00101454 s32 nn::srv::startNotificationThread()
+func 001029E4 void nn::srv::notificationThread()
+func 00293410 s32 nn::srv::registerNotificationHandler(S_00293410* handler, u32 notificationId)
+func 0010139C void nn::ndm::setupDaemonsDefault()
+func 00101414 s32 nn::ndm::suspendScheduler(bool isInBackground)
+func 00291F78 s32 nn::ndm::initialize()
+func 001001FC s32 nn::applet::initialize(s32 attributes)
+func 00101558 s32 nn::applet::initializeApplet(s32 appletId, s32 attributes, s32 threadPriority)
+func 00101800 void nn::applet::enable(bool isSleepEnabled)
+func 001030D4 s32 nn::applet::ipcGetLockHandle(nn::Handle* mutex, s32 attributes, s32* newAttributes, s32* powerButtonState)
+func 00103080 s32 nn::applet::ipcInitialize(s32 appletId, s32 attributes, nn::Handle* notificationEvent, nn::Handle* parameterEvent)
+func 00103130 s32 nn::applet::ipcEnable(s32 attributes)
+func 0010151C void nn::applet::setAwakeCallback(void* callback, void* arg)
+func 00101530 void nn::applet::setSleepQueryCallback(void* callback, void* arg)
+func 00101544 void nn::applet::setSleepCanceledCallback(void* callback, void* arg)
+func 00102C50 void nn::applet::notificationThread()
+func 00103058 void nn::applet::prepareToCloseApplicationThread()
+func 00103068 void nn::applet::closeApplicationThread()
+func 00102B70 void nn::gxlow::setVramShared()
+func 0029314C void nn::applet::enableSleep(bool checksShell)
+func 002915CC bool nn::applet::isActive()
+func 00292104 bool nn::applet::isInitialized()
+func 002920F0 s32 nn::applet::getAppletType()
+func 0029322C bool nn::applet::isExpectedToCloseApplication()
+func 0029316C s32 nn::applet::closeApplication(const void* parameter, u32 parameterSize, s32 handle)
+func 00291488 void nn::applet::replySleepQuery(s32 reply)
+func 002919CC s32 nn::applet::lockAndOpenSession()
+func 00291A68 s32 nn::applet::openSession()
+func 00291A18 s32 nn::applet::closeSession()
+func 00291538 void nn::os::LightEvent::signal()
+func 002914C0 void nn::os::LightEvent::clearSignal()
+func 0028EA5C bool nn::os::LightEvent::tryWait()
+func 00103850 void nn::os::copyFunctionArgument(const nn::os::FunctionArgument* source, nn::os::FunctionArgument* destination)
+func 00103888 void nn::os::destroyFunctionArgument()
+func 00103890 void nn::os::spin(s32 count)
+func 001029A4 void nn::os::callFunction(void* function)
+func 001018AC void onAwake()
+func 001018D8 s32 onSleepQuery()
+func 00101904 void onSleepCanceled()
+func 00228F44 nw::snd::internal::driver::BasicSoundPlayer::BasicSoundPlayer()
+func 00228FE0 void nw::snd::internal::driver::SoundThread::registerPlayerCallback(nw::snd::internal::driver::PlayerCallback* callback)
+func 0023237C void nw::snd::internal::driver::SoundThread::unregisterPlayerCallback(nw::snd::internal::driver::PlayerCallback* callback)
+func 001012C8 void nn::cfg::initialize()
+func 001029A8 u8 nn::cfg::getLanguage(s32 a0, s32 a1, s32 a2, s32 a3)
+func 00107504 const char* al::getLanguageName()
+func 00100AA4 void sead::GameFrameworkCtrStereo::runWithRootTask(sead::Heap* heap, const sead::TaskClassID& rootTaskClass)
+func 00102764 sead::GameFrameworkCtrStereo::GameFrameworkCtrStereo(const sead::GameFrameworkCtrCreateArg& createArg)
+func 00102270 void sead::GameFrameworkCtrStereo::initializeGraphicsSystem(sead::Heap* heap, const sead::Vector2f& upperSize, const sead::Vector2f& lowerSize)
+func 001CF1B0 void sead::GameFrameworkCtrStereo::clearMethodFrameBufferDepth(MethodType methodType)
+func 00103738 void sead::initializeFramework(const sead::FrameworkInitializeArg& arg)
+func 001008D8 void sead::initializeGameFrameworkCtr(const sead::FrameworkInitializeArg& arg)
+func 00101A08 sead::FrameworkInitializeArg::FrameworkInitializeArg()
+func 00101AEC sead::TaskBase* createRootTask(const sead::TaskConstructArg& arg)
+func 001037FC RootTask::RootTask(const sead::TaskConstructArg& arg)
+func 0036DDB4 sead::TaskBase* sead::TaskClassID::create(const sead::TaskConstructArg& arg)
+func 00292DC8 sead::TaskCreateArg::TaskCreateArg(const sead::TaskClassID& classID)
+func 0024A5E0 void sead::TaskCreateArg::initializeForSystemTask(const sead::TaskClassID& classID)
+func 0010480C sead::TaskHeapPolicy::TaskHeapPolicy()
+func 0021EA04 bool sead::TaskMgr::changeTaskState_(sead::TaskBase* task, TaskState state)
+func 0021EBD4 sead::TaskBase* sead::TaskMgr::doCreateTask_(const sead::TaskCreateArg& createArg, sead::HeapArray* heapArray)
+func 0021EC94 void sead::TaskMgr::createHeap_(sead::HeapArray* heapArray, const sead::TaskCreateArg& createArg)
+func 0024A328 sead::TaskBase* sead::TaskMgr::createTaskSync(const sead::TaskCreateArg& createArg)
+func 002F1884 void sead::TaskMgr::calcCreation_()
+func 002F1AB8 void sead::TaskMgr::afterCalc()
+func 002F1ABC void sead::TaskMgr::calcDestruction_()
+func 002F1854 static sead::TaskMgr* sead::TaskMgr::create(const sead::TaskMgrInitializeArg& arg)
+func 0028CC10 void sead::TaskMgr::appendToList_(sead::ListImpl* list, sead::TaskBase* task)
+func 0021E964 void sead::TaskBase::adjustHeap(s32 index, u32 margin)
+func 002E2FC4 void sead::MethodTreeMgrCtrStereo::calc()
+func 002E2FD4 void sead::MethodTreeMgrCtrStereo::drawTopLeft()
+func 00221AD4 void sead::MethodTreeMgrCtrStereo::drawTopRight()
+func 002E2FCC void sead::MethodTreeMgrCtrStereo::drawBottom()
+func 0028F10C void sead::bindFrameBuffer(sead::FrameBufferCtr* frameBuffer)
+func 0028EECC void sead::GraphicsCtr::lockDrawContext()
+func 0028ECA4 void sead::GraphicsCtr::unlockDrawContext()
+func 00104E80 void sead::GraphicsCtr::initialize()
+func 00103B10 void* allocGraphicsMemory(s32 area, s32 aim, s32 id, u32 size)
+func 00103ABC void freeGraphicsMemory(s32 area, s32 aim, s32 id, void* memory)
+func 00103168 static sead::ResourceMgr* sead::ResourceMgr::createInstance(sead::Heap* heap)
+func 001031C4 void sead::ResourceMgr::registerDecompressor(sead::Decompressor* decompressor, const sead::SafeString& extension)
+func 0010338C static sead::FileDeviceMgr* sead::FileDeviceMgr::createInstance(sead::Heap* heap)
+func 00104A24 void sead::FileDeviceMgr::mount(sead::FileDevice* device, const sead::SafeString& driveName)
+func 001050AC static sead::ThreadMgr* sead::ThreadMgr::createInstance(sead::Heap* heap)
+func 00106030 void sead::ThreadMgr::initialize(sead::Heap* heap)
+func 00101924 static sead::PrimitiveRenderer* sead::PrimitiveRenderer::createInstance(sead::Heap* heap)
+func 001019B8 void sead::PrimitiveRenderer::prepare(sead::Heap* heap, const void* shaderBinary, u32 shaderBinarySize)
+func 002932E4 sead::Heap* S_00104E70::setCurrentHeap(sead::Heap* heap)
+func 0028E8F0 sead::Heap* S_00104E70::findContainHeap(const void* address)
+func 00104E70 void* S_00104E70::setAllocFailedCallback(void* callback)
+func 00104E48 void S_00104E70::initialize(u32 size)
+func 002933C8 void* allocFromHeap(u32 size, sead::Heap* heap, s32 alignment)
+func 0024A668 void sead::sleepThread(s64 ticks)
+func 0028E9E0 void nn::os::sleep(s64 nanoseconds)
+func 0024A194 void nngx::splitDrawCmdlistIfUsed()
+func 0024A6F4 void nngxSwapBuffers(s32 display)
+func 0024A894 s32 nngxCheckVSync(s32 display)
+func 0024A910 void nn::gr::transferRenderBuffer(s32 displayBuffer, const nn::gr::RenderBuffer& renderBuffer, s32 x, s32 y, s32 antialias, bool isFlipped)
+func 00390C30 void nngxAddB2LTransferCommand(u32 srcAddress, s32 srcWidth, s32 srcHeight, s32 srcFormat, u32 dstAddress, s32 dstWidth, s32 dstHeight, s32 dstFormat, s32 antialias, bool isFlipped, s32 blockSize)
+func 00284860 void nngxWaitCmdlistDone()
+func 002847DC void nngxClearCmdlist()
+func 0028F4A8 void nngxGenDisplaybuffers(s32 num, s32* buffers)
+func 0028F478 void nngxActiveDisplay(s32 display)
+func 0028F370 void nngxBindDisplaybuffer(s32 buffer)
+func 0028F288 void nngxDisplaybufferStorage(s32 format, s32 width, s32 height, s32 area)
+func 0028F230 void nngxGetDisplaybufferParameteri(s32 name, s32* value)
+func 00281A4C void nngxStopCmdlist(s32 a0)
+func 00296074 void nngxStartLcdDisplay()
+func 0018916C al::Scene* al::getCurrentScene()
+func 0027683C void al::Scene::setCurrentScene()
+func 00129764 void Application::clearSceneInfo()
+func 00276868 void setPlayerActor(al::LiveActor* player)
+func 00189190 S_002715E0* al::getEffectDataTable()
+func 0012977C void Application::setClearColor(const sead::Color4f& color)
+func 00292D18 void sead::Color4f::clamp()
+func 00381F84 void initializeStaticColors()
+func 00383E38 void initializeStaticThreadPriorities()
+func 00292BFC al::CommandListCache::CommandListCache(s32 bufferSize, s32 requestNum, s32 a2, s32 a3)
+func 00250FCC al::CommandListCache::~CommandListCache()
+func 0024D124 void al::CommandListCache::use()
+func 00251128 void al::CommandListCache::beginRecord()
+func 00251020 void al::CommandListCache::endRecord()
+func 00100DD8 void al::SystemKit::createCommandListCaches()
+func 001038C4 bool isExistGameDataHolder()
+func 00291508 void updateGameDataDate()
+func 002907D8 bool al::isExistArchive(const sead::SafeString& path)
+func 0010488C sead::ResourceMgr::ResourceMgr()
+func 00292AAC void sead::ResourceMgr::registerFactory(sead::ResourceFactory* factory, const sead::SafeString& extension)
+func 0028E2CC void* sead::allocFromCurrentHeap(u32 size, s32 alignment)
+func 00292260 void nn::os::AddressSpaceManager::initialize(u32 start, u32 size)
+func 00291E90 s32 nn::os::startThread(nn::os::Thread* thread, const nn::os::ThreadArgumentInfo* argumentInfo, void* function, const void* argument, u32 stackTop, s32 priority, s32 coreNo, bool isAutoStack)
+func 00103860 void nn::os::copyFunctionPointer(void** source, void** destination)
+func 00103870 void nn::os::invokeFunctionArgument(void* function, void** argument)
+func 0010387C void nn::os::invokeFunctionPointer(void* function, void** argument)
+func 0010388C void nn::os::destroyFunctionPointer()
+func 0028BC7C s32 nn::os::arbitrateAddress(s32 arbiter, void* address, s32 type, s32 value)
+func 0028BB14 s32 nn::os::LightEvent::wait()
+func 002915DC s32 nn::applet::waitForStarting(s32* senderId, void* parameter, u32 parameterSize, u32* readSize, s32* handle, s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 0028D4B8 s32 nn::applet::receiveParameter(s32* senderId, s32* command, void* parameter, u32 parameterSize, u32* readSize, s32* handle, s32 isNoWait)
+func 00107C70 void nn::applet::stopNotificationThread()
+func 0028E98C s32 nn::applet::ipcIsRegistered(s32 appletId, u8* isRegistered)
+func 0028DC28 s32 nn::applet::getHomeButtonState()
+func 001059A8 void nn::applet::clearHomeButtonState()
+func 0028DC18 s32 nn::applet::getSleepNotificationState()
+func 00105994 void nn::applet::clearSleepNotificationState()
+func 00105858 bool nn::applet::isShutdownNotified()
+func 00105868 void nn::applet::clearShutdownNotified()
+func 0010587C bool nn::applet::isPowerButtonNotified()
+func 00105980 void nn::applet::clearPowerButtonNotified()
+func 00242A78 bool nn::applet::isPowerButtonPressed()
+func 001041E0 s32 nn::applet::getTransitionState()
+func 001041F0 void nn::applet::setTransitionState(s32 state)
+func 001045F8 void nn::applet::setOrderedToClose()
+func 0029321C bool nn::applet::isOrderedToClose()
+func 00291B68 s32 nn::applet::callWithSession(void* function, s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 00291980 void nn::applet::handleFailedResult(s32 result)
+func 00291DFC void nn::err::handleFailedResult(s32 result)
+func 00291B38 void nn::err::throwFatalResult(s32 result)
+func 0028BC4C void nn::err::throwFatalError(s32 result, s32 type, u32 address)
+func 00189158 al::LiveActor* getPlayerActor()
+func 0024AA4C void al::applyCommandListPatches(s32 commandList)
+func 001E8A78 void al::flushCommandListPatches()
+func 001E8C90 void al::setCommandRequestSize(s32 requestIndex, s32 size)
+func 001E956C void al::getCommandRequest(u32* address, u32* size, s32 requestIndex)
+func 001D2F54 void al::writeCommandBufferSize(u32* command, u32 size)
+func 002206D8 void sead::PrimitiveRendererCtr::setUpMesh_(sead::PrimitiveMesh* mesh, const sead::PrimitiveVertex* vertices, u32 vertexNum, u32 indexNum)
+func 00220EFC void sead::PrimitiveRendererCtr::allocMesh_(sead::Heap* heap, sead::PrimitiveMesh* mesh, u32 vertexNum, u32 indexNum)
+func 00220FA0 void sead::PrimitiveRendererCtr::drawMesh_(sead::PrimitiveMesh* mesh, const nn::gr::IndexStream& indexStream, s32 a3)
+func 0022107C void sead::PrimitiveRendererCtr::changeDrawMode_(PrimitiveDrawMode mode, sead::TextureCtr* texture)
+func 002E1B98 void sead::setQuadVertex(sead::PrimitiveVertex* vertices, u16* indices)
+func 002E1860 void sead::setCubeVertex(sead::PrimitiveVertex* vertices, u16* indices)
+func 002E1CF0 void sead::setSphereVertex(sead::PrimitiveVertex* vertices, u16* indices, s32 xDivision, s32 yDivision)
+func 002E1A80 void sead::setDiskVertex(sead::PrimitiveVertex* vertices, u16* indices, s32 division)
+func 002E2034 void sead::setCylinderVertex(sead::PrimitiveVertex* vertices, u16* indices, s32 division)
+func 0028E690 sead::PrimitiveMesh::PrimitiveMesh()
+func 001EF92C nn::gr::Vertex::Vertex()
+func 00220DB8 void nn::gr::Vertex::enableAttribute(const nn::gr::BindSymbol& symbol, u32 address, s32 format)
+func 001EF824 void nn::gr::Vertex::disableAttribute(s32 index)
+func 00221514 u32* nn::gr::Vertex::makeEnableCommand(u32* command)
+func 002219B4 u32* nn::gr::Vertex::makeDisableCommand(u32* command)
+func 00221450 u32* nn::gr::Vertex::makeDrawCommand(u32* command, const nn::gr::IndexStream& indexStream)
+func 00220CDC nn::gr::Shader::Shader()
+func 00220BC8 void nn::gr::Shader::setupBinary(const nn::gr::ShaderBinary* binary, s32 vertexIndex, s32 geometryIndex)
+func 00220A64 bool nn::gr::Shader::searchBindSymbol(nn::gr::BindSymbol* symbol, const char* name)
+func 00220820 u32* nn::gr::Shader::makeFullCommand(u32* command)
+func 001EF688 void nn::gr::Shader::setupConstantCommands()
+func 001EEBA0 u32* nn::gr::Shader::makeOutputMapCommand(u32* command, s32 vertexIndex, s32 geometryIndex)
+func 002166C8 u32* nn::gr::Shader::writeBurstCommand(u32* command, u32 reg, const u32* data, u32 num)
+func 001EF5B0 u32* nn::gr::makeShaderModeCommand(u32* command, bool usesGeometry, u32 primitiveMode)
+func 001EF5A4 u32* nn::gr::makeShaderModeResetCommand(u32* command)
+func 00221044 u32* nn::gr::makeUniformColorCommand(u32* command, u8 reg, const sead::Color4f& color)
+func 00220650 void nn::gr::writeUniformMatrix34(u32* command, const sead::Matrix34f& matrix, u32 header)
+func 0022068C void nn::gr::writeUniformMatrix44(u32* command, const sead::Matrix44f& matrix, u32 header)
+func 0028E750 nn::gr::Combiner::Combiner()
+func 002204F4 u32* nn::gr::Combiner::makeCommand(u32* command)
+func 001EFA1C void nn::gr::Combiner::setPassColor()
+func 001EFA6C void nn::gr::Combiner::setModulateTexture()
+func 0028E874 nn::gr::Texture::Texture()
+func 0028DE44 void nn::gr::TextureUnit::initialize()
+func 0021662C u32* nn::gr::Texture::makeEnableCommand(u32* command, bool addsDummy)
+func 00337A40 u32* nn::gr::Texture::makeUnit0Command(u32* command, bool addsDummy)
+func 00337CDC u32* nn::gr::TextureSubUnit::makeUnit1Command(u32* command, bool addsDummy)
+func 00337EE4 u32* nn::gr::TextureSubUnit::makeUnit2Command(u32* command, bool addsDummy)
+func 00337EA4 u32* nn::gr::Texture::makeCommand(u32* command, bool addsDummy)
+func 001EF9D8 u32* nn::gr::makeTextureOffCommand(u32* command, bool addsDummy)
+func 0027C1BC void sead::Matrix44f::copy(const sead::Matrix44f& other)
+func 0027C1CC void sead::Matrix44f::setFromMatrix34(const sead::Matrix34f& matrix, const sead::Vector4f& lastRow)
+func 0027C8F8 void sead::Matrix44f::setMultiply(const sead::Matrix44f& a, const sead::Matrix44f& b)
+func 00277044 const sead::Matrix44f* sead::Projection::getDeviceProjectionMatrix()
+func 0036F1F0 void sead::Viewport::apply()
+func 00220D2C void sead::Viewport::getOnFrameBufferSize(sead::Vector2f* size, const sead::FrameBufferCtr& frameBuffer)
+func 002126B0 void sead::Viewport::getOnFrameBufferPos(sead::Vector2f* position, const sead::FrameBufferCtr& frameBuffer)
+func 002930A0 void sead::Viewport::setByFrameBuffer(const sead::FrameBufferCtr& frameBuffer)
+func 0028F008 nn::gr::RenderBuffer::RenderBuffer()
+func 0033778C u32* nn::gr::RenderBuffer::makeBindCommand(u32* command, u32 flags, bool addsFlush)
+func 002E226C sead::PrimitiveVertex::PrimitiveVertex()
+func 00292150 u32 strlen(const char* string)
+func 0022C068 s32 strncmp(const char* a, const char* b, u32 length)
+func 0029111C void al::findResourceCategory(al::ResourceCategoryIter* out, al::ResourceSystem* system, const sead::SafeString& name)
+func 002DAD28 void sead::setControllerMgrInstance(sead::ControllerMgr* controllerMgr)
+func 0039A764 sead::TaskBase* sead::createAudioMgrTask(const sead::TaskConstructArg& arg)
+func 0039A7AC sead::TaskBase* sead::createControllerMgrTask(const sead::TaskConstructArg& arg)
+func 0028EBC8 s32 nn::ndm::ipcSuspendDaemons(u32 daemons)
+func 0028EBC4 s32 nn::ndm::suspendDaemons(u32 daemons)
+func 0039102C void nn::gxlow::setFrameBufferInfo(s32 display, s32 activeIndex, u32 leftAddress, u32 rightAddress, u32 stride, u32 format, u32 select)
+func 00295F7C void nn::gxlow::CTR::setFrameBufferInfo(s32 display, s32 activeIndex, u32 leftAddress, u32 rightAddress, u32 stride, u32 format, u32 select)
+func 0010A42C s32 _printf_n(PrintfState* state, s32 conversion, void* args)
+func 002897B4 s32 _printf_p(PrintfState* state, s32 conversion, void* args)
+func 00293604 s32 _printf_fp(PrintfState* state, s32 conversion, void* args)
+func 00293490 CLocale* __rt_locale()
+func 001038A0 s32 nn::svc::CreateThread(nn::Handle* out, s32 function, u32 arg, u32 stackTop, s32 priority, s32 processorId)
+func 001008C0 s32 nn::svc::GetResourceLimit(nn::Handle* out, nn::Handle process)
+func 00101B24 s32 nn::svc::CreateAddressArbiter(nn::Handle* out)
+func 002DA254 void sead::ResourceMgr::postCreate()
+func 002DA2E4 void sead::ResourceMgr::removePostCreateResource_(sead::Resource* resource)
+func 00222D18 void sead::ResourceMgr::addResource_(sead::Resource* resource)
+func 00222CDC void sead::ResourceMgr::removeResource_(sead::Resource* resource)
+func 002F2944 void sead::postCreateResource(sead::Resource* resource)
+template 0027BEC0 sead::FormatFixedSafeString<32>::FormatFixedSafeString(const char* format, ...)
+var 003E23C4 Application* sApplication
+var 003E23C8 ApplicationDisposer* sApplicationDisposer
+var 003E23A8 u32 sDeviceMemoryAddress
+var 003E23AC u32 sDeviceMemorySize
+var 003E25C4 s32 sAddressArbiter
+var 003E2588 s32 sCfgInitializeCount
+var 003E2670 s32 sCfgSession
+var 003E2584 bool sIsCfgInitialized
+var 003E259C s32 sNdmSession
+var 003E25CC s32 sSrvNotificationSemaphore
+var 003E25D0 S_00293410* sSrvNotificationHandlers
+var 003E25C8 s32 sSrvInitializeCount
+var 003E23F0 u8 sRegion
+var 003E23F1 u8 sLanguage
+var 003E25DC bool sIsCrc16TableInitialized
+var 003E25DD bool sIsCrc32TableInitialized
+var 003E23F9 bool sIsAppletInitialized
+var 003E23FB bool sIsAppletActive
+var 003E2402 bool sIsExpectedToCloseApplication
+var 003E24A4 s32 sAppletId
+var 003E24A8 s32 sAppletAttributes
+var 003E24AC s32 sAptParameterEvent
+var 003E24B4 s32 sAptNotificationEvent
+var 003E24B8 s32 sAptThreadExitEvent
+var 003E2414 bool sIsAptThreadExiting
+var 003E2518 void* sSleepQueryCallback
+var 003E2558 void* sSleepQueryCallbackArg
+var 003E251C void* sSleepCanceledCallback
+var 003E255C void* sSleepCanceledCallbackArg
+var 003E2524 void* sAwakeCallback
+var 003E2564 void* sAwakeCallbackArg
+var 003E2418 void* sAptMessageCallback
+var 003E2428 void* sAptMessageCallbackArg
+var 003FA910 u16 sCrc16Table[256]
+var 003FAB10 u32 sCrc32Table[256]
+var 003E23E8 sead::GameFrameworkCtrStereo* sGameFramework
+var 003E23EC sead::GfxMemoryMgrCtr* sGfxMemoryMgr
+var 003E26CC sead::GraphicsCtr* sGraphics
+var 003E26C8 sead::FrameBufferCtr* sBoundFrameBuffer
+var 003E26E4 sead::ResourceMgr* sResourceMgr
+var 003E2614 sead::ThreadMgr* sThreadMgr
+var 003E2604 sead::PrimitiveRenderer* sPrimitiveRenderer
+var 003E26DC sead::Random* sGlobalRandom
+var 003E23B8 S_00104E70* sHeapMgr
+var 003E23BC sead::Arena* sArena
+var 003F73D0 s32 sRootHeapNum
+var 003F73D8 sead::Heap** sRootHeaps
+var 003FAF10 sead::Color4f sColorBlack
+var 003FAF20 sead::Color4f sColorGray
+var 003FAF30 sead::Color4f sColorWhite
+var 003FAF40 sead::Color4f sColorRed
+var 003FAF50 sead::Color4f sColorGreen
+var 003FAF70 sead::Color4f sColorYellow
+var 003FAF80 sead::Color4f sColorMagenta
+var 003FAF90 sead::Color4f sColorCyan
+var 003E23D4 s32 sFileLoaderThreadPriority
+var 003E23E4 s32 sSaveDataThreadPriority
+var 003E26E8 sead::IDisposer* sResourceMgrDisposer
+var 003E26C4 sead::FileDeviceMgr* sFileDeviceMgrDisposer
+var 003E2608 sead::IDisposer* sPrimitiveRendererDisposer
+var 003E2618 sead::IDisposer* sThreadMgrDisposer
+var 003FA6E8 nn::os::AddressSpaceManager sSharedMemoryAddressSpace
+var 003FA6D0 nn::os::AddressSpaceManager sMemoryBlockAddressSpace
+var 003E25D4 nn::os::Thread sSrvNotificationThread
+var 003E24C4 nn::os::Thread sAptNotificationThread
+var 003E242C nn::os::LightEvent sAptParameterReceivedEvent
+var 003E23FE u8 sHomeButtonState
+var 003E23FF u8 sSleepNotificationState
+var 003E2401 bool sIsPowerButtonPressed
+var 003E2403 bool sIsPowerButtonNotified
+var 003E2404 bool sIsShutdownNotified
+var 003E2405 bool sIsOrderedToClose
+var 003E2406 u8 sTransitionState
+var 003E2424 s32 sPendingAptCommand
+var 003E24A0 s32 sNoHandle
+var 003E25A8 void* sResultPanicHandler
+var 003FA430 u8 sFatalErrorType
+var 003FA434 s32 sFatalErrorResult
+var 003FA438 u32 sFatalErrorAddress
+var 00430A88 sead::Matrix34f sIdentityMatrix34
+var 00430BF8 sead::Matrix44f sIdentityMatrix44
+var 00430740 sead::Vector4f sUnitW
+var 004245F0 sead::PrimitiveVertex sQuadVertices[4]
+var 00424680 sead::PrimitiveVertex sCubeVertices[8]
+var 003A872E u16 sQuadIndices[6]
+var 003A873A u16 sCubeIndices[36]
+var 003EF1A0 s32 sQuadVerticesGuard
+var 003EF1A4 s32 sCubeVerticesGuard
+var 003EF014 u32 sVertexBufferBase
+var 00430780 sead::Vector4f sDefaultUvSize
+var 00430790 sead::Vector4f sDefaultUvSource
+var 003E26BC sead::ControllerMgr* sControllerMgr
+var 004304C4 CLocale sLocale
+var 003E24E0 s32 sInfiniteTimeoutLow
+var 003E24E4 s32 sInfiniteTimeoutHigh
+var 003E26F0 s32 sTickFrequencyLow
+var 003E26F4 s32 sTickFrequencyHigh
+var 003E24BC s32 sStartSenderId
+var 003E24C0 u32 sStartParameterSize
+var 003E2415 u8 sStartReason
+var 003E23FA bool sIsAppletUsed
+var 003E23FC bool sHasGraphicsRight
+var 003E2408 bool sIsAppletStarted
+var 003E2484 void* sCloseParameter
+var 003E2488 u32 sCloseParameterSize
+var 003E2504 void* sHomeButtonCallback
+var 003E2544 void* sHomeButtonCallbackArg
+var 003E2508 void* sRequestCallback
+var 003E2548 void* sRequestCallbackArg
+var 003E250C void* sMessageCommandCallback
+var 003E254C void* sMessageCommandCallbackArg
+var 003E2510 void* sDspSleepCallback
+var 003E2550 void* sDspSleepCallbackArg
+var 003E2514 void* sDspWakeUpCallback
+var 003E2554 void* sDspWakeUpCallbackArg
+var 003E2520 void* sSleepAcceptedCallback
+var 003E2560 void* sSleepAcceptedCallbackArg
+var 003E2528 void* sShutdownCallback
+var 003E2568 void* sShutdownCallbackArg
+var 003E252C void* sPowerButtonCallback
+var 003E256C void* sPowerButtonCallbackArg
+var 003E2530 void* sLeaveCallback
+var 003E2570 void* sLeaveCallbackArg
+var 003E2534 void* sCloseRequestCallback
+var 003E2574 void* sCloseRequestCallbackArg
+var 003E2538 void* sCloseCallback0
+var 003E2578 void* sCloseCallbackArg0
+var 003E253C void* sCloseCallback1
+var 003E257C void* sCloseCallbackArg1
+var 003E2540 void* sReceiveCallback
+var 003E2580 void* sReceiveCallbackArg
+var 003E25A0 s32 sMainThreadLocalStorage
+var 003E2644 bool sIsFlushGathered
+var 003E2695 bool sIsVramShared
+var 003E26A8 s32 sGspSession
+var 003E26F8 const char* sSoundArchivePath
+var 003F361C sead::SafeString sEmptyString
+var 003F93F0 nn::srv::NotificationHandler sTerminateHandler
+var 0041D0D0 nngx::DisplayBuffer* sUpperRightDisplayBuffer
+var 0041D104 s32 sDisplayMode
+var 003E2381 bool sIsLatencyEmulationEnabled
+local 00100354 rootHeapNum=0,0.6.F0 previousHeap=d,1.0.r5 previousHeap2=23,1.0.r6 systemKit=12,0.1.r0 awakeEvent=28,0.53.r0 isCloseExpected=75,0.11.r0 shaderBinary=90,0.41.r4
+local 00100760 limitName=b14 currentValues=b10
+local 001007D4 result=0,0.3.r0 addedSize=10,0.1.r0
+local 001008D8 rootHeapNum=0,0.3.F0 rootHeap=8,1.0.r2 systemHeap=a,0.14.r0 resourceHeap=a,0.30.r0 previousHeap=2d,1.0.r7 fileDeviceHeap=3c,0.13.r5 previousHeap2=4b,1.0.r6
+local 00100B00 framework=3c,1.0.r4 lowerSize=b18 upperSize=b20
+local 00100C7C language=0,0.2.r0 languageId=1c,1.0.r0
+local 00100D78 previousHeap=4,1.0.r4 memorySystem=d,1.3.r0
+local 00100E48 szsName=b30 archiveFactory=0,0.7.r0 factory=f,1.0.r1 workBuffer=24,0.6.r7 szsDecompressor=24,0.13.r0 extensionTop=50,0.3.r9 oldExtension=50,0.7.r1 newExtension=63,0.5.r0 bufferSize=74,0.0.r0 length=7b,0.10.r0 resourceSystem=90,0.5.r0
+local 0010117C region=e,1.0.r0
+local 001012C8 serviceName=6,0.1.r4 initializeResult=6,0.2.r0 result=14,1.0.r4 handleResult=16,0.6.r0
+local 0010139C result=7,0.0.r0 suspendResult=10,0.3.r0
+local 00101414 result=0,0.9.r0
+local 00101454 result=0,0.3.r0 threadResult=a,1.26.r0
+local 00101558 result=c,0.9.r0 initializeResult=31,0.8.r0 threadResult=77,0.22.r0 unlockResult=8f,0.3.r0
+local 00101800 result=5,0.3.r0 unlockResult=d,0.3.r0
+local 00101A18 crc=a,1.0.r0 shiftedCrc=7,1.0.r1 entry=e,0.0.r1
+local 00101A84 crc=a,1.0.r0 shiftedCrc=7,1.0.r1
+local 00101C8C previousHeap=0,0.45.r5 stationedHeap2=0,0.43.r0
+local 00101E64 categoryIndex=d,0.4.r7 categoryBuffer=d,0.5.r5 entryIter=b1040 archivesIter=b1038 entryCategory=b4c archiveName=b50 isLocalized=b54 localizedPath=be0 capacity=71,0.1.r1 bufferIndex=71,0.2.r0
+local 001020C0 bufferIndex=39,0.3.r0 categoryTable=46,0.2.r7
+local 00102270 previousHeap=b,0.3.r10 gfxHeap=1d,0.10.r0 gfxMemoryMgr2=2e,1.0.r5 displayHeight=57,0.13.k-72 displayHeight2=73,0.11.k-72 rowSize=a1,0.1.r2 upperFrameBuffer=a6,0.41.r0 lowerFrameBuffer=dd,0.4.r0 graphics=f1,0.6.r0
+local 001027D0 workBuffer=39,0.1.r0 thread=3e,0.2.r12
+local 001029E4 waitResult=5,0.9.r0 result=12,0.1.r0 handler=17,0.2.r0 handlerNode=20,0.0.r3 lastHandler=22,0.0.r2 signaledIndex=b18
+local 00102C50 events=b2c notification=b34 waitResult=19,0.6.r0 clearResult=78,0.2.r0 inquireResult=7e,0.4.r10 unlockResult=7e,0.8.r0 homeButtonState=a2,0.0.r0 sleepState=b7,0.0.r0 sleepResult=db,0.3.r0 result=19,0.4.k-56 clearResult2=55,0.2.r0 clearResult3=38,0.2.r0
+local 0010338C memory=5,0.3.r0 fileDeviceMgr=a,1.1.r4 romMemorySize=1b,0.7.r0 romMemory=1b,0.11.r0 mainFileDevice=1b,0.23.r0
+local 00103738 rootHeapNum=a,0.3.F0 rootHeap=12,0.2.r5 threadHeap=12,0.8.r0
+local 001039E8 thread=0,0.5.r0 delegate=a,0.1.r0
+local 001CEB10 bindLabel=b68 waitLabel=b3c bindLabel2=b1068 runLabel=b2068 nextBindLabel=b103c nextListIndex=0,0.64.r0 nextBufferIndex=0,0.77.r0
+local 001CED1C nextBufferIndex=10,0.4.r0
+local 001CEE48 ticksLow=0,0.6.r0 ticksHigh=0,0.8.r1 vSyncCount=40,0.1.r0 elapsedNum=44,1.1.r5 currentVSyncCount=15,0.2.r5 elapsedNum2=1b,1.1.r0
+local 001CF1FC ticksHigh=0,0.8.r5 ticksLow=25,0.0.r0
+local 001CF2C4 previousHeap=3,1.0.r0
+local 001DC6AC lastRequestIndex=11,0.2.r7 requestSize=b2c flushSize=2d,0.11.r1 commandSize=4f,0.6.r1 patch=a,0.1.r4 nextPatch=21,0.1.r5
+local 001E8C90 requests=b18 request=0,0.10.r0 flags=0,0.12.r1 requestNum=b14
+local 001E956C requests=b18 request=0,0.11.r0 requestNum=b14
+local 001EF688 boolFlags=17,1.2.r3 info=6,0.7.r9 command=6,0.8.r4 floatRegister=17,1.0.r1 intRegister=17,1.1.r10 isGeometry=14,1.0.r2 constantNum=6,0.12.r12 constantOffset=15,0.1.r2 floatHeader=1e,0.1.r5 constant=20,0.1.r12 constantType=20,0.3.r6 lastCommand=2a,0.17.r1 registerIndex=2a,0.0.r12
+local 001EF824 constant=5,0.2.r2 stream=11,0.1.r3 isUsed=11,0.2.r2
+local 001EF92C constant=15,0.8.r0
+local 0021662C isUnit0Enabled=d,1.0.r2 enabledBits=10,0.0.r3 unitBits=14,0.4.r3
+local 002166C8 commandEnd=a,0.14.r0 restNum=0,0.3.r4 burstCommand=1c,0.0.r9
+local 0021E964 keptBlock=11,1.0.r5
+local 0021EBD4 previousHeap=e,1.0.r7
+local 0021EC94 direction=22,1.0.r3 heapName=b30 parentTask=2a,0.0.r1
+local 002204F4 unit=2,0.2.r2
+local 002206D8 colorRate=c,0.19.r1
+local 00220A64 symbols=6,0.3.r9 names=6,0.5.r8 nameLength=6,0.8.r11 symbolInfo=14,0.0.r5 difference=14,0.5.r0 nextLetter=1d,0.1.r0 start=22,0.4.r0 end=22,0.9.r1
+local 00220BC8 restInfoNum=0,0.5.r2 header=0,0.9.r0 infoOffset=d,0.0.r3 swizzleWordNum=14,0.5.r2 swizzles=14,0.8.r0 source=1f,0.1.r0 destination=1f,0.2.r1 restPairNum=25,0.2.r12
+local 00220EFC positions=0,0.7.r0 texCoords=f,0.4.r0
+local 0022107C currentMesh=7,0.5.r7 command=7,0.6.r5 oldMesh=17,0.0.r0 oldMesh2=48,0.0.r0 viewMatrix=7,0.3.r9 projectionMatrix=7,0.4.r10 viewMatrix44=ba8 viewProjection=b68 lineViewMatrix44=b1068 lineViewProjection=b10a8 uniformCommand=1e,0.17.r7 lineUniformCommand=4f,0.17.r7 uvCommand=99,0.7.r0 uniformEnd=1e,0.40.r0 combinerEnd=99,0.48.r0 widthRegister=4f,0.44.r3 width=4f,0.47.s0 height=4f,0.47.s1
+local 00221450 isByte=0,0.3.F0 addressOffset=0,0.6.r4
+local 00221514 dataCommand=0,0.35.r0 stream=22,0.3.r1 strideSize=2c,0.1.r8 elementIndex=68,0.0.r1 elementNum=68,0.2.r9 elementSize=34,0.1.r12 attributeNum=0,0.2.r2 streamNum=7e,0.0.r1 constant=8f,0.2.r1 valueCommand=97,0.4.r8
+local 0024A194 usedSize=0,0.5.r0 flags=36,0.14.r1
+local 0024A6F4 displayState=b,0.0.r4 displayBuffer=b,0.2.r1 bufferFormat=b,0.3.r0 pixelSize=11,1.0.r0 lcdFormat=11,1.1.r2 bufferWidth=2b,0.9.r8 formatBits=36,0.1.r12 stride=36,0.3.r1 leftAddress=36,0.5.r8 rightAddress=49,0.11.r9 lcdSetting=3e,0.0.r2 activeIndex=55,0.0.r3 oldIndex=55,0.10.r0
+local 0024A910 dstAddress=b28 dstWidth=b24 dstHeight=b2c dstFormat=b20 srcAddress=1e,0.7.r5
+local 00295F7C infoSets=0,0.18.r0 infoSet=16,0.0.r1 freeSet=16,0.4.r5 info=16,0.7.r7
+local 002E09A8 colorCommand=0,0.25.r0
+local 002E0BB4 position1=0,0.19.r0 texCoord1=0,0.27.r0
+local 002E0D24 shader=0,0.5.r0 commandBuffer=39,0.10.r0 commandEnd=39,0.15.r5 lineCommandBuffer=88,0.10.r0 lineCommandEnd=88,0.15.r5 freeSize=39,0.4.r0 commandNum=4c,0.2.r2 lineFreeSize=88,0.4.r0 lineCommandNum=9b,0.2.r2 vertices=b129c boxIndices=9b,0.38.r1 smallIndex=9b,0.211.r0 smallCount=9b,0.212.r5 largeIndex=198,0.16.r0 largeCount=198,0.17.r7
+local 002E1CF0 latitude=10,0.8.s17 height=10,0.11.s16 ringRadius=10,0.15.s20 vertexIndex=24,0.2.r7 longitude=24,0.7.s18 positionX=31,0.2.s17 positionZ=31,0.7.s0 column0=31,0.5.s1 topIndex=4a,0.12.r0 bottomIndices=65,0.0.r5 restNum=65,0.2.r8 ringNum=76,0.0.r0 isOddRing=7b,0.3.r9 nextColumn=80,0.3.r7 column=80,0.6.r6 restNum2=80,0.7.r10 nextRing=80,0.9.r11 ringIndices=80,0.8.r5 upperIndex=8a,0.6.r0 lowerIndex=8a,0.13.r0 topIndices=ac,0.8.r5 restNum3=ac,0.2.r8 nextColumn2=ac,0.3.r7 column2=ac,0.5.r6
+local 002E2034 capIndexNum=0,0.6.k-80 angle=11,0.5.s17 positionZ=11,0.14.s0 bottomIndex=11,0.25.r0 bottomCenter=3c,0.9.r0 topIndices=51,0.0.r8 bottomIndices=51,0.5.r4 restNum=51,0.3.r10 nextIndex=5b,0.3.r1 sideIndices=6f,0.5.r4 restNum2=6f,0.2.r10 lowerIndex=75,0.0.r8 nextIndex2=75,0.5.r1
+local 002F1884 contextNum=7,0.2.F0 context=e,1.0.r7 resultPointer=3c,0.4.r0 createdSignal=3c,0.5.r5 slotNode=44,0.0.r0 nextNode=4f,0.1.r4 slotDelegate=46,0.2.r0 slotNode2=53,0.9.r5 slot=5e,0.0.r4 slotList=63,0.0.r8
+local 003187B4 previousHeap=a,0.2.r5 newGameSystem=d,0.1.r0
+local 0031889C newSoundSystem=0,0.13.r0 systemTaskArg=bf8
+local 00337A40 nextCommand=69,0.5.r0 samplerCommand=8,0.16.r3 isShadow=19,0.0.r1 samplerBits=27,0.1.r12 fixedLodBias=3b,0.0.r2 scaledLodBias=46,0.3.s0
+local 00337CDC nextCommand=56,0.6.r0 samplerCommand=8,0.13.r1 samplerBits=21,0.1.r2 fixedLodBias=2b,0.8.r2 scaledLodBias=40,0.3.s0
+local 00390C30 antialiasBits=10,0.0.r6 xScale=10,0.1.r5 yScale=10,0.2.r7 srcFormatBits=16,1.0.r12 pixelSize=30,1.0.r3 dstFormatBits=30,1.1.r14 formatFlags=4d,0.17.r12 flipFlags=68,1.0.r1 flippedAddress=7a,0.4.r1 widthDifference=74,0.1.r1 blockWidth=76,1.0.r14 skippedSize=7a,0.2.r1 transferFlags=81,0.3.r1 displayState=8a,0.6.r0

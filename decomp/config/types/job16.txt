@@ -1,0 +1,780 @@
+class 003C85B4 SwingMapParts
+class 003BF48C SwingMapPartsNrvWaitSwitch
+class 003BF49C SwingMapPartsNrvSwing
+class 003D5604 SwingLift
+class 003BF464 SwingLiftNrvStandBy
+class 003BF474 SwingLiftNrvSwing
+class 003C8674 TrampleSwitch
+class 003BF7DC TrampleSwitchNrvOffWait
+class 003BF7EC TrampleSwitchNrvReaction
+class 003BF7FC TrampleSwitchNrvOnWait
+class 003C870C WarpAreaPoint
+class 003BFA34 WarpAreaPointNrvWait
+class 003BFA44 WarpAreaPointNrvCloseWipe
+class 003BFA54 WarpAreaPointNrvBindWait
+class 003BFA64 WarpAreaPointNrvFallStart
+class 003BFA74 WarpAreaPointNrvFall
+class 003BFA84 WarpAreaPointNrvLand
+class 003C87A4 WaterFlowCube
+class 003BFD84 WaterFlowCubeNrvWait
+class 003CB714 WaterFlowHolder
+class 003C885C WheelMapParts
+class 003BFD94 WheelMapPartsNrvWait
+class 003C88F4 WindowConfirm
+class 003B267C WindowConfirmNrvAppear
+class 003B268C WindowConfirmNrvWait
+class 003B269C WindowConfirmNrvCancel
+class 003B26AC WindowConfirmNrvDecide
+class 003D1170 KinopioHousePresentMessage
+class 003B6A28 KinopioHousePresentMessageNrvWait
+class 003B6A38 KinopioHousePresentMessageNrvStartPuppet
+class 003B6A48 KinopioHousePresentMessageNrvMessage
+class 003C8944 WindowMessage
+class 003B27EC WindowMessageNrvStartPuppet
+class 003B27FC WindowMessageNrvAppear
+class 003B280C WindowMessageNrvWait
+class 003B281C WindowMessageNrvEnd
+class 003B282C WindowMessageNrvPageOut
+class 003B283C WindowMessageNrvPageIn
+class 003C8A2C BlockStateItem
+class 003C0F34 BlockStateItemNrvWait
+class 003C0F44 BlockStateItemNrvEnd
+class 003C0F54 BlockStateItemNrvCoin10
+class 003C0F64 BlockStateItemNrvCoinRandom10
+class 003CCCB8 BlockStateCoin10
+class 003D0730 BlockStateCoinRandom10
+class 003CDE6C KickStoneStateHole
+class 003C0EF8 KickStoneStateHoleNrvFall
+class 003C8994 BlockBrickItem
+class 003BD044 BlockBrickItemNrvBlockItem
+class 003CB728 BlockTransparent
+class 003BD1CC BlockTransparentNrvWait
+class 003BD1DC BlockTransparentNrvBlockItem
+class 003CCCE0 BlockQuestionLong
+class 003BD184 BlockQuestionLongNrvBlockItem
+class 003BD194 BlockQuestionLongNrvFix
+class 003C8A54 BlockNoteSuper
+class 003BD0B0 BlockNoteSuperNrvNote
+class 003BD0C0 BlockNoteSuperNrvBindWait
+class 003BD0D0 BlockNoteSuperNrvJump
+class 003BD0E0 BlockNoteSuperNrvLand
+class 003C8AEC BlockRailCurve
+class 003C8B98 BlockStateNote
+class 003C0FF4 BlockStateNoteNrvWait
+class 003C1004 BlockStateNoteNrvDepress
+class 003C1014 BlockStateNoteNrvJump
+class 003C1024 BlockStateNoteNrvReaction
+class 003D4734 BlockNote
+class 003BD064 BlockNoteNrvNote
+class 003D019C BoomerangBrosBoomerang
+class 003C06AC BoomerangBrosBoomerangNrvHold
+class 003C06BC BoomerangBrosBoomerangNrvMove
+class 003C06CC BoomerangBrosBoomerangNrvBrake
+class 003C06DC BoomerangBrosBoomerangNrvStop
+class 003C06EC BoomerangBrosBoomerangNrvReturn
+class S_C_003D019C_68 BoomerangBrosBoomerangParam
+class 003C8BD4 CoinRedStarter
+class 003D3460 CoinRed
+class 003BD6B4 CoinRedStarterNrvWait
+class 003BD6C4 CoinRedStarterNrvGet
+class 003BD6D4 CoinRedStarterNrvTimer
+class 003BD6E4 CoinRedStarterNrvSuccess
+class 003BD6F4 CoinRedStarterNrvFail
+class 003B77DC CourseSelectStateStartNrvSave
+class 003B77EC CourseSelectStateStartNrvInterval
+class 003B77FC CourseSelectStateStartNrvMessage
+class 003B780C CourseSelectStateStartNrvSpecialDokan
+class 003C8C84 CourseSelectBG
+class 003B7CB0 CourseSelectBGNrvAppear
+class 003B7CC0 CourseSelectBGNrvWait
+class 003B7CD0 CourseSelectBGNrvBestTime
+class 003C8CD4 DemoActor
+class 003B8B60 DemoActorNrvWait
+class 003B8D20 DemoEndRollNrvCompletePhoto
+class 003D4944 DemoScene
+class 003B192C DemoSceneNrvStart
+class 003B6CB4 DokanWorldWarpNrvWait
+class 003B6CC4 DokanWorldWarpNrvMoveToCenter
+class 003B6CD4 DokanWorldWarpNrvEnter
+class 003B6CE4 DokanWorldWarpNrvEnd
+class 003D1D4C Poo
+class 003BC1B0 PooNrvWaitFirst
+class 003BC1C0 PooNrvAppearFirst
+class 003BC1D0 PooNrvHide
+class 003BC1E0 PooNrvAppear
+class 003BC1F0 PooNrvThrow
+class 003BC200 PooNrvThrowWait
+class 003BC210 PooNrvDisappear
+class 003BC220 PooNrvPressDown
+class 003BC230 PooNrvBlowDown
+class 003B7F28 FileSelectMenuNrvAppear
+class 003B7F38 FileSelectMenuNrvSelectFile
+class 003B7F48 FileSelectMenuNrvSelectCopyDst
+class 003B7FD8 FileSelectMenuNrvSelectMii
+class 003B7FF8 FileSelectMenuNrvConfirm
+class 003B8038 FileSelectMenuNrvRenewFile
+class S_001C73CC MiiTexture
+class 003AE88C ProductStateTitleNrvDestroy
+class S_001CABC0 MiiIconDrawer
+class S_001C74A4 MiiTextureHolder
+class S_0024D674 MiiTextureEntry
+class 003D8D10 nw::snd::SoundArchivePlayer
+class S_0021541C_34 nw::lyt::TexMap
+same S_00145114 TimerSePlayer
+same S_001464F4 WindowMessage
+same S_001465F4 WindowMessage
+same S_001466F4 WindowMessage
+same S_00147D40 BlockStateNote
+same S_001482D0 BlockStateNote
+same S_001BCA6C al::RailKeeper
+same S_00260E50 al::RailKeeper
+same S_0015529C WindowInterval
+same S_0014A034 CourseSelectBG
+same S_0014A7CC PhotoLayout
+same S_0014A858 DemoBase
+same S_001CAB88 MiiTexture
+same S_001E2D64 sead::AudioPlayer
+same S_0024C12C MiiIconDrawer
+same S_0024D674_ MiiTextureHolder
+same S_002496F0 al::SensorHitGroup
+same S_0024F0A8 al::HitSensorDirector
+same S_001D3774 al::BgmLineDirector
+same S_0032C3E0 ItemStockDirector
+enum Sound/TimerSeState s32 { cTimerSeState_None = 0, cTimerSeState_Normal = 1, cTimerSeState_Fast = 2 }
+enum Item/CoinRedStarterItemKind u8 { cCoinRedStarterItemKind_SuperLeaf = 0, cCoinRedStarterItemKind_FireFlower = 1, cCoinRedStarterItemKind_BoomerangFlower = 2 }
+file C_003C85B4 MapObj/SwingMapParts
+file C_003D5604 MapObj/SwingLift
+file F_00145040 Sound/TimerSe
+file C_003C864C Sound/TimerSePlayer
+file C_003C8674 MapObj/TrampleSwitch
+file C_003C870C MapObj/WarpAreaPoint
+file C_003C87A4 MapObj/WaterFlowCube
+file C_003CB714 MapObj/WaterFlowHolder
+file C_003C885C MapObj/WheelMapParts
+file F_00145D6C MapObj/WheelMapPartsExeWait
+file C_003C88F4 Layout/WindowConfirm
+file C_003C8944 Layout/WindowMessage
+file C_003C8A2C MapObj/BlockStateItem
+file F_00146B68 MapObj/BlockStateItemAppear
+file C_003C8994 MapObj/BlockBrickItem
+file C_003CB728 MapObj/BlockTransparent
+file C_003CCCE0 MapObj/BlockQuestionLong
+file C_003C8A54 MapObj/BlockNoteSuper
+file C_003C8AEC MapObj/BlockRailCurve
+file F_0014788C MapObj/BlockRailRider
+file C_003C8B98 MapObj/BlockStateNote
+file F_001486C4 MapObj/BlockStateNoteExeJump
+file F_001482D0 MapObj/BlockStateNoteJumpPuppet
+file C_003D4734 MapObj/BlockNote
+file C_003D019C Enemy/BoomerangBrosBoomerang
+file F_00148A5C Boss/BunbunHitReaction
+file F_001491A8 Library/Camera/CameraReset
+file C_003C8BC0 Library/Camera/CameraDirector
+file F_00149244 Camera/CameraOrigin
+file C_003C8BD4 Item/CoinRedStarter
+file C_003C8C74 Item/CoinRedStarterGetCoin
+file F_00149BF8 Layout/CourseSelectLayoutUpdate
+file C_003D11EC Scene/CourseSelectStateStart
+file C_003C8C84 Layout/CourseSelectBG
+file C_003B7CC0 Layout/CourseSelectBGExeWait
+file C_003C8CD4 Demo/DemoActor
+file C_003C8D94 Demo/DemoBase
+file C_003C8DBC MapObj/DokanWorldWarp
+file F_0014AC28 Enemy/EnemyMsgUtil
+file C_003D1D4C Enemy/Poo
+file C_003C8E74 Layout/FileSelectMenu
+file F_0014AED4 Layout/FileSelectMenuExeConfirm
+file F_0014B52C Layout/FileSelectMenuExeRenewFile
+file F_0014BA0C Layout/FileSelectMenuExeAppear
+file C_003AE88C Sequence/ProductStateTitleNrvDestroy
+file F_0014C0E0 Save/CourseRecordsUpdate
+file F_0014C3D8 Save/GameDataHolderRead
+note SwingMapParts A piece of the map that swings around its side axis; with Arg7 it waits until the player steps on it, with a switch until that is on.
+note SwingLift A lift on a pendulum; its step turns against the swing, so that it stays level.
+note TimerSePlayer The ticking of everything that has a time limit; one player for all of them, so that it is heard only once.
+note TrampleSwitch The P switch that is pressed by jumping on it; it stays pressed.
+note WarpAreaPoint When the player enters one of its areas, the screen closes and the player falls from this point.
+note WaterFlowCube A box of flowing water that pushes swimmers up its axis; the speed swings between two values.
+note WaterFlowHolder The flows of a stage; swimmers ask it for the one they are in.
+note WheelMapParts A wheel that the player turns by walking on it; on a rail it rolls along.
+note WindowConfirm A window with a question and two buttons, yes (0) and no (1).
+note KinopioHousePresentMessage A Kinopio House with a present: who enters the area is told whose Mii left it.
+note WindowMessage The window with the texts of the game, page by page, with a Mii beside it if there is one; the player stands still for it.
+note BlockStateItem The part of a block that gives its item: one item, or coins for as long as it is hit.
+note KickStoneStateHole A kicked stone that reached a hole: it hops over the edge and falls in.
+note BlockBrickItem A brick that has an item in it.
+note BlockTransparent An invisible block; it is there only once the player jumps against it from below.
+note BlockQuestionLong The question block three blocks wide; used up, it stays as a solid block.
+note BlockNoteSuper The note block that throws the player up to another place: the screen closes on the way up and opens over the landing point.
+note BlockRailCurve A quarter of a circle.
+note BlockStateNote What the note blocks do: they give way under the player, then throw the player up, higher if A is pressed in time or after a hip drop.
+note BlockNote A note block that the player bounces on.
+note BoomerangBrosBoomerang It flies out, stops in the air for a moment and comes back.
+note CoinRedStarter The red ring: going through it makes five red coins appear for a short time, and all of them give an item.
+note CourseSelectStateStart The start of the course selection: saves the game, tells about new things and proposes a break.
+note 0015529C It appears when 30 minutes have gone by since the last time.
+note CourseSelectBG The background of the course selection on the bottom screen: the course numbers on the map and the best times.
+note 0014A034 The best time and the time to beat take turns every 62 steps.
+note DemoActor A model that a demo moves; its placement gives the archive's name.
+note DemoScene The scene of the demo stages: the stage's name decides which demo runs.
+note DokanWorldWarp The pipe that leads to another world: the player crouches on it, goes to its middle and down.
+note Poo It comes out of its manhole, throws spanners, coins or Bob-ombs and hides again.
+note FileSelectMenu The choice of the save file on the bottom screen, with copying, erasing and changing a file's Mii.
+note MiiTexture A picture in memory that a Mii is drawn into.
+note 0014AED4 Asks before a file is copied or erased and then does it.
+note 0014B52C The file's picture is replaced: by the copy, or by an empty file.
+note ProductStateTitleNrvDestroy Frees the title's scene, and goes on to load the second set of resident resources if they are not there yet.
+note TitleSceneNrvFileSelect Runs the choice of the save file, over the title's own music and pictures.
+note MiiIconDrawer Draws Miis into textures, with a depth buffer that all of them share.
+note MiiTextureHolder The pictures of Miis made so far, by Mii and background color.
+note 00273A20 Sets the volumes of all sound effect groups by a preset, for as long as it is called.
+field SwingMapParts 60 sead::Quatf mStartQuat
+field SwingMapParts 70 al::SwingMovement* mSwingMovement
+field SwingMapParts 74 bool mIsStartByTouch
+field SwingLift 60 al::SwingMovement* mSwingMovement
+field SwingLift 64 f32 mSwingAngle
+field SwingLift 68 f32 mStepAngle
+field SwingLift 6C bool mIsStartByTouch
+field SwingLift 70 f32 mPrevAngle
+field SwingLift 74 bool mIs10M
+field TimerSePlayer C TimerSeState mState
+field TrampleSwitch 60 al::CollisionObj* mOffCollision
+field TrampleSwitch 64 al::MtxConnector* mMtxConnector
+field TrampleSwitch 68 sead::Vector3f mConnectedTrans
+field TrampleSwitch 74 sead::Quatf mConnectedQuat
+field WarpAreaPoint 60 PlayerBindPuppet* mPuppet
+field WarpAreaPoint 64 al::AreaObjGroup* mAreaGroup
+field WarpAreaPoint 68 sead::Vector3f mBindPos
+field WarpAreaPoint 74 al::CameraTicket* mCameraTicket
+field WaterFlowCube 64 f32 mSpeed
+field WaterFlowCube 68 f32 mMaxSpeed
+field WaterFlowCube 6C f32 mMinSpeed
+field WaterFlowCube 70 s32 mCycleTime
+field WaterFlowCube 74 f32 mEndSpeed
+field WaterFlowCube 78 sead::Matrix34f mBaseMtx
+field WaterFlowCube A8 sead::Matrix34f mEffectMtx
+field WaterFlowCube D8 al::AreaShape* mAreaShape
+field WaterFlowHolder 4 sead::PtrArrayImpl* mFlows
+field WheelMapParts 60 al::SwitchKeepOnAreaGroup* mSwitchKeepOnAreaGroup
+field WheelMapParts 64 al::SwitchOnAreaGroup* mSwitchOnAreaGroup
+field WheelMapParts 68 sead::Quatf mStartQuat
+field WheelMapParts 78 sead::Vector3f mSideDir
+field WheelMapParts 84 sead::Vector3f mFrontDir
+field WheelMapParts 90 f32 mRailDegree
+field WheelMapParts 94 f32 mRotateDegree
+field WheelMapParts 98 f32 mRotateSpeed
+field WheelMapParts 9C f32 mAccel
+field WheelMapParts A0 f32 mPlayerOffset
+field WheelMapParts A4 bool mIsRailForward
+field WindowConfirm 30 ButtonGroup* mButtonGroup
+field KinopioHousePresentMessage 8 PlayerPuppet* mPuppet
+field KinopioHousePresentMessage C char16* mText
+field WindowMessage 30 al::SimpleLayoutAppearWaitEnd* mGuideAButton
+field WindowMessage 34 al::WipeSimple* mWipeDark
+field WindowMessage 38 PlayerPuppet* mPuppet
+field WindowMessage 3C al::MessageHolder* mMessageHolder
+field WindowMessage 40 const char* mLabel
+field WindowMessage 44 const char16* mText
+field WindowMessage 48 bool mIsShowMii
+field BlockStateItem C al::LiveActor* mActor
+field BlockStateItem 10 ItemType mItemType
+field BlockStateItem 14 BlockEmpty* mBlockEmpty
+field BlockStateItem 18 C_003C9364* mPropellerBlock
+field BlockStateItem 1C al::FunctorBase* mAppearFunctor
+field BlockStateItem 20 BlockStateCoin10* mStateCoin10
+field BlockStateItem 24 BlockStateCoinRandom10* mStateCoinRandom10
+field BlockStateItem 28 bool mIsHitByRolling
+field BlockStateItem 2C s32 mAppearDir
+field BlockStateItem 30 bool mIsAppearForward
+field BlockStateItem 34 const char* mAppearSeName
+field BlockStateItem 38 sead::Vector3f mClippingTrans
+field BlockStateItem 44 SnowCover* mSnowCover
+field BlockStateCoin10 C al::LiveActor* mActor
+field BlockStateCoin10 10 s32 mTimer
+field BlockStateCoin10 14 s32 mCoinNum
+field BlockStateCoin10 18 s32 mMaxCoinNum
+field BlockStateCoin10 1C s32 mHitInterval
+field BlockStateCoin10 20 al::FunctorBase* mAppearFunctor
+field BlockStateCoinRandom10 C al::LiveActor* mActor
+field BlockStateCoinRandom10 10 s32 mTimer
+field BlockStateCoinRandom10 14 s32 mCoinNum
+field BlockStateCoinRandom10 18 s32 mMaxCoinNum
+field BlockStateCoinRandom10 1C s32 mHitInterval
+field KickStoneStateHole 10 sead::Vector3f mStartTrans
+field KickStoneStateHole 1C sead::Vector3f mHoleTrans
+field KickStoneStateHole 28 sead::Vector3f mHoleUp
+field KickStoneStateHole 34 f32 mHoleRadius
+field KickStoneStateHole 38 f32 mHoleDepth
+field KickStoneStateHole 3C sead::Vector3f mTrans
+field KickStoneStateHole 48 f32 mRadius
+field BlockBrickItem 60 BlockStateItem* mStateBlockItem
+field BlockTransparent 60 BlockStateItem* mStateBlockItem
+field BlockQuestionLong 60 BlockStateItem* mStateBlockItem
+field BlockQuestionLong 64 s32 mHitSeInterval
+field BlockQuestion 60 BlockStateItem* mStateBlockItem
+field BlockNoteSuper 60 PlayerBindPuppet* mPuppet
+field BlockNoteSuper 64 al::CameraTicket* mJumpCameraTicket
+field BlockNoteSuper 68 al::CameraTicket* mLandCameraTicket
+field BlockNoteSuper 6C sead::Vector3f mLandTrans
+field BlockNoteSuper 78 sead::Quatf mLandQuat
+field BlockNoteSuper 88 BlockStateNote* mStateNote
+field BlockNoteSuper 8C sead::Vector3f mBindPos
+field BlockNoteSuper 98 sead::Vector3f mClippingTrans
+field BlockNoteSuper A4 bool mIsKeepVelocity
+field BlockRailCurve 70 sead::Vector3f mCenter
+field BlockRailCurve 7C sead::Vector3f mSideDir
+field BlockRailCurve 88 sead::Vector3f mUpDir
+field BlockRailCurve 94 sead::Vector3f mFrontDir
+field BlockRailCurve A0 f32 mRadius
+field BlockRailCurve A4 f32 mLength
+field BlockStateNote C al::LiveActor* mActor
+field BlockStateNote 10 PlayerBindPuppet* mPuppet
+field BlockStateNote 14 s32 mJumpInputTimer
+field BlockStateNote 18 s32 mBindTimer
+field BlockStateNote 1C sead::Vector3f mStartTrans
+field BlockStateNote 28 sead::Vector3f mHitDir
+field BlockStateNote 34 f32 mReactionHeight
+field BlockStateNote 38 sead::Vector3f mPuppetOffset
+field BlockStateNote 44 f32 mHalfWidth
+field BlockStateNote 48 sead::Vector3f mSideDir
+field BlockStateNote 54 sead::Vector3f mUpDir
+field BlockStateNote 60 sead::Vector3f mFrontDir
+field BlockStateNote 6C bool mIsHighJump
+field BlockStateNote 70 sead::Vector3f mPlayerVelocity
+field BlockStateNote 7C s32 mClippingTimer
+field BlockStateNote 80 bool mIsSuper
+field BlockStateNote 81 bool mIsKeepVelocity
+field BlockNote 60 sead::Matrix34f mCollisionMtx
+field BlockNote 90 BlockStateNote* mStateNote
+field BlockNote 94 sead::Vector3f mClippingTrans
+field BlockNote A0 bool mIsKeepVelocity
+field BoomerangBrosBoomerangParam 0 const f32* mBrake
+field BoomerangBrosBoomerangParam 4 const s32* mStopTime
+field BoomerangBrosBoomerang 64 BoomerangBros* mHost
+field BoomerangBrosBoomerang 68 BoomerangBrosBoomerangParam* mParam
+field BoomerangBrosBoomerang 6C BrosWeaponHolder* mHolder
+field BoomerangBrosBoomerang 70 BoomerangBros* mCoinHost
+field BoomerangBrosBoomerang 74 sead::Vector3f mMoveDir
+field BoomerangBrosBoomerang 80 f32 mSpeed
+field BoomerangBrosBoomerang 84 s32 mMoveTime
+field BoomerangBrosBoomerang 88 f32 mColliderRadius
+field BoomerangBrosBoomerang 8C f32 mReach
+field BoomerangBros A0 s32 mBoomerangCoinNum
+field CoinRedStarter 64 sead::PtrArray<CoinRed> mCoins
+field CoinRedStarter 70 CoinRedStarterItemKind mItemKind
+field CoinRedStarter 74 sead::Matrix34f mShadowMtx
+field CoinRedStarter A4 sead::Vector3f mShadowSize
+field CoinRedStarter B0 s32 mTimer
+field CoinRedStarter B4 s32 mGotCoinNum
+field CoinRed 64 CoinRedStarter_60* mStarter
+field CoinRed 8C bool mIsInWater
+field CourseSelectStateStart C CourseSelectScene* mScene
+field CourseSelectStateStart 14 al::WipeSimple* mCinemaFrame
+field CourseSelectStateStart 18 WindowInterval* mWindowInterval
+field CourseSelectStateStart 1C sead::Matrix34f* mStartStageMtx
+field CourseSelectStateStart 20 sead::Matrix34f* mKoopaRunawayMtx
+field CourseSelectStateStart 24 sead::Matrix34f* mDokanWorldMapMtx
+field CourseSelectStateStart 2C const char* mMessageLabel
+field CourseSelectStateStart 30 MysteryBoxStreetPass* mMysteryBoxStreetPass
+field CourseSelectWorld 70 al::LiveActor* mBackGround
+field CourseSelectWorld 74 sead::PtrArrayImpl mCourses
+field CourseSelectWorld 80 sead::PtrArrayImpl mRoads
+field CourseSelectLayout 184 CourseSelectBG* mBG
+field CourseSelectLayout 188 CourseSelectMap* mMap
+field CourseSelectLayout 18C C_003CD1CC* mMarioCursor
+field CourseSelectLayout 190 C_003D02F4* mWorldButton
+field CourseSelectLayout 194 C_003CD17C* mLuigiButton
+field CourseSelectBG 30 s32 mCourseIndex
+field CourseSelectBG 34 s32 mMiiColor
+field CourseSelectBG 38 u16 mBestTime
+field CourseSelectBG 3A u16 mRivalTime
+field CourseSelectBG 3C s32 mMiiTexture
+field CourseSelectBG 40 s32 mRivalMiiTexture
+field CourseSelectBG 44 s32 mDefaultMiiTexture
+field DemoScene 34 sead::SafeString* mStageName
+field DemoScene 38 PlayerActor* mPlayer
+field DemoScene 3C DemoBase* mDemo
+field DemoScene 40 al::SimpleLayoutAppearWaitEnd* mCinemaFrame
+field DemoScene 44 al::SimpleLayoutAppearWaitEnd* mBlackBack
+field DokanWorldWarp 64 PlayerBindPuppet* mPuppet
+field DokanWorldWarp 68 DokanGuide* mDokanGuide
+field DokanWorldWarp 6C sead::Quatf mStartQuat
+field DokanWorldWarp 7C sead::Quatf mEndQuat
+field DokanWorldWarp 8C sead::Vector3f mStartTrans
+field DokanWorldWarp 98 sead::Vector3f mEndTrans
+field DokanWorldWarp A4 sead::Vector3f mDokanTrans
+field DokanWorldWarp B0 s32 mFloorTouchTimer
+field DokanWorldWarp B4 s32 mGuideTimer
+field DokanWorldWarp B8 bool mIsCaught
+field Poo 60 al::LiveActor* mHole
+field Poo 64 ThrowObjQueue mThrowObjs
+field Poo 74 const sead::Vector3f* mThrowVelocity
+field Poo 78 bool mIsFaceToPlayerFirst
+field Poo 7C EnemyStateBlowDown* mStateBlowDown
+field Poo 80 s32 mHideTime
+field FileSelectMenu 40 s32 mCopySourceIndex
+field FileSelectMenu 44 ButtonGroup* mFileButtons
+field FileSelectMenu 48 ButtonGroup* mInfoButtons
+field FileSelectMenu 50 ButtonBack* mButtonBack
+field FileSelectMenu 54 WindowConfirm* mConfirmWindows[3]
+field FileSelectMenu 60 WindowConfirmSingle* mResultWindows[3]
+field FileSelectMenu 6C WindowConfirmSingle* mNoMyMiiWindow
+field FileSelectMenu 70 WindowConfirmSingle* mCreatedWindow
+field FileSelectMenu 74 al::SimpleLayoutAppearWaitEnd* mHeadCopy
+field FileSelectMenu 78 al::SimpleLayoutAppearWaitEnd* mHeadDelete
+field FileSelectMenu 7C WindowConfirmSingle* mNextResultWindow
+field FileSelectMenu 84 ButtonBase* mDecidedButton
+field FileSelectMenu 8C bool mIsInfoButtonActive
+field FileSelectFile D bool mIsEnableInfo
+field FileSelectFile E bool mIsStarEffectOn
+field FileSelectFile F bool mIsEnableStarEffect
+field FileSelectFile 14 s32 mStarEffectIndex
+field FileSelectFile 18 MiiTexture* mMiiTexture
+field MiiTexture 0 void* mBuffer
+field MiiTexture 4 u8 mFormat
+field MiiTexture 8 s32 mWidth
+field MiiTexture C s32 mHeight
+field MiiTexture 10 u32 mBackgroundColor
+field GameDataCommon 38 bool mIsDateInitialized
+field MiiIconDrawer 0 void* mDepthBuffer
+field MiiIconDrawer 4 s32 mPixelNum
+field MiiTextureEntry 10 cfl::StoreData* mStoreData
+field MiiTextureEntry 14 s32 mColor
+field MiiTextureEntry 18 MiiTexture* mTexture
+field al::MiiSystem 18 MiiIconDrawer* mIconDrawer
+field al::MiiSystem 20 MiiTextureHolder* mTextureHolder
+field al::HitSensorDirector 4 al::SensorHitGroup* mPlayerGroup
+field al::HitSensorDirector 8 al::SensorHitGroup* mRideGroup
+field al::HitSensorDirector C al::SensorHitGroup* mEyeGroup
+field al::HitSensorDirector 10 al::SensorHitGroup* mSimpleGroup
+field al::HitSensorDirector 14 al::SensorHitGroup* mMapObjGroup
+field al::HitSensorDirector 18 al::SensorHitGroup* mCharacterGroup
+field al::BgmDirector D bool mIsMute
+field al::BgmDirector 10 s32 mVolumeKind
+field nw::snd::SoundArchivePlayer 24 nw::snd::SoundPlayer* mSoundPlayers
+field nw::lyt::TexMap 0 u32 mTextureObject
+field nw::lyt::TexMap 4 u32 mPhysicalAddress
+field nw::lyt::TexMap 8 u16 mWidth
+field nw::lyt::TexMap A u16 mHeight
+slot BoomerangBrosBoomerang 64 void startThrow(const sead::Vector3f& trans, const sead::Quatf& quat, const sead::Vector3f& velocity)
+slot BoomerangBrosBoomerang 68 bool isThrown() const
+slot BoomerangBrosBoomerang 70 void startHold()
+slot CoinRed 68 bool isGot()
+slot CoinRed 6C bool isTimeUp()
+slot CoinRedStarter_60 0 void onCoinGot(IUseItemPose* coin)
+slot CoinRedStarter_60 4 void onCoinTimeUp()
+func 00144FF0 SwingMapParts::SwingMapParts(const sead::SafeString& name)
+func 00144FBC void SwingMapParts::startByStageSwitch()
+func 00185B38 void SwingNeedleRoller::startByStageSwitch()
+func 00323F6C SwingLift::SwingLift(const sead::SafeString& name)
+func 00323DB0 void SwingLift::startByStageSwitch()
+func 00323E0C void SwingLift::exeSwing()
+func 00145040 void rp::holdTimerSe(bool isFast)
+func 001450F8 void rp::startTimeUpSe()
+func 00145114 void TimerSePlayer::startTimeUp()
+func 001454CC TrampleSwitch::TrampleSwitch(const sead::SafeString& name)
+func 001457D8 WarpAreaPoint::WarpAreaPoint(const sead::SafeString& name)
+func 001DE2D4 al::HitSensor* al::addHitSensorBindable(al::LiveActor* actor, const char* name, s32 maxSensorNum, const sead::Vector3f& offset, f32 radius)
+func 0026AAD4 void rp::sendPuppetMsg59(PlayerBindPuppet* puppet)
+func 00276E48 bool PatapataWingWarper::isWarping() const
+func 00276E2C bool rp::isPatapataWingWarping()
+func 00145A60 WaterFlowCube::WaterFlowCube(const sead::SafeString& name)
+func 00167658 WaterFlowHolder::WaterFlowHolder()
+func 002DDC60 void al::scaleMtx(sead::Matrix34f* mtx, const sead::Vector3f& scale)
+func 00146330 WheelMapParts::WheelMapParts(const sead::SafeString& name)
+func 001DD3E0 bool al::isRailGoingFront(const al::LiveActor* actor)
+func 00145D6C void WheelMapParts::exeWait()
+func 001C2F14 f32 al::normalizeAbs(f32 value, f32 min, f32 max)
+func 00262600 f32 al::normalize(f32 value, f32 min, f32 max)
+func 001DB620 void al::setRailCoordAndTrans(al::LiveActor* actor, f32 coord)
+func 00330018 S_00278B90* al::tryFindPlayingSe(al::IUseAudioKeeper* user, const sead::SafeString& name)
+func 00266DFC WindowConfirm::WindowConfirm(const char* name, al::LayoutInitInfo* info)
+func 00146420 void WindowConfirm::exeEnd()
+func 00264928 bool WindowConfirm::isCanceled() const
+func 00264948 bool WindowConfirm::isDecided() const
+func 002734C8 void rp::decideButton(ButtonGroup* group, s32 id)
+func 00266D68 void rp::resetButtonGroup(ButtonGroup* group)
+func 00266D98 void rp::setPaneSystemMessage(al::LayoutActor* layout, const char* paneName, al::MessageHolder* messageHolder, const char* label)
+func 00274570 void rp::validateGuideView3D()
+func 001467F4 WindowMessage::WindowMessage(const char* name, al::LayoutInitInfo* info)
+func 001466F4 void WindowMessage::startMessage(const char* category, const char* label, bool isWaitPuppet)
+func 001464F4 void WindowMessage::startMessageWithMii(const char* category, const char* label, const cfl::StoreData* mii, s32 color, bool isWaitPuppet)
+func 001465F4 void WindowMessage::startTextWithMii(const char16* text, const cfl::StoreData* mii, s32 color, bool isWaitPuppet)
+func 002D0C94 void rp::startMessageWindowWithMii(const char* category, const char* label, const cfl::StoreData* mii, s32 color, bool isWaitPuppet)
+func 002D13BC void rp::startTextWindowWithMii(const char16* text, const cfl::StoreData* mii, s32 color, bool isWaitPuppet)
+func 00167630 void WaterFlowHolder::registerFlow(IUseWaterFlow* flow)
+func 00329490 IUseWaterFlow* WaterFlowHolder::findFlow(const sead::Vector3f& position)
+func 0026884C BlockStateItem::BlockStateItem(al::LiveActor* actor, const al::ActorInitInfo& info, const sead::SafeString& name, bool isUseBlockEmpty, bool isIgnoreClippingTrans)
+func 00146B68 void BlockStateItem::appearItem(bool isHipDrop)
+func 00146DF8 bool BlockStateItem::tryHit(bool isHipDrop)
+func 00268BDC bool BlockStateItem::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 00146EA4 void BlockStateItem::setAppearFunctor(const al::FunctorBase& functor)
+func 00146D80 void BlockStateItem::appearCoinCountUp()
+func 00327694 bool BlockStateItem::isEnd() const
+func 0017864C BlockStateCoin10::BlockStateCoin10(al::LiveActor* actor)
+func 00178600 void BlockStateCoin10::setAppearFunctor(const al::FunctorBase& functor)
+func 001784D0 bool BlockStateCoin10::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 001A64D0 bool BlockStateCoinRandom10::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 001A639C void BlockStateCoinRandom10::appearCoin()
+func 00266318 void rp::appearItemPopUpAbove(ItemType itemType, al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002D0578 void rp::appearItemPopUpForward(ItemType itemType, al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002CD6DC const char* rp::getItemAppearSeName(ItemType itemType, s32 kind)
+func 001DE3A0 f32 al::calcNerveEaseInValue(const al::IUseNerve* user, s32 startStep, s32 endStep, f32 start, f32 end)
+func 00146B34 BlockBrickItem::BlockBrickItem(const sead::SafeString& name)
+func 00168A30 BlockTransparent::BlockTransparent(const sead::SafeString& name)
+func 00178A44 BlockQuestionLong::BlockQuestionLong(const sead::SafeString& name)
+func 00260508 void al::startVisAnim(al::LiveActor* actor, const char* animName)
+func 001475F4 BlockNoteSuper::BlockNoteSuper(const sead::SafeString& name)
+func 00147260 void BlockNoteSuper::startBind(al::HitSensor* other, al::HitSensor* self)
+func 0026A7E0 void al::turnQuatUpToDir(sead::Quatf* outQuat, const sead::Quatf& quat, const sead::Vector3f& dir, f32 rate)
+func 001477F0 BlockRailCurve::BlockRailCurve(const char* name)
+func 0026602C void BlockRail::registerToHolder()
+func 00265F10 void rp::createBlockRailHolder()
+func 00266064 void al::calcQuatAxes(sead::Vector3f* outSide, sead::Vector3f* outUp, sead::Vector3f* outFront, const sead::Quatf& quat)
+func 0014891C BlockStateNote::BlockStateNote(al::LiveActor* actor, bool isKeepVelocity, bool isSuper)
+func 00147D40 bool BlockStateNote::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 001486C4 void BlockStateNote::exeJump()
+func 001482D0 void BlockStateNote::startPuppetJump(const sead::Vector3f& up)
+func 00273B14 void al::stopSeByName(al::IUseAudioKeeper* user, const sead::SafeString& name, s32 fadeFrames)
+func 001DB08C f32 al::moveTransDampedWave(al::LiveActor* actor, const sead::Vector3f& baseTrans, const sead::Vector3f& dir, f32 rate, f32 waveHeight, f32 startHeight, f32 waveNum)
+func 0031A818 BlockNote::BlockNote(const sead::SafeString& name)
+func 001A1DBC BoomerangBrosBoomerang::BoomerangBrosBoomerang(BoomerangBros* host, const char* name, f32 reach)
+func 00252AD8 bool BoomerangBros::tryCountBoomerangCoin()
+func 0026B91C bool al::isCollidedWall(const al::LiveActor* actor)
+func 0025E548 bool al::isSensorHeightNear(const al::LiveActor* actor, const al::HitSensor* target, const al::HitSensor* self, f32 margin)
+func 0026FF2C void al::addVelocityLimit(al::LiveActor* actor, const sead::Vector3f& velocity, f32 maxSpeed)
+func 00148A5C void Bunbun::startReactionFireBall()
+func 00148A8C void rp::startWallHitReaction(al::LiveActor* actor, sead::Matrix34f* wallMtx, sead::Matrix34f* sideWallMtx)
+func 001492B8 const sead::Vector3f& al::getCurrentLookAtPos()
+func 00260B10 void al::initCameraRail(al::RailKeeper** outRailKeeper, f32* speed, bool* isShake, const al::ByamlIter& rails, s32 railId)
+func 001BCA6C al::RailKeeper::RailKeeper(const al::ByamlIter& iter)
+func 001BD068 bool al::tryGetArg7(bool* arg, const al::ByamlIter& iter)
+func 00260D50 void al::calcCameraPos(sead::Vector3f* outPos, const sead::Vector3f& lookAt, f32 distance, f32 angleV, f32 angleH)
+func 00260C68 void al::calcCameraUp(sead::Vector3f* outUp, const sead::Vector3f& position, const sead::Vector3f& lookAt)
+func 00260D3C bool al::isCameraStarted()
+func 00260E50 f32 al::RailKeeper::calcNearestCoord(const sead::Vector3f& position) const
+func 00336EA4 f32 al::Rail::calcNearestCoord(const sead::Vector3f& position, f32 interval) const
+func 00149B78 CoinRedStarter::CoinRedStarter(const sead::SafeString& name)
+func 00149470 void CoinRedStarter::appearItem(IUseItemPose* coin)
+func 001C2EB4 bool al::isHideShadowKeeper(const al::LiveActor* actor)
+func 00265910 void rp::appearItemSuperLeafPopUp(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002658D0 void rp::appearItemFireFlowerPopUp(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 00265890 void rp::appearItemBoomerangFlowerPopUp(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002CDA24 bool rp::isPlayerFigureSuper()
+func 002D1D50 bool rp::isPlayerFigureSuperOrMini()
+func 002D188C bool rp::isPlayerPowerUp()
+func 0015529C bool WindowInterval::tryAppear()
+func 001D5A48 void al::BgmDirector::changeVolume(s32 volumeKind, s32 frames)
+func 0025801C void CourseSelectScene::updateCourseStates()
+func 00258040 void CourseSelectWorld::updateCurrentCourse()
+func 0025805C void CourseSelectWorld::updateRoads()
+func 002580E4 void CourseSelectLayout::updateCourseStates()
+func 0025638C void C_003D02F4::updateWorlds()
+func 00256894 bool CourseId::isKoopaBattleShip() const
+func 002568AC bool CourseId::isNormal() const
+func 0025B4C0 bool CourseId::isKinopioHouseAlbum() const
+func 002654F4 bool CourseId::isKoopaCourse() const
+func 00329508 s32 CourseId::getCourseNumber() const
+func 001A53B0 s32 CourseId::getIconCharacter() const
+func 00149D5C void CourseSelectBG::updateCoursePoints()
+func 002CF1C0 void CourseSelectBG::setPointText(const char* paneName, const CourseId& courseId)
+func 0014A034 void CourseSelectBG::exeWait()
+func 001E71B4 s32 al::getPaneTexture(const al::LayoutActor* layout, const sead::SafeString& paneName)
+func 00265320 void al::setPaneTexture(al::LayoutActor* layout, const sead::SafeString& paneName, s32 texture)
+func 002653D8 void rp::setPaneCounterTime(al::LayoutActor* layout, const char* paneName, s32 time)
+func 0014A788 DemoActor::DemoActor(const sead::SafeString& name)
+func 0014A7CC bool DemoEndRoll::tryStartPhotoMovement(PhotoLayout* photo)
+func 00326A24 bool PhotoLayout::isEnableSkip() const
+func 0025BBCC bool al::SimpleLayoutAppearWaitEnd::isWait() const
+func 0014A858 bool DemoBase::tryStartPuppet()
+func 00255A68 DemoScene::DemoScene(sead::SafeString* stageName)
+func 0014AB98 DokanWorldWarp::DokanWorldWarp(const sead::SafeString& name)
+func 00214604 void DokanGuide::tryAppear()
+func 00269800 void DokanGuide::tryEnd()
+func 0026AB40 bool al::isMsg54(u32 msg)
+func 002697C8 void al::calcTransLocalOffsetY(sead::Vector3f* out, const al::LiveActor* actor, f32 offsetY)
+func 00265044 void al::calcQuatFaceToCamera(sead::Quatf* out, const sead::Vector3f& up)
+func 00269600 void al::slerpQuat(sead::Quatf* out, const sead::Quatf& start, const sead::Quatf& end, f32 rate)
+func 002D4F90 Poo::Poo(const sead::SafeString& name)
+func 002D4E08 void Poo::throwObj()
+func 0014ACA8 void rp::startBlowDown(u32 msg, al::HitSensor* other, al::HitSensor* self, EnemyStateBlowDown* stateBlowDown)
+func 00310354 CoinRed::CoinRed(CoinRedStarter_60* starter)
+func 001C73CC MiiTexture::MiiTexture(s32 width, s32 height, s32 format, u32 backgroundColor)
+func 002645BC MiiTexture* createMiiTexture(s32 width, s32 height, s32 format, u32 backgroundColor)
+func 0014BBA4 FileSelectMenu::FileSelectMenu(al::LayoutInitInfo* info)
+func 0014BA0C void FileSelectMenu::exeAppear()
+func 0014B6A0 void FileSelectMenu::exeSelectFile()
+func 0014AED4 void FileSelectMenu::exeConfirm()
+func 0014B52C void FileSelectMenu::exeRenewFile()
+func 00327B34 bool FileSelectMenu::isFileDecided() const
+func 00327B64 bool FileSelectMenu::isBackTiming() const
+func 00327C04 bool FileSelectMenu::isBack() const
+func 00264BDC void FileSelectFile::updateMiiTexture()
+func 00264D2C void FileSelectFile::updateStarEffect(bool isOn)
+func 0027BDBC void FileSelectFile::updateInfoButton()
+func 00264720 bool isEqualMiiData(const cfl::StoreData* a, const cfl::StoreData* b)
+func 00264768 bool tryGetOfficialMii(cfl::StoreData* mii, const cfl::CreateID* createId)
+func 002647A4 bool tryGetMiiCreateID(cfl::CreateID* createId, const cfl::StoreData* mii)
+func 0026B4B8 void GameDataFile::setMii(const cfl::StoreData* mii)
+func 002647FC void ButtonGroup::select(s32 id)
+func 002CF8C0 WindowConfirm* rp::createWindowFileCopy(al::LayoutInitInfo* info)
+func 002D04D0 WindowConfirm* rp::createWindowFileRemove(al::LayoutInitInfo* info)
+func 002D0CE0 WindowConfirm* rp::createWindowFileReplace(al::LayoutInitInfo* info)
+func 002D108C WindowConfirmSingle* rp::createWindowFileCopyResult(al::LayoutInitInfo* info)
+func 002D12E4 WindowConfirmSingle* rp::createWindowFileCreateResult(al::LayoutInitInfo* info)
+func 002D1330 WindowConfirmSingle* rp::createWindowFileRemoveResult(al::LayoutInitInfo* info)
+func 002D13F0 WindowConfirmSingle* rp::createWindowFileReplaceResult(al::LayoutInitInfo* info)
+func 002D1644 WindowConfirmSingle* rp::createWindowNotCreatedMyMii(al::LayoutInitInfo* info)
+func 0016ACE4 void rp::clearGameDataFile(s32 fileIndex)
+func 0025BA98 GameDataFile* rp::getGameDataFile(s32 fileIndex)
+func 0025BAC0 s32 rp::getCurrentBestTime(s32 courseIndex)
+func 0025BA50 void rp::onGameDataFlag(const char* name)
+func 0025BA6C void GameDataFile::onFlag(const char* name)
+func 00251988 void rp::setCurrentCourseIndex(s32 courseIndex)
+func 0016B5CC const sead::DateTime& getGameDataDate()
+func 0036EFE4 void sead::calcDateSpanToNow(s64* span, const sead::DateTime& date)
+func 00213644 void ButtonBack::end()
+func 0027E894 void ButtonBack::setActive(bool isActive)
+func 002645F8 void rp::setPaneSystemMessageByPaneName(al::LayoutActor* layout, const char* paneName, const char* messageName, const char* labelSuffix)
+func 00266CC4 void rp::setPaneMiiPicture(al::LayoutActor* layout, const char* miiPaneName, const char* shadowPaneName, const cfl::StoreData* mii, s32 color)
+func 0014C0AC void initGameDataDate()
+func 00329058 bool rp::isNeedLoadSecondResident()
+func 001CB1E0 bool al::isEmptyResourceCategory(const sead::SafeString& name)
+func 0026450C s32 rp::getBestTimeOfAllFiles(s32 courseIndex, s32* fileIndex)
+func 00329798 s32 CourseList::calcSerialIndexFromStageIndex(s32 stageIndex)
+func 0014C3D8 void rp::copyGameDataFile(s32 srcFileIndex, s32 dstFileIndex)
+func 0014C488 void GameDataHolder::read()
+func 00251668 void GameDataFile::write(sead::Stream* stream)
+func 00264204 void GameDataFile::read(sead::Stream* stream)
+func 001D18B4 u8* al::getSaveDataBuffer()
+func 001D18C8 u8* al::SaveDataDirector::getBuffer()
+func 0014C4F8 void rp::setCurrentFileIndex(s32 fileIndex)
+func 001CC4E0 void al::SeadAudioPlayer::stopPlayer(s32 playerId, s32 fadeFrames)
+func 001E2D90 sead::SoundPlayerHandle::SoundPlayerHandle(nw::snd::SoundPlayer* soundPlayer, s32 playerId)
+func 001E2D64 sead::SoundPlayerHandle* sead::AudioPlayer::getPlayerHandleById(sead::SoundPlayerHandle* handle, s32 playerId)
+func 001CABC0 MiiIconDrawer::MiiIconDrawer()
+func 00262690 void MiiIconDrawer::allocDepthBuffer(s32 width, s32 height)
+func 001CAB88 void MiiIconDrawer::drawDefault(s32 index, MiiTexture* texture)
+func 0027BA6C void MiiIconDrawer::drawStoreData(const cfl::StoreData* mii, MiiTexture* texture, s32 a3)
+func 001C74A4 MiiTextureHolder::MiiTextureHolder()
+func 0024D674 MiiTextureEntry* MiiTextureHolder::find(const cfl::StoreData* mii, s32 color) const
+func 002651CC void MiiTextureHolder::add(const cfl::StoreData* mii, s32 width, s32 height, s32 format, s32 color)
+func 002496F0 al::SensorHitGroup::SensorHitGroup(s32 maxNum)
+func 0024F0A8 void al::HitSensorDirector::setHitGroup(al::HitSensor* sensor)
+func 0026A930 void rp::movePuppetInAir(PlayerBindPuppet* puppet)
+func 0026FAF4 void rp::movePuppetOnGround(PlayerBindPuppet* puppet)
+func 00265EDC void rp::movePuppetInAirNoGround(PlayerBindPuppet* puppet)
+func 00336CC4 s32 al::BgmLine::getKeyNumber() const
+func 00248E58 al::BgmLine* al::BgmLineDirector::findPlayingLine() const
+func 001D3AA0 s32 al::BgmDirector::getPlayingKeyNumber()
+func 00265EFC s32 al::getPlayingBgmKeyNumber()
+func 001D3774 void al::BgmLineDirector::stopMiniGameLine(s32 fadeFrames)
+func 001D376C void al::BgmDirector::stopMiniGameLine(s32 fadeFrames)
+func 002535D8 void al::stopMiniGameBgm(s32 fadeFrames)
+func 0032C3E0 void ItemStockDirector::validatePatapataWing()
+func 0026F98C void rp::validateItemStockPatapataWing()
+func 0032C3F0 void rp::invalidateItemStockPatapataWing()
+func 00265EAC f32 al::getColliderOffsetY(const al::LiveActor* actor)
+func 00256B80 f32 al::calcNerveSmoothValue(const al::IUseNerve* user, s32 stepNum, f32 start, f32 end)
+func 00262670 bool al::isInitializedMiiSystem()
+func 00251C44 bool rp::isCourseLuigiAppear(s32 serialIndex)
+func 003273AC s32 GameDataFile::calcLuigiAppearCourseIndex() const
+func 00265654 void* MiiTextureHolder::findTexture(const cfl::StoreData* mii, s32 color) const
+func 0027B924 void al::setPaneMiiTexture(al::LayoutActor* layout, const sead::SafeString& paneName, const void* texture)
+func 0025C124 void Bunbun::startScaleReaction()
+func 00268DA4 void rp::setPaneStringWithTag(al::LayoutActor* layout, const char* paneName, const char16* text)
+func 0025DE2C void ProductSequence::clearCurrentScene()
+func 002573BC void rp::freeSceneHeap(bool isFreeSceneResource)
+func 001C0E20 void al::MemorySystem::freeSceneHeap(bool isFreeSceneResource)
+func 002490D4 void al::BgmLineDirector::changeVolume(s32 frames, f32 volume)
+func 00273A20 void al::holdSeVolume(const char* presetName, s32 startFrames, s32 endFrames, s32 holdFrames)
+func 0028CE10 void sead::DateTime::setUnixTime(const s32& year, const s32& month, const s32& day, const s32& hour, const s32& minute, const s32& second)
+func 002F080C void sead::Stream::rewind()
+func 00240334 nw::snd::SoundPlayer* nw::snd::SoundArchivePlayer::getSoundPlayer(u32 itemId)
+func 001EBB68 al::HitSensor::HitSensor(al::LiveActor* actor, const char* name, HitSensorType type, f32 radius, u16 maxSensorNum, const sead::Vector3f* followPos, const sead::Matrix34f* followMtx, const sead::Vector3f& offset)
+func 0024F124 al::HitSensor* al::HitSensorKeeper::addSensor(al::LiveActor* actor, const char* name, HitSensorType type, f32 radius, u16 maxSensorNum, const sead::Vector3f* followPos, const sead::Matrix34f* followMtx, const sead::Vector3f& offset)
+func 002660D4 bool rp::isPlayerBindAction()
+local 00144E90 touchArg=b18 isListening=34,0.10.r0
+local 00323C70 touchArg=b10 is10M=22,0.2.r0 isListening=31,0.10.r0
+local 001452A4 upDir=b50 arrow=b28 startPos=b34 upOffset=b101c
+local 00145398 isShowShadow=b14
+local 00145528 velocity=b38 isReceived=a,1.0.r0
+local 001456C4 offset=b1c
+local 0035BC14 velocity=b20
+local 0035BCD8 isWarping=0,0.1.r0
+local 00145828 scale=b30 offsetMtx=b60 areaShapeCube=56,0.3.r0
+local 0035BD4C step=b,0.9.r0 rate=b,0.24.s1
+local 00145ADC touchPos=b20 offset=b2c isTouched=0,0.4.r0
+local 00145BA8 isExistRail=0,0.43.r0 railCoord=30,0.10.s16 railRate=30,0.13.s1
+local 001DD3E0 front=b18
+local 00145D6C isExistRail=0,0.17.r0 accelRate=0,0.4.s0 newSpeed=0,0.7.s4 volume=e7,0.0.s0 railRate=66,0.1.s20 isReflect=1d,0.4.r0 minDegree=44,0.2.s2 reflectSpeed=69,0.2.s0 hitVolume=9f,0.2.s0 rollSe=b8,0.12.r0 hitSe=73,0.11.r0 nextSpeed=0,0.13.s0
+local 001DB358 tag=b18 cursor=0,0.1.r4 character=5,0.0.r0 groupId=f,0.7.r7 groupName=f,0.13.r1 tagData=29,0.0.r0 tagGroupId=29,0.1.r7 tagId=29,0.2.r5 tagLabel=29,0.8.r1
+local 00146B68 up=b30 front=b3c offset=b58 coinOffset=b64 coinTrans=b48 spotTrans=b1068 aboveTrans=b2068 forwardTrans=b3068
+local 00146D80 offset=b30 coinTrans=b24
+local 00186790 prevTrans=b38 diff=b64 fallDistance=0,0.24.s0 sideOffset=b70 sideTime=0,0.55.r1 fallStartStep=0,0.57.r6 fallEndStep=0,0.64.r5 sideRate=0,0.67.s17 moveOffset=b84 moveDiff=b44 moment=b1050
+local 00178860 shadowLength=b44 shadowScale=b48 shadowSize=b28 stateBlockItem=0,0.16.r0
+local 00146EC4 stateCoinRandom10=2f,0.4.r0 stateCoin10=f,0.5.r0
+local 0026884C isSnowCover=b3c isAppearForward=0,0.42.r0 isTransparent=82,0.5.r0 isLong=92,0.9.r0 snowCoverName=9d,1.0.r6 cover=9f,0.1.r0 propeller=55,0.1.r0 clippingRadius=77,0.1.s0 isNearZeroTrans=71,0.2.r0 partsName=b48 emptyName=b1048 transparentName=b50 longName=b2048
+local 0014712C up=b34 landQuat=b20
+local 00147260 up=b24 velocity=b30
+local 001474A8 up=b18 velocity=b30 isBeforeRelease=21,0.2.r0 isOnGround=27,0.0.r0
+local 0014764C objectName=b28 centerOffset=b30 sideOffset=b48 frontOffset=b1048
+local 003276A8 startHeight=0,0.19.s17 endHeight=0,0.31.s0 crossRate=2b,1.0.s1 side=2e,0.26.s1 front=4c,0.5.s0 radiusDiff=55,0.6.s2
+local 00327874 angle=1e,0.2.s16
+local 00327968 angle=2b,0.2.s16 cosine=2b,0.4.s0 sine=2b,0.20.s0
+local 001478A0 moveDistance=0,0.4.s16 newCoord=10,1.0.s0 isEndSide=16,0.2.r6 isTerminater=3e,0.3.r0 overMove=b40
+local 00147AF8 state=0,0.1.r4 depth=27,1.0.s16 stepNum=30,1.0.r1 offset=33,0.4.s16 up=b30 waitStep=72,1.0.r1 puppetTrans=b3c targetTrans=b1064
+local 00147D40 height=f1,0.22.s0 side=a2,0.21.s0 front=bf,0.5.s0 touchSide=39,0.22.s0 touchFront=56,0.5.s0
+local 001482D0 inputDir=b38 keptVelocity=b68 jumpSpeed=88,1.0.s0 upVelocity=b50 velocity=b2c
+local 001486C4 up=b38 rate=9,0.7.s16 startHeight=17,1.0.s17 waveHeight=20,1.0.s1 puppetTrans=b2c
+local 001A1720 isReceived=0,0.7.r0 isCountUp=89,0.0.r5 popDir=b20 firePopDir=b1020 result=c8,1.0.r0
+local 001A1A6C speed=11,0.9.s1
+local 001A1C40 param=0,0.10.r0
+local 0036F46C backDir=b2c accel=b38
+local 0036F594 backDir=b24 accel=b30
+local 00148A8C sideArrow=b1070 oppositeArrow=b40 center=b58 sideWallPos=b64 sideNormal=b2034
+local 00159674 currentIndex=0,0.9.r7 index=0,0.12.r4 endIndex=1e,0.0.r6 nearestIndex=1e,0.2.s17 nearestDistance=1e,0.23.s16 distance=36,0.24.s0 currentPos=b40 railPos=b60
+local 001598C4 lookAt=b1064 sideDir=b3c sideOffset=b54 temp=b30 addend=b7c cameraPos=b1048 rate=5c,1.0.s16 keepRate=5e,0.3.s17
+local 00149470 isSuperOrMini=0,0.2.r0
+local 00149758 coinCursor=0,0.2.r5 coin=b,0.0.r0 completeSe=28,0.14.r0 coinSe=12,0.12.r0
+local 001495F4 radius=13,0.3.s16 velocity=13,0.6.r0 invMtx=b58 localPos=b28 distance=29,0.19.s0
+local 00149860 coinCursor=24,0.1.r4 coinEnd=9,0.13.r8
+local 001499B8 itemArg=b20 coinNum=0,0.9.r0 coin=18,1.0.r5
+local 00149BF8 serialIndex=23,0.2.r5 nearestIndex=b18 distance=b14 rivalTexture=3b,0.2.r0 courseId=b20
+local 00149D5C world=0,0.5.r9 pointNum=d,0.0.r5 firstSerialIndex=d,0.5.r6 firstCourseId=b28 courseId=b30 checkedCourseId=b38 paneName=b68
+local 0015529C span=b10 minutesHigh=0,0.8.r1 minutesLow=0,0.10.F1 isAppeared=d,1.0.r0
+local 001B94A0 serialIndex=0,0.4.r6 world=25,0.4.r5
+local 001B9794 world=26,0.5.r6
+local 001D5A48 isMute=0,0.4.F0
+local 0025805C serialIndex=e,0.2.r0 road=17,1.0.r6
+local 0036EFE4 buffer=b60 now=b48 year=b3c month=b40 day=b38 hour=b34 minute=b30 second=b2c
+local 00149E98 texture=e,0.2.r0 world=16,0.5.r9 pointNum=21,0.0.r5 firstSerialIndex=21,0.5.r6 firstCourseId=b28 courseId=b30 checkedCourseId=b38 paneName=b68
+local 0014A338 world=0,0.47.r4 pointNum=36,0.0.r6 firstSerialIndex=36,0.5.r8 serialIndex=66,0.0.r7 courseId=b28
+local 001A53B0 iconCharacter=e,1.0.r0
+local 002CF1C0 buffer=b40 text=a,0.12.r2
+local 0014A034 isWait=0,0.2.r0 isRefresh=13,0.1.r6 isExistRivalTime=16,1.0.r5 step=22,0.1.r0 cycleIndex=22,0.10.r1
+local 0014A5BC modelName=b78 suffixName=b74 archivePath=b70 colorFrame=b24 patternFrame=b20
+local 00361D7C photoLayout=7,0.4.r0
+local 0014A820 isEnd=5,1.0.r0
+local 0014A870 isReceived=2a,0.1.r0
+local 0014A970 isUseGuide=b18 trans=0,0.6.r0
+local 0014AA30 up=b48 trans=b28 quat=b38 puppetTrans=b,0.5.r0
+local 0014AC28 isReceived=b,0.4.r0
+local 002D49B4 faceArg=b3c throwObjKind=b2c hole=17,1.0.r5 coin=a0,1.0.r5 bomb=c8,1.0.r5 spanner=56,1.0.r5 stateBlowDown=71,0.1.r0 coinBuffer=91,0.4.r0 bombBuffer=48,1.2.r0 spannerBuffer=4a,0.1.r0 throwVelocity=b9,0.0.r0 isExistHole=0,0.13.r0 isExistFaceArg=2c,0.9.F0 coinThrowObj=ad,1.0.r2 bombThrowObj=dd,1.0.r3 spannerThrowObj=64,1.0.r2
+local 002D4E08 localVelocity=b40 localOffset=b34 quat=b28 offset=b1034 velocity=b1040 throwPos=b60
+local 00344474 diff=b20
+local 003446D4 diff=b20
+local 0014AED4 decidedKind=25,0.0.r0 canceledKind=62,0.0.r0 deletedFile=29,0.2.r5 srcFile=3e,0.4.r6 dstFile=3e,0.5.r5 head=69,0.6.r0
+local 0014B3A0 lastSavedIndex=0,0.5.r0 officialMii=b80
+local 00264720 offset=0,0.0.r2
+local 00264768 officialIndex=b10 isFound=b,1.0.r0
+local 002647A4 isValid=b,1.0.r0
+local 00264830 isFoundPast=0,0.0.r5 lastIndex=0,0.1.r6 lastDateLow=0,0.8.k-32 lastDateHigh=0,0.9.k-28 dateLow=1a,0.3.r1 dateHigh=1a,0.4.r0 nowHigh=1a,0.5.r3 nowLow=1a,0.6.F1 now=b18
+local 0014B52C confirmKind=7,0.4.r0 nextNerve=2f,0.5.r1
+local 0014B6A0 file=49,0.1.r5 srcFile=b2,0.2.r0
+local 0014BBA4 infoLayout=0,0.34.r0 backButton=2b,0.5.r0 headCopy=35,0.29.r0 headDelete=66,0.6.r0 file1=6b,0.67.r0 file2=c7,0.2.r0 file3=e5,0.2.r0
+local 00329058 isNeedLoad=0,0.0.r0
+local 0014C104 updateNum=0,0.3.r8 bestTime=b,0.2.r5 oldTime=b,0.7.r1 fileBestTime=2c,0.4.r0 minTime=35,0.2.r0
+local 0014C3D8 stream=b30
+local 0014C488 stream=b30
+local 00353F8C fileSelectMenu=6,0.3.r0

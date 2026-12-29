@@ -1,0 +1,483 @@
+class S_0024EB24 al::LayoutAnimator
+class 003D87A8 nw::lyt::Pane
+class 003D884C nw::lyt::Layout
+class 003D899C nw::lyt::TextBox
+class S_0024F798 nw::lyt::DrawInfo
+class 003D60F8 al::SoundEmitter
+class 003D670C al::ExecutorListBase
+class 003D741C al::ExecutorListLayoutUpdate
+class 003D7584 al::ExecutorListLayoutDrawBase
+class S_001E4CA8 al::ActionSe
+class S_001E4EC0_ al::ActionSeInfo
+class 003D6420 al::LayoutResourceAccessor
+class 003C5CE4 GameCountUp
+class 003B79F4 GameCountUpNrvAppear
+class 003CDF54 CounterCollectCoin
+class 003B7B04 CounterCollectCoinNrvFlash
+class 003CE898 PlayerActionAir
+class S_00171CD4 PlayerActionParts
+class S_0018FD3C PlayerJumpHoldTimer
+class 003D8708 nw::gfx::SceneNode
+class S_002B5598 nw::lyt::GroupContainer
+same S_001D0B20 al::LayoutAnimator
+same S_001D0A30 al::LayoutAnimator
+same S_001D0B0C al::LayoutAnimator
+same S_001D0A00 al::LayoutAnimator
+same S_001D0A0C al::LayoutAnimator
+same S_001D0A20 al::LayoutAnimator
+same S_001CD244 al::LayoutPaneGroup
+same S_001CCFB4 al::LayoutPaneGroup
+same S_001CCF60 al::LayoutPaneGroup
+same S_001CD15C al::LayoutPaneGroup
+same S_001CD1F0 al::LayoutPaneGroup
+same S_001E5D44 nw::lyt::Pane
+same S_0024EDC4 nw::lyt::Layout
+same S_0024EB24_18 nw::lyt::AnimTransform
+same S_001D8CAC nw::lyt::TextBox
+same S_001E3BA8 al::ExecutorListLayoutUpdate
+same S_001E545C al::ExecutorListLayoutDrawBase
+same S_001CC8E4 al::ExecuteDirector
+same S_001E35AC al::ExecuteTableHolderUpdate
+same S_001E1F64 al::ExecuteTableHolderDraw
+same S_001B941C al::EffectKeeper
+same S_001EA218 al::Effect
+same S_001DEE40 al::ActionSeList
+same S_001DECAC al::ActionSeList
+same S_001DEC6C al::ActionSeList
+same S_003362E8 al::ActionSe
+same S_003362F4 al::ActionSe
+same S_00242EF4 al::ActionSe
+same S_001E4EC0 al::ActionSe
+same S_001E4CA8_4 al::ActionSeInfo
+same S_001CA174 al::LayoutResourceAccessor
+same S_0024319C al::MessageHolder
+same S_00242F54 al::StageSwitchKeeper
+same S_002B3FC4 nw::gfx::SceneNode
+same S_002B4A88 nw::gfx::SceneNode
+same S_00242EC8 nw::lyt::TextBox
+enum Library/Stage/StageSwitchKind s32 { cStageSwitchKind_Appear = 0, cStageSwitchKind_Kill = 1, cStageSwitchKind_DeadOn = 2, cStageSwitchKind_A = 3, cStageSwitchKind_B = 4 }
+struct al::LayoutKeeper 40
+struct al::LayoutPaneGroup 14
+struct al::ActionSeList 10
+struct al::CameraRotatorParam 4
+struct nw::os::IAllocator 4
+struct nw::gfx::SceneNodeDescription 10
+struct nw::lyt::Group 2C
+struct nw::lyt::PaneLink C
+size al::LayoutAnimator 1C
+size al::ActionSe C
+size PlayerProperty 78
+size PlayerActionParts 24
+size nw::gfx::SceneNode 4C
+file al::LayoutActor Library/Layout/LayoutActor
+file C_003D60F8 Library/Sound/SoundEmitter
+file C_003D670C Library/Execute/ExecutorListBase
+file al::Camera Library/Camera/Camera
+file al::AreaObj Library/Area/AreaObj
+file al::NerveExecutor Library/Nerve/NerveExecutor
+file al::Nerve Library/Nerve/Nerve
+file C_003CE898 Player/PlayerActionAir
+file C_003D8708 Library/Nw/SceneNode
+note al::SoundEmitter Where a sound comes from: a point, a sphere, a line and so on (mName says which kind), or the surroundings.
+note al::ExecutorListBase A list of what is updated or drawn together, by the name of its table entry.
+note al::ActionSeList The sounds that belong to one animation.
+note al::ActionSe One sound of an animation: whether it is being held or was played.
+note 002B4F5C The next pane of the tree: first its children, then its neighbors, then those of its parent.
+note 0024F628 Every text box below the pane whose name begins with "Txt"; its user data is the text's label.
+note 002D5484 The same with a size for each text box by its name.
+note 0026468C Puts the animations' frames into the panes and works out their matrices.
+note 0026097C The clock's picture and three digits.
+note 00270DA8 The coin's picture, a multiplication sign and the number without its hundreds.
+note 002D0F4C The Star Medal's picture and the number without its thousands.
+note 0026C3CC The player's picture (playerIcon, -1: whoever is playing) and the number of lives; from 1000 on crowns stand for the first digits.
+note 001A5344 The character of the picture font that shows the current player's face.
+note 00270C9C One unit of the time shown is 22 frames.
+note GameCountUp A number that pops up at a place in the world, such as that of a coin just collected.
+note al::LayoutKeeper The parts of a layout: the panes, what is loaded for them and their animations.
+note al::LayoutPaneGroup A group of panes with animations of its own, several at once if it has more than one animator.
+note al::LayoutAnimator Plays one animation of a layout.
+note 0027E320 Reads InitLayoutActor<suffix>.byml of the layout: its executor lists, effects and sounds.
+note 0024F718 Whether an address lies in the stack of any thread: a name there has to be copied.
+note 001BDFB4 The sizes of the text boxes come from initInfo.
+note 00253598 The camera neither tilts when the player dashes nor can be turned by the player.
+note al::CameraDashAngleTunerParam How far the camera tilts (degrees) and moves back while the player dashes.
+note al::CameraRotatorParam How far the player can turn the camera, in degrees.
+note 001DCD24 mode: 1 the switch is only read, 2 it is also set; of two requests the higher one counts.
+note al::AreaObj A piece of space in the stage that does something to what is in it.
+note al::FunctorBase Something to call later; what calls a member function has the object at 4 and the function's pointer behind it.
+note PlayerActionAir What the player's falls and jumps of all kinds have in common: gravity, steering with the pad and turning around in the air.
+note PlayerActionParts The parts of the player that every action works with.
+note PlayerJumpHoldTimer For how long holding the jump button makes a jump higher.
+note 0018DEE0 Turns toward the pad's direction; if that is behind the player, all at once with "TurnAir".
+note 0032C60C What an attack in the air goes over into while the player falls.
+note nw::gfx::SceneNode A node of the tree that a model, a light, a camera and so on are in.
+note nw::gfx::SceneNodeDescription What a node is made with: whether its arrays can grow and for how many entries there is room.
+note 002B3F68 A negative result means that there was no memory.
+note 002B3FC4 Not for a node that has a parent already or is above this one; the array grows if it may.
+note 001C0308 Panes that aren't for the current language are taken out: their extended user data say so by its name.
+note 00273064 The part of a vector at right angles to a direction.
+note 0026FF98 The part of a vector along a direction.
+field al::LayoutActor C sead::SafeString mName
+field al::LayoutActor 14 al::NerveKeeper* mNerveKeeper
+field al::LayoutActor 18 al::LayoutKeeper* mLayoutKeeper
+field al::LayoutActor 1C al::EffectKeeper* mEffectKeeper
+field al::LayoutActor 20 al::ActionEffectCtrl* mActionEffectCtrl
+field al::LayoutActor 24 al::AudioKeeper* mAudioKeeper
+field al::LayoutActor 28 al::ActionSeCtrl* mActionSeCtrl
+field al::LayoutActor 2C bool mIsAlive
+field al::LayoutAnimator 0 al::LayoutKeeper* mLayoutKeeper
+field al::LayoutAnimator 4 sead::SafeString mAnimName
+field al::LayoutAnimator C f32 mFrame
+field al::LayoutAnimator 10 f32 mFrameRate
+field al::LayoutAnimator 14 bool mIsPaused
+field al::LayoutAnimator 15 bool mIsStarted
+field al::LayoutAnimator 18 nw::lyt::AnimTransform* mAnimTransform
+field al::LayoutKeeper 0 const char* mName
+field al::LayoutKeeper 4 char* mNameBuffer
+field al::LayoutKeeper 8 nw::lyt::DrawInfo* mDrawInfo
+field al::LayoutKeeper C nw::lyt::Layout* mLayout
+field al::LayoutKeeper 10 al::LayoutResourceAccessor* mResourceAccessor
+field al::LayoutKeeper 14 al::LayoutAnimator* mMainAnimator
+field al::LayoutKeeper 18 al::LayoutAnimator* mCurrentAnimator
+field al::LayoutKeeper 34 sead::PtrArrayImpl mPaneGroups
+field al::LayoutPaneGroup 0 al::LayoutKeeper* mLayoutKeeper
+field al::LayoutPaneGroup 8 sead::PtrArrayImpl mAnimators
+field al::SoundEmitter 4 sead::SafeString mName
+field al::ExecutorListBase 4 const char* mName
+field al::ExecutorListLayoutUpdate 8 s32 mMaxLayoutNum
+field al::ExecutorListLayoutUpdate C s32 mLayoutNum
+field al::ExecutorListLayoutUpdate 10 al::LayoutActor** mLayouts
+field al::ExecutorListLayoutDrawBase 8 s32 mMaxLayoutNum
+field al::ExecutorListLayoutDrawBase C s32 mLayoutNum
+field al::ExecutorListLayoutDrawBase 10 al::LayoutActor** mLayouts
+field al::ExecuteDirector 4 al::ExecuteTableHolderUpdate* mUpdateTable
+field al::ExecuteDirector 8 s32 mDrawTableNum
+field al::ExecuteDirector C al::ExecuteTableHolderDraw** mDrawTables
+field al::ExecuteTableHolderUpdate 24 s32 mLayoutListNum
+field al::ExecuteTableHolderUpdate 28 al::ExecutorListLayoutUpdate** mLayoutLists
+field al::ExecuteTableHolderDraw 28 s32 mLayoutListNum
+field al::ExecuteTableHolderDraw 2C al::ExecutorListLayoutDrawBase** mLayoutLists
+field al::LayoutInitInfo 0 al::ExecuteDirector* mExecuteDirector
+field al::EffectKeeper 0 const char* mName
+field al::EffectKeeper 4 s32 mEffectNum
+field al::EffectKeeper 8 al::Effect** mEffects
+field al::Effect 14 const sead::Matrix34f* mFollowMtx
+field al::ActionSeCtrl 4 sead::PtrArrayImpl mSeLists
+field al::ActionSeCtrl 10 al::ActionSeList* mCurrentList
+field al::ActionSeCtrl 14 al::AudioKeeper* mAudioKeeper
+field al::ActionSeList 4 sead::PtrArrayImpl mSes
+field al::ActionSe 4 al::ActionSeInfo* mInfo
+field al::ActionSe 8 bool mIsHolding
+field al::ActionSe 9 bool mIsPlayed
+field al::ActionSeInfo 4 s32 mSeId
+field al::ActionSeInfo 8 f32 mStartFrame
+field al::ActionSeInfo 10 bool mIsHold
+field al::ActionSeInfo 11 bool mIsOnce
+field al::LayoutResourceAccessor 13C sead::SafeString mName
+field al::LayoutResourceAccessor 148 al::Resource* mResource
+field PlaySession 18 s32 mTimeLeft
+field GameCountUp 30 sead::Vector3f mPosition
+field GameCountUp 3C bool mIsFixed
+field al::Camera 4 const char* mName
+field al::Camera 8 sead::Vector3f unk8
+field al::Camera 14 sead::Vector3f mPosition
+field al::Camera 20 sead::Vector3f mLookAt
+field al::Camera 2C sead::Vector3f mUp
+field al::Camera 38 s32 mInterpoleFrame
+field al::Camera 3C al::CameraParamVision* mVisionParam
+field al::Camera 40 al::CameraDashAngleTunerParam* mDashAngleTunerParam
+field al::Camera 44 u8* unk44
+field al::Camera 48 al::CameraRotatorParam* mRotatorParam
+field al::CameraDashAngleTunerParam 0 f32 mAddAngleMax
+field al::CameraDashAngleTunerParam 4 f32 mZoomOutOffsetMax
+field al::CameraRotatorParam 0 f32 mAngleMax
+field al::StageSwitchKeeper 0 al::StageSwitchAccesser* mAccessers
+field al::StageSwitchKeeper 4 s32 mAccesserNum
+field al::StageSwitchAccesser 0 s32 mSwitchId
+field al::StageSwitchAccesser 4 s32 mMode
+field al::AreaObj 4 const char* mName
+field al::AreaObj 8 al::AreaShape* mAreaShape
+field al::AreaObj C al::StageSwitchKeeper* mStageSwitchKeeper
+field al::AreaObj 10 sead::Matrix34f mBaseMtx
+field al::AreaObj 40 al::ByamlIter* mPlacementInfo
+field al::AreaObj 44 s32 mPriority
+field al::AreaObj 48 bool mIsValid
+field al::AreaShape 4 const sead::Matrix34f* mBaseMtx
+field al::AreaShape 8 sead::Vector3f mScale
+field al::NerveExecutor 4 al::NerveKeeper* mNerveKeeper
+field al::FunctorBase 4 s32 unk4[3]
+field PlayerProperty 0 sead::Vector3f mPosition
+field PlayerProperty C sead::Vector3f mFrontVec
+field PlayerProperty 18 sead::Vector3f mUpVec
+field PlayerProperty 24 sead::Vector3f mVelocity
+field PlayerProperty 30 sead::Matrix34f unk30
+field PlayerProperty 60 sead::Vector3f mGravity
+field PlayerProperty 6C sead::Vector3f mOppositeGravity
+field PlayerActionParts 0 PlayerProperty* mProperty
+field PlayerActionParts 4 IUsePlayerAnimator* mAnimator
+field PlayerActionParts 8 C_003C7650* mEffect
+field PlayerActionParts C S_00171CD4_C* mSound
+field PlayerActionParts 10 C_003C9200* mCollision
+field PlayerActionParts 14 C_003C6978* mInput
+field PlayerActionParts 1C C_003CB0CC* mAttack
+field PlayerJumpHoldTimer 0 s32 mMaxFrame
+field PlayerJumpHoldTimer 4 s32 mFrame
+field PlayerJumpHoldTimer 8 bool mIsReleased
+field PlayerActionAir 4 PlayerActionParts* mParts
+field PlayerActionAir 8 PlayerJumpHoldTimer* mJumpHoldTimer
+field PlayerActionAir C bool mIsIgnoreInput
+field PlayerActionAir 10 s32 mAccelFrame
+field PlayerActionAir 14 bool mIsTurned
+field PlayerActionAir 18 s32 mIgnoreInputFrame
+field PlayerActionAir 1C sead::Vector3f mStartFront
+field PlayerActionAir 28 sead::Vector3f mStartSide
+field PlayerActionAir 34 bool mIsInvalidTurn
+field PlayerActionAir 3C bool mIsBrakeAtMaxFallSpeed
+field PlayerActionAir 44 f32 mAccelRate
+field PlayerActionAir 48 bool mIsInvalidSideMove
+field PlayerActionAir 4C f32 mSideSpeedRate
+field PlayerActionAir 50 s32 mWallTouchNum
+field PlayerActionAir 54 bool mIsTouchWall
+field PlayerActionAir 55 bool mIsBrakeWithoutInput
+field PlayerActionAir 56 bool mIsInvalidBackMove
+field nw::gfx::SceneNodeDescription 0 bool mIsFixedSizeMemory
+field nw::gfx::SceneNodeDescription 1 bool mIsAnimationEnabled
+field nw::gfx::SceneNodeDescription 4 s32 mMaxCallbackNum
+field nw::gfx::SceneNodeDescription 8 s32 mMaxChildNum
+field nw::gfx::SceneNodeDescription C s32 mMaxAnimObjectNumPerGroup
+field nw::gfx::SceneNode 4 nw::os::IAllocator* mAllocator
+field nw::gfx::SceneNode 8 S_002306BC* mResource
+field nw::gfx::SceneNode C nw::gfx::SceneNode* mParent
+field nw::gfx::SceneNode 10 nw::gfx::SceneNode* mChildrenOwner
+field nw::gfx::SceneNode 14 nw::os::IAllocator* mChildrenAllocator
+field nw::gfx::SceneNode 18 nw::gfx::SceneNode** mChildrenBegin
+field nw::gfx::SceneNode 1C nw::gfx::SceneNode** mChildrenEnd
+field nw::gfx::SceneNode 20 u32 mChildrenCapacity
+field nw::gfx::SceneNode 28 C_003D7FF8* mAnimBinding
+field nw::gfx::SceneNode 2C bool mIsAnimBindingOwner
+field nw::gfx::SceneNode 30 bool mIsVisible
+field nw::gfx::SceneNode 3C nw::gfx::SceneNodeDescription mDescription
+field nw::lyt::PaneLink 0 nw::ut::internal::LinkListNode mLink
+field nw::lyt::PaneLink 8 nw::lyt::Pane* mTarget
+field nw::lyt::Group 4 nw::ut::internal::LinkListNode mLink
+field nw::lyt::Group C nw::ut::internal::LinkListImpl mPaneLinks
+field nw::lyt::Group 18 char mName[17]
+field nw::lyt::GroupContainer 0 nw::ut::internal::LinkListImpl mGroups
+field nw::lyt::Layout 10 nw::lyt::Pane* mRootPane
+field nw::lyt::Layout 14 nw::lyt::GroupContainer* mGroupContainer
+field al::LayoutPaneGroup 4 nw::lyt::Group* mGroup
+slot al::LayoutActor 00 al::NerveKeeper* getNerveKeeper()
+slot al::LayoutActor 0C void movement()
+slot al::LayoutActor 10 void calcAnim()
+slot al::LayoutActor 14 al::AudioKeeper* getAudioKeeper()
+slot al::SoundEmitter 00 void init()
+slot al::SoundEmitter 04 void update()
+slot al::SoundEmitter 08 bool startSound(s32 a1)
+slot al::SoundEmitter 10 s32 getPriority()
+slot al::ExecutorListBase 08 void executeList()
+slot al::ExecutorListBase 0C bool isActive()
+slot al::ExecutorListLayoutDrawBase 10 void startDraw()
+slot GameCountUp 28 void start(s32 count, const sead::Vector3f& position, bool isFixed, f32 offsetY)
+slot GameCountUp 2C void setCount(s32 count)
+slot GameCountUp 30 f32 getOffsetZ()
+slot al::AreaObj 00 al::StageSwitchKeeper* getStageSwitchKeeper()
+slot al::AreaObj 08 void init(const al::ByamlIter& placementInfo)
+slot al::AreaObj 0C bool isInVolume(const sead::Vector3f& position)
+slot al::AreaShape 00 bool isInVolume(const sead::Vector3f& position)
+slot al::NerveExecutor 00 al::NerveKeeper* getNerveKeeper()
+slot PlayerActionAir 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionAir 0C void moveCollision()
+slot PlayerActionAir 10 void move()
+slot PlayerActionAir 14 void setup()
+slot PlayerActionAir 18 void end()
+slot PlayerActionAir 1C void updateFront()
+slot PlayerActionAir 20 f32 getGravityAccel()
+slot PlayerActionAir 24 f32 getMaxFallSpeed()
+slot PlayerActionAir 28 f32 getBrakeRate()
+slot PlayerActionAir 2C const char* getFallAnimName()
+slot nw::gfx::SceneNode 14 const sead::Matrix34f* getWorldMtx()
+slot nw::gfx::SceneNode 24 s32 initialize(nw::os::IAllocator* allocator)
+slot nw::gfx::SceneNode 08 nw::ut::internal::RuntimeTypeInfo* getRuntimeTypeInfo()
+slot al::Camera 04 void loadRail(const al::ByamlIter& rails)
+slot al::Camera 08 void setTargetPos(const sead::Vector3f* targetPos)
+slot nw::lyt::TextBox 70 void allocStringBuffer(u16 maxLength)
+slot nw::lyt::TextBox 7C s32 setString(const char16* string, u16 start, u16 length)
+slot nw::lyt::Layout 08 bool build(const void* resource, al::LayoutResourceAccessor* resourceAccessor)
+func 001BDF80 void al::LayoutActor::initEffectKeeper(al::EffectKeeper* effectKeeper)
+func 001BDFB4 void al::LayoutActor::initLayoutKeeper(const char* archiveName, const al::ByamlIter& initInfo)
+func 001BDFE8 void al::LayoutActor::initLayoutKeeper(const char* archiveName, s32 textBufferSize)
+func 001C08C8 al::LayoutKeeper::LayoutKeeper(const char* archiveName, const al::ByamlIter& initInfo)
+func 001C0A34 al::LayoutKeeper::LayoutKeeper(const char* archiveName, s32 textBufferSize)
+func 001C0308 void al::LayoutKeeper::initLayout()
+func 001C0414 void al::LayoutKeeper::initAnimTransforms()
+func 001C0854 void al::LayoutKeeper::updateAnim()
+func 001C7F24 void al::createPaneGroup(al::LayoutActor* actor, const char* groupName, s32 animNum)
+func 001CD244 al::LayoutPaneGroup::LayoutPaneGroup(al::LayoutKeeper* layoutKeeper, const char* groupName, s32 animNum)
+func 001CD074 al::LayoutAnimator* al::LayoutPaneGroup::startAnim(const char* animName, s32 index)
+func 001CCFB4 al::LayoutAnimator* al::LayoutPaneGroup::startFreezeAnim(const char* animName, s32 index, f32 frame)
+func 001CD1F0 void al::LayoutPaneGroup::updateAnim()
+func 001CD15C void al::LayoutPaneGroup::calcAnim()
+func 001CCF60 void al::LayoutPaneGroup::clearStarted()
+func 001D0B20 al::LayoutAnimator::LayoutAnimator(al::LayoutKeeper* layoutKeeper)
+func 0024EB24 void al::LayoutAnimator::startAnim(const sead::SafeString& animName, f32 frame)
+func 001D0A30 void al::LayoutAnimator::update()
+func 001D0A0C void al::LayoutAnimator::applyFrame()
+func 001D0A00 void al::LayoutAnimator::clearStarted()
+func 001D0A20 void al::LayoutAnimator::clearFrame()
+func 001D0B0C void al::LayoutAnimator::setFrame(f32 frame)
+func 0024F718 bool al::isInStack(const void* address)
+func 0024EB68 al::LayoutAnimator* al::getMainAnimator(const al::LayoutActor* actor)
+func 0024EDC4 nw::lyt::Layout* al::getLayout(const al::LayoutActor* actor)
+func 00253BDC nw::lyt::Pane* al::getPane(const al::LayoutActor* actor, const sead::SafeString& paneName)
+func 00270CC4 void al::startLayoutAnim(al::LayoutActor* actor, const sead::SafeString& animName)
+func 0027E6C0 void al::startPaneGroupAnim(al::LayoutActor* actor, const char* groupName, const char* animName, s32 index)
+func 0026545C void al::startFreezePaneGroupAnim(al::LayoutActor* actor, const char* groupName, const char* animName, s32 index, f32 frame)
+func 0025F7BC void al::setLayoutTrans(al::LayoutActor* actor, const sead::Vector3f& trans)
+func 0025F7C0 void al::setRootPaneTrans(al::LayoutActor* actor, const sead::Vector3f& trans)
+func 00273450 void al::hidePane(al::LayoutActor* actor, const char* paneName)
+func 0027BF2C void al::setPaneString(al::LayoutActor* actor, const sead::SafeString& paneName, const char16* string, s32 start)
+func 0027E320 void al::initLayoutActor(al::LayoutActor* actor, const al::LayoutInitInfo& info, const char* archiveName, const char* suffix)
+func 0027DEF4 void al::initLayoutAudioKeeper(al::LayoutActor* actor, const sead::SafeString& name, s32 maxSound)
+func 0024AFA8 void al::registerLayoutExecutor(al::LayoutActor* actor, al::ExecuteDirector* director, const char* updateName, const char* drawName)
+func 001BF658 al::SoundEmitter::SoundEmitter(const sead::SafeString& name)
+func 00243B8C al::ExecutorListBase::ExecutorListBase(const char* name)
+func 001CC8E4 void al::ExecuteDirector::registerLayoutActor(al::LayoutActor* actor, const char* updateName, const char* drawName)
+func 001E35AC void al::ExecuteTableHolderUpdate::registerLayoutActor(al::LayoutActor* actor, const char* listName)
+func 001E1F64 bool al::ExecuteTableHolderDraw::registerLayoutActor(al::LayoutActor* actor, const char* listName)
+func 001E3BA8 void al::ExecutorListLayoutUpdate::registerActor(al::LayoutActor* actor)
+func 001E545C void al::ExecutorListLayoutDrawBase::registerActor(al::LayoutActor* actor)
+func 001B941C void al::EffectKeeper::connectToPanes(const al::LayoutActor* actor)
+func 001BCF6C const sead::Matrix34f* al::getPaneMtx(const al::LayoutActor* actor, const sead::SafeString& paneName)
+func 00270BA4 void al::ActionSeCtrl::startAction(const sead::SafeString& actionName)
+func 001CBF68 void al::ActionSeCtrl::update(f32 frame, f32 frameRate)
+func 001DEC6C void al::ActionSeList::start(al::AudioKeeper* audioKeeper)
+func 001DECAC void al::ActionSeList::stopHoldSes(al::AudioKeeper* audioKeeper)
+func 001DED10 void al::ActionSeList::stopHoldSesExcept(al::AudioKeeper* audioKeeper, const al::ActionSeList* nextList)
+func 001E4CA8 void al::ActionSe::start(al::AudioKeeper* audioKeeper)
+func 003362E8 bool al::ActionSe::isHold()
+func 003362F4 f32 al::ActionSe::getStartFrame()
+func 00242EF4 s32 al::ActionSe::getSeId()
+func 00242EEC void al::AudioKeeper::stopSe(s32 seId, s32 fadeFrames)
+func 00335358 const char* al::ActionSeList::getActionName()
+func 001BDF38 void al::LayoutActor::initAudioKeeper(const al::ActorSeInfo& info)
+func 0024EAE4 void al::showPaneRecursive(nw::lyt::Pane* pane)
+func 0024ED88 void al::hidePaneRecursive(nw::lyt::Pane* pane)
+func 0026578C void al::showPane(al::LayoutActor* actor, const char* paneName)
+func 002B4F5C nw::lyt::Pane* al::getNextPane(nw::lyt::Pane* pane)
+func 00333C44 f32 al::LayoutAnimator::getFrame()
+func 00332620 s32 al::LayoutResourceAccessor::getAnimNum()
+func 00266DD4 const char16* al::MessageHolder::getText(const char* label)
+func 0024319C s32 al::MessageHolder::getTextLength(const char* label)
+func 0024F628 void al::LayoutKeeper::initTextBoxes(nw::lyt::Pane* pane, const al::MessageHolder* message, s32 textBufferSize)
+func 002D5484 void al::LayoutKeeper::initTextBoxes(nw::lyt::Pane* pane, const al::MessageHolder* message, const al::ByamlIter& textBufferSizes)
+func 00243008 void al::initTextBox(nw::lyt::TextBox* textBox, const al::MessageHolder* message, const char* label, s32 bufferSize)
+func 0024F798 nw::lyt::DrawInfo::DrawInfo()
+func 0026468C void al::LayoutKeeper::calcAnim()
+func 0026097C void setTimeText(al::LayoutActor* actor, const char* paneName, s32 time)
+func 00270DA8 void setCoinNumText(al::LayoutActor* actor, const char* paneName, s32 coinNum)
+func 002D0F4C void setCollectCoinNumText(al::LayoutActor* actor, const char* paneName, s32 coinNum)
+func 0026C3CC void setPlayerLeftText(al::LayoutActor* actor, const char* paneName, s32 playerLeft, s32 playerIcon)
+func 001A5344 s32 getPlayerIconChar()
+func 0025B850 s32 PlaySession::getTimeLeft()
+func 00270C9C s32 getTimeLeftToShow()
+func 0012B870 void GameCountUp::start(s32 count, const sead::Vector3f& position, bool isFixed, f32 offsetY)
+func 00261000 al::Camera::Camera(const char* name)
+func 001B64E0 void al::CameraDashAngleTunerParam::invalidate()
+func 001B64F4 void al::CameraDashAngleTunerParam::init(const al::ByamlIter* info)
+func 00187968 al::CameraRotatorParam::CameraRotatorParam()
+func 00187914 void al::CameraRotatorParam::init(const al::ByamlIter* info)
+func 00187904 void al::CameraRotatorParam::invalidate()
+func 00253598 void al::Camera::invalidateAngleParams()
+func 0027E014 al::AreaObj::AreaObj(const char* name)
+func 001EA494 void al::AreaObj::invalidate()
+func 001EA4C0 void al::AreaObj::validate()
+func 00186704 const char* al::getStageSwitchName(StageSwitchKind kind)
+func 001DCD24 bool al::StageSwitchAccesser::initWithPlacementInfo(StageSwitchKind kind, const al::ByamlIter& placementInfo, s32 mode)
+func 00250EC4 al::StageSwitchAccesser* al::StageSwitchKeeper::getStageSwitchAccesser(StageSwitchKind kind)
+func 00243924 bool al::StageSwitchKeeper::initForRead(StageSwitchKind kind, const al::ByamlIter& placementInfo)
+func 00242F54 void al::StageSwitchKeeper::initForWrite(StageSwitchKind kind, const al::ByamlIter& placementInfo)
+func 001E3F78 void al::initStageSwitchAppear(al::IUseStageSwitch* user, const al::ByamlIter& placementInfo)
+func 002438D0 void al::initStageSwitchKill(al::IUseStageSwitch* user, const al::ByamlIter& placementInfo)
+func 00242F00 void al::initStageSwitchA(al::IUseStageSwitch* user, const al::ByamlIter& placementInfo)
+func 001DEC0C void al::initStageSwitchB(al::IUseStageSwitch* user, const al::ByamlIter& placementInfo)
+func 0028046C bool al::listenStageSwitchOnOffAppear(al::IUseStageSwitch* user, const al::FunctorBase& onSwitchOn, const al::FunctorBase& onSwitchOff)
+func 0027E060 bool al::ByamlIter::tryGetIntByKey(s32* out, const char* key)
+func 0027B270 void al::NerveExecutor::updateNerve()
+func 0027B35C void al::NerveExecutor::initNerve(const al::Nerve* nerve, s32 maxStateNum)
+func 0027E608 void al::LayoutActor::initNerve(const al::Nerve* nerve, s32 maxStateNum)
+func 0027E640 al::LayoutActor::LayoutActor(const char* name)
+func 0018FD90 PlayerJumpHoldTimer::PlayerJumpHoldTimer(s32 maxFrame)
+func 0018FD3C void PlayerJumpHoldTimer::update(bool isHold)
+func 0032C7A8 bool PlayerJumpHoldTimer::isExtending()
+func 00258C50 PlayerActionAir::PlayerActionAir(PlayerActionParts* parts, S_00258C50* a2)
+func 0018E198 void PlayerActionAir::createJumpHoldTimer(s32 maxFrame)
+func 0018FD78 void PlayerActionAir::resetJumpHoldTimer()
+func 0018E1C0 void PlayerActionAir::applyGravity(f32* verticalSpeed, const sead::Vector3f& upDir)
+func 0018E36C void PlayerActionAir::accelerate(const sead::Vector3f& inputDir, const sead::Vector3f& horizontalVelocity, f32 inputRate)
+func 002B4138 s32 nw::gfx::SceneNode::createChildren(nw::os::IAllocator* allocator)
+func 002B4538 s32 nw::gfx::SceneNode::createCallbacks(nw::os::IAllocator* allocator)
+func 002B4670 s32 nw::gfx::SceneNode::createAnimBinding(nw::os::IAllocator* allocator)
+func 002B4A88 static nw::gfx::SceneNode* nw::gfx::SceneNode::create(nw::gfx::SceneNode* parent, S_002306BC* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002B3FC4 bool nw::gfx::SceneNode::attachChild(nw::gfx::SceneNode* child)
+func 0024CC3C al::LayoutPaneGroup* al::LayoutKeeper::findPaneGroup(const char* groupName)
+func 0033044C nw::lyt::AnimTransform* al::LayoutKeeper::findAnimTransform(const sead::SafeString& animName)
+func 00333BE8 bool al::isLayoutAnimEnd(const al::LayoutActor* actor)
+func 001CBF94 static al::ActionSeCtrl* al::ActionSeCtrl::tryCreate(al::AudioKeeper* audioKeeper)
+func 002B5598 nw::lyt::Group* nw::lyt::GroupContainer::findGroupByName(const char* name)
+func 003314CC al::MessageHolder* al::getLayoutMessage(const char* layoutName)
+func 00273064 f32 al::verticalizeVec(sead::Vector3f* out, const sead::Vector3f& dir, const sead::Vector3f& vec)
+func 0026FF98 f32 al::parallelizeVec(sead::Vector3f* out, const sead::Vector3f& dir, const sead::Vector3f& vec)
+func 0027DC58 void al::calcLayoutPosFromWorldPos(sead::Vector3f* out, const sead::Vector3f& worldPos, f32 z)
+func 001E795C bool al::tryGetLayoutSoundInfo(const al::ByamlIter& initInfo, const char** name, s32* maxSound)
+func 00244870 s32 al::getStringLength(const char16* string)
+func 0033CB28 bool nw::lyt::AnimTransform::isLoopData()
+func 00249CD0 u16 nw::lyt::AnimTransform::getFrameSize()
+func 001CA1F4 void* al::LayoutResourceAccessor::findLayoutData()
+func 00242EC8 void al::setTextBoxString(nw::lyt::TextBox* textBox, const char16* string, u16 start, u16 length)
+local 001C0308 layoutData=0,0.2.r0 userData=16,0.3.r4 nameOffset=16,0.4.r0 isCurrentLanguage=1e,0.2.r0 isShown=1e,0.5.r0
+local 001C0414 nodeNum=e,0.1.r4 nodeBuffer=15,0.2.r0 restNum=1f,1.1.r3 animResource=39,0.13.r0 animName=39,0.28.r1 searchedKey=c8,0.10.r10 nodeKey=c8,0.14.r1 foundNode=c4,0.0.r5 foundValue=ec,1.0.r0 newNode=5b,0.0.r5 keyBufferSize=a1,0.0.r1 copyLength=a8,0.12.r1
+local 001C0854 ptrsEnd=0,0.3.r7 adjust=0,0.6.r5 function=0,0.7.r6 paneGroup=a,0.2.r1
+local 001C08C8 drawInfo=0,0.7.r0 nameSize=29,0.2.r7 newName=29,0.4.r0 hasBufferSizes=33,0.9.r0
+local 001C0A34 drawInfo=0,0.7.r0 nameSize=28,0.2.r7 newName=28,0.4.r0
+local 001CCF60 ptrsEnd=0,0.2.r7 function=0,0.5.r6 adjust=0,0.7.r5 animator=9,0.2.r0
+local 001CD074 animator=6,1.1.r5 animTransform=e,0.0.r1 pane=11,0.0.r0 animTransform2=23,0.0.r1 pane2=26,0.0.r0 pane3=26,0.5.r0
+local 001CD15C ptrsEnd=0,0.3.r7 function=0,0.6.r6 adjust=0,0.8.r5 animator=a,0.2.r1 pane=1b,0.0.r0
+local 001CD1F0 ptrsEnd=0,0.2.r7 adjust=0,0.5.r5 function=0,0.6.r6 animator=9,0.2.r0
+local 001CD244 animator=16,0.1.r0
+local 001DCD24 newMode=0,0.3.r5 switchName=0,0.4.r0 key=0,0.6.r2
+local 001DED10 seId=11,0.2.r7 nextSeId=18,0.4.F0
+local 001E1F64 isRegistered=0,0.1.r7 index=0,0.5.r4
+local 00243008 tagProcessor=10,0.2.r5 isChanged=22,1.0.r0 text=2c,0.3.r10 textLength=2c,0.8.r5
+local 0024319C byteLength=0,0.7.r0
+local 0024F628 stringBuffer=b68 label=11,0.1.r6
+local 002D5484 panePattern=b78 stringBuffer=b74 bufferSize=b1078 label=13,0.1.r6
+local 0024F718 thread=d,0.0.r0 stackEnd=d,0.3.r5
+local 00258B14 isTurning=18,0.8.r0
+local 00258CD0 playerConst=0,0.2.r5 nextAccelFrame=48,1.1.r0 accelFrameMax=4b,0.3.r0 inputVec=5e,0.29.r0 inputVec2=96,0.4.r0 inputX=5e,0.30.s0 inputY=5e,0.32.s1 inputZ=5e,0.32.s2 inputRate=88,0.0.s16
+local 00259168 playerConst=0,0.7.r0 speedRate=0,0.21.s0
+local 0018DEE0 playerConst=7,0.1.r6 inputVec=7,0.8.r0 turnRate=83,0.3.s0
+local 0018E1C0 playerConst=0,0.4.r6 isHold=19,1.0.r1 releaseRate=31,0.3.s0
+local 0018E36C playerConst=0,0.4.r0 accelFrameMax=0,0.9.r0 newAccelRate=70,0.61.s5 frontInput=20,0.9.s0 frontRate=34,0.0.s17 maxSpeed=3d,0.3.s0 frontSpeed=3d,0.10.s19 frontAccel=3d,0.17.s20 maxSpeed2=3d,0.20.s19 sideRate=3d,0.23.s0 sideSpeed=3d,0.38.s22 sideAccel=6f,1.0.s19 speedLimit=70,0.72.s19 inputVec=b7,0.0.r0 inputSpeed=b7,0.16.s0 frontLength=ce,0.2.s0 sideLength=119,0.10.s4
+local 0018FD3C endFrame=0,0.3.r2
+local 001A5344 iconChar=3,1.0.r0
+local 0025F7C0 rootPaneName=a,0.4.r0
+local 00260A7C visionParam=10,0.1.r0
+local 00261000 dashAngleTunerParam=0,0.37.r0
+local 0026C3CC iconChar=0,0.4.r2 text=d,0.12.r2 start=d,0.14.r3
+local 00270CC4 actionName=10,0.24.r5
+local 0027BF2C length=23,0.1.r0 childLength=b,0.1.r0
+local 0027E060 byamlData=b10
+local 0027E09C shapeTypeInfo=b3c shapeType=0,0.9.r0 scale=b28 areaShape=6b,0.1.r0 cubeType=15,1.0.r1 invalidateFunc=21,0.25.r0 invalidateAdjust=21,0.25.r1 validateFunc=21,0.30.r0 validateAdjust=21,0.30.r1 invalidateFunc2=48,0.3.r0 invalidateAdjust2=48,0.3.r1
+local 0027E320 fileSuffix=0,0.2.r6 updateName=47,0.10.r2 drawName=47,0.10.r3 effectName=72,0.0.r8 effectKeeper=72,0.3.r0 maxSound=8f,0.0.r2 soundName=8f,0.1.r0
+local 0028046C listener=1c,1.0.r5
+local 002B3F68 result=0,0.4.r0 childrenResult=0,0.7.r5 callbacksResult=9,0.7.r5
+local 002B3FC4 hasRoom=15,0.3.r0 newCapacity=1e,1.0.r6 memory=2c,0.4.r0 newChildren=2c,0.7.r7 childNum=2c,0.8.r9 dst=37,0.0.r2
+local 002B4A88 node=0,0.9.r0 hasRoom=71,0.7.r0 newCapacity=45,1.0.r6 memory=53,0.5.r0 newChildren=53,0.8.r7 childNum=67,0.3.r9 dst=64,0.1.r2
+local 002B4138 result=0,0.5.r4 memory=58,0.5.r0
+local 002B4538 result=0,0.4.r6 callbacks=f,0.0.r0 fixedCallbacks=1b,0.1.r8 callbackBuffer=20,0.5.r0
+local 002B4670 result=0,0.2.r10 animGroupNum=9,1.0.r2 groupIndex=b,1.1.r0 animGroup=12,1.0.r1 newAnimBinding=cf,0.0.r4 bindingResult=7e,0.0.r8 groupNum=31,0.17.r5 animObjectNum=31,0.18.r6 groupBuffer=31,0.25.r1 animObjectBuffer=76,0.6.r1
+local 002B4CA4 src=13,0.0.r1 restSize=13,0.1.r2 callbacks=2f,0.0.r10 callbackIt=32,0.0.r4 callbackEnd=32,0.1.r9 callback=36,0.0.r6 isRemoved=29,0.2.r1 childrenSize=64,0.4.r2
+local 002B4F5C isLast=d,1.0.r2
+local 0032C584 playerConst=0,0.0.r0
+local 0032C59C playerConst=0,0.0.r0
+local 00355ED4 offsetZ=11,0.7.s0

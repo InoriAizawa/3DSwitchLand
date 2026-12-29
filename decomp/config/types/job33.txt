@@ -1,0 +1,447 @@
+class S_00205F9C nngx::TextureImage
+class S_00210848 nngx::TextureNode
+class S_0020F83C nngx::TextureState
+class S_00106444_8 nngx::FrameBuffer
+class S_0021075C_8 nngx::BufferStorage
+class S_0021075C nngx::Buffer
+class S_0020F688_10 nngx::ShaderEntry
+class S_003E2E48_0_1C nngx::Uniform
+class S_001CB694 nw::snd::SoundStartInfo
+class S_002BCAF0 nw::snd::SequenceSoundInfo
+class S_003448C8 al::SoundReplaceTarget
+class C_003B83A8 TitleSceneStateStreetPassNrvBegin00
+class C_003B83B8 TitleSceneStateStreetPassNrvBegin01
+class C_003B83C8 TitleSceneStateStreetPassNrvBegin02
+class C_003B83D8 TitleSceneStateStreetPassNrvSetting
+class C_003B83E8 TitleSceneStateStreetPassNrvCheckAvailable
+class C_003B8368 TitleSceneStateStreetPassNrvEnd
+class C_003B8378 TitleSceneStateStreetPassNrvOpenBackground
+class C_003B8398 TitleSceneStateStreetPassNrvCloseBackground
+class C_003B8428 TitleSceneStateStreetPassNrvDisable
+class C_003B8438 TitleSceneStateStreetPassNrvParentalLock
+class C_003B8458 TitleSceneStateStreetPassNrvNotAvailable
+class C_003B8468 TitleSceneStateStreetPassNrvMessageBoxFull
+class 003C0F74 BlockStateItemNrvKill
+class 003B9670 ButtonBackNrvEnd
+parent LuigiSoundReplacer al::SoundReplacer
+parent PlayerSoundReplacer al::SoundReplacer
+same S_0020FC2C nngx::Texture2D
+same S_002114A8 nngx::TextureCube
+same S_00377EA8 nngx::TextureImage
+same S_00377EC0 nngx::TextureImage
+same S_0021E774 al::SeadAudioPlayer
+same S_001CD38C__8 al::NerveAction
+same S_00211C44 WalkerStateWanderParam
+same S_00211CC4 WalkerStateChaseParam
+same S_00374CF0 Bunbun
+same S_002535F4 Bunbun
+same S_00303598 Bunbun
+enum Library/Nn/TextureNodeType s32 { cTextureNodeType_2D = 0, cTextureNodeType_Cube = 1, cTextureNodeType_Collection = 2, cTextureNodeType_Lut = 3 }
+struct nngx::Texture 34
+struct nngx::Texture2D 78 nngx::Texture
+struct nngx::TextureCube 1CC nngx::Texture
+struct nngx::TextureCollection 9C
+struct nngx::FrameBufferAttachment 10
+struct nngx::Lut 820
+struct nngx::Light 70
+struct PlayerSoundBank C
+struct DcfNumber 4
+struct PhotoKey 8
+size nngx::TextureImage 44
+size nngx::TextureNode 10
+size nngx::TextureState 8AC
+size nngx::FrameBuffer 28
+size nngx::BufferStorage 1C
+size nngx::Buffer 10
+size nngx::ShaderEntry E8
+size nngx::Uniform C
+size nw::snd::SoundStartInfo 30
+size nw::snd::SequenceSoundInfo 1C
+file F_0020ACA4 Library/Nn/NngxUniform
+file F_0020F688 Library/Nn/NngxTexture
+file F_002114A8 Library/Nn/NngxTextureCube
+file C_003D1894 Sound/LuigiSoundReplacer
+file C_003D18AC Sound/PlayerSoundReplacer
+file al::NerveAction Library/Nerve/NerveAction
+file F_00211C20 Library/Crt/MathF
+file F_00212160 Sequence/CourseSelectStateStartFunction
+file F_002124D4 Scene/TitleSceneStateStreetPassExeBegin
+file F_00212684 Library/Sead/ViewportFrameBufferPos
+file F_00212954 Boss/BunbunAndPunpunTagObjUpdateBattle
+file C_003AE83C Sequence/ProductStateTitleNrvRemoveAllFormat
+file F_00212DDC Sequence/ProductStateTitleExeRemoveAllFile
+file F_002130F0 Npc/KinopioTelescopeThrowItem
+file F_002132A8 Boss/BunbunMysteryBoxExeDown
+file F_00213348 Boss/PunpunStateBattleFunction
+file F_0021353C Demo/DemoSceneObjHolderCut
+note nngx::TextureImage The pixels of a texture or render buffer, with all mipmap levels; mAddress is what the graphics chip reads, mMainMemoryBuffer a copy for the CPU.
+note nngx::Texture What textures of all kinds have in common; mMemoryFlags holds the memory area and whether the data is copied (the upper half of the target that glTexImage2D gets).
+note nngx::TextureCollection The textures and lookup tables that are bound together with it.
+note nngx::TextureNode An entry of the hash table that finds a texture object by its id.
+note nngx::TextureState All texture objects, in a hash table by id, and those that are bound now.
+note nngx::Lut A lookup table: the values given to glTexImage1D, and what they become for each use of the table; mDirtyFlags tells which of these have to be made again.
+note nngx::Buffer A buffer object (mType 0) or a vertex state collection (mType 1).
+note 00211ED8 Writes with an empty byte mask, so that no register changes.
+note nngx::ShaderBinary A file of vertex and geometry shaders given to glShaderBinary; it goes when the last shader that uses it is deleted.
+note nngx::Program A shader program with the values of its uniforms, including the reserved ones that set up the fragment pipeline (lights, material, fog, gas, shadows, texture combiners).
+note 0020FC2C Converts the picture into the block order of the graphics chip, copies it to where the texture lies and lets the chip make the smaller mipmap levels.
+note 0020F83C Copies a part of the bound frame buffer into a texture; coordinates count from the bottom.
+note nw::snd::SoundStartInfo What differs from the sound archive when a sound is started; the bits of mEnableFlag tell what is given (1 start offset, 2 player, 4 priority, 8 actor player, 16 sequence data and banks).
+note al::SoundReplaceTarget The side of a sound effect that a sound replacer sees: its functions give the player id (0C) and the sound id (10) and set what is started differently (08).
+note 003448C8 A sound that uses one of Mario's sound banks gets Luigi's bank instead.
+note 003449A8 Mario's sounds stay as they are.
+note 00211BD0 Adds itself to the list of the collector that is being filled.
+note 00211F40 Brings an angle into the range that the sine and cosine series are made for, and tells the quadrant.
+note DcfNumber Where a photo lies on the SD card, the way cameras name it: directories 100 to 999 and files 1 to 9999, both counted from 0 here.
+note PhotoKey An entry of the sorted list of photos: the day it was taken (bits 0 to 17), its index in the archive's table (18 to 31), then the archive (bits 0 and 1: 0 the console's own memory, 1 the SD card), the type (2 to 4) and the DCF number.
+note 0021221C The path to the next course is stretched only if it is not open yet; the last course of the last world has none.
+note 00212368 Takes the coins, the power-up and the stocked item over into the save file.
+note 002123CC Makes the course selection's scene and starts the thread that initializes it.
+note 002124D4 The three windows that explain StreetPass, one after another, then the question whether to use it.
+note 00212B24 The player stands still and no button is pressed: the coin counter comes up then.
+note 00213010 The eighth course of world 8, after which the player runs on to the next part of the world by itself.
+note 00213650 The item is out: the empty block and the propeller block take the block's place, and the block goes.
+note 0021384C Bounces off the ground; true when it has come to rest there.
+note 00212684 The arguments are only passed on; nothing seems to need them.
+note 0021E784 The first player of the sound archive, which plays the voices of Mario and Luigi.
+field nngx::TextureImage 0 u32 mAddress
+field nngx::TextureImage 4 u8* mMainMemoryBuffer
+field nngx::TextureImage 8 const void* mSource
+field nngx::TextureImage C s32 mWidth
+field nngx::TextureImage 10 s32 mHeight
+field nngx::TextureImage 14 s32 mFormat
+field nngx::TextureImage 18 s32 mType
+field nngx::TextureImage 1C s32 mHardwareFormat
+field nngx::TextureImage 20 s32 mSize
+field nngx::TextureImage 24 s32 mRedBits
+field nngx::TextureImage 28 s32 mGreenBits
+field nngx::TextureImage 2C s32 mBlueBits
+field nngx::TextureImage 30 s32 mAlphaBits
+field nngx::TextureImage 34 s32 mLevelNum
+field nngx::TextureImage 38 s32 mBitsPerPixel
+field nngx::TextureImage 3C s32 mArea
+field nngx::TextureImage 40 s32 mId
+field nngx::Texture 0 s32 mMagFilter
+field nngx::Texture 4 s32 mMinFilter
+field nngx::Texture 8 s32 mWrapS
+field nngx::Texture C s32 mWrapT
+field nngx::Texture 14 s32 mMinLod
+field nngx::Texture 18 f32 mBorderColor[4]
+field nngx::Texture 28 f32 mLodBias
+field nngx::Texture 2C s32 mMemoryFlags
+field nngx::Texture 30 bool mIsMipmapGenerated
+field nngx::Texture2D 34 nngx::TextureImage mImage
+field nngx::TextureCube 34 nngx::TextureImage mImages[6]
+field nngx::TextureCollection 0 s32 mId
+field nngx::TextureCollection 4 s32 mTextures2D[3]
+field nngx::TextureCollection 10 s32 mTexturesCube[3]
+field nngx::TextureCollection 1C s32 mLuts[32]
+field nngx::TextureNode 0 void* mObject
+field nngx::TextureNode 8 s32 mId
+field nngx::TextureNode C nngx::TextureNode* mNext
+field nngx::TextureState 0 nngx::Texture2D* mDefaultTexture2D
+field nngx::TextureState 4 nngx::TextureCube* mDefaultTextureCube
+field nngx::TextureState 8 nngx::TextureCollection* mDefaultCollection
+field nngx::TextureState C s32 mDeletedCollection
+field nngx::TextureState 10 nngx::TextureNode* mNodes[512]
+field nngx::TextureState 810 nngx::TextureNode* mBoundTextures2D[3]
+field nngx::TextureState 81C nngx::TextureNode* mBoundTexturesCube[3]
+field nngx::TextureState 828 nngx::TextureNode* mBoundLuts[32]
+field nngx::TextureState 8A8 nngx::TextureNode* mBoundCollection
+field nngx::FrameBufferAttachment 0 s32 mType
+field nngx::FrameBufferAttachment 4 s32 mId
+field nngx::FrameBufferAttachment 8 s32 mTextureTarget
+field nngx::FrameBufferAttachment C nngx::TextureImage* mImage
+field nngx::FrameBuffer 0 nngx::FrameBufferAttachment mColorAttachment
+field nngx::FrameBuffer 10 nngx::FrameBufferAttachment mDepthAttachment
+field nngx::FrameBuffer 20 s32 mId
+field nngx::FrameBuffer 24 nngx::FrameBuffer* mNext
+field nngx::FrameBufferState 0 nngx::FrameBuffer* mFrameBuffers
+field nngx::FrameBufferState 8 nngx::FrameBuffer* mBoundFrameBuffer
+field nngx::TextureNode 4 TextureNodeType mType
+field nngx::Lut 4 f32 mValues[512]
+field nngx::Lut 804 s32* mLightingData
+field nngx::Lut 808 s32* mFogData
+field nngx::Lut 80C s32* mGasData
+field nngx::Lut 810 s32* mNoiseData
+field nngx::Lut 814 s32* mAlphaMapData
+field nngx::Lut 818 u8* mColorData
+field nngx::Lut 81C s32 mDirtyFlags
+field nngx::BufferStorage 0 u32 mAddress
+field nngx::BufferStorage 4 u8* mMainMemoryBuffer
+field nngx::BufferStorage 8 const void* mSource
+field nngx::BufferStorage C s32 mSize
+field nngx::BufferStorage 10 s32 mUsage
+field nngx::BufferStorage 14 s32 mArea
+field nngx::BufferStorage 18 s32 mMemoryFlags
+field nngx::Buffer 0 s32 mId
+field nngx::Buffer 4 s32 mType
+field nngx::Buffer 8 nngx::BufferStorage* mStorage
+field nngx::Buffer C nngx::Buffer* mNext
+field nngx::ShaderBinary 0 u32* mCode
+field nngx::ShaderBinary 4 s32 mCodeNum
+field nngx::ShaderBinary 8 u32* mOperandDescs
+field nngx::ShaderBinary C s32 mOperandDescNum
+field nngx::ShaderEntry 30 void* mConstants
+field nngx::ShaderEntry 34 s32 mConstantNum
+field nngx::ShaderEntry 58 void* mUniforms
+field nngx::ShaderEntry 5C s32 mUniformNum
+field nngx::ShaderEntry E0 char* mSymbolNames
+field nngx::ShaderBinary 10 nngx::ShaderEntry* mEntries
+field nngx::ShaderBinary 14 s32 mEntryNum
+field nngx::ShaderBinary 18 s32 mReferenceNum
+field nngx::ProgramState 1008 nngx::ShaderBinary* mShaderBinaries
+field nngx::Uniform 0 s32 mLocation
+field nngx::Uniform 4 s32 mNameOffset
+field nngx::Uniform 8 s32 mInfo
+field nngx::Program 1C nngx::Uniform* mUniforms
+field nngx::Program 3E4 nngx::ShaderBinary* mShaderBinary
+field nngx::Program 7A8 s32 mRegisterDirtyFlags[6]
+field nngx::Program 990 f32 mSceneAmbient[4]
+field nngx::Light 0 bool mIsEnabled
+field nngx::Light 4 f32 mAmbient[4]
+field nngx::Light 14 f32 mDiffuse[4]
+field nngx::Light 24 f32 mSpecular0[4]
+field nngx::Light 34 f32 mSpecular1[4]
+field nngx::Light 44 f32 mPosition[4]
+field nngx::Light 54 f32 mSpotDirection[3]
+field nngx::Light 60 s32 mSpotLut
+field nngx::Light 64 f32 mDistanceAttenuationBias
+field nngx::Light 68 f32 mDistanceAttenuationScale
+field nngx::Light 6C s32 mDistanceAttenuationLut
+field nngx::Program 9A0 nngx::Light mLights[8]
+field nngx::Program D90 f32 mProceduralTextureBias
+field nngx::Program D94 f32 mProceduralTextureNoiseU[3]
+field nngx::Program DA0 f32 mProceduralTextureNoiseV[3]
+field nngx::Program DB8 s32 mFragmentOperationMode
+field nngx::Program DBC f32 mShadowPenumbraBias
+field nngx::Program DC0 f32 mShadowPenumbraScale
+field nngx::Program DE0 f32 mAlphaRef
+field nngx::Program DE4 s32 mFogLut
+field nngx::BufferState 808 nngx::Buffer* mBoundArrayBuffer
+field nngx::BufferState 80C nngx::Buffer* mBoundElementArrayBuffer
+field nngx::BufferState 0 nngx::Buffer* mNodes[512]
+field nngx::BufferState 810 nngx::Buffer* mVertexBuffers[12]
+field nngx::ContextState 4 s32 mInvalidStateMask
+field nngx::ContextState 8 s32 mExcludedStateMask
+field nngx::ContextState 30 bool mIsViewportSet
+field nngx::ContextState F4 s32 mTextureCollectionBinding
+field nngx::ContextState 107 bool mIsTextureCubeEnabled[3]
+field nngx::ContextState 10C s32 mLoadedLuts[33]
+field nngx::ContextState 190 s32 mLutUpdateNums[33]
+field nngx::ContextState 214 s32 mLutUpdateFirsts[33]
+field nngx::ContextState 5B4 s32 mFrameBufferStatus
+field nngx::ContextState 5B8 s32 mColorBufferFormat
+field nngx::ContextState 5BC s32 mDepthBufferFormat
+field nngx::ContextState 5C0 bool mHasColorBuffer
+field nngx::ContextState 5C1 bool mHasDepthBuffer
+field nngx::ContextState 5C2 bool mHasStencilBuffer
+field nngx::ContextState 5C4 bool mIsDepthStencilCopyEnabled
+field nngx::ContextState 5C8 s32 mFrameBufferWidth
+field nngx::ContextState 5CC s32 mFrameBufferHeight
+field nngx::ContextState 674 s32 mTexture0BorderColor
+field nngx::ContextState 678 s32 mTexture0Size
+field nngx::ContextState 67C s32 mTexture0Param
+field nngx::ContextState 680 s32 mTexture0Lod
+field nngx::ContextState 684 s32 mTexture0Addresses[6]
+field nngx::ContextState 69C s32 mTexture0Shadow
+field nngx::ContextState 6A8 s32 mTexture0Format
+field nngx::ContextState 6B4 s32 mTexture1BorderColor
+field nngx::ContextState 6B8 s32 mTexture1Size
+field nngx::ContextState 6BC s32 mTexture1Param
+field nngx::ContextState 6C0 s32 mTexture1Lod
+field nngx::ContextState 6C4 s32 mTexture1Address
+field nngx::ContextState 6C8 s32 mTexture1Format
+field nngx::ContextState 6D4 s32 mTexture2BorderColor
+field nngx::ContextState 6D8 s32 mTexture2Size
+field nngx::ContextState 6DC s32 mTexture2Param
+field nngx::ContextState 6E0 s32 mTexture2Lod
+field nngx::ContextState 6E4 s32 mTexture2Address
+field nngx::ContextState 6E8 s32 mTexture2Format
+field nngx::ContextState 704 s32 mColorBufferPixelSize
+field nngx::ContextState 708 s32 mDepthBufferFormatRegister
+field nngx::ContextState 70C u32 mDepthBufferAddress
+field nngx::ContextState 710 u32 mColorBufferAddress
+field nngx::ContextState 714 s32 mDepthBufferSize
+field nngx::ContextState 718 s32 mColorBufferSize
+field nw::snd::SoundStartInfo 0 u32 mEnableFlag
+field nw::snd::SoundStartInfo 4 s32 mStartOffsetType
+field nw::snd::SoundStartInfo 8 s32 mStartOffset
+field nw::snd::SoundStartInfo C s32 mPlayerId
+field nw::snd::SoundStartInfo 10 s32 mPlayerPriority
+field nw::snd::SoundStartInfo 14 s32 mActorPlayerId
+field nw::snd::SoundStartInfo 18 const void* mSequenceData
+field nw::snd::SoundStartInfo 1C const char* mStartLabel
+field nw::snd::SoundStartInfo 20 s32 mBankIds[4]
+field nw::snd::SequenceSoundInfo 0 s32 mStartOffset
+field nw::snd::SequenceSoundInfo 4 s32 mBankIds[4]
+field nw::snd::SequenceSoundInfo 14 u32 mAllocateTrackFlags
+field nw::snd::SequenceSoundInfo 18 u8 mChannelPriority
+field nw::snd::SequenceSoundInfo 19 bool mIsReleasePriorityFix
+field al::Se 28 const nw::snd::SoundStartInfo* mStartInfo
+field LuigiSoundReplacer 4 nw::snd::SoundStartInfo mStartInfos[4]
+field PlayerSoundBank 0 bool mIsLoadBank
+field PlayerSoundBank 4 s32 mMarioBankId
+field PlayerSoundBank 8 s32 mLuigiBankId
+field alNerveFunction::NerveActionCollector 8 al::NerveAction* mLastAction
+field DcfNumber 0 u16 mDirectoryIndex
+field DcfNumber 2 u16 mFileIndex
+field PhotoKey 0 u32 mDayAndIndex
+field PhotoKey 4 u32 mFlags
+field TitleSceneStateStreetPass 3C WindowConfirmSingle* mPrevWindow
+field TitleSceneStateStreetPass 46 bool mIsBackgroundClosed
+field TitleSceneStateStreetPass 47 bool mIsExistBox
+field TitleSceneStateStreetPass 48 bool mIsStreetPassAllowed
+field TitleSceneStateStreetPass 49 bool mIsWindowShown
+field Bunbun 64 al::CameraTicket* mDemoCamera
+field Bunbun 68 al::CameraTicket* mDefaultCamera
+field Bunbun 6C al::CameraTicket* mShellAttackCamera
+field Bunbun 70 BunbunStateBattleBase* mStateBattle1st
+field Bunbun 74 BunbunStateBattleBase* mStateBattle2nd
+field Bunbun 7C sead::Matrix34f mWallHitMtx
+field Bunbun AC sead::Matrix34f mSideWallHitMtx
+field Bunbun DC al::LiveActorGroup* mShellTracks
+field Bunbun E0 bool mIsGenerated
+field Bunbun E1 bool mIsPartnerDead
+field Bunbun E4 s32 mBgmType
+field Bunbun E8 ItemStateScale* mScaleState
+field Bunbun EC ItemStateScaleParam* mScaleParam
+field WalkerStateParam C f32 mFindDistance
+slot LuigiSoundReplacer 08 void replace(al::SoundReplaceTarget* sound)
+func 00205F9C bool nngx::allocateTextureImage(s32 memoryFlags, nngx::TextureImage* image)
+func 0028B060 void nngx::freeTextureImage(s32 memoryFlags, nngx::TextureImage* image)
+func 0028B148 void nngx::detachTextureImage(nngx::TextureImage* image)
+func 0028B288 static nngx::Texture2D* nngx::createTexture2D(s32 id)
+func 0028B1D8 static nngx::TextureCube* nngx::createTextureCube(s32 id)
+func 0037F0D8 void nngx::setTextureImageInfo(s32 width, s32 height, s32 format, s32 type, s32 levelNum, s32 size, nngx::TextureImage* image)
+func 00205EE0 void nngx::addMipmapRequest(u32 srcAddress, u32 dstAddress, s32 width, s32 height, s32 format)
+func 0038E438 void nngx::addBlockImageCopyRequest(u32 dstAddress, u32 srcAddress, s32 size, s32 srcInterval, s32 srcWidth, s32 dstInterval, s32 dstWidth)
+func 00391028 void nngx::flushCache(const void* address, s32 size)
+func 002106E8 void nngx::addDmaRequest(u32 dstAddress, u32 srcAddress, s32 size)
+func 00377EA8 static nngx::TextureImage* nngx::getColorBuffer()
+func 00377EC0 static nngx::TextureImage* nngx::getDepthBuffer()
+func 0020F83C void nngx::copyTexImage(nngx::Texture* texture, nngx::TextureImage* image, s32 levelNum, s32 format, s32 x, s32 y, s32 width, s32 height, s32 memoryFlags)
+func 0020FC2C void nngx::setTexImage(nngx::Texture* texture, nngx::TextureImage* image, s32 levelNum, s32 width, s32 height, s32 format, s32 type, const void* data, s32 size, bool isNative, s32 memoryFlags)
+func 00210610 static void nngx::convertNativeFormat(s32 format, s32* baseFormat, bool* isNative)
+func 00210848 void nngx::addTextureNode(nngx::TextureNode* node, s32 id)
+func 002114A8 s32 nngx::updateTextureUnitCube(nngx::TextureCube* texture, s32 unit)
+func 003910B8 s32 nngx::updateTextureUnit2D(nngx::Texture2D* texture, s32 unit)
+func 00210D60 void nngx::updateTextureUnits(const s32* dirtyFlags)
+func 002108E8 void nngx::updateFrameBuffer()
+func 00210EC0 void nngx::updateOtherStates()
+func 003908B0 static void glViewport(s32 x, s32 y, s32 width, s32 height)
+func 0024BFDC static void glBindFramebuffer(s32 target, s32 frameBuffer)
+func 00282648 static void glDeleteTextures(s32 num, const s32* textures)
+func 0028358C static void glGenTextures(s32 num, s32* textures)
+func 00283E18 static void glUniform4fv(s32 location, s32 count, const f32* values)
+func 0020ACA4 void nngx::setUniformFloats(s32 location, const f32* values, s32 componentNum, s32 count, bool isTransposed, bool isMatrix)
+func 00211DD0 void nngx::writeRegisters(s32 firstRegister, s32 count, const void* values)
+func 00211ED8 static void nngx::addDummyCommand(s32 firstRegister, s32 count)
+func 00211D9C static nngx::Lut* nngx::getBoundLut(s32 index)
+func 0021075C void nngx::freeBufferStorage(nngx::Buffer* buffer)
+func 002108CC static void nngx::copyMemory(const void* source, void* destination, s32 size)
+func 00211B0C static s32 nngx::convertToFloat24(f32 value)
+func 0020F688 void nngx::deleteShaderBinary(nngx::ShaderBinary* binary)
+func 002D2A38 LuigiSoundReplacer::~LuigiSoundReplacer()
+func 002D2A44 PlayerSoundReplacer::~PlayerSoundReplacer()
+func 00211C20 alNerveFunction::NerveActionCollector::NerveActionCollector()
+func 00211C44 WalkerStateWanderParam::WalkerStateWanderParam()
+func 00211CC4 WalkerStateChaseParam::WalkerStateChaseParam()
+func 00211D54 WalkerStateParam::WalkerStateParam()
+func 002120D0 static s32 getErrno()
+func 002120E0 static void setErrno(s32 value)
+func 002121D0 bool DcfNumber::isValidFileIndex() const
+func 002121EC bool DcfNumber::isValidDirectoryIndex() const
+func 0021C42C bool DcfNumber::setFileIndex(s32 index)
+func 0021C4C0 bool DcfNumber::setDirectoryIndex(s32 index)
+func 0021D748 void PhotoKey::clear()
+func 002121B0 s32 PhotoKey::getType() const
+func 002121C0 s32 PhotoKey::getDay() const
+func 0021D978 s32 PhotoKey::getArchiveType() const
+func 0021D324 s32 PhotoKey::getIndex() const
+func 0021D654 void PhotoKey::setType(s32 type)
+func 0021D568 void PhotoKey::setDay(s32 day)
+func 0021D718 void PhotoKey::setIndex(s32 index)
+func 0021D730 void PhotoKey::setArchiveType(s32 archiveType)
+func 0021D5DC void PhotoKey::setDcfNumber(const DcfNumber& number)
+func 0021D588 static s32 rp::calcPhotoDay(const nn::fnd::DateTime* date)
+func 0021221C void CourseSelectStateStart::setNerveStretchPathOrSave()
+func 002122B8 bool CourseSelectStateStart::updateDemoStageEnd(bool isReactMiniature, bool isShowCinemaFrame)
+func 00212368 static void rp::endKinopioHouse(bool isForceSavePlayer)
+func 002123CC void ProductStateCourseSelect::startLoadScene()
+func 002124D4 void TitleSceneStateStreetPass::exeBegin()
+func 002125F8 static void rp::setEulaDisagreed(bool isDisagreed)
+func 00212624 static void rp::setStreetPassRestricted(bool isRestricted)
+func 0021266C static void rp::setStreetPassAllowed(bool isAllowed)
+func 0025252C static bool rp::isEulaDisagreed()
+func 00252550 static bool rp::isStreetPassRestrictedByParentalControl()
+func 002523C4 static bool rp::isEulaAgreed()
+func 002525B8 static bool rp::isEmptyAllFiles()
+func 00374CF0 bool Bunbun::isLifeZero()
+func 002535F4 bool Bunbun::isUseMiniGameBgm()
+func 00303598 void Bunbun::notifyPartnerDead()
+func 0032707C s32 GameDataFile::calcSerialIndex(s32 worldIndex, s32 courseIndex) const
+func 00213010 static bool rp::isKoopaRunawayCourse(s32 serialIndex)
+func 002132A8 void BunbunMysteryBox::exeDown()
+func 00213650 void BlockStateItem::appearEmptyBlock()
+func 0021384C bool GamaguchiKun::updateBounce(f32 boundRate)
+func 00212684 static void rp::drawMiiTextures(const al::Nerve* nerve, al::NerveKeeper* nerveKeeper, s32 a2, s32 a3)
+func 00212B24 static bool rp::isPlayerIdle()
+func 00289C14 static u32 nngx::getPhysicalAddress(u32 address)
+func 0025B5D4 void GameDataFile::setCoinNum(s32 coinNum)
+func 0025B7C4 s32 GameDataFile::getPowerUp() const
+func 002CF880 static void rp::appearKinokoSuperForward(al::LiveActor* actor, const sead::Vector3f& position, const sead::Quatf& quat)
+func 002CF524 static void rp::startWindowConfirmSingle(al::LayoutActor* window, const char* messageLabel)
+func 002CD5D8 static void rp::startWindowConfirm(al::LayoutActor* window, const char* messageLabel)
+func 0021E784 static bool rp::isPlayerVoiceId(s32 playerId)
+func 0021E774 bool al::SeadAudioPlayer::loadSound(s32 itemId, s32 loadFlag)
+func 0010C924 static s32* getErrnoAddress()
+func 0026DB44 const sead::Vector2f& al::getPadLeftStick(s32 port)
+func 00250ED0 bool al::isPadHoldUp(s32 port)
+var 003E3180 nngx::TextureState* sTextureState
+var 003E3158 s32 sBlendFuncRegister
+var 003E315C s32 sDepthTestRegister
+var 003E3160 s32 sStencilTestRegister
+var 003E3164 s32 sStencilOpRegister
+var 003E3168 s32 sLogicOpRegister
+var 003E316C s32 sBlendColorRegister
+var 003E3170 s32 sEarlyDepthFuncRegister
+var 003E3174 s32 sEarlyDepthClearRegister
+var 003E3178 s32 sGasDepthFuncRegister
+var 003E3184 s32 sNextTextureId
+var 003E318C s32 sNextBufferId
+var 003E2E44 s32 sNextShaderId
+var 003E2E40 s32 sNextProgramId
+var 003A88CC PlayerSoundBank sPlayerSoundBanks[4]
+var 003EF620 alNerveFunction::NerveActionCollector* sNerveActionCollector
+var 004304D8 s32 sErrno
+local 0020F688 entryOffset=32,0.2.r6 constants=32,0.4.r3 uniforms=3f,0.2.r3 symbolNames=4a,0.2.r3
+local 0020F83C isNative=b44 copyArea=b40 srcImage=11,0.0.r7 type=86,1.0.r5 clipFlags=65,1.0.r5 right=5a,0.2.r0 top=60,0.1.r0 copyWidth=88,0.1.r0 dstLeft=8a,1.0.r1 srcLeft=8a,1.1.k-84 dstLeft2=91,0.1.k-88 copyHeight=96,0.1.r1 dstTop=9a,1.1.r10 rowSize=a2,0.6.r3 srcWidth=6a,0.11.k-104 dstInterval=6a,0.12.k-100 dstWidth=6a,0.13.k-96 srcInterval=6a,0.18.r3 srcAddress=6a,0.20.r1 copySize=6a,0.23.r2 srcBitOffset=6a,0.6.r5 rowSize2=6a,0.8.r1 dstAddress=6a,0.24.r0 levelAddress=c8,0.0.r0 levelWidth=c8,0.2.r6 levelHeight=c8,0.2.r7 levelBits=e0,0.4.r1 nextLevelAddress=e0,0.8.r9 level=dc,0.1.r5
+local 0020FC2C levelWidth=0,0.3.r6 isAllocated=2a,0.11.r0 convertLevelNum=3b,0.3.k-88 copySize=3b,0.5.k-84 firstLevelBits=43,0.3.r0 levelOffset=64,0.1.k-100 convertLevel=64,0.2.k-92 levelHeight=64,0.4.k-96 pixelSize=6b,0.2.r9 src=6b,0.3.r4 dst=6b,0.8.r5 isHalfByte=6b,0.11.k-108 lineNum=eb,0.1.k-116 levelSize=eb,0.10.r3 allocated=fb,1.0.r0 swapped=101,0.0.r10 pixelNum=112,0.1.r1 pixelIndex=115,1.0.r0 pixelRest=12c,0.1.r2 pixelNum16=156,0.1.r3 pixelIndex16=159,1.1.r0 pixelNumLa8=13e,0.1.r3 pixelIndexLa8=141,1.1.r0 pixelNum8=16b,0.1.r2 pixelNum4=181,0.1.r2 line=195,0.1.k-132 dstPixelNum=19a,0.3.k-72 srcPixelNum=19a,0.5.k-76 srcY=1a0,0.8.k-136 x=1b1,0.1.r11 blockLineOffset=1b4,0.2.k-80 dstPixelIndex=1b7,0.6.r4 srcX=1b7,0.10.r14 bit=1b7,0.12.r1 bitMask=1b7,0.13.r0 srcPixelIndex=1cc,0.1.r0 dstPixel=1e8,0.0.r1 srcPixel=1e8,0.1.r0 dstByte=1d6,0.3.r0 oldByte=1d6,0.5.r2 srcByte=1d6,0.6.r1 roundedWidth=97,0.2.r1 blockY=97,0.6.r10 roundedHeight=eb,0.4.k-128 blockX=b0,0.2.r0 srcRowStart=b0,0.5.r7 dstBlockIndex=bb,0.8.r1 srcBlockWord=d6,0.0.r9 dstBlock=d6,0.1.r1 srcBlock=d6,0.3.r9 srcBlockWordEtc1=ce,0.0.r9 dstBlockEtc1=ce,0.1.r1 levelPixelNum=20c,0.3.r0 levelBits=20c,0.5.r0 mipmapWidth=242,0.2.r5 mipmapHeight=242,0.3.r6 mipmapAddress=242,0.5.r0 mipmapBits=25e,0.5.r1 nextMipmapAddress=25e,0.9.r7 mipmapLevel=259,0.1.r4
+local 00210610 convertedFormat=14,0.0.r0
+local 0021075C aim=28,0.2.r1
+local 00210848 bucket=0,0.4.r2 previousNode=0,0.5.r12 nextNode=f,0.0.r2
+local 002108E8 status=d,1.0.r0 colorImage=0,0.8.r1 depthImage=19,0.0.r3 boundColorImage=39,0.0.r7 boundDepthImage=39,0.4.r8 physicalColorAddress=8d,0.1.r0 oldDepthBufferFormat=9d,0.0.r1 physicalDepthAddress=d4,0.1.r0 sizeRegister=e5,0.6.r0 frameBufferWidth=97,0.0.r2 frameBufferHeight=97,0.0.r3 hasStencil=bf,1.0.r0
+local 00210EC0 inverseSizes=b2c halfWidthBits=0,0.9.r0 halfWidthExponent=11,0.1.F0 halfWidthFloat24=16,1.0.r1 halfHeightBits=20,0.4.r0 halfHeightExponent=2a,0.1.F0 halfHeightFloat24=2f,1.0.r1 viewportSize=48,0.0.r1 knownInverse=65,1.0.r1 inverseBits=6f,0.3.r1 inverseExponent=6f,0.4.r3 isCullFront=12b,1.0.r1 isFrontFaceCcw=12f,1.0.r2
+local 002114A8 error=0,0.4.r0 face=2a,0.0.r12 faceTexture=b,0.1.r2 faceAddress=b,0.2.r14 faceSize=13,1.1.r6 faceError=2d,0.1.r2 borderColor=3e,0.21.r12 param=3e,0.23.r3 sizeParam=3e,0.31.r2 cubeParam=82,0.1.r0 wrapS=82,0.5.r2 wrapT=96,0.2.r0 wrapParam=a2,0.3.r2 filterParam=f1,0.1.r2 lod=f1,0.9.r12 clampedMinLod=f1,0.11.r0 address0=157,0.1.r0 address1=157,0.7.r0 address2=157,0.15.r0 address3=157,0.22.r0 address4=157,0.29.r0 address5=157,0.36.r0
+local 00211B0C result=0,0.1.r0 biasedExponent=4,0.0.r3 exponent=a,0.0.r1 mantissa=4,0.4.r2 shortMantissa=a,0.1.r2
+local 00211DD0 written=e,0.1.r8 block=12,0.0.r12 blockNum=12,0.1.r4 firstValue=12,0.3.r7 restValues=12,0.4.r12 pairNum=17,0.7.r9
+local 00211ED8 paddedNum=c,0.0.r1
+local 003448C8 soundInfo=b30 soundId=b,0.15.r0 bankId=b,0.23.r1 bankIndex=b,0.24.r0
+local 002120A4 kind=0,0.1.r0 exponent=3,0.1.F0
+local 00212160 tagData=bc
+local 0021221C serialIndex=0,0.3.r6 worldIndex=0,0.8.r5 courseIndex=12,0.4.r6
+local 002123CC previousHeap=7,1.0.r5 sceneHeap=0,0.4.r1 scene=c,0.1.r0
+local 002124D4 nextNerve=1b,0.1.r6 window=1b,0.2.r4
+local 00370C58 isAllowed=6,0.0.r0
+local 00212818 isMoving=44,1.0.r0 nextPosY=0,0.13.s16 maxPosY=0,0.15.s1 riseRate=20,0.9.s16 frameMax=34,0.1.s0 groundTrans=0,0.9.r0
+local 00212B24 isIdle=3f,0.0.r0 isAnyInput=3a,0.1.r0
+local 00212DDC nextNerve=1e,0.0.r5 cancelNerve=1e,0.2.r6 isAccessEnd=4b,0.0.r0 isDecidedSecond=2f,0.0.r0 isDecidedFirst=13,0.0.r0
+local 00213010 result=8,1.0.r0
+local 002130F0 itemPos=b18 appearPos=b24 offset=b30 trans=6,0.21.r1
+local 002133C8 nextPoint=b18 point=10,0.1.r0 front=10,0.8.r0
+local 0021347C timeSinceRide=11,0.0.r0 isAdvance=11,0.1.F0
+local 0021372C isLooped=0,0.2.r0 railCoord=8,0.3.s19 liftDistance=8,0.7.s20 startRate=19,0.1.s16 liftRate=19,0.4.s0 endRate=26,0.0.s17
+local 0021384C isStopped=19,1.0.r0 currentVelocity=e,0.1.r0 velocity=22,0.3.r0 boundVelocity=b20 newVelocity=b2c reflected=b38
+local 00212C38 distance=d,0.17.s17 runSpeed=d,0.23.s16 animSpeed=d,0.20.s0 nextTrans=3f,1.0.r1 trans=41,0.2.r5
+local 0020ACA4 fixedUniformId=d5,0.1.r3 shadowBias24=1f5,0.0.r0 shadowScaleExponent=228,0.13.r0 lodBiasBits=253,0.4.r0 lodBiasExponent=253,0.5.r1 lodBiasFloat16=260,1.0.r0

@@ -1,0 +1,6 @@
+#pragma once
+
+
+class CourseSelectStateExitNrvChangeWorld;
+
+extern CourseSelectStateExitNrvChangeWorld sCourseSelectStateExitNrvChangeWorld;

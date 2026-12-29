@@ -1,13 +1,20 @@
-# Recompiled build
+# From the game's code to native code
 
-The game's ARM code is translated ahead of time into C++ and compiled into the player. A new
-CPU backend runs that native code instead of emulating the CPU. Everything else is still
-Azahar's: the 3DS operating system services (HLE), the PICA GPU on Vulkan, audio, and this
-fork's single-screen frontend.
+These scripts make the library that 3DNewLand runs the game from, on the player's computer. They take ARM code, translate it
+into C++ and compile that for the computer's own processor. The ARM code comes from two places:
 
-The feasibility study that led here is in [FEASIBILITY.md](FEASIBILITY.md).
+- **The USA release (revision 1) is decompiled:** 16,778 of its 17,670 functions come from the C++ source in
+  [`decomp/`](../../../decomp), compiled for the 3DS's processor into `decomp.bin` ([The decompiled source](#the-decompiled-source)).
+  Only the rest is recompiled from the player's copy.
+- **The European, Japanese, Korean and Taiwanese releases are recompiled:** all of their code comes from the player's copy
+  ([Other releases](#other-releases)).
 
-## Status (2026-10-27)
+[`native/`](../../../native) loads the library and stands in for the 3DS.
+
+The recompiler comes from [msr2ds](https://github.com/gminustwo/msr2ds), the *Metroid: Samus Returns* port. The status, the numbers
+and some of the notes below are from there, from when its code ran inside the Azahar emulator, which 3DNewLand doesn't use.
+
+## Status in msr2ds (2026-10-27)
 
 - **Boots and plays.** These all work:
   - title, file select and the first area, over runs of up to five and a half minutes;

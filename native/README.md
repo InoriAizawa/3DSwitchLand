@@ -1,4 +1,28 @@
-# 3dnewland: Samus Returns without an emulator
+# The native runtime
+
+`native/` is the program itself. It runs the code of *Super Mario 3D Land* and stands in for the 3DS around it: the
+kernel, the system services, the PICA200 GPU, the DSP, the screens and the buttons. No emulator is part of it.
+
+The game's code comes from two places, and the runtime treats both alike:
+
+- **The decompiled source** in [`decomp/`](../decomp): 16,778 of the 17,670 functions of the USA release (revision 1).
+- **The player's own copy**, recompiled: the rest of the USA release, and all of the European, Japanese, Korean and Taiwanese ones.
+
+```
+decomp/ ── tools/nl/decomp.py, when 3DNewLand is built ──> decomp.bin (in the package) ─┐
+your dump ──────────────────────────────────────────────────────────────────────────────┴─> tools/nl/recomp/build_module.py
+                                                                   ──> user/nl/recomp/nl_aot.dll (.so, .dylib), which the program loads
+```
+
+[tools/nl/recomp/README.md](../tools/nl/recomp/README.md) describes that step, and [decomp/README.md](../decomp/README.md) the source.
+The program is also where the port's own features are (`runtime/nl/`, `../src/nl/`): the one screen, the menus, widescreen,
+co-op, the HUD from *Super Mario 3D World*, the launcher and its updates.
+
+**The notes below** were written for [msr2ds](https://github.com/gminustwo/msr2ds), the *Metroid: Samus Returns* port that this
+runtime was made for. They still explain how the kernel, the renderers and the launcher work, but what they say of the
+game itself (Samus, the minimap, the beams...) is about that one, and there all of the game's code is recompiled.
+
+# Notes from msr2ds: Samus Returns without an emulator
 
 `3dnewland` runs Metroid: Samus Returns the way
 [Woohoo! Flight School](https://github.com/thefixinhixon/woohoo-flight-school) runs Pilotwings Resort: the game's

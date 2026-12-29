@@ -1,17 +1,22 @@
-3DNewLand - Super Mario 3D Land on PC, without an emulator
-==========================================================
+3DNewLand - Super Mario 3D Land on PC, built on a decompilation
+===============================================================
 
-The game's code runs as native code that is built on your PC from your own copy of the
-game. A small 3DS runtime of its own stands in for the console: no emulator is involved.
-None of the game's data comes with this program. The game runs on one screen: the 3DS's top
-screen fills yours, and the touch screen's menus are drawn over it.
+A PC port of Super Mario 3D Land, built on a decompilation of the game: its code, written
+again as C++ function by function. The USA release runs from that source, but for a few
+functions that are recompiled from your own copy of the game. The European, Japanese, Korean
+and Taiwanese releases still run recompiled code: all of theirs is translated from your copy.
+The source is at https://github.com/gminustwo/3DNewLand (decomp/).
+
+A small 3DS runtime of its own stands in for the console: no emulator is involved. This
+program includes no copyrighted assets: you need your own copy of the game. It runs on one
+screen: the 3DS's top screen fills yours, and the touch screen's menus are drawn over it.
 
 You need
 --------
 - A decrypted dump of Super Mario 3D Land: the USA release, revision 1; the European or the
   Japanese one, revision 2; or the Korean or the Taiwanese one. A .3ds, .cci or .cxi file, or
   one compressed by Azahar (.zcci, .zcxi), which is read as it is.
-- A graphics card with Vulkan 1.3.
+- A graphics card with Vulkan or OpenGL 3.3.
 - About 1 GB of free space and an internet connection for the first build (it downloads
   the build tools: Zig, capstone and, on Windows, Python; about 105 MB).
 
@@ -22,7 +27,8 @@ First start
    macOS (Apple Silicon, macOS 13 or newer): unzip it and open 3dnewland.app. It is not
    notarized: the first time, choose "Open Anyway" in System Settings, Privacy & Security.
 2. "Choose the game": your dump. (Its path can be typed too, on the page Game files.)
-3. "Build the native code". This takes a few minutes the first time, then it is done.
+3. "Build the native code": the decompiled code and what comes from your copy, made into
+   code for your computer. This takes a few minutes the first time, then it is done.
 4. Play.
 
 The gear at the top of the start screen opens the settings; F1, or Back + Start on a

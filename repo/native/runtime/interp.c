@@ -4,6 +4,7 @@
  * none, so it covers what those patches use: data processing (immediate, or a register shifted by an immediate),
  * B/BL, VMOV.F32 between single registers, and word or byte loads and stores with an immediate offset (the amiibo
  * extras store their flag: strb r0, [r3]). Anything else is reported by the caller. */
+#define CPU_CHECKED_MEMORY   /* (the Switch: cpu.h) */
 #include "cpu.h"
 
 static uint32_t ror32(uint32_t v, uint32_t s) { s &= 31; return s ? (v >> s) | (v << (32 - s)) : v; }

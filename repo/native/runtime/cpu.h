@@ -61,6 +61,33 @@ static inline void wr8(uint32_t a, uint32_t v)  { g_mem[a] = (uint8_t)v; }
 static inline void wr16(uint32_t a, uint32_t v) { uint16_t x = (uint16_t)v; memcpy(g_mem + a, &x, 2); }
 static inline void wr32(uint32_t a, uint32_t v) { memcpy(g_mem + a, &v, 4); }
 
+#ifdef __SWITCH__
+/* The Switch has memory only behind the parts of the 3DS's 4 GiB the game was given (nx.c), and the game reads places it
+   was never given now and then (issue 50: 0x2FFFF809 past the title): zeros on a PC, which has all 4 GiB. These answer as
+   the PC does wherever nothing is there (dispatch.cpp). The recompiled code gets them through its page table; the
+   interpreters, which ask for them with CPU_CHECKED_MEMORY, by name. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+uint32_t rt_rd8(uint32_t a);
+uint32_t rt_rd16(uint32_t a);
+uint32_t rt_rd32(uint32_t a);
+void rt_wr8(uint32_t a, uint32_t v);
+void rt_wr16(uint32_t a, uint32_t v);
+void rt_wr32(uint32_t a, uint32_t v);
+#ifdef __cplusplus
+}
+#endif
+#ifdef CPU_CHECKED_MEMORY
+#define rd8 rt_rd8
+#define rd16 rt_rd16
+#define rd32 rt_rd32
+#define wr8 rt_wr8
+#define wr16 rt_wr16
+#define wr32 rt_wr32
+#endif
+#endif
+
 /* dispatch.cpp: the recompiled code */
 void rt_set_entries_file(const char *path);    /* where code the module lacks is listed (build_module.py --extra) */
 void rt_quiet_range(uint32_t lo, uint32_t hi);

@@ -72,6 +72,7 @@ static inline void pica_sc_light(uint32_t out[8]) {
     out[7] = lcfg;
 }
 extern uint32_t light_lut[24][256];    /* 0-6 D0 D1 - FR RB RG RR, 8-15 spot per light, 16-23 distance per light */
+extern uint32_t light_lut_dirty;       /* a bit per table written with other values since pica_gl.c last looked; bit 24 the fog's */
 extern uint32_t light_lut_version;      /* bumped on every LUT write (lighting or fog) */
 extern uint32_t fog_lut[128];           /* 0x0E8-0x0EF: bits 13-23 value, 0-12 signed difference (both /2047), index 0x0E6 */
 

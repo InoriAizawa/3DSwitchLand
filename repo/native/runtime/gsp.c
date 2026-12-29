@@ -1020,6 +1020,7 @@ static void gx_done(const uint32_t *w, uint64_t t0, const int irqs[2]) {
 }
 
 static void *gx_worker(void *arg) {
+    { extern void nl_thread_note(const char *name, int number); nl_thread_note("GX", -1); }
 #ifdef __SWITCH__
     { extern void nl_nx_sample_me(const char *name); nl_nx_sample_me("gx"); }
 #endif
@@ -1199,7 +1200,11 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s) {
         {   /* PWR_GX_SYNC_MAX=<bytes>: the 3DS GPU finishes a small command list before the CPU gets far, and the game then reuses
                the vertex and texture memory (the face library builds a Mii face from many tiny lists in one work buffer). Our GPU
                thread runs behind, so wait here until it has finished when every queued list is that small. Big scene lists keep
-               overlapping with the game's own work. Completion interrupts are held until this call returns. */
+               overlapping with the game's own work. Completion interrupts are held until this call returns.
+               A list's size takes in the lists it jumps to (2026-12-28): Super Mario 3D Land's 3D scene, a list of 0x30 bytes
+               that jumps to it, had counted as a small one, and the game's main thread stood still for the whole of its
+               drawing (the opening on the Switch: 17-19 ms of a 50 ms frame). PWR_GX_SYNC_BY_SIZE=1: as before. */
+            static int by_size = -1; if (by_size < 0) by_size = getenv("PWR_GX_SYNC_BY_SIZE") != NULL;
             static uint32_t sync_max = 0xffffffffu; if (sync_max == 0xffffffffu) { const char *e = getenv("PWR_GX_SYNC_MAX"); sync_max = e ? (uint32_t)strtoul(e, NULL, 0) : 0x4000u; }
             uint32_t big = 0, nq = 0;
             for (int q = 0; sync_max && shmem && shmem->addr && q < nthreads; q++) {
@@ -1207,6 +1212,9 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s) {
                 for (uint32_t i = 0; i < n; i++) {
                     uint32_t c = b + 0x20u + 0x20u * ((rd8(b) + i) % 15); nq++;
                     if ((rd32(c) & 0xff) == 1 && rd32(c + 8) > big) big = rd32(c + 8);
+                    if ((rd32(c) & 0xff) == 1 && big <= sync_max && !by_size) {   /* (with what it jumps to) */
+                        const uint32_t all = pica_list_reach(rd32(c + 4), rd32(c + 8), sync_max); if (all > big) big = all;
+                    }
                 }
             }
             /* (not with OpenGL: its renderer's context is the GX worker's alone, pica_gl.c) */

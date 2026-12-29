@@ -41,7 +41,7 @@ void pica_sw_imm_flush(void) {
     imm_active = 1; pica_sw_draw(0); imm_active = 0;
     imm_n = 0;
 }
-uint32_t light_lut[24][256], light_lut_version, fog_lut[128];
+uint32_t light_lut[24][256], light_lut_version, light_lut_dirty = 0x1ffffff, fog_lut[128];
 static uint32_t lut_idx, lut_type, fog_idx;
 
 float f24(uint32_t v) {
@@ -73,17 +73,20 @@ void pica_sw_write(uint32_t id, uint32_t v) {
         break;
     case 0x2CB: prog_ptr = v & 0xfff; break;
     case 0x2CC: case 0x2CD: case 0x2CE: case 0x2CF: case 0x2D0: case 0x2D1: case 0x2D2: case 0x2D3:
-        prog[prog_ptr++ & 4095] = v; pica_vs_version++; break;
+        if (prog[prog_ptr & 4095] != v) { prog[prog_ptr & 4095] = v; pica_vs_version++; }
+        prog_ptr++; break;
     case 0x2D5: swz_ptr = v & 0x7f; break;
     case 0x2D6: case 0x2D7: case 0x2D8: case 0x2D9: case 0x2DA: case 0x2DB: case 0x2DC: case 0x2DD:
-        swz[swz_ptr++ & 127] = v; pica_vs_version++; break;
+        if (swz[swz_ptr & 127] != v) { swz[swz_ptr & 127] = v; pica_vs_version++; }
+        swz_ptr++; break;
     case 0x1C5: lut_idx = v & 0xff; lut_type = (v >> 8) & 0x1f; break;
     case 0x1C8: case 0x1C9: case 0x1CA: case 0x1CB: case 0x1CC: case 0x1CD: case 0x1CE: case 0x1CF:
-        if (lut_type < 24) light_lut[lut_type][lut_idx & 255] = v;
-        lut_idx++; light_lut_version++; break;
+        if (lut_type < 24 && light_lut[lut_type][lut_idx & 255] != v) { light_lut[lut_type][lut_idx & 255] = v; light_lut_dirty |= 1u << lut_type; light_lut_version++; }
+        lut_idx++; break;
     case 0x0E6: fog_idx = v & 0x7f; break;
     case 0x0E8: case 0x0E9: case 0x0EA: case 0x0EB: case 0x0EC: case 0x0ED: case 0x0EE: case 0x0EF:
-        fog_lut[fog_idx++ & 127] = v; light_lut_version++; break;
+        if (fog_lut[fog_idx & 127] != v) { fog_lut[fog_idx & 127] = v; light_lut_dirty |= 1u << 24; light_lut_version++; }
+        fog_idx++; break;
     case 0x232: fixed_idx = v & 0xf; fixed_n = 0; if (fixed_idx == 0xf) imm_attr = 0; break;
     case 0x233: case 0x234: case 0x235:
         fixed_buf[fixed_n++] = v;
@@ -97,6 +100,29 @@ void pica_sw_write(uint32_t id, uint32_t v) {
         break;
     case 0x245: if (v & 1) pica_sw_imm_flush(); break;
     }
+}
+
+/* n words for one of the ports that take whole tables: the lighting LUTs (0x1C8-0x1CF), the vertex program (0x2CC-0x2D3),
+   its swizzles (0x2D6-0x2DD); 0 when id is none of them. In Super Mario 3D Land's opening they are two thirds of a
+   picture's register writes (200 lighting tables of 256 words each: every material brings its own, for either eye), and
+   most bring what is there already: only what changes counts as a change. */
+static int table_put(uint32_t *t, uint32_t size, uint32_t *at, const uint8_t *w, uint32_t n) {
+    int changed = 0;
+    while (n) {
+        const uint32_t i = *at & (size - 1), k = n < size - i ? n : size - i;
+        if (memcmp(t + i, w, 4 * (size_t)k)) { memcpy(t + i, w, 4 * (size_t)k); changed = 1; }
+        *at += k; w += 4 * (size_t)k; n -= k;
+    }
+    return changed;
+}
+int pica_sw_table(uint32_t id, const void *words, uint32_t n) {
+    if (id - 0x1C8u < 8) {
+        if (lut_type >= 24) lut_idx += n;
+        else if (table_put(light_lut[lut_type], 256, &lut_idx, words, n)) { light_lut_dirty |= 1u << lut_type; light_lut_version++; }
+    } else if (id - 0x2CCu < 8) { if (table_put(prog, 4096, &prog_ptr, words, n)) pica_vs_version++; }
+    else if (id - 0x2D6u < 8) { if (table_put(swz, 128, &swz_ptr, words, n)) pica_vs_version++; }
+    else return 0;
+    return 1;
 }
 
 /* n words for the float uniform port (0x2C1-0x2C8), as pica_sw_write takes them one by one */
@@ -625,11 +651,13 @@ static int vb_enabled(void) {
     }
     return on;
 }
+#ifdef __aarch64__
+static void vj_plan(void);
+#endif
 static void vb_draw(void) {   /* (before the draw's vertices are shaded: the GX thread) */
     vbd.on = 0;
     if (!vb_enabled() || getenv_sample()) return;
     if (!__atomic_load_n(&vs_tables, __ATOMIC_ACQUIRE)) vs_make_tables();
-    if (vop_version != pica_vs_version) { memset(vop_have, 0, sizeof vop_have); vop_version = pica_vs_version; }
     vbd.nattr = imm_active ? (int)(R(0x242) & 0xf) + 1 : pica_num_attrs();
     if (vbd.nattr > 16) return;
     if (imm_active && vbd.nattr > 12) vbd.nattr = 12;
@@ -653,48 +681,85 @@ static void vb_draw(void) {   /* (before the draw's vertices are shaded: the GX 
         static uint32_t ver = UINT32_MAX, entry = UINT32_MAX; static VjFn fn;
         if (jit_on && (ver != pica_vs_version || entry != (R(0x2BA) & 0xffff))) { ver = pica_vs_version; entry = R(0x2BA) & 0xffff; fn = vj_get(pica_vs_prog, entry); }
         if (jit_on) vbd.jit = fn;
+        if (vbd.jit) vj_plan();
     }
 #endif
+    if (!vbd.jit && vop_version != pica_vs_version) { memset(vop_have, 0, sizeof vop_have); vop_version = pica_vs_version; }
     vbd.on = 1;
 }
 /* the draw's vertices with the program's code: one at a time, its registers in st (inputs, temporaries, outputs) */
-static void shade_jit(const uint32_t *index, const uint32_t *slot, uint32_t n, Vtx *to) {
-    static __thread struct { V4 in[16], r[16], out[16], ta, tb, tr; int cx, cy, pad[2]; } st __attribute__((aligned(16)));   /* (ta-cy: pica_vsjit.h's calls) */
-    static const V4 ones = { 1, 1, 1, 1 };
-    const VjFn fn = vbd.jit;
-    for (uint32_t i = 0; i < n; i++) {
-        memset(&st, 0, sizeof st);
-        if (vbd.nop < 0) for (int a = 0; a < vbd.nattr; a++) st.in[vbd.in[a]] = imm_v[index[i]][a];
-        else {
-            V4 at[16];
-            memcpy(at, vbd.def, (size_t)vbd.nattr * sizeof(V4));
-            for (int o = 0; o < vbd.nop; o++) {
-                const FetchOp *f = &vbd.op[o];
-                const uint8_t *p = g_mem + f->addr + index[i] * f->stride;
-                float v[4] = { 0, 0, 0, 1 };
-                switch (f->type) {
-                case 0: for (int k = 0; k < f->n; k++) v[k] = (float)(int8_t)p[k]; break;
-                case 1: for (int k = 0; k < f->n; k++) v[k] = (float)p[k]; break;
-                case 2: for (int k = 0; k < f->n; k++) { int16_t s; memcpy(&s, p + 2 * k, 2); v[k] = (float)s; } break;
-                default: memcpy(v, p, (size_t)f->n * 4); break;
-                }
-                memcpy(&at[f->dst], v, sizeof v);
-            }
-            for (int a = 0; a < vbd.nattr; a++) st.in[vbd.in[a]] = at[a];
+#ifdef __aarch64__
+/* What a vertex takes in and gives out, worked out once per draw (vj_plan): the fetches with their input register, the
+   inputs that are the same for every vertex, and where each of a Vtx's 22 floats comes from in the vertex's block */
+typedef struct { V4 in[16], r[16], out[16], ta, tb, tr; int cx, cy, pad[2]; V4 known; } VjBlock;   /* (ta-cy: pica_vsjit.h's calls; known: 0, 1) */
+static struct {
+    int nfetch; struct { const uint8_t *at; uint32_t stride; uint8_t type, n, reg; } fetch[48];
+    V4 in[16];
+    uint16_t from[22];      /* a Vtx's floats, as floats into the block */
+    uint8_t whole[5];       /* pos, col, uv 0 and 1, quat: four in a row from a whole register */
+} vjp;
+static void vj_plan(void) {   /* (the GX thread, with vbd made) */
+    memset(vjp.in, 0, sizeof vjp.in); vjp.nfetch = 0;
+    int last[16]; for (int r = 0; r < 16; r++) last[r] = -1;
+    for (int a = 0; a < vbd.nattr; a++) last[vbd.in[a]] = a;   /* two attributes to one register: the later one's */
+    if (vbd.nop >= 0) {
+        for (int a = 0; a < vbd.nattr; a++) if (last[vbd.in[a]] == a) vjp.in[vbd.in[a]] = vbd.def[a];
+        for (int o = 0; o < vbd.nop; o++) {
+            const FetchOp *f = &vbd.op[o]; const int r = vbd.in[f->dst];
+            if (last[r] != f->dst) continue;
+            vjp.fetch[vjp.nfetch].at = g_mem + f->addr; vjp.fetch[vjp.nfetch].stride = f->stride;
+            vjp.fetch[vjp.nfetch].type = f->type; vjp.fetch[vjp.nfetch].n = f->n; vjp.fetch[vjp.nfetch++].reg = (uint8_t)r;
         }
+    }
+    static const uint8_t sem_of[22] = { 0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23, 16, 4, 5, 6, 7, 18, 19, 20 };   /* (Vtx: pica_int.h) */
+    _Static_assert(sizeof(Vtx) == 22 * 4 && offsetof(Vtx, col) == 16 && offsetof(Vtx, uv) == 32 && offsetof(Vtx, tw) == 56 && offsetof(Vtx, quat) == 60 && offsetof(Vtx, view) == 76, "Vtx");
+    const uint16_t out = offsetof(VjBlock, out) / 4, known = offsetof(VjBlock, known) / 4;
+    for (int k = 0; k < 22; k++) { const int m = vbd.sem[sem_of[k]]; vjp.from[k] = (uint16_t)(m >= 0 ? out + m : m == -1 ? known : known + 1); }
+    static const uint8_t at[5] = { 0, 4, 8, 12, 15 };
+    for (int g = 0; g < 5; g++) { const uint16_t *f = vjp.from + at[g]; vjp.whole[g] = g != 3 && f[1] == f[0] + 1 && f[2] == f[0] + 2 && f[3] == f[0] + 3; }
+}
+static inline float32x4_t vj_fetch(const uint8_t *p, int type, int n) {
+    float32x4_t v = { 0, 0, 0, 1 };
+    if (type == 3) {
+        switch (n) {   /* (only the bytes there are: the next may be past the game's memory) */
+        case 4: return vld1q_f32((const float *)p);
+        case 3: v = vcombine_f32(vld1_f32((const float *)p), vget_high_f32(v)); return vld1q_lane_f32((const float *)p + 2, v, 2);
+        case 2: return vcombine_f32(vld1_f32((const float *)p), vget_high_f32(v));
+        default: return vld1q_lane_f32((const float *)p, v, 0);
+        }
+    }
+    int16x4_t h; uint64_t raw = 0;
+    if (type == 2) { if (n == 4) memcpy(&raw, p, 8); else if (n == 2) memcpy(&raw, p, 4); else if (n == 3) { uint32_t a; uint16_t b; memcpy(&a, p, 4); memcpy(&b, p + 4, 2); raw = a | (uint64_t)b << 32; } else memcpy(&raw, p, 2);
+                     h = vcreate_s16(raw); }
+    else { if (n == 4) memcpy(&raw, p, 4); else if (n == 2) memcpy(&raw, p, 2); else if (n == 3) raw = p[0] | (uint64_t)p[1] << 8 | (uint64_t)p[2] << 16; else raw = p[0];
+           h = type ? vget_low_s16(vreinterpretq_s16_u16(vmovl_u8(vcreate_u8(raw)))) : vget_low_s16(vmovl_s8(vcreate_s8(raw))); }
+    const float32x4_t f = vcvtq_f32_s32(vmovl_s16(h));
+    return n == 4 ? f : vbslq_f32(vcltq_s32((int32x4_t){ 0, 1, 2, 3 }, vdupq_n_s32(n)), f, v);
+}
+static void shade_jit(const uint32_t *index, const uint32_t *slot, uint32_t n, Vtx *to) {
+    static __thread VjBlock st __attribute__((aligned(16)));
+    static const V4 ones = { 1, 1, 1, 1 };
+    const VjFn fn = vbd.jit; const int imm = vbd.nop < 0, nf = vjp.nfetch;
+    memset(&st, 0, sizeof st); memcpy(st.in, vjp.in, sizeof st.in); st.known = (V4){ 0, 1, 0, 0 };
+    const float *fl = (const float *)&st;
+    for (uint32_t i = 0; i < n; i++) {
+        const uint32_t ix = index[i];
+        if (i) memset(st.r, 0, offsetof(VjBlock, known) - offsetof(VjBlock, r));
+        if (imm) for (int a = 0; a < vbd.nattr; a++) st.in[vbd.in[a]] = imm_v[ix][a];
+        else for (int o = 0; o < nf; o++) vst1q_f32(&st.in[vjp.fetch[o].reg].x, vj_fetch(vjp.fetch[o].at + (size_t)(ix * vjp.fetch[o].stride), vjp.fetch[o].type, vjp.fetch[o].n));
         fn(&st, cf, pica_regs, vs_swz, vs_dmask, &ones);
-        float sem[24];
-        for (int k = 0; k < 24; k++) { const int s = vbd.sem[k]; if (s >= 0) memcpy(&sem[k], (const uint8_t *)&st.out[s >> 2] + 4 * (s & 3), 4); else sem[k] = s == -1 ? 0.f : 1.f; }
-        Vtx v;
-        v.pos = (V4){ sem[0], sem[1], sem[2], sem[3] };
-        v.col = (V4){ fminf(fabsf(sem[8]), 1), fminf(fabsf(sem[9]), 1), fminf(fabsf(sem[10]), 1), fminf(fabsf(sem[11]), 1) };
-        v.uv[0][0] = sem[12]; v.uv[0][1] = sem[13]; v.uv[1][0] = sem[14]; v.uv[1][1] = sem[15];
-        v.uv[2][0] = sem[22]; v.uv[2][1] = sem[23]; v.tw = sem[16];
-        v.quat = (V4){ sem[4], sem[5], sem[6], sem[7] };
-        v.view[0] = sem[18]; v.view[1] = sem[19]; v.view[2] = sem[20];
-        to[slot[i]] = v;
+        float *v = (float *)&to[slot[i]];
+        #define FOUR(g, k) (vjp.whole[g] ? vld1q_f32(fl + vjp.from[k]) : (float32x4_t){ fl[vjp.from[k]], fl[vjp.from[(k) + 1]], fl[vjp.from[(k) + 2]], fl[vjp.from[(k) + 3]] })
+        vst1q_f32(v, FOUR(0, 0));
+        vst1q_f32(v + 4, vminnmq_f32(vabsq_f32(FOUR(1, 4)), vdupq_n_f32(1.f)));   /* (fminf(fabsf(c), 1)) */
+        vst1q_f32(v + 8, FOUR(2, 8));
+        v[12] = fl[vjp.from[12]]; v[13] = fl[vjp.from[13]]; v[14] = fl[vjp.from[14]];
+        vst1q_f32(v + 15, FOUR(4, 15));
+        v[19] = fl[vjp.from[19]]; v[20] = fl[vjp.from[20]]; v[21] = fl[vjp.from[21]];
+        #undef FOUR
     }
 }
+#endif
 static Vtx shade_vertex(uint32_t index);
 static void shade_batch(const uint32_t *index, const uint32_t *slot, uint32_t n, Vtx *to) {
     static __thread VBatch b;
@@ -1409,54 +1474,91 @@ static void triangle(const Vtx *a, const Vtx *b, const Vtx *c) {
 typedef void (*JobFn)(int id, int n);
 int k_cpu_threads(void);
 static int pool_n;
+/* A job is cut into parts, job(part, parts), taken one at a time by whichever thread is free, the GX thread too; it waits
+   only for the parts taken. (Until 2026-12-28 each worker had its fixed share: on the Switch, where the game's thread, the
+   GX thread and the presenter already fill the three cores, the GX thread waited for workers that had not been given one.)
+   pool_at: the job's number << 32 | the next part, so a worker woken late takes nothing from the job after its own. */
 static JobFn pool_job;
-static unsigned pool_gen, pool_left;
+static int pool_parts;
+static _Atomic uint64_t pool_at;
+static _Atomic int pool_left;     /* parts not finished yet */
+static int pool_waiting;          /* (under PM) the GX thread sleeps on pool_done */
 static pthread_mutex_t PM = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t pool_start = PTHREAD_COND_INITIALIZER, pool_done = PTHREAD_COND_INITIALIZER;
 
+/* parts of job `gen` until there are none; 1 when this thread finished the last one */
+static int pool_take(uint32_t gen, JobFn job, int parts) {
+    int last = 0;
+    for (;;) {
+        uint64_t at = atomic_load_explicit(&pool_at, memory_order_acquire);
+        do { if ((uint32_t)(at >> 32) != gen || (int)(uint32_t)at >= parts) return last; }
+        while (!atomic_compare_exchange_weak_explicit(&pool_at, &at, at + 1, memory_order_acq_rel, memory_order_acquire));
+        job((int)(uint32_t)at, parts);
+        last = atomic_fetch_sub_explicit(&pool_left, 1, memory_order_acq_rel) == 1;
+    }
+}
 static void *pool_worker(void *arg) {
-    int id = (int)(intptr_t)arg; unsigned seen = 0;
+    int id = (int)(intptr_t)arg; uint32_t seen = 0;
     k_game_thread();   /* (the GX thread waits for its jobs: pool_run) */
+    { extern void nl_thread_note(const char *name, int number); nl_thread_note("shading", id); }
     for (;;) {
         pthread_mutex_lock(&PM);
-        while (pool_gen == seen) pthread_cond_wait(&pool_start, &PM);
-        seen = pool_gen; JobFn job = pool_job;
+        while ((uint32_t)(atomic_load(&pool_at) >> 32) == seen) pthread_cond_wait(&pool_start, &PM);
+        seen = (uint32_t)(atomic_load(&pool_at) >> 32); const JobFn job = pool_job; const int parts = pool_parts;
         pthread_mutex_unlock(&PM);
-        job(id, pool_n);
-        pthread_mutex_lock(&PM);
-        if (--pool_left == 0) pthread_cond_signal(&pool_done);
-        pthread_mutex_unlock(&PM);
+        if (pool_take(seen, job, parts)) {
+            pthread_mutex_lock(&PM);
+            if (pool_waiting) pthread_cond_signal(&pool_done);
+            pthread_mutex_unlock(&PM);
+        }
     }
     return NULL;
 }
-static void pool_run(JobFn job) {
+static void pool_run_parts(JobFn job, int parts) {
     if (!pool_n) {
         const char *e = getenv("PWR_GPU_THREADS"); pool_n = e ? atoi(e) : k_cpu_threads() < 4 ? k_cpu_threads() : 4;
         if (pool_n < 1) pool_n = 1; if (pool_n > 32) pool_n = 32;
         for (int i = 1; i < pool_n; i++) { pthread_t t; pthread_create(&t, NULL, pool_worker, (void *)(intptr_t)i); pthread_detach(t); }
     }
-    if (pool_n == 1) { job(0, 1); return; }
+    if (parts <= 0) parts = pool_n;
+    if (pool_n == 1 || parts == 1) { for (int i = 0; i < parts; i++) job(i, parts); return; }
     pthread_mutex_lock(&PM);
-    pool_job = job; pool_left = (unsigned)pool_n - 1; pool_gen++;
-    pthread_cond_broadcast(&pool_start);
+    const uint32_t gen = (uint32_t)(atomic_load(&pool_at) >> 32) + 1;
+    pool_job = job; pool_parts = parts; atomic_store(&pool_left, parts);
+    atomic_store_explicit(&pool_at, (uint64_t)gen << 32, memory_order_release);
+    if (parts >= pool_n) pthread_cond_broadcast(&pool_start); else for (int i = 1; i < parts; i++) pthread_cond_signal(&pool_start);
     pthread_mutex_unlock(&PM);
-    job(0, pool_n);
+    pool_take(gen, job, parts);
+    /* what the workers took last is done in a moment: asked for a few times before sleeping */
+    for (int i = 0; i < 200 && atomic_load_explicit(&pool_left, memory_order_acquire); i++) {
+#ifdef __aarch64__
+        __asm__ volatile("yield");
+#endif
+    }
+    if (!atomic_load_explicit(&pool_left, memory_order_acquire)) return;
     pthread_mutex_lock(&PM);
-    while (pool_left) pthread_cond_wait(&pool_done, &PM);
+    pool_waiting = 1;
+    while (atomic_load_explicit(&pool_left, memory_order_acquire)) pthread_cond_wait(&pool_done, &PM);
+    pool_waiting = 0;
     pthread_mutex_unlock(&PM);
 }
+static void pool_run(JobFn job) { pool_run_parts(job, 0); }
 
 /* ---------------- draw ---------------- */
-/* vertex cache: slot = index (indexed draws) or position in the draw (arrays); each slot is shaded once per draw */
+/* vertex cache: a draw's distinct vertices in the order it first uses them, each shaded once (vlist_slot[i] is i: the
+   renderers take any slots, and until 2026-12-28 a slot was the vertex's own index, scattered over the whole cache) */
 static Vtx vcache[65536];
 static uint32_t vlist_index[65536], vlist_slot[65536], nvlist;   /* what to shade this draw */
-static uint32_t vstamp[65536], draw_stamp;
+static uint32_t vseen[65536], draw_stamp;   /* by index: the draw it was last met in << 16 | its slot */
 
+#define SHADE_PART 64   /* vertices a part (a multiple of VB) */
+int g_sw_prof_on; double g_sw_prof[2];   /* (pica_gl.c PWR_GL_PROF) numbering the vertices, shading them */
+static double prof_ms_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (double)t.tv_sec * 1e3 + (double)t.tv_nsec * 1e-6; }
 static void job_shade(int id, int n) {
 #ifdef __aarch64__
     if (vbd.on) {   /* a run of the vertices each, in batches */
         static int check = -1; if (check < 0) check = getenv("PWR_VS_CHECK") != NULL;
-        const uint32_t per = (nvlist / (uint32_t)n + VB - 1) / VB * VB, lo = (uint32_t)id * per, hi = id == n - 1 || lo + per > nvlist ? nvlist : lo + per;
+        const uint32_t lo = n == 1 ? 0 : (uint32_t)id * SHADE_PART, hi = n == 1 || lo + SHADE_PART > nvlist ? nvlist : lo + SHADE_PART;
         for (uint32_t i = lo; i < hi; i += VB) {
             const uint32_t k = hi - i < VB ? hi - i : VB;
             if (vbd.jit) shade_jit(vlist_index + i, vlist_slot + i, k, vcache); else shade_batch(vlist_index + i, vlist_slot + i, k, vcache);
@@ -1465,7 +1567,8 @@ static void job_shade(int id, int n) {
         return;
     }
 #endif
-    for (uint32_t i = (uint32_t)id; i < nvlist; i += (uint32_t)n) vcache[vlist_slot[i]] = shade_vertex(vlist_index[i]);
+    const uint32_t from = n == 1 ? 0 : (uint32_t)id * SHADE_PART, to = n == 1 || from + SHADE_PART > nvlist ? nvlist : from + SHADE_PART;
+    for (uint32_t i = from; i < to; i++) vcache[vlist_slot[i]] = shade_vertex(vlist_index[i]);
 }
 
 /* The game's 2D on the top screen in a view wider (or taller) than the 3DS's: its HUD (the coins at the upper left, the
@@ -2146,13 +2249,22 @@ void pica_sw_draw(int indexed) {
     int idx16 = (int)(ib >> 31), topo = (int)((R(0x25E) >> 8) & 3);
     if (n > 65536) return;
     static uint32_t idx[65536];   /* cache slot of each vertex in draw order */
-    if (++draw_stamp == 0) { memset(vstamp, 0, sizeof vstamp); draw_stamp = 1; }
+    const double prof0 = g_sw_prof_on ? prof_ms_now() : 0;
+    static int slots_made; if (!slots_made) { slots_made = 1; for (uint32_t i = 0; i < 65536; i++) vlist_slot[i] = i; }
     nvlist = 0;
-    for (uint32_t i = 0; i < n; i++) {
-        uint32_t v = indexed ? (idx16 ? rd16(ibase + 2 * i) : rd8(ibase + i)) : first + i, slot = indexed ? v : i;
-        idx[i] = slot;
-        if (vstamp[slot] != draw_stamp) { vstamp[slot] = draw_stamp; vlist_index[nvlist] = v; vlist_slot[nvlist++] = slot; }
+    if (!indexed) { for (uint32_t i = 0; i < n; i++) { idx[i] = i; vlist_index[i] = first + i; } nvlist = n; }
+    else {
+        if (++draw_stamp == 0x10000) { memset(vseen, 0, sizeof vseen); draw_stamp = 1; }
+        const uint32_t mark = draw_stamp << 16; uint32_t nv = 0;
+        #define NUMBER(READ) for (uint32_t i = 0; i < n; i++) { \
+            const uint32_t v = (READ); uint32_t e = vseen[v]; \
+            if ((e & 0xffff0000u) != mark) { e = vseen[v] = mark | nv; vlist_index[nv++] = v; } \
+            idx[i] = e & 0xffff; }
+        if (idx16) NUMBER(rd16(ibase + 2 * i)) else NUMBER(rd8(ibase + i))
+        #undef NUMBER
+        nvlist = nv;
     }
+    if (g_sw_prof_on) g_sw_prof[0] += prof_ms_now() - prof0;
     /* (the touch screen's replays are shaded here for their boxes, pica.c pica_overlay_skip; the course HUD's placing pass
        needs none, its groups placed by the viewport: on the GPU, as the rest. Shaded here for each picture it was ~1.5 ms
        of a Steam Deck's GX thread a picture, 2026-12-07) */
@@ -2161,7 +2273,9 @@ void pica_sw_draw(int indexed) {
 #ifdef __aarch64__
     vb_draw();
 #endif
-    if (nvlist < 128) job_shade(0, 1); else pool_run(job_shade);   /* waking the pool costs more than a small draw */
+    const double prof1 = g_sw_prof_on ? prof_ms_now() : 0;
+    if (nvlist < 128) job_shade(0, 1); else pool_run_parts(job_shade, (int)((nvlist + SHADE_PART - 1) / SHADE_PART));   /* waking the pool costs more than a small draw */
+    if (g_sw_prof_on) g_sw_prof[1] += prof_ms_now() - prof1;
     draw_debug(n, topo, idx, 1);
     if (pica_vk_enabled()) { pica_vk_draw(vcache, vlist_index, vlist_slot, nvlist, idx, n, topo); return; }
     Vtx *vb = vcache;
@@ -2189,5 +2303,5 @@ void pica_state_load(SRd *r) {
     sr_get(r, fixed_attr, sizeof fixed_attr); fixed_idx = sr_u32(r); sr_get(r, fixed_buf, sizeof fixed_buf); fixed_n = sr_u32(r);
     sr_get(r, light_lut, sizeof light_lut); sr_get(r, fog_lut, sizeof fog_lut); lut_idx = sr_u32(r); lut_type = sr_u32(r); fog_idx = sr_u32(r);
     imm_n = 0;
-    pica_vs_version++; light_lut_version++;   /* uploaded again, and the vertex shaders looked up again */
+    pica_vs_version++; light_lut_version++; light_lut_dirty = 0x1ffffff;   /* uploaded again, and the vertex shaders looked up again */
 }

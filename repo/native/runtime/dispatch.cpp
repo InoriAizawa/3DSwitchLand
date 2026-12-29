@@ -27,6 +27,9 @@
 #include "aot_generated.h"
 #include "nl/nl.h"
 #include "cpu.h"
+#ifdef __SWITCH__
+#include "nx.h"
+#endif
 
 #ifndef NL_AOT_RUNTIME_SHA256
 #error "NL_AOT_RUNTIME_SHA256 must be defined (the SHA-256 of aot_runtime.h)"
@@ -66,7 +69,20 @@ const NlAot::RegionSpan* spans;   // each function's addresses (nl_aot_region_sp
 NlAot::u32 span_count;
 std::vector<NlAot::Handler> arm_handlers; // by (pc - text base) / 4
 std::unordered_map<uint32_t, NlAot::Handler> thumb_handlers;
-std::vector<uint8_t*> pages; // every guest page, straight into g_mem
+std::vector<uint8_t*> pages; // every guest page, straight into g_mem (the Switch: null where nothing is behind it)
+
+/// Where the recompiled functions go straight from one to the next (tools/nl/recomp/generate.py chain_lines): arm_handlers
+/// without the functions this program must see entered, which come back to rt_run's loop. Libraries built before it have
+/// no nl_aot_set_chain: every call and return goes by the loop. PWR_NO_CHAIN=1: so with this one (A/B).
+std::vector<NlAot::Handler> chain;
+bool Hooked(uint32_t pc);
+void ChainUpdate() {   // (before the game runs, or for functions it has not reached: rt_add_call_hook)
+    if (chain.empty()) return;
+    for (size_t i = 0; i < arm_handlers.size(); ++i) {
+        const NlAot::Handler h = arm_handlers[i] && !Hooked(module->text_base + 4 * static_cast<uint32_t>(i)) ? arm_handlers[i] : nullptr;
+        if (chain[i] != h) __atomic_store_n(&chain[i], h, __ATOMIC_RELAXED);
+    }
+}
 
 /// A time slice in ARM11 cycles: long-running code returns to the dispatcher this often (at loop
 /// heads), so other guest threads get a turn (kernel.c k_slice_end).
@@ -84,7 +100,54 @@ NlAot::Handler Lookup(uint32_t pc, uint32_t thumb) {
     return (pc & 3) ? nullptr : arm_handlers[offset / 4];
 }
 
-// Slow paths: accesses across a page boundary (all memory is one block here).
+#ifdef __SWITCH__
+// An access to a place the game was never given (cpu.h): logged once per 4 KiB page, the first 24 of them, with the code
+// that made it.
+void NoteNothingThere(const char* what, uint32_t a, const void* from) {
+    static std::mutex lock;
+    static std::unordered_set<uint32_t> seen;
+    std::lock_guard<std::mutex> hold(lock);
+    if (seen.size() >= 24 || !seen.insert(a >> 12).second) return;
+    char at[160];
+    nl_nx_where(reinterpret_cast<uintptr_t>(from), at, sizeof at);
+    std::fprintf(stderr, "native: the game %s %08x, where it has no memory (%s)%s\n", what, a, at,
+                 seen.size() == 24 ? "; further ones are not logged" : "");
+}
+inline bool There(uint32_t a, uint32_t n) {
+    return a <= 0u - n && nl_nx_guest_present(a) && nl_nx_guest_present(a + n - 1);
+}
+template <typename T>
+T ReadChecked(uint32_t a, const void* from) {
+    T v = 0;
+    if (There(a, sizeof(T))) std::memcpy(&v, g_mem + a, sizeof(T));
+    else NoteNothingThere("reads", a, from);
+    return v;
+}
+// Memory for a place written to for the first time, as a PC has it there: what the game writes it reads back. Up to
+// 16 MiB of such places; past that a write is lost.
+bool ThereToWrite(uint32_t a, uint32_t n, const void* from) {
+    static std::atomic<uint32_t> given{0};
+    if (There(a, n)) return true;
+    NoteNothingThere("writes to", a, from);
+    return a <= 0u - n && given.fetch_add(1) < 256 && !nl_nx_guest_commit(a, n);
+}
+template <typename T>
+void WriteChecked(uint32_t a, T v, const void* from) {
+    if (ThereToWrite(a, sizeof(T), from)) std::memcpy(g_mem + a, &v, sizeof(T));
+}
+#define FROM __builtin_return_address(0)
+#endif
+
+// Slow paths: accesses across a page boundary (all memory is one block here), and on the Switch those to places with
+// nothing behind them.
+#ifdef __SWITCH__
+uint8_t Read8(void*, uint32_t a) { return ReadChecked<uint8_t>(a, FROM); }
+uint16_t Read16(void*, uint32_t a) { return ReadChecked<uint16_t>(a, FROM); }
+uint32_t Read32(void*, uint32_t a) { return ReadChecked<uint32_t>(a, FROM); }
+void Write8(void*, uint32_t a, uint8_t v) { WriteChecked(a, v, FROM); }
+void Write16(void*, uint32_t a, uint16_t v) { WriteChecked(a, v, FROM); }
+void Write32(void*, uint32_t a, uint32_t v) { WriteChecked(a, v, FROM); }
+#else
 uint8_t Read8(void*, uint32_t a) {
     return rd8(a);
 }
@@ -103,11 +166,18 @@ void Write16(void*, uint32_t a, uint16_t v) {
 void Write32(void*, uint32_t a, uint32_t v) {
     wr32(a, v);
 }
+#endif
 bool WriteExclusive32(void*, uint32_t a, uint32_t v, uint32_t expected) {
+#ifdef __SWITCH__
+    if (!ThereToWrite(a, 4, FROM)) return true;
+#endif
     return __atomic_compare_exchange_n(reinterpret_cast<uint32_t*>(g_mem + a), &expected, v, false,
                                        __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 }
 bool WriteExclusive64(void*, uint32_t a, uint64_t v, uint64_t expected) {
+#ifdef __SWITCH__
+    if (!ThereToWrite(a, 8, FROM)) return true;
+#endif
     return __atomic_compare_exchange_n(reinterpret_cast<uint64_t*>(g_mem + a), &expected, v, false,
                                        __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 }
@@ -211,15 +281,47 @@ int InterpretUntilKnown(CPU* c, NlAot::Ctx& ctx) {
 
 } // namespace
 
+#ifdef __SWITCH__
+extern "C" uint32_t rt_rd8(uint32_t a) { return ReadChecked<uint8_t>(a, FROM); }
+extern "C" uint32_t rt_rd16(uint32_t a) { return ReadChecked<uint16_t>(a, FROM); }
+extern "C" uint32_t rt_rd32(uint32_t a) { return ReadChecked<uint32_t>(a, FROM); }
+extern "C" void rt_wr8(uint32_t a, uint32_t v) { WriteChecked(a, static_cast<uint8_t>(v), FROM); }
+extern "C" void rt_wr16(uint32_t a, uint32_t v) { WriteChecked(a, static_cast<uint16_t>(v), FROM); }
+extern "C" void rt_wr32(uint32_t a, uint32_t v) { WriteChecked(a, v, FROM); }
+extern "C" void rt_pages_there(uint32_t addr, uint64_t len) {
+    if (pages.empty()) return;   // (not made yet: rt_module_load fills it from what is there)
+    for (uint64_t a = addr & ~0xFFFull; a < addr + len && a < (1ull << 32); a += 0x1000) {
+        __atomic_store_n(&pages[a >> 12], g_mem + a, __ATOMIC_RELEASE);
+    }
+}
+#endif
+
+namespace {
+bool Hooked(uint32_t pc) {
+    if (pc == hook_pc) return true;
+    if (!((hook_bits >> ((pc >> 2) & 63)) & 1)) return false;
+    for (int i = 0; i < hook_count; i++) if (hook_pcs[i] == pc) return true;
+    return false;
+}
+void ChainNote(uint32_t pc) {   // a hook set or taken away there
+    const uint32_t i = module ? (pc - module->text_base) / 4 : 0xFFFFFFFFu;
+    if (i < chain.size() && !(pc & 3)) __atomic_store_n(&chain[i], Hooked(pc) ? nullptr : arm_handlers[i], __ATOMIC_RELAXED);
+}
+}  // namespace
+
 extern "C" void rt_set_call_hook(uint32_t pc, void (*fn)(CPU*)) {
+    const uint32_t before = hook_pc;
     hook_fn = fn;
     hook_pc = fn ? pc : 0xFFFFFFFFu;
+    ChainNote(before);
+    ChainNote(pc);
 }
 // another hook (on an ARM function's entry); 0 when the table is full. Set before the game runs the function.
 extern "C" int rt_add_call_hook(uint32_t pc, void (*fn)(CPU*)) {
     if (hook_count == kMaxHooks || !fn) return 0;
     hook_pcs[hook_count] = pc; hook_fns[hook_count] = fn; hook_count++;
     hook_bits |= 1ull << ((pc >> 2) & 63);
+    ChainNote(pc);
     return 1;
 }
 
@@ -258,6 +360,7 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
     }
     auto get = reinterpret_cast<const NlAot::Module* (*)()>(GetProcAddress(lib, "nl_aot_module"));
     auto get_spans = reinterpret_cast<const NlAot::RegionSpan* (*)(NlAot::u32*)>(GetProcAddress(lib, "nl_aot_region_spans"));
+    auto set_chain = reinterpret_cast<void (*)(const NlAot::Handler*)>(GetProcAddress(lib, "nl_aot_set_chain"));
 #else
     void* lib = dlopen(path, RTLD_NOW | RTLD_LOCAL);
     if (!lib) {
@@ -266,6 +369,7 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
     }
     auto get = reinterpret_cast<const NlAot::Module* (*)()>(dlsym(lib, "nl_aot_module"));
     auto get_spans = reinterpret_cast<const NlAot::RegionSpan* (*)(NlAot::u32*)>(dlsym(lib, "nl_aot_region_spans"));
+    auto set_chain = reinterpret_cast<void (*)(const NlAot::Handler*)>(dlsym(lib, "nl_aot_set_chain"));
 #endif
     if (get_spans) spans = get_spans(&span_count);
     module = get ? get() : nullptr;
@@ -305,12 +409,21 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
             ++entries;
         }
     }
+    // (PWR_FUNC_COUNT counts the functions entered from the loop: all of them there)
+    if (set_chain && !std::getenv("PWR_NO_CHAIN") && !std::getenv("PWR_FUNC_COUNT")) {
+        chain.assign(arm_handlers.size(), nullptr);
+        ChainUpdate();
+        set_chain(chain.data());
+    }
     pages.resize(1u << 20);
     for (uint32_t i = 0; i < (1u << 20); ++i) {
+#ifdef __SWITCH__
+        if (!nl_nx_guest_present(i << 12)) continue;   // (rt_pages_there, when the game is given it)
+#endif
         pages[i] = g_mem + (static_cast<size_t>(i) << 12);
     }
-    std::fprintf(stderr, "native: %zu entry points in %u shards from %s\n", entries,
-                 module->shard_count, path);
+    std::fprintf(stderr, "native: %zu entry points in %u shards from %s%s\n", entries,
+                 module->shard_count, path, chain.empty() ? " (each call by the dispatcher)" : "");
     if (const char* list = std::getenv("PWR_CALL_TRACE")) {   // <hex>[,<hex>...]: each call of those ARM functions
         for (const char* p = list; *p;) {
             char* end;
@@ -357,6 +470,7 @@ static std::pair<size_t, size_t> TurnOff(const std::vector<uint32_t>& words, boo
             ++it;
         }
     }
+    ChainUpdate();
     return {off.size(), entries};
 }
 

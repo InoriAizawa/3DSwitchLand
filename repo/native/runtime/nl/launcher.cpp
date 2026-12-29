@@ -4012,6 +4012,10 @@ int Launcher() {
             if (S.quit) break;
             playing = S.playing;
         }
+        if (static const char* play = std::getenv("PWR_TEST_PLAY"); play && !playing) {   // (a test: Play, so many seconds after the window opened)
+            static const auto opened = std::chrono::steady_clock::now();
+            if (std::chrono::duration<double>(std::chrono::steady_clock::now() - opened).count() > std::atof(play)) { play = nullptr; StartGame(); }
+        }
         {   // the saves folder: there again, or gone, while the launcher is open
             static auto looked = std::chrono::steady_clock::now();
             static bool lost = KeptLost();

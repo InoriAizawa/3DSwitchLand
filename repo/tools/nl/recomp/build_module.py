@@ -211,7 +211,7 @@ class Compiler:
 
     def flags(self):
         flags = self.target + (['-I', str(A64)] if self.a64 else []) + \
-            ['-std=c++20', '-O1', '-g0', '-w', '-ffp-contract=off', '-fno-strict-aliasing',
+            ['-std=c++20', *os.environ.get('NL_AOT_O', '-O1').split(), '-g0', '-w', '-ffp-contract=off', '-fno-strict-aliasing',
              '-fno-exceptions', '-fno-rtti', '-fvisibility=hidden',
              '-DNL_AOT_SHARED', '-I', str(RUNTIME)]
         if self.android:
@@ -353,7 +353,7 @@ def compile_all(work, compiler, jobs):
     sources = sorted(generated.glob('aot_*.cpp')) + [RUNTIME / 'aot_module.cpp']
     # Objects are reused when their source and the flags are unchanged.
     stamp = json.dumps({'cmd': compiler.command, 'flags': compiler.flags(), 'runtime': runtime_hash,
-                        'module': hashlib.sha256((RUNTIME / 'aot_module.cpp').read_bytes()).hexdigest()})
+                        'module': hashlib.sha256((RUNTIME / 'aot_module.cpp').read_bytes() + (RUNTIME / 'aot_generated.h').read_bytes()).hexdigest()})
     stamp_file = objects / 'flags.json'
     if not stamp_file.exists() or stamp_file.read_text() != stamp:
         for old in objects.glob('*.o'):

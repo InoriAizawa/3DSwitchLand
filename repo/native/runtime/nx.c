@@ -280,7 +280,8 @@ static int clock_set(PcvModuleId id, PcvModule old_id, u32 hz) {
     return R_SUCCEEDED(pcvSetClockRate(old_id, hz)) ? 0 : -1;
 }
 
-void nl_nx_clocks(void) {
+int nl_nx_docked(void) { return appletGetOperationMode() == AppletOperationMode_Console; }
+void nl_nx_clocks(void) {   /* (again when that changes: the clocks to go back to at the end stay the first ones) */
     const int clkrst = hosversionAtLeast(8, 0, 0);
     if (R_FAILED(clkrst ? clkrstInitialize() : pcvInitialize())) {
         fprintf(stderr, "native: the clocks cannot be set here (no %s service)\n", clkrst ? "clkrst" : "pcv");
@@ -288,11 +289,13 @@ void nl_nx_clocks(void) {
     }
     const char *mhz = getenv("NL_NX_CPU_MHZ");
     const u32 cpu = (mhz && atoi(mhz) > 0 ? (u32)atoi(mhz) : 1785) * 1000000u;
-    const int docked = appletGetOperationMode() == AppletOperationMode_Console;
+    const int docked = nl_nx_docked();
     const char *gmhz = getenv("NL_NX_GPU_MHZ");
     const u32 gpu = (gmhz && atoi(gmhz) > 0 ? (u32)atoi(gmhz) : docked ? 768 : 460) * 1000000u;
-    clock_get(PcvModuleId_CpuBus, PcvModule_CpuBus, &g_cpu_was);
-    clock_get(PcvModuleId_GPU, PcvModule_GPU, &g_gpu_was);
+    if (!g_clocks_set) {
+        clock_get(PcvModuleId_CpuBus, PcvModule_CpuBus, &g_cpu_was);
+        clock_get(PcvModuleId_GPU, PcvModule_GPU, &g_gpu_was);
+    }
     const int a = clock_set(PcvModuleId_CpuBus, PcvModule_CpuBus, cpu), b = clock_set(PcvModuleId_GPU, PcvModule_GPU, gpu);
     u32 cpu_now = 0, gpu_now = 0;
     clock_get(PcvModuleId_CpuBus, PcvModule_CpuBus, &cpu_now);
@@ -311,6 +314,7 @@ void nl_nx_clocks_restore(void) {
 
 const void *nl_nx_font(size_t *size) {
     static PlFontData font; static int state;   /* (pl stays open: closing it takes the font's memory away) */
+    if (!state && getenv("PWR_NX_NO_FONT")) state = -1;   /* (a test: an emulator without the console's firmware has none, and stops) */
     if (!state) state = R_SUCCEEDED(plInitialize(PlServiceType_User)) && R_SUCCEEDED(plGetSharedFontByType(&font, PlSharedFontType_Standard)) && font.size ? 1 : -1;
     if (size) *size = state > 0 ? font.size : 0;
     return state > 0 ? font.address : NULL;
@@ -332,7 +336,41 @@ static uint64_t g_committed_bytes;
 
 static int chunk_on(uint32_t c) { return g_committed[c >> 3] >> (c & 7) & 1; }
 int nl_nx_guest_present(uint32_t addr) { return chunk_on(addr / GUEST_CHUNK); }
-static Handle own_process(void) { Handle p = envGetOwnProcessHandle(); return p == INVALID_HANDLE ? CUR_PROCESS_HANDLE : p; }
+/* This process's own handle, which mapping memory as a program's own needs: the homebrew loader gives it. Without one (an
+   emulator starting the .nro itself; the system refuses the "this process" pseudo-handle there) it is had as the loader
+   has it: sent through a session of our own, whose other end receives a real one. */
+static Handle g_self = INVALID_HANDLE;
+static void self_receive(void *arg) {
+    Handle session = (Handle)(uintptr_t)arg; s32 which = 0;
+    hipcMakeRequestInline(armGetTls());
+    if (R_SUCCEEDED(svcReplyAndReceive(&which, &session, 1, INVALID_HANDLE, UINT64_MAX))) {
+        const HipcParsedRequest r = hipcParseRequest(armGetTls());
+        if (r.meta.num_copy_handles == 1) g_self = r.data.copy_handles[0];
+    }
+    svcCloseHandle(session);
+}
+static void self_find(void) {
+    if ((g_self = envGetOwnProcessHandle()) != INVALID_HANDLE) return;
+    Handle server, client; Thread t;
+    if (R_SUCCEEDED(svcCreateSession(&server, &client, 0, 0))) {
+        if (R_SUCCEEDED(threadCreate(&t, self_receive, (void *)(uintptr_t)server, NULL, 0x4000, 0x2C, -2))) {
+            if (R_SUCCEEDED(threadStart(&t))) {
+                hipcMakeRequestInline(armGetTls(), .num_copy_handles = 1).copy_handles[0] = CUR_PROCESS_HANDLE;
+                svcSendSyncRequest(client);   /* (fails once the other end is closed: the handle has arrived by then) */
+                threadWaitForExit(&t);
+            }
+            threadClose(&t);
+        } else svcCloseHandle(server);
+        svcCloseHandle(client);
+    }
+    fprintf(stderr, "native: the loader gave no handle of this process; %s\n", g_self == INVALID_HANDLE ? "none could be had" : "got one");
+    if (g_self == INVALID_HANDLE) g_self = CUR_PROCESS_HANDLE;
+}
+static Handle own_process(void) {
+    static pthread_once_t once = PTHREAD_ONCE_INIT;
+    pthread_once(&once, self_find);
+    return g_self;
+}
 
 /* Memory from the heap that can be mapped as a program's own: whole pages with nothing else holding them. What the
    graphics driver freed may still be marked as the GPU's for a while (svcMapProcessCodeMemory then refuses it, 0xd401):
@@ -384,6 +422,7 @@ int nl_nx_guest_commit(uint32_t addr, size_t len) {
             break;
         }
         for (uint32_t k = 0; k < n; k++) g_committed[(c + k) >> 3] |= (uint8_t)(1u << ((c + k) & 7));
+        rt_pages_there(c * GUEST_CHUNK, bytes);
         g_committed_bytes += bytes;
         if (bytes >= (1u << 20)) fprintf(stderr, "native: the 3DS's memory at %08x: %u MiB (%llu MiB in all)\n", c * GUEST_CHUNK,
                                          (unsigned)(bytes >> 20), (unsigned long long)(g_committed_bytes >> 20));
@@ -422,6 +461,46 @@ uint8_t *nl_nx_guest_memory(size_t *size) {
     } else fprintf(stderr, "native: started from the album (%llu MiB for this program): too little memory for the game; hold R while starting a game instead\n",
                    (unsigned long long)(total >> 20));
     return base;
+}
+
+/* ---- files ---- */
+
+#define ASIDE_BYTES (256u << 10)
+static uint8_t *g_aside;
+static pthread_mutex_t g_aside_lock = PTHREAD_MUTEX_INITIALIZER;
+static uint8_t *aside(void) { return g_aside ? g_aside : (g_aside = aligned_alloc(0x1000, ASIDE_BYTES)); }
+
+void nl_nx_unbuffered(FILE *f) { if (f) setvbuf(f, NULL, _IONBF, 0); }
+
+size_t nl_nx_fread(void *dst, size_t n, FILE *f) {
+    size_t done = 0;
+    pthread_mutex_lock(&g_aside_lock);
+    uint8_t *b = aside();
+    if (!b) { pthread_mutex_unlock(&g_aside_lock); return fread(dst, 1, n, f); }
+    while (done < n) {
+        const size_t want = n - done < ASIDE_BYTES ? n - done : ASIDE_BYTES, got = fread(b, 1, want, f);
+        memcpy((uint8_t *)dst + done, b, got);
+        done += got;
+        if (got < want) break;
+    }
+    pthread_mutex_unlock(&g_aside_lock);
+    return done;
+}
+
+size_t nl_nx_fwrite(const void *src, size_t n, FILE *f) {
+    size_t done = 0;
+    pthread_mutex_lock(&g_aside_lock);
+    uint8_t *b = aside();
+    if (!b) { pthread_mutex_unlock(&g_aside_lock); return fwrite(src, 1, n, f); }
+    while (done < n) {
+        const size_t want = n - done < ASIDE_BYTES ? n - done : ASIDE_BYTES;
+        memcpy(b, (const uint8_t *)src + done, want);
+        const size_t put = fwrite(b, 1, want, f);
+        done += put;
+        if (put < want) break;
+    }
+    pthread_mutex_unlock(&g_aside_lock);
+    return done;
 }
 
 extern char *fake_heap_start, *fake_heap_end;   /* (libnx's heap, from its start: newlib's sbrk takes from it) */
@@ -668,8 +747,7 @@ static NxLib *load_elf(const char *path) {
     }
     armDCacheFlush(src, span);
 
-    Handle proc = envGetOwnProcessHandle();
-    if (proc == INVALID_HANDLE) proc = CUR_PROCESS_HANDLE;
+    const Handle proc = own_process();
     Result res = svcMapProcessCodeMemory(proc, (u64)(uintptr_t)base, (u64)(uintptr_t)src, span);
     if (R_FAILED(res)) { free(src); dl_fail("%s: the code could not be mapped (0x%x)", path, res); return NULL; }
     for (int i = 0; i < eh->e_phnum; i++) {
@@ -849,6 +927,9 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
     nl_nx_where((uintptr_t)ctx->lr.x, lr, sizeof lr);
     fprintf(stderr, "native: CRASH: %s (0x%x, ESR 0x%x) at %s, address 0x%llx; lr %s, sp 0x%llx\n", what, ctx->error_desc, ctx->esr,
             pc, (unsigned long long)ctx->far.x, lr, (unsigned long long)ctx->sp.x);
+    const uintptr_t far = (uintptr_t)ctx->far.x;
+    if (g_guest && far >= (uintptr_t)g_guest && far - (uintptr_t)g_guest < (1ull << 32))
+        fprintf(stderr, "native:   the address is the 3DS's %08x\n", (unsigned)(far - (uintptr_t)g_guest));
     fprintf(stderr, "native:   called from (frame pointers):\n");
     uintptr_t fp = (uintptr_t)ctx->fp.x;
     for (int i = 0; i < 32 && fp && !(fp & 7); i++) {

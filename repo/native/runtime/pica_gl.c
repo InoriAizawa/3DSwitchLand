@@ -38,6 +38,7 @@
 #endif
 #include "pica_gl.h"
 #include "gl_load.h"
+#include "pica_frag_text.h"
 #include "nl/nl.h"
 #include <SDL.h>
 #include <math.h>
@@ -81,7 +82,14 @@ static const char *clip_z;   /* CLIP_Z(z, w)'s body in the vertex shaders: Vulka
 static GLuint vs_cpu_sh, vs_int_sh, fs_gen_sh[2];   /* pica.vert, pica_vs.vert, generic pica.frag (and without its depth write) */
 static GLuint prog_cpu[2], prog_interp[2];   /* with pica.vert, with the interpreter: the generic fragment shader */
 static GLuint vao, vao_gpu, white, fbo_a, fbo_b, lut_buf, lut_tex, prog_buf, prog_tex, attr_f32_tex, attr_u32_tex;
-static uint32_t prog_version = UINT32_MAX, lut_version = UINT32_MAX;
+static uint32_t prog_version = UINT32_MAX;
+#define LUT_PLACES 1024
+static uint32_t (*lut_kept)[256];     /* what each place holds */
+static uint64_t lut_key[LUT_PLACES];  /* its hash (0: nothing) */
+static uint16_t lut_find[4096];       /* by hash: a place + 1 */
+static uint32_t lut_at[28];           /* each table's place now, in words */
+static unsigned g_vk_lut_uploads;     /* tables uploaded (PWR_GL_PROF) */
+static int lut_next, lut_places;
 static GLint ubo_align = 256;
 static uint32_t batch_no = 1, list_no = 1, use_seq;
 static int batch_open;   /* draws made since the last read-backs (pica_gl_flush) */
@@ -104,6 +112,11 @@ static void prof_report(void) {
     char line[512]; int n = snprintf(line, sizeof line, "pica_gl: in %.0f ms:", now - last);
     for (int i = 0; i < 7; i++) n += snprintf(line + n, sizeof line - (size_t)n, " %s %.1f ms (%u)", prof_names[i], prof_ms[i], prof_n[i]);
     fprintf(stderr, "%s\n", line);
+    {   /* the command lists whole, and the vertices' parts of them (pica_sw.c) */
+        extern double g_sw_prof[2]; extern unsigned long long g_prof_list_ns; static unsigned long long l0;
+        fprintf(stderr, "pica_gl: of command lists %.1f ms: numbering vertices %.1f, shading them %.1f; lighting tables uploaded %u\n", (double)(g_prof_list_ns - l0) / 1e6, g_sw_prof[0], g_sw_prof[1], g_vk_lut_uploads); g_vk_lut_uploads = 0;
+        l0 = g_prof_list_ns; g_sw_prof[0] = g_sw_prof[1] = 0;
+    }
     memset(prof_ms, 0, sizeof prof_ms); memset(prof_n, 0, sizeof prof_n); last = now;
 }
 
@@ -139,6 +152,31 @@ static uint64_t hash_mem(uint32_t addr, uint32_t size) {   /* pica_vk.c hash_mem
     return r;
 }
 #endif
+/* A render target's bytes: 64 of every 256, a part of each of its 8x8 tiles (32 bits a pixel: 256 bytes; the smaller
+   formats' tiles are 128 and 192). Every target drawn to is checked against guest memory in every list, and what writes
+   there writes whole tiles, a clear or a picture: read in full it was 2.3 MB a picture of the opening, a tenth of the GX
+   thread's work (2026-12-28). PWR_GL_FULL_HASH=1: in full, as before */
+static uint64_t hash_target(uint32_t addr, uint32_t size) {
+    static int full = -1; if (full < 0) full = getenv("PWR_GL_FULL_HASH") != NULL;
+    if (full || size < 4096) return hash_mem(addr, size);
+    const uint8_t *p = g_mem + addr; uint32_t i = 0; uint64_t r;
+#if defined(__aarch64__) && defined(__ARM_FEATURE_CRC32)
+    uint32_t h[4] = { 0x9E3779B9u ^ size, 0xC2B2AE3Du, 0x165667B1u, 0x27D4EB2Fu };
+    for (; i + 64 <= size; i += 256) {
+        uint64_t v[8]; memcpy(v, p + i, 64);
+        for (int l = 0; l < 4; l++) h[l] = __crc32cd(__crc32cd(h[l], v[l]), v[4 + l]);
+    }
+    r = ((uint64_t)(h[0] ^ h[2] * 0x9E3779B1u) << 32 | (h[1] ^ h[3] * 0x85EBCA77u)) ^ (uint64_t)size;
+#else
+    uint64_t h[4] = { 0x9E3779B97F4A7C15ull ^ size, 0xC2B2AE3D27D4EB4Full, 0x165667B19E3779F9ull, 0x27D4EB2F165667C5ull };
+    for (; i + 64 <= size; i += 256) {
+        uint64_t v[8]; memcpy(v, p + i, 64);
+        for (int l = 0; l < 4; l++) { h[l] = (h[l] ^ v[l]) * 0x100000001B3ull; h[l] ^= h[l] >> 29; h[l] = (h[l] ^ v[4 + l]) * 0x100000001B3ull; h[l] ^= h[l] >> 29; }
+    }
+    r = h[0] ^ (h[1] * 0x9E3779B97F4A7C15ull) ^ (h[2] * 0xC2B2AE3D27D4EB4Full) ^ (h[3] * 0x165667B19E3779F9ull);
+#endif
+    return r;
+}
 static uint64_t mix64(uint64_t h, uint64_t v) { h ^= v; h *= 0x100000001B3ull; h ^= h >> 31; return h; }
 
 /* the CPU's own memory for uploads and downloads, grown as needed */
@@ -385,7 +423,7 @@ static void surf_upload_from(Surf *s, uint32_t from) {
         glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, (GLsizei)W, (GLsizei)H, GL_RGBA, GL_UNSIGNED_BYTE, d);
     }
     if (enlarge) blit_color(s->down, 0, 0, (GLint)w, (GLint)rows, s->tex, 0, 0, (GLint)w * cur_scale, (GLint)rows * cur_scale, GL_NEAREST);
-    s->hash = hash_mem(s->addr, surf_size(s)); s->synced = 1; s->draw_seq = ++surf_seq; g_vk_uploads++;
+    s->hash = hash_target(s->addr, surf_size(s)); s->synced = 1; s->draw_seq = ++surf_seq; g_vk_uploads++;
 }
 
 /* a color target's pixels at 1x (rows from the bottom, RGBA8) -> the guest's tiled layout at dst (pica_vk.c surf_detile) */
@@ -548,7 +586,7 @@ static void wb_complete(Surf *s) {
     if (s->by_cs) {   /* already in the guest's order: copied, but for the tiles written over since (sup) */
         const uint32_t size = surf_size(s), from = s->sup < size ? s->sup : size;
         memcpy(g_mem + s->addr + from, s->ssbo_map + from, size - from);
-        s->hash = hash_mem(s->addr, size); s->synced = s->sup == 0; s->sup = 0;
+        s->hash = hash_target(s->addr, size); s->synced = s->sup == 0; s->sup = 0;
         return;
     }
     glBindBuffer(GL_PIXEL_PACK_BUFFER, s->pbo);
@@ -556,7 +594,7 @@ static void wb_complete(Surf *s) {
     if (src) detile_color(s, src, g_mem + s->addr);
     glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
     glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
-    if (src) { s->hash = hash_mem(s->addr, surf_size(s)); s->synced = s->sup == 0; }   /* (else its picture is not all that is there) */
+    if (src) { s->hash = hash_target(s->addr, surf_size(s)); s->synced = s->sup == 0; }   /* (else its picture is not all that is there) */
     s->sup = 0;
 }
 static int aliases_touch(uint32_t start, uint32_t end);
@@ -638,7 +676,7 @@ static void surf_writeback(Surf *s) {
         else { uint32_t v = (uint32_t)(z * 16777215.f + .5f); q[0] = (uint8_t)v; q[1] = (uint8_t)(v >> 8); q[2] = (uint8_t)(v >> 16); }
         if (s->fmt == 3) q[3] = (uint8_t)src[2 * k + 1];
     }
-    s->hash = hash_mem(s->addr, surf_size(s)); s->synced = 1;
+    s->hash = hash_target(s->addr, surf_size(s)); s->synced = 1;
 }
 
 /* GX MemoryFill over exactly a known target: the target is cleared on the GPU instead of uploaded */
@@ -649,7 +687,7 @@ void pica_gl_filled(uint32_t start, uint32_t end) {
         if (s->addr < start || s->addr + surf_size(s) > end) continue;
         decode_px(s, g_mem + s->addr, s->clear_px);
         s->clear_st = s->depth && s->fmt == 3 ? g_mem[s->addr + 3] : 0;
-        s->pending_clear = 1; s->hash = hash_mem(s->addr, surf_size(s)); s->synced = 1;
+        s->pending_clear = 1; s->hash = hash_target(s->addr, surf_size(s)); s->synced = 1;
     }
 }
 /* gsp.c: a GX operation reads these guest bytes: a depth target there is written back from now on */
@@ -669,7 +707,7 @@ static void surf_sync(Surf *t) {
     if (alias_under(t)) return;
     if (chain_on() && !t->depth && aliases_touch(t->addr, t->addr + surf_size(t))) aliases_writeback(t->addr, t->addr + surf_size(t));   /* (a copy that cannot be laid under it) */
     if (!surf_absorb(t)) wb_complete_range(t->addr, t->addr + surf_size(t), t);   /* another target's (the same bytes, another size) on its way */
-    if (!t->synced || hash_mem(t->addr, surf_size(t)) != t->hash) { if (t->sup) wb_complete(t); wb_drop(t); PROF(0, surf_upload(t)); t->pending_clear = 0; }
+    if (!t->synced || hash_target(t->addr, surf_size(t)) != t->hash) { if (t->sup) wb_complete(t); wb_drop(t); PROF(0, surf_upload(t)); t->pending_clear = 0; }
     if (t->pending_clear) {
         t->pending_clear = 0; t->draw_seq = ++surf_seq;
         if (t->depth) {
@@ -1217,6 +1255,10 @@ void *pica_gl_compiler(void *arg) {
         atomic_store(&compiler_dead, 1); return NULL;
     }
     k_background_thread();   /* draws use the generic programs until theirs are ready */
+    { extern void nl_thread_note(const char *name, int number); nl_thread_note("shaders", -1); }
+#ifdef __SWITCH__
+    { extern void nl_nx_sample_me(const char *name); nl_nx_sample_me("shaders"); }   /* (PWR_NX_SAMPLE=shaders) */
+#endif
     static int trace = -1; if (trace < 0) trace = getenv("PWR_VSGEN_TRACE") != NULL;
     static struct { uint64_t key; GLuint sh; } fsc[4096]; static int nfsc;   /* fragment shaders by key (this thread's) */
     const int binaries = get_program_binary && program_binary && program_parameteri;
@@ -1236,7 +1278,7 @@ void *pica_gl_compiler(void *arg) {
         pthread_mutex_unlock(&jq_lock);
         Prog *p = &progs[i];
         const double t0 = prof_now();
-        GLuint prog = 0; int from_bin = 0;
+        GLuint prog = 0; int from_bin = 0; double t_fs = t0, t_link = t0;
         if (p->bin && program_binary) {
             prog = glCreateProgram();
             program_binary(prog, p->bin_fmt, p->bin, p->bin_len);
@@ -1260,16 +1302,22 @@ void *pica_gl_compiler(void *arg) {
                 int k = 0; while (k < nfsc && fsc[k].key != p->fs) k++;
                 if (k < nfsc) fs = fsc[k].sh;
                 else {
-                    char header[2048]; fs_header(header, sizeof header, p->nd, p->sc);
-                    fs = nl_gl_shader("pica (specialized)", GL_FRAGMENT_SHADER, header, pica_frag);
+                    static int text_on = -1; if (text_on < 0) { const char *v = getenv("PWR_GL_FRAG_TEXT"); text_on = !v || strcmp(v, "0"); }
+                    char *text = text_on ? pica_frag_text(p->sc, p->nd) : NULL;   /* (short text of its own: pica_frag_text.h) */
+                    if (text) { fs = nl_gl_shader("pica (its own text)", GL_FRAGMENT_SHADER, NULL, text); free(text); }
+                    if (!fs) {
+                        char header[2048]; fs_header(header, sizeof header, p->nd, p->sc);
+                        fs = nl_gl_shader("pica (specialized)", GL_FRAGMENT_SHADER, header, pica_frag);
+                    }
                     if (fs && nfsc < (int)(sizeof fsc / sizeof *fsc)) { fsc[nfsc].key = p->fs; fsc[nfsc].sh = fs; nfsc++; }
                 }
             }
+            t_fs = t_link = prof_now();
             if (vs && fs) {
                 prog = glCreateProgram();
                 glAttachShader(prog, vs); glAttachShader(prog, fs);
                 if (binaries) program_parameteri(prog, 0x8257 /* GL_PROGRAM_BINARY_RETRIEVABLE_HINT */, GL_TRUE);
-                glLinkProgram(prog);
+                glLinkProgram(prog); t_link = prof_now();
                 GLint ok = 0; glGetProgramiv(prog, GL_LINK_STATUS, &ok);
                 if (!ok) {
                     char log[1024] = ""; glGetProgramInfoLog(prog, sizeof log, NULL, log);
@@ -1293,8 +1341,8 @@ void *pica_gl_compiler(void *arg) {
             if (!from_bin) atomic_store(&cache_dirty, 1);
             atomic_store(&p->state, 1);
         } else atomic_store(&p->state, -1);
-        if (trace) fprintf(stderr, "pica_gl: program %d (vertex %u, %s fragment) %s in %.1f ms\n", i, p->vs, p->spec ? "specialized" : "generic",
-                           !prog ? "failed" : from_bin ? "loaded" : "made", prof_now() - t0);
+        if (trace) fprintf(stderr, "pica_gl: program %d (vertex %u, %s fragment) %s in %.1f ms (its shader %.1f, linking %.1f)\n", i, p->vs, p->spec ? "specialized" : "generic",
+                           !prog ? "failed" : from_bin ? "loaded" : "made", prof_now() - t0, t_fs - t0, t_link - t_fs);
     }
     return NULL;
 }
@@ -1344,7 +1392,7 @@ int pica_gl_init(void) {
     state = 0;
     if (vgl_renderer_bind()) { fprintf(stderr, "pica_gl: no context for the renderer\n"); return -1; }
     owner = pthread_self();
-    prof_on = getenv("PWR_GL_PROF") != NULL;
+    prof_on = getenv("PWR_GL_PROF") != NULL; { extern int g_sw_prof_on; g_sw_prof_on = prof_on; }
     if (getenv("PWR_GL_DEBUG")) {
         typedef void (APIENTRY *Callback)(GLenum, GLenum, GLuint, GLenum, GLsizei, const GLchar *, const void *);
         void (APIENTRY *set)(Callback, const void *) = (void (APIENTRY *)(Callback, const void *))SDL_GL_GetProcAddress("glDebugMessageCallback");
@@ -1432,7 +1480,10 @@ int pica_gl_init(void) {
     /* the lighting and fog LUTs on unit 3 (pica.frag's lut); the vertex shader program (pica_vs_prog: 4096 words, then
        128 swizzles) on unit 4; the attributes as vec4s (the interpreter) on unit 5 and as words (the translations' raw
        bytes) on unit 6: texture buffers */
-    glGenBuffers(1, &lut_buf); glBindBuffer(GL_TEXTURE_BUFFER, lut_buf); glBufferData(GL_TEXTURE_BUFFER, sizeof light_lut + sizeof fog_lut, NULL, GL_DYNAMIC_DRAW);
+    glGenBuffers(1, &lut_buf); glBindBuffer(GL_TEXTURE_BUFFER, lut_buf); { GLint most = 0; glGetIntegerv(GL_MAX_TEXTURE_BUFFER_SIZE, &most); lut_places = most / 256 < LUT_PLACES ? most / 256 : LUT_PLACES; }
+    lut_kept = calloc((size_t)LUT_PLACES, sizeof *lut_kept); if (!lut_kept || lut_places < 32) return -1;
+    light_lut_dirty = 0x1ffffff;
+    glBufferData(GL_TEXTURE_BUFFER, (GLsizeiptr)lut_places * 1024, NULL, GL_DYNAMIC_DRAW);
     glGenTextures(1, &lut_tex); activate(3); glBindTexture(GL_TEXTURE_BUFFER, lut_tex); glTexBuffer(GL_TEXTURE_BUFFER, GL_R32UI, lut_buf);
     glGenBuffers(1, &prog_buf); glBindBuffer(GL_TEXTURE_BUFFER, prog_buf); glBufferData(GL_TEXTURE_BUFFER, sizeof pica_vs_prog, NULL, GL_DYNAMIC_DRAW);
     glGenTextures(1, &prog_tex); activate(4); glBindTexture(GL_TEXTURE_BUFFER, prog_tex); glTexBuffer(GL_TEXTURE_BUFFER, GL_R32UI, prog_buf);
@@ -1454,8 +1505,14 @@ int pica_gl_init(void) {
         const char *srcs[3] = { pica_vert, pica_frag, pica_vs_vert };
         for (int s = 0; s < 3; s++) for (const char *c = srcs[s]; *c; c++) h = mix64(h, (uint8_t)*c);
         memset(cache_stamp, 0, sizeof cache_stamp);
-        snprintf(cache_stamp, sizeof cache_stamp, "%s|%016llx|%s|%s|%s|%s", pica_vsgen_build(), (unsigned long long)h, clip_z,
+#ifdef __SWITCH__
+        /* (no binaries there: only which programs were used, right for any driver and whatever pica.frag's text is; a
+           list made on one console, or in an emulator, is good for all) */
+        (void)h; snprintf(cache_stamp, sizeof cache_stamp, "%s|programs only 1|%s", pica_vsgen_build(), clip_z);
+#else
+        snprintf(cache_stamp, sizeof cache_stamp, "%s|%016llx|" PICA_FRAG_TEXT_VERSION "|%s|%s|%s|%s", pica_vsgen_build(), (unsigned long long)h, clip_z,
                  (const char *)glGetString(GL_VENDOR), (const char *)glGetString(GL_RENDERER), (const char *)glGetString(GL_VERSION));
+#endif
     }
     state = 1;
 #ifdef __SWITCH__
@@ -1799,12 +1856,12 @@ static int alias_under(Surf *t) {
     static int tail_lands = -1; if (tail_lands < 0) tail_lands = getenv("PWR_GL_TAIL_LANDS") != NULL;
     /* its own rows past the copy: its picture holds them when its bytes are on their way (but for the first ones a fill
        or the halving wrote, which the copy covers), or when memory is unchanged since it was drawn */
-    const int own = !tail_lands && ((t->wb_pending && t->sup <= a->w * a->ch * 4) || (!t->wb_pending && t->synced && hash_mem(t->addr, end - t->addr) == t->hash));
+    const int own = !tail_lands && ((t->wb_pending && t->sup <= a->w * a->ch * 4) || (!t->wb_pending && t->synced && hash_target(t->addr, end - t->addr) == t->hash));
     if (t->wb_pending) { if (t->sup && !own) wb_complete(t); else wb_drop(t); }
     if (rows < t->h && !own) surf_upload_from(t, rows);
     blit_color(a->tex, 0, (GLint)((a->h - rows) * S), (GLint)(t->w * S), (GLint)(a->h * S), t->tex, 0, (GLint)((t->h - rows) * S), (GLint)(t->w * S), (GLint)(t->h * S), GL_NEAREST);
     a->deferred = 0; a->valid = 0;
-    t->hash = hash_mem(t->addr, surf_size(t)); t->synced = 1; t->pending_clear = 0; t->draw_seq = ++surf_seq;
+    t->hash = hash_target(t->addr, surf_size(t)); t->synced = 1; t->pending_clear = 0; t->draw_seq = ++surf_seq;
     t->dirty_batch = batch_no;   /* (its bytes must land: the copy's have not) */
     return 1;
 }
@@ -1823,7 +1880,7 @@ static int surf_absorb(Surf *t) {
             (!t->pending_clear && (int32_t)(s->draw_seq - t->draw_seq) <= 0) || n == 8) return 0;
         o[n++] = s;
     }
-    if (!n || hash_mem(ta, te - ta) != t->hash) return 0;
+    if (!n || hash_target(ta, te - ta) != t->hash) return 0;
     for (int i = 1; i < n; i++) for (int j = i; j > 0 && (int32_t)(o[j]->draw_seq - o[j - 1]->draw_seq) < 0; j--) { Surf *x = o[j]; o[j] = o[j - 1]; o[j - 1] = x; }
     if (t->pending_clear) {   /* its fill first */
         const GLfloat c[4] = { t->clear_px[0] / 255.f, t->clear_px[1] / 255.f, t->clear_px[2] / 255.f, t->clear_px[3] / 255.f };
@@ -1992,7 +2049,42 @@ static void bloom_scale(uint8_t *fsu) {
 }
 
 /* ---------------- draws ---------------- */
-#define UBO_BYTES (129 * 16)      /* pica.frag's Draw: registers 0x040-0x1DF, 8 + 8 + 8 light vectors, misc */
+#define UBO_BYTES (136 * 16)      /* pica.frag's Draw: registers 0x040-0x1DF, 8 + 8 + 8 light vectors, misc, the LUTs' places */
+
+/* The lighting tables (256 words each) and the fog's (128): lut_buf holds up to LUT_PLACES different ones, each uploaded
+   once and found again by its bytes; a draw's uniforms say where its 25 are. Every material of Super Mario 3D Land writes
+   its own tables before its draws, the same ones each picture: until 2026-12-28 each such write had the next draw upload
+   all 25 KB again, some 100 times a picture. When it is full the oldest place is taken: OpenGL keeps the draws before it
+   right. */
+static void lut_place(void) {
+    uint32_t dirty = light_lut_dirty & 0x1ffffffu;
+    light_lut_dirty = 0;
+    if (!lut_kept) return;
+    while (dirty) {
+        const int t = __builtin_ctz(dirty); dirty &= dirty - 1;
+        uint32_t fog[256]; const uint32_t *w = light_lut[t < 24 ? t : 0];
+        if (t == 24) { memcpy(fog, fog_lut, sizeof fog_lut); memset(fog + 128, 0, 512); w = fog; }
+        uint64_t h[4] = { 0x9E3779B97F4A7C15ull, 0xC2B2AE3D27D4EB4Full, 0x165667B19E3779F9ull, 0x27D4EB2F165667C5ull };
+        for (int i = 0; i < 256; i += 8) for (int l = 0; l < 4; l++) { uint64_t v; memcpy(&v, w + i + 2 * l, 8); h[l] = (h[l] ^ v) * 0x100000001B3ull; h[l] ^= h[l] >> 29; }
+        const uint64_t key = mix64(mix64(mix64(h[0], h[1]), h[2]), h[3]) | 1;
+        int at = -1;
+        for (uint32_t j = (uint32_t)(key >> 20) & 4095, k = 0; k < 8; j = (j + 1) & 4095, k++)   /* (at most 8 looks: a miss uploads it again) */
+            if (lut_find[j] && lut_key[lut_find[j] - 1] == key && !memcmp(lut_kept[lut_find[j] - 1], w, 1024)) { at = lut_find[j] - 1; break; }
+        if (at < 0) {
+            /* the next place not one of this draw's other tables */
+            for (int again = 1; again;) { at = lut_next; lut_next = (lut_next + 1) % lut_places; again = 0; for (int i = 0; i < 25; i++) if (i != t && lut_at[i] == (uint32_t)at * 256) again = 1; }
+            if (lut_key[at]) for (uint32_t j = (uint32_t)(lut_key[at] >> 20), k = 0; k < 8; j++, k++) if (lut_find[j & 4095] == at + 1) lut_find[j & 4095] = 0;   /* what it held is gone */
+            memcpy(lut_kept[at], w, 1024); lut_key[at] = key;
+            uint32_t put = (uint32_t)(key >> 20) & 4095;
+            for (uint32_t j = put, k = 0; k < 8; j = (j + 1) & 4095, k++) if (!lut_find[j]) { put = j; break; }   /* (none free: the first one's table is uploaded again when met) */
+            lut_find[put] = (uint16_t)(at + 1);
+            glBindBuffer(GL_TEXTURE_BUFFER, lut_buf);
+            glBufferSubData(GL_TEXTURE_BUFFER, (GLintptr)at * 1024, 1024, w);
+            g_vk_lut_uploads++;
+        }
+        lut_at[t] = (uint32_t)at * 256;
+    }
+}
 #define VS_UBO_BYTES (126 * 16)   /* the vertex shaders' VsDraw: c[96], ib, iu, perm, omap[2], fa[12], fdef[12], xf */
 static const GLenum blend_factor[15] = { GL_ZERO, GL_ONE, GL_SRC_COLOR, GL_ONE_MINUS_SRC_COLOR, GL_DST_COLOR, GL_ONE_MINUS_DST_COLOR,
     GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA, GL_CONSTANT_COLOR, GL_ONE_MINUS_CONSTANT_COLOR,
@@ -2105,6 +2197,11 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
         /* indices: lists, strips (alternate winding as pica_sw.c) and fans -> a triangle list over the distinct vertices */
         static uint32_t remap[65536], tri_idx[3 * 65536];
         uint32_t nidx = 0;
+        /* the CPU-shaded draws' indices are written straight into the buffer below, 16 bits each (n is at most 65536, and the
+           slots are the vertices' order: pica_sw.c) */
+        const int inplace = !gpu;
+        if (inplace) { nidx = n < 3 ? 0 : topo == 1 || topo == 2 ? 3 * (n - 2) : n / 3 * 3; if (!nidx) return; }
+        else {
         #define PUT(a, b, c) (tri_idx[nidx++] = (a), tri_idx[nidx++] = (b), tri_idx[nidx++] = (c))
         if (topo == 1) { for (uint32_t i = 2; i < n; i++) { if (i & 1) PUT(i - 1, i - 2, i); else PUT(i - 2, i - 1, i); } }
         else if (topo == 2) { for (uint32_t i = 2; i < n; i++) PUT(0, i - 1, i); }
@@ -2112,6 +2209,7 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
         #undef PUT
         if (!nidx) return;
         for (uint32_t i = 0; i < nvlist; i++) remap[vlist_slot[i]] = i;
+        }
         /* the program: the vertex shader (the translation once it is ready, else the interpreter; or pica.vert) with the
            fragment shader specialized for this draw, else the generic one */
         const int nd = (R(0x06D) & 1) && (R(0x04D) & 0xffffff) == 0xBF0000 && (R(0x04E) & 0x7fffff) == 0;   /* the usual depth mapping: no gl_FragDepth */
@@ -2195,12 +2293,8 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
         }
         lf[96] = f24(R(0x04D)); lf[97] = f24(R(0x04E)); lf[98] = lf[99] = 0;
         bloom_scale(fsu);
-        if (lut_version != light_lut_version) {   /* the LUTs changed (shader: lut[6144 + i] is the fog's) */
-            glBindBuffer(GL_TEXTURE_BUFFER, lut_buf);
-            glBufferSubData(GL_TEXTURE_BUFFER, 0, sizeof light_lut, light_lut);
-            glBufferSubData(GL_TEXTURE_BUFFER, sizeof light_lut, sizeof fog_lut, fog_lut);
-            lut_version = light_lut_version;
-        }
+        if (light_lut_dirty && ((R(0x08F) & 1) || (R(0x0E0) & 7) == 5)) lut_place();   /* (a draw with lighting or fog) */
+        memcpy(fsu + 129 * 16, lut_at, sizeof lut_at);
         /* the draw's data in one upload into dbuf, each part where its use wants it aligned: the fragment shader's uniforms
            (the last draw's when they are the same), the vertex shader's, the attributes (or the CPU-shaded vertices, at a
            multiple of their size: drawn with a base vertex), the indices */
@@ -2215,7 +2309,7 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
             off_vs = align_up(cur, ubo_align); if (first < 0) first = off_vs; cur = off_vs + VS_UBO_BYTES;
             off_attr = align_up(cur, 256); cur = off_attr + (GLintptr)(asize ? asize : 16);
         } else { off_vtx = align_up(cur, (GLintptr)sizeof(Vtx)); if (first < 0) first = off_vtx; cur = off_vtx + (GLintptr)vbytes; }
-        const GLintptr off_idx = align_up(cur, 4); cur = off_idx + (GLintptr)nidx * 4;
+        const GLintptr off_idx = align_up(cur, 4); cur = off_idx + (GLintptr)nidx * (inplace ? 2 : 4);
         uint8_t *st = dmap ? dmap + first : scratch((size_t)(cur - first));
         if (!st) return;
         if (!fs_same) { memcpy(st + (off_fs - first), fsu, sizeof fsu); memcpy(last_fsu, fsu, sizeof fsu); last_fs_off = off_fs; last_fs_gen = dgen; }
@@ -2230,10 +2324,31 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
             else for (uint32_t i = 0; i < nidx; i++) idx[i] = remap[slots[tri_idx[i]]];
         } else {
             Vtx *vd = (Vtx *)(st + (off_vtx - first));
-            for (uint32_t i = 0; i < nvlist; i++) vd[i] = vcache[vlist_slot[i]];
-            pica_top_ui_extend(vd, nvlist, &ui_ext);   /* (a panel's pattern, pica_sw.c) */
-            if (msx != 1 || msy != 1 || mox != 0 || moy != 0) for (uint32_t i = 0; i < nvlist; i++) { vd[i].pos.x = vd[i].pos.x * msx + vd[i].pos.w * mox; vd[i].pos.y = vd[i].pos.y * msy + vd[i].pos.w * moy; }
-            for (uint32_t i = 0; i < nidx; i++) idx[i] = remap[slots[tri_idx[i]]];
+            /* vd is only ever written, whole vertices in order: it is the GPU's memory, uncached on the Switch (nouveau makes
+               every buffer so) and write-combined on a PC, where reading a vertex back to scale it cost half of the GX
+               thread's time in the opening (2026-12-28) */
+            if (ui_ext.push || ui_ext.on) {   /* a panel's pattern (pica_sw.c), which looks at its vertices: beside, then copied */
+                static Vtx *tmp; static uint32_t cap;
+                if (nvlist > cap) { Vtx *p = realloc(tmp, (size_t)nvlist * sizeof *p); if (!p) return; tmp = p; cap = nvlist; }
+                if (inplace) memcpy(tmp, vcache, vbytes); else for (uint32_t i = 0; i < nvlist; i++) tmp[i] = vcache[vlist_slot[i]];
+                pica_top_ui_extend(tmp, nvlist, &ui_ext);
+                for (uint32_t i = 0; i < nvlist; i++) { tmp[i].pos.x = tmp[i].pos.x * msx + tmp[i].pos.w * mox; tmp[i].pos.y = tmp[i].pos.y * msy + tmp[i].pos.w * moy; }
+                memcpy(vd, tmp, vbytes);
+            } else if (msx != 1 || msy != 1 || mox != 0 || moy != 0) {
+                for (uint32_t i = 0; i < nvlist; i++) {
+                    const Vtx *v = &vcache[vlist_slot[i]];
+                    const V4 pos = { v->pos.x * msx + v->pos.w * mox, v->pos.y * msy + v->pos.w * moy, v->pos.z, v->pos.w };
+                    vd[i].pos = pos;
+                    memcpy((uint8_t *)&vd[i] + sizeof pos, (const uint8_t *)v + sizeof pos, sizeof *v - sizeof pos);
+                }
+            } else if (inplace) memcpy(vd, vcache, vbytes);
+            else for (uint32_t i = 0; i < nvlist; i++) vd[i] = vcache[vlist_slot[i]];
+            if (inplace) {
+                uint16_t *to = (uint16_t *)idx;
+                if (topo == 1) { for (uint32_t i = 2; i < n; i++, to += 3) { const uint32_t odd = i & 1; to[0] = (uint16_t)slots[i - 2 + odd]; to[1] = (uint16_t)slots[i - 1 - odd]; to[2] = (uint16_t)slots[i]; } }
+                else if (topo == 2) { for (uint32_t i = 2; i < n; i++, to += 3) { to[0] = (uint16_t)slots[0]; to[1] = (uint16_t)slots[i - 1]; to[2] = (uint16_t)slots[i]; } }
+                else for (uint32_t i = 0; i < nidx; i++) to[i] = (uint16_t)slots[i];
+            } else for (uint32_t i = 0; i < nidx; i++) idx[i] = remap[slots[tri_idx[i]]];
         }
         if (!dmap) PROF(3, {
             void *m = glMapBufferRange(GL_COPY_WRITE_BUFFER, first, cur - first,
@@ -2294,7 +2409,7 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
                  if (unit_smp[u] != smp) { glBindSampler((GLuint)u, smp); unit_smp[u] = smp; }
              }
              if (gpu) { bind_vao(vao_gpu); glDrawElements(GL_TRIANGLES, (GLsizei)nidx, GL_UNSIGNED_INT, (const void *)off_idx); }
-             else { bind_vao(vao); glDrawElementsBaseVertex(GL_TRIANGLES, (GLsizei)nidx, GL_UNSIGNED_INT, (const void *)off_idx, (GLint)(off_vtx / (GLintptr)sizeof(Vtx))); });
+             else { bind_vao(vao); glDrawElementsBaseVertex(GL_TRIANGLES, (GLsizei)nidx, inplace ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT, (const void *)off_idx, (GLint)(off_vtx / (GLintptr)sizeof(Vtx))); });
         cur_c->draw_seq = ++surf_seq;
         cur_c->dirty_batch = batch_no;   /* (depth targets are not marked, as in pica_vk.c: their write-back stays unused) */
         g_vk_draws++; g_vk_verts += nvlist; g_vk_idx += nidx;

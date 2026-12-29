@@ -11,6 +11,9 @@
 #include "dump.h"
 #include "nl/nl.h"
 #include "recomp_saves/recomp_saves_c.h"
+#ifdef __SWITCH__
+#include "nx.h"
+#endif
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -359,7 +362,15 @@ static void file_handle(KThread *t, uint32_t *cmd, KObject *s) {
         uint64_t off = cmd[1] | ((uint64_t)cmd[2] << 32); uint32_t size = cmd[3], buf = cmd[6];
         size_t n = 0;
         if (ff->save) recomp_saves_write_begin();   /* (save sync reads the save only between the game's writes) */
-        if (!ff->romfs) { fseeko(ff->f, (off_t)off, SEEK_SET); rt_mem_commit(buf, size); n = fwrite(g_mem + buf, 1, size, ff->f); fflush(ff->f); }
+        if (!ff->romfs) {
+            fseeko(ff->f, (off_t)off, SEEK_SET); rt_mem_commit(buf, size);
+#ifdef __SWITCH__
+            n = nl_nx_fwrite(g_mem + buf, size, ff->f);
+#else
+            n = fwrite(g_mem + buf, 1, size, ff->f);
+#endif
+            fflush(ff->f);
+        }
         if (ff->save) recomp_saves_write_end();
         cmd[0] = HDR(0x803, 2, 2); cmd[1] = ff->romfs ? RES_UNSUPPORTED : RES_OK; cmd[2] = (uint32_t)n; cmd[3] = (size << 4) | 0xA; cmd[4] = buf; return;
     }

@@ -28,16 +28,19 @@ layout(std140) uniform Draw {
     vec4 lspot[8];     // spot direction (decoded s1.11)
     vec4 latt[8];      // x = distance attenuation bias, y = scale (decoded f20)
     vec4 misc;         // x = depth scale, y = depth offset
+#ifndef VULKAN
+    uvec4 lslot[7];    // where each of the 24 lighting LUTs, then the fog's, starts in lut (pica_gl.c lut_place)
+#endif
 } u;
 #ifdef VULKAN
 layout(set = 0, binding = 1, std430) readonly buffer Lut { uint lut[]; };   // 24 x 256 lighting LUT entries, then 128 fog LUT entries
-#define LUT(i) lut[i]
+#define LUT(t, i) lut[(t) * 256u + (i)]
 layout(set = 0, binding = 2) uniform sampler2D tex0;
 layout(set = 0, binding = 3) uniform sampler2D tex1;
 layout(set = 0, binding = 4) uniform sampler2D tex2;
 #else
-uniform usamplerBuffer lut;   // the same entries, as R32UI texels
-#define LUT(i) texelFetch(lut, int(i)).r
+uniform usamplerBuffer lut;   // tables of 256 entries, as R32UI texels, each kept once: this draw's are where lslot says
+#define LUT(t, i) texelFetch(lut, int(u.lslot[(t) >> 2][(t) & 3u] + (i))).r
 uniform sampler2D tex0;
 uniform sampler2D tex1;
 uniform sampler2D tex2;
@@ -87,7 +90,7 @@ vec4 sample_unit(int unit, vec2 uv) {
 
 // ---- lighting ----
 float lut_lookup(uint l, uint idx, float d) {
-    uint e = LUT(l * 256u + (idx & 255u));
+    uint e = LUT(l, idx & 255u);
     int diff = int((e >> 12) & 0x7ffu); if (((e >> 23) & 1u) != 0u) diff = -diff;   // sign and magnitude (pica_sw.c lut_lookup)
     return float(e & 0xfffu) / 4095.0 + float(diff) / 2047.0 * d;
 }
@@ -367,7 +370,7 @@ void main() {
         // fog: factor from the fog LUT (lut[6144 + i]: bits 13-23 value, 0-12 signed difference, both /2047) at the hardware's
         // depth * 128 (0x0E0 bit 16: 1 - depth)
         float fi = ((bufcfg >> 16) & 1u) != 0u ? (1.0 - fd) * 128.0 : fd * 128.0, i = clamp(floor(fi), 0.0, 127.0);
-        uint e = LUT(6144u + uint(i));
+        uint e = LUT(24u, uint(i));
         int diff = int(e & 0x1fffu); if (diff >= 0x1000) diff -= 0x2000;
         float f = clamp(float((e >> 13) & 0x7ffu) / 2047.0 + float(diff) / 2047.0 * (fi - i), 0.0, 1.0);
         prev.rgb = f * prev.rgb + (1.0 - f) * rgba8(R(0x0E1u)).rgb;

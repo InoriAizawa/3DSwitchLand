@@ -12,6 +12,8 @@ typedef struct { float x, y, w, h; int on; } VidRect;   /* drawable pixels, from
 typedef struct {
     int w, h;                         /* the drawable */
     const uint8_t *top, *bottom;      /* the screens as decoded: 400 x 240 and 320 x 240 RGBA rows */
+    void (*decode_top)(void);         /* makes top: called only when no internal-resolution copy stands in for it (NULL: made) */
+    int bottom_shown;                 /* something shows the bottom screen (0: its pixels are old and not uploaded) */
     VidRect rt, rb;                   /* where they go (rb.on 0: not drawn) */
     int filter;                       /* 0 nearest, 1 linear, 2 sharp bilinear, 3 FSR 1, 4 FXAA */
     float sharpness;                  /* FSR's RCAS, in stops (0 = most) */

@@ -24,6 +24,7 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s);
 
 void pica_run(uint32_t va, uint32_t size);                     /* execute one PICA200 command list */
 void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size);   /* same, from a copy of the list */
+uint32_t pica_list_reach(uint32_t va, uint32_t size, uint32_t enough);   /* the bytes a list runs, its jumps followed */
 void pica_stats(uint32_t *lists, uint32_t *draws);
 
 /* video.c */

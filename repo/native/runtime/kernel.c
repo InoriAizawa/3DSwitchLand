@@ -1106,7 +1106,10 @@ static KThread *new_thread(void) {
     abort();
 }
 
+void nl_thread_note(const char *name, int number);   /* (threads.c) */
+void nl_thread_gone(void);
 static void thread_finish(KThread *t) {
+    nl_thread_gone();
     k_lock(); t->finished = 1; if (step_on) wake_obj(t->obj); give_token(t); wake_obj(t->obj); pthread_mutex_unlock(&K);
 }
 
@@ -1130,6 +1133,7 @@ static void *thread_main(void *p) {
     ThreadStart s = *(ThreadStart *)p; free(p);
     k_game_thread(); guest_begin();
     cur = s.t;
+    nl_thread_note("game", s.t->index);
     k_trace("thread start entry=%08x arg=%08x sp=%08x", s.t->cpu.r[15], s.t->cpu.r[0], s.t->cpu.r[13]);
     if (thread_body(s.t)) { k_trace("thread returned"); thread_finish(s.t); }
     return NULL;
@@ -1362,7 +1366,12 @@ void rt_svc(CPU *c, uint32_t num, uint32_t pc) {
             const struct timespec ts = { (time_t)(hold / 1e3), (long)((uint64_t)(hold * 1e6) % 1000000000ull) }; nanosleep(&ts, NULL);
         }
     }
+    static int tl = -1; if (tl < 0) tl = getenv("PWR_GX_TIMELINE") != NULL;   /* (with the GX commands' lines: each wait over 0.3 ms) */
+    const uint64_t tl0 = tl ? now_ns() : 0; const uint32_t tl_a = c->r[0], tl_lr = c->r[14];
     svc_body(c, num, pc);
+    if (tl && t && now_ns() - tl0 > 300000)
+        fprintf(stderr, "gxt: %.4f k%d back from svc %02x (r0 %08x%s%s, lr %08x) after %.2f ms\n", (double)k_ticks() / 268111856.0, t->index, num, tl_a,
+                num == 0x32 && t->svc_ipc ? " " : "", num == 0x32 && t->svc_ipc ? t->svc_ipc : "", tl_lr, (double)(now_ns() - tl0) / 1e6);
     if (frame && t->index == g_k_frame_thread) frame_svc_note(t, num, now_ns() - s0, i0, k0, x0);
     if (t) t->in_svc = 0;
     k_ev(2, num, 0);
@@ -1735,7 +1744,8 @@ void k_init(void) {
 }
 
 typedef struct { uint32_t entry; volatile int done; int ret; } MainStart;
-static void *main_thread(void *p) { 
+static void *main_thread(void *p) {
+    nl_thread_note("game", 0);
 #ifdef __SWITCH__
     nl_nx_sample_me("game");
 #endif

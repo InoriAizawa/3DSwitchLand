@@ -22,6 +22,7 @@ void pica_sw_write(uint32_t id, uint32_t v);
 void pica_sw_draw(int indexed);
 void pica_sw_imm_flush(void);
 void pica_sw_uniforms(const void *words, uint32_t n);
+int pica_sw_table(uint32_t id, const void *words, uint32_t n);
 static uint32_t n_lists, n_draws;
 static pthread_mutex_t P = PTHREAD_MUTEX_INITIALIZER;
 
@@ -165,6 +166,29 @@ static void write_reg(uint32_t id, uint32_t value, uint32_t mask) {
     if (id == 0x23C || id == 0x23D) jump_req = (int)(id - 0x23C);   /* a jump to command buffer 0 or 1 (pica_run_buf) */
 }
 
+/* The bytes a queued list will run: its own, and those of the command buffers it jumps to (0x23C, 0x23D: a jump to the
+   buffer at 0x23A/0x23B, 0x238/0x239 its size, set in the list just before). Super Mario 3D Land queues its whole 3D
+   scene as a list of 0x30 bytes that only jumps to it. Counting stops above `enough`. */
+uint32_t pica_list_reach(uint32_t va, uint32_t size, uint32_t enough) {
+    uint32_t total = size, at[2] = { 0, 0 }, n[2] = { 0, 0 };
+    for (int jumps = 0; total <= enough && jumps < 64; jumps++) {
+        int to = -1;
+        for (uint32_t p = va, end = va + size; p + 8 <= end && to < 0;) {
+            const uint32_t hdr = rd32(p + 4), id = hdr & 0xffff, extra = (hdr >> 20) & 0xff, consec = hdr >> 31;
+            if (id >= 0x23A - 0xff && id <= 0x23D) for (uint32_t i = 0; i <= extra && to < 0; i++) {
+                const uint32_t r = consec ? id + i : id;
+                if (r < 0x238 || r > 0x23D) continue;
+                const uint32_t v = rd32(i ? p + 4 + 4 * i : p);
+                if (r <= 0x239) n[r & 1] = (v & 0x1fffffu) << 3; else if (r <= 0x23B) at[r & 1] = pa_to_va((v & 0x1fffffffu) << 3); else to = (int)(r & 1);
+            }
+            p += 8 + 4 * extra + ((extra & 1) ? 4 : 0);
+        }
+        if (to < 0) break;
+        if (!at[to] || !n[to]) return enough + 1;   /* (set by another list: taken as a big one) */
+        va = at[to]; size = n[to]; total += size;
+    }
+    return total;
+}
 /* buf holds the list's bytes: guest memory, or the copy gsp.c took when the game queued the list */
 void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     #define LW(a) ({ uint32_t w_; memcpy(&w_, buf + ((a) - va), 4); w_; })
@@ -204,6 +228,15 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
             const uint8_t *more = buf + (p + 8 - va);
             if (rec_on && !overlay_replaying) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
             pica_sw_uniforms(&param, 1); pica_sw_uniforms(more, extra);
+            memcpy(&regs[id], more + 4 * (extra - 1), 4);
+            p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
+            continue;
+        }
+        if (extra > 3 && !consec && mask == 15 && (id - 0x1C8u < 8 || id - 0x2CCu < 8 || id - 0x2D6u < 8) && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
+            /* a run of words for one table's port (lighting, vertex program), the same */
+            const uint8_t *more = buf + (p + 8 - va);
+            if (rec_on && !overlay_replaying) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            pica_sw_table(id, &param, 1); pica_sw_table(id, more, extra);
             memcpy(&regs[id], more + 4 * (extra - 1), 4);
             p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
             continue;

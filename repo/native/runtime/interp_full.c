@@ -12,6 +12,7 @@
  * returns, mode changes, coprocessors other than 10/11/15, SETEND, BKPT.
  *
  * Floating point runs under the guest's MXCSR (dispatch.cpp's GuestMxcsr is in effect), as the recompiled code. */
+#define CPU_CHECKED_MEMORY   /* (the Switch: cpu.h) */
 #include "cpu.h"
 #include <math.h>
 #include <stdint.h>

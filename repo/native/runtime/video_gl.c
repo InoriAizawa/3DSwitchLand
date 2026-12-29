@@ -334,6 +334,24 @@ static GLuint shot_menu_fb(int w, int h, GLuint picture) {
     glBindFramebuffer(GL_FRAMEBUFFER, fb); glViewport(0, 0, w, h);
     return fb;
 }
+/* PWR_GL_SHOT_WIDE=1 (tests of the Switch's build in Ryujinx, which hands back only the left quarter of a picture this
+   driver reads back): the picture read by way of a texture four times as wide, whose left quarter it fills */
+static int shot_wide(int w, int h, uint8_t *px) {   /* (from the framebuffer bound for reading) */
+    if (!getenv("PWR_GL_SHOT_WIDE")) return 0;
+    uint8_t *all = malloc((size_t)w * 4 * (size_t)h * 4);
+    if (!all) return 0;
+    GLuint fb, tex; GLint from; glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &from);
+    glGenFramebuffers(1, &fb); glGenTextures(1, &tex);
+    glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w * 4, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fb); glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+    glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, fb); glReadBuffer(GL_COLOR_ATTACHMENT0);
+    glReadPixels(0, 0, w * 4, h, GL_RGBA, GL_UNSIGNED_BYTE, all);
+    for (int y = 0; y < h; y++) memcpy(px + (size_t)y * (size_t)w * 4, all + (size_t)y * (size_t)w * 16, (size_t)w * 4);
+    glBindFramebuffer(GL_FRAMEBUFFER, (GLuint)from); glDeleteFramebuffers(1, &fb); glDeleteTextures(1, &tex);
+    free(all);
+    return 1;
+}
 void vgl_frame(const VglFrame *f) {
     const float W = (float)f->w, H = (float)f->h;
     if (f->w < 1 || f->h < 1) return;
@@ -343,7 +361,6 @@ void vgl_frame(const VglFrame *f) {
     glActiveTexture(GL_TEXTURE0);
     glDisable(GL_DEPTH_TEST); glDisable(GL_STENCIL_TEST); glDisable(GL_CULL_FACE); glDisable(GL_SCISSOR_TEST);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-    tex_upload(&tex_top, f->top); tex_upload(&tex_bot, f->bottom);
     if (f->toast) { tex_size(&tex_toast, f->toast_w, f->toast_h); tex_upload(&tex_toast, f->toast); }
     const Tex *st = &tex_top, *sb = &tex_bot;
     glDisable(GL_BLEND);
@@ -352,8 +369,11 @@ void vgl_frame(const VglFrame *f) {
         const Tex *ht = hi_screen(0, f->scan_top, TOP_W), *hb = hi_screen(1, f->scan_bottom, BOT_W);
         if (ht || hb) { pica_gl_scan_shown(glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0)); glFlush(); }
         pica_gl_scan_lock(0);
-        if (ht) st = ht;
-        if (hb) sb = hb;
+        /* (the decoded screens only where they are shown: made and uploaded for every frame they were a twentieth of a
+           Switch's third core, with the OpenGL lock held against the GX thread's draws) */
+        if (ht) st = ht; else { if (f->decode_top) f->decode_top(); tex_upload(&tex_top, f->top); }
+        static int bot_once;
+        if (hb) sb = hb; else if (f->bottom_shown || !bot_once) { tex_upload(&tex_bot, f->bottom); bot_once = 1; }
     }
     const Tex *sbeams = f->mf && f->mf->count ? beam_slots(sb) : sb;   /* R held: the beam slots before it */
     const Tex *smenu = f->mf && f->mf->count ? menu_panel(sb) : sb;    /* the menu as last seen */
@@ -414,7 +434,7 @@ void vgl_frame(const VglFrame *f) {
                     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, target.id, 0);
                     glReadBuffer(GL_COLOR_ATTACHMENT0);
                 }
-                glReadPixels(0, 0, f->w, f->h, GL_RGBA, GL_UNSIGNED_BYTE, px);
+                if (!shot_wide(f->w, f->h, px)) glReadPixels(0, 0, f->w, f->h, GL_RGBA, GL_UNSIGNED_BYTE, px);
                 FILE *o = fopen(name, "wb");
                 if (o) {
                     fprintf(o, "P6\n%d %d\n255\n", f->w, f->h);

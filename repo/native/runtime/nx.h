@@ -8,6 +8,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,6 +38,15 @@ void nl_nx_clocks_restore(void);
 uint8_t *nl_nx_guest_memory(size_t *size);
 int nl_nx_guest_commit(uint32_t addr, size_t len);   /* 0 done (or there already), -1 no memory */
 int nl_nx_guest_present(uint32_t addr);               /* 1 when memory is behind that address (reading it is safe) */
+void rt_pages_there(uint32_t addr, uint64_t len);     /* (dispatch.cpp) memory was put behind these addresses: the recompiled
+                                                         code's page table takes them in */
+/* A file read or written in whole pieces of up to 256 KiB, each a single request to the system, through a buffer of its
+   own: newlib's fread asks for 1 KiB at a time, and while the system fills a buffer its pages are gone from the whole
+   program, so another of the game's threads touching the 3DS's memory beside it would crash. For a FILE without a buffer
+   (nl_nx_unbuffered). Bytes done, as fread and fwrite. */
+void nl_nx_unbuffered(FILE *f);
+size_t nl_nx_fread(void *dst, size_t n, FILE *f);
+size_t nl_nx_fwrite(const void *src, size_t n, FILE *f);
 /* The game's end: the clocks put back and the whole program ended at once, its threads with it (back to the HOME
    menu). Does not return. */
 void nl_nx_game_end(void);
@@ -46,7 +56,7 @@ void nl_nx_memory_line(const char *when);
 void nl_nx_memory(uint64_t *total, uint64_t *used);
 /* This thread's processor time in nanoseconds (svcGetInfo's thread ticks), 0 when unknown */
 uint64_t nl_nx_thread_cpu_ns(void);
-/* PWR_NX_SAMPLE=gx|main|game: where that thread's time goes (nx.c), called by each of them */
+/* PWR_NX_SAMPLE=gx|main|game|shaders: where that thread's time goes (nx.c), called by each of them */
 void nl_nx_sample_me(const char *name);
 /* The crash report (the log's last lines: the exception, where, the calls), set up at the start */
 void nl_nx_crash_report(void);

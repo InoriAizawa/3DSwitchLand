@@ -841,7 +841,7 @@ static void load_line(double seconds, unsigned game_frames, double frame_max_ms,
 /* user/env.txt: test switches (PWR_..., one NAME=value a line, # comments), as a PC's environment would give them; a
    phone or a Switch has no other way to set them */
 static void user_env_file(void) {
-    FILE *ef = fopen("user/env.txt", "r"); char line[512];
+    FILE *ef = fopen("user/env.txt", "r"); static char line[16384];   /* (a test pad's script is long) */
     while (ef && fgets(line, sizeof line, ef)) {
         char *e = line + strcspn(line, "\r\n"); *e = 0;
         char *eq = strchr(line, '=');
@@ -1100,6 +1100,7 @@ int main(int argc, char **argv) {
 #ifdef __SWITCH__
     nl_nx_sample_me("main");
 #endif
+    { extern void nl_thread_note(const char *name, int number); nl_thread_note("main", -1); }
     volatile int *done = k_start_main(0x100000);
     g_booted = 1;
 #ifdef __ANDROID__
@@ -1261,6 +1262,10 @@ int main(int argc, char **argv) {
                     frames, lists, draws, g_vid_presented, g_vid_acquire_fail, g_vid_present_fail, g_vid_last_err, (g_gsp_top_swaps - block_swaps) / span,
                     block_max_ms, block_over[0], block_over[1], block_over[2], span, dip ? ", a dip in its last 2 s" : "");
             load_line(span, g_gsp_top_swaps - block_swaps, block_max_ms, fps);
+            {   /* the pictures really made (a swap to another framebuffer: the game swaps twice a picture when it keeps up) */
+                extern unsigned g_gsp_top_frames; extern void nl_threads_line(double seconds, unsigned pictures);
+                static unsigned told; const unsigned pictures = g_gsp_top_frames; nl_threads_line(span, pictures - told); told = pictures;
+            }
             fi_stats(fi_asked, fi_missed, fi_missed_begun, fi_missed_behind); fi_asked = fi_missed = fi_missed_begun = fi_missed_behind = 0;
             missed_line();
             if (!video_gl()) gx_line(g_gsp_top_swaps - block_swaps);

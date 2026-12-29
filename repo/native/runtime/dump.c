@@ -22,6 +22,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #endif
+#ifdef __SWITCH__
+#include "nx.h"
+#endif
 
 DumpFile *g_dump;
 
@@ -54,7 +57,11 @@ static uint32_t le32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | 
 static uint64_t le64(const uint8_t *p) { return le32(p) | (uint64_t)le32(p + 4) << 32; }
 static int raw_read(FILE *f, uint64_t off, void *dst, size_t n) {
     if (fseeko(f, (off_t)off, SEEK_SET)) { failed("it could not go to %llu in the file: %s", (unsigned long long)off, strerror(errno)); clearerr(f); return -1; }
+#ifdef __SWITCH__
+    const size_t got = nl_nx_fread(dst, n, f);
+#else
     const size_t got = fread(dst, 1, n, f);
+#endif
     if (got == n) return 0;
     if (ferror(f)) {
 #ifdef _WIN32
@@ -113,6 +120,9 @@ DumpFile *dump_open(const char *path) {
     DumpFile *d = calloc(1, sizeof *d);
     if (!d || !path || !(d->f = fopen(path, "rb"))) { free(d); return NULL; }
     pthread_mutex_init(&d->lock, NULL);
+#ifdef __SWITCH__
+    nl_nx_unbuffered(d->f);
+#endif
     uint8_t magic[4] = {0};
     fseeko(d->f, 0, SEEK_END);
     const uint64_t file_size = (uint64_t)ftello(d->f);

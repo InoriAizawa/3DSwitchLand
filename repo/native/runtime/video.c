@@ -1364,11 +1364,12 @@ static int gl_open(int win_w, int win_h) {
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
     SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 0);
 #ifdef __SWITCH__
-    {   /* the whole screen, at the display's size (1280x720 in the hand, 1920x1080 docked) */
-        SDL_DisplayMode dm;
-        if (!SDL_GetDesktopDisplayMode(0, &dm) && dm.w > 0 && dm.h > 0) { win_w = dm.w; win_h = dm.h; }
-    }
-    win = SDL_CreateWindow("3DNewLand", 0, 0, win_w, win_h, SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN);
+    /* the whole screen, at the display's size: 1280x720 in the hand, 1920x1080 docked. SDL calls the desktop 1920x1080 in
+       both (each picture was drawn at 2.25 times the console's own pixels, then made smaller by the system: 2026-12-28),
+       and a fullscreen window takes that size. A window of any size fills the screen there; a resizable one SDL resizes
+       when the console goes into its dock or out (SWITCH_PumpEvents) */
+    { extern int nl_nx_docked(void); const int docked = nl_nx_docked(); win_w = docked ? 1920 : 1280; win_h = docked ? 1080 : 720; }
+    win = SDL_CreateWindow("3DNewLand", 0, 0, win_w, win_h, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 #else
     win = SDL_CreateWindow("3DNewLand", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, win_w, win_h,
                            SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | hidden_until_fullscreen());
@@ -2228,6 +2229,9 @@ static void mouse_frame(Rect rt) {
 }
 
 #ifdef NL_OPENGL
+/* the top screen decoded when video_gl.c finds no internal-resolution copy of it (top_later: not decoded yet) */
+static ScreenSource top_later_src; static int top_later;
+static void decode_top_gl(void) { decode_screen(&top_later_src, TOP_W, top_px); }
 /* OpenGL: the frame laid out as the Vulkan path below does it, drawn and presented by video_gl.c */
 static int gl_frame(int dw, int dh, const ScreenSource *top, const ScreenSource *bottom) {
     if (dw < 1 || dh < 1 || (SDL_GetWindowFlags(win) & SDL_WINDOW_MINIMIZED)) return 1;
@@ -2239,7 +2243,7 @@ static int gl_frame(int dw, int dh, const ScreenSource *top, const ScreenSource 
     else mf.count = 0;
     nl_overlay_panel(single ? mf.panel : NULL);   /* the control hints go beside the menus' panel */
     int ks = dh / 480; ks = ks < 1 ? 1 : ks > UI_KMAX ? UI_KMAX : ks;   /* the layout label's scale: by window height */
-    VglFrame f = { dw, dh, top_px, bot_px, { rt.x, rt.y, rt.w, rt.h, rt.on }, { rb.x, rb.y, rb.w, rb.h, rb.on }, opt_filter, opt_sharp, &mf,
+    VglFrame f = { dw, dh, top_px, bot_px, top_later ? decode_top_gl : NULL, video_bottom_shown(), { rt.x, rt.y, rt.w, rt.h, rt.on }, { rb.x, rb.y, rb.w, rb.h, rb.on }, opt_filter, opt_sharp, &mf,
                    NULL, TOAST_W * ks, TOAST_H * ks, 0 };
     static int toast_w;   /* the label's pixels are made again when it changes or the scale does */
     if (toast_text && (toast_dirty || toast_w != f.toast_w)) {
@@ -2736,7 +2740,13 @@ int video_frame(void) {
        (hi_screen; checked again where it uploads it), the bottom screen only when something shows it */
     const int need_bottom = video_bottom_shown();
     const int top_hi = !use_gl && gpu_ok && vk_hw && hi_available(&top, TOP_W);
+#ifdef NL_OPENGL
+    static int top_now = -1; if (top_now < 0) top_now = getenv("PWR_SEQ") || getenv("PWR_TESTPATTERN");
+    top_later = use_gl && !top_now; top_later_src = top;
+    if (!top_hi && !top_later) decode_screen(&top, TOP_W, top_px);
+#else
     if (!top_hi) decode_screen(&top, TOP_W, top_px);
+#endif
     /* the bottom screen: from its scan-out copy's read-back when there is one (pica_vk.c, pica_gl.c: its guest copy is not
        made then) */
     if (need_bottom) {
@@ -2792,6 +2802,10 @@ int video_frame(void) {
        1920x1080 on the AYN Thor, and its old surface is gone: recreate_swapchain makes the new surface first, #99) */
     if (last_dw >= 0 && (dw != last_dw || dh != last_dh)) {
         if (!use_gl && recreate_swapchain()) return frame_failed("a swapchain for the window's new size");
+#ifdef __SWITCH__
+        { extern void nl_nx_clocks(void); nl_nx_clocks(); }   /* (docked or taken out: the system set its own again) */
+        display_line();
+#endif
         if (opt_res_match) match_resolution(dw, dh);
     }
     last_dw = dw; last_dh = dh;

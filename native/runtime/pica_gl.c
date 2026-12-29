@@ -2093,6 +2093,8 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
             }
         }
     }
+    { extern int pica_overlay_skip(const Vtx *shaded, const uint32_t *slots, uint32_t count);
+      if (pica_overlay_skip(vcache, vlist_slot, nvlist)) return; }   /* the touch screen's backdrop (pica.c), as pica_vk.c */
     for (int attempt = 0; attempt < 2; attempt++) {
         if (ensure_pass()) return;
         GLuint tex[3]; int flush = 0;

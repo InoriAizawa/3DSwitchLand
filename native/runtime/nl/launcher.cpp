@@ -81,6 +81,7 @@
 #include "mods.h"
 #include "nl.h"
 #include "world_files.h"
+#include "world_hud.h"
 #include "nl/overlay.h"
 #include "nl/presentation.h"
 #include "recomp_saves/recomp_saves_c.h"
@@ -871,6 +872,7 @@ void LookForWorlds() {
     int have = 0;
     for (int v : {NlWorld::Switch, NlWorld::WiiU}) if (NlWorld::Have(S.user / "nl", v)) have |= 1 << v;
     if (NL::Presentation::hud_worlds.exchange(have) == have) return;
+    NlHud::LoadMenuLetters(S.user / "nl");   // (the menu's words too)
     std::scoped_lock lock{S.lock};
     S.dirty = true;
 }
@@ -1767,7 +1769,7 @@ void AddWorld(bool folder) {
         }
         LookForWorlds();
         std::fprintf(stderr, "launcher: 3D World: %s\n", r.source ? "added" : r.error.empty() ? "canceled" : r.error.c_str());
-        WorldStatus(r.source ? "Done: the HUD has them from the game's next start. Settings, HUD chooses for each part." : r.error, false, r.source == NlWorld::Land);
+        WorldStatus(r.source ? "Done: the HUD has them from the game's next start. Settings, HUD chooses for each part." + std::string(r.source == NlWorld::Switch ? " The settings are in its lettering now." : "") : r.error, false, r.source == NlWorld::Land);
     });
 }
 
@@ -4151,6 +4153,19 @@ int Launcher() {
         S.update_checker = std::thread([] { CleanUpdate(); CheckForUpdate(); });
 #else
     auto code_checked = std::chrono::steady_clock::now();   // (the native code's last look, below)
+#endif
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
+    {   // after an update whose native code differs: built again from the game file that is there, without being asked
+        bool outdated;
+        {
+            std::scoped_lock lock{S.lock};
+            outdated = S.code == Code::Outdated;
+        }
+        if (outdated) {
+            std::fprintf(stderr, "launcher: the native code is another version's: building it again\n");
+            StartBuild(false);
+        }
+    }
 #endif
     for (;;) {
         bool playing;

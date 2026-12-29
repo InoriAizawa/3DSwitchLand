@@ -29,3 +29,11 @@ dist*/
 /.deps/
 
 __pycache__/
+
+# The first upstream's build output, kept only on this computer
+/old-okxmir/
+
+# 3DNewLand: the player's folder (game file, native code, saves, logs)
+user/
+*.so
+*.zcci

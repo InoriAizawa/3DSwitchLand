@@ -32,8 +32,8 @@ Taiwanese releases** still run recompiled code: all of it is translated from you
 - **Two players, here or online**: Mario and Luigi play the courses together, as in *Super Mario 3D World*, on two
   controllers or over the internet, with a friend by a room code or with anyone from the list of public rooms, through a
   private relay. See [Playing together](#playing-together).
-- **30 FPS as the game runs it, and 60, 90, 120 or 144 FPS** by frame interpolation (pictures
-  between the game's frames, one frame behind). Or the game itself draws 60 frames a second
+- **30 FPS as the game runs it, and 60, 90, 120, 144, 165, 240 or your display's own rate** by frame
+  interpolation (pictures between the game's frames, one frame behind). Or the game itself draws 60 frames a second
   with AlonBorodAHub's 60 FPS patch (a preview; the Mods tab installs it), its play still at 30.
 - **Up to 4K internal resolution** (9x, 2160 lines) and beyond, FSR 1 upscaling, FXAA,
   anisotropic filtering, video presets, a camera zoom (out to 0.70 to see more around Mario,
@@ -154,8 +154,11 @@ and the Switch, add them on a PC, then copy its `user/nl/3d-world` folder into `
 
 The menu's **Co-op** tab (F1, or Back + Start). Mario and Luigi play every course together; each has his own power-ups.
 Who falls loses a life and floats in a bubble beside the other; who is left far behind, or stays behind when the other
-goes down a pipe or through a warp, floats along in one too. The top of the screen says when jumping brings him back.
-The course starts again only when both are out, and either one ends it at its goal pole. The camera follows both and
+goes down a pipe or through a warp, floats along in one too (out of the pipe, he leaves it by himself). The top of the
+screen says when jumping brings him back. Hold L and R together to go into a bubble yourself, for a hard jump or to catch
+up; that costs no life. The course starts again only when both are out, and the goal pole that one reaches takes both.
+Mario and Luigi each have their own voice. Landing on the other's head bounces you off it, and a power-up one takes is the
+other's too unless he already has one; **Bounce off each other** and **Power-ups for both** turn these off. The camera follows both and
 widens as they part. With two players the picture is 16:9. In Toad Houses and on the maps, player 1 is alone.
 
 - **On one computer:** turn on **Two players here**. The second player has the second controller. With a single
@@ -172,7 +175,7 @@ widens as they part. With two players the picture is 16:9. In Toad Houses and on
 Both players need the same version of 3DNewLand, the same release of the game (both USA, or both Europe...) and the same
 game mods (texture packs don't matter).
 The host's computer and the guest's play at the speed of the slower one. Save states wait until the session ends. The
-host's cheats count for both, and the camera zoom is 1.00 while you play online. Windows, Linux and macOS play online
+host's cheats and co-op switches count for both, and the camera zoom is 1.00 while you play online. Windows, Linux and macOS play online
 with each other; the Android app has no online play yet.
 
 **Private relay only** (on by default) sends everything through Cloudflare's relay, encrypted from one computer to the
@@ -233,14 +236,16 @@ value in yellow isn't the default. The mouse and touch work everywhere. The tabs
 - **Co-op**: two players here or online ([Playing together](#playing-together)).
 - **Display**: video presets, fullscreen, widescreen, ultrawide, fill 16:10, 4:3 mode (a quarter
   more of the level above and below), HDR, stereoscopic 3D, FXAA, smooth texture packs,
-  brightness, contrast and saturation, internal resolution, anisotropic filtering, upscaling,
-  frame rate (30, 60, 90, 120, 144), V-Sync, the FPS counter, the menu's size; for slower
+  brightness, contrast and saturation, the camera's zoom and **Camera keeps to Mario** (the game moves its camera a step
+  before him; on, it stays right with him), internal resolution, anisotropic filtering, upscaling,
+  frame rate (30, 60, 90, 120, 144, 165, 240 or your display's), V-Sync, the FPS counter, the menu's size; for slower
   computers, power-saving waits, drawing only the 3DS's view, the texture packs' size and the
   graphics API (Vulkan or OpenGL).
 - **HUD**: the HUD in courses shown or hidden; where its pieces go, on a small picture of the
   view: the coins, the stored item, the time, the course's number, the Star Medals and the lives,
   each in a corner, in the middle of the top or bottom edge, or hidden (pieces in one place stack
-  from the edge); the HUD within the middle 16:9 on ultrawide screens; the size of the
+  from the edge); how large they are, from half to one and a half times the game's (**HUD size**); the HUD within the
+  middle 16:9 on ultrawide screens; the size of the
   touch-screen menus drawn over the game and how much the game behind them is darkened; and what comes
   [from Super Mario 3D World](#the-hud-from-super-mario-3d-world). The
   item, the course, the medals and the lives are the touch screen's, drawn on the one screen by
@@ -282,8 +287,6 @@ with it on).
   around it. Something that still appears late at the far left or right is worth a report.
 - Two players is new: not every course, boss and cannon has been played through with it. If something goes wrong, a
   report with the log of the session helps (online, both players' logs).
-- The title screen's "Press A to Start!" and the HOME Menu line are on the touch screen and
-  are not shown: press A or Start on the title.
 - The save import is built in (from msr2ds) but has not been tried with this game yet. Game
   mods (files in place of the game's, in `user/mods/game/<mod>/romfs/`) and texture packs (the
   Textures tab dumps the game's textures with Azahar's names, and loads packs made from them)
@@ -379,6 +382,10 @@ python tools/package/windows.py build    # -> dist/3dnewland-<version>-windows-x
 ```
 
 ### Linux and the Steam Deck AppImage
+
+The AppImage needs glibc 2.35 or newer (Ubuntu 22.04, Linux Mint 21, Debian 12, SteamOS 3...) when it is built on a system
+that old: `tools/package/linux/Containerfile` is one (Ubuntu 22.04, for podman or Docker), with everything the build needs.
+Set `LDFLAGS="-static-libstdc++ -static-libgcc"` there, so that the program brings its own C++ library.
 
 ```sh
 sudo apt install cmake ninja-build g++ libsdl2-dev libvulkan-dev glslc libzstd-dev libpng-dev

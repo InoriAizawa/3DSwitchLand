@@ -868,6 +868,10 @@ extern "C" void nl_overlay_frame(void) {
         case Kind::LauncherImportConfirm:
         case Kind::LauncherImportCancel:
         case Kind::LauncherSavesFolder:
+        case Kind::LauncherWorldFile:
+        case Kind::LauncherWorldFolder:
+        case Kind::LauncherWorldCancel:
+        case Kind::LauncherWorldRemove:
         case Kind::LauncherKeepSaves:
         case Kind::LauncherKeepConfirm:
         case Kind::LauncherKeepCancel:

@@ -29,6 +29,8 @@ struct ImGuiContext;
 
 namespace NL {
 
+/// settings.ini's names for whose pictures the HUD has (PlayerSettings::hud_from)
+inline constexpr std::array<const char*, 4> HudFromKeys{"hud_text_from", "hud_numbers_from", "hud_stars_from", "hud_faces_from"};
 /// settings.ini's names for the HUD's pieces (PlayerSettings::hud_place)
 inline constexpr std::array<const char*, 6> HudKeys{"hud_coins", "hud_item", "hud_time", "hud_course", "hud_medals", "hud_lives"};
 
@@ -53,6 +55,9 @@ struct PlayerSettings {
     /// 3DNewLand: where a course's HUD pieces go (the HUD tab's grid): HudPiece order (the coins, the stored item, the time,
     /// the course, the Star Medals, the lives), a HudPlace each (-1 hidden); the game's own places by default
     std::array<int, 6> hud_place{0, 1, 2, 3, 4, 5};
+    /// 3DNewLand: whose picture the HUD's parts have (Presentation::hud_from), HudFromKeys order: 0 the game's own, 1 Super
+    /// Mario 3D World's (Switch), 2 (Wii U); the game's own while none was added
+    std::array<int, 4> hud_from{1, 1, 1, 1};
     float panel_scale = 1.f;
     bool fit_pause = true;  ///< The pause screen laid out over the whole window, its pieces keeping their shape
     float menu_backdrop = .5f; ///< How dark the game behind the touch-screen menus is (nl_overlay_place)
@@ -359,6 +364,11 @@ struct LauncherSnapshot {
     std::string saves_detail; ///< Confirm: how many files, when last saved, other save folders there
     std::string saves_note;   ///< Searching: where; Done: where the previous saves went; Failed: why
     std::string saves_folder; ///< Where the game keeps its saves
+    /// The HUD's pictures from the player's Super Mario 3D World (native/runtime/nl/world_files.h; launcher.cpp, its section)
+    int worlds = 0;              ///< The versions added: 1 << 1 the Switch's, 1 << 2 the Wii U's
+    bool world_working = false;  ///< One is being added
+    std::string world_note;      ///< Its step, or what came of the last one
+    bool world_bad = false;      ///< It failed
     /// (#38) The saves kept in a folder the player chose, one a cloud service or Syncthing keeps the same on their
     /// computers (launcher.cpp, the saves folder section)
     std::string keep_folder;   ///< That folder; empty: the user folder
@@ -458,6 +468,10 @@ struct OverlayAction {
         LauncherImportConfirm, ///< Import the saves found
         LauncherImportCancel,  ///< Leave the saves found
         LauncherSavesFolder,   ///< Open the saves folder
+        LauncherWorldFile,     ///< Super Mario 3D World's HUD: choose the game as a file (.wua, or a .7z or .zip with it)
+        LauncherWorldFolder,   ///< ... as a folder with its extracted files
+        LauncherWorldCancel,   ///< Stop adding it
+        LauncherWorldRemove,   ///< Take a version's files away (`text`: "switch" or "wiiu")
         LauncherKeepSaves,     ///< (#38) Choose the folder the saves are kept in (a folder dialog)
         LauncherKeepConfirm,   ///< Use the saves already in the folder chosen
         LauncherKeepCancel,    ///< Leave them

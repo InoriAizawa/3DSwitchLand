@@ -109,6 +109,33 @@ int ComboSeconds(double until) {
     return std::max(0, static_cast<int>(std::ceil(until - Now())));
 }
 
+/// Whose pictures the HUD has: the game's own, or Super Mario 3D World's from the player's copy (nl/world_hud.h)
+void HudPictures(std::array<int, 4>& from, bool& changed) {
+    Rows::Section("From Super Mario 3D World");
+    const int have = Presentation::hud_worlds.load(std::memory_order_relaxed);
+    if (!have) {
+        Rows::Words("The letters, the numbers, the stars and Mario's and Luigi's faces can be Super Mario 3D World's, from your own copy of it (Switch or "
+                    "Wii U). Add it on the start screen: Game files.");
+        return;
+    }
+    static constexpr const char* one[] = {"3D Land", "3D World"};
+    static constexpr const char* both[] = {"3D Land", "3D World (Switch)", "3D World (Wii U)"};
+    static constexpr struct { const char *name, *explained; } parts[] = {
+        {"Text", "The letters of the game's titles, menus and messages. Those 3D World doesn't have stay 3D Land's, and so do the buttons."},
+        {"Numbers, coin and clock", "The coins, the time and the lives in a course, with 3D World's coin, clock and crown."},
+        {"Star Medals", "3D World has no Star Medals: its Green Stars take their place, dotted while not found yet."},
+        {"Mario's and Luigi's faces", "The faces beside the lives and in the menus."},
+    };
+    for (std::size_t i = 0; i < from.size(); ++i) {
+        const bool two = have == (1 << 1 | 1 << 2);
+        int now = two ? from[i] : from[i] != 0;
+        if (Rows::Choice(parts[i].name, &now, two ? both : one, two ? 3 : 2, 1, parts[i].explained)) {
+            from[i] = two || !now ? now : have == 1 << 2 ? 2 : 1;
+            changed = true;
+        }
+    }
+}
+
 /// The HUD tab's grid (#19; from A Link Between Screens, where the user had it made): the view in small, with its corners
 /// and the middles of its top and bottom edges, each holding the HUD's pieces placed there, a button each, and a Hidden
 /// tray under it. A piece is picked up (its button), then put down where it goes (any place; the tray leaves it out);
@@ -684,8 +711,8 @@ void Overlay::PageHud(Edit& m) {
     PlayerSettings& p = m.player;
     const bool original = m.launcher.active ? p.original_3ds : Presentation::original.load(std::memory_order_relaxed);
     if (original) {
-        Rows::Words("In 3DS mode (Game page) the HUD and the menus are the game's own, on the touch screen: this page is for the single screen, and "
-                    "waits until it's off.", Tone::Warn);
+        Rows::Words("In 3DS mode (Game page) the HUD and the menus are where the 3DS has them, on the touch screen: the places and sizes here are for the "
+                    "single screen, and wait until it's off.", Tone::Warn);
     }
     Rows::BeginDisabled(original);
     Rows::Section("In a course");
@@ -705,6 +732,9 @@ void Overlay::PageHud(Edit& m) {
                                          "In a view wider than 16:9 (21:9, 32:9), the coins, the time and the rest of the game's HUD keep to the edges of "
                                          "its middle 16:9 instead of the window's.");
     }
+    Rows::EndDisabled();
+    HudPictures(m.player.hud_from, m.player_changed);
+    Rows::BeginDisabled(original);
     Rows::Section("The game's menus");
     m.player_changed |= Rows::Number("Size", &p.panel_scale, .5f, 1.f, .05f, 1.f, "%.2f",
                                      "The file select, the pause menu and the game's other menus and notices, which the 3DS shows on its touch screen, are "

@@ -727,7 +727,7 @@ static void set_next(void) {
 /* ---------------- textures ---------------- */
 typedef struct { uint32_t addr, w, h; int fmt, levels; Img im; uint64_t hash; uint32_t hgen, checked_list, used_batch, last_batch;
                  uint64_t rep_key; Img rep; int rep_extra; int find_pending; unsigned dump_gen;
-                 int glyph_sheet; unsigned glyph_ver; } Tex;   /* glyph_sheet: one of the game's face-button icon sheets (nl/glyphs.cpp) */   /* rep: a texture pack's replacement (nl/textures.cpp), rep_extra
+                 int glyph_sheet; unsigned glyph_ver, rep_ver; } Tex;   /* glyph_sheet: one of the game's face-button icon sheets (nl/glyphs.cpp) */   /* rep: a texture pack's replacement (nl/textures.cpp), rep_extra
                                                                           more mip levels than the game's (its scale, as a power of two) */
 static int tex_lod_extra[3];   /* per unit, for sampler_for: the replacement's extra levels */
 static int tex_packed[3];      /* per unit, for sampler_for: a texture pack's replacement is bound (smooth_packs) */
@@ -1144,10 +1144,15 @@ static VkImageView tex_get_(int unit, int *full) {
         if (ptrace && t->rep.img) fprintf(stderr, "texpack: %08x %ux%u fmt %d changed: its replacement dropped\n", addr, w, h, fmt);
         if (t->rep.img) img_retire(&t->rep);
         t->rep_extra = 0;
-        t->find_pending = 0;
+        t->find_pending = 0; t->rep_ver = nl_textures_version();
         t->rep_key = nl_textures_active() ? nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending) : 0;
     } else if (t->find_pending)   /* a pack worker works out its hash: asked again (the game's texture shows meanwhile) */
         t->rep_key = nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending);
+    else if (t->rep_ver != nl_textures_version()) {   /* the HUD's pictures chosen anew: this one may have another replacement */
+        t->rep_ver = nl_textures_version();
+        const uint64_t key = nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending);
+        if (key != t->rep_key || t->find_pending) { if (t->rep.img) img_retire(&t->rep); t->rep_extra = 0; t->rep_key = key; }
+    }
     if (g_nl_dump_gen && (need || t->dump_gen != g_nl_dump_gen)) {   /* "Dump game textures": offered once (nl/textures.cpp) */
         t->dump_gen = g_nl_dump_gen; nl_texture_dump(g_mem + addr, w, h, fmt, t->hash);
     }

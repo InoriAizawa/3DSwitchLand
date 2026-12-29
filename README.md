@@ -42,6 +42,8 @@ Taiwanese releases** still run recompiled code: all of it is translated from you
 - **Texture packs** in Azahar's format. Back and the left stick's click (or T) turn them off and
   on in play, to compare with the game's own; the Controls tab changes the buttons or turns the
   shortcut off.
+- **The HUD of *Super Mario 3D World***, if you have that game: its letters, numbers, stars and Mario's and Luigi's faces in
+  place of the 3DS's small ones, each part as you like. See [The HUD from Super Mario 3D World](#the-hud-from-super-mario-3d-world).
 - Stereoscopic 3D (side by side), V-Sync, an FPS counter.
 - **Controller vibration** (the 3DS has none): the controller shakes when the game's camera does
   (a ground pound's landing, Mario hurt, Thwomps, Bowser, explosions), as strongly as it does,
@@ -125,6 +127,29 @@ The app has no in-app update: install a newer APK over it, and your saves and se
 If its launcher then says the native code was built for another version, build it again on
 the PC.
 
+## The HUD from Super Mario 3D World
+
+The HUD and the menus can have the pictures of *Super Mario 3D World*, which are made for a TV and stay sharp at 4K, from your
+own copy of that game, decrypted. On the start screen, **Game files**, **HUD from Super Mario 3D World** takes:
+
+- **Wii U**: a `.wua` file, a `.7z` or `.zip` with one in it, just as it is, or the extracted folder with `content` in it.
+- **Switch** (*Super Mario 3D World + Bowser's Fury*): the folder with its extracted files (with `romfs` in it), or a port's that
+  has them.
+
+3DNewLand copies the few files that it needs from there (6 to 9 MB) into `user/nl/3d-world` and never changes your copy. **None of these
+pictures are in this repository or in a download.** An archive takes up to a minute, and about 2 GB of the disk meanwhile.
+
+The settings' **HUD** tab then chooses for each part whose it is, at once, 3D Land's or 3D World's (with both versions
+added, the Switch's or the Wii U's):
+
+- **Text**: the letters of titles, menus and messages. What 3D World doesn't have, and the buttons, stay the game's own.
+- **Numbers, coin and clock**.
+- **Star Medals**: 3D World has none, so its Green Stars take their place, dotted while not found yet.
+- **Mario's and Luigi's faces**.
+
+They go before a texture pack's, which still has everything else. T (or Back and the left stick's click) shows the game's own to compare. On Android
+and the Switch, add them on a PC, then copy its `user/nl/3d-world` folder into `user/nl` there.
+
 ## Playing together
 
 The menu's **Co-op** tab (F1, or Back + Start). Mario and Luigi play every course together; each has his own power-ups.
@@ -192,7 +217,7 @@ picks.
 
 ## Settings
 
-The start screen has the game itself: **Play**, **Game files** (the game file, the native code, the build for Android, saves
+The start screen has the game itself: **Play**, **Game files** (the game file, the native code, the build for Android, the HUD from Super Mario 3D World, saves
 import, where the saves are kept, the user folder) and **Mods**, and at its top the update when there is one, the project's
 Discord (chat and news; bugs still go to GitHub Issues), **Buy Me a Coffee** (support the project), the settings (the gear)
 and quit.
@@ -216,7 +241,8 @@ value in yellow isn't the default. The mouse and touch work everywhere. The tabs
   view: the coins, the stored item, the time, the course's number, the Star Medals and the lives,
   each in a corner, in the middle of the top or bottom edge, or hidden (pieces in one place stack
   from the edge); the HUD within the middle 16:9 on ultrawide screens; the size of the
-  touch-screen menus drawn over the game and how much the game behind them is darkened. The
+  touch-screen menus drawn over the game and how much the game behind them is darkened; and what comes
+  [from Super Mario 3D World](#the-hud-from-super-mario-3d-world). The
   item, the course, the medals and the lives are the touch screen's, drawn on the one screen by
   the game itself.
 - **Cheats**: Invincible (enemies and spikes don't hurt Mario; a pit, lava or poison still costs

@@ -438,5 +438,6 @@ and Mbed TLS (Apache 2.0): the `LICENSE-online-*` files in the packages.
 
 `native/` is GPL-3.0-or-later (`native/LICENSE`); `src/` and `tools/` are GPL-2.0-or-later
 (`license.txt`). Dear ImGui and AMD FidelityFX FSR 1 are MIT. RedPepper's names in `decomp/config/` are GPL-3.0. These
-licenses cover the port, not the game code in `decomp/`: *Super Mario 3D Land* belongs to Nintendo. This project includes no
+licenses cover the port, not the game's code: neither the decompiled source in `decomp/` nor what is compiled from it, which a
+build and the downloads contain (`decomp.bin`). *Super Mario 3D Land* belongs to Nintendo. This project includes no
 assets of the game and is not affiliated with Nintendo.

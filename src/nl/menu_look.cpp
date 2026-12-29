@@ -379,6 +379,15 @@ void DrawIcon(ImDrawList* draw, Icon icon, ImVec2 c, float z, ImU32 col) {
         line(-.32f, 0.f, -.06f, -.26f);
         line(-.32f, 0.f, -.06f, .26f);
         break;
+    case Icon::Star: {
+        draw->PathClear();
+        for (int i = 0; i < 10; ++i) {
+            const float turn = -1.5707963f + static_cast<float>(i) * .6283185f, r = z * (i % 2 ? .24f : .45f);
+            draw->PathLineTo({c.x + std::cos(turn) * r, c.y + z * .03f + std::sin(turn) * r});
+        }
+        draw->PathStroke(col, ImDrawFlags_Closed, t);
+        break;
+    }
     case Icon::Leaf: {   // a Super Leaf: the mods
         const auto at = [&](float x, float y) { return ImVec2{c.x + x * z, c.y + y * z}; };
         draw->PathClear();

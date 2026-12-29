@@ -1,0 +1,8 @@
+#pragma once
+
+
+class KoopaStateFireLongNrvFire;
+class KoopaStateFireLongNrvStart;
+
+extern KoopaStateFireLongNrvStart sKoopaStateFireLongNrvStart;
+extern KoopaStateFireLongNrvFire sKoopaStateFireLongNrvFire;

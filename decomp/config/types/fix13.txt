@@ -1,0 +1,6 @@
+template 0028E348 sead::FormatFixedSafeString<256>::FormatFixedSafeString(const char* format, ...)
+template 00225B60 sead::WFormatFixedSafeString<2>::WFormatFixedSafeString(const char16* format, ...)
+template 00225C60 sead::WFormatFixedSafeString<6>::WFormatFixedSafeString(const char16* format, ...)
+template 002277C8 sead::WFormatFixedSafeString<5>::WFormatFixedSafeString(const char16* format, ...)
+template 00242F64 sead::WFormatFixedSafeString<4>::WFormatFixedSafeString(const char16* format, ...)
+template 0039A9D0 sead::WFormatFixedSafeString<8>::WFormatFixedSafeString(const char16* format, ...)

@@ -1,0 +1,713 @@
+class 003BB100 GororiNrvHold
+class 003BB110 GororiNrvPrepare
+class 003BB120 GororiNrvMove
+class 003BB130 GororiNrvDisappear
+class 003BB140 GororiNrvBreak
+class C_003C1654 GuideMiiPresentNrvWait
+class C_003CA638 GuideMiiPresent
+class S_001F4538 nn::hid::GyroscopeReader
+class S_001F4538_ nn::hid::AccelerometerReader
+class S_0023B8D0 nn::hid::GyroscopeStatus
+class S_001F3C0C_ nn::hid::Direction
+class S_001F3890 nn::hid::HidDevices
+class 003B9274 ItemStateAppearOnSpotNrvAppear
+class C_003CA6CC KeyMoveMapParts
+class 003BE2B0 KeyMoveMapPartsNrvDisappear
+class 003BE330 KeyMoveMapPartsNrvStandBy
+class 003BE380 KeyMoveMapPartsNrvMove
+class C_003CA764 KickStoneStrong
+class C_003CA8A0 KinokoOneUpFast
+class C_003CA988 KinokoSuperFast
+class C_003CAA50 KoopaStatePunch
+class 003C2840 KoopaStatePunchNrvPunchStart
+class 003C2850 KoopaStatePunchNrvPunch
+class C_003CAA78 KoopaStateThrowGorori
+class 003C28B4 KoopaStateThrowGororiNrvWait
+class 003C28C4 KoopaStateThrowGororiNrvThrowStart
+class 003C28D4 KoopaStateThrowGororiNrvThrow
+class 003C28E4 KoopaStateThrowGororiNrvThrowStartBig
+class 003C28F4 KoopaStateThrowGororiNrvThrowBig
+class 003BC0B8 PackunInkNrvStandBy
+class 003BC0C8 PackunInkNrvWait
+class 003BC0D8 PackunInkNrvAttackSign
+class 003BC0E8 PackunInkNrvAttack
+class 003BC0F8 PackunInkNrvPressDown
+class 003BC108 PackunInkNrvBlowDown
+class C_003CAF00 PackunInkBullet
+class 003C0C5C PackunInkBulletNrvDisappear
+class 003C0C6C PackunInkBulletNrvFly
+class 003C0C7C PackunInkBulletNrvFlyToTarget
+class 003C0C8C PackunInkBulletNrvHitScreen
+class C_003CB000 PlayerBoomerang
+class S_C_003CB000_68 PlayerBoomerangParam
+class 003A8B18 PlayerBoomerangNrvWait
+class 003A8B28 PlayerBoomerangNrvSpin
+class 003A8B38 PlayerBoomerangNrvBrake
+class 003A8B48 PlayerBoomerangNrvStop
+class 003A8B58 PlayerBoomerangNrvReturn
+class 003A8B68 PlayerBoomerangNrvLoseSight
+class 003A8B78 PlayerBoomerangNrvBrakeAbovePlayer
+class 003A8B88 PlayerBoomerangNrvStopAbovePlayer
+class 003A8B98 PlayerBoomerangNrvReturnAbovePlayer
+class 003A8BA8 PlayerBoomerangNrvLoseSightAbovePlayer
+class 003A8BB8 PlayerBoomerangNrvBurn
+class 003A8BC8 PlayerBoomerangNrvBreak
+class C_003D0910 PlayerBoomerangThrower
+class S_001DC9A0 al::JointScaler
+class C_003CB0CC PlayerAttack
+class C_003CB0F0 PlayerThrowAttack
+class C_003CB0FC PlayerFireBallAttack
+class C_003CF340 PlayerBoomerangAttack
+class S_00175BCC PlayerTailAttack
+class S_00162D8C__ PlayerThrowAttackInfo
+class 003C1E20 PunpunStateBattleVs1NrvPressDown
+class 003C1E30 PunpunStateBattleVs1NrvHipDropDown
+class 003C1E40 PunpunStateBattleVs1NrvFireBallDown
+class 003C1E50 PunpunStateBattleVs1NrvTailDown
+class 003C1E60 PunpunStateBattleVs1NrvAirDown
+class 003C1E70 PunpunStateBattleVs1NrvAirPressDown
+class 003C1E80 PunpunStateBattleVs1NrvAirDie
+class 003C1E90 PunpunStateBattleVs1NrvAirDiePressDown
+class 003C1EA0 PunpunStateBattleVs1NrvDiePressDown
+class 003C1EB0 PunpunStateBattleVs1NrvDieHipDrop
+class 003C1EC0 PunpunStateBattleVs1NrvDie
+class 003C1EE0 PunpunStateBattleVs1NrvAttack
+class 003C1EF0 PunpunStateBattleVs1NrvMove
+class 003C1F10 PunpunStateBattleVs2NrvPressDown
+class 003C1F20 PunpunStateBattleVs2NrvHipDropDown
+class 003C1F30 PunpunStateBattleVs2NrvFireBallDown
+class 003C1F40 PunpunStateBattleVs2NrvTailDown
+class 003C1F50 PunpunStateBattleVs2NrvAirDown
+class 003C1F60 PunpunStateBattleVs2NrvAirPressDown
+class 003C1F70 PunpunStateBattleVs2NrvAirDie
+class 003C1F80 PunpunStateBattleVs2NrvAirDiePressDown
+class 003C1F90 PunpunStateBattleVs2NrvDiePressDown
+class 003C1FA0 PunpunStateBattleVs2NrvDieHipDrop
+class 003C1FB0 PunpunStateBattleVs2NrvDie
+class 003C1FC0 PunpunStateBattleVs2NrvDieDeathArea
+class 003C1FE0 PunpunStateBattleVs2NrvAttack
+class 003C1FF0 PunpunStateBattleVs2NrvMove
+class 003C2000 PunpunStateBattleVs4NrvPressDown
+class 003C2010 PunpunStateBattleVs4NrvHipDropDown
+class 003C2020 PunpunStateBattleVs4NrvFireBallDown
+class 003C2030 PunpunStateBattleVs4NrvTailDown
+class 003C2040 PunpunStateBattleVs4NrvAirDown
+class 003C2050 PunpunStateBattleVs4NrvAirPressDown
+class 003C2060 PunpunStateBattleVs4NrvAirDie
+class 003C2070 PunpunStateBattleVs4NrvAirDiePressDown
+class 003C2080 PunpunStateBattleVs4NrvDiePressDown
+class 003C2090 PunpunStateBattleVs4NrvDieHipDrop
+class 003C20A0 PunpunStateBattleVs4NrvDie
+class 003C20C0 PunpunStateBattleVs4NrvAttack
+class 003C20D0 PunpunStateBattleVs4NrvMove
+class S_C_003CB140_40 PunpunStateBattleVs1Param
+class S_C_003CB188_40 PunpunStateBattleVs2Param
+class S_C_003CB1D0_40 PunpunStateBattleVs4Param
+class S_C_003CB218_68 PunpunBoomerangParam
+class 003C2100 PunpunBoomerangNrvHold
+class 003C2110 PunpunBoomerangNrvSpin
+class 003C2120 PunpunBoomerangNrvBrake
+class 003C2130 PunpunBoomerangNrvStop
+class 003C2140 PunpunBoomerangNrvReturn
+class 003C2150 PunpunBoomerangNrvCatch
+class C_003D586C PunpunStateMoveNrvJumpStart
+class C_003D587C PunpunStateMoveNrvJumpStartRecoverShell
+class 003C2234 PunpunStateShellAttackNrvChangeShell
+class C_003CE29C PlayerStandUpChecker
+parent PunpunStateMoveNrvJumpStart al::Nerve
+parent PunpunStateMoveNrvJumpStartRecoverShell al::Nerve
+same S_0015D300 C_003CA5A0
+same S_C_003D2A44_70 C_003CA5A0
+same S_00305EB8 Gorori
+same S_00305EC4 Gorori
+same S_0015D914 GuideMiiPresent
+same S_003058A4 Gorori
+same S_001F3C34 nn::hid::GyroscopeReader
+same S_001F3C0C nn::hid::GyroscopeReader
+same S_001F3AF4_ nn::hid::GyroscopeReader
+same S_001F3C58 nn::hid::GyroscopeReader
+same S_001F3AF4 nn::hid::GyroscopeStatus
+same S_001F3A24 nn::hid::HidDevices
+same S_0015E5AC KeyMoveMapParts
+same S_0025F250 ItemMoveParam
+same S_00328A24 Koopa
+same S_0015F898 PackunInkBullet
+same S_0015F98C PackunInkBullet
+same S_0016145C PlayerBoomerang
+same S_0025E694 al::HitSensor
+same S_00160E6C al::HitSensor
+same S_001BFA84 al::IUseEffectKeeper
+same S_0024ADAC al::IUseEffectKeeper
+same S_001757D4 PlayerModel
+same S_0025777C PlayerModel
+same S_001757C0 C_003CC900
+same S_0025E01C C_003CC900
+same S_00182638 PlayerModelHolder
+same S_001DC940_ al::JointScaler
+same S_001DC8A8 al::JointScaler
+same S_001DC940 sead::Vector3f
+same S_001DE728 al::LiveActor
+same S_001DE728_ al::LiveActor
+same S_001D2548 al::LiveActor
+same S_001D2548_ al::LiveActor
+same S_001E2604 al::LiveActor
+same S_001E2604_ al::LiveActor
+same S_001DD0A8 al::LiveActor
+same S_002439E8 al::LiveActor
+same S_00262514 al::LiveActor
+same S_0024AD24 al::LiveActor
+same S_0026A9F4 al::LiveActor
+same S_001BF6C4 al::LiveActor
+same S_0033083C al::LiveActor
+same S_0033084C C_003D62A0
+same S_001758F4 PlayerTailAttack
+same S_00162CF8 PlayerThrowAttack
+same S_0025CC48 Punpun
+struct IPlayerThrower 4
+size nn::hid::Direction 24
+size nn::hid::AccelerometerReader 58
+file Gorori Enemy/Gorori
+file GuideMiiPresent Layout/GuideMiiPresent
+file F_0015D914 Layout/GuideMiiPresentWait
+file C_003CA688 Input/GyroInput
+file F_0015DC50 Input/GyroInputReset
+file C_003CA6A4 Item/ItemStateAppearOnSpot
+file C_003CA6CC MapObj/KeyMoveMapParts
+file F_0015E5AC MapObj/KeyMoveMapPartsMove
+file C_003CA764 MapObj/KickStoneStrong
+file C_003CA8A0 Item/KinokoOneUpFast
+file C_003CA988 Item/KinokoSuperFast
+file F_0015E800 Enemy/KillerGeneratorAppearCoin
+file F_0015EB04 Boss/KoopaMovePointSelect
+file C_003CAA50 Boss/KoopaStatePunch
+file C_003CAA78 Boss/KoopaStateThrowGorori
+file C_003D512C Enemy/PackunInk
+file C_003CAF00 Enemy/PackunInkBullet
+file C_003CB000 Player/PlayerBoomerang
+file C_003CB0B4 Player/PlayerBoomerangThrow
+file F_00160994 Player/PlayerBoomerangBreakAtWall
+file F_0016145C Player/PlayerBoomerangThrowByHost
+file C_003D0910 Player/PlayerBoomerangThrower
+file F_00161C2C Player/PlayerModelCreate
+file C_003CD9BC Player/PlayerModelHolder
+file C_003CB0CC Player/PlayerAttack
+file C_003CB0F0 Player/PlayerThrowAttack
+file C_003CB0FC Player/PlayerFireBallAttack
+file F_00162F0C Sequence/ProductSequenceMysteryBox
+file F_0016304C Sequence/ProductSequenceSoftReset
+file F_001639F4 Sequence/ProductSequenceStage
+file C_003CB140 Boss/PunpunStateBattleVs1
+file C_003CB188 Boss/PunpunStateBattleVs2
+file C_003CB1D0 Boss/PunpunStateBattleVs4
+file C_003CB218 Boss/PunpunBoomerang
+file C_003CB2CC Boss/PunpunBoomerangThrow
+file C_003D587C Boss/PunpunStateMoveJumpStart
+file C_003CE29C Player/PlayerStandUpChecker
+note Gorori A rock that rolls along the floor, turns around at walls and other rocks, and can be held and thrown.
+note GuideMiiPresent The balloon with a Mii's face over a present; it fades out where it would cover another part of the screen.
+note 00304C58 Turns the rock by the way it moved and keeps the place of the dust under it.
+note 00305CAC Two rocks that hit each other swap their speeds.
+note 003058A4 A big rock breaks when it was thrown back for more than 5 frames in a row.
+note 0015DC50 Starts the gyro sensor's reader over with the settings that are kept here.
+note ItemStateAppearOnSpot An item comes out where it is: it hops up for a few frames, then falls until the animation is over.
+note KeyMoveMapParts Goes from one key pose to the next, waiting between them; a switch can start it.
+note KickStoneStrong The bigger kick stone, with a model of its own.
+note KoopaStatePunch Bowser jumps to the next move point and punches the floor there, which sends out the beam and turns on the point's switch.
+note KoopaStateThrowGorori Bowser throws rolling rocks at the player until the player is in the range of the move point; every third one is a big one.
+note PackunInk A piranha plant that shoots ink in an arc, at a fixed angle or at the point it is linked to.
+note PackunInkBullet The ink ball: when it comes near the camera, it splashes over the screen.
+note PlayerBoomerang The boomerang of Boomerang Mario: it flies its reach, brakes, stops and comes back, also through the enemies it hits; it breaks when it lost its host too often.
+note PlayerBoomerangParam The names are those of the actor's own parameter file.
+note PlayerBoomerangThrower Keeps the player's one boomerang and throws it once the last one is gone.
+note PlayerModelHolder All seven models of the player, one for each figure; only the one of the present figure is alive, and a change of figure hands its pose and animation on.
+note 00161C2C The player's model by itself, as the course select and demos use it.
+note 001623C8 With all lives there can be (1110), the player loses the cap.
+note al::JointScaler Scales joints of a model for as long as the switch it was given is on.
+note PlayerAttack The attacks of the figures: fire balls, the boomerang and the tail. Nothing is thrown under a box, and other actions can stop an attack early.
+note PlayerThrowAttack Plays the animation of a throw and lets go of the thing at the frame that belongs to it.
+note PlayerTailAttack The tail attack of the raccoon figures; a press shortly before the next one is possible is kept.
+note IPlayerThrower What a throw needs to know: whether there is something to throw, and how to throw it.
+note PunpunStateBattleVs1Param The names are those of the actor's own parameter file.
+note PunpunStateBattleVs2Param The names are those of the actor's own parameter file.
+note PunpunStateBattleVs4Param The names are those of the actor's own parameter file.
+note PunpunStateBattleVs1 The first fight, with one boomerang.
+note PunpunStateBattleVs2 The second fight; here Punpun can also be knocked into the death area.
+note PunpunBoomerangParam The names are those of the actor's own parameter file.
+note PunpunBoomerang Pom Pom's boomerang: flies out, brakes, stops, and comes back. Three of them can give a coin when they are destroyed.
+note PlayerStandUpChecker Whether there is room above a squatting player to stand up; mini Mario always has it.
+field Gorori 64 f32 mSpeed
+field Gorori 6C al::TriangleFilterBase* mTriangleFilter
+field Gorori 70 C_003CA5A0* mGenerator
+field Gorori 74 s32 mReflectTimer
+field Gorori 78 s32 mFilterStep
+field Gorori 7C bool mIsOnGround
+field Gorori 7D bool mIsEmitMoveEffect
+field Gorori 80 s32 mTimeInAir
+field Gorori E4 bool mIsBig
+field Gorori E8 s32 mReflectCount
+field Gorori EC bool mIsReflected
+field Gorori ED bool mIsStartLaunchReaction
+field Gorori F0 const sead::Matrix34f* mHoldMtx
+field Gorori F4 const sead::Vector3f* mHoldOffset
+field GuideMiiPresent 30 C_003F1A8C* mMiiData
+field GuideMiiPresent 34 sead::Vector3f mTargetTrans
+field GuideMiiPresent 40 sead::Vector3f mOffset
+field GuideMiiPresent 4C f32 mShowRate
+field GyroInput 24 sead::Vector3f mSideDir
+field GyroInput 30 sead::Vector3f mUpDir
+field GyroInput 3C sead::Vector3f mFrontDir
+field C_003CA5A0 78 s32 mAppearedCoinNum
+field nn::hid::Direction 0 sead::Vector3f x
+field nn::hid::Direction C sead::Vector3f y
+field nn::hid::Direction 18 sead::Vector3f z
+field nn::hid::GyroscopeStatus 0 sead::Vector3f speed
+field nn::hid::GyroscopeStatus C sead::Vector3f angle
+field nn::hid::GyroscopeStatus 18 nn::hid::Direction direction
+field nn::hid::GyroscopeReader 0 s32 mBufferedNum
+field nn::hid::GyroscopeReader 4 nn::hid::GyroscopeStatus mBuffer[32]
+field nn::hid::GyroscopeReader 784 bool mIsFirstRead
+field nn::hid::GyroscopeReader 785 u8 mZeroDriftMode
+field nn::hid::GyroscopeReader 788 nn::hid::AccelerometerReader mAccelerometerReader
+field nn::hid::GyroscopeReader 7E0 nn::hid::GyroscopeStatus mStatus
+field nn::hid::GyroscopeReader 81C nn::hid::AccelerometerReader* mUsedAccelerometerReader
+field nn::hid::GyroscopeReader 844 f32 mMagnification
+field nn::hid::GyroscopeReader 854 bool mIsEnableZeroPlay
+field nn::hid::GyroscopeReader 855 bool mIsEnableZeroDrift
+field nn::hid::GyroscopeReader 856 bool mIsEnableAccRevise
+field nn::hid::GyroscopeReader 857 bool mIsEnableAxisRotation
+field nn::hid::GyroscopeReader 858 f32 mZeroPlayRadius
+field nn::hid::GyroscopeReader 14D0 sead::Matrix34f mAxisRotationMtx
+field GyroInput 4 nn::hid::GyroscopeReader* mReader
+field ItemStateAppearOnSpot C al::LiveActor* mActor
+field KeyMoveMapParts 60 al::KeyPoseKeeper* mKeyPoseKeeper
+field KeyMoveMapParts 64 al::SwitchKeepOnAreaGroup* mSwitchKeepOnAreaGroup
+field KeyMoveMapParts 68 al::SwitchOnAreaGroup* mSwitchOnAreaGroup
+field KeyMoveMapParts 6C sead::Vector3f mClippingCenter
+field KeyMoveMapParts 78 f32 mMoveSpeed
+field KeyMoveMapParts 7C s32 mMoveTime
+field KeyMoveMapParts 80 s32 mWaitTime
+field KeyMoveMapParts 84 s32 mMoveStep
+field KeyMoveMapParts 88 bool mIsUseReaction
+field KeyMoveMapParts 89 bool mIsInvalidateClipping
+field ItemMoveParam 10 f32 mAccelInWater
+field ItemMoveParam 14 f32 mGravityAccelInWater
+field ItemMoveParam 18 f32 mGroundFrictionInWater
+field ItemMoveParam 1C f32 mAirFrictionInWater
+field KoopaStatePunch C Koopa* mKoopa
+field KoopaStateThrowGorori C Koopa* mKoopa
+field KoopaStateThrowGorori 10 ThrowObjQueue mGororis
+field KoopaStateThrowGorori 20 s32 mThrowCount
+field KoopaStateThrowGorori 24 sead::Vector3f mHoldOffset
+field PackunInk 60 al::LiveActorGroup* mBulletGroup
+field PackunInk 64 f32 mBulletSpeed
+field PackunInk 68 sead::Vector3f mShootDir
+field PackunInk 74 s32 mInkStep
+field PackunInk 78 bool mIsShootToTarget
+field PackunInk 7C sead::Vector3f mTargetTrans
+field PackunInk 88 s32 mTargetStep
+field PackunInk 8C s32 mWaitStep
+field PackunInk 90 f32 mJumpHeight
+field PackunInk 94 bool mIsUseTrace
+field PackunInk 98 PackunTrace* mTrace
+field PackunInk 9C EnemyStateBlowDown* mBlowDownState
+field PackunInkBullet 60 f32 mSpeed
+field PackunInkBullet 64 sead::Vector3f mDir
+field PackunInkBullet 70 s32 mFlyStep
+field PackunInkBullet 74 s32 mInkStep
+field PackunInkBullet 78 bool mIsShootToTarget
+field PackunInkBullet 7C s32 mTargetStep
+field PackunInkBullet 80 sead::Vector3f mStartTrans
+field PackunInkBullet 8C sead::Vector3f mTargetTrans
+field PackunInkBullet 98 f32 mJumpHeight
+field PackunInkBullet 9C InkOnScreen* mInkOnScreen
+field PlayerBoomerangParam 0 const f32* mThrowHeight
+field PlayerBoomerangParam 4 const f32* mBrakePower
+field PlayerBoomerangParam 8 const f32* mReturnPower
+field PlayerBoomerangParam C const s32* mStopStep
+field PlayerBoomerangParam 10 const f32* mSpeed
+field PlayerBoomerangParam 14 const f32* mReach
+field PlayerBoomerangParam 18 const f32* mGravity
+field PlayerBoomerangParam 1C const f32* mMaxFallSpeed
+field PlayerBoomerangParam 20 const f32* mAbovePlayerHeight
+field PlayerBoomerangParam 24 const f32* mTurnDegreeMax
+field PlayerBoomerangParam 28 const s32* mLoseSightStep1
+field PlayerBoomerangParam 2C const s32* mLoseSightStep2
+field PlayerBoomerangParam 30 const s32* mLoseSightStep3
+field PlayerBoomerangParam 34 const f32* mReflectRate
+field PlayerBoomerangParam 38 const s32* mBurnStep
+field PlayerBoomerangParam 3C const f32* mBurnAirResistance
+field PlayerBoomerangParam 40 const f32* mBurnSlowDown
+field PlayerBoomerangParam 44 const s32* mBreakIntervalStep
+field PlayerBoomerang 64 al::LiveActor* mHost
+field PlayerBoomerang 68 PlayerBoomerangParam* mParam
+field PlayerBoomerang 6C sead::Vector3f mMoveDir
+field PlayerBoomerang 78 f32 mThrowSpeed
+field PlayerBoomerang 7C s32 mSpinStep
+field PlayerBoomerang 80 f32 mReturnSpeed
+field PlayerBoomerang 84 s32 mLoseSightCount
+field PlayerBoomerang 88 s32 mHitCount
+field PlayerBoomerang 8C s32 mReflectTimer
+field PlayerBoomerang 90 sead::Matrix34f mWallHitEffectMtx
+field PlayerBoomerang C0 f32 mColliderRadius
+field PlayerBoomerang C4 bool mIsReflectedBySensor
+field PlayerBoomerangThrower 4 PlayerBoomerang* mBoomerang
+field PlayerBoomerangThrower 8 al::LiveActor* mPlayerModel
+field PlayerBoomerangThrower C PlayerProperty* mProperty
+field C_003CC900 60 al::LiveActor* mParentModel
+field C_003CC900 64 const sead::Matrix34f* mJointMtx
+field C_003CC900 70 const bool* mIsHide
+field C_003CC900 74 const sead::Vector3f* mOffset
+field al::JointScaler 4 const bool* mIsValid
+field al::JointScaler 8 s32* mJointIndices
+field al::JointScaler C sead::Vector3f* mScales
+field al::JointScaler 10 s32 mMaxJointNum
+field al::JointScaler 14 s32 mJointNum
+field PlayerThrowAttackInfo 0 const char* mAnimName
+field PlayerThrowAttackInfo 4 f32 mThrowFrame
+field PlayerThrowAttackInfo 8 f32 mCancelFrame
+field PlayerThrowAttackInfo C PlayerFigure mFigure
+field PlayerThrowAttack 4 const PlayerThrowAttackInfo* mInfo
+field PlayerThrowAttack 8 PlayerAnimator* mAnimator
+field PlayerThrowAttack C PlayerInput* mInput
+field PlayerThrowAttack 10 IPlayerThrower* mThrower
+field PlayerThrowAttack 14 PlayerFigureStatus* mFigureStatus
+field PlayerThrowAttack 18 C_003CE29C* mStandUpChecker
+field PlayerThrowAttack 1C bool mIsThrown
+field PlayerThrowAttack 20 s32 mFrameSinceStart
+field PlayerThrowAttack 24 bool mIsCancelEarly
+field PlayerThrowAttack 28 const char* mNextAnimName
+field PlayerThrowAttack 2C bool mIsValid
+field PlayerThrowAttack 2D bool mIsAttacking
+field PlayerTailAttack 0 PlayerAnimator* mAnimator
+field PlayerTailAttack 4 IUsePlayerTailAttack* mSensor
+field PlayerTailAttack 8 PlayerInput* mInput
+field PlayerTailAttack C PlayerFigureStatus* mFigureStatus
+field PlayerTailAttack 10 C_003CE29C* mStandUpChecker
+field PlayerTailAttack 14 PlayerCollision* mCollision
+field PlayerTailAttack 18 bool mIsValid
+field PlayerTailAttack 1C const char* mNextAnimName
+field PlayerTailAttack 20 u32 mFrameSinceAttack
+field PlayerTailAttack 24 bool mIsReserved
+field PlayerAttack 4 PlayerAnimator* mAnimator
+field PlayerAttack 8 PlayerFireBallAttack* mFireBallAttack
+field PlayerAttack C PlayerBoomerangAttack* mBoomerangAttack
+field PlayerAttack 10 PlayerTailAttack* mTailAttack
+field PlayerAttack 14 bool mIsValid
+field PlayerAttack 15 bool mIsNotWearBox
+field PlayerAttack 16 bool mIsValidThrow
+field PlayerAttack 17 bool mIsValidTailAttack
+field PlayerAttack 18 C_003D0968* mWearBox
+field PunpunStateBattleVs1Param 0 const f32* mTurnDegreeMax
+field PunpunStateBattleVs1Param 4 const f32* mBoomerangReach
+field PunpunStateBattleVs1 40 PunpunStateBattleVs1Param* mBattleParam
+field PunpunStateBattleVs2Param 0 const f32* mTurnDegreeMax
+field PunpunStateBattleVs2Param 4 const f32* mBoomerangReach
+field PunpunStateBattleVs2Param 8 const s32* mDeathAreaDelayStep
+field PunpunStateBattleVs2 40 PunpunStateBattleVs2Param* mBattleParam
+field PunpunStateBattleVs4Param 0 const f32* mTurnDegreeMax
+field PunpunStateBattleVs4Param 4 const f32* mBoomerangReach
+field PunpunStateBattleVs4 40 PunpunStateBattleVs4Param* mBattleParam
+field PunpunBoomerangParam 0 const f32* mBrakeStrength
+field PunpunBoomerangParam 4 const s32* mStopStep
+field PunpunBoomerangParam 8 const f32* mReflectRate
+field PunpunBoomerangParam C const f32* mReachMin
+field PunpunBoomerang 64 al::LiveActor* mHost
+field PunpunBoomerang 68 PunpunBoomerangParam* mParam
+field PunpunBoomerang 6C Punpun* mPunpun
+field PunpunBoomerang 74 sead::Vector3f mMoveDir
+field PunpunBoomerang 80 f32 mSpeed
+field PunpunBoomerang 84 s32 mFlyStep
+field PunpunBoomerang 88 f32 mColliderRadius
+field PunpunBoomerang 8C f32 mReach
+field PunpunBoomerang 9C s32 mReflectTimer
+field PunpunBoomerang A0 sead::Matrix34f mWallHitEffectMtx
+field Punpun 84 s32 mCoinNum
+field PlayerBoomerangAttack 30 PlayerEffect* mEffect
+field PlayerBoomerangAttack 34 bool mIsThrowable
+field nn::hid::HidDevices 0 s32 mPadEvent0
+field nn::hid::HidDevices 4 void* mPad
+field nn::hid::HidDevices 8 s32 mPadEvent1
+field nn::hid::HidDevices C void* mTouchPanel
+field nn::hid::HidDevices 10 s32 mAccelerometerEvent
+field nn::hid::HidDevices 14 void* mAccelerometer
+field nn::hid::HidDevices 1C s32 mGyroscopeEvent
+field nn::hid::HidDevices 20 void* mGyroscope
+field nn::hid::HidDevices 24 s32 mDebugPadEvent
+field nn::hid::HidDevices 28 void* mDebugPad
+field nn::hid::HidDevices 2C nn::os::SharedMemoryBlock mSharedMemory
+slot PlayerBoomerang 70 void catchByHost()
+slot PlayerBoomerangThrower 00 bool isThrowable()
+slot PlayerBoomerangThrower 04 void startThrow()
+slot PlayerThrowAttack 00 void update()
+slot PlayerAttack 00 void validate()
+slot PlayerAttack 04 void invalidate()
+slot PlayerAttack 08 void setCancelThrowEarly(bool isCancelEarly)
+slot PlayerAttack 0C void setThrowNextAnim(const char* animName)
+slot PlayerAttack 10 void setTailAttackNextAnim(const char* animName)
+slot PlayerAttack 14 bool isAttacking()
+slot PlayerAttack 18 void cancel()
+slot PunpunBoomerang 64 void startThrow(const sead::Vector3f& trans, const sead::Quatf& quat, const sead::Vector3f& velocity)
+slot PunpunBoomerang 68 bool isThrown()
+slot PunpunBoomerang 6C bool isCatchable()
+slot PunpunBoomerang 70 void startCatch()
+slot PunpunBoomerang 74 void breakBoomerang()
+slot PlayerStandUpChecker 00 bool isEnableStandUp()
+func 00218A78 void Gorori::startBreak()
+func 00304918 void Gorori::appearCountUpCoin()
+func 00305180 void Gorori::updateEffect(bool isOnGround, f32 playerDistanceSquared)
+func 00305330 void Gorori::updateVelocity(bool isOnGround)
+func 00305CAC bool Gorori::reflectOtherGorori(al::HitSensor* self, al::HitSensor* other, f32 rate)
+func 00305D88 bool Gorori::reflectWall(const sead::Vector3f& normal, const sead::Vector3f& hitPos, f32 rate)
+func 001DB5BC static bool al::isMsg48(u32 msg)
+func 001DEA08 static bool al::sendMsg48(al::HitSensor* receiver, al::HitSensor* sender)
+func 00218B88 static bool al::sendMsg44(al::HitSensor* receiver, al::HitSensor* sender)
+func 0015D914 void GuideMiiPresent::exeWait()
+func 0015DCB0 bool GyroInput::update()
+func 0015DE64 void GyroInput::setFrontDir(const sead::Vector3f& dir)
+func 00304C58 void Gorori::updateRoll(bool isOnGround)
+func 003058A4 void Gorori::exeMove()
+func 0015D300 bool C_003CA5A0::tryAddCoin()
+func 0015D6E0 void C_003CA5A0::stop()
+func 0015D6F4 void C_003CA5A0::start()
+func 0015DC50 void GyroInput::reset()
+func 0015DB00 GuideMiiPresent::GuideMiiPresent(const al::LayoutInitInfo& info, C_003F1A8C* miiData, const sead::Vector3f& targetTrans)
+func 001F4538 nn::hid::GyroscopeReader::GyroscopeReader(nn::hid::AccelerometerReader* accelerometerReader, s32 gyroscope)
+func 001F4764 nn::hid::GyroscopeReader::~GyroscopeReader()
+func 001F3AF4 bool nn::hid::GyroscopeReader::ReadLatest(nn::hid::GyroscopeStatus* status)
+func 0023B8D0 void nn::hid::GyroscopeReader::Read(nn::hid::GyroscopeStatus* statuses, s32* readNum, s32 bufferNum)
+func 001F3C0C void nn::hid::GyroscopeReader::SetDirection(const nn::hid::Direction& direction)
+func 001F3C34 void nn::hid::GyroscopeReader::EnableZeroPlay()
+func 001F3C40 void nn::hid::GyroscopeReader::DisableAccRevise()
+func 001F3C4C void nn::hid::GyroscopeReader::SetZeroPlayParam(f32 radius)
+func 0025F5B0 void nn::hid::GyroscopeReader::SetZeroDriftMode(const u8& mode)
+func 0025F628 void nn::hid::GyroscopeReader::Initialize()
+func 0025F7B0 void nn::hid::GyroscopeReader::SetMagnification(f32 magnification)
+func 001F48F0 void nn::hid::GyroscopeReader::EnableAxisRotation()
+func 001F499C void nn::hid::GyroscopeReader::SetAxisRotationMatrix(const sead::Matrix34f& mtx)
+func 001F3E50 void nn::hid::GyroscopeReader::ResetAxisRotationMatrix()
+func 001F479C nn::hid::GyroscopeStatus::GyroscopeStatus()
+func 001F4E64 nn::hid::AccelerometerReader::AccelerometerReader(s32 accelerometer)
+func 001F4EE8 nn::hid::AccelerometerReader::~AccelerometerReader()
+func 001F4910 void nn::hid::AccelerometerReader::DisableAxisRotation()
+func 001F49D8 void nn::hid::AccelerometerReader::SetAxisRotationMatrix(const sead::Matrix34f& mtx)
+func 001F3AC4 void nn::hid::Initialize()
+func 001F3890 s32 nn::hid::HidDevices::Initialize(const char* portName)
+func 001F3A24 nn::hid::HidDevices::~HidDevices()
+func 001F3ADC s32 nn::hid::GetGyroscope()
+func 001F47A0 s32 nn::hid::GetAccelerometer()
+func 001F5124 s32 nn::hid::Ipc::GetIPCHandles(s32* sharedMemory, s32* padEvent0, s32* padEvent1, s32* accelerometerEvent, s32* gyroscopeEvent, s32* debugPadEvent)
+func 001F51A0 s32 nn::hid::Ipc::EnableGyroscopeLow()
+func 001F51D0 s32 nn::hid::Ipc::DisableGyroscopeLow()
+func 001F5200 s32 nn::hid::Ipc::EnableAccelerometer()
+func 001F5230 s32 nn::hid::Ipc::DisableAccelerometer()
+func 0015E4B8 void KeyMoveMapParts::start()
+func 0015E5AC void KeyMoveMapParts::exeMove()
+func 0015E764 KeyMoveMapParts::KeyMoveMapParts(const sead::SafeString& name)
+func 001CD78C bool rp::isExistShapeModelNo(const al::ActorInitInfo& info)
+func 0015E7D4 KickStoneStrong::KickStoneStrong(s32 a1)
+func 002684F8 bool al::isOnGround(const al::LiveActor* actor, u32 step)
+func 0033725C const sead::Vector3f& al::getOnGroundNormal(const al::LiveActor* actor, u32 step)
+func 0026FFF0 void al::rotateQuatMoment(sead::Quatf* out, const sead::Quatf& quat, const sead::Vector3f& moment)
+func 0027003C void al::calcMomentRollBall(sead::Vector3f* out, const sead::Vector3f& velocity, const sead::Vector3f& up, f32 radius)
+func 0026FE3C bool al::reboundVecRestrict(sead::Vector3f* velocity, const sead::Vector3f& normal, f32 rate, f32 limit)
+func 001DB554 bool al::isCollidedWall(const al::LiveActor* actor)
+func 0025E6B0 al::HitSensor* al::tryGetCollidedGroundSensor(const al::LiveActor* actor)
+func 001E3F50 al::HitSensor* al::tryGetCollidedCeilingSensor(const al::LiveActor* actor)
+func 0015EA58 KinokoOneUpFast::KinokoOneUpFast(const sead::SafeString& name)
+func 0015EAC4 KinokoSuperFast::KinokoSuperFast(const sead::SafeString& name)
+func 0025F250 void ItemMoveParam::setFast()
+func 0015E84C bool KillerGenerator::tryAppearCountUpCoinThree(const al::LiveActor* killer)
+func 0015EF9C KoopaStatePunch::KoopaStatePunch(Koopa* koopa)
+func 00328A24 void rp::calcKoopaJumpQuat(sead::Quatf* outQuat, const Koopa* koopa, f32 rate)
+func 0015F21C KoopaStateThrowGorori::KoopaStateThrowGorori(Koopa* koopa, const al::ActorInitInfo& info)
+func 0015F008 void KoopaStateThrowGorori::throwToPlayer(f32 speed, f32 offsetX, f32 offsetY, f32 offsetZ)
+func 00305EB8 void Gorori::setBig()
+func 00320A58 PackunInk::PackunInk(const sead::SafeString& name)
+func 001600BC PackunInkBullet::PackunInkBullet(const sead::SafeString& name)
+func 0015F898 void PackunInkBullet::setDir(const sead::Vector3f& dir)
+func 0015F940 void PackunInkBullet::shoot()
+func 0015F98C void PackunInkBullet::setTargetTrans(const sead::Vector3f& trans)
+func 0015FDC8 void PackunInkBullet::setStartTrans(const sead::Vector3f& trans)
+func 0015FDE4 void PackunInkBullet::setTargetStep(f32 step)
+func 0015FCFC bool PackunInkBullet::isHitScreen(const sead::Vector3f& trans)
+func 0026AAF0 void rp::stopTimeLimitCounter()
+func 00161120 void PlayerBoomerang::exeBrake()
+func 00160D34 void PlayerBoomerang::exeStop()
+func 00160A98 void PlayerBoomerang::exeReturn()
+func 00160C14 void PlayerBoomerang::exeLoseSight()
+func 0025E700 bool PlayerBoomerang::isFlying()
+func 00161508 void PlayerBoomerang::reflectSensor(al::HitSensor* self, al::HitSensor* other)
+func 0016129C bool PlayerBoomerang::reflectWall()
+func 00160994 bool PlayerBoomerang::breakAtWall()
+func 00328C24 bool PlayerBoomerang::isNearHost()
+func 00328CD8 bool PlayerBoomerang::isWallAhead()
+func 001E7D40 void PlayerBoomerang::hideNearCamera(f32 distance)
+func 0025E5E0 void PlayerBoomerang::addGravityAbovePlayer()
+func 00161AF4 bool PlayerBoomerang::tryBreak()
+func 0016145C void PlayerBoomerang::throwByHost(al::LiveActor* host)
+func 0025E694 bool al::sendMsg21(al::HitSensor* receiver, al::HitSensor* sender)
+func 001BFA84 void al::endEffectClipped(al::IUseEffectKeeper* user)
+func 0024ADAC void al::startEffectClipped(al::IUseEffectKeeper* user)
+func 001A7FF4 PlayerBoomerangThrower::PlayerBoomerangThrower(al::LiveActor* playerModel, const al::ActorInitInfo& info, PlayerProperty* property)
+func 00161ADC void rp::breakPlayerBoomerang()
+func 0025777C al::LiveActor* PlayerModel::getSubActor(s32 index)
+func 0025DEC4 C_003CC900* rp::createPlayerHand(const char* name, const char* archiveName, const char* animArchiveName, const al::ActorInitInfo& info, f32 frameOffset, al::LiveActor* model, const char* jointName, bool isUseShadow, const bool* isHide, const char* visAnimName, const char* controlJointName, s32 controlIndex)
+func 0025E030 C_003CC900* rp::createPlayerTail(const char* name, const char* archiveName, const char* animArchiveName, const al::ActorInitInfo& info, al::LiveActor* model, const char* jointName, bool isUseShadow, const bool* isHide, const char* waitActionName)
+func 001757D4 C_003CC900::C_003CC900(const char* name, const char* archiveName, const char* animArchiveName, const al::ActorInitInfo& info, al::LiveActor* parentModel, const char* jointName, bool isUseShadow, const bool* isHide)
+func 00161C2C al::LiveActor* rp::createPlayerModel(PlayerFigure figure, const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts)
+func 001623C8 PlayerModel* rp::createPlayerModelSuper(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts)
+func 00162228 PlayerModel* rp::createPlayerModelMini(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts)
+func 00162074 PlayerModel* rp::createPlayerModelFire(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts)
+func 001624C4 PlayerModel* rp::createPlayerModelBoomerang(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts)
+func 00162564 PlayerModel* rp::createPlayerModelRaccoonDog(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts, const sead::Vector3f* tailOffset)
+func 00162678 PlayerModel* rp::createPlayerModelRaccoonDogSpecial(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts, const sead::Vector3f* tailOffset)
+func 00162114 PlayerModel* rp::createPlayerModelRaccoonDogWhite(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideParts, const sead::Vector3f* tailOffset)
+func 00257570 al::JointLookAtController* rp::initPlayerHeadLookAt(al::LiveActor* model)
+func 001DC9A0 al::JointScaler::JointScaler(S_001DC9A0_* a1, const bool* isValid, s32 maxJointNum)
+func 001E3220 al::JointScaler* al::initJointScaler(al::LiveActor* actor, const bool* isValid, s32 maxJointNum)
+func 001DC940 void al::JointScaler::addJoint(al::LiveActor* actor, const char* jointName, const sead::Vector3f& scale)
+func 00257628 void rp::initPlayerJointScaler(al::LiveActor* model, const bool* isValid)
+func 001BF6C4 bool al::isHideSilhouetteModel(const al::LiveActor* actor)
+func 001C7FD0 bool al::isExistAnyAnim(const al::LiveActor* actor)
+func 002636DC bool al::isExistSklAnim(const al::LiveActor* actor)
+func 0025774C bool al::isExistMclAnim(const al::LiveActor* actor)
+func 00257764 bool al::isExistMtpAnim(const al::LiveActor* actor)
+func 001CBEB0 bool al::isExistMtsAnim(const al::LiveActor* actor)
+func 001CBE98 bool al::isExistMatAnim(const al::LiveActor* actor)
+func 001CBF00 bool al::isExistVisAnim(const al::LiveActor* actor)
+func 001DE728 void al::copySklAnimFrameRate(al::LiveActor* actor, const al::LiveActor* source)
+func 001D2548 void al::copySklAnimFrame(al::LiveActor* actor, const al::LiveActor* source)
+func 001E2604 void al::copySklAnimBlendWeight(al::LiveActor* actor, const al::LiveActor* source)
+func 001DD0A8 f32 al::getMtpAnimFrameRate(const al::LiveActor* actor)
+func 002439E8 void al::setMtpAnimFrameRate(al::LiveActor* actor, f32 frameRate)
+func 00262514 f32 al::getMtpAnimFrame(const al::LiveActor* actor)
+func 0024AD24 void al::setMtpAnimFrame(al::LiveActor* actor, f32 frame)
+func 00262550 const char* al::getPlayingMclAnimName(const al::LiveActor* actor)
+func 00262418 f32 al::getMclAnimFrameRate(const al::LiveActor* actor)
+func 0026ACD4 f32 al::getMclAnimFrame(const al::LiveActor* actor)
+func 00262428 f32 al::AnimPlayerSimple::getFrameRate()
+func 00262524 f32 al::AnimPlayerSimple::getFrame()
+func 00243944 void C_003D62A0::setAnimFrameRate(s32 index, f32 frameRate)
+func 0024AC74 void C_003D62A0::setAnimFrame(s32 index, f32 frame)
+func 00262444 f32 C_003D62A0::getAnimFrameRate(s32 index)
+func 00262540 f32 C_003D62A0::getAnimFrame(s32 index)
+func 00249544 bool C_003D62A0::isExistAnimObj(s32 index)
+func 002495B4 s32 C_003D62A0::getAnimObjNum()
+func 00242B8C void C_003D62A0::setBlendWeight(s32 index, f32 weight)
+func 0033084C f32 C_003D62A0::getBlendWeight(s32 index)
+func 0033083C f32 al::getSklAnimBlendWeight(const al::LiveActor* actor, s32 index)
+func 001C2D94 void al::hideMaterialMesh(al::LiveActor* actor, const char* materialName)
+func 00162D8C PlayerThrowAttack::PlayerThrowAttack(const PlayerThrowAttackInfo* info, PlayerAnimator* animator, PlayerInput* input, IPlayerThrower* thrower, PlayerFigureStatus* figureStatus, C_003CE29C* standUpChecker)
+func 00162DDC PlayerFireBallAttack::PlayerFireBallAttack(PlayerAnimator* animator, PlayerInput* input, IPlayerThrower* thrower, PlayerFigureStatus* figureStatus, C_003CE29C* standUpChecker)
+func 00162CF8 void PlayerThrowAttack::cancel()
+func 00328E54 bool PlayerThrowAttack::isAttackAnimPlaying()
+func 00175CAC PlayerTailAttack::PlayerTailAttack(PlayerAnimator* animator, IUsePlayerTailAttack* sensor, PlayerInput* input, PlayerFigureStatus* figureStatus, C_003CE29C* standUpChecker, PlayerCollision* collision)
+func 00175910 void PlayerTailAttack::update()
+func 00175BCC void PlayerTailAttack::cancel()
+func 00175CA0 void PlayerTailAttack::validate()
+func 001758F4 void PlayerTailAttack::invalidate()
+func 0032AE14 bool PlayerTailAttack::isAttacking()
+func 001627AC void PlayerAttack::update()
+func 00162930 PlayerAttack::PlayerAttack(PlayerInput* input, PlayerAnimator* animator, PlayerEffect* effect, PlayerFigureStatus* figureStatus, IPlayerThrower* fireBallThrower, IPlayerThrower* boomerangThrower, IUsePlayerTailAttack* tailAttackSensor, C_003CE29C* standUpChecker, C_003D0968* wearBox, PlayerCollision* collision)
+func 00164284 PunpunStateBattleVs1::PunpunStateBattleVs1(Punpun* punpun, const al::ActorInitInfo& info)
+func 00164E18 PunpunStateBattleVs2::PunpunStateBattleVs2(Punpun* punpun, const al::ActorInitInfo& info)
+func 00165A04 PunpunStateBattleVs4::PunpunStateBattleVs4(Punpun* punpun, const al::ActorInitInfo& info)
+func 001664F8 PunpunBoomerang::PunpunBoomerang(Punpun* punpun, const char* name, f32 reach)
+func 0025CC48 bool Punpun::tryAddCoinNum()
+func 001665B0 void PunpunStateMove::exeJumpStart()
+func 0032D9A8 bool PunpunStateShellAttack::isChangeShell()
+func 001989D8 PlayerBoomerangAttack::PlayerBoomerangAttack(PlayerAnimator* animator, PlayerInput* input, IPlayerThrower* thrower, PlayerFigureStatus* figureStatus, PlayerStandUpChecker* standUpChecker, PlayerEffect* effect)
+var 003F1BF4 f32 sItemAppearHeights[6]
+var 003F0374 s32 sHidSession
+var 0043047C f32 sGororiThrowOffset[3]
+var 00430488 sead::Vector3f sGororiThrowTargetOffset
+var 00430494 sead::Vector3f sGororiBigHoldOffsetStart
+var 004304A0 sead::Vector3f sGororiBigHoldOffsetEnd
+var 003F0F80 PlayerThrowAttackInfo sPlayerBoomerangAttackInfo
+var 003F0F90 PlayerThrowAttackInfo sPlayerFireBallAttackInfo
+var 003F3484 PunpunStateMoveNrvJumpStart sPunpunStateMoveNrvJumpStart
+var 003F3488 PunpunStateMoveNrvJumpStartRecoverShell sPunpunStateMoveNrvJumpStartRecoverShell
+var 003F33E8 PunpunStateBattleVs1NrvShellAttack sPunpunStateBattleVs1NrvShellAttack
+var 003F3424 PunpunStateBattleVs2NrvShellAttack sPunpunStateBattleVs2NrvShellAttack
+var 003F345C PunpunStateBattleVs4NrvShellAttack sPunpunStateBattleVs4NrvShellAttack
+local 00218A78 upDir=b20 frontDir=b14 gravity=0,0.12.r0
+local 00218B10 generateParent=0,0.1.r4
+local 00304918 coinTrans=b28 offset=b38 coinTransBig=b1028 offsetBig=b1038
+local 00304A28 upDir=b28 isReceived=40,0.0.r0 gravity=6e,0.1.r0
+local 00304C58 moment=b28 up=b34 effectTrans=b40 radiusOffset=b64 groundNormal=b74 moveDir=b80 velocity=b58 radius=58,1.0.s16 quat=5a,0.16.r0
+local 00305180 groundNormal=b58 moveDir=b48 effectTrans=b3c radiusOffset=b70
+local 00305330 isBig=0,0.5.r5 isAttackedFloor=0,0.8.r7 isAttackedWall=1b,0.3.r0 wallSensor=13,0.2.r6 floorSensor=2d,0.2.r7 wallNormal=b38 gravity=6a,0.2.r5 friction=6a,0.10.s16 horizontalVel=b1038 verticalVel=b2c accel=b2038
+local 0030563C objectName=b20 speedArg=b1c archiveName=0,0.5.r4 radius=28,0.9.s0
+local 00305BE8 rotateRadian=bf8 rotateMtx=bd8 offsetMtx=ba8 localMtx=b70 holdMtx=b40
+local 00305CAC velocity=b28 otherVelocity=b34 isReflected=b,1.0.r0 reflectTimer=0,0.6.F0 otherActor=d,0.10.r0
+local 00305D88 wallNormal=b48 normalVelocity=b3c velocity=b30 isReflected=13,1.0.r0
+local 0015D914 targetPanePos=b1058 targetTrans=b50 paneTrans=b44 paneTransBack=b30 isInHideArea=3f,0.8.r0 nextShowRate=4c,0.0.s0
+local 0015DCB0 isRead=0,0.4.r6 stick=37,0.1.r0 stickY=49,0.0.s0 stickYAbs=49,0.3.s1 stickX=56,0.0.s0 stickXAbs=56,0.3.s1
+local 0015DE64 up=e,0.2.r2 mtx=e,0.6.r0
+local 001F3890 sharedMemory=b18 padEvent0=b1c padEvent1=b20 accelerometerEvent=b24 gyroscopeEvent=b28 debugPadEvent=b2c resultInit=12,0.0.r0 resultSession=1f,0.6.r0 resultHandles=30,0.8.r0 sharedMemoryAddr=42,0.5.r0
+local 001F4538 readNum=53,0.13.r0 restNum=6a,0.7.r1
+local 001F5124 result=0,0.12.r0
+local 001F51A0 result=0,0.6.r0
+local 001F51D0 result=0,0.6.r0
+local 001F5230 result=0,0.6.r0
+local 0035F428 isRising=0,0.3.r0 transY=8,0.1.r5 step=8,0.3.r0
+local 0015E344 keyMoveRadius=b28 clippingRadius=0,0.24.s0 startFunctor=b20
+local 001CD78C shapeModelNo=0,0.1.r4
+local 0015E5AC keyMoveTime=f,0.3.r0 keyMoveSpeed=15,0.1.s0 distance=23,0.1.s0 moveStep=23,0.5.r0 rate=2d,0.3.s16 trans=2d,0.5.r0 quat=2d,0.10.r0
+local 0015EB04 nextIndex=a,0.2.r1 point=10,1.1.r0 hostQuat=1e,0.4.r0 hostTrans=1e,0.15.r0 pointQuat=3b,0.0.r0 pointTrans=4b,0.0.r0
+local 0035F7E4 transRate=a,0.2.s0 quatRate=a,0.12.s0
+local 0015F008 koopaQuat=0,0.9.r0 rotatedOffset=b18 startTrans=b40 targetTrans=b74 velocity=b58 throwDir=b4c up=b34 throwQuat=b68 distance=0,0.86.s3 scale=53,0.0.s2
+local 0015F21C gorori=23,1.0.r7 gorori2=43,1.0.r7 gororiBig=64,0.7.r0 gororiBig2=af,0.1.r0
+local 0035F8FC playerTrans=13,0.0.r0 isPlayerInRange=9,0.1.r0
+local 0035FA58 offset=b18
+local 0035FAF8 playerTrans=9,0.0.r0
+local 0015F898 up=b18 gravity=0,0.10.r0
+local 00320418 blowDownState=0,0.8.r0 shootDegree=b40 attackFunctor=b38 bulletNum=65,0.9.r5 bulletGroup=65,0.10.r0 bullet=85,1.0.r7 trace=b6,0.1.r0
+local 003207C4 up=b18 gravity=0,0.1.r0
+local 00320848 upDir=b50 frontDir=b38 sideDir=b2c shootOffset=b68 shootDir=b5c shootTrans=b5044 startTrans=b6044
+local 00304E30 attackRadius=e,1.0.s16 isAttackSent=58,0.0.r0 isMsgSent=6a,0.0.r0
+local 0015F9A8 rate=17,0.10.s0 flyDir=b4c up=ba8 trans=b58 targetOffset=b64 arcCoefA=b78 arcCoefB=b7c height=49,0.33.s17 lineTrans=b94 upDir=b40 nextTrans=b1070 velocity=b34
+local 0015FCFC cameraPos=b2c lookDir=b38 cameraToTrans=b20 depth=0,0.22.s16 screenDepth=23,1.0.s0 isHit=2a,1.0.r0
+local 0015FEA0 startVelocity=b40 flyDir=b30 up=b1040 gravityAccel=b203c
+local 00160A98 isNear=0,0.1.r0 frontDir=b2c velocity=b38 returnSpeed=1f,0.13.s0 hostTrans=1f,0.1.r0 playerPos=7,0.0.r0 abovePlayerY=7,0.6.s16 trans=7,0.7.r0
+local 00160C14 abovePlayerY=26,0.6.s16 playerPos=26,0.0.r0 trans=26,0.7.r0
+local 00160D34 abovePlayerY=28,0.13.s16 playerPos=28,0.7.r0 trans=28,0.14.r0
+local 00160E6C sePitch=85,0.0.r5
+local 00161120 backDir=b28 brakeAccel=b34 velocity=b40 isStop=2f,0.2.r0 abovePlayerY=41,0.6.s16 playerPos=41,0.0.r0 trans=41,0.7.r0
+local 0016129C wallNormal=b20 up=b2c wallPos=29,0.2.r5 velocity=1e,0.1.r0 collidedSensor=4d,0.5.r4
+local 00161508 reflectDir=b38 frontDir=b1038 hitPos=b20 up=b2c velocity=8,0.1.r0
+local 00161688 mtpAnimName=67,1.0.r1 param=10,0.0.r4
+local 001E7D40 trans=0,0.3.r5 cameraPos=0,0.4.r0
+local 00328C24 hostTrans=0,0.3.r5 hostCenter=b24 diff=b2018
+local 00328CD8 arrow=b1c speed=0,0.7.s6 scale=16,0.0.s3 hitPos=b28 isHit=1c,0.8.r0 radius=28,0.3.s16 reach=28,0.15.s16
+local 003600F0 moveDir=b30 slowDownVelocity=b24
+local 00160768 playerPos=0,0.3.r0 speed=1f,0.8.s1 trans=b60 moveDir=b54 arrow=b3c arrowStart=b48 hitPos=b30 pushedTrans=b1060 hitNormal=62,0.4.r6
+local 00160994 isCollided=0,0.1.r0 wallNormal=5,0.2.r4 velocity=5,0.4.r0 collidedSensor=18,0.2.r4
+local 0016145C frontDir=b18 velocity=b30
+local 00161C2C model=79,0.17.r4 modelFire=1e,0.4.r0 modelBoomerang=71,0.4.r0 modelRaccoonDog=3e,1.0.r6 modelRaccoonDogSpecial=96,1.0.r6 modelRaccoonDogWhite=ce,1.0.r6 tail=4e,0.16.r0 tailSpecial=a6,0.16.r0 tailWhite=de,0.16.r0
+local 00162114 model=e,1.0.r6 tail=1e,0.17.r0
+local 00162228 model=d,1.0.r5 silhouetteName=12,1.0.r3
+local 001623C8 model=d,1.0.r5 silhouetteName=12,1.0.r3
+local 00162564 model=e,1.0.r6 tail=1e,0.17.r0
+local 00162678 model=e,1.0.r6 tail=1e,0.17.r0
+local 00182704 oldFigure=0,0.3.r0 trans=7,0.2.r0 rotate=7,0.12.r0 actionName=2a,0.4.r1 mclAnimName=83,0.4.r1 mclAnimFrameRate=91,0.3.s0 mclAnimFrame=91,0.11.s0 oldModel=a1,0.2.r0
+local 00243944 animObj=0,0.2.r0 modelObj=12,0.0.r1 visibleIndex=12,0.3.r2
+local 0024AC74 animObj=0,0.2.r0 playedFrame=0,0.10.s0
+local 00162A60 isInAttackAnim=9,0.8.r0 isAnimEnd=26,0.3.r0 subAnimFrame=18,0.3.s0 subAnimFrame2=2f,0.3.s0 attackFrameMax=48,0.8.s0 isInAttackTime=56,1.0.r0 isEnableThrow=6b,0.3.r0 isEnableStandUp=71,0.3.r0 isJumpBack=77,0.7.r0 isJumpBackHigh=81,0.7.r0 isStart=8b,0.0.r0
+local 00162F0C courseSerialIndex=5,0.2.r5 nextNerve=29,1.0.r0
+local 00163BE8 trampledNerve=65,1.0.r1 damageNerve=b1,1.0.r1 isDamage=7c,0.1.r0 isDead=55,0.7.r0 isDead2=a9,0.1.r0 sePitch=90,0.7.r3
+local 0016477C trampledNerve=65,1.0.r1 damageNerve=b1,1.0.r1 isDamage=7c,0.1.r0 isDead=55,0.7.r0 isDead2=a9,0.1.r0 sePitch=90,0.7.r3
+local 00165334 trampledNerve=66,1.0.r1 damageNerve=b3,1.0.r1 isDamage=7d,0.1.r0 isDead=55,0.7.r0 isDead2=aa,0.1.r0 sePitch=91,0.7.r3
+local 00163F40 isEye=0,0.4.r0 isAttacking=39,0.2.r0 isPressDown=43,0.2.r0 isShellAttack=9c,0.2.r0 isAttackSent=a7,0.2.r0 boomerang=7e,1.0.r6 boomerang2=86,1.1.r0
+local 00164AD4 isEye=0,0.4.r0 isAttacking=39,0.2.r0 isPressDown=43,0.2.r0 isShellAttack=9c,0.2.r0 isAttackSent=a7,0.2.r0 boomerang=7e,1.0.r6 boomerang2=86,1.1.r0
+local 00165694 isEye=0,0.4.r0 isAttacking=35,0.2.r0 isPressDown=3f,0.2.r0 isShellAttack=8c,0.2.r0 isShellAttack2=a7,0.2.r0 isAttackSent=b2,0.2.r0 boomerang=7a,1.0.r6 boomerang2=82,1.1.r0
+local 00164284 param=f,0.1.r6 boomerangs=1b,0.7.r6 statePressDown=47,0.17.r0 stateHipDropDown=6c,0.3.r0 stateFireBallDown=70,0.6.r0 stateTailDown=80,0.6.r0 stateAirDown=90,0.6.r0 stateAirPressDown=a0,0.6.r0 stateAirDie=b0,0.6.r0 stateAirDiePressDown=c0,0.6.r0
+local 00164E18 param=f,0.1.r6 boomerangs=1f,0.7.r6 statePressDown=4b,0.17.r0 stateHipDropDown=65,0.6.r0 stateFireBallDown=74,0.6.r0 stateTailDown=84,0.6.r0 stateAirDown=94,0.6.r0 stateAirPressDown=a4,0.6.r0 stateAirDie=b4,0.6.r0 stateAirDiePressDown=c4,0.6.r0
+local 00165A04 param=f,0.1.r6 boomerangs=1b,0.7.r6 statePressDown=47,0.17.r0 stateHipDropDown=6c,0.3.r0 stateFireBallDown=70,0.6.r0 stateTailDown=80,0.6.r0 stateAirDown=90,0.6.r0 stateAirPressDown=a0,0.6.r0 stateAirDie=b0,0.6.r0 stateAirDiePressDown=c0,0.6.r0
+local 00165EF4 isReceived=b,0.3.r0 reactionName=26,0.0.r5 up=b20 up2=b1020
+local 001662DC param=10,0.1.r4
+local 00360CB0 returnAccel=b20
+local 00360D1C dirToHost=b28
+local 00166130 boomerangTrans=0,0.21.r0 playerPos=0,0.23.r0 reach=0,0.36.s0
+local 001665B0 targetTrans=b18 front=1e,0.7.r0 actionName=a,1.0.r1
+local 0016669C playerPos=0,0.3.r0 maxDistanceSq=0,0.7.s4 distanceSq=19,0.12.s17 isFound=0,0.6.r6 pointPtr=0,0.10.r5 pointPtr2=6e,0.0.r5 maxDistanceSq2=6c,1.0.s16 distanceSq2=59,0.12.s17 oldPoint=39,0.0.r6

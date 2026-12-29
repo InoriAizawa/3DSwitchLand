@@ -1,0 +1,3 @@
+struct nw::ut::internal::RuntimeTypeInfo 4
+note nw::ut::internal::RuntimeTypeInfo Which class an object of the nw libraries is of: each class has one, and it points to its parent's.
+field nw::ut::internal::RuntimeTypeInfo 0 nw::ut::internal::RuntimeTypeInfo* mParent

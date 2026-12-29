@@ -1,0 +1,50 @@
+# Functions whose difference is meant (name, differences that are meant, in which worlds, why)
+_ZN11CoinRotaterC1Ev	memory at 0x[0-9a-f]+: 0x3c5cd0 in the game, 0x3c5ca0 in ours$	True	the table of its part ISceneObj: our compiler puts it where the game has that of another part
+_ZN2al18SwitchAreaDirectorC1Ev	memory at 0x[0-9a-f]+: 0x3ce40c in the game, 0x3ce3dc in ours$	True	the table of its part ISceneObj: our compiler puts it where the game has that of another part
+_ZN2al5SceneC1Ev	memory at 0x[0-9a-f]+: 0x3c77e8 in the game, 0x3c77ec in ours$	True	the table of its second part: ours stands one word later, as our compiler gives getAudioKeeper a place in the first one, too
+_ZN11CoinRotaterC2Ev	memory at 0x[0-9a-f]+: 0x3c5cd0 in the game, 0x3c5ca0 in ours$	True	the table of its part ISceneObj: our compiler puts it where the game has that of another part
+_ZN2al18SwitchAreaDirectorC2Ev	memory at 0x[0-9a-f]+: 0x3ce40c in the game, 0x3ce3dc in ours$	True	the table of its part ISceneObj: our compiler puts it where the game has that of another part
+_ZN2al5SceneC2Ev	memory at 0x[0-9a-f]+: 0x3c77e8 in the game, 0x3c77ec in ours$	True	the table of its second part: ours stands one word later, as our compiler gives getAudioKeeper a place in the first one, too
+_ZN2al14CollisionParts14makeEqualScaleEPN4sead9Matrix34fE	(memory at|returns) .* in ours$	u32(this + 0x144) & 0xFF not in (1, 2)	the game leaves the three factors unset for any other kind of scale
+_ZN2al28updateNerveStateAndNextNerveEPNS_9IUseNerveEPNS_5NerveE	returns 0x1 in the game, 0x[0-9a-f]*00 in ours$	True	a made-up state that returns a bool that is neither 0 nor 1: the game looks at the whole register
+_Z13func_0025590CPN4sead15FixedSafeStringILi64EEE	the game makes 0 calls, ours [1-9]	True	the string would have to be the game's own temporary on its stack, which it doesn't copy to itself
+_ZN2al8Collider7collideERKN4sead8Vector3fE	call \d+: the game calls (func_001EAA3C, ours sead::Vector3f::setAdd|sead::Vector3f::setAdd, ours func_001EAA3C)$	True	calcInterp always writes the move; when a mock doesn't, the game reads what a pointer left at that place on its stack
+_Z12_printf_wstrP11PrintfStatePKwi	call \d+ \(0x[0-9a-f]+\): argument 0 is 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	what wcrtomb would have written: the made-up one leaves it as it was
+func_0010B7C8	returns 0x	True	the checker hides two registers, in which the game passes the divisor on
+_ZN2nn6applet19cancelLibraryAppletEbPh	call \d+ \(func_00291B68\): argument 1 is 	True	the gap before the time, which stands in two registers
+_ZN2nn2fs14openRomArchiveEPPNS0_12RomFsArchiveEiiPvjb	call \d+ \(func_001ED870\): argument 1 is 	True	only the address of the function itself, which it does not take
+glUniform2i	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	the uniform is longer than two values in that world, so that what lies behind them on the stack is copied, too
+_Z11glUniform2iiii	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	the uniform is longer than two values in that world, so that what lies behind them on the stack is copied, too
+_ZN2nw3lyt6DrawerC1Ev	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0x(3f1a8c|3d8738) in ours$	True	our header's texture table is made with its object; the game leaves that to init
+_ZN2nw3lyt6DrawerC2Ev	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0x(3f1a8c|3d8738) in ours$	True	our header's texture table is made with its object; the game leaves that to init
+_ZN2nn3cec10MessageBoxC1Eb	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0x0 in ours$	True	our header's message ids are made empty with their object; the game leaves them as they are until the index is read
+_ZN2nn3cec10MessageBoxC2Eb	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0x0 in ours$	True	our header's message ids are made empty with their object; the game leaves them as they are until the index is read
+_ZN2nw4font16DispStringBufferC1Ei	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0xffffffff in ours$	True	our header has the first character in the object and makes its two colors white; the game's characters all lie behind the object, not made yet
+_ZN2nw4font16DispStringBufferC2Ei	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0xffffffff in ours$	True	our header has the first character in the object and makes its two colors white; the game's characters all lie behind the object, not made yet
+_ZN2nw4font14WideTextWriterC1Ev	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0xffffffff in ours$	True	our colors are white before initCharWriter, a made-up call here, sets all of them
+_ZN2nw4font14WideTextWriterC2Ev	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0xffffffff in ours$	True	our colors are white before initCharWriter, a made-up call here, sets all of them
+_ZN2nw3lyt12drawPaneTreeEPNS0_4PaneEii	argument 3 is 0x[0-9a-f]+ in the game, 0x0 in ours$	True	the third argument, which no drawSelf reads, is not set in the game
+_ZN21BunbunStateBattleBaseC1ERKN4sead10SafeStringEP6Bunbun	call 0: the game calls	True	the name is closed before the parent's constructor in the game, after it in ours, as the parent's declaration takes no name
+_ZN21BunbunStateBattleBaseC2ERKN4sead10SafeStringEP6Bunbun	call 0: the game calls	True	the name is closed before the parent's constructor in the game, after it in ours, as the parent's declaration takes no name
+_ZN2al14ResourceSystem14createResourceERKN4sead10SafeStringEPNS_16ResourceCategoryE	ours stopped: bad address 0x8 at 0x[0-9a-f]+, after call 3$	True	only when the name given lies on this function's own stack, where its copy is, which never happens
+_ZN2nw3gfx22OrthoProjectionUpdaterD1Ev	memory at 0x2a5df[0-9a-f]: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	only when the updater is its own allocator, which never happens
+_ZN2nw3gfx22OrthoProjectionUpdaterD2Ev	memory at 0x2a5df[0-9a-f]: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	only when the updater is its own allocator, which never happens
+_ZN2nw3gfx24FrustumProjectionUpdaterD1Ev	memory at 0x2a78[9a][0-9a-f]: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	only when the updater is its own allocator, which never happens
+_ZN2nw3gfx24FrustumProjectionUpdaterD2Ev	memory at 0x2a78[9a][0-9a-f]: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	only when the updater is its own allocator, which never happens
+_ZN2nw3gfx28PerspectiveProjectionUpdaterD1Ev	memory at 0x2a7dc[0-9a-f]: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	only when the updater is its own allocator, which never happens
+_ZN2nw3gfx28PerspectiveProjectionUpdaterD2Ev	memory at 0x2a7dc[0-9a-f]: 0x[0-9a-f]+ in the game, 0x[0-9a-f]+ in ours$	True	only when the updater is its own allocator, which never happens
+_ZN2al28ExecutorListIUseExecutorDrawC1EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN2al28ExecutorListIUseExecutorDrawC2EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN2al28ExecutorListLayoutDrawBottomC1EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN2al28ExecutorListLayoutDrawBottomC2EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN2al22ExecutorListLayoutDrawC1EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN2al22ExecutorListLayoutDrawC2EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN2al30ExecutorListIUseExecutorUpdateC1EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN2al30ExecutorListIUseExecutorUpdateC2EPKci	memory at 0x[0-9a-f]+: 0x3d7[0-9a-f]+ in the game, 0x0 in ours$	True	only when the memory given for the array is the object itself, which never happens
+_ZN5Dokan4initERKN2al13ActorInitInfoE	call 891: the game calls func_0027A9CC, ours 	True	only when operator new gives the Dokan itself again and again, which never happens
+_ZTVN2nw3snd12Sound3DActorE	\+0x(18|34)$	True	the function is written once, for sead::Audio3DActor, which holds one of these from 4 on: the game has the same address in both tables
+_ZTVN4sead15ResourceFactoryE	\+0x1[04]$	True	the function is pure in the game; clang writes no deleting destructor for an abstract class, but the game has one, so the class is not abstract here
+_ZTVN2al10SceneAudioE	\+0x24$	True	the destructor with the address of the second parent: the game has it as one function with what it calls, clang jumps to the other one
+_ZTVN2nw3snd8internal6driver18StreamDataLoadTaskE	\+0x8$	True	the destructor has no instruction of its own in the game: its address is a label in front of the parent's, which follows
+_ZN2nw3snd8internal21processDriverCommandsEPNS1_13DriverCommandE	argument 1 is 0x[0-9a-f]+ in the game, 0x1 in ours$	True	a bool: the game hands on the byte as it is, clang makes 0 or 1 of it
+_ZN2nn3fnd8DateTime14fromParametersEPS1_iiiiiii	memory at 0x[0-9a-f]+: 0x[0-9a-f]+ in the game, 0x0 in ours$	True	our header's constructor clears the time that setDate then sets

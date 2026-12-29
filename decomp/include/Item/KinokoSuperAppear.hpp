@@ -1,0 +1,12 @@
+#pragma once
+
+
+class KinokoSuperNrvAppearOnSpot;
+class KinokoSuperNrvPopUpAbove;
+class KinokoSuperNrvPopUpStop;
+class KinokoSuperNrvTakeOut;
+
+extern KinokoSuperNrvAppearOnSpot sKinokoSuperNrvAppearOnSpot;
+extern KinokoSuperNrvPopUpAbove sKinokoSuperNrvPopUpAbove;
+extern KinokoSuperNrvPopUpStop sKinokoSuperNrvPopUpStop;
+extern KinokoSuperNrvTakeOut sKinokoSuperNrvTakeOut;

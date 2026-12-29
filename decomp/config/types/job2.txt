@@ -1,0 +1,902 @@
+class 003C4894 ItemDirector
+class S_0024FDB0 al::ActorActionKeeper
+class S_00188838 al::RailKeeper
+class S_001CB794 al::SubActorKeeper
+class S_001EA898 al::Collider
+class S_C_003C4894_8 CountUpCoinPool
+class S_C_003C4894_C FireFlowerPool
+class S_C_003C4894_10 OneUpPool
+class S_C_003C4894_14 OneUpFastPool
+class S_001DF7F8 al::JointLookAtController
+class S_001C8314_14 al::ActionAnimInfo
+class C_003D6258 al::AnimPlayerMat
+same S_001C32D4 al::AnimPlayerMat
+class C_003D65A8 al::AnimPlayerSimple
+same S_002439F8 al::AnimPlayerSimple
+class S_0024E5D8 al::AnimResourceTable
+class S_001CD38C_ alNerveFunction::NerveActionCollector
+class C_003D5EBC al::PartsModel
+class S_0026D494 al::SwitchOnAreaGroup
+class S_001A135C al::SwitchKeepOnAreaGroup
+class S_00136430 al::CameraTicket
+class S_001493C8 al::CameraTicketId
+class S_002F26D8 al::Plane
+class S_00187A58 al::MtxConnector
+class S_001D41F8_10 al::ArrowHitInfoPool
+class C_003D61BC LifeTimer
+same S_001BFDAC C_003D61BC
+class C_003F3908 sead::ControlDevice
+same S_0039A6DC C_003F3908
+class C_003CF358 EnemyStateAirDamage
+class S_C_003CF358_10 EnemyStateAirDamageParam
+class C_003C29E8 EnemyStateAirDamageNrvStart
+class C_003C29F8 EnemyStateAirDamageNrvFall
+class C_003C2A08 EnemyStateAirDamageNrvLand
+class C_003C2A18 EnemyStateAirDamageNrvLandDie
+class C_003C2A28 EnemyStateAirDamageNrvFallOnActor
+class C_003CDB3C EnemyStateDownAction
+class C_003C2160 EnemyStateDownActionNrvDown
+class S_00279B1C EnemyStateBlowDownParam
+class S_00279AE0 EnemyStatePressDownParam
+class S_001952BC DemoSceneObjHolder
+class S_002429DC nw::snd::SoundPlayer
+class S_002428D0 nw::ut::MoveArray
+parent C_003CA8A0 C_003C6128
+parent C_003CA988 C_003C6210
+parent C_003CBD14 C_003C7264
+parent C_003D0A28 EnemyStateAirDamage
+parent C_003D0D1C EnemyStateAirDamage
+parent C_003D148C EnemyStateAirDamage
+parent C_003D1604 EnemyStateAirDamage
+parent C_003CFE4C EnemyStateDownAction
+parent C_003CFE78 EnemyStateDownAction
+parent C_003D05EC EnemyStateDownAction
+parent C_003D0618 EnemyStateDownAction
+parent C_003D0A68 EnemyStateDownAction
+same S_001EC0EC al::RailRider
+same S_001EBA84 al::HitSensor
+same S_00227674 C_003C5B9C
+same S_00227F84 C_003D4864
+same S_00227488 C_003C6210
+same S_00227580 C_003C6128
+same S_001BAF94 al::HitSensor
+same S_001CCEDC al::HitSensorKeeper
+same S_0024F124 al::HitSensorKeeper
+same S_001D21A8 al::ShadowMask
+same S_0024CC8C al::ShadowMask
+same S_001C8314 al::ActionAnimCtrl
+same S_00332C00 al::ActorParamHolder
+same S_00242B8C C_003D62A0
+same S_0024E5D8_ al::AnimResource
+same S_001C32C4 al::LiveActor
+same S_001D2BF0 al::LiveActor
+same S_001D2CE0 al::LiveActor
+same S_002922D8 al::LiveActor
+same S_001CD38C__4 al::NerveAction
+same S_0027ED24 al::PartsModel
+same S_00136430_ al::CameraTicketId
+same S_0025C8DC al::Triangle
+same S_0018F450 al::Triangle
+same S_001D41F8 al::CollisionDirector
+same S_00337264 al::Collider
+same S_00198BD8 EnemyStateAirDamage
+same S_00194C84 DemoSceneObjHolder
+same S_0027C164 nn::math::MTX33
+same S_0027C164_ nn::math::MTX33
+same S_0027C170 nn::math::MTX33
+same S_0027C170_ sead::Matrix34f
+enum Item/ItemType s32 { cItemType_None = 0, cItemType_Coin = 1, cItemType_Coin10 = 2, cItemType_CoinRandom10 = 3, cItemType_CoinInfinity = 4, cItemType_PopCoin = 5, cItemType_PopCoin3 = 6, cItemType_PopCoin5 = 7, cItemType_PopCoin5High = 8, cItemType_PopCoin10 = 9, cItemType_PopCoinRandom5 = 10, cItemType_OneUp = 11, cItemType_OneUpFast = 12, cItemType_KinokoSuper = 13, cItemType_KinokoSuperFast = 14, cItemType_FireFlower = 15, cItemType_FireFlowerForce = 16, cItemType_SuperLeaf = 17, cItemType_SuperLeafForce = 18, cItemType_SuperLeafNormal = 19, cItemType_SuperLeafSpecial = 20, cItemType_BoomerangFlower = 21, cItemType_BoomerangFlowerForce = 22, cItemType_SuperStar = 23, cItemType_Poison = 24, cItemType_PoisonFast = 25, cItemType_PatapataWing = 26, cItemType_AssistItem = 27, cItemType_Propeller = 28, cItemType_KickKoura = 29 }
+enum Library/LiveActor/HitSensorType s32 { cHitSensorType_Eye = 0, cHitSensorType_Player = 1, cHitSensorType_Npc = 2, cHitSensorType_Ride = 3, cHitSensorType_Enemy = 4, cHitSensorType_EnemyBody = 5, cHitSensorType_EnemyAttack = 6, cHitSensorType_KillerMagnum = 7, cHitSensorType_Dossun = 8, cHitSensorType_EnemySimple = 9, cHitSensorType_MapObj = 10, cHitSensorType_MapObjSimple = 11, cHitSensorType_Bindable = 12, cHitSensorType_CollisionParts = 13, cHitSensorType_KickKoura = 14, cHitSensorType_PlayerFireBall = 15, cHitSensorType_WooGanSandBody = 16 }
+struct al::RailSection C
+struct al::SubActorInfo C
+struct ItemPoolEntry 10
+struct PoisonPool A3C
+struct KinokoSuperPool A3C
+struct KinokoSuperFastPool A34
+struct BoomerangFlowerPool A3C
+struct PatapataWingPool A30
+struct AssistItemPool A30
+struct SuperLeafPool A3C
+struct SuperLeafSpecialPool A3C
+struct SuperStarPool A3C
+struct CountUpTimerPool A34
+struct KickKouraPool A38
+struct al::ShadowMask C4 al::LiveActor
+struct al::JointLocalAxisRotator 10
+struct al::JointLocalTransController 8
+struct al::JointLookAtInfo 88
+struct al::AnimResource 8
+struct al::Segment 18
+struct al::ArrowHitInfo 6C
+struct nn::math::MTX33 24
+size al::ActionAnimInfo 4C
+size al::CameraTicketId 10
+size al::Plane 10
+size EnemyStateAirDamageParam 28
+size EnemyStateBlowDownParam 1C
+size EnemyStatePressDownParam 18
+size DemoSceneObjHolder 48
+file sead::TaskBase Library/Sead/TaskBase
+file al::NerveStateBase Library/Nerve/NerveStateBase
+file EnemyStateAirDamage Enemy/EnemyStateAirDamage
+file EnemyStateDownAction Enemy/EnemyStateDownAction
+file al::NrvRailMoveMovement Library/Rail/RailMoveMovement
+file al::MapObjActor Library/MapObj/MapObjActor
+note ItemPoolEntry What one actor may still take out of a pool; a free entry holds the next free one in its first word.
+note ItemDirector Holds a pool of every kind of item; actors register for the items they may let out and take them from here.
+note 0026619C The name of the item follows the prefix in the object's name.
+note 00271108 Every hundredth coin adds a life.
+note 00223EE4 On a closed rail it is the whole length.
+note 0027D758 The attacker's own actor plays it, by the kind of attack.
+note 00270150 The second functor is taken when the object's Arg0 is set.
+note 001C8314 An animation without a name of its own is called like the action.
+note 00253764 Without a matrix the parts follow the parent's base matrix.
+note 00218948 The model is the parent's own with Break behind its name.
+note 002D5660 Takes MapPartsData/<name><number> if the placement names a number, ObjectData/<name> otherwise.
+note 00268178 One step for each object that the placement links as a child.
+note 00269A24 No camera without a CameraId in the placement.
+note 0027D5BC True if the vector was too short and is zero now.
+note 002F26D8 0 is no hit, 1 a hit and 3 a segment that lies in the plane.
+note 00136468 The sensor's actor passes the ring's plane with its next step.
+note al::ArrowHitInfo Where an arrow (a segment) hits a collision triangle.
+note 001D41F8 The number of triangles hit.
+note 00279ECC Without a collider the ground is at height 0.
+note 0026735C A level sound that nothing has to hold: its time is endless.
+note LifeTimer How long an item stays before it disappears.
+note 00280290 A fire ball or a kicked shell makes the item swell, message 0x3D turns it into 10 coins.
+note 00227EB4 Up from a floor, down from a ceiling and mirrored from a wall.
+note 002CEFD8 False, and the actor dead, for a MysteryBoxNormal or MysteryBoxPresent whose turn it isn't.
+note 0027128C It dies on floors whose code is 2 or 3 as well.
+note 002F1A70 Does nothing while another thread works on the method tree.
+note 001E2DB4 True once the state has ended.
+note EnemyStateAirDamageParam The names are those of the actor's own parameter file.
+note EnemyStateAirDamage An enemy that is trampled or hit in the air: it falls, bounces and lands.
+note 00198BD8 With another nerve if the floor takes message 0x34, by dying if the state is one of dying.
+note EnemyStateDownAction Stands still, plays one action and ends with it.
+note al::RailMoveMovement mMoveType is 0, 1 or 2; 2 moves with al::moveSyncRail.
+note EnemyStateBlowDownParam How an enemy flies away before it bursts: after mDownStep, or at a wall after mWallDownStep.
+note 002708D4 A negative figure takes the player's own; the objects are those of DemoSceneObjInfo in the stage's archive.
+note 0027A654 The coins that came out at the actor, no more than the host still has.
+note 002428D0 Doubles its memory when it is full, unless its size is fixed.
+note 001DBCE0 Without the flag the far distance is no reason to clip the actor.
+note 0027EC9C Listens only for the switch going on; 0027FAB0 listens for on and off.
+note 0027AC70 The same code as al::initCreateActorNoPlacementInfo.
+field al::LiveActor 10 const char* mActorName
+field al::LiveActor 30 al::HitSensorKeeper* mHitSensorKeeper
+field al::HitSensor 0 const char* mName
+field al::HitSensor 4 HitSensorType mType
+field al::HitSensor 8 sead::Vector3f mPosition
+field al::HitSensor 14 f32 mRadius
+field al::HitSensor 18 u16 mMaxSensorNum
+field al::HitSensor 1A u16 mSensorNum
+field al::HitSensor 1C al::HitSensor** mSensors
+field al::HitSensor 24 bool mIsValidBySystem
+field al::HitSensor 25 bool mIsValid
+field al::HitSensor 28 al::LiveActor* mParentActor
+field al::HitSensor 2C const sead::Vector3f* mFollowPos
+field al::HitSensor 30 const sead::Matrix34f* mFollowMtx
+field al::HitSensor 34 sead::Vector3f mFollowPosOffset
+field al::HitSensorKeeper 0 s32 mMaxSensorNum
+field al::HitSensorKeeper 4 s32 mSensorNum
+field al::HitSensorKeeper 8 al::HitSensor** mSensors
+field al::RailRider 0 al::Rail* mRail
+field al::RailRider 4 sead::Vector3f mPosition
+field al::RailRider 10 sead::Vector3f mDirection
+field al::RailRider 1C f32 mCoord
+field al::RailRider 20 f32 mSpeed
+field al::RailRider 24 bool mIsGoingToEnd
+field al::RailKeeper 0 al::Rail* mRail
+field al::RailKeeper 4 al::RailRider* mRailRider
+field al::RailSection 8 f32 mLengthToEnd
+field al::Rail 4 al::RailSection* mSections
+field al::Rail 8 s32 mSectionNum
+field al::Rail C s32 mPointNum
+field al::Rail 10 bool mIsClosed
+field al::SubActorInfo 0 al::LiveActor* mActor
+field al::SubActorInfo 8 u32 mSyncFlags
+field al::SubActorKeeper 0 al::LiveActor* mHostActor
+field al::SubActorKeeper 4 s32 mMaxSubActorNum
+field al::SubActorKeeper 8 s32 mSubActorNum
+field al::SubActorKeeper C al::SubActorInfo** mSubActors
+field al::LiveActorFlag 0 bool mIsDead
+field al::LiveActorFlag 1 bool mIsClipped
+field al::LiveActorFlag 2 bool mIsInvalidClipping
+field al::LiveActorFlag 3 bool mIsDrawClipping
+field al::LiveActorFlag 5 bool mIsHideModel
+field al::LiveActorFlag 6 bool mIsCollideOff
+field al::LiveActor 1C al::ActorActionKeeper* mActorActionKeeper
+field al::LiveActor 20 al::Collider* mCollider
+field al::LiveActor 2C al::NerveKeeper* mNerveKeeper
+field al::LiveActor 3C al::StageSwitchKeeper* mStageSwitchKeeper
+field al::LiveActor 40 al::RailKeeper* mRailKeeper
+field al::LiveActor 50 al::SubActorKeeper* mSubActorKeeper
+field al::LiveActor 54 al::LiveActorFlag mFlags
+field ItemPoolEntry 0 const al::LiveActor* mActor
+field ItemPoolEntry 4 const char* mActorName
+field ItemPoolEntry 8 s32 mRemainingNum
+field CountUpCoinPool 0 s32 mItemNum
+field CountUpCoinPool 4 s32 mMaxItemNum
+field CountUpCoinPool 8 C_003C5B9C** mItems
+field CountUpCoinPool 30 s32 mEntryNum
+field CountUpCoinPool 34 s32 mMaxEntryNum
+field CountUpCoinPool 38 ItemPoolEntry** mEntries
+field CountUpCoinPool 3C ItemPoolEntry* mFreeEntry
+field CountUpCoinPool A44 sead::SafeString mItemName
+field CountUpCoinPool A4C s32 mNextItemIndex
+field ItemDirector 8 CountUpCoinPool* mCountUpCoinPool
+field FireFlowerPool 0 s32 mItemNum
+field FireFlowerPool 4 s32 mMaxItemNum
+field FireFlowerPool 8 C_003C4648** mItems
+field FireFlowerPool 1C s32 mEntryNum
+field FireFlowerPool 20 s32 mMaxEntryNum
+field FireFlowerPool 24 ItemPoolEntry** mEntries
+field FireFlowerPool 28 ItemPoolEntry* mFreeEntry
+field FireFlowerPool A30 sead::SafeString mItemName
+field FireFlowerPool A38 s32 mNextItemIndex
+field ItemDirector C FireFlowerPool* mFireFlowerPool
+field OneUpPool 0 s32 mItemNum
+field OneUpPool 4 s32 mMaxItemNum
+field OneUpPool 8 C_003C6128** mItems
+field OneUpPool 34 s32 mEntryNum
+field OneUpPool 38 s32 mMaxEntryNum
+field OneUpPool 3C ItemPoolEntry** mEntries
+field OneUpPool 40 ItemPoolEntry* mFreeEntry
+field OneUpPool A48 sead::SafeString mItemName
+field OneUpPool A50 s32 mNextItemIndex
+field ItemDirector 10 OneUpPool* mOneUpPool
+field OneUpFastPool 0 s32 mItemNum
+field OneUpFastPool 4 s32 mMaxItemNum
+field OneUpFastPool 8 C_003CA8A0** mItems
+field OneUpFastPool 14 s32 mEntryNum
+field OneUpFastPool 18 s32 mMaxEntryNum
+field OneUpFastPool 1C ItemPoolEntry** mEntries
+field OneUpFastPool 20 ItemPoolEntry* mFreeEntry
+field OneUpFastPool A28 sead::SafeString mItemName
+field OneUpFastPool A30 s32 mNextItemIndex
+field ItemDirector 14 OneUpFastPool* mOneUpFastPool
+field PoisonPool 0 s32 mItemNum
+field PoisonPool 4 s32 mMaxItemNum
+field PoisonPool 8 C_003C7264** mItems
+field PoisonPool 1C s32 mEntryNum
+field PoisonPool 20 s32 mMaxEntryNum
+field PoisonPool 24 ItemPoolEntry** mEntries
+field PoisonPool 28 ItemPoolEntry* mFreeEntry
+field PoisonPool A30 sead::SafeString mItemName
+field PoisonPool A38 s32 mNextItemIndex
+field ItemDirector 18 PoisonPool* mPoisonPool
+field KinokoSuperPool 0 s32 mItemNum
+field KinokoSuperPool 4 s32 mMaxItemNum
+field KinokoSuperPool 8 C_003C6210** mItems
+field KinokoSuperPool 1C s32 mEntryNum
+field KinokoSuperPool 20 s32 mMaxEntryNum
+field KinokoSuperPool 24 ItemPoolEntry** mEntries
+field KinokoSuperPool 28 ItemPoolEntry* mFreeEntry
+field KinokoSuperPool A30 sead::SafeString mItemName
+field KinokoSuperPool A38 s32 mNextItemIndex
+field ItemDirector 20 KinokoSuperPool* mKinokoSuperPool
+field KinokoSuperFastPool 0 s32 mItemNum
+field KinokoSuperFastPool 4 s32 mMaxItemNum
+field KinokoSuperFastPool 8 C_003CA988** mItems
+field KinokoSuperFastPool 14 s32 mEntryNum
+field KinokoSuperFastPool 18 s32 mMaxEntryNum
+field KinokoSuperFastPool 1C ItemPoolEntry** mEntries
+field KinokoSuperFastPool 20 ItemPoolEntry* mFreeEntry
+field KinokoSuperFastPool A28 sead::SafeString mItemName
+field KinokoSuperFastPool A30 s32 mNextItemIndex
+field ItemDirector 24 KinokoSuperFastPool* mKinokoSuperFastPool
+field BoomerangFlowerPool 0 s32 mItemNum
+field BoomerangFlowerPool 4 s32 mMaxItemNum
+field BoomerangFlowerPool 8 C_003C9C1C** mItems
+field BoomerangFlowerPool 1C s32 mEntryNum
+field BoomerangFlowerPool 20 s32 mMaxEntryNum
+field BoomerangFlowerPool 24 ItemPoolEntry** mEntries
+field BoomerangFlowerPool 28 ItemPoolEntry* mFreeEntry
+field BoomerangFlowerPool A30 sead::SafeString mItemName
+field BoomerangFlowerPool A38 s32 mNextItemIndex
+field ItemDirector 28 BoomerangFlowerPool* mBoomerangFlowerPool
+field PatapataWingPool 0 s32 mItemNum
+field PatapataWingPool 4 s32 mMaxItemNum
+field PatapataWingPool 8 C_003C7538** mItems
+field PatapataWingPool 10 s32 mEntryNum
+field PatapataWingPool 14 s32 mMaxEntryNum
+field PatapataWingPool 18 ItemPoolEntry** mEntries
+field PatapataWingPool 1C ItemPoolEntry* mFreeEntry
+field PatapataWingPool A24 sead::SafeString mItemName
+field PatapataWingPool A2C s32 mNextItemIndex
+field ItemDirector 2C PatapataWingPool* mPatapataWingPool
+field AssistItemPool 0 s32 mItemNum
+field AssistItemPool 4 s32 mMaxItemNum
+field AssistItemPool 8 C_003C4218** mItems
+field AssistItemPool 10 s32 mEntryNum
+field AssistItemPool 14 s32 mMaxEntryNum
+field AssistItemPool 18 ItemPoolEntry** mEntries
+field AssistItemPool 1C ItemPoolEntry* mFreeEntry
+field AssistItemPool A24 sead::SafeString mItemName
+field AssistItemPool A2C s32 mNextItemIndex
+field ItemDirector 30 AssistItemPool* mAssistItemPool
+field SuperLeafPool 0 s32 mItemNum
+field SuperLeafPool 4 s32 mMaxItemNum
+field SuperLeafPool 8 C_003D5474** mItems
+field SuperLeafPool 1C s32 mEntryNum
+field SuperLeafPool 20 s32 mMaxEntryNum
+field SuperLeafPool 24 ItemPoolEntry** mEntries
+field SuperLeafPool 28 ItemPoolEntry* mFreeEntry
+field SuperLeafPool A30 sead::SafeString mItemName
+field SuperLeafPool A38 s32 mNextItemIndex
+field ItemDirector 34 SuperLeafPool* mSuperLeafPool
+field SuperLeafSpecialPool 0 s32 mItemNum
+field SuperLeafSpecialPool 4 s32 mMaxItemNum
+field SuperLeafSpecialPool 8 C_003CCB78** mItems
+field SuperLeafSpecialPool 1C s32 mEntryNum
+field SuperLeafSpecialPool 20 s32 mMaxEntryNum
+field SuperLeafSpecialPool 24 ItemPoolEntry** mEntries
+field SuperLeafSpecialPool 28 ItemPoolEntry* mFreeEntry
+field SuperLeafSpecialPool A30 sead::SafeString mItemName
+field SuperLeafSpecialPool A38 s32 mNextItemIndex
+field ItemDirector 38 SuperLeafSpecialPool* mSuperLeafSpecialPool
+field SuperStarPool 0 s32 mItemNum
+field SuperStarPool 4 s32 mMaxItemNum
+field SuperStarPool 8 C_003D553C** mItems
+field SuperStarPool 1C s32 mEntryNum
+field SuperStarPool 20 s32 mMaxEntryNum
+field SuperStarPool 24 ItemPoolEntry** mEntries
+field SuperStarPool 28 ItemPoolEntry* mFreeEntry
+field SuperStarPool A30 sead::SafeString mItemName
+field SuperStarPool A38 s32 mNextItemIndex
+field ItemDirector 3C SuperStarPool* mSuperStarPool
+field CountUpTimerPool 0 s32 mItemNum
+field CountUpTimerPool 4 s32 mMaxItemNum
+field CountUpTimerPool 8 C_003CDD28** mItems
+field CountUpTimerPool 14 s32 mEntryNum
+field CountUpTimerPool 18 s32 mMaxEntryNum
+field CountUpTimerPool 1C ItemPoolEntry** mEntries
+field CountUpTimerPool 20 ItemPoolEntry* mFreeEntry
+field CountUpTimerPool A28 sead::SafeString mItemName
+field CountUpTimerPool A30 s32 mNextItemIndex
+field ItemDirector 40 CountUpTimerPool* mCountUpTimerPool
+field KickKouraPool 0 s32 mItemNum
+field KickKouraPool 4 s32 mMaxItemNum
+field KickKouraPool 8 C_003D4CA4** mItems
+field KickKouraPool 18 s32 mEntryNum
+field KickKouraPool 1C s32 mMaxEntryNum
+field KickKouraPool 20 ItemPoolEntry** mEntries
+field KickKouraPool 24 ItemPoolEntry* mFreeEntry
+field KickKouraPool A2C sead::SafeString mItemName
+field KickKouraPool A34 s32 mNextItemIndex
+field ItemDirector 48 KickKouraPool* mKickKouraPool
+field ItemDirector 51 bool mIsLeafSpecial
+field ItemDirector 52 bool mIsOneUpDouble
+field ItemDirector 54 s32 mCreateNum
+field ItemDirector 58 s32 mOneUpCreateNum
+field C_003C5B9C 5D bool mIsPlayGetSe
+field C_003C5B9C 60 s32 mAppearDelay
+field al::ShadowMask 64 const sead::Matrix34f* mBaseMtx
+field al::ShadowMask 70 const char* mShadowName
+field al::ShadowMask 7C sead::Vector3f mSize
+field al::ShadowMask A0 sead::Vector3f mSizeRate
+field al::ShadowMask C0 bool mIsInvalid
+field al::ShadowKeeper 0 al::ShadowMask** mShadows
+field al::ShadowKeeper 4 s32 mMaxShadowNum
+field al::ShadowKeeper 8 s32 mFirstIndex
+field al::Rail 0 al::ByamlIter** mPointIters
+field al::JointLocalAxisRotator 0 void* mModifier
+field al::JointLocalAxisRotator 4 const f32* mDegree
+field al::JointLocalAxisRotator 8 u8 mAxis
+field al::JointLocalAxisRotator C s32 mJointIndex
+field al::JointLocalTransController 0 const sead::Vector3f* mTrans
+field al::JointLocalTransController 4 s32 mJointIndex
+field al::JointLookAtInfo 0 s32 mJointIndex
+field al::JointLookAtInfo 4 f32 mYawMin
+field al::JointLookAtInfo 8 f32 mYawMax
+field al::JointLookAtInfo C f32 mPitchMin
+field al::JointLookAtInfo 10 f32 mPitchMax
+field al::JointLookAtInfo 14 sead::Vector3f mJointUp
+field al::JointLookAtInfo 20 sead::Vector3f mJointSide
+field al::JointLookAtInfo 2C sead::Vector3f mJointFront
+field al::JointLookAtInfo 38 sead::Quatf mQuat
+field al::JointLookAtInfo 48 sead::Quatf mTargetQuat
+field al::JointLookAtInfo 58 bool mIsLooking
+field al::JointLookAtInfo 5C f32 mInterpoleRate
+field al::JointLookAtInfo 60 const sead::Matrix34f* mBaseJointMtx
+field al::JointLookAtInfo 64 sead::Vector3f mBaseFront
+field al::JointLookAtInfo 70 sead::Vector3f mBaseUp
+field al::JointLookAtInfo 7C sead::Vector3f mBaseSide
+field al::JointLookAtController 0 sead::Vector3f mTargetPos
+field al::JointLookAtController C const sead::Matrix34f* mBaseMtx
+field al::JointLookAtController 10 al::JointLookAtInfo* mInfos
+field al::JointLookAtController 14 s32 mMaxInfoNum
+field al::JointLookAtController 18 s32 mFirstIndex
+field al::JointLookAtController 1C s32 mInfoNum
+field al::JointLookAtController 20 bool mIsValid
+field al::JointLookAtController 21 bool mIsKeepQuatOutOfView
+field al::ModelCtr 20 C_003D62A0* mSklAnim
+field al::ModelCtr 24 al::AnimPlayerMat* mMatAnim
+field al::ModelCtr 28 al::AnimPlayerSimple* mMclAnim
+field al::ModelCtr 2C al::AnimPlayerSimple* mMtpAnim
+field al::ModelCtr 30 al::AnimPlayerSimple* mMtsAnim
+field al::ModelCtr 34 al::AnimPlayerSimple* mVisAnim
+field al::AnimResource 0 const char* mName
+field al::AnimResource 4 void* mResource
+field al::AnimResourceTable 0 s32 mResourceNum
+field al::AnimResourceTable 4 al::AnimResource* mResources
+field al::AnimPlayerSimple 18 al::AnimResource* mCurrentResource
+field alNerveFunction::NerveActionCollector 0 s32 mActionNum
+field alNerveFunction::NerveActionCollector 4 al::NerveAction* mFirstAction
+field al::NerveAction 4 al::NerveAction* mNext
+field al::NerveActionCtrl 0 s32 mActionNum
+field al::NerveActionCtrl 4 al::NerveAction** mActions
+field al::PartsModel 60 al::LiveActor* mParentActor
+field al::PartsModel 64 const sead::Matrix34f* mParentMtx
+field al::BreakModel 60 al::LiveActor* mParentActor
+field al::BreakModel 64 const sead::Matrix34f* mParentMtx
+field al::BreakModel 68 const char* mArchiveName
+field al::BreakModel 6C const char* mActionName
+field al::SwitchOnAreaGroup 0 al::AreaObjGroup* mAreaGroup
+field al::SwitchKeepOnAreaGroup 0 al::AreaObjGroup* mAreaGroup
+field al::CameraTicket 0 al::CameraTicketId* mId
+field al::CameraTicketId 0 const char* mName
+field al::CameraTicketId 4 s32 mPlacementCameraId
+field al::CameraTicketId 8 s32 mKind
+field al::CameraTicketId C const sead::Vector3f* mTrans
+field al::Plane 0 sead::Vector3f mNormal
+field al::Plane C f32 mDistance
+field al::Segment 0 sead::Vector3f mStart
+field al::Segment C sead::Vector3f mEnd
+field al::MtxConnector 0 sead::Matrix34f mBaseMtx
+field al::MtxConnector 30 const sead::Matrix34f* mParentMtx
+field al::ArrowHitInfo 0 al::Triangle mTriangle
+field al::ArrowHitInfo 5C f32 mDistance
+field al::ArrowHitInfo 60 sead::Vector3f mHitPosition
+field al::CollisionDirector 8 const al::CollisionPartsFilterBase* mPartsFilter
+field al::CollisionDirector C const al::TriangleFilterBase* mTriangleFilter
+field al::ArrowHitInfoPool 0 s32 mHitInfoNum
+field al::ArrowHitInfoPool 8 al::ArrowHitInfo** mHitInfos
+field al::CollisionDirector 10 al::ArrowHitInfoPool* mArrowHitInfoPool
+field al::LiveActorKit 28 al::CollisionDirector* mCollisionDirector
+field LifeTimer 4 al::LiveActor* mActor
+field LifeTimer C s32 mTime
+field C_003D4864 6C LifeTimer* mLifeTimer
+field sead::ControlDevice C u8 mId
+field sead::ControllerMgr C0 sead::ListNode mDeviceList
+field sead::ControllerMgr C8 s32 mDeviceNum
+field sead::ControllerMgr CC s32 mDeviceListOffset
+field al::NerveStateBase 8 bool mIsDead
+field EnemyStateAirDamage C al::LiveActor* mActor
+field EnemyStateAirDamageParam 0 const f32* mGravityTrampled
+field EnemyStateAirDamageParam 4 const f32* mGravityHit
+field EnemyStateAirDamageParam 8 const f32* mAirResistanceTrampled
+field EnemyStateAirDamageParam C const f32* mTrampleStrength
+field EnemyStateAirDamageParam 10 const f32* mFallStrengthHit
+field EnemyStateAirDamageParam 14 const f32* mReboundRateFloor
+field EnemyStateAirDamageParam 18 const f32* mReboundRateWall
+field EnemyStateAirDamageParam 1C const f32* mReboundMinSpeed
+field EnemyStateAirDamageParam 20 const f32* mAirResistanceAbyss
+field EnemyStateAirDamageParam 24 const f32* mGroundFriction
+field EnemyStateAirDamage 10 EnemyStateAirDamageParam* mParam
+field EnemyStateDownAction C al::LiveActor* mActor
+field al::RailMoveMovement C al::LiveActor* mActor
+field al::RailMoveMovement 10 f32 mSpeed
+field al::RailMoveMovement 14 s32 mMoveType
+field EnemyStateBlowDownParam 0 f32 mGravity
+field EnemyStateBlowDownParam 4 f32 mAirFriction
+field EnemyStateBlowDownParam 8 f32 mGroundFriction
+field EnemyStateBlowDownParam C f32 mVelocityH
+field EnemyStateBlowDownParam 10 f32 mVelocityUp
+field EnemyStateBlowDownParam 14 s32 mDownStep
+field EnemyStateBlowDownParam 18 s32 mWallDownStep
+field EnemyStatePressDownParam C s32 mGroundStep
+field EnemyStatePressDownParam 10 s32 mDownStep
+field EnemyStatePressDownParam 14 f32 mPlayerOffsetY
+field DemoSceneObjHolder 0 sead::Matrix34f mBaseMtx
+field DemoSceneObjHolder 30 al::LiveActor** mActors
+field DemoSceneObjHolder 40 s32 mActorNum
+field DemoSceneObjHolder 44 s32 mPlayerFigure
+field S_0015E800 A4 s32 mAppearedCoinNum
+field S_0015E800 A8 s32 mMaxCoinNum
+field C_003C5860 70 sead::Vector3f mTargetPos
+field C_003C5860 6C f32 mTargetDistance
+field nw::snd::SoundPlayer 4 nw::ut::internal::LinkListNode mSoundList
+field S_001D9C74 0 nw::snd::SoundPlayer* mSoundPlayer
+field nn::math::MTX33 0 f32 m[9]
+field al::ClippingActorInfo 14 u16 mFarClipFlag
+slot sead::TaskBase 14 void pauseCalcRec(bool isPaused)
+slot sead::TaskBase 18 void pauseDrawRec(bool isPaused)
+slot sead::TaskBase 1C void pauseCalcChild(bool isPaused)
+slot sead::TaskBase 20 void pauseDrawChild(bool isPaused)
+slot sead::TaskBase 08 const sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot al::NerveStateBase 18 bool update()
+slot EnemyStateAirDamage 20 const char* getStartActionName()
+slot EnemyStateAirDamage 24 const char* getFallActionName()
+slot EnemyStateAirDamage 28 const char* getLandActionName()
+slot EnemyStateAirDamage 2C bool isFallEnd()
+slot EnemyStateAirDamage 30 bool isTrampled()
+slot EnemyStateAirDamage 34 bool isDie()
+slot EnemyStateDownAction 20 const char* getActionName()
+slot sead::TaskBase 2C void enter()
+func 002775B8 al::ISceneObj* al::getSceneObj(s32 index)
+func 0024EDEC al::HitSensor* al::HitSensorKeeper::getSensor(const char* name)
+func 0024EDE4 al::HitSensor* al::getHitSensor(const al::LiveActor* actor, const char* name)
+func 00280284 const sead::Vector3f& al::getTrans(const al::LiveActor* actor)
+func 0027F3BC sead::Vector3f* al::getTransPtr(al::LiveActor* actor)
+func 0027F38C void al::setTrans(al::LiveActor* actor, const sead::Vector3f& trans)
+func 0027EE1C const sead::Quatf& al::getQuat(const al::LiveActor* actor)
+func 0027F3AC sead::Quatf* al::getQuatPtr(al::LiveActor* actor)
+func 0027E9D4 const sead::Vector3f& al::getScale(const al::LiveActor* actor)
+func 0026E73C sead::Vector3f* al::getRotatePtr(al::LiveActor* actor)
+func 0027D580 const sead::Vector3f& al::getGravity(const al::LiveActor* actor)
+func 0027C138 const sead::Vector3f& al::getRailDir(const al::LiveActor* actor)
+func 0011BA78 void rp::initItem(al::LiveActor* actor, const al::ActorInitInfo& info, ItemType itemType)
+func 00277EBC ItemType rp::findItemType(const char* typeName)
+func 0026619C ItemType rp::initItemByObjectName(al::LiveActor* actor, const al::ActorInitInfo& info, const char* prefix)
+func 0011BFD4 void rp::initItemSuperStar(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 0011C3EC void rp::initItemPoison(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 0011C974 void rp::initItemCountUpTimer(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00225CE0 void rp::initItemBoomerangFlower(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00226C90 void rp::initItemKinokoSuper(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00227354 void rp::initItemFireFlower(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00227980 void rp::initItemSuperLeaf(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002D0510 void rp::initItemSuperLeafAndKinokoSuper(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00277E54 void rp::initItemOneUp(al::LiveActor* actor, const al::ActorInitInfo& info, s32 num)
+func 0027B514 void rp::initItemPopCoin(al::LiveActor* actor, const al::ActorInitInfo& info, s32 num)
+func 0027EE2C void rp::initItemCountUpCoin(al::LiveActor* actor, const al::ActorInitInfo& info, s32 num)
+func 0011C108 void ItemDirector::registerAssistItem(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 0011C544 void ItemDirector::registerPatapataWing(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 0011C74C void ItemDirector::registerOneUpFast(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 0011C860 void ItemDirector::registerKinokoSuperFast(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 00225D0C void ItemDirector::registerBoomerangFlower(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 00226CBC void ItemDirector::registerKinokoSuper(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 00227380 void ItemDirector::registerFireFlower(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 002279C8 void ItemDirector::registerSuperLeaf(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 00227AD0 void ItemDirector::registerSuperLeafSpecial(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 00226DC4 void ItemDirector::registerOneUp(const al::LiveActor* actor, const char* actorName, s32 num, const al::ActorInitInfo& info)
+func 00226EEC void ItemDirector::registerCountUpCoin(const al::LiveActor* actor, const char* actorName, s32 num, const al::ActorInitInfo& info)
+func 00227BD8 void ItemDirector::registerPopCoin(const al::LiveActor* actor, const char* actorName, s32 num, const al::ActorInitInfo& info)
+func 0011C658 C_003CDD28* ItemDirector::getCountUpTimer(const al::LiveActor* actor)
+func 00227488 C_003C6210* ItemDirector::getKinokoSuper(const al::LiveActor* actor)
+func 00227580 C_003C6128* ItemDirector::getOneUp(const al::LiveActor* actor)
+func 002276D0 C_003C5B9C* ItemDirector::getCountUpCoin(const al::LiveActor* actor)
+func 00228044 C_003D4864* ItemDirector::getPopCoin(const al::LiveActor* actor)
+func 00227148 bool ItemDirector::isRemainCountUpCoin(const al::LiveActor* actor)
+func 0022813C bool ItemDirector::isRemainPopCoin(const al::LiveActor* actor)
+func 00227674 void C_003C5B9C::appearCountUp(s32 delay)
+func 00227F84 void C_003D4864::appearPopUp(const sead::Vector3f& trans, const sead::Vector3f& dir, bool isCountUp)
+func 00227004 void rp::appearCountUpCoinThreeThunk(al::LiveActor* actor, const sead::Vector3f& trans)
+func 00227008 void rp::appearCountUpCoinThree(al::LiveActor* actor, const sead::Vector3f& trans)
+func 0027D368 void rp::appearCountUpCoinThreeAbove(al::LiveActor* actor, const sead::Vector3f& trans)
+func 00269378 void rp::appearCountUpCoin(al::LiveActor* actor, const sead::Vector3f& trans)
+func 002271BC void rp::appearCoinByMsg(al::LiveActor* actor, u32 msg)
+func 002271E0 void rp::appearCoinByMsg(al::LiveActor* actor, const sead::Vector3f& trans, u32 msg)
+func 00227CE8 void rp::appearPopCoins(al::LiveActor* actor, const sead::Vector3f& pos, const sead::Vector3f& gravity, const sead::Vector3f& trans, f32 speedUp, s32 num, const sead::Quatf* quat)
+func 00268040 void rp::appearPopCoinsRandom(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Vector3f& dir, s32 num, f32 range, bool isCountUp)
+func 0026FB68 void rp::appearPopCoin(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Vector3f& dir, bool isCountUp)
+func 0026BEBC void rp::appearItemSuperLeaf(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 0026BF38 void rp::appearItemKinokoSuper(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 001367A8 void rp::getCoin(al::LiveActor* actor)
+func 00271108 void rp::addCoin()
+func 0012D174 bool C_003C6128::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 0012D31C void C_003C6128::initAfterPlacement()
+func 0012D5D4 void C_003C6128::control()
+func 0012D638 bool C_003C6210::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 0012D6D0 void C_003C6210::appearPopUpForwardByPose()
+func 0012DA14 void C_003C6210::control()
+func 0013C31C bool C_003C7264::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 0013C474 void C_003C7264::attackSensor(al::HitSensor* self, al::HitSensor* other)
+func 0013C400 void C_003C7264::appearPopUpByPose()
+func 00260F94 f32 al::getRailTotalLength(const al::LiveActor* actor)
+func 00260FA0 f32 al::Rail::getTotalLength()
+func 00260FBC void al::RailRider::move()
+func 00260E90 bool al::RailRider::isReachedEdge()
+func 00260F08 void al::RailRider::setCoord(f32 coord)
+func 001EC0EC void al::RailRider::moveToRailStart()
+func 00260F34 void al::calcRailPosAtCoord(sead::Vector3f* pos, const al::LiveActor* actor, f32 coord)
+func 00260F48 void al::Rail::calcPos(sead::Vector3f* pos, f32 coord)
+func 00271388 bool al::isRailReachedEdge(const al::LiveActor* actor)
+func 00271394 bool al::moveSyncRail(al::LiveActor* actor, f32 speed)
+func 0026948C f32 al::getRailCoord(const al::LiveActor* actor)
+func 0027D528 const sead::Vector3f& al::getRailPos(const al::LiveActor* actor)
+func 00242A30 void al::setRailPosToNearestPos(al::LiveActor* actor, const sead::Vector3f& pos)
+func 0026723C bool al::isClosedRail(const al::LiveActor* actor)
+func 00277D7C s32 al::getRailPointNum(const al::LiveActor* actor)
+func 0027D084 s32 al::getRailSectionIndex(const al::LiveActor* actor)
+func 00223EE4 f32 al::calcRailCoordToEdge(const al::LiveActor* actor)
+func 0027B604 void al::setSyncRailToStart(al::LiveActor* actor)
+func 002728B8 void al::validateShadow(al::LiveActor* actor, const char* shadowName)
+func 00272910 void al::invalidateShadow(al::LiveActor* actor, const char* shadowName)
+func 001D21A8 void al::ShadowMask::setInvalid(bool isInvalid)
+func 00273DD8 sead::Vector3f* al::getShadowSize(const al::LiveActor* actor, s32 index)
+func 00273BCC void al::setShadowSize(al::LiveActor* actor, const sead::Vector3f& size, s32 index)
+func 00277A9C sead::Vector3f* al::getShadowSize(const al::LiveActor* actor, const char* shadowName)
+func 00277A74 void al::setShadowSize(al::LiveActor* actor, const char* shadowName, const sead::Vector3f& size)
+func 00277AC4 void al::setShadowBaseMtx(al::LiveActor* actor, const sead::Matrix34f* mtx, const char* shadowName)
+func 001C1EE0 void al::setShadowSizeRateAll(al::LiveActor* actor, const sead::Vector3f& rate)
+func 00253FDC void al::setShadowLengthAll(al::LiveActor* actor, f32 length)
+func 0026C58C void al::expandClippingRadiusByShadowLength(al::LiveActor* actor, sead::Vector3f* clippingTrans, f32 shadowLength)
+func 00273C44 bool al::expandClippingRadiusToGround(al::LiveActor* actor, sead::Vector3f* clippingTrans, f32 checkLength)
+func 0027314C bool rp::trySetShadowLengthByArg(al::LiveActor* actor, const al::ActorInitInfo& info, s32 argIndex, sead::Vector3f* clippingTrans, bool isKeepShown)
+func 0027323C bool rp::trySetShadowLengthByArg(al::LiveActor* actor, const al::ActorInitInfo& info, s32 argIndex, bool isKeepShown)
+func 0027EFA8 void rp::initShadowByArg4AndArg5(al::LiveActor* actor, const al::ActorInitInfo& info, sead::Vector3f* clippingTrans)
+func 0013661C bool rp::tryInitShadowLengthByArg(al::LiveActor* actor, const al::ActorInitInfo& info, sead::Vector3f* clippingTrans, s32 argIndex)
+func 001366A8 bool rp::tryInitShadowLengthRateByArg(al::LiveActor* actor, const al::ActorInitInfo& info, sead::Vector3f* clippingTrans, s32 argIndex)
+func 00136540 bool rp::tryInitRingShadowByArg(al::LiveActor* actor, const al::ActorInitInfo& info, sead::Matrix34f* mtx, s32 argIndex)
+func 0026C680 bool al::tryGetArg(s32* arg, const al::ActorInitInfo& info, s32 index)
+func 00244CFC f32 al::getClippingRadius(const al::LiveActor* actor)
+func 00244D1C f32 al::ClippingActorHolder::getClippingRadius(const al::LiveActor* actor)
+func 0026E644 void al::initHitSensor(al::LiveActor* actor, s32 num)
+func 00260A04 al::HitSensor* al::addHitSensorEnemy(al::LiveActor* actor, const char* name, s32 maxSensorNum, const sead::Vector3f& offset, f32 radius)
+func 001EB944 void al::invalidateHitSensor(al::LiveActor* actor, const char* name)
+func 001EB958 void al::HitSensor::invalidate()
+func 00277AE8 void al::invalidateHitSensors(al::LiveActor* actor)
+func 001EB9C8 void al::setHitSensorPosPtr(al::LiveActor* actor, const char* name, const sead::Vector3f* pos)
+func 002700D8 f32 al::getSensorRadius(const al::LiveActor* actor)
+func 00277B30 void al::setSensorRadius(al::LiveActor* actor, const char* name, f32 radius)
+func 00277AFC void al::setSensorFollowPosOffset(al::LiveActor* actor, const char* name, const sead::Vector3f& offset)
+func 00277B1C const sead::Vector3f& al::getSensorFollowPosOffset(const al::LiveActor* actor, const char* name)
+func 001CCEDC al::HitSensorKeeper::HitSensorKeeper(s32 maxSensorNum)
+func 00271358 void al::calcDirBetweenSensorsH(sead::Vector3f* dir, const al::HitSensor* from, const al::HitSensor* to)
+func 0027A5B8 const sead::Vector3f& al::getActorTrans(const al::HitSensor* sensor)
+func 002785F0 bool al::isSensorNpc(const al::HitSensor* sensor)
+func 0027A4D0 bool al::isSensorEnemyAttack(const al::HitSensor* sensor)
+func 0027A500 bool al::isSensorEnemy(const al::HitSensor* sensor)
+func 0025872C void alSensorFunction::updateHitSensorsAll(al::LiveActor* actor)
+func 0026D5D8 void al::initJointLocalXRotator(al::LiveActor* actor, const f32* degree, const char* jointName)
+func 0023FDB4 void al::initJointLocalYRotator(al::LiveActor* actor, const f32* degree, const char* jointName)
+func 00267E10 void al::initJointLocalZRotator(al::LiveActor* actor, const f32* degree, const char* jointName)
+func 0023FDE4 void al::initJointLocalAxisRotator(al::LiveActor* actor, const f32* degree, s32 jointIndex, s32 axis)
+func 001E76B8 bool al::JointLocalAxisRotator::calcJoint(sead::Matrix34f* mtx, s32 jointIndex)
+func 002793B4 void al::initJointLocalTransController(al::LiveActor* actor, const sead::Vector3f* trans, const char* jointName)
+func 001DDCB0 bool al::JointLocalTransController::calcJoint(sead::Matrix34f* mtx, s32 jointIndex)
+func 0026CA4C al::JointLookAtController* al::initJointLookAtController(al::LiveActor* actor, s32 num)
+func 001E04D4 al::JointLookAtController::JointLookAtController(s32 num, const sead::Matrix34f* baseMtx)
+func 001DFB3C bool al::JointLookAtController::calcJoint(sead::Matrix34f* mtx, s32 jointIndex)
+func 002519A0 const sead::Matrix34f* al::getJointMtxPtr(const al::LiveActor* actor, const char* jointName)
+func 002785D4 bool al::isExistJoint(const al::LiveActor* actor, const char* jointName)
+func 001C8314 bool al::ActionAnimCtrl::start(const char* actionName)
+func 0024FDB0 bool al::ActorActionKeeper::startActionWithAnim(const char* actionName)
+func 00270634 bool al::tryStartActionIfExist(al::LiveActor* actor, const char* actionName)
+func 0024FD44 bool al::tryStartSklAnimIfExist(al::LiveActor* actor, const char* animName, s32 index)
+func 0024FD00 bool al::tryStartMatAnimIfExist(al::LiveActor* actor, const char* animName, s32 index)
+func 00265120 bool al::tryStartMtpAnimIfExist(al::LiveActor* actor, const char* animName)
+func 0024FCB0 bool al::tryStartMtsAnimIfExist(al::LiveActor* actor, const char* animName)
+func 0024FC60 bool al::tryStartVisAnimIfExist(al::LiveActor* actor, const char* animName)
+func 00271328 void al::startMclAnim(al::LiveActor* actor, const char* animName)
+func 00262578 const char* al::getPlayingSklAnimName(const al::LiveActor* actor, s32 index)
+func 0024E73C void al::startSklAnimForAction(al::LiveActor* actor, const char* animName, const char* actionName, s32 index)
+func 001C32C4 void al::startMatAnim(al::LiveActor* actor, const char* animName, s32 index)
+func 001C32D4 void al::AnimPlayerMat::startAnim(const char* animName, s32 index)
+func 0024E990 void al::startMtsAnim(al::LiveActor* actor, const char* animName)
+func 0024E9A0 bool al::AnimPlayerSimple::startAnim(const char* animName)
+func 00262560 const char* al::AnimPlayerSimple::getPlayingAnimName()
+func 0024E774 void C_003D62A0::startAnim(const char* animName, s32 index, const char* actionName)
+func 0024E948 void C_003D62A0::clearBlendAnims()
+func 001D2BF0 bool al::isMatAnimPlaying(const al::LiveActor* actor, const char* animName)
+func 00227CDC const char* al::getModelName(const al::LiveActor* actor)
+func 0026C97C const void* al::getActorParam(const al::LiveActor* actor, const char* paramName)
+func 00332C00 const void* al::ActorParamHolder::findParam(const char* paramName)
+func 0027A588 void al::startHitReaction(const al::LiveActor* actor, const char* reactionName)
+func 00252AAC void al::startHitReaction(const al::LiveActor* actor, const char* reactionName, const al::HitSensor* sensor, const al::HitSensor* otherSensor)
+func 0027A61C void al::startHitReactionBlowHitDirect(const al::LiveActor* actor, const al::HitSensor* sensor, const al::HitSensor* otherSensor)
+func 002784B4 void rp::startHitReactionBlowHitByMsg(u32 msg, const al::LiveActor* actor)
+func 0027D680 void rp::startHitReactionBlowHitByMsg(u32 msg, const al::LiveActor* actor, const al::HitSensor* sensor, const al::HitSensor* otherSensor)
+func 0027D758 void rp::startHitReactionAttackerByMsg(u32 msg, const al::HitSensor* self, const al::HitSensor* attacker)
+func 0026734C void al::startHitReactionDisappear(const al::LiveActor* actor)
+func 0026738C void al::startHitReactionHit(const al::LiveActor* actor)
+func 00278464 void al::startHitReactionBlowHit(const al::LiveActor* actor)
+func 00279E34 void al::startHitReactionDeath(const al::LiveActor* actor)
+func 0027D658 void al::startHitReactionPressDown(const al::LiveActor* actor)
+func 0027EC8C void al::startHitReactionBreak(const al::LiveActor* actor)
+func 00280268 void al::startHitReactionGet(const al::LiveActor* actor)
+func 0027FB3C void al::initNerveAction(al::LiveActor* actor, const char* actionName, alNerveFunction::NerveActionCollector* collector, s32 maxStateNum)
+func 001CD38C al::NerveActionCtrl::NerveActionCtrl(alNerveFunction::NerveActionCollector* collector)
+func 0027A5F4 bool al::isLessEqualStep(const al::IUseNerve* user, s32 step)
+func 0027D614 bool al::isLessStep(const al::IUseNerve* user, s32 step)
+func 0027F3C8 f32 al::calcNerveRate(const al::IUseNerve* user, s32 stepNum)
+func 0026945C f32 al::calcNerveSmoothRate(const al::IUseNerve* user, s32 stepNum)
+func 0026946C f32 al::calcSmoothRate(f32 rate)
+func 002709F4 bool al::listenStageSwitchOnAppear(al::IUseStageSwitch* user, const al::FunctorBase& onAppear)
+func 0027EC9C bool al::trySyncStageSwitchAppearOnly(al::LiveActor* actor)
+func 00279B5C bool al::isValidStageSwitchA(const al::IUseStageSwitch* user)
+func 00280530 bool al::initStageSwitchAppear(al::IUseStageSwitch* user, const al::ActorInitInfo& info)
+func 00270150 void rp::initItemAppearByStageSwitch(al::LiveActor* actor, const al::ActorInitInfo& info, const al::FunctorBase& onAppear, const al::FunctorBase& onAppearByArg)
+func 002693D0 bool al::tryGetArg4(s32* arg, const al::ActorInitInfo& info)
+func 00270894 bool al::tryGetArg1(f32* arg, const al::ActorInitInfo& info)
+func 002742FC bool al::tryGetArg3(f32* arg, const al::ActorInitInfo& info)
+func 00277AB0 bool al::tryGetArg8(f32* arg, const al::ActorInitInfo& info)
+func 0026724C bool al::tryGetTrans(sead::Vector3f* trans, const al::ActorInitInfo& info)
+func 00279BAC bool al::tryGetObjectName(const char** name, const al::ActorInitInfo& info)
+func 0024BB74 bool al::getByamlKeyBool(const al::ByamlIter& iter, const char* key)
+func 0024BB98 const char* al::getByamlKeyStringOrNULL(const al::ByamlIter& iter, const char* key)
+func 0024BBBC const char* al::getByamlKeyString(const al::ByamlIter& iter, const char* key)
+func 00243E10 bool al::tryGetArg(f32* arg, const al::ActorInitInfo& info, s32 index)
+func 0027ED24 void al::PartsModel::initPartsModel(al::LiveActor* parent, const al::ActorInitInfo& info, const char* archiveName, const sead::Matrix34f* parentMtx)
+func 00253764 al::PartsModel* al::createPartsModel(al::LiveActor* parent, const al::ActorInitInfo& info, const char* name, const char* archiveName, const sead::Matrix34f* parentMtx)
+func 0027F0B4 al::BreakModel::BreakModel(al::LiveActor* parent, const char* name, const char* archiveName, const sead::Matrix34f* parentMtx, const char* actionName)
+func 00218948 al::BreakModel* al::createBreakModel(al::LiveActor* parent, const al::ActorInitInfo& info, const sead::Matrix34f* parentMtx, const char* actionName)
+func 001EBE60 al::SubActorKeeper* al::initSubActorKeeperNoFile(al::LiveActor* actor, const al::ActorInitInfo& info, s32 maxNum)
+func 002742D8 al::SubActorKeeper* al::initSubActorKeeper(al::LiveActor* actor, const al::ActorInitInfo& info, const char* suffix, s32 maxNum)
+func 001CB71C static al::SubActorKeeper* al::SubActorKeeper::create(al::LiveActor* actor, const al::ActorInitInfo& info, const char* suffix, s32 maxNum)
+func 001CB794 al::SubActorKeeper::SubActorKeeper(al::LiveActor* actor, const al::ActorInitInfo& info, const char* suffix, s32 maxNum)
+func 001EBE84 void al::LiveActor::initSubActorKeeper(al::SubActorKeeper* subActorKeeper)
+func 001CB6C8 void al::SubActorKeeper::registerSubActor(al::LiveActor* actor, u32 syncType)
+func 0027ED18 void al::registerSubActorSyncClipping(al::LiveActor* actor, al::LiveActor* subActor)
+func 0027D118 al::LiveActor* al::getSubActor(const al::LiveActor* actor, const char* name)
+func 0027AC70 void al::initActorNoPlacementInfo(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00280584 void al::initMapPartsActor(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002D5660 void al::initMapPartsActorByPlacementName(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00277DD8 void al::initExecutorMapObjMovement(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 0026813C void al::initActorSeKeeper(al::LiveActor* actor, const sead::SafeString& userName, s32 maxSeNum)
+func 00271030 al::AudioKeeper* al::createAudioKeeper(const sead::SafeString& userName, s32 maxSeNum)
+func 00268178 void rp::createChildSteps(const al::ActorInitInfo& info, al::LiveActor* parent)
+func 001A135C al::SwitchKeepOnAreaGroup::SwitchKeepOnAreaGroup(al::AreaObjGroup* areaGroup)
+func 0026D494 al::SwitchOnAreaGroup* al::createSwitchOnAreaGroup(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 0026D514 al::SwitchKeepOnAreaGroup* al::createSwitchKeepOnAreaGroup(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002278D0 al::CameraTicket* al::initObjectCamera(const al::LiveActor* actor, s32 placementCameraId, const char* cameraName)
+func 002278C4 al::CameraTicket* al::initObjectCameraNoPlacementId(const al::LiveActor* actor, const char* cameraName)
+func 00269A24 al::CameraTicket* al::initObjectCamera(const al::LiveActor* actor, const al::ActorInitInfo& info, const char* cameraName)
+func 00271020 void al::updatePoseQuat(al::LiveActor* actor, const sead::Quatf& quat)
+func 00274310 void al::setQuat(al::LiveActor* actor, const sead::Quatf& quat)
+func 0027D518 const sead::Vector3f& al::getFront(const al::LiveActor* actor)
+func 0027A5D4 void al::calcFrontDirByQuat(sead::Vector3f* frontDir, const al::LiveActor* actor)
+func 0027D098 void al::calcUpDir(sead::Vector3f* upDir, const al::LiveActor* actor)
+func 0027D0D8 void al::calcSideDir(sead::Vector3f* sideDir, const al::LiveActor* actor)
+func 0027C0C0 void al::faceToDirection(al::LiveActor* actor, const sead::Vector3f& dir)
+func 0027E9E4 void al::setScaleAll(al::LiveActor* actor, f32 scale)
+func 00278438 f32 al::getScaleX(const al::LiveActor* actor)
+func 001EC52C f32 al::getScaleY(const al::LiveActor* actor)
+func 00279AB8 void al::addVelocity(al::LiveActor* actor, const sead::Vector3f& velocity)
+func 00270FBC void al::moveTransLocalAxis(al::LiveActor* actor, s32 axis, f32 distance)
+func 00224A74 void rp::moveTransLocalUp70(al::LiveActor* actor)
+func 00240E00 bool al::turnQuatToDirection(al::LiveActor* actor, const sead::Vector3f& dir, f32 degree)
+func 00241708 void al::rotateQuatLocalAxisDegree(sead::Quatf* outQuat, const sead::Quatf& quat, s32 axis, f32 degree)
+func 0026942C void al::setQuatRotatedLocalAxisDegree(al::LiveActor* actor, const sead::Quatf& quat, s32 axis, f32 degree)
+func 002783B4 void al::rotateQuatYDirDegree(sead::Quatf* outQuat, const sead::Quatf& quat, f32 degree)
+func 002698D4 void al::rotateQuatXDirDegree(sead::Quatf* outQuat, const sead::Quatf& quat, f32 degree)
+func 0026C750 void al::setQuatRotatedYDirDegree(al::LiveActor* actor, const sead::Quatf& quat, f32 degree)
+func 00274344 void al::setQuatRotatedXDirDegree(al::LiveActor* actor, const sead::Quatf& quat, f32 degree)
+func 0026C720 void rp::setQuatCoinRotateY(al::LiveActor* actor, const sead::Quatf& quat, f32 offsetDegree)
+func 0026EF60 void al::rotateQuatYDirRandomDegree(al::LiveActor* actor)
+func 00268230 void al::rotateVectorDegree(sead::Vector3f* vec, const sead::Vector3f& axis, f32 degree)
+func 002712F8 void al::rotateVectorDegreeY(sead::Vector3f* vec, f32 degree)
+func 0027D4D0 void al::makeQuatFrontUp(sead::Quatf* quat, const sead::Vector3f& front, const sead::Vector3f& up)
+func 00270124 void al::makeMtxUpSidePos(sead::Matrix34f* mtx, const sead::Vector3f& up, const sead::Vector3f& side, const sead::Vector3f& pos)
+func 0027D5BC bool al::normalizeOrZero(sead::Vector3f* vec)
+func 00272A04 void al::getRandomVector(sead::Vector3f* vec, f32 range)
+func 002F26D8 s32 al::calcSegmentPlaneHit(const al::Segment* segment, const al::Plane* plane, f32* hitRate)
+func 00136468 bool rp::isSensorPassThroughRing(const al::LiveActor* actor, const al::HitSensor* sensor)
+func 002791F0 void al::connectPoseQT(al::LiveActor* actor, const al::MtxConnector* connector)
+func 0032B9DC void al::MtxConnector::multQT(sead::Quatf* quat, sead::Vector3f* trans)
+func 001D41F8 s32 al::CollisionDirector::checkStrikeArrow(const sead::Vector3f& start, const sead::Vector3f& dir)
+func 0025C9E0 al::ArrowHitInfo* al::CollisionDirector::getStrikeArrowInfo(s32 index)
+func 0027A02C bool al::getFirstPolyOnArrow(sead::Vector3f* hitPosition, al::Triangle* triangle, const sead::Vector3f& start, const sead::Vector3f& dir, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter)
+func 00278470 bool al::isCollided(const al::LiveActor* actor)
+func 00279ECC bool al::isOnGround(const al::LiveActor* actor, u32 interval)
+func 00337264 const sead::Vector3f& al::Collider::getRecentOnGroundNormal(u32 interval)
+func 0027C158 void al::setCollisionSyncMtx(al::LiveActor* actor, const sead::Matrix34f* mtx)
+func 0026D264 bool al::isInDeathArea(const sead::Vector3f& position)
+func 001DB64C bool al::killIfInDeathArea(al::LiveActor* actor)
+func 0027128C bool rp::killByDeathAreaOrFloorCode(al::LiveActor* actor)
+func 00277D6C bool al::isMsgKickKouraAttack(u32 msg)
+func 0027D66C bool rp::isMsgTrample7Or10(u32 msg)
+func 002672F8 bool rp::isMsgRollingAttack15(u32 msg)
+func 00280410 bool rp::isMsgItemGet(u32 msg)
+func 0027A4E4 bool al::sendMsg53(al::HitSensor* receiver, al::HitSensor* sender)
+func 0027D63C bool al::sendMsg42(al::HitSensor* receiver, al::HitSensor* sender)
+func 001E34DC bool al::sendMsg52(al::HitSensor* receiver, al::HitSensor* sender)
+func 0027D564 bool al::sendMsgEnemyAttack(al::HitSensor* receiver, al::HitSensor* sender)
+func 0027A6BC bool al::isMsgPlayerBoomerangAttack(u32 msg)
+func 0027F328 bool al::isMsgUpperPunch(u32 msg)
+func 0027A530 bool rp::receiveMsgTrampleAndSetNerve(u32 msg, al::HitSensor* other, al::HitSensor* self, al::LiveActor* actor, const al::Nerve* nerve)
+func 00271094 S_00278B90* al::startSeByName(const al::IUseAudioKeeper* user, const sead::SafeString& soundName)
+func 002710B8 S_00278B90* al::AudioKeeper::startSeByName(const sead::SafeString& soundName, s32 param)
+func 0026735C void al::startLevelSeByName(const al::IUseAudioKeeper* user, const sead::SafeString& soundName)
+func 002708BC s32 rp::getPlayerFigure()
+func 0027F2B8 bool rp::isPlayerFigureMini()
+func 00270FA0 void LifeTimer::start(s32 time)
+func 001BFDAC void LifeTimer::end()
+func 0027A154 void al::onDrawClipping(al::LiveActor* actor)
+func 00292300 bool al::isEqualString(const char* a, const char* b)
+func 001CCDA8 void al::HitSensorKeeper::invalidate()
+func 00280290 bool rp::receiveMsgItemCommon(u32 msg, al::HitSensor* other, al::HitSensor* self, al::LiveActor* actor, al::NerveStateBase* scaleState)
+func 0027FF38 void rp::updateItemScaleState(al::LiveActor* actor, al::NerveStateBase* scaleState)
+func 0027F2CC bool rp::tryBreakSnow(al::LiveActor* actor)
+func 00227E94 void rp::boundFireBall(al::HitSensor* sensor, const sead::Vector3f& position, const sead::Vector3f& normal)
+func 00227EB4 void rp::boundFireBall(al::LiveActor* fireBall, const sead::Vector3f& position, const sead::Vector3f& normal)
+func 002CEFD8 bool rp::tryInitMysteryBoxKind(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 002F2A68 void sead::TaskBase::prepare()
+func 002F29CC void sead::TaskBase::enterCommon()
+func 0036F13C const sead::RuntimeTypeInfo::Interface* sead::TaskBase::getRuntimeTypeInfo()
+func 00223988 sead::TaskBase::~TaskBase()
+func 002F2A30 void sead::TaskBase::attachCalcAndDraw()
+func 00223640 bool sead::CriticalSection::tryLock()
+func 002F1A70 void sead::TaskMgr::tryDestroyTaskSync(sead::TaskBase* task)
+func 00223940 sead::ControlDevice* sead::ControllerMgr::getControlDevice(s32 id)
+func 001E2DB4 bool al::NerveStateBase::update()
+func 0025CC64 EnemyStateAirDamage::EnemyStateAirDamage(al::LiveActor* actor)
+func 00198AA4 void EnemyStateAirDamage::appear()
+func 0032D974 bool EnemyStateAirDamage::isFallEnd()
+func 0032D964 bool EnemyStateAirDamage::isTrampled()
+func 0032D96C bool EnemyStateAirDamage::isDie()
+func 00198BD8 bool EnemyStateAirDamage::tryLand()
+func 0025CEA4 EnemyStateDownAction::EnemyStateDownAction(al::LiveActor* actor)
+func 00184A64 void EnemyStateDownAction::appear()
+func 00279B1C EnemyStateBlowDownParam::EnemyStateBlowDownParam()
+func 00279AE0 EnemyStatePressDownParam::EnemyStatePressDownParam()
+func 00195320 DemoSceneObjHolder::DemoSceneObjHolder()
+func 00194C84 void DemoSceneObjHolder::init(const al::ByamlIter& iter, const al::ActorInitInfo& info, s32 playerFigure, al::LiveActor* playerModel, bool isUseModelHolder)
+func 002708D4 DemoSceneObjHolder* rp::createDemoSceneObjHolder(const char* stageName, const al::ActorInitInfo& info, s32 playerFigure, al::LiveActor* playerModel, bool isUseModelHolder)
+func 002708A8 void DemoSceneObjHolder::setPlayerFigure(s32 figure)
+func 002F2A60 void sead::TaskBase::enter()
+func 0012B910 void rp::startCounterCoinFlash(al::IUseNerve* counterCoin)
+func 002CCE48 void rp::flashCounterCoin()
+func 00136810 void rp::startCounterPlayerLeftFlash()
+func 002CD5D4 void rp::flashCounterPlayerLeft()
+func 002CF398 bool rp::addItemStockKinokoSuper(const sead::Vector3f& position)
+func 0028040C bool rp::isMsgItemGetOneUp(u32 msg)
+func 0027A654 s32 rp::appearCoinLimited(S_0015E800* coinHost, const al::LiveActor* actor, s32 coinNum)
+func 00272934 void C_003C5860::walkToTarget(s32 speedType)
+func 002429DC void nw::snd::SoundPlayer::stopAllSound(s32 fadeFrames)
+func 002429D4 void S_001D9C74::stopAllSound(s32 fadeFrames)
+func 002428D0 void nw::ut::MoveArray::pushBack(void* element)
+func 0027C164 void nn::math::MTX33Copy(nn::math::MTX33* out, const nn::math::MTX33* mtx)
+func 0027C170 void nn::math::MTX34ToMTX33(nn::math::MTX33* out, const sead::Matrix34f* mtx)
+func 001DBCE0 void al::invalidateFarClipping(al::LiveActor* actor)
+func 001BC898 void al::PartsModel::initPartsModelByFixFile(al::LiveActor* parent, const al::ActorInitInfo& info, const char* archiveName, const char* initFileSuffix, const char* fixFileSuffix)
+var 003F35D4 EnemyStateAirDamageNrvStart sEnemyStateAirDamageNrvStart
+var 003F35D8 EnemyStateAirDamageNrvFall sEnemyStateAirDamageNrvFall
+var 003F35DC EnemyStateAirDamageNrvLand sEnemyStateAirDamageNrvLand
+var 003F35E0 EnemyStateAirDamageNrvLandDie sEnemyStateAirDamageNrvLandDie
+var 003F35E4 EnemyStateAirDamageNrvFallOnActor sEnemyStateAirDamageNrvFallOnActor
+var 003F3480 EnemyStateDownActionNrvDown sEnemyStateDownActionNrvDown
+local 0011BA78 kickKouraPool=109,0.9.r6 itemNum=11d,0.0.r7 kickKoura=127,1.0.r5 itemCount=12c,0.10.r2 entry=146,0.0.r0 entryCount=14c,0.1.r1
+local 0011BFD4 pool=0,0.10.r6 itemNum=0,0.13.r7 superStar=1e,1.0.r5 itemCount=23,0.10.r2 entry=3d,0.0.r0 entryCount=43,0.1.r1
+local 0011C3EC pool=0,0.10.r6 itemNum=15,0.0.r7 poison=1c,1.0.r5 itemCount=21,0.10.r2 entry=3b,0.0.r0 entryCount=41,0.1.r1
+local 0011C974 pool=0,0.11.r6 itemNum=16,0.0.r7 countUpTimer=20,1.0.r5 itemCount=25,0.10.r2 entry=3f,0.0.r0 entryCount=45,0.1.r1
+local 0012D6D0 up=b38 quat=b28
+local 00136468 nextPos=b30 hitType=0,0.44.r0
+local 00136540 arg=b18 up=b30 side=b24
+local 0013661C shadowLength=b20 size=b1c isSet=b,1.0.r0
+local 001366A8 lengthRate=b28 size=b24 isSet=b,1.0.r0 shadowIndex=16,0.2.r3 shadow=14,1.0.r3
+local 0013C400 up=b30 quat=b20
+local 00194C84 actorModelName=bb0 objectName=bac luigiType=b88 marioType=b84 poleModelName=b80 actor=88,0.11.r0 demoSwitch=d5,0.1.r0 poleName=9f,0.7.r0 golePole=b7,0.5.r0 actorName=66,0.7.r0 demoActor=7e,0.5.r0
+local 001C1EE0 shadowIndex=b,0.1.r3
+local 001CB794 addActorNum=b68 isAlive=b5c partsModel=cb,1.0.r10 initYaml=0,0.8.r6 creatorNum=0,0.11.r9 objectName=78,0.6.k-132 modelName=78,0.10.k-56 initFileSuffix=78,0.14.k-104 className=78,0.18.k-128 fixFileSuffix=bd,0.9.k-104 initInfoIter=b1078 creatorIter=b1048
+local 001CD38C index=f,1.0.r0
+local 001D41F8 arrow=b40 end=b30 minX=11,0.17.s1 minY=26,0.2.s2 minZ=2c,0.2.s3 maxX=32,0.2.s4 maxY=38,0.2.s5 maxZ=3e,0.2.s6 hitNum=5f,0.10.r0
+local 001DFB3C infoIndex=e,0.3.r12 yawCos=96,0.64.s0 yaw=df,0.4.s16 pitchCos=e7,0.57.s0 pitch=134,0.0.s0 yawMin=13a,0.0.s1 yawMax=13a,0.0.s2 quatDot=1c8,0.20.s0 isNegative=1e4,1.1.r7 theta=1e7,0.0.s0 sinTheta=1e7,0.2.s0 oldQuatRate=1f1,1.0.s17 lengthSq=200,0.49.s1
+local 001E04D4 infos=13,0.2.r0
+local 001E76B8 rotate=b18 radian=7,0.9.s0 isCalc=18,0.7.r0
+local 00218948 archiveNameBuffer=b6c archiveName=b,0.13.r8 actorName=b,0.16.r0 breakModel=22,0.14.r4
+local 00227CE8 speedH=14,1.0.s17 upSpeed=0,0.5.s16 dir=b54 velocity=b48
+local 00227EB4 normalUp=0,0.14.s0 velocityY=14,0.10.s0 velocity=14,0.9.r0
+local 0023FDE4 callback=0,0.10.r4 rotator=1a,0.1.r0 functor=23,0.4.r0
+local 002428D0 capacityBits=0,0.3.r1 newCapacity=a,1.0.r5 newBuffer=15,0.6.r6 num=15,0.8.r7
+local 0024BB74 value=b8
+local 00260F48 railPart=b10 partCoord=bc
+local 0026619C objectName=b28 itemName=b20 itemType=13,0.0.r5 prefixLength=c,0.2.r8
+local 0026724C placedTrans=b20
+local 00268178 childNum=0,0.3.r0 childStep=f,0.1.r0 name=b38
+local 0026C58C oldRadius=0,0.13.s0 newRadius=17,0.4.s17 trans=b34 offset=b48
+local 0026C680 keyBuffer=b48 key=0,0.12.r4 value=b1c
+local 0026CA4C callback=0,0.8.r6 controller=1d,1.0.r5 functor=28,0.3.r0
+local 00270634 isStarted=b,0.3.r0 isSklStarted=10,0.4.r5 isMatStarted=10,0.9.r6 isMclStarted=10,0.13.r7 isMtpStarted=10,0.17.r8 isMtsStarted=10,0.21.r9
+local 0027083C halfAngle=0,0.3.s17 cosHalf=0,0.8.s16 sinHalf=0,0.9.s0
+local 002708D4 stagePath=bc0 figure=f,0.1.r7
+local 00271108 isOneUp=0,0.0.r0 effectPos=b24
+local 0027314C shadowLength=b24 size=b30
+local 0027323C shadowLength=b1c size=b28
+local 00273BCC shadowIndex=a,1.0.r0
+local 00273C44 clippingRadius=0,0.9.s17 distance=2a,0.12.s16 newRadius=3a,0.4.s17 groundPos=b60 trans=b74 checkDir=b3c offset=b54 isHit=0,0.38.r0
+local 002783B4 halfAngle=0,0.5.s0 cosHalf=0,0.11.s17 sinHalf=0,0.12.s0 rotateQuat=b30
+local 002793B4 callback=0,0.9.r6 controller=27,0.0.r5 functor=27,0.4.r0 jointIndex=20,0.3.r2
+local 0027A02C hitNum=0,0.17.r7 nearestIndex=16,0.0.r8 nearestDistance=16,0.1.s16
+local 0027A654 appearNum=0,0.4.r5 remainNum=a,1.0.r2
+local 0027C0C0 up=b30 quat=b20
+local 0027D098 mtx=b38
+local 0027D0D8 mtx=b38
+local 0027D368 popHeight=d,1.0.s17 coinPos=b50 playerPos=b44 heightDiff=f,0.6.s19 isMini=0,0.2.r0 isNear=f,0.23.r0 appearPos=b64 offset=b1044
+local 0027EFA8 shadowLength=b24 widthPercent=b3c widthRate=17,0.4.s0 size=b30
+local 0027F3C8 rate=11,1.0.s16
+local 00280290 coinPos=b1028
+local 002CEFD8 objectName=b18 boxName=9,0.4.r7 isNormal=f,0.4.r0
+local 002D5660 objectName=b250 actorName=b24c archiveName=b140
+local 002F26D8 dir=b20 dirDot=0,0.24.s2 rate=26,0.0.s1 hitType=0,0.15.r0
+local 00272934 moveAccel=0,0.0.s0 moveFriction=0,0.2.s2 turnDegree=0,0.3.s3

@@ -1,0 +1,4 @@
+var 003A2014 nn::Handle cCurrentProcess_003A2014
+var 003A20FC nn::Handle cCurrentProcess_003A20FC
+var 003A2100 nn::Handle cCurrentThread_003A2100
+var 003A2120 nn::Handle cCurrentThread_003A2120

@@ -1,0 +1,767 @@
+class 003B93C0 ItemStateAppearTakeOutNrvAppear
+class 003CBD14 KinokoPoisonFast
+class 003B776C CourseSelectStateStartNrvKinopioHousePresent
+class 003CBE94 KoopaPillarBreakModel
+class 003C1188 KoopaPillarBreakModelNrvWait
+class 003C1198 KoopaPillarBreakModelNrvBreak
+class 003CBF2C KoopaSequenceLv1
+class 003C196C KoopaSequenceLv1NrvWait
+class 003C197C KoopaSequenceLv1NrvDemoBattleStart
+class 003C198C KoopaSequenceLv1NrvDemoBattleMiddle
+class 003C199C KoopaSequenceLv1NrvDemoBattleEnd
+class 003C19AC KoopaSequenceLv1NrvFireNear
+class 003C19BC KoopaSequenceLv1NrvFireLong
+class 003C19CC KoopaSequenceLv1NrvJump
+class 003C19DC KoopaSequenceLv1NrvTurn
+class 003CBF5C KoopaSequenceLv2
+class 003C19F8 KoopaSequenceLv2NrvWait
+class 003C1A08 KoopaSequenceLv2NrvDemoBattleStart
+class 003C1A18 KoopaSequenceLv2NrvDemoBattleMiddle
+class 003C1A28 KoopaSequenceLv2NrvDemoBattleEnd
+class 003C1A38 KoopaSequenceLv2NrvTailAttack
+class 003C1A48 KoopaSequenceLv2NrvFireNear
+class 003C1A58 KoopaSequenceLv2NrvFireLong
+class 003C1A68 KoopaSequenceLv2NrvJump
+class 003C1A78 KoopaSequenceLv2NrvTurn
+class 003CBFBC KoopaStateTailAttack
+class 003C1B48 KoopaStateTailAttackNrvAttack
+class 003BBCE4 KuriboTailSearchNrvSwitchWait
+class 003BBCF4 KuriboTailSearchNrvWalk
+class 003BBD04 KuriboTailSearchNrvWaitSpin
+class 003BBD14 KuriboTailSearchNrvTurn
+class 003BBD24 KuriboTailSearchNrvJumpSign
+class 003BBD34 KuriboTailSearchNrvJump
+class 003BBD44 KuriboTailSearchNrvJumpWait
+class 003BBD54 KuriboTailSearchNrvLand
+class 003BBD64 KuriboTailSearchNrvAttack
+class 003BBD74 KuriboTailSearchNrvPressDown
+class 003BBD84 KuriboTailSearchNrvHipDropDown
+class 003BBD94 KuriboTailSearchNrvBlowDown
+class 003CC2BC PlayerActionBind
+class 003CC344 PlayerActionFall
+class 003CC474 PlayerActionWallSlide
+same S_0017533C IUsePlayerFrontWall
+class 003CE914 PlayerActionRolling
+class S_002D315C PlayerSplitVelocity
+same S_002520CC PlayerRollingParam
+class C_003D0ECC PlayerActionPropeller
+class C_003CFCBC PlayerActionSwimSquat
+class C_003D045C PlayerActionMove
+class C_003CC37C PlayerActionJump
+class C_003CC3B4 PlayerActionLand
+class C_003CC408 PlayerActionFreeSwim
+class C_003CC42C PlayerActionBrakeTurn
+class C_003CC450 PlayerActionWait
+class C_003CC4A8 PlayerMoveDistance
+class C_003CC900 PlayerDecoration
+class C_003CC998 PukupukuLoopRail
+class C_003BC338 PukupukuLoopRailNrvSwitchWait
+class C_003BC348 PukupukuLoopRailNrvSwimWait
+class C_003BC358 PukupukuLoopRailNrvFlySign
+class C_003BC368 PukupukuLoopRailNrvFlyWait
+class C_003BC378 PukupukuLoopRailNrvFlyEnd
+class C_003BC388 PukupukuLoopRailNrvPressDown
+class C_003BC398 PukupukuLoopRailNrvHipDropDown
+class C_003BC3A8 PukupukuLoopRailNrvBlowDown
+class C_003BF068 RailMoveMapPartsNrvStandBy
+class C_003BF07C RailMoveMapPartsNrvMoveSign
+class C_003BF090 RailMoveMapPartsNrvMove
+class C_003B24EC CounterTimeLimitNrvCount
+class C_003CCB78 SuperLeafSpecial
+class C_003B7424 SuperLeafSpecialNrvWait
+class C_003D589C WalkerStateChaseNrvChase
+class C_003D588C WalkerStateChaseNrvEnd
+class C_003C23A8 BlockStateCoin10NrvWait
+class C_003CCD8C BlockRailStraight
+class C_003CCE38 BoneRollerCoaster
+class C_003BD218 BoneRollerCoasterNrvWait
+class C_003BD228 BoneRollerCoasterNrvOnto
+class C_003BD238 BoneRollerCoasterNrvFall
+class C_003BD248 BoneRollerCoasterNrvRun
+class C_003BD258 BoneRollerCoasterNrvStop
+parent WalkerStateChaseNrvChase al::Nerve
+parent WalkerStateChaseNrvEnd al::Nerve
+same S_0016CDFC ItemStateAppearTakeOut
+same S_0016CDFC_10 ItemMoveParam
+same S_0016FC58 EnemyCounter
+same S_00170F84 NoteObjGenerator
+same S_0033005C LifeTimer
+same S_00171A70_ IUsePlayerBind
+same S_00171F10 PlayerProperty
+same S_00172230 PlayerProperty
+same S_00172314 PlayerProperty
+same S_00172530 PlayerProperty
+same S_00172C60 PlayerProperty
+same S_00172F9C PlayerInput
+same S_00173058 PlayerInput
+same S_001733CC PlayerInput
+same S_00172530_ PlayerInput
+same S_00172314_ PlayerInput
+same S_00172C60_ PlayerInput
+same S_00173690 PlayerInput
+same S_001A46C0 PlayerProperty
+same S_00176F74 al::HitSensor
+same S_00269258 WalkerStateParam
+same S_0036EA60_ nw::eft::System
+enum MapObj/NoteObjItem u8 { cNoteObjItem_SuperLeaf = 0, cNoteObjItem_FireFlower = 1, cNoteObjItem_BoomerangFlower = 2 }
+enum Player/PlayerPropellerState s32 { cPlayerPropellerState_WaitRise = 0, cPlayerPropellerState_Brake = 1, cPlayerPropellerState_Rise = 2, cPlayerPropellerState_Float = 3, cPlayerPropellerState_Fall = 4, cPlayerPropellerState_WaitFloat = 5 }
+enum Player/PlayerSwimSquatStateType s32 { cPlayerSwimSquatStateType_Start = 0, cPlayerSwimSquatStateType_Wait = 1, cPlayerSwimSquatStateType_Walk = 2 }
+struct NoteObjMelody 8
+struct PlayerSwimSquatState 8
+struct SensorTypeName 8
+size PlayerSplitVelocity 34
+file C_003CBCEC Item/ItemStateAppearTakeOut
+file F_0016CDFC Item/ItemStateAppearTakeOutExeAppear
+file C_003CBD14 Item/KinokoPoisonFast
+file F_0016CF98 Save/KinopioHousePresentDataRead
+file F_0016D068 Save/KinopioHousePresentDataRefill
+file F_0016D12C Save/KinopioHousePresentData
+file F_0016D27C Npc/KinopioPropeller
+file C_003CBE94 MapObj/KoopaPillarBreakModel
+file C_003CBF2C Boss/KoopaSequenceLv1
+file F_0016EA60 Boss/KoopaSequencePadding
+file C_003CBF5C Boss/KoopaSequenceLv2
+file C_003CBFBC Boss/KoopaStateTailAttack
+file C_003CC010 Enemy/KuriboTailSearch
+file F_00170304 Enemy/KuriboTowerChildExeWalkRail
+file F_001707BC Enemy/KuriboTowerChildExeHipDropPressDown
+file C_003CC158 Layout/ButtonBase
+file F_00170EFC Layout/ButtonBaseAudio
+file NrvNoteObjGenerator::NoteObjGeneratorNrvDisappear MapObj/NoteObjGeneratorNrvDisappear
+file F_00170F84 MapObj/NoteObjGeneratorExeDisappear
+file NoteObj MapObj/NoteObj
+file NoteObjGenerator MapObj/NoteObjGenerator
+file NrvNoteObjGenerator::NoteObjGeneratorNrvMove MapObj/NoteObjGeneratorNrvMove
+file F_001718F4 Scene/PatapataWingWarperStart
+file C_003CC294 Scene/PatapataWingWarper
+file C_003CC2BC Player/PlayerActionBind
+file C_003CC344 Player/PlayerActionFall
+file F_00171D74 Player/PlayerJumpSpeed
+file C_003CC474 Player/PlayerActionWallSlide
+file C_003CE914 Player/PlayerActionRolling
+file C_003D0ECC Player/PlayerActionPropeller
+file F_0017270C Player/PlayerWaterFlowBlend
+file C_003CFCBC Player/PlayerActionSwimSquat
+file F_00172EA0 Player/PlayerSwimVelocity
+file C_003D045C Player/PlayerActionMove
+file F_001735BC Player/PlayerSpeedConverge
+file C_003CF144 Player/PlayerStateInfo
+file C_003CC37C Player/PlayerActionJump
+file C_003CC3B4 Player/PlayerActionLand
+file F_00173F34 Player/PlayerActionGraphCurrent
+file C_003CC408 Player/PlayerActionFreeSwim
+file C_003CC42C Player/PlayerActionBrakeTurn
+file C_003CC450 Player/PlayerActionWait
+file C_003CC4A8 Player/PlayerMoveDistance
+file C_003CC900 Player/PlayerDecoration
+file C_003CC998 Enemy/PukupukuLoopRail
+file C_003CCA78 MapObj/RailMoveMapParts
+file C_003D0F58 Player/PlayerArrowChecker
+file F_00176A08 Sequence/PlaySessionAddCoin
+file F_00176A4C Sequence/PlaySessionAddTime
+file F_00176AF0 Sequence/PlaySessionSetTime
+file F_00176BE8 Sequence/PlaySessionPowerUp
+file F_00176C80 Sequence/PlaySessionDemoStage
+file C_003CCB10 Layout/CounterTimeLimit
+file C_003CCB78 Item/SuperLeafSpecial
+file F_0017734C Player/TreeAPlayerBinderExeSlideDown
+file F_0017753C Player/TreeAPlayerBinderExeCatch
+file C_003CCC40 Player/TreeAPlayerBinder
+file F_001779F0 Player/TreeAPlayerBinderEndBindByJump
+file C_003CCC90 Enemy/WalkerStateChase
+file F_00178084 Library/Effect/EffectSystemResourceInfo
+file F_001781E4 Library/LiveActor/SensorTypeByName
+file F_001784D0 MapObj/BlockStateCoin10ReceiveMsg
+file C_003CCCB8 MapObj/BlockStateCoin10
+file C_003CCD8C MapObj/BlockRailStraight
+file C_003CCE38 MapObj/BoneRollerCoaster
+note ItemStateAppearTakeOut An item from the player's stock: it is thrown up and a little to the front, and falls until it lands.
+note C_003B776C The player comes back from a Toad House and has taken its present: the house's icon is emptied.
+note 0016D12C Also starts the time until there is a present again.
+note KoopaPillarBreakModel The pieces of a broken pillar, which fly about in a random direction.
+note KoopaSequenceLv1 The first castle's fight: only fire and jumps.
+note KoopaSequenceLv2 The second castle's fight: like the first, and he hits with his tail when the player is behind him.
+note KoopaStateTailAttack Bowser swings his tail; it can hurt from the 26th frame on.
+note KuriboTailSearch Looks for the player, jumps close and swings its tail; the last one of an EnemyCounter leaves a Super Leaf.
+note 0021303C Falls; true while it stands on the ground.
+note NoteObjGenerator A big note that flies along its rail and leaves notes behind; whoever takes all of them in time gets the item.
+note 001710CC Plays the melody's next note, faster if the player is quick; the last note lets the item out.
+note NoteObj A musical note, placed or left behind by a NoteObjGenerator.
+note 001D5814 Pauses the other lines.
+note PlayerActionBind Something else moves the player: a pipe, a tree, a cannon; no propeller box can be put on meanwhile.
+note 00171D74 The faster the player runs, the higher the jump.
+note PlayerActionWallSlide The player clings to a wall for a moment, then slides down along it.
+note 00329CEC Where a wall jump goes: at first the way the player came from, mirrored by the wall, later straight away from the wall.
+note PlayerSplitVelocity The player's velocity taken apart: along the front, to the side and the rest, up and down.
+note PlayerRollingParam Virtual functions: start speed, frame from which the player brakes, brake rate to the front and to the side, acceleration and highest speed to the side, name of the animation without and with a propeller box.
+note PlayerActionRolling Rolls on, and can be steered as long as the animation runs; a raccoon hits with the tail instead.
+note C_003D0ECC Flying up and floating down with the propeller box; a rise is possible once until the player lands.
+note 001B7330 Pushes the player up for as long as the jump button is held, weaker at the end; true when the rise is over.
+note 00172134 Scales only the part of the velocity along the direction.
+note 001727A0 Starts SquatStart unless an animation is running that already ends in a crouch.
+note C_003CFCBC Crouching and creeping along the bottom under water.
+note 0019F200 The water carries the player along; walking against it for half a second makes them hold their ground.
+note 00172EA0 Takes the part along the direction out of the velocity and gives it back.
+note C_003D045C Walking and running; mAnimLevel goes from 0 for standing over 1 for walking and 2 for running to 3 for the dash with the star.
+note 0025285C Brings the speed closer to 0, by as much as stops a walking player within the frames.
+note C_003CC408 Swimming in any direction: the stick turns the body, a paddle pushes the player along it. No other action leads here.
+note C_003CC42C The turn after braking; the animation turns the model by itself, so the front is swapped at its end.
+note C_003CC900 A model on a joint of the player's model, such as the hands and the raccoon tail.
+note C_003CC998 A Cheep Cheep that goes around a rail; the rail's points say where it leaves the water and flies.
+note C_003CCA78 A map part that moves along its rail; a stage switch can start it and another one stop it.
+note 00176A08 True when the hundredth coin makes a 1-Up.
+note 00176BE8 The white raccoon suit is kept as the normal one.
+note C_003CCB10 The stage's timer; the music gets faster and the digits red for the last 100.
+note 001E8DD4 0 is the normal tempo, 2 the one for hurrying up.
+note C_003CCB78 The leaf that makes the player an invincible white raccoon after many misses.
+note C_003CCC90 The walker runs after the player until it loses sight of them.
+note 00190ADC True when there is no ground a step ahead of the actor.
+note C_003CCCB8 A block that gives a coin per hit, up to ten and only for a while after the first.
+note C_003CCE38 The skeleton coaster: starts when the player steps on it, rolls along block rails and falls where they end.
+note 00267730 Turns from one direction to the other by at most the limit; true when it gets there.
+note 001E8E88 Writes the variable of the sequence and of all its 16 tracks.
+note 0023F7A4 The offset is in milliseconds for type 0 and in ticks for type 1.
+note 001E8F6C Starts the same music over in the other tempo, at the place it had reached.
+field ItemStateAppearTakeOut C al::LiveActor* mActor
+field ItemStateAppearTakeOut 10 ItemMoveParam* mMoveParam
+field ItemStateAppearTakeOut 14 sead::Vector3f mRipplePos
+field ItemStateAppearTakeOut 20 bool mIsInWater
+field KinopioPropeller 6C bool mIsHideHead
+field KoopaPillarBreakModel 60 al::LiveActor* mPillar
+field KoopaPillarBreakModel 64 const char* mArchiveName
+field KoopaSequenceLv1 10 bool mIsUseBattleCamera
+field KoopaSequenceLv2 10 bool mIsUseBattleCamera
+field KoopaStateTailAttack C Koopa* mKoopa
+field KuriboTailSearch 64 f32 mJumpSpeedH
+field KuriboTailSearch 68 f32 mJumpSpeedV
+field KuriboTailSearch 6C EnemyStateBlowDown* mBlowDownState
+field KuriboTailSearch 70 EnemyStatePressDown* mHipDropDownState
+field KuriboTailSearch 74 EnemyCounter* mEnemyCounter
+field NoteObjMelody 0 const char* mBgmName
+field NoteObjMelody 4 s32 mNoteNum
+field NoteObjGenerator 60 al::LiveActorGroup* mNoteObjGroup
+field NoteObjGenerator 64 LifeTimer** mLifeTimers
+field NoteObjGenerator 68 f32 mMoveSpeed
+field NoteObjGenerator 6C f32 mNoteInterval
+field NoteObjGenerator 70 s32 mAppearNum
+field NoteObjGenerator 74 s32 mLifeTime
+field NoteObjGenerator 78 bool mIsStartedBgm
+field NoteObjGenerator 7C f32 mFramesSinceGet
+field NoteObjGenerator 80 s32 mMelodyIndex
+field NoteObjGenerator 84 NoteObjItem mItem
+field NoteObj 60 sead::Quatf mStartQuat
+field NoteObj 70 bool mIsGot
+field NoteObj 71 bool mIsFloat
+field NoteObj 78 sead::Vector3f mStartTrans
+field NoteObj 84 NoteObjGenerator* mGenerator
+field PlayerActionBind 10 bool mIsBindEnd
+field PlayerActionBind 14 IUsePlayerBind* mBindable
+field PlayerActionBind 18 PlayerTrigger* mTrigger
+field PlayerActionBind 1C C_003D0940* mDamageInvalidTimer
+field PlayerActionBind 20 PlayerAttack* mAttack
+field PlayerActionBind 24 C_003D0968* mWearBox
+field PlayerActionParts 18 IUsePlayerInputFrame* mInputTriggerResetter
+field PlayerActionWallSlide 8 PlayerActionParts* mParts
+field PlayerActionWallSlide C sead::Vector3f mWallNormal
+field PlayerActionWallSlide 18 bool mIsWallKeep
+field PlayerActionWallSlide 1C sead::Vector3f mReflectedFront
+field PlayerActionWallSlide 28 u32 mFrame
+field PlayerActionWallSlide 2C IUsePlayerFrontWall* mFrontWall
+field PlayerActionRolling 8 PlayerActionParts* mParts
+field PlayerActionRolling C C_003CE96C* mCollisionSizeChanger
+field PlayerActionRolling 10 u32 mFrame
+field PlayerActionRolling 14 PlayerRollingParam* mParam
+field PlayerActionRolling 18 PlayerTrigger* mTrigger
+field PlayerActionRolling 1C PlayerFigureStatus* mFigureStatus
+field PlayerActionRolling 20 IUsePlayerTailAttack* mTailAttack
+field PlayerActionRolling 24 C_003D0968* mWearBox
+field PlayerActionRolling 28 bool mIsTailAttack
+field PlayerSplitVelocity 0 PlayerProperty* mProperty
+field PlayerSplitVelocity 4 sead::Vector3f mSideDir
+field PlayerSplitVelocity 10 sead::Vector3f mFrontVelocity
+field PlayerSplitVelocity 1C sead::Vector3f mSideVelocity
+field PlayerSplitVelocity 28 sead::Vector3f mVerticalVelocity
+field PlayerActionRolling 2C s32 mTailAttackFrame
+field PlayerActionRolling 30 s32 mTailAttackEndFrame
+field PlayerActionRolling 34 s32 mSideAccelFrame
+field C_003D0ECC 60 C_003D1254* mPropeller
+field C_003D0ECC 64 C_003D0C30* mFlownFlag
+field PlayerActionPropeller 68 u32 mRiseFrame
+field C_003D0ECC 6C PlayerPropellerState mState
+field PlayerActionPropeller 70 u32 mSoundFrame
+field C_003D0ECC 74 f32 mGravityAccel
+field C_003D0ECC 78 bool mIsHoldJump
+field C_003D0ECC 79 bool mIsFlying
+field PlayerSwimSquatState 0 PlayerSwimSquatStateType mType
+field PlayerSwimSquatState 4 bool mIsChanged
+field C_003CFCBC 4 PlayerActionParts* mParts
+field C_003CFCBC 8 C_003CE96C* mCollisionSizeChanger
+field C_003CFCBC C C_003CF34C* mWaterFlow
+field C_003CFCBC 10 u32 mResistFlowFrame
+field C_003CFCBC 14 PlayerSwimSquatState* mState
+field C_003CFCBC 18 s32 mStartFrame
+field C_003CFCBC 1C PlayerCountdown* mCountdown
+field C_003D045C C IUsePlayerAnimator* mAnimator
+field C_003D045C 10 PlayerProperty* mProperty
+field C_003D045C 14 PlayerInput* mInput
+field C_003D045C 18 PlayerCollision* mCollision
+field C_003D045C 1C PlayerSound* mSound
+field C_003D045C 20 PlayerAttack* mAttack
+field C_003D045C 28 PlayerSuperStarDashCounter* mSuperStarDashCounter
+field C_003D045C 2C f32 mAnimLevel
+field C_003D045C 30 f32 mDashStartRate
+field C_003D045C 34 u32 mDashStartFrame
+field C_003D045C 38 s32 mFrame
+field C_003D045C 3C PlayerFigureStatus* mFigureStatus
+field C_003D045C 40 u32 mFullSpeedFrame
+field PlayerActionAir 57 bool mIsHoldJumpFromStart
+field C_003CC37C 58 s32 mHoldFrame
+field C_003CC37C 5C s32 mSoundFrame
+field C_003CC37C 60 PlayerJumpCounter* mJumpCounter
+field C_003CC37C 64 C_003D13E4* mGroundSpeedAverage
+field C_003CC37C 68 void* mMoveFrameResetter
+field C_003CC37C 6C C_003CC4A8* mMoveDistance
+field C_003CC3B4 C PlayerActionParts* mParts
+field C_003CC3B4 10 bool mIsAttackValid
+field C_003CC408 4 PlayerActionParts* mParts
+field C_003CC408 8 s32 mPaddleFrame
+field C_003CC42C 4 PlayerActionParts* mParts
+field C_003CC450 4 PlayerActionParts* mParts
+field C_003CC450 8 C_003D13E4* mGroundSpeedAverage
+field C_003CC900 68 bool mIsUpdateMovement
+field C_003CC900 6C C_003D04F4* mJointController
+field C_003CC998 60 f32 mMoveSpeed
+field C_003CC998 64 EnemyStateBlowDown* mBlowDownState
+field C_003CC998 68 EnemyStatePressDown* mHipDropDownState
+field C_003CC998 6C sead::Vector3f mClippingTrans
+field C_003CCA78 60 al::SwitchKeepOnAreaGroup* mSwitchKeepOnAreaGroup
+field C_003CCA78 64 al::SwitchOnAreaGroup* mSwitchOnAreaGroup
+field C_003CCA78 68 sead::Vector3f mClippingTrans
+field C_003CCB10 34 s32 mTimeStep
+field al::BgmLinePlayer 14 s32 mTempoMode
+field al::BgmLineDirector 39 bool mIsKeepHurryUp
+field C_003CCB78 64 ItemMoveParam* mMoveParam
+field C_003CCB78 68 C_003D6EE0* mScaleState
+field TreeAPlayerBinder 20 f32 mSlideSpeed
+field C_003CCC90 C al::LiveActor* mActor
+field C_003CCC90 10 sead::Vector3f* mFront
+field C_003CCC90 14 const WalkerStateParam* mParam
+field C_003CCC90 18 const WalkerStateChaseParam* mChaseParam
+field C_003CCC90 1C bool mIsEndWhenLost
+field C_003CCC90 20 s32 mLostStep
+field WalkerStateChaseParam 0 f32 mChaseAccel
+field WalkerStateChaseParam 4 s32 mChaseTimeOutOfSight
+field WalkerStateChaseParam 8 s32 mChaseTimeMax
+field WalkerStateChaseParam C f32 mTurnSpeedDegree
+field WalkerStateChaseParam 10 s32 mEndTime
+field WalkerStateChaseParam 14 bool mIsEndless
+field WalkerStateChaseParam 15 bool mIsEndByStatue
+field WalkerStateChaseParam 18 sead::FixedSafeString<32> mChaseActionName
+field WalkerStateChaseParam 44 sead::FixedSafeString<32> mEndActionName
+field WalkerStateParam 10 f32 mSightDistance
+field WalkerStateParam 14 f32 mSightDegreeH
+field WalkerStateParam 18 f32 mSightDegreeV
+field WalkerStateParam 1C f32 mFallCheckDistance
+field SensorTypeName 0 const char* mName
+field SensorTypeName 4 HitSensorType mType
+field C_003CCD8C 70 sead::Vector3f mFrontDir
+field C_003CCD8C 7C sead::Vector3f mUpDir
+field C_003CCD8C 88 sead::Vector3f mStartPos
+field C_003CCD8C 94 f32 mLength
+field C_003CCE38 60 BlockRailRider* mBlockRailRider
+field C_003CCE38 64 al::SwitchKeepOnAreaGroup* mSwitchKeepOnAreaGroup
+field C_003CCE38 68 al::SwitchOnAreaGroup* mSwitchOnAreaGroup
+field C_003CCE38 6C sead::Quatf mStartQuat
+field C_003CCE38 7C sead::Vector3f mFallVelocity
+field C_003CCE38 88 f32 mAccel
+field C_003CCE38 98 f32 mSpeed
+field C_003CCE38 9C f32 mWheelAngleL
+field C_003CCE38 A0 f32 mWheelAngleR
+field C_003CCE38 A4 f32 mWheelRotateSpeedL
+field C_003CCE38 A8 f32 mWheelRotateSpeedR
+field C_003CCE38 AC bool mIsFirstFall
+slot KuriboTailSearch 60 void setEnemyCounter(EnemyCounter* counter)
+slot ButtonPaneAnim 10 void show()
+slot ButtonPaneAnim 14 void hide()
+slot PlayerActionBind 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionBind 0C void moveCollision()
+slot PlayerActionBind 10 void move()
+slot PlayerActionBind 14 void setup()
+slot PlayerActionBind 18 void end()
+slot PlayerActionWallSlide 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionWallSlide 0C void moveCollision()
+slot PlayerActionWallSlide 10 void move()
+slot PlayerActionWallSlide 14 void setup()
+slot PlayerActionWallSlide 18 void end()
+slot PlayerActionWallSlide 1C void calcJumpDir(sead::Vector3f* outDir)
+slot PlayerActionRolling 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionRolling 0C void moveCollision()
+slot PlayerActionRolling 10 void move()
+slot PlayerActionRolling 14 void setup()
+slot PlayerActionRolling 18 void end()
+slot PlayerActionBind 08 bool isEnd()
+slot C_003D0ECC 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerStateInfo 04 bool isBindLong()
+slot PlayerStateInfo 30 bool isFallDown()
+slot PlayerStateInfo 38 bool isWaitOrMove()
+slot C_003CC4A8 00 const sead::Vector3f& getMoveDistance()
+slot C_003CF34C 00 const sead::Vector3f& getWaterFlow()
+slot C_003D1254 00 void on()
+slot C_003D1254 04 void off()
+slot C_003D1254 08 bool isOn()
+slot C_003D0C30 00 void setFlown()
+slot C_003D0C30 04 bool isFlown()
+slot C_003CFCBC 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot C_003CFCBC 0C void moveCollision()
+slot C_003CFCBC 10 void move()
+slot C_003CFCBC 14 void setup()
+slot C_003CFCBC 18 void end()
+slot C_003D045C 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot C_003D045C 0C void moveCollision()
+slot C_003D045C 10 void move()
+slot C_003D045C 14 void setup()
+slot C_003D045C 18 void end()
+slot C_003CC3B4 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot C_003CC3B4 0C void moveCollision()
+slot C_003CC3B4 10 void move()
+slot C_003CC3B4 14 void setup()
+slot C_003CC3B4 18 void end()
+slot C_003CC408 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot C_003CC408 0C void moveCollision()
+slot C_003CC408 10 void move()
+slot C_003CC408 14 void setup()
+slot C_003CC408 18 void end()
+slot C_003CC42C 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot C_003CC42C 0C void moveCollision()
+slot C_003CC42C 10 void move()
+slot C_003CC42C 14 void setup()
+slot C_003CC42C 18 void end()
+slot C_003CC450 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot C_003CC450 0C void moveCollision()
+slot C_003CC450 10 void move()
+slot C_003CC450 14 void setup()
+slot C_003CC450 18 void end()
+slot PlayerConst 10 f32 getGravityAccel()
+slot PlayerConst 3C u32 getBrakeFrame()
+slot PlayerConst 40 u32 getDashBrakeFrame()
+slot PlayerConst 44 u32 getSlowDownFrame()
+slot PlayerConst 48 u32 getWalkAccelFrame()
+slot PlayerConst 4C u32 getDashAccelFrame()
+slot PlayerConst 50 f32 getWalkTurnDegree()
+slot PlayerConst 54 f32 getDashTurnDegree()
+slot PlayerConst 58 f32 getMoveAnimRate()
+slot PlayerConst 5C u32 getDashStartAnimFrame()
+slot PlayerConst 60 u32 getDashStartBlendFrame()
+slot PlayerConst 64 f32 getMiniMoveAnimRate()
+slot PlayerConst 6C f32 getJumpFrontSnapDegree()
+slot PlayerConst 78 u32 getJumpHoldFrame()
+slot PlayerConst 90 f32 getFallSpeedMax()
+slot PlayerConst C4 f32 getMoveInputRateMin()
+slot PlayerConst 2DC f32 getSuperStarDashSpeed()
+slot PlayerConst 2FC f32 getSwimPaddleSpeed()
+slot PlayerConst 300 f32 getSwimPaddleSpeedMax()
+slot PlayerConst 304 f32 getSwimGravityAccel()
+slot PlayerConst 308 f32 getSwimFallSpeedMax()
+slot PlayerConst 30C f32 getSwimDashAccel()
+slot PlayerConst 310 f32 getSwimDashSpeedMax()
+slot PlayerConst 314 f32 getSwimWalkAccel()
+slot PlayerConst 318 f32 getSwimWalkSpeedMax()
+slot PlayerConst 31C f32 getSwimPaddleAccelH()
+slot PlayerConst 320 f32 getSwimPaddleSpeedMaxH()
+slot PlayerConst 324 f32 getSwimFloatAccel()
+slot PlayerConst 328 f32 getSwimFloatSpeedMax()
+slot PlayerConst 32C f32 getSwimBrakeRate()
+slot PlayerConst 33C f32 getWaterFlowKeepRate()
+slot PlayerConst 340 f32 getSwimTurnDegree()
+slot PlayerConst 354 f32 getFreeSwimYawDegree()
+slot PlayerConst 358 f32 getFreeSwimPitchDegree()
+slot PlayerConst 35C f32 getFreeSwimPaddleSpeed()
+slot PlayerConst 360 f32 getFreeSwimPaddleSpeedMax()
+slot PlayerConst 364 s32 getFreeSwimPaddleFrame()
+slot PlayerConst 368 f32 getFreeSwimAccel()
+slot PlayerConst 36C f32 getFreeSwimSpeedMax()
+slot PlayerConst 370 f32 getFreeSwimSlowDownRate()
+slot PlayerConst 374 f32 getFreeSwimBrakeRate()
+slot PlayerConst 378 f32 getFreeSwimSideBrakeRate()
+slot PlayerConst 3D8 s32 getSwimSquatEndFrame()
+slot PlayerConst 3DC f32 getPropellerRiseAccel()
+slot PlayerConst 3E0 u32 getPropellerRiseFrame()
+slot PlayerConst 3E4 u32 getPropellerRiseFrameMin()
+slot PlayerConst 3E8 u32 getPropellerRiseEndFrame()
+slot PlayerConst 3EC f32 getPropellerStartGravityAccel()
+slot PlayerConst 3F0 f32 getPropellerRiseGravityAccel()
+slot PlayerConst 3F4 f32 getPropellerFloatGravityAccel()
+slot PlayerConst 3F8 f32 getPropellerFloatSpeedMax()
+slot PlayerConst 3FC f32 getPropellerFallSpeedMax()
+slot PlayerConst 400 f32 getPropellerStartFallSpeed()
+slot PlayerConst 404 f32 getPropellerBrakeRate()
+slot PlayerConst 408 f32 getPropellerBrakeEndSpeed()
+slot PlayerConst 40C f32 getPropellerTurnRate()
+slot PlayerConst 410 f32 getPropellerSideSpeedRate()
+slot PlayerConst 414 f32 getPropellerMoveBrakeRate()
+slot PlayerConst 430 u32 getPropellerSoundFrame()
+slot PlayerConst 2B8 u32 getWallHitLandFrame()
+slot PlayerActionPropeller 30 bool isEnableCancel()
+slot PlayerActionPropeller 34 bool isFlying()
+slot PlayerActionPropeller 38 bool isRise()
+slot PlayerActionPropeller 3C bool isFloat()
+func 0016CDFC void ItemStateAppearTakeOut::exeAppear()
+func 0027B858 ItemStateAppearTakeOut::ItemStateAppearTakeOut(al::LiveActor* actor, ItemMoveParam* moveParam)
+func 0016CF50 KinokoPoisonFast::KinokoPoisonFast(const sead::SafeString& name)
+func 0016D10C void setKinopioHousePresentEmpty(s32 serialIndex)
+func 0016E798 KoopaPillarBreakModel::KoopaPillarBreakModel(al::LiveActor* pillar, const char* name, const char* archiveName)
+func 0016E958 KoopaSequenceLv1::KoopaSequenceLv1(Koopa* koopa)
+func 0016EC84 KoopaSequenceLv2::KoopaSequenceLv2(Koopa* koopa)
+func 0016F318 KoopaStateTailAttack::KoopaStateTailAttack(Koopa* koopa)
+func 0016F89C void KuriboTailSearch::startWaitSpin()
+func 0026C288 KuriboTailSearch::KuriboTailSearch(const sead::SafeString& name)
+func 0016F9B8 void KuriboTailSearch::limitVelocity()
+func 0021303C bool KuriboTailSearch::updateVelocity()
+func 00170F64 ButtonPaneAnim::ButtonPaneAnim(al::LayoutActor* layout, const char* groupName)
+func 001C7FBC void al::hidePaneGroup(al::LayoutActor* layout, const char* groupName)
+func 001C8254 void al::showPaneGroup(al::LayoutActor* layout, const char* groupName)
+func 00170F84 void NoteObjGenerator::exeDisappear()
+func 001710CC void NoteObjGenerator::onGetNote()
+func 00171828 NoteObjGenerator::NoteObjGenerator(const sead::SafeString& name)
+func 0033005C bool LifeTimer::isBlinkStep()
+func 003127B8 NoteObj::NoteObj(NoteObjGenerator* generator)
+func 00312868 NoteObj::NoteObj(const char* name)
+func 00312730 void NoteObj::appearAt(const sead::Vector3f& trans)
+func 001D5A24 void al::startNoteObjBgm(const char* name)
+func 001D3938 void al::BgmLineDirector::startNoteObjLine(const char* name)
+func 001BEEA0 void al::BgmLineNoteObj::start(const char* name)
+func 001D58F0 void al::playNoteObjBgmNote(s32 noteIndex, f32 tempoRate)
+func 001D367C void al::BgmLineDirector::playNoteObjLineNote(s32 noteIndex, f32 tempoRate)
+func 001EA67C void al::BgmLineNoteObj::playNote(s32 noteIndex, f32 tempoRate)
+func 001D567C void al::stopNoteObjBgm()
+func 001D3590 void al::BgmLineDirector::stopNoteObjLine(s32 fadeFrames)
+func 001D5814 void al::changeToNoteObjBgm()
+func 001D38F8 void al::BgmLineDirector::changeToNoteObjLine()
+func 001EA720 void al::BgmLineNoteObj::setTempoRate(f32 tempoRate)
+func 00171A70 PlayerActionBind::PlayerActionBind(IUsePlayerBind* bindable, PlayerTrigger* trigger, C_003D0940* damageInvalidTimer, PlayerAttack* attack, C_003D0968* wearBox)
+func 00171D5C PlayerActionFall::PlayerActionFall(PlayerActionParts* parts, S_00258C50* a2)
+func 00171D74 f32 rp::calcJumpSpeed(const sead::Vector3f& velocity, const sead::Vector3f& upDir, f32 speedRate)
+func 0017533C PlayerActionWallSlide::PlayerActionWallSlide(PlayerActionParts* parts, IUsePlayerFrontWall* frontWall)
+func 00174C28 void PlayerActionWallSlide::moveSide()
+func 00171F10 void PlayerProperty::setFrontAndFixUp(const sead::Vector3f& front)
+func 002520CC PlayerActionRolling::PlayerActionRolling(PlayerRollingParam* param, PlayerActionParts* parts, C_003CE96C* collisionSizeChanger, PlayerTrigger* trigger, PlayerFigureStatus* figureStatus, IUsePlayerTailAttack* tailAttack, C_003D0968* wearBox)
+func 001720D0 f32 rp::applyStickDeadZone(f32 value)
+func 002D3380 PlayerSplitVelocity::PlayerSplitVelocity(PlayerProperty* property)
+func 002D315C void PlayerSplitVelocity::addGravity(f32 accel)
+func 002D319C void PlayerSplitVelocity::setFallSpeed(f32 speed)
+func 002D3204 void PlayerSplitVelocity::scaleSide(f32 rate)
+func 002D3210 void PlayerSplitVelocity::scaleFront(f32 rate)
+func 002D321C void PlayerSplitVelocity::accelerateSide(PlayerInput* input, f32 accel, f32 brakeRate, f32 maxSpeed)
+func 002D332C void PlayerSplitVelocity::apply()
+func 001B79A4 PlayerActionPropeller::PlayerActionPropeller(PlayerActionParts* parts, S_00258C50* a2, C_003D1254* propeller, C_003D0C30* flownFlag)
+func 001B729C void PlayerActionPropeller::holdRiseSe()
+func 001B7330 bool PlayerActionPropeller::updateRise()
+func 00172134 void rp::scaleVelocityDir(sead::Vector3f* velocity, const sead::Vector3f& dir, f32 rate)
+func 001721D4 f32 rp::getPlayerFigureScale(const PlayerFigure* figure)
+func 001721F0 bool rp::isPlayerInputBack(const sead::Vector3f& input, const sead::Vector3f& front)
+func 00172230 bool rp::isPlayerInputBack(PlayerInput* input, const PlayerProperty* property, const sead::Vector3f& front)
+func 00172314 void rp::turnPlayerFrontToInput(PlayerProperty* property, PlayerInput* input)
+func 00172530 void rp::blendPlayerFrontToInput(PlayerProperty* property, PlayerInput* input, f32 rate)
+func 0017270C void rp::blendWaterFlow(sead::Vector3f* flow, S_002CD200* flowKeeper, const sead::Vector3f& pos)
+func 001727A0 bool rp::tryStartPlayerSquatAnim(IUsePlayerAnimator* animator)
+func 0019F59C PlayerActionSwimSquat::PlayerActionSwimSquat(PlayerActionParts* parts, C_003CE96C* collisionSizeChanger, C_003CF34C* waterFlow, PlayerCountdown* countdown)
+func 0019F000 void PlayerActionSwimSquat::updateGravity()
+func 0019F100 void PlayerActionSwimSquat::updateState()
+func 0019F200 void PlayerActionSwimSquat::updateWaterFlow()
+func 001B4D44 void PlayerCountdown::start()
+func 00172C60 void rp::calcPlayerSwimSquatVelocity(PlayerProperty* property, PlayerInput* input, f32 speed, f32 frontRate, f32 brakeRate)
+func 00172EA0 f32 rp::removeVelocityDir(sead::Vector3f* velocity, const sead::Vector3f& dir)
+func 00172F0C void rp::accelVelocityWithLimit(sead::Vector3f* velocity, const sead::Vector3f& dir, f32 accel, f32 maxSpeed)
+func 00172F9C f32 rp::calcPlayerSwimSpeedV(PlayerInput* input, f32 speed, f32 gravityAccel)
+func 00173058 void rp::updatePlayerSwimVelocityH(sead::Vector3f* velocity, PlayerInput* input, const PlayerProperty* property, PlayerCollision* collision, bool isPaddle)
+func 001733CC void rp::updatePlayerVelocityByInput(sead::Vector3f* velocity, const PlayerProperty* property, PlayerInput* input, f32 brakeAccel, f32 frontSpeedMin, f32 sideAccel)
+func 001A46C0 PlayerActionMove::PlayerActionMove(IUsePlayerAnimator* animator, PlayerProperty* property, PlayerInput* input, PlayerCollision* collision, PlayerSound* sound, PlayerAttack* attack, PlayerSuperStarDashCounter* superStarDashCounter, PlayerFigureStatus* figureStatus)
+func 001A3930 void PlayerActionMove::updateAnimRate(bool isBrake, f32 speed)
+func 001A3A50 void PlayerActionMove::updateAnimBlend(bool isBrake, f32 speed)
+func 00173578 f32 rp::accelPlayerSpeed(f32 speed, f32 maxSpeed, f32 accel)
+func 001735A8 f32 rp::cutPlayerSpeed(f32 speed, f32 minSpeed)
+func 0025285C f32 rp::brakePlayerSpeed(u32 brakeFrame, f32 speed)
+func 001735BC f32 rp::convergeSpeed(f32 speed, f32 target, f32 step)
+func 00173690 void rp::startPlayerJump(PlayerProperty* property, PlayerInput* input, PlayerCollision* collision, f32 speed)
+func 00173F04 PlayerActionLand::PlayerActionLand(PlayerActionParts* parts)
+func 00174838 PlayerActionFreeSwim::PlayerActionFreeSwim(PlayerActionParts* parts)
+func 00173F44 void PlayerActionFreeSwim::turnVelocityToUp()
+func 00258A4C void rp::rotateVec(sead::Vector3f* vec, const sead::Quatf& quat)
+func 001749C0 PlayerActionBrakeTurn::PlayerActionBrakeTurn(PlayerActionParts* parts)
+func 00174C10 PlayerActionWait::PlayerActionWait(PlayerActionParts* parts, C_003D13E4* groundSpeedAverage)
+func 00175408 PlayerMoveDistance::PlayerMoveDistance(PlayerProperty* property)
+func 002589F0 void rp::addPlayerGravity(PlayerProperty* property)
+func 001757C0 void PlayerDecoration::initJointController(C_003D04F4* jointController)
+func 001E77DC void PlayerDecoration::initExecutor(const al::ActorInitInfo& info)
+func 00176094 PukupukuLoopRail::PukupukuLoopRail(const sead::SafeString& name)
+func 0026949C bool al::moveSyncRailLoop(al::LiveActor* actor, f32 speed)
+func 00176758 RailMoveMapParts::RailMoveMapParts(const sead::SafeString& name)
+func 00176A08 bool PlaySession::addCoin()
+func 00176A4C void rp::addStageTimeLeft(s32 time)
+func 00176A98 void rp::advanceStageTime(s32 step)
+func 00176BE8 void rp::setPlaySessionFigure(s32 figure)
+func 00176C20 void rp::invalidateStageElapsedTime()
+func 00176DE8 CounterTimeLimit::CounterTimeLimit(al::LayoutInitInfo* info)
+func 001D35B4 void al::BgmLineDirector::startHurryUp()
+func 001D3798 void al::BgmLineDirector::endHurryUp()
+func 001D3838 void al::BgmLineDirector::setTempoMode(s32 mode)
+func 001E8DD4 void al::BgmLine::setTempoMode(s32 mode)
+func 001D57F8 void al::startHurryUpBgm()
+func 001D5964 void al::setHurryUpBgmTempo()
+func 0027A908 SuperLeafSpecial::SuperLeafSpecial(const sead::SafeString& name)
+func 002CFCA8 void rp::changePlayerFigureBySuperLeafSpecial(al::HitSensor* playerSensor)
+func 002CFD2C bool rp::addItemStockSuperLeafSpecial(const sead::Vector3f& position)
+func 0017734C void TreeAPlayerBinder::exeSlideDown()
+func 002587EC bool rp::isActorUpsideDown(const al::LiveActor* actor)
+func 00259360 WalkerStateChase::WalkerStateChase(al::LiveActor* actor, sead::Vector3f* front, const WalkerStateParam* param, const WalkerStateChaseParam* chaseParam, bool isEndWhenLost)
+func 00269258 bool rp::isPlayerInWalkerSight(al::LiveActor* actor, const sead::Vector3f& front, const WalkerStateParam* param)
+func 00190ADC bool al::isFallNextMove(const al::LiveActor* actor, f32 frontDistance, f32 upDistance, f32 downDistance)
+func 00178E5C BlockRailStraight::BlockRailStraight(const char* name)
+func 00179A3C BoneRollerCoaster::BoneRollerCoaster(const sead::SafeString& name)
+func 00179744 void BoneRollerCoaster::exeFall()
+func 0025851C bool al::isOnStageSwitchB(al::IUseStageSwitch* user)
+func 00267730 bool al::makeQuatRotationLimit(sead::Quatf* quat, const sead::Vector3f& from, const sead::Vector3f& to, f32 limitRadian)
+func 0026796C void al::setVelocityBlowDir(al::LiveActor* actor, const sead::Vector3f& dir, f32 speedH, f32 speedV)
+func 00257C28 void rp::updateItemMoveVelocity(al::LiveActor* actor, f32 accel, f32 gravity, f32 groundFriction, f32 airFrictionH, f32 airFrictionV)
+func 00260518 void al::startSklAnim(al::LiveActor* actor, const char* animName, s32 index)
+func 0036EA60 s32 nw::eft::System::SearchEmitterSetID(const sead::SafeString& name, s32 resId)
+func 001E9090 s32 al::BgmLine::readTrackVariable(s32 trackNo, s32 varNo)
+func 001E8E88 bool al::BgmLine::writeVariable(s32 varNo, s32 value)
+func 001E8F0C bool al::BgmLinePlayer::setTempoRate(f32 rate)
+func 001EA728 void al::BgmLineNoteObj::startFromTick(s32 tick)
+func 0023F79C void al::BgmLinePlayer::startFromTick(s32 tick)
+func 002503C4 bool al::BgmLine::start(const char* kind)
+func 001E92D4 bool al::BgmLinePlayer::start(const sead::SafeString& label, s32 offset)
+func 001E8F6C void al::BgmLinePlayer::restartInTempo()
+func 0025B840 s32 rp::getStageTimeLeft()
+var 003BEAC4 NoteObjMelody sNoteObjMelodies[6]
+var 003F0F64 const char* sSwimSquatAnimNames[3]
+var 003B15C8 f32 cSwimSquatAnimRates[3]
+var 003B249C s32 cCounterTimeLimitSignalTimes[3]
+var 003F30B8 WalkerStateChaseNrvChase sWalkerStateChaseNrvChase
+var 003F30BC WalkerStateChaseNrvEnd sWalkerStateChaseNrvEnd
+var 0043026C WalkerStateChaseParam sWalkerStateChaseParam
+local 0016CC70 frontDir=b3c isInWater=0,0.6.r0 frontVelocity=b58 upVelocity=b4c velocity=b30 frontVelocityInWater=b1048 upVelocityInWater=b1058 velocityInWater=b1030
+local 0027B858 effectKeeper=0,0.20.r0
+local 0016CDFC isLanded=0,0.3.r0 isInWater=11,0.3.r5 trans=3d,0.2.r0
+local 0016CF98 time=b20 isEmpty=b14
+local 0016D27C rootMtx=b48 upDir=b1070 sideDir=b1064 pos=b1058 propellerOffset=b18
+local 0016D3B4 headScale=b18 propellerModel=0,0.32.r0
+local 0016E71C breakDir=b18
+local 0016E850 isLookAtPlayer=b,0.1.r0
+local 0016EB60 isLookAtPlayer=b,0.1.r0
+local 0016F9B8 currentVelocity=0,0.1.r0 velocityX=0,0.4.s5 velocityY=13,0.2.G0 velocityZ=0,0.3.r0 velocity=b18 speed=0,0.14.s0 limitRate=18,0.0.s4
+local 0016FA4C appearFunctor=b28 blowDownState=1a,0.1.r0 hipDropDownState=25,0.7.r0
+local 00363454 quat=b,0.2.r5
+local 003634DC frontDir=b18
+local 00363614 isNearPlayer=9,0.6.r0
+local 0036379C playerPos=a,0.1.r5 toPlayer=b28 dirToPlayer=b1c
+local 00363884 playerPos=7,0.1.r5 toPlayer=b18 distance=19,1.0.s0
+local 00363A44 quat=1e,0.2.r5
+local 00363B3C quat=11,0.2.r5
+local 00170304 playerTrans=27,0.0.r0 playerY=27,0.7.G0 trans=27,0.3.r0 isFound=1e,0.5.r0 railPos=44,0.2.r5 toRailPos=b2c dirToRail=b38 front=5c,0.2.r0 cosAngle=5c,0.12.s16 velocity=b102c
+local 001707BC pressedHeight=c,0.2.s0 playerTrans=c,0.4.r0 targetY=c,0.7.s17 trans=c,0.8.r0 targetPos=b20 toTarget=b2c velocity=b38 gravity=4a,0.0.r0 upDir=b1038
+local 00170F18 idSet=0,0.4.r0
+local 00170F84 isBlink=16,0.2.r6 noteIndex=16,0.3.r5 lifeTimer=1d,0.1.r0
+local 001710CC tempoRate=e,1.0.s0 gotNum=13,0.1.r1 noteIndex=13,0.2.r0 noteObj=1f,0.1.r2 headPos=b1040 frontDir=b1034 upDir=b28 frontQuat=b50 itemQuat=b1050 isSuperOrMini=35,0.39.r0
+local 00279E84 velocity=0,0.6.r5
+local 003125B4 isReceived=10,0.1.r0
+local 0031265C quat=a,0.9.r0 trans=a,0.22.r0
+local 0017132C lifeTime=b20 itemType=b1c newGroup=4d,0.15.r0 noteObj=70,1.0.r6
+local 001715D0 trans=b,0.4.r0 pos=b18
+local 00171650 appearStep=0,0.2.r1 noteIndex=0,0.4.r0 sklAnimFrame=19,0.12.s16 mclAnimFrame=19,0.22.s0 noteMclAnimFrame=19,0.27.s16 lastNoteObj=45,0.3.r5 sklAnimFrame2=45,0.12.s16 mclAnimFrame2=45,0.22.s0 lastNoteMclAnimFrame=45,0.27.s16
+local 00171CF8 animName=b10
+local 00171D74 velocityH=b30 speed=0,0.19.s18 walkRate=1d,0.4.s1 overWalkSpeed=3b,0.11.s18 dashRate=3b,0.15.s1 dashRestRate=54,0.2.s0
+local 00171F10 sideLength=4c,0.11.s5 sideScale=5c,0.0.s3
+local 00174C28 velocity=0,0.17.r0 inputPower=0,0.44.s0 inputRate=33,0.3.s16 sideSpeedMax=3f,0.17.s0 speedLimit=3f,0.19.s0 sideSpeed=3f,0.24.s1 limitRate=61,0.0.s4
+local 00174E1C wallNormal=0,0.5.r0 reflectedFront=b1024 frontVec=0,0.47.r0 animName=b68 turnAxis=b74 turnQuat=b2030 turnMtx=b60
+local 00175030 wallHit=b68 isKeepReverse=f,0.11.F0 downDir=b40 slideAccel=b4c velocity=43,0.32.r0 speedMax=74,0.5.s0 speed=74,0.12.s4 limitRate=84,0.0.s3
+local 001752A8 upVec=0,0.10.r0 frontVec=1b,0.2.r0
+local 00329CEC frameMax=0,0.5.r0 rate=0,0.11.s0
+local 001720D0 sign=6,1.0.s4 rate=d,1.0.s1
+local 0018EC28 isWearBox=37,0.3.r0
+local 0018EE18 splitVelocity=b48 slowDownFrame=14,0.3.s0 sideSpeedMax=28,0.3.s16 sideBrakeRate=28,0.8.s17 sideAccel=28,0.11.s0
+local 002D315C gravityVelocity=b20
+local 002D319C fallVelocity=b30
+local 002D321C inputRate=0,0.17.s0 addVelocity=b38 speedSq=20,0.19.s0 limitRate=39,0.0.s0
+local 002D332C velocity=0,0.3.r5 horizontalVelocity=b28 newVelocity=b101c
+local 002D3380 restVelocity=b28 verticalVelocity=b101c
+local 00172134 dirSpeed=0,0.12.s0 dirVelocity=b30 scaledVelocity=b1030
+local 00172230 isBack=32,1.0.r0 inputDir=b34 frontDir=b20
+local 0017270C waterFlow=b2c keepRate=0,0.6.s0 keptFlow=b4c addFlow=b58
+local 001727A0 isSquatAnim=d0,0.7.r0 isStarted=dc,1.0.r0
+local 00172C60 velocityH=b38 inputDir=b78 sideDir=b5c inputPart=b50 frontPart=b68 newFront=b1078 targetVelocity=b44 velocityDiff=b1050 addVelocity=b1068 newVelocity=b2078
+local 0019F000 gravityVelocity=b40 fallSpeed=0,0.35.s16 overVelocity=b1034
+local 0019F100 nextType=19,0.1.r1
+local 0019F200 nextFrame=65,1.0.r0 flow=0,0.4.r0 inputAlongFlow=0,0.32.s18 flowSpeed=2f,0.4.s0 resistFrame=2f,0.6.s1 resistRate=39,0.0.s1 pushSpeed=43,0.1.s0 velocity=55,0.9.r1
+local 0019F3C0 animName=b18
+local 0019F434 velocityH=b2c velocityV=b20 velocity=b,0.18.r5
+local 0019F59C state=0,0.8.r0
+local 00172EA0 dirSpeed=0,0.10.s0 dirVelocity=b28
+local 00172F0C addVelocity=b28 speed=0,0.18.s0 limitRate=1b,0.0.s3
+local 00172F9C newSpeed=c,0.5.s16
+local 00173058 accel=96,0.7.s0 speedMax=96,0.8.s1 accelDir=96,0.9.r1 inputDir=b38 velocityDir=b44 frontDir=b103c sideVelocity=b1048 brakeRate=50,0.5.s16 moveDir=b58 addVelocity=b2048 paddleSpeedMax=a4,0.5.s16 walkSpeedMax=96,0.4.s16 dashSpeedMax=87,0.4.s16
+local 001733CC frontInput=0,0.18.s16 frontSpeed=1b,0.10.s0 newFrontSpeed=1b,0.24.s0
+local 00173578 newSpeed=0,0.4.s0
+local 001A3930 animRate=0,0.4.s16 dashAnimRate=0,0.5.s17 moveAnimRate=1d,0.0.s0
+local 001A3A50 dashStartRate=21,0.10.s0 walkRate=68,1.0.s0 moveWeight=6d,0.2.s1 blendRate=99,0.3.s2
+local 001A3D40 velocityH=b24 speed=0,0.21.s16 walkRate=41,0.4.s1 animName=b30
+local 001A3F00 moveInput=0,0.7.r7 isOnGround=0,0.11.r0 frontSpeed=66,0.3.s16 upSpeed=12,0.37.s17 sideSpeed=12,0.44.s18 isHoldDash=12,0.45.r0 brakeFrame=45,0.3.r8 nextFullSpeedFrame=57,1.0.r0 walkSpeedMax=4e,0.3.s0 newSideSpeed=5d,0.3.s20 isBrake=66,0.4.r6 isMove=6c,0.3.r0 superStarRate=90,0.12.s0 speedMax=a1,0.16.s18 starDashRate=a1,0.5.s18 targetSpeed=c3,0.15.s19 accel=de,0.10.s2 dashRate=11c,0.16.s18 newUpSpeed=17d,0.5.s17 fallSpeedMax=17d,0.8.s0 speedH=18f,0.62.s16
+local 0025285C newSpeed=f,0.5.s0 slowedSpeed=1b,0.5.s0
+local 0032CB4C typeInfo=14,0.3.r0 result=1d,1.0.r0
+local 0032D46C typeInfo=14,0.3.r0 result=1d,1.0.r0
+local 0032D0D0 typeInfo=14,0.3.r0 result=1d,1.0.r0
+local 0032CBDC typeInfo=15,0.3.r0 typeInfo2=2f,0.3.r0 typeInfo3=58,0.3.r0 typeInfo4=72,0.3.r0
+local 0032CE04 typeInfo=14,0.3.r0 typeInfo2=2f,0.3.r0 typeInfo3=49,0.3.r0 typeInfo4=63,0.3.r0 typeInfo5=7d,0.3.r0 typeInfo6=97,0.3.r0
+local 0032D160 typeInfo=1b,0.3.r0 typeInfo2=35,0.3.r0 typeInfo3=4f,0.3.r0
+local 0032D368 typeInfo=14,0.3.r0 typeInfo2=2e,0.3.r0
+local 00173690 velocityH=b24 jumpVelocity=b30
+local 00173788 jumpSpeed=1b,0.15.s16 velocity=1b,0.24.r0 speedMax=1b,0.32.s17 averageSpeed=1b,0.35.s0 speedH=45,0.4.s4 speedScale=4d,0.0.s3 snapDegree=86,0.3.s0 cosAngle=86,0.14.s17
+local 00173A98 seName=b10
+local 00173BD4 isJumpTurn=0,0.11.F0 isJumpBack=2b,0.8.r0 isRolling=55,0.8.r0 isWallHit=6d,0.7.F0
+local 00173F44 upVelocity=b18
+local 00173FD0 offsetMtx=b38
+local 0017401C stickXAbs=0,0.7.s0 stickX=16,0.4.s0 stickYAbs=3f,0.4.s0 stickY=4a,0.4.s0 yawAxis=16,0.10.r6 upSign=95,1.0.s1 isPaddle=99,0.4.r0 paddleSpeedMax=a1,0.45.s0 paddleSpeed=d1,0.12.s4 paddleLimitRate=e1,0.0.s3 isPaddleAnim=e8,0.8.r0 isPaddleAnimEnd=ff,0.4.r0 isEndPaddle=105,1.0.r0 isSwimUp=119,0.4.r0 isStartWait=1bd,1.0.r0 isStartSwim=12a,1.0.r0 speed=163,0.12.s4 speedMax=163,0.5.s0 limitRate=173,0.0.s3 upSpeed=1ca,0.13.s0 velocity=1ca,0.26.r6
+local 00258A4C quatX=0,0.6.s7 quatY=0,0.0.s4 quatZ=0,0.2.s5 quatW=0,0.7.s6 vecX=0,0.5.s10 vecY=0,0.3.s9 vecZ=0,0.1.s8 rotX=0,0.15.s0 rotY=0,0.16.s1 rotZ=0,0.17.s2 rotW=0,0.19.s6
+local 00174854 isOnGround=0,0.5.r0
+local 0017489C turnAxis=b3c turnQuat=b20 turnMtx=b1070 animName=b28
+local 0017493C backDir=b18
+local 001749E8 isTriggerDash=0,0.12.F0 animName=b10
+local 00174AB0 isStartWait=15,1.0.r0 isStartDashSign=34,1.0.r0 checkAnimName=b20 startAnimName=b18
+local 001755CC offsetMtx=b38
+local 001757D4 rotate=0,0.29.r5
+local 00175CF8 result=13,0.0.r0 pressNerve=1e,1.0.r0
+local 00175E70 blowDownState=23,0.4.r0 hipDropDownState=32,0.7.r0
+local 00176004 railDir=11,0.4.r0 frontDir=b18
+local 0026949C isLooped=12,1.0.r5
+local 00176478 moveStartFunctor=b28 standByFunctor=b1028 moveMovement=1b,0.1.r0
+local 00176700 trans=5,0.1.r0 trans2=e,0.1.r0
+local 001767C0 isAdded=4,1.0.r0 position=6,0.3.r12 wordIndex=6,0.12.r5 newNormal=6,0.14.r1 newTriangle=6,0.31.r1
+local 00176944 vectorSize=0,0.4.r6 positions=0,0.8.r0 normals=10,0.2.r0 triangles=1b,0.8.r0
+local 001B7EB4 hitNum=0,0.9.r0 hitInfo=e,0.1.r0
+local 0032EA90 soundCode=0,0.2.r0
+local 00176A08 coinNum=0,0.1.r1 isOneUp=4,1.2.r0
+local 00176A4C timeLeft=0,0.6.r1
+local 00176A98 timeLeft=b,0.1.r1
+local 00176AF0 timeLeft=0,0.3.r1
+local 00176BE8 powerUp=0,0.2.r1
+local 00176DE8 stageTime=b18
+local 001EA67C startNote=d,0.7.r0
+local 00258834 timeLeft=0,0.2.r5 signalTime=c,0.0.r1
+local 00177018 appearOnSpotState=17,0.4.r0 popUpForwardState=21,0.6.r0 popUpAboveState=30,0.6.r0 takeOutState=40,0.6.r0 onGroundState=4e,0.6.r0
+local 002CFCA8 itemType=b10
+local 0017734C slideStep=21,1.1.s16 isHoldDash=10,0.1.r0 isDash=17,0.7.r0 isUpsideDown=24,0.0.r0 isHoldUp=27,0.4.r0 isHoldDown=35,0.1.r0 isTriggerJump=3a,0.1.r0
+local 0017753C zeroVelocity=b20 puppetTrans=7,0.29.r0 isCatchEnd=2b,0.2.r0 nerveStep=48,0.1.r0
+local 001776B4 turnSign=0,0.5.s16 newAngle=34,0.6.s1 wrappedAngle=3e,1.0.s0
+local 00177828 isFirst=0,0.2.r0 puppetTrans=32,0.0.r0 newTrans=b28 puppetFront=32,0.8.r0 backDir=b34 backOffset=b40 halfOffset=b50 puppetTrans2=9,0.2.r0 landPos=b1040 puppetFront2=9,0.10.r0 backDir2=b1034 landOffset=b1050
+local 001779F0 dirX=12,0.4.k-80 dirY=12,0.5.k-76 dirZ=12,0.3.k-72 jumpVelocity=b44 puppetFront=2c,0.1.r0 backDir=b28 puppetTrans=39,0.2.r5 frontOffset=b50 newTrans=b34
+local 00177BD8 isHoldDash=10,0.1.r0 isDash=17,0.2.r0 climbStep=1d,1.0.s16 isUpsideDown=1f,0.0.r0 isHoldDown=22,0.4.r0 isHoldUp=30,0.1.r0 isTriggerJump=35,0.1.r0 height=4c,0.0.r0
+local 00177E08 actionName=8,0.5.r0 isInSight=10,0.2.r0 playerTrans=4d,0.0.r0 playerTrans2=42,0.0.r0 chaseVelocity=b28 lostFrame=35,0.1.r0 playerTrans3=19,0.0.r0 chaseVelocity2=b1028 isEndByStatue=69,0.4.r0 velocity=81,0.1.r0
+local 00178084 setId=0,0.9.r0 isInfiniteEmission=25,0.0.r0 isInfiniteLife=0,0.17.r7 emitterIndex=0,0.21.r0 emitterNum=0,0.22.r1 emitterNum2=26,0.6.r2 emitterNumOffset=0,0.14.r9 setTable=0,0.20.r2 emitterTable=1a,1.1.r3 setTable2=26,0.4.r1 emitterTable2=2e,1.1.r3
+local 001784D0 isCoinLeft=13,1.0.r0 actionName=24,1.1.r1 hitInterval=2d,1.0.r0
+local 00178BA4 slope=b4c objectName=b48 startOffset=2f,0.3.s16 slopeOffset=b1064 halfSlopeOffset=b1070 frontPart=b2064 slopePart=b2070 newFront=b44 upPart=b3064 slopePart2=b3070 newUp=b38
+local 0032B0BC toStart=b54 startHeight=0,0.19.s16 toEnd=b1054 endHeight=0,0.31.s0 crossRate=2d,1.0.s1 startToEnd=b48 crossPos=b34 toCross=b3054 frontDistance=30,0.24.s16 railPos=b60
+local 00178ED8 isReceived=c,0.3.r0 addVelocity=b28
+local 00178FE8 wheelOffsetL=b94 wheelPosL=b5c wheelOffsetR=b1094 wheelPosR=b50 accel=0,0.23.s0 trans=49,0.1.r0 prevTrans=b68 railDir=ba0 transPtr=49,0.13.r0 gravity=49,0.21.r0 frontDir=b1088 gravity2=7a,0.1.r0 upDir=b7c newWheelOffsetL=b2094 newWheelPosL=b44 newWheelOffsetR=b3094 newWheelPosR=b38 wheelMoveL=b107c wheelMoveR=b207c volume=ce,0.3.s17 pitch=ce,0.5.s0
+local 001794B8 quat=10,0.11.r0
+local 001795AC trans=b,0.1.r0 trans2=14,0.1.r0 angleL=1a,0.5.s0 angleR=1a,0.6.s1 volume=1a,0.21.s1 pitch=37,0.3.s0

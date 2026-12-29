@@ -1,0 +1,744 @@
+class S_002B0920 nw::gfx::CameraDynamicBuilder
+class 003D8694 nw::gfx::LightSet
+class S_002B1C7C_ nw::gfx::ResLightSet
+class S_002B52F4 nw::lyt::TextureImageResource
+class C_003D8920 nw::lyt::Picture
+class C_003D8A24 nw::lyt::Bounding
+class 003D7100 sead::AudioActor
+class 003D8B00 nw::snd::Sound3DActor
+class S_0034012C nw::snd::Sound3DInfo
+class S_0033FFA0 nw::snd::SoundArchiveFileInfo
+class S_C_003D8C2C_218 nw::snd::SoundFileTable
+class C_003DA960 sead::AudioMgr
+same S_002F2204 sead::AudioMgr
+class 003DA4F0 sead::AudioInitializer
+class 003DA5E0 sead::RomSoundArchiveImpl
+class 003DA6B8 sead::MemorySoundArchive
+class 003D8CC8 nw::snd::MemorySoundArchive
+class 003D8C68 nw::snd::internal::MemoryFileStream
+class S_0033E928 nw::snd::internal::VelocityRegionInfo
+class S_002BCA54_ nw::snd::internal::driver::NoteOnInfo
+class S_00341948 nw::snd::internal::BankFileInfo
+class S_00341870 nw::snd::internal::BankInstrument
+class S_00341B5C nw::snd::internal::BankKeyRegion
+class S_003419A4 nw::snd::internal::BankVelocityRegion
+class S_00341D4C nw::snd::internal::WaveFileInfo
+class S_00341D40 nw::snd::internal::WaveFileChannelInfo
+class S_002BFF24 nw::snd::internal::GroupFileReader
+class S_002BECC0 nw::snd::internal::DriverCommand
+class 003D8DF8 nw::snd::internal::BiquadFilterHpf
+class 003D8E0C nw::snd::internal::BiquadFilterLpf
+class 003D8E20 nw::snd::internal::BiquadFilterBpf512
+class 003D8E50 nw::snd::internal::BiquadFilterBpf1024
+class 003D8E64 nw::snd::internal::BiquadFilterBpf2048
+class S_001F2D4C nw::snd::internal::StreamFileHeader
+class S_0033EDF0 nw::snd::internal::StreamFileInfo
+class S_0033EE58 nw::snd::internal::StreamTrackTable
+class S_0033EE88 nw::snd::internal::StreamChannelTable
+class S_0033EDD0 nw::snd::internal::StreamFileChannelInfo
+class S_002C13C8 nw::snd::internal::driver::StreamSoundFileLoader
+class S_002C15A4 nw::snd::internal::StreamSoundFileReader
+parent 003D7100 nw::snd::SoundActor
+parent 003D7778 003DA4F0
+same S_002B1C7C nw::gfx::LightSet
+same S_002B0FA8 nw::gfx::ResCamera
+same S_C_003D8660_258 nw::gfx::ViewUpdater
+same S_C_003D8660_260 nw::gfx::ProjectionUpdater
+same S_001BD900_258 nw::gfx::ViewUpdater
+same S_001BD900_260 nw::gfx::ProjectionUpdater
+same S_002B3938 nw::gfx::CommandBuffer
+same S_002B4FB0 nw::lyt::TextureInfo
+same S_002B8030 nw::lyt::Drawer
+same S_002B8030_ nw::lyt::Layout
+same S_001E6E14 sead::AudioActor
+same S_002BA7F0_ nw::snd::Sound3DActor
+same S_002B9C80 nw::snd::SoundHandle
+same S_002B9BF8 nw::snd::SoundActor
+same S_002C0EFC nw::snd::internal::ExternalSoundPlayer
+same S_002B9E58 nw::snd::SoundHandle
+same S_002B9E58_ nw::snd::internal::BasicSound
+same S_002BAB84 nw::snd::Sound3DParam
+same S_002DA920 sead::AudioMgr
+same S_002E22B8 sead::AudioMgr
+same S_002E22A0 sead::AudioInitializer
+same S_0022AC10 nw::snd::RomSoundArchive
+same S_002BB3EC nw::snd::RomSoundArchive
+same S_002BB568 nw::snd::RomSoundArchive
+same S_002BB07C nw::snd::Sound3DManager
+same S_002BAC68_ nw::snd::internal::RomFileStream
+same S_002C1644 nw::snd::internal::SoundArchiveFileReader
+same S_002C4324 nw::snd::internal::driver::StreamBufferPool
+same S_002BC720 nw::snd::SoundArchivePlayer
+same S_0034198C nw::snd::internal::BankFileInfo
+same S_00341D34 nw::snd::internal::WaveFileChannelInfo
+same S_002C687C_ nw::snd::internal::driver::NoteOnInfo
+same S_002BCA54 nw::snd::internal::driver::SequenceSoundPlayer
+same S_00229AE8 nw::ut::BinaryFileHeader
+same S_0022A14C nw::ut::BinaryFileHeader
+same S_002BFE98 nw::ut::BinaryFileHeader
+same S_002BFF24_ nw::ut::BinaryFileHeader
+same S_002BE968 nw::snd::internal::TaskManager
+same S_002BEC4C nw::snd::internal::TaskManager
+same S_002C27D0 nw::snd::internal::driver::MultiVoiceManager
+same S_0033ECE0 nw::snd::internal::StreamFileHeader
+same S_0033ED18 nw::snd::internal::StreamFileHeader
+same S_0033ED90 nw::snd::internal::StreamFileHeader
+same S_0033FD3C nw::snd::internal::StreamFileHeader
+same S_0033EE14 nw::snd::internal::StreamFileInfo
+same S_0033FC9C nw::snd::internal::StreamDataInfo
+same S_0033FCEC nw::snd::internal::driver::StreamTrackInfo
+same S_002C2800 nw::snd::internal::driver::SequenceTrack
+same S_002C2818 nw::snd::internal::driver::SequenceTrack
+same S_002C28B8 nw::snd::internal::driver::SequenceTrack
+same S_002C28C0 nw::snd::internal::driver::SequenceTrack
+same S_002C28C8 nw::snd::internal::driver::SequenceTrack
+same S_002C28D0 nw::snd::internal::driver::SequenceTrack
+same S_002C28D8 nw::snd::internal::driver::SequenceTrack
+same S_002C2A14 nw::snd::internal::driver::SequenceTrack
+same S_002C2A1C nw::snd::internal::driver::SequenceTrack
+same S_002C2A70 nw::snd::internal::driver::SequenceTrack
+same S_002C2A7C nw::snd::internal::driver::SequenceTrack
+same S_002C2A88 nw::snd::internal::driver::SequenceTrack
+same S_002C28E0 nw::snd::internal::driver::SequenceTrack
+same S_002C2F10 nw::snd::internal::driver::SequenceTrack
+same S_002C2AF0 nw::snd::internal::driver::SequenceTrack
+same S_002C2FF0 nw::snd::internal::driver::SequenceTrack
+same S_002C7EC0 nw::snd::internal::driver::Channel
+same S_002C85B4 nw::snd::internal::driver::Channel
+same S_002C5FF8 nw::snd::internal::driver::SequenceSoundPlayer
+same S_002C6958 nw::snd::internal::driver::SequenceSoundPlayer
+same S_002C6780 nw::snd::internal::driver::MmlSequenceTrackAllocator
+same S_002C3CC8 nw::snd::internal::WaveSoundCallback
+same S_002C324C nw::snd::internal::driver::StreamChannel
+enum Library/Nw/ResCamera/CameraViewUpdaterType s32 { cCameraViewUpdaterType_AimTarget = 0, cCameraViewUpdaterType_LookAtTarget = 1, cCameraViewUpdaterType_Rotate = 2 }
+enum Library/Nw/ResCamera/CameraProjectionUpdaterType s32 { cCameraProjectionUpdaterType_Perspective = 0, cCameraProjectionUpdaterType_Frustum = 1, cCameraProjectionUpdaterType_Ortho = 2 }
+enum Library/Sead/AudioInitializer/SoundArchiveSource u8 { cSoundArchiveSource_None = 0, cSoundArchiveSource_RomFile = 1, cSoundArchiveSource_Memory = 2 }
+enum Library/Nw/BankFile/BankRegionType u16 { cBankRegionType_Direct = 0x6000, cBankRegionType_Range = 0x6001, cBankRegionType_Index = 0x6002 }
+enum Library/Nw/DriverCommand/DriverCommandId u8 { cDriverCommandId_Reply = 2, cDriverCommandId_PlayerInitialize = 3, cDriverCommandId_PlayerFinalize = 4, cDriverCommandId_PlayerStart = 5, cDriverCommandId_PlayerStop = 6, cDriverCommandId_PlayerPause = 7, cDriverCommandId_PlayerParam = 8, cDriverCommandId_PlayerPanMode = 9, cDriverCommandId_PlayerPanCurve = 10, cDriverCommandId_PlayerFrontBypass = 11, cDriverCommandId_SequenceSetup = 12, cDriverCommandId_SequencePrepare = 13, cDriverCommandId_SequenceSkip = 14, cDriverCommandId_SequenceTempoRatio = 15, cDriverCommandId_SequenceChannelPriority = 16, cDriverCommandId_SequenceReleasePriorityFix = 17, cDriverCommandId_SequenceUserProc = 18, cDriverCommandId_SequenceVariable = 19, cDriverCommandId_SequenceGlobalVariable = 20, cDriverCommandId_SequenceTrackVariable = 21, cDriverCommandId_SequenceTrackMute = 22, cDriverCommandId_SequenceTrackSilence = 23, cDriverCommandId_SequenceTrackVolume = 24, cDriverCommandId_SequenceTrackPitch = 25, cDriverCommandId_SequenceTrackPan = 26, cDriverCommandId_SequenceTrackSurroundPan = 27, cDriverCommandId_SequenceTrackLpfFreq = 28, cDriverCommandId_SequenceTrackPanRange = 29, cDriverCommandId_SequenceTrackModDepth = 30, cDriverCommandId_SequenceTrackModSpeed = 31, cDriverCommandId_SequenceTrackBiquadFilter = 32, cDriverCommandId_SequenceTrackBankIndex = 33, cDriverCommandId_SequenceTrackTranspose = 34, cDriverCommandId_SequenceTrackVelocityRange = 35, cDriverCommandId_WavePrepare = 36, cDriverCommandId_WaveChannelPriority = 37, cDriverCommandId_WaveReleasePriorityFix = 38, cDriverCommandId_StreamSetup = 39, cDriverCommandId_StreamPrepare = 40, cDriverCommandId_StreamHeaderLoaded = 42, cDriverCommandId_StreamDataLoaded = 43, cDriverCommandId_StreamTrackVolume = 44, cDriverCommandId_StreamTrackPan = 45, cDriverCommandId_StreamTrackSurroundPan = 46, cDriverCommandId_InvalidateData = 47, cDriverCommandId_RegisterDisposeCallback = 48, cDriverCommandId_UnregisterDisposeCallback = 49, cDriverCommandId_AppendEffect = 50, cDriverCommandId_SetDelay = 51, cDriverCommandId_SetReverb = 52, cDriverCommandId_ClearEffects = 53, cDriverCommandId_VoiceSync = 54, cDriverCommandId_SequencePlayerHeapDataManager = 55, cDriverCommandId_WavePlayerHeapDataManager = 56, cDriverCommandId_AppendSequenceLoadTask = 57, cDriverCommandId_AppendWaveLoadTask = 58 }
+struct nw::gfx::ResCamera C8 nw::gfx::ResTransformNode
+struct nw::gfx::ViewUpdater 8
+struct nw::gfx::ProjectionUpdater 8
+struct nw::gfx::ViewUpdaterHolder 8
+struct nw::gfx::ProjectionUpdaterHolder 8
+struct nw::snd::internal::BankWaveId 8
+struct nw::snd::internal::StreamFileBlockReference C
+struct nw::snd::internal::StreamFileTrackInfo C
+struct nw::lyt::TextureFormatInfo 14
+file nw::gfx::Camera Library/Nw/Camera
+file F_002B1C7C Library/Nw/LightSetCreate
+file C_003D8694 Library/Nw/LightSet
+file nw::gfx::Material Library/Nw/GfxMaterial
+file F_002B3900 Library/Nw/RenderCommand
+file F_002B4FB0 Library/Nw/TextureLoader
+file F_002B5598 Library/Nw/GroupContainer
+file C_003D7584 Library/Execute/ExecutorListLayoutDrawBase
+file C_003D8920 Library/Nw/Picture
+file C_003D8A24 Library/Nw/Bounding
+file F_002B9864 Library/Nw/TexCoordAry
+file C_003D7100 Library/Nw/SoundActorSetup
+file C_003D7120 Library/Nw/SoundActorStop
+file C_003D8B00 Library/Nw/Sound3DActor
+file C_003D8AE0 Library/Nw/SoundActor
+file F_002BA5E8 Library/Nw/SoundSystem
+file C_003D7380 Library/Nw/Sound3DActorSetup
+file F_002BAA20 Library/Nw/SoundHandleCallback
+file C_003DA5E0 Library/Sead/RomSoundArchiveImpl
+file F_002BAC68 Library/Nw/SoundArchive
+file F_002BB2D4 Library/Nw/SoundStartable
+file C_003D7778 Library/Sead/AudioInitializer
+file C_003D8C2C Library/Nw/SoundDataManager
+file C_003DA6B8 Library/Sead/MemorySoundArchive
+file C_003D8CC8 Library/Nw/MemorySoundArchive
+file C_003D8C68 Library/Nw/MemoryFileStream
+file C_003D71E4 Library/Sead/AudioPlayerSetup
+file C_003D8CFC Library/Nw/SequenceNoteOnCallback
+file F_002BD59C Library/Nw/BasicSoundPan
+file F_002BDD5C Library/Nw/EnvGeneratorUpdate
+file C_003D8D60 Library/Nw/PlayerHeap
+file F_002BE04C Library/Nw/TaskThread
+file F_002BE34C Library/Nw/TaskThreadDestroy
+file F_002BE944 Library/Nw/TaskManagerExecute
+file F_002BEBB8 Library/Nw/DriverCommandProcess
+file C_003D8DAC Library/Nw/SequenceSoundLoadTask
+file F_002BF74C Library/Nw/SequenceSoundVariable
+file F_002BFE98 Library/Nw/WaveFileReader
+file C_003D8DF8 Library/Nw/BiquadFilterHpf
+file C_003D8E0C Library/Nw/BiquadFilterLpf
+file F_002BFF24 Library/Nw/GroupFileReader
+file C_003D8E20 Library/Nw/BiquadFilterBpf512
+file C_003D8E50 Library/Nw/BiquadFilterBpf1024
+file C_003D8E64 Library/Nw/BiquadFilterBpf2048
+file F_002BFFC4 Library/Nw/SoundArchiveLoaderWaveSound
+file F_002C038C Library/Nw/SoundArchiveLoaderGroup
+file C_003D90A0 Library/Nw/WaveSoundLoadTask
+file F_002C0DBC Library/Nw/SoundArchiveLoaderLabel
+file C_003D8E34 Library/Nw/SoundArchiveLoaderInit
+file F_002C1250 Library/Nw/DriverCommandReply
+file C_003D8E78 Library/Nw/PlayerHeapDataManager
+file C_003D8F9C Library/Nw/StreamHeaderLoadTask
+file F_002C1608 Library/Nw/SoundArchiveFileReaderInit
+file F_002C16E0 Library/Nw/SoundUtilCalc
+file C_003D907C Library/Nw/ChannelDisposer
+file F_002C1AD0 Library/Nw/WaveArchiveCheck
+file F_002C1CA4 Library/Nw/SoundThreadFrame
+file C_003D8F34 Library/Nw/WaveSoundPlayerUpdate
+file F_002C1F20 Library/Nw/SoundThreadProfile
+file F_002C27D0 Library/Nw/MultiVoiceManagerDestroy
+file C_003D9044 Library/Nw/SequenceSoundPlayerUpdate
+file C_003D9090 Library/Nw/MmlParser
+file F_002C2AF0 Library/Nw/SequenceTrackCallback
+file F_002C2FF0 Library/Nw/SequenceTrackPitch
+file F_002C324C Library/Nw/StreamChannel
+file C_003D8FFC Library/Nw/SequenceSoundPlayerControl
+file C_003D8B74 Library/Nw/Sound3DManager
+note nw::gfx::Camera This is nw::gfx::Camera: the name stands at the struct that other functions take.
+note 002B3900 Copies the fixed commands that switch the geometry shader on or off.
+note 002B3938 Writes the commands that draw one index stream, into the buffer or, without one, into the current command list.
+note 002B0FA8 Frees a camera resource that createOriginalValue cloned, with its two updaters.
+note 002B52F4 Finds the blocks of a layout texture (CLIM), whose header stands at the end of the file.
+note sead::AudioActor A sound actor that also stops its sounds when its heap is destroyed.
+note nw::snd::Sound3DActor Plays sounds at a place: each sound gets a copy of the actor's position and velocity every frame.
+note 0034012C Gives false when the sound has no 3D settings of its own.
+note sead::RomSoundArchiveImpl The archive that sead::AudioDataMgr really makes; its twin, sead::RomSoundArchive, has an empty open.
+note sead::AudioInitializer Loads the sound archive, from the ROM or from memory, and sets up the player with its buffers and its heap.
+note 003407D4 Finds the wave of a program, key and velocity in a bank, allocates a channel and plays it.
+note 00341A5C Gives the fixed block of parameters that a region has when all of them are set.
+note 002BE944 Takes a waiting task out of its list; if it is already running, waits until it is done.
+note 002BECC0 Carries out a list of commands on the sound thread; what mArgs holds depends on the command.
+note 002C06EC Enters the files that a group holds, and loads the items that it only refers to.
+note 002C14B4 Reads the last two samples before a block, which decoding ADPCM from the middle needs.
+note nw::snd::internal::driver::SequenceTrack The table of nw::snd::internal::driver::SequenceTrack, whose name stands at another struct.
+note 002C28E0 Moves the track's fades on by one tick and carries out what is due; gives -1 when the track has ended.
+note 002C6958 Runs up to 768 ticks per frame without sound, until the skipped part is over.
+note 003AAE74 The entry of 0 dB in a table of volumes in steps of 0.1 dB, which starts at 003AA054 with -90.4 dB.
+note 00376764 The destructor as the table of the IDisposer inside the class (at 58) calls it.
+field nw::gfx::ResCamera B4 CameraViewUpdaterType mViewUpdaterType
+field nw::gfx::ResCamera B8 CameraProjectionUpdaterType mProjectionUpdaterType
+field nw::gfx::ResCamera BC s32 mViewUpdaterOffset
+field nw::gfx::ResCamera C0 s32 mProjectionUpdaterOffset
+field nw::gfx::ResCamera C4 f32 mWScale
+field nw::gfx::ViewUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ProjectionUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ViewUpdaterHolder 0 nw::gfx::ViewUpdater* mViewUpdater
+field nw::gfx::ViewUpdaterHolder 4 bool mIsOwner
+field nw::gfx::ProjectionUpdaterHolder 0 nw::gfx::ProjectionUpdater* mProjectionUpdater
+field nw::gfx::ProjectionUpdaterHolder 4 bool mIsOwner
+field nw::gfx::Camera 148 sead::Matrix34f mViewMatrix
+field nw::gfx::Camera 178 sead::Matrix34f mInverseViewMatrix
+field nw::gfx::Camera 1A8 sead::Matrix44f mProjectionMatrix
+field nw::gfx::Camera 1E8 sead::Matrix44f mInverseProjectionMatrix
+field nw::gfx::Camera 228 sead::Matrix34f mTextureProjectionMatrix
+field nw::gfx::Camera 258 nw::gfx::ViewUpdater* mViewUpdater
+field nw::gfx::Camera 25C bool mIsViewUpdaterOwner
+field nw::gfx::Camera 260 nw::gfx::ProjectionUpdater* mProjectionUpdater
+field nw::gfx::Camera 264 bool mIsProjectionUpdaterOwner
+field nw::gfx::Camera 268 nw::gfx::AnimGroup* mAnimGroup
+field nw::gfx::Camera 26C nw::gfx::ResCamera* mOriginalResource
+field nw::gfx::Camera 270 sead::Vector3f mOriginalScale
+field nw::gfx::Camera 27C sead::Vector3f mOriginalRotate
+field nw::gfx::Camera 288 sead::Vector3f mOriginalTranslate
+field nw::gfx::Camera 298 bool mIsResourceOwner
+field nw::gfx::CameraDynamicBuilder 0 nw::gfx::SceneNodeDescription mDescription
+field nw::gfx::CameraDynamicBuilder 10 nw::gfx::ViewUpdater* mViewUpdater
+field nw::gfx::CameraDynamicBuilder 14 bool mIsViewUpdaterOwner
+field nw::gfx::CameraDynamicBuilder 18 nw::gfx::ProjectionUpdater* mProjectionUpdater
+field nw::gfx::CameraDynamicBuilder 1C bool mIsProjectionUpdaterOwner
+field nw::gfx::LightSet 4 nw::os::IAllocator* mAllocator
+field nw::gfx::LightSet 8 const nw::gfx::ResLightSet* mResource
+field nw::gfx::LightSet C s32 mFragmentLightNum
+field nw::gfx::LightSet 14 nw::os::IAllocator* mLightsAllocator
+field nw::gfx::LightSet 18 void* mLightsBegin
+field nw::gfx::LightSet 1C void* mLightsEnd
+field nw::gfx::LightSet 20 u32 mLightsCapacity
+field nw::gfx::LightSet 40 nw::os::IAllocator* mFixedLightsAllocator
+field nw::gfx::LightSet 44 void* mFixedLightsBegin
+field nw::gfx::LightSet 48 void* mFixedLightsEnd
+field nw::gfx::LightSet 4C u32 mFixedLightsCapacity
+field nw::gfx::LightSet 60 void* mFixedLights[8]
+field nw::gfx::ResLightSet 4 s32 mLightNum
+field nw::lyt::TextureImageResource 0 void* mImage
+field nw::lyt::TextureImageResource 4 void* mImageBlock
+field nw::lyt::TextureImageResource 8 u32* mImageSize
+field nw::lyt::Picture D4 s32 mTexCoordNum
+field nw::lyt::Picture D8 f32 mTexCoords[24]
+field nw::lyt::Picture 138 nw::lyt::Material* mMaterial
+field nw::lyt::Picture 13C nw::ut::Color8 mVtxColors[4]
+field nw::lyt::Picture 14C nw::lyt::TexCoordAry mTexCoordAry
+field nw::snd::SoundActor 48 f32 mVolume
+field nw::snd::SoundActor 4C f32 mPitch
+field nw::snd::SoundActor 50 f32 mPan
+field nw::snd::SoundActor 54 bool mIsInitialized
+field nw::snd::SoundActor 55 bool mIsFinalized
+field nw::snd::Sound3DActor 5C nw::snd::Sound3DManager* mManager
+field nw::snd::Sound3DActor 60 nw::snd::SoundArchivePlayer* mArchivePlayer
+field nw::snd::Sound3DActor 64 s32 mUserParam
+field nw::snd::Sound3DActor 68 sead::Vector3f mPosition
+field nw::snd::Sound3DActor 74 sead::Vector3f mVelocity
+field nw::snd::Sound3DActor 80 bool mIsReset
+field nw::snd::Sound3DActor 81 bool mIsSound3DInitialized
+field nw::snd::Sound3DActor 82 bool mIsSound3DFinalized
+field nw::snd::Sound3DInfo 0 u32 mControlFlags
+field nw::snd::Sound3DInfo 4 f32 mDecayRatio
+field nw::snd::Sound3DInfo 8 u8 mDecayCurve
+field nw::snd::Sound3DInfo 9 u8 mDopplerFactor
+field nw::snd::Sound3DParam 1C s32 mActorUserParam
+field nw::snd::Sound3DParam 20 s32 mSoundUserParam
+field nw::snd::SoundArchiveFileInfo 0 s32 mFileSize
+field nw::snd::SoundArchiveFileInfo 4 s32 mOffsetFromFileBlock
+field nw::snd::SoundArchiveFileInfo 8 const char* mExternalFilePath
+field nw::snd::SoundFileTable 0 s32 mFileCount
+field nw::snd::SoundFileTable 4 void* mAddresses[1]
+field sead::AudioMgr 1C C_003F38E0* mAudioPlayer
+field sead::AudioMgr 20 sead::AudioInitializer* mInitializer
+field sead::AudioMgr 2C s32 mModuleNum
+field sead::AudioMgr 34 sead::Heap* mHeap
+field sead::AudioMgr 38 bool mIsInitialized
+field sead::AudioMgr 14 sead::AudioSystemCtr* mAudioSystem
+field sead::AudioSystemArg 4 sead::AudioSystemCtr* mAudioSystem
+field sead::AudioSystemArg 1C s32 mModuleNum
+field sead::AudioInitializer 4 SoundArchiveSource mSource
+field sead::AudioInitializer 8 sead::Heap* mHeap
+field sead::AudioInitializer C u32 mSoundHeapSize
+field sead::AudioInitializer 10 u32 mExtraStreamBufferSize
+field sead::AudioInitializer 14 sead::SafeString mArchivePath
+field sead::AudioInitializer 1C const void* mArchiveData
+field sead::AudioInitializer 20 sead::AudioMgr* mAudioMgr
+field sead::AudioSystemArg C C_003F38E0* mAudioPlayer
+field sead::AudioSystemArg 10 sead::AudioInitializer* mInitializer
+field sead::RomSoundArchiveImpl 174 sead::Heap* mHeap
+field sead::RomSoundArchiveImpl 178 void* mInfoBlockBuffer
+field sead::RomSoundArchiveImpl 17C void* mStringBlockBuffer
+field sead::RomSoundArchiveImpl 180 bool mIsStringBlockNeeded
+field nw::snd::MemorySoundArchive 10C const void* mData
+field nw::snd::MemorySoundArchive 110 nw::snd::internal::SoundArchiveFileReader mArchiveReader
+field nw::snd::internal::MemoryFileStream 4 bool mIsOpen
+field nw::snd::internal::MemoryFileStream 14 const void* mData
+field nw::snd::internal::MemoryFileStream 18 s32 mSize
+field nw::snd::internal::MemoryFileStream 1C s32 mPosition
+field sead::Audio3DMgr 14 void* mBuffer
+field nw::snd::Sound3DManager 2C void* mBuffer
+field nw::snd::Sound3DManager 30 u32 mBufferSize
+field nw::snd::Sound3DManager 34 u32 mUnusedSize
+field nw::snd::Sound3DManager 38 bool mIsInitialized
+field nw::snd::SoundDataManager 218 nw::snd::SoundFileTable* mFileTable
+field nw::snd::SoundDataManager 21C s32 mExternalFileManager
+field nw::snd::internal::BankWaveId 0 u32 mWaveArchiveId
+field nw::snd::internal::BankWaveId 4 s32 mWaveIndex
+field nw::snd::internal::VelocityRegionInfo 0 u32 mWaveArchiveId
+field nw::snd::internal::VelocityRegionInfo 4 s32 mWaveIndex
+field nw::snd::internal::VelocityRegionInfo 8 f32 mPitch
+field nw::snd::internal::VelocityRegionInfo C nw::snd::internal::AdshrCurve mAdshr
+field nw::snd::internal::VelocityRegionInfo 11 u8 mOriginalKey
+field nw::snd::internal::VelocityRegionInfo 12 u8 mVolume
+field nw::snd::internal::VelocityRegionInfo 13 u8 mPan
+field nw::snd::internal::VelocityRegionInfo 14 bool mIsIgnoreNoteOff
+field nw::snd::internal::VelocityRegionInfo 15 u8 mKeyGroup
+field nw::snd::internal::VelocityRegionInfo 16 u8 mInterpolationType
+field nw::snd::internal::driver::NoteOnInfo 0 s32 mProgramNo
+field nw::snd::internal::driver::NoteOnInfo 4 s32 mKey
+field nw::snd::internal::driver::NoteOnInfo 8 s32 mVelocity
+field nw::snd::internal::driver::NoteOnInfo C s32 mLength
+field nw::snd::internal::driver::NoteOnInfo 10 s32 mInitPan
+field nw::snd::internal::driver::NoteOnInfo 14 s32 mPriority
+field nw::snd::internal::driver::NoteOnInfo 18 s32 mChannelCallback
+field nw::snd::internal::driver::NoteOnInfo 1C nw::snd::internal::driver::SequenceTrack* mChannelCallbackArg
+field nw::snd::internal::BankFileInfo 4 s32 mWaveIdTableOffset
+field nw::snd::internal::BankFileInfo C s32 mInstrumentTableOffset
+field nw::snd::internal::BankInstrument 0 BankRegionType mRegionType
+field nw::snd::internal::BankInstrument 4 s32 mRegionsOffset
+field nw::snd::internal::BankKeyRegion 0 BankRegionType mRegionType
+field nw::snd::internal::BankKeyRegion 4 s32 mRegionsOffset
+field nw::snd::internal::BankVelocityRegion 0 s32 mWaveIdIndex
+field nw::snd::internal::BankVelocityRegion 4 nw::snd::internal::OptionalParameters mOptions
+field nw::snd::internal::WaveFileInfo 0 u8 mEncoding
+field nw::snd::internal::WaveFileInfo 1 bool mIsLoop
+field nw::snd::internal::WaveFileInfo 4 s32 mSampleRate
+field nw::snd::internal::WaveFileInfo 8 s32 mLoopStartFrame
+field nw::snd::internal::WaveFileInfo C s32 mLoopEndFrame
+field nw::snd::internal::WaveFileInfo 14 s32 mChannelCount
+field nw::snd::internal::WaveFileChannelInfo 4 s32 mDataOffset
+field nw::snd::internal::WaveFileChannelInfo C s32 mAdpcmInfoOffset
+field nw::snd::internal::WaveFileReader 0 const nw::snd::internal::WaveFileInfo* mInfo
+field nw::snd::internal::WaveFileReader 4 const void* mData
+field nw::snd::internal::GroupFileReader 0 S_002BFF24_0* mInfoBlockBody
+field nw::snd::internal::GroupFileReader 4 s32 mFileBlockBody
+field nw::snd::internal::GroupFileReader 8 S_0033EC30* mExtraInfoBlockBody
+field nw::snd::internal::DriverCommand 0 nw::snd::internal::DriverCommand* mNext
+field nw::snd::internal::DriverCommand 4 DriverCommandId mId
+field nw::snd::internal::DriverCommand 8 u32 mTag
+field nw::snd::internal::DriverCommand C u32 mMemoryNextIndex
+field nw::snd::internal::DriverCommand 10 nw::snd::internal::driver::BasicSoundPlayer* mPlayer
+field nw::snd::internal::DriverCommand 14 s32 mArgs[0x6F]
+field nw::snd::internal::StreamFileBlockReference 0 u16 mTypeId
+field nw::snd::internal::StreamFileBlockReference 4 s32 mOffset
+field nw::snd::internal::StreamFileBlockReference 8 s32 mSize
+field nw::snd::internal::StreamFileHeader 0 u32 mSignature
+field nw::snd::internal::StreamFileHeader 8 u32 mVersion
+field nw::snd::internal::StreamFileHeader 14 nw::snd::internal::StreamFileBlockReference mBlocks[3]
+field nw::snd::internal::StreamFileInfo 0 u16 mStreamInfoTypeId
+field nw::snd::internal::StreamFileInfo 4 s32 mStreamInfoOffset
+field nw::snd::internal::StreamFileInfo 8 u16 mTrackTableTypeId
+field nw::snd::internal::StreamFileInfo C s32 mTrackTableOffset
+field nw::snd::internal::StreamFileInfo 10 u16 mChannelTableTypeId
+field nw::snd::internal::StreamFileInfo 14 s32 mChannelTableOffset
+field nw::snd::internal::StreamTrackTable 0 s32 mTrackCount
+field nw::snd::internal::StreamChannelTable 0 s32 mChannelCount
+field nw::snd::internal::StreamFileChannelInfo 0 u16 mAdpcmInfoTypeId
+field nw::snd::internal::StreamFileChannelInfo 4 s32 mAdpcmInfoOffset
+field nw::snd::internal::StreamFileTrackInfo 0 u8 mVolume
+field nw::snd::internal::StreamFileTrackInfo 1 u8 mPan
+field nw::snd::internal::StreamFileTrackInfo 8 s32 mChannelIndexTableOffset
+field nw::snd::internal::driver::StreamSoundFileLoader 0 S_C_003D8F88_1C* mStream
+field nw::snd::internal::driver::StreamSoundFileLoader 4 nw::snd::internal::StreamSoundFileReader mReader
+field nw::snd::internal::StreamSoundFileReader 0 const nw::snd::internal::StreamFileHeader* mHeader
+field nw::snd::internal::StreamSoundFileReader 4 const nw::snd::internal::StreamFileInfo* mInfo
+field nw::snd::internal::driver::SequenceSoundPlayer 64 f32 mTickFraction
+field nw::snd::internal::driver::SequenceSoundPlayer 71 u8 mChannelPriority
+field nw::snd::internal::driver::SequenceSoundPlayer 78 nw::snd::internal::SequenceNoteOnCallback* mNoteOnCallback
+field nw::snd::internal::driver::SequenceSoundPlayer 7C nw::snd::internal::driver::MmlSequenceTrackAllocator* mTrackAllocator
+field nw::snd::internal::driver::SequenceSoundPlayer E8 u32 mTickCounter
+field nw::snd::internal::driver::Channel CA bool mIsIgnoreNoteOff
+field nw::lyt::TextureFormatInfo 0 s32 mFormat
+field nw::lyt::TextureFormatInfo 4 s32 mGlFormat
+field nw::lyt::TextureFormatInfo 8 s32 mGlType
+field nw::lyt::TextureFormatInfo C u16 mMinSize
+field nw::lyt::TextureFormatInfo 10 bool mIsCompressed
+field nw::snd::internal::driver::PlayerCallback 4 nw::ut::internal::LinkListNode mCallbackLink
+field nw::snd::internal::driver::SequenceSoundPlayer 50 nw::ut::internal::LinkListNode mCallbackLink
+field nw::snd::internal::driver::WaveSoundPlayer 50 nw::ut::internal::LinkListNode mCallbackLink
+slot nw::gfx::Material 08 nw::ut::internal::RuntimeTypeInfo* getRuntimeTypeInfo()
+slot nw::snd::SoundActor 0C u32 getSoundId(const char* label)
+slot sead::Audio3DActor 00 SoundStartResult setupSoundWithInfo(nw::snd::SoundHandle* handle, u32 soundId, nw::snd::SoundStartInfo* startInfo, bool* isHold)
+slot sead::Audio3DActor 04 void updateAmbientArg(nw::snd::Sound3DParam* param, nw::snd::internal::BasicSound* sound)
+slot sead::AudioInitializer 0C void loadSoundArchive(sead::AudioMgr* audioMgr)
+slot sead::AudioInitializer 10 void setupPlayer()
+slot sead::Audio3DMgr 0C void initialize(sead::AudioMgr* audioMgr, sead::Heap* heap)
+slot sead::Audio3DMgr 10 void finalize()
+slot sead::Audio3DMgr 14 void calc()
+slot nw::snd::internal::MemoryFileStream 0C bool canRead()
+slot nw::snd::internal::MemoryFileStream 24 s32 read(void* buffer, u32 size)
+slot nw::snd::internal::MemoryFileStream 38 void close()
+slot nw::snd::internal::MemoryFileStream 40 void seek(s32 offset, s32 origin)
+slot nw::snd::internal::MemoryFileStream 4C bool canSeek()
+slot nw::snd::SoundArchivePlayer 0C u32 getSoundId(const char* label)
+slot nw::snd::internal::SequenceNoteOnCallback 08 nw::snd::internal::driver::Channel* noteOn(nw::snd::internal::driver::SequenceSoundPlayer* player, s32 bankIndex, nw::snd::internal::driver::NoteOnInfo* info)
+slot nw::snd::internal::SequenceSoundLoadTask 08 void execute()
+slot nw::snd::internal::WaveSoundLoadTask 08 void execute()
+slot nw::snd::internal::BiquadFilterHpf 08 void getCoefficients(s32 type, BiquadFilterCoefficients* coefficients, s32 unused, f32 value)
+slot nw::snd::internal::BiquadFilterLpf 08 void getCoefficients(s32 type, BiquadFilterCoefficients* coefficients, s32 unused, f32 value)
+slot nw::snd::internal::BiquadFilterBpf512 08 void getCoefficients(s32 type, BiquadFilterCoefficients* coefficients, s32 unused, f32 value)
+slot nw::snd::internal::BiquadFilterBpf1024 08 void getCoefficients(s32 type, BiquadFilterCoefficients* coefficients, s32 unused, f32 value)
+slot nw::snd::internal::BiquadFilterBpf2048 08 void getCoefficients(s32 type, BiquadFilterCoefficients* coefficients, s32 unused, f32 value)
+func 002B0664 s32 nw::gfx::Camera::createOriginalValue(nw::os::IAllocator* allocator)
+func 002B0920 nw::gfx::Camera* nw::gfx::CameraDynamicBuilder::create(nw::os::IAllocator* allocator)
+func 002B0D24 s32 nw::gfx::Camera::createAnimGroup(nw::os::IAllocator* allocator)
+func 002B0FA8 void nw::gfx::destroyClonedCamera(nw::os::IAllocator* allocator, nw::gfx::ResCamera* camera)
+func 002B12C4 bool nw::gfx::Camera::isAnimCompatible(nw::gfx::AnimEvaluator* evaluator)
+func 002B17E4 nw::gfx::Camera::Camera(nw::os::IAllocator* allocator, nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, f32 wScale, nw::gfx::ViewUpdaterHolder* viewUpdater, nw::gfx::ProjectionUpdaterHolder* projectionUpdater, bool isResourceOwner)
+func 002B1C7C static nw::gfx::LightSet* nw::gfx::LightSet::create(const nw::gfx::ResLightSet* resource, nw::os::IAllocator* allocator)
+func 002B3900 s32 nw::gfx::setGeometryShaderCommand(bool isUse)
+func 002B4FB0 void nw::lyt::loadTexture(nw::lyt::TextureInfo* out, const void* data, u32 size, s32 loadFlag)
+func 002B52F4 bool nw::lyt::parseTextureImage(nw::lyt::TextureImageResource* out, const void* data, u32 size)
+func 002B8030 void nw::lyt::Drawer::draw(nw::lyt::Layout* layout, nw::lyt::DrawInfo* drawInfo)
+func 002B8C30 nw::lyt::Picture::Picture(nw::lyt::ResPane* resPicture, const nw::lyt::ResBlockSet& blockSet)
+func 002B9370 nw::lyt::Bounding::Bounding(nw::lyt::ResPane* resBounding)
+func 002B9BF8 void nw::snd::SoundActor::stopAllSound(s32 fadeFrames)
+func 002C0EFC void nw::snd::internal::ExternalSoundPlayer::stopAllSound(s32 fadeFrames)
+func 002B9CD8 void nw::snd::SoundActor::finalize()
+func 002BAA34 void nw::snd::Sound3DActor::finalize()
+func 002B9E58 void nw::snd::SoundHandle::attachSoundAsTempHandle(nw::snd::internal::BasicSound* sound)
+func 002BD918 void nw::snd::internal::BasicSound::detachTempGeneralHandle()
+func 002BD930 bool nw::snd::internal::BasicSound::isAttachedTempGeneralHandle()
+func 002BAA20 void nw::snd::SoundHandle::clearAmbientArgUpdateCallback()
+func 002BAB84 nw::snd::Sound3DParam::Sound3DParam()
+func 0034012C bool nw::snd::SoundArchive::readSound3DInfo(u32 soundId, nw::snd::Sound3DInfo* outInfo)
+func 00340188 s32 nw::snd::SoundArchive::getSoundUserParam(u32 soundId)
+func 002BABB0 void nw::snd::SoundArchive::initialize(nw::snd::internal::SoundArchiveFileReader* fileReader)
+func 002BABCC void nw::snd::SoundArchive::setExternalFileRoot(const char* path)
+func 002BB3EC bool nw::snd::RomSoundArchive::loadHeader(void* buffer, u32 size)
+func 002BB568 bool nw::snd::RomSoundArchive::loadLabelStringData(void* buffer, u32 size)
+func 002BB60C bool nw::snd::RomSoundArchive::open(const char* path)
+func 002C1644 void nw::snd::internal::SoundArchiveFileReader::initialize(const void* file)
+func 002C16A0 void nw::snd::internal::SoundArchiveFileReader::setInfoBlock(const void* infoBlock)
+func 002C16AC void nw::snd::internal::SoundArchiveFileReader::setStringBlock(const void* stringBlock)
+func 002BAC68 nw::snd::internal::RomFileStream* nw::snd::SoundArchive::openFileStream(u32 fileId, void* buffer, u32 size)
+func 0033FFA0 bool nw::snd::SoundArchive::readFileInfo(u32 fileId, nw::snd::SoundArchiveFileInfo* outInfo)
+func 002BB07C bool nw::snd::Sound3DManager::initialize(nw::snd::SoundArchive* archive, void* buffer, u32 size)
+func 002BB114 u32 nw::snd::Sound3DManager::getRequiredMemorySize(nw::snd::SoundArchive* archive)
+func 002BB1CC void nw::snd::Sound3DManager::finalize()
+func 002BB2D4 SoundStartResult nw::snd::startSoundByLabel(nw::snd::SoundArchivePlayer* player, nw::snd::SoundHandle* handle, const char* label, nw::snd::SoundStartInfo* startInfo)
+func 002BB34C SoundStartResult nw::snd::startSound(nw::snd::SoundActor* actor, nw::snd::SoundHandle* handle, u32 soundId, nw::snd::SoundStartInfo* startInfo)
+func 002BB390 SoundStartResult nw::snd::prepareSoundByLabel(nw::snd::SoundArchivePlayer* player, nw::snd::SoundHandle* handle, const char* label, nw::snd::SoundStartInfo* startInfo)
+func 002BBAC0 bool nw::snd::SoundDataManager::initialize(nw::snd::SoundArchive* archive, void* buffer, u32 size)
+func 0033E274 u32 nw::snd::SoundDataManager::getRequiredMemorySize(nw::snd::SoundArchive* archive)
+func 002BBC94 void nw::snd::SoundDataManager::finalize()
+func 002BC4A0 bool nw::snd::SoundArchivePlayer::initialize(nw::snd::SoundArchive* archive, nw::snd::SoundDataManager* dataManager, void* setupBuffer, u32 setupBufferSize, void* streamBuffer, u32 streamBufferSize)
+func 002C4324 void nw::snd::internal::driver::StreamBufferPool::setup(void* buffer, u32 size, s32 blockCount)
+func 002DC7AC void sead::AudioPlayer::setup(u32 extraStreamBufferSize, sead::Heap* heap)
+func 002E0684 void sead::AudioDataMgr::loadFromRom(const sead::SafeString& path, sead::Heap* heap, bool isStringBlockNeeded)
+func 002E0800 void sead::AudioDataMgr::loadFromMemory(const void* data, sead::Heap* heap)
+func 002BC2EC bool nw::snd::MemorySoundArchive::initialize(const void* data)
+func 002BC440 void nw::snd::MemorySoundArchive::finalize()
+func 002BC720 u32 nw::snd::SoundArchivePlayer::getSoundId(const char* label)
+func 0033E928 bool nw::snd::internal::BankFileReader::readVelocityRegionInfo(nw::snd::internal::VelocityRegionInfo* outInfo, s32 programNo, s32 key, s32 velocity)
+func 0033EAA8 bool nw::snd::internal::WaveFileReader::readWaveInfo(nw::snd::internal::WaveInfo* outInfo)
+func 003407D4 nw::snd::internal::driver::Channel* nw::snd::internal::startBankChannel(void* unused, const void* bankFile, const nw::snd::internal::driver::NoteOnInfo* info, nw::snd::SoundArchive* archive, nw::snd::SoundArchivePlayer* player, nw::snd::internal::PlayerHeapDataManager* playerHeapDataManager)
+func 00341870 const nw::snd::internal::BankKeyRegion* nw::snd::internal::BankInstrument::getKeyRegion(s32 key)
+func 00341B5C const nw::snd::internal::BankVelocityRegion* nw::snd::internal::BankKeyRegion::getVelocityRegion(s32 velocity)
+func 00341948 const nw::snd::internal::BankInstrument* nw::snd::internal::BankFileInfo::getInstrument(s32 programNo)
+func 0034198C const void* nw::snd::internal::BankFileInfo::getWaveIdTable()
+func 00341998 const void* nw::snd::internal::BankFileInfo::getInstrumentTable()
+func 003419A4 s32 nw::snd::internal::BankVelocityRegion::getKeyGroup()
+func 003419CC const nw::snd::internal::AdshrCurve* nw::snd::internal::BankVelocityRegion::getAdshrCurve()
+func 00341A0C s32 nw::snd::internal::BankVelocityRegion::getOriginalKey()
+func 00341A34 bool nw::snd::internal::BankVelocityRegion::isIgnoreNoteOff()
+func 00341A5C const void* nw::snd::internal::BankVelocityRegion::getAllParameters()
+func 00341A74 s32 nw::snd::internal::BankVelocityRegion::getInterpolationType()
+func 00341A9C s32 nw::snd::internal::BankVelocityRegion::getPan()
+func 00341AC4 f32 nw::snd::internal::BankVelocityRegion::getPitch()
+func 00341B34 s32 nw::snd::internal::BankVelocityRegion::getVolume()
+func 00341D4C const nw::snd::internal::WaveFileChannelInfo* nw::snd::internal::WaveFileInfo::getChannelInfo(s32 index)
+func 00341D34 const void* nw::snd::internal::WaveFileChannelInfo::getAdpcmInfo()
+func 00341D40 const void* nw::snd::internal::WaveFileChannelInfo::getSampleData(const void* data)
+func 002BDD5C void nw::snd::internal::BasicSound::setVolume(s32 fadeFrames, f32 volume)
+func 002BDDC0 void nw::snd::internal::EnvGenerator::initialize(f32 decibels)
+func 002BDE08 void nw::snd::internal::EnvGenerator::reset(f32 decibels)
+func 002BE34C nw::snd::internal::TaskThread::~TaskThread()
+func 002BE944 void nw::snd::internal::TaskManager::cancelTask(nw::snd::internal::Task* task)
+func 002BE968 bool nw::snd::internal::TaskManager::tryRemoveTask(nw::snd::internal::Task* task)
+func 002BEC4C nw::snd::internal::TaskManager::~TaskManager()
+func 002BEC98 nw::snd::internal::ThreadStack::~ThreadStack()
+func 002C27D0 nw::snd::internal::driver::MultiVoiceManager::~MultiVoiceManager()
+func 002BFE98 nw::snd::internal::WaveFileReader::WaveFileReader(const nw::ut::BinaryFileHeader* waveFile)
+func 002BFF24 nw::snd::internal::GroupFileReader::GroupFileReader(const nw::ut::BinaryFileHeader* groupFile)
+func 002BECC0 void nw::snd::internal::processDriverCommands(nw::snd::internal::DriverCommand* command)
+func 002C0C04 bool nw::snd::internal::SoundArchiveLoader::loadWaveArchiveByBankFile(const void* bankFile, nw::snd::SoundMemoryAllocatable* allocator)
+func 002C0D20 bool nw::snd::internal::SoundArchiveLoader::loadWaveArchiveByWaveSoundFile(const void* waveSoundFile, s32 index, nw::snd::SoundMemoryAllocatable* allocator)
+func 002BFFC4 bool nw::snd::internal::SoundArchiveLoader::loadWaveSound(u32 soundId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlag, u32 loadBlockSize, u32 waveSoundSetId)
+func 002C0164 bool nw::snd::internal::SoundArchiveLoader::loadSoundGroup(u32 soundGroupId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlag, u32 loadBlockSize)
+func 002C038C bool nw::snd::internal::SoundArchiveLoader::loadSequenceSound(u32 soundId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlag, u32 loadBlockSize)
+func 002C0490 bool nw::snd::internal::SoundArchiveLoader::loadWaveArchive(u32 waveArchiveId, s32 waveIndex, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlag, u32 loadBlockSize)
+func 002C06EC bool nw::snd::internal::SoundArchiveLoader::postProcessGroupFile(const nw::ut::BinaryFileHeader* groupFile, nw::snd::SoundMemoryAllocatable* allocator, u32 loadBlockSize)
+func 002C0DBC bool nw::snd::internal::SoundArchiveLoader::loadItemByLabel(const char* label, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlag, u32 loadBlockSize)
+func 002BFF1C nw::snd::internal::BiquadFilterHpf::~BiquadFilterHpf()
+func 002BFF20 nw::snd::internal::BiquadFilterLpf::~BiquadFilterLpf()
+func 002BFFC0 nw::snd::internal::BiquadFilterBpf512::~BiquadFilterBpf512()
+func 002C0E18 nw::snd::internal::BiquadFilterBpf1024::~BiquadFilterBpf1024()
+func 002C0E1C nw::snd::internal::BiquadFilterBpf2048::~BiquadFilterBpf2048()
+func 0033ECE0 s32 nw::snd::internal::StreamFileHeader::getInfoBlockSize()
+func 0033ED18 s32 nw::snd::internal::StreamFileHeader::getDataBlockOffset()
+func 0033ED58 s32 nw::snd::internal::StreamFileHeader::getInfoBlockOffset()
+func 0033ED90 s32 nw::snd::internal::StreamFileHeader::getSeekBlockOffset()
+func 0033EDD0 const void* nw::snd::internal::StreamFileChannelInfo::getAdpcmInfo()
+func 0033EDF0 const nw::snd::internal::StreamTrackTable* nw::snd::internal::StreamFileInfo::getTrackTable()
+func 0033EE14 const nw::snd::internal::StreamDataInfo* nw::snd::internal::StreamFileInfo::getStreamInfo()
+func 0033EE34 const nw::snd::internal::StreamChannelTable* nw::snd::internal::StreamFileInfo::getChannelTable()
+func 0033EE58 const nw::snd::internal::StreamFileTrackInfo* nw::snd::internal::StreamTrackTable::getTrackInfo(s32 index)
+func 0033EE88 const nw::snd::internal::StreamFileChannelInfo* nw::snd::internal::StreamChannelTable::getChannelInfo(s32 index)
+func 002C13C8 bool nw::snd::internal::driver::StreamSoundFileLoader::loadFileHeader(void* buffer, u32 size)
+func 002C14B4 bool nw::snd::internal::driver::StreamSoundFileLoader::readSeekBlockData(u16* outYn1, u16* outYn2, s32 blockIndex, s32 channelCount)
+func 0033FC74 s32 nw::snd::internal::driver::StreamSoundFileLoader::getTrackCount()
+func 0033FC9C bool nw::snd::internal::driver::StreamSoundFileLoader::readStreamDataInfo(nw::snd::internal::StreamDataInfo* outInfo)
+func 0033FCC4 s32 nw::snd::internal::driver::StreamSoundFileLoader::getChannelCount()
+func 0033FCEC bool nw::snd::internal::driver::StreamSoundFileLoader::readTrackInfo(nw::snd::internal::driver::StreamTrackInfo* outInfo, s32 index)
+func 0033FD14 bool nw::snd::internal::driver::StreamSoundFileLoader::readAdpcmInfo(u16* outCoefficients, nn::snd::AdpcmContext* outLoopContext, s32 channel)
+func 002C15A4 void nw::snd::internal::StreamSoundFileReader::initialize(const nw::snd::internal::StreamFileHeader* header)
+func 002C15F8 nw::snd::internal::StreamSoundFileReader::StreamSoundFileReader()
+func 0033FD3C bool nw::snd::internal::StreamSoundFileReader::isValidFile(const nw::snd::internal::StreamFileHeader* header)
+func 0033FD64 bool nw::snd::internal::StreamSoundFileReader::readStreamDataInfo(nw::snd::internal::StreamDataInfo* outInfo)
+func 0033FD94 bool nw::snd::internal::StreamSoundFileReader::readTrackInfo(nw::snd::internal::driver::StreamTrackInfo* outInfo, s32 index)
+func 0033FE24 bool nw::snd::internal::StreamSoundFileReader::readAdpcmInfo(u16* outCoefficients, nn::snd::AdpcmContext* outLoopContext, s32 channel)
+func 002C5378 bool nw::snd::internal::driver::StreamHeaderLoadTask::loadHeader()
+func 003409E0 s32 nw::snd::internal::driver::MultiVoice::getSampleFormat()
+func 002C2800 void nw::snd::internal::driver::SequenceTrack::setLpfFreq(f32 freq)
+func 002C2818 void nw::snd::internal::driver::SequenceTrack::setSilence(bool isSilence, s32 fadeTime)
+func 002C28B8 void nw::snd::internal::driver::SequenceTrack::setModDepth(f32 depth)
+func 002C28C0 void nw::snd::internal::driver::SequenceTrack::setModSpeed(f32 speed)
+func 002C28C8 void nw::snd::internal::driver::SequenceTrack::setPanRange(f32 range)
+func 002C28D0 void nw::snd::internal::driver::SequenceTrack::setBankIndex(s32 bankIndex)
+func 002C28D8 void nw::snd::internal::driver::SequenceTrack::setTranspose(s8 transpose)
+func 002C2A14 void nw::snd::internal::driver::SequenceTrack::setSurroundPan(f32 pan)
+func 002C2A1C void nw::snd::internal::driver::SequenceTrack::pauseAllChannels(bool isPaused)
+func 002C2A70 void nw::snd::internal::driver::SequenceTrack::setBiquadFilter(s32 type, f32 value)
+func 002C2A7C void nw::snd::internal::driver::SequenceTrack::setVariable(s32 varNo, s32 value)
+func 002C2A88 void nw::snd::internal::driver::SequenceTrack::setVelocityRange(f32 range)
+func 002C2F10 void nw::snd::internal::driver::SequenceTrack::setPan(f32 pan)
+func 002C2FF0 void nw::snd::internal::driver::SequenceTrack::setPitch(f32 pitch)
+func 002C28E0 s32 nw::snd::internal::driver::SequenceTrack::parseNextTick(bool isNoteOn)
+func 002C2B60 void nw::snd::internal::driver::SequenceTrack::updateChannelLength()
+func 002C2AF0 static void nw::snd::internal::driver::SequenceTrack::channelCallback(nw::snd::internal::driver::Channel* channel, s32 status, nw::snd::internal::driver::SequenceTrack* track)
+func 002C7EC0 void nw::snd::internal::driver::Channel::updateSweep(s32 count)
+func 002C85B4 void nw::snd::internal::driver::Channel::release()
+func 002C7F60 void nw::snd::internal::driver::Channel::setSweepParam(f32 pitch, s32 length, bool isAuto)
+func 002C5FF8 void nw::snd::internal::driver::SequenceSoundPlayer::updateTick()
+func 002C6958 void nw::snd::internal::driver::SequenceSoundPlayer::skipTick()
+func 002C6238 void nw::snd::internal::driver::SequenceSoundPlayer::finishPlayer()
+func 002C621C void nw::snd::internal::driver::SequenceSoundPlayer::setTrackPan(u32 trackFlags, f32 pan)
+func 002C62AC void nw::snd::internal::driver::SequenceSoundPlayer::setTrackMute(u32 trackFlags, SequenceMute mute)
+func 002C6328 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackPitch(u32 trackFlags, f32 pitch)
+func 002C6354 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackVolume(u32 trackFlags, f32 volume)
+func 002C6780 void nw::snd::internal::driver::SequenceSoundPlayer::setup(nw::snd::internal::driver::MmlSequenceTrackAllocator* trackAllocator, u32 allocTrackFlags, nw::snd::internal::SequenceNoteOnCallback* noteOnCallback)
+func 002C687C nw::snd::internal::driver::Channel* nw::snd::internal::driver::SequenceSoundPlayer::noteOn(s32 bankIndex, nw::snd::internal::driver::NoteOnInfo* info)
+func 002C68A4 void nw::snd::internal::driver::SequenceSoundPlayer::prepare(const void* sequenceData, s32 offset, const void** bankFiles, s32 bankCount, bool isPrepared)
+func 002C3CC8 bool nw::snd::internal::driver::WaveSoundPlayer::startChannel(nw::snd::internal::WaveSoundCallback* callback, s32 callbackArg)
+func 002C324C void nw::snd::internal::driver::StreamChannel::appendWaveBuffer(nn::snd::WaveBuffer* buffer, bool isLast)
+func 003766C4 void nw::snd::internal::driver::SequenceSoundPlayer::onUpdateFrame()
+func 002C3E4C void nw::snd::internal::driver::WaveSoundPlayer::onUpdateFrame()
+func 003767A0 void sead::Audio3DActor::updateAmbientArg(nw::snd::Sound3DParam* param, nw::snd::internal::BasicSound* sound)
+func 00376764 static void sead::AudioActor::destructByDisposer(sead::IDisposer* disposer)
+func 003A0B08 s32 _ll_uto_f(s32 low, s32 high)
+func 003A0B10 s32 _ll_sto_f(s32 low, s32 high)
+func 003A0B68 void __fpl_fcheck_NaN2(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+var 003F1528 nw::snd::internal::AdshrCurve sDefaultAdshrCurve
+var 003AF91C BiquadFilterCoefficients sBiquadFilterHpfTable[97]
+var 003AF4BC BiquadFilterCoefficients sBiquadFilterLpfTable[112]
+var 003AFCE6 BiquadFilterCoefficients sBiquadFilterBpf512Table[122]
+var 003B01AA BiquadFilterCoefficients sBiquadFilterBpf1024Table[93]
+var 003B054C BiquadFilterCoefficients sBiquadFilterBpf2048Table[93]
+var 0042F240 u8 sStreamSeekBuffer[32]
+var 003A9B84 s32 sSetMuteFunc
+var 003A9B88 s32 sSetMuteAdjust
+var 003A9B94 s32 sSetVolumeFunc
+var 003A9B98 s32 sSetVolumeAdjust
+var 003A9B9C s32 sSetPitchFunc
+var 003A9BA0 s32 sSetPitchAdjust
+var 003A9BA4 s32 sSetPanFunc
+var 003A9BA8 s32 sSetPanAdjust
+var 003A9A6C nw::lyt::TextureFormatInfo sTextureFormatInfos[14]
+var 003AF1C0 s32 sGlPrimitiveModes[3]
+var 003F055C u32 sGeometryShaderCommands[78]
+var 003BA160 nw::snd::internal::AmbientInfo sAudio3DActorAmbientInfo
+var 003B6698 f32 sMinEnvelopeDecibels
+var 003B08F0 nw::snd::internal::driver::NoteOnInfo sSequenceTrackNoteOnInfo
+var 003A9BF4 u16 sLowPassFreqTable[24]
+var 003A9C24 f32 sSemitonePitchTable[12]
+var 003A9C54 f32 sFinePitchTable[256]
+var 003AAE74 f32 sVolumeTableZero
+var 003F152D bool sIsPrintVarEnabled
+var 003B091C u8 sWaveAddressTableSignature[4]
+var 003EF83C bool sIsUseTextureObject
+var 003B669C s16 sSustainDecibelTable[128]
+local 002B061C result=0,0.4.r0 createResult=9,0.3.r4
+local 002B0664 memory=0,0.10.r6 clone=c,1.0.r6 viewUpdater=6e,0.5.r0 viewUpdaterType=2a,0.5.r1 viewUpdaterOffset=66,0.0.r2 viewUpdaterOffset2=76,0.0.r2 viewUpdaterOffset3=3d,0.0.r2 viewUpdaterRef=44,0.1.r1 projectionUpdater=81,0.5.r0 projectionUpdaterType=49,0.2.r1 projectionUpdaterOffset=89,0.0.r2 projectionUpdaterOffset2=99,0.0.r2 projectionUpdaterBase=99,0.1.r1 resProjectionUpdater=9d,0.0.r4 projectionUpdaterRef=a2,0.1.r1
+local 002B0920 work=b60 newViewUpdater=12,0.0.r0 isNewViewUpdaterOwner=12,0.0.r1 oldViewUpdater=19,0.0.r0 oldViewUpdaterAllocator=1f,0.4.r0 newProjectionUpdater=33,0.0.r0 isNewProjectionUpdaterOwner=33,0.0.r1 oldProjectionUpdater=3a,0.0.r0 oldProjectionUpdaterAllocator=40,0.4.r0 clearPos=49,0.6.r0 resViewUpdater=55,0.4.r0 resProjectionUpdater=5e,0.4.r0 resViewUpdater2=67,0.3.r0 viewUpdaterTypeInfo=67,0.4.r0 resProjectionUpdater2=75,0.3.r0 projectionUpdaterTypeInfo=75,0.4.r0 newCamera=82,0.71.r0 camera=d3,0.1.r6 isProjectionHolderUsed=82,0.72.r5 isViewHolderUsed=82,0.74.r8
+local 002B0D24 result=0,0.4.r10 animGroups=c,1.0.r1 resAnimGroupAddress=f,1.0.r2 resAnimGroupOffset=11,0.0.r3 initializeResult=22,0.6.r0 members=4a,1.0.r0 member=4d,1.0.r6 memberEntry=4f,0.0.r0 memberOffset=4f,0.1.r1 targetObjectType=54,0.0.r0 updaterAddress=77,0.1.r2 targetObjectType2=77,0.5.r0 updaterOffsetRef=83,0.2.r0 originalValue=77,0.2.r1 targetObject=56,1.0.r0
+local 002B0FA8 projectionUpdater=a,1.0.r0 viewUpdater=1a,1.0.r0
+local 002B105C flagBytes=b8 cameraSize=0,0.11.r1 viewUpdaterType=0,0.14.r5 projectionUpdaterType=1a,0.1.r6 size=7a,0.5.r0 totalSize=89,0.6.r0 resAnimGroupOffset=65,0.0.r1
+local 002B12C4 projectionUpdaterType=32,0.3.r5 viewUpdaterType=3a,0.1.r4 animNum=13,0.4.r7
+local 002B13E0 isProjectionUpdaterOwner=b50 isViewUpdaterOwner=b48 memory=d,0.6.r5 viewUpdaterOffset=d,0.8.r1 viewUpdaterType=d,0.9.r2 projectionUpdaterOffset=2d,0.4.r1 projectionUpdaterType=2d,0.5.r2 resViewUpdater=19,1.0.r1 resProjectionUpdater=35,1.0.r1 newViewUpdater=1b,0.1.r0 ownedViewUpdater=2d,0.1.k-76 newProjectionUpdater=37,0.1.r0 ownedProjectionUpdater=49,0.1.k-84 newCamera=49,0.2.r0 camera=63,0.1.r5 isProjectionHolderUsed=49,0.0.r6 isViewHolderUsed=49,0.4.r9 wScale=4f,0.1.s0 isReserved=98,0.3.r0 newCapacity=a1,1.0.r6 newMemory=af,0.5.r0 newChildren=af,0.8.r7 childNum=af,0.9.r9 dest=bb,0.0.r2
+local 002B1C7C newLights=b20 lightSet=0,0.7.r0 capacity=4a,0.5.r1 lightsBegin2=56,0.2.r1 lightsCapacity2=56,0.6.r3 oldLights=68,1.0.r0 lightsMemory=24,0.5.r0 capacity2=24,0.13.r0 lightsBegin=36,0.2.r0 lightsEnd=36,0.2.r2 lightsCapacity=36,0.2.r3 oldAllocator=6b,0.1.r0
+local 002B3338 shaderRef=b18 programs=27,1.0.r0 programOffset=29,0.0.r1
+local 002B3938 primitiveMode=0,0.7.r6 vramPhysicalAddress=c,0.2.r0 baseAddress=c,0.4.r10 streamAddress=15,1.0.r0 bufferOffset=1c,0.2.r1 isEnough=71,0.0.r2 bufferPos=77,0.0.F0 nextPos=79,0.0.r1
+local 002B4FB0 work=b44 flags=0,0.0.r8 imageInfo=a,0.1.r2 format=a,0.2.r11 width=a,0.6.r6 minSize=a,0.13.r2 bufferWidth=a,0.14.r4 imageInfo2=1e,0.0.r3 bufferHeight=1e,0.1.r5 height=1e,0.2.r7 location=28,0.1.r0 area=76,0.1.r8 allocatorFunc=7e,0.5.r12 vramAddress=97,0.5.r8 imageData=39,0.7.r3 texture=a8,0.1.r12 packedSize=a8,0.15.r1 packedBufferSize=a8,0.20.r2
+local 002B52F4 imageSize=9,0.2.r0 blockIndex=18,0.4.r4 header=e,0.2.r6 imageBlock=18,0.1.r5 block=18,0.2.r1 nextBlock=1f,0.1.r0
+local 002B5598 isEmpty=5,1.0.r0 isEqual=9,0.2.r0 isEnd=14,1.0.r0
+local 003365A8 isAnyAlive=0,0.2.r2 index=0,0.3.r0 layoutSystem=20,0.2.r0 drawer=2a,0.1.r0 actor=8,0.0.r12 aliveActor=1b,0.1.r0
+local 002B8C30 texCoordNum=0,0.16.r6 material=35,0.12.r0
+local 0033DB54 vtxPosX=3f,0.13.s0 vtxPosY=3f,0.13.s1 quadCount=3f,0.45.r0 rect=3f,0.17.r0
+local 002B9864 copyNum=0,0.0.r3
+local 002B98F8 newTexCoords=13,1.0.r4
+local 002C0EFC isEmpty=5,1.0.r0 isEnd=10,1.0.r0 node=9,0.0.r0
+local 002BAA34 next=10,0.1.r4 isEmpty=c,1.0.r0 node=10,0.0.r0 isEnd=1d,1.0.r0
+local 002BA834 archivePlayer=d,0.15.r0 argAllocator=36,0.13.r0 result=44,0.6.r4
+local 0033F860 offset=b10
+local 002BABCC length=0,0.3.r0 copyLength=7,1.0.r3 maxLength=17,1.0.r3 dest=e,0.2.r1 src=e,0.5.r4 nextChar=e,0.4.r3
+local 002BB3EC readSize=b20 offset=0,0.6.r6 result=c,0.6.r0 readResult=15,0.4.r0
+local 002BB568 readSize=b20 offset=0,0.6.r5 stringBlockSize=0,0.10.r6 result=e,0.6.r0 readResult=17,0.4.r0
+local 002BB60C widePath=b224 headerBuffer=b128 directory=b118 readSize=b94 pathPos=0,0.3.r4 header=1b,0.2.r8 length=0,0.6.r2 result=d,0.10.r0 isLoaded=1b,0.3.r7 readResult=1b,0.9.r0 slashPos=34,0.2.r0 dest=42,0.1.r1 copyLength=47,1.0.r3 character=39,0.0.r1 nextChar=4b,0.4.r3
+local 002E266C result=0,0.2.r0 isLoaded=28,0.0.r6 infoBlock=6,0.5.r0 stringBlock=19,0.5.r0
+local 002BAC68 result=0,0.10.r0
+local 002BB07C soundCount=c,0.0.r5
+local 002BB114 soundCount=0,0.1.r4
+local 002BB924 prevX=0,0.2.k-16 prevY=0,0.3.k-12 prevZ=0,0.4.k-8 isVelocitySkipped=0,0.37.F0
+local 002DA920 archive=1f,0.2.r6 buffer=1f,0.9.r0
+local 002BB158 priority=0,0.5.r12
+local 002BB2D4 result=e,0.7.r0
+local 002BB34C result=0,0.6.r0
+local 002BBAC0 requiredFileCount=0,0.5.r0 fileCount=12,0.2.r0 clearedCount=1a,0.0.r0 index=1d,0.1.r1 offset=23,0.6.r3 command=30,0.6.r0
+local 002BC4A0 deviceMemory=e,0.1.r6 deviceMemoryEnd=e,0.4.r1
+local 002DC7AC streamBufferSize=0,0.17.r5 streamBuffer=0,0.21.r0
+local 002E0684 memory=0,0.7.r0 newArchive=a,1.0.r5 pathString=3a,0.6.r0 archive=3a,0.23.r0
+local 002E0800 newArchive=0,0.6.r0 archive=14,0.16.r0
+local 002E22C4 loadHeap=0,0.1.r6
+local 002BBBCC waveArchiveReader=b20 offset=b,0.1.r4 fileAddress=b,0.3.r3
+local 002BBC94 command=0,0.4.r0
+local 002BC2EC infoBlockOffset=0,0.9.r6 stringBlockOffset=0,0.17.r6
+local 0033E2D8 result=0,0.8.r0
+local 002BC3C0 restSize=0,0.4.r3 readSize=7,1.0.r4
+local 0037638C result=f,1.0.r0
+local 0033E928 waveId=1e,1.1.r0
+local 003407D4 waveFileReader=b10a8 bankFileReader=ba8 waveFile=18,0.3.r0
+local 00341870 regions=0,0.2.r2 regionOffset=27,0.5.r0 regionCount=14,0.0.r3 regionIndex=14,0.2.r4 index=14,0.4.r0 minKey=d,0.0.r0
+local 00341948 table=0,0.1.r0 reference=0,0.2.r2 instrument=a,1.1.r0
+local 003419A4 parameter=b8
+local 003419CC offset=b10 reference=a,0.1.r0
+local 00341A0C parameter=b8 originalKey=6,1.1.r0
+local 00341A34 parameter=b8
+local 00341A74 parameter=b8
+local 00341A9C parameter=b8 pan=6,1.1.r0
+local 00341AC4 isFound=0,0.1.r4 parameterIndex=0,0.3.r2 bitIndex=0,0.4.r0 pitch=in.0.s0
+local 00341B34 parameter=b8 volume=6,1.1.r0
+local 00341B5C regions=0,0.2.r2 regionOffset=27,0.5.r0 regionCount=14,0.0.r3 regionIndex=14,0.2.r4 index=14,0.4.r0 minVelocity=d,0.0.r0
+local 002BDE24 loopEnd=9,0.0.r1 newValue=e,0.1.s0 sustainValue=29,0.9.s0 decayedValue=29,0.10.s1
+local 002BDF94 command=0,0.4.r0
+local 002BDFEC alignedStart=0,0.2.r1
+local 002BE04C lockValue=17,0.0.r0 isFailed=1a,0.1.r2 isLocked=1e,0.0.r0 lockCount=25,0.7.r0 unlockValue=37,0.0.r0 isUnlockFailed=37,0.2.r12
+local 002BE34C signaledIndex=b1c result=7,0.13.r0
+local 002BE968 scopedLock=b18 isEnd=d,1.0.r1 lock=17,0.6.r1 lockCount=17,0.8.r0 lockValue=25,0.0.r0 isFailed=25,0.2.r3 node=f,0.1.r4 list=7,0.2.r0
+local 002BEA54 scopedLock=b18
+local 002BECC0 current=0,0.0.r4
+local 002BF594 isLoaded=8,0.7.r0 bankSlot=22,0.0.r5 bankId=26,0.0.r7 isBankLoaded=29,0.7.r0 isWaveArchiveLoaded=4b,0.1.r0
+local 002C0C04 bankFileReader=b2c waveId=13,1.1.r1 waveArchiveId=18,0.0.r10 waveIndex=18,0.0.r11 isRead=18,0.6.r0 isLoaded=25,0.6.r0 waveArchive=30,0.9.r0
+local 002BF74C command=0,0.5.r0
+local 002BF79C command=0,0.6.r0
+local 002BFE98 isVersionSupported=c,1.0.r0 infoBlock=f,0.3.r5 dataBlock=f,0.5.r0
+local 0033EBA8 index=0,0.4.r1
+local 0033EBEC index=0,0.4.r1
+local 0033FA50 index=0,0.7.r1
+local 0033FAEC index=0,0.7.r1
+local 0033FB40 index=0,0.7.r1
+local 002BFF24 isVersionSupported=a,0.1.r0 infoBlock=11,0.3.r6 fileBlock=11,0.6.r5 extraInfoBlock=11,0.8.r0
+local 002BFFC4 waveSoundFileReader=b102c infos=b44 fileId=0,0.9.r4 isRead=20,0.6.r0 waveSoundIndex=2a,0.0.r5 isNoteRead=2a,0.13.r0 loadedFile=d,0.6.r0 waveSoundFile=18,0.5.r11
+local 002C0164 bankIdPos=35,0.2.r0 soundId=1f,0.1.r5 waveSoundId=68,0.1.r4 bankId=47,0.1.r1
+local 002C038C bankIdPos=17,0.5.r0 bankId=2c,0.1.r1
+local 002C0558 headerBuffer=b6d waveArchiveReader=b2c fileId=0,0.6.r7 tableOffset=28,0.2.r5 bufferSize=2f,0.1.r8 deviceMemoryEnd=2f,0.12.r0 buffer=2f,0.7.r6 deviceMemory=2f,0.9.r10
+local 002C06EC waveSoundFileReader=b1080 bankFileId=b1074 work=b7c item=b48 groupFileReader=b40 itemIndex=0,0.7.r4 itemCount=0,0.8.r6 isItemRead=c,0.3.r0 itemAddress=13,0.0.r0 extraItemCount2=24,0.1.r0 extraItemIndex=24,0.3.r4 isExtraItemRead2=29,0.3.r0 extraItemCount=40,0.1.r0 isExtraItemRead=48,0.3.r0 itemType=50,0.1.r0 soundId=83,0.0.r1 bankIdPos=83,0.3.r0 isSoundRead=8e,0.2.r0 bankId=96,0.1.r1 isBankRead=9a,0.3.r0 waveIdCount=a8,0.6.F0 waveId=b1,1.0.r0 isGroupRead=bd,0.6.r0 startId=c5,1.0.r0 groupSoundId=105,0.1.r8 bankIdPos2=109,0.2.r0 isSoundRead2=113,0.3.r0 bankId2=11b,0.1.r1 isBankRead2=11f,0.3.r0 waveIdCount2=12d,0.6.F0 waveId2=136,1.0.r0 waveSoundId=d0,0.0.r4 isWaveSoundRead=da,0.6.r0 waveSoundIndex=eb,0.7.r2 isNoteRead=eb,0.12.r0 bankId3=58,0.0.r1 isBankRead3=5b,0.3.r0 waveIdCount3=69,0.6.F0 waveId3=72,1.0.r0
+local 002C0D20 waveSoundFileReader=b18
+local 002C8D10 isLoaded=8,0.7.r0 isWaveArchiveLoaded=1d,0.2.r0
+local 002C1250 command=b10 lastCommand=10,1.0.r1 nextCommand=e,0.0.r0 memoryNextIndex=12,0.0.r0
+local 002C1310 index=0,0.0.r2
+local 0033FC0C entry=9,0.0.r3
+local 002C13C8 headerBuffer=b59 infoBlockOffset=1c,0.2.r8 headerSize=1c,0.5.r5
+local 002C14B4 src=1e,0.0.r0 yn1=1e,0.2.r1 yn2=1e,0.3.r2 pairCount=29,0.0.r3
+local 002C15A4 isVersionSupported=6,0.1.r0
+local 002C5378 yn2=b48 yn1=b38 command=d,0.4.r4 startSample=58,0.1.r0 channelCount=73,0.0.r12 yn1Src=76,0.0.r1 yn2Src=76,0.1.r2 yn1Dest=76,0.2.r3 yn2Dest=76,0.3.r0 yn1Value=7a,0.0.r8 yn2Value=7a,0.5.r7
+local 0033EE58 reference=3,0.0.r1 trackInfo=a,0.0.r0
+local 0033EE88 reference=3,0.0.r1 channelInfo=a,0.0.r0
+local 0033FD94 channelCount=a,0.8.r3
+local 0033FE24 source=0,0.8.r4
+local 002C1608 index=0,0.1.r1
+local 002C1644 isVersionSupported=4,0.1.r2
+local 002C1778 waveArchiveReader=b24 waveArchive=f,0.2.r0
+local 002C17F8 waveArchiveReader=b24 waveArchive=f,0.1.r0
+local 002C1878 octave=0,0.2.r3 semitone=1f,0.4.r1 fraction=1f,0.6.r2 ratio=1f,0.0.s0 doubleCount=2a,0.0.r0 downOctave=31,0.1.r0 halveCount=37,0.0.r0
+local 002C1A14 byteCount=0,0.2.r0
+local 002C8604 isPlaying=26,1.1.k-40 voiceIndex=2c,0.1.r10 voiceOffset=10,0.2.r6 waveBuffer=13,0.3.r4 bufferStatus=13,0.4.r1 bufferAddress=1b,0.0.r11
+local 002C1AD0 waveArchiveReader=b38 bankFileReader=b20 waveId=d,1.0.r5 waveArchive=11,0.3.r7
+local 002C1BB4 waveArchiveReader=b4c waveSoundFileReader=b1c waveArchive=0,0.20.r6
+local 002C1CA4 scopedLock=b1010 isEmpty=25,1.0.r0 isEnd=30,1.0.r0 isEmpty2=37,1.0.r0 isEnd2=42,1.0.r0 isEmpty3=68,1.0.r0 isEnd3=73,1.0.r0 isEmpty4=88,1.0.r0 isEnd4=93,1.0.r0
+local 002C3CC8 callbackInfo=bb4 priority=0,0.4.r5
+local 002C2818 silenceVolume=8,0.0.r4 frame=8,0.3.r1 counter=e,0.2.r0 isFinished=12,1.0.r2 currentVolume=15,1.0.r0 originVolume=17,0.1.r11
+local 002C2A1C isChannelPaused=a,1.0.r0
+local 002C5F28 trackIndex=22,0.0.r1
+local 002C6238 track=c,1.1.r0
+local 002C62AC restFlags=0,0.0.r5 object=10,0.0.r0 track=b,1.1.r0
+local 002C6738 track=7,1.0.r0
+local 002C6780 countFlags=0,0.3.r0 restFlags=0,0.5.r4 trackCount=0,0.6.r5 trackNo=17,0.1.r5 track=1c,0.6.r7
+local 002C68A4 firstTrack=0,0.2.r8 restCount=0,0.3.r4 bankFile=12,0.2.r1
+local 002C6B70 trackIndex=0,0.14.r2
+local 002C5FF8 ticksPerMsec=0,0.10.s19 restTimeLow=10,0.3.r10 restTimeHigh=10,0.5.r11 tickTimeLow=72,0.3.r6 tickTimeHigh=72,0.4.r4 isAnyOpened=1c,0.2.r8 trackNo=1c,0.3.r4 tickResult=26,0.4.r0 isAllClosed=42,0.0.r0 track=21,1.1.r6 endedTrack=2f,1.1.r0 closedTrack=50,1.1.r0
+local 002C6958 tickCount=13,0.0.r9 isAnyOpened=3b,0.0.r7 trackNo=3b,0.1.r4 tickResult=43,0.4.r0 track=5,1.1.r6 playedTrack=3e,1.1.r6 endedTrack=4c,1.1.r0 closedTrack=70,1.1.r0
+local 002C7EC0 counter=0,0.1.r1
+local 002C2BF8 scaledVelocity=0,0.11.r0 noteVelocity=13,0.1.r11 volume=16,0.3.s0 volume2=2a,0.3.s0 playerPriority=40,0.3.r0 newChannel=af,0.16.r0 portamentoFrame=92,0.4.r0 silenceVolume=9a,0.2.r4 silenceCounter=a0,0.1.r0 silenceFrame=a0,0.2.r1 targetVolume=a3,1.0.r8 currentVolume=a6,1.0.r0 originVolume=a8,0.1.r7
+local 002C6688 callbackParam=b20
+local 003409F4 secondArg=0,0.4.r7 firstArg=0,0.5.r6 argByte=9,0.2.r0 centeredArg=9,0.3.r3 callStackEntry=17f,0.0.r0 loopCount=184,0.0.r0 depth=15e,0.2.r0 callStackEntry2=173,0.1.r1 callStackEntry3=156,0.1.r0 newDepth=173,0.7.r0 isMonophonic=10a,0.0.r0 variable=197,0.0.r5 result=1aa,1.1.r0 isTrue=213,0.0.r0 operand=1af,0.1.r1 negatedArg=1af,0.2.r0 isNegative=1f7,0.1.r4 moveValue=95,0.0.r4 currentValue=9b,1.0.r0 originByte=9d,0.1.r6 origin=ce,0.1.r6 frame=95,0.1.r7 counter=b1,0.2.r0 oldFrame=b1,0.3.r1 target=95,0.4.r8 counter2=95,0.2.r0 oldFrame2=95,0.3.r1 newTrack=141,0.3.r5

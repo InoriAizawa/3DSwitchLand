@@ -1,0 +1,581 @@
+class S_001C595C al::ClippingJudge
+class S_001DC1DC_4_0 al::ClippingGroup
+class 003D6264 al::AnimPlayerMcl
+class 003D6278 al::AnimPlayerMtp
+class 003D628C al::AnimPlayerMts
+class 003D62AC al::AnimPlayerVis
+class 003D62D4 al::AreaShapeSphere
+class 003D6318 sead::AudioMgrCtr
+class 003D6378 al::SoundArchiveAccessor
+class 003D63DC sead::SoundHandle
+class 003BB410 HoppunNrvBlowDown
+class 003BB420 HoppunNrvDie
+class 003BB350 HoppunNrvHide
+class 003BB3B0 HoppunNrvFall
+class 003BB370 HoppunNrvTurn
+class 003BB390 HoppunNrvJumpStart
+class 003BB3A0 HoppunNrvJump
+class 003BB3F0 HoppunNrvFloorTouch
+class 003BB360 HoppunNrvWait
+class 003BB400 HoppunNrvTrampled
+class 003BB3C0 HoppunNrvJumpFall
+class 003BB3E0 HoppunNrvLand
+class 003BB3D0 HoppunNrvAttack
+class 003BB380 HoppunNrvFind
+class 003D64F8 al::SilhouetteModel
+class 003D4C0C GrassMike
+class 003BDF00 GrassMikeNrvWait
+class 003BDF10 GrassMikeNrvReaction
+class 003D2DA0 Picket
+class 003BEDAC PicketNrvWait
+class 003BEDBC PicketNrvPush
+class 003BEDCC PicketNrvPushInvincible
+class 003B8448 TitleSceneStateStreetPassNrvEula
+class S_00232628 ErrEulaParam
+class 003A2AE0 al::BgmDirectorNrvStop
+class 003D67BC al::JointControllerCallback
+class 003D76CC al::RumbleCalculatorCosMultLinear
+class 003D721C al::SimpleLayoutAppearWait
+class 003B2AFC al::SimpleLayoutAppearWaitNrvAppear
+class 003B2B0C al::SimpleLayoutAppearWaitNrvWait
+class 003D8B38 nw::snd::SoundArchive
+class S_0033F514 nw::snd::internal::SoundArchiveFileReader
+parent 003D6264 al::AnimPlayerSimple
+parent 003D6278 al::AnimPlayerSimple
+parent 003D628C al::AnimPlayerSimple
+parent 003D62AC al::AnimPlayerSimple
+parent al::AnimPlayerSimple al::AnimPlayerBase
+parent al::AnimPlayerMat al::AnimPlayerBase
+same S_001E7BC4 al::ShadowMask
+same S_003313F0 al::ClippingJudge
+same S_0033145C al::ClippingJudge
+same S_0033012C al::ViewFrustum
+same S_001C2AD8 al::ViewGroupHolder
+same S_001C2AD8_0 al::AreaObjGroup
+same S_001C2AD8_4 al::ViewGroup
+same S_001C2AD8_C_0 al::ViewGroup
+same S_001C2AD8_C S_001C2A04_10_C
+same S_001DC0C8 al::ClippingActorHolder
+same S_00243BA0 al::ClippingActorInfoList
+same S_001D402C al::ClippingActorInfo
+same S_003313BC al::ClippingActorInfo
+same S_001DC324 al::ClippingGroupHolder
+same S_001C4368 al::AnimPlayerSkl
+same S_001D9550 al::AnimInterpTable
+same S_001D9564_ al::AnimInterpTable
+same S_001D8D84 al::AnimInterpTable
+same S_001D7970 sead::Vector3f
+same S_001C7424 MiiTextureHolder
+same S_001C7B48 al::ParabolicPath
+same S_003E2AE4 al::SoundArchiveAccessor
+same S_001E176C sead::SoundHandle
+same S_0023F934 nw::snd::SoundHandle
+same S_002BD59C nw::snd::internal::BasicSound
+same S_001C9DF4 C_003D5974
+same S_001C9E7C C_003D5974
+same S_001C9EEC C_003D5974
+same S_001C9EC0 C_003D72DC
+same S_001C9F28 S_001BB5E8_4
+same S_002BDD54 nw::snd::internal::BasicSound
+same S_00306C7C EnemyCounter
+same S_001CC780 al::EffectObjectInfo
+same S_001E360C al::ExecuteTableHolderUpdate
+same S_001E1E8C al::ExecuteTableHolderDraw
+same S_002DAA1C sead::Audio3DMgr
+same S_001CD318 al::ExecutorActorModelDrawBase
+same S_001CE854 SoundSystem
+same S_001CDA38 al::LiveActor
+same S_001CD448 al::SoundBankList
+same S_001CF588_0 sead::DelegateThread
+same S_001D1630 al::RumbleCalculatorCosMultLinear
+same S_001D1728 al::SaveDataDirector
+same S_001E22AC al::SaveDataSequenceFormat
+same S_00240208 nw::snd::SoundArchive
+same S_0034005C nw::snd::SoundArchive
+same S_002401D4 sead::AudioPlayer
+enum Enemy/HoppunItemType s32 { cHoppunItemType_Coin = 0, cHoppunItemType_KinokoSuper = 1, cHoppunItemType_FireFlower = 2, cHoppunItemType_SuperLeaf = 3, cHoppunItemType_OneUp = 4, cHoppunItemType_Poison = 5 }
+enum MapObj/PicketItem s32 { cPicketItem_None = -1, cPicketItem_Coin = 0, cPicketItem_Coin3 = 1, cPicketItem_SuperLeaf = 2 }
+file C_003D3520 MapObj/FireBar
+file F_001C0DA0 Library/Memory/MemorySystemSceneHeap
+file F_001C0ED4 Library/Memory/MemorySystemCourseSelectHeap
+file C_003D61C8 Library/Model/ShaderSetter
+file F_001C232C Library/Sound/SeStopByLimit
+file al::ClippingDirector Library/Clipping/ClippingDirector
+file F_001C2CC0 Library/LiveActor/ActorSensorAdd
+file F_001C2D94 Library/LiveActor/ActorSensorUtil
+file F_001C2ED0 Library/LiveActor/ActorAnimEnd
+file al::AnimPlayerMat Library/Model/AnimPlayerMat
+file C_003D6264 Library/Model/AnimPlayerMcl
+file C_003D6278 Library/Model/AnimPlayerMtp
+file C_003D628C Library/Model/AnimPlayerMts
+file C_003D62A0 Library/Model/AnimPlayerSkl
+file C_003D62AC Library/Model/AnimPlayerVis
+file F_001C4F04 Library/Resource/FileLoaderWaitAll
+file al::AreaShapeCube Library/Area/AreaShapeCube
+file F_001C509C Library/Scene/AreaLight
+file C_003D62D4 Library/Area/AreaShapeSphere
+file F_001C520C Library/Sound/StageBgmInfoInit
+file F_001C5A68 Library/Effect/EffectEmitterStopCalc
+file F_001C5AAC Library/Effect/EffectEmitter
+file C_003D62F4 Library/Message/MessageHolderFile
+file F_001C73CC Library/Cfl/MiiTexture
+file F_001C7A58 Library/Math/ParabolicPath
+file C_003D6318 Library/Sead/AudioMgrCtr
+file C_003D6378 Library/Sound/SoundArchiveAccessor
+file F_001C7E8C Library/Camera/SceneCameraUpDir
+file C_003D51E8 Layout/PaneMovementSwing
+file F_001C7FBC Library/Layout/LayoutPaneVisible
+file F_001C803C Library/LiveActor/ActorSensingArea
+file F_001C8100 Library/Stage/StageSwitchCompare
+file C_003D6C08 Library/Resource/SoundHeapLevel
+file F_001C81C0 Library/LiveActor/ActorResetPosition
+file F_001C8254 Library/Layout/LayoutPaneGroup
+file C_003D63C8 Library/Movement/SwingMovement
+file C_003D63DC Library/Sound/SoundHandle
+file F_001C949C Library/LiveActor/ActorParamInfo
+file F_001C96B0 Library/Collision/CollisionPartsInvalidate
+file F_001C9DF4 Library/Sound/SePauseFade
+file F_001C9E7C Library/Sound/SePauseHold
+file C_003D6420 Library/Layout/LayoutResourceAccessor
+file al::LiveActorGroup Library/LiveActor/LiveActorGroup
+file F_001CAB24 Library/LiveActor/LiveActorGroupKill
+file F_001CAB88 Library/Cfl/MiiIconDrawerDefault
+file F_001CAD8C Library/Resource/ResourceFind
+file F_001CAFDC Library/Resource/ResourceSystem
+file F_001CB660 Library/Resource/SoundItemEntryCtor
+file F_001CBD38 Library/LiveActor/ActorVelocityLimit
+file F_001CBE98 Library/LiveActor/ActorMatAnimExist
+file C_003D2B04 Enemy/Hoppun
+file F_001CBEDC Library/LiveActor/ActorSensorTypeCheck
+file C_003D6484 Library/Sound/SeadAudioPlayer
+file F_001CC780 Library/Execute/ExecutorUserRegister
+file F_001CC934 Library/Execute/ExecutorFunctorRegister
+file F_001CCEA4 Library/LiveActor/HitSensorKeeperValidate
+file al::ExecutorActorModelDrawBase Library/Execute/ExecutorActorModelDrawBase
+file C_003D64F8 Library/Model/SilhouetteModel
+file F_001CD534 Library/Math/RandomVector
+file C_003D65C8 Library/Sound/AudioSystem
+file C_003D65BC Library/Sound/MicInput
+file F_001CE7BC Sound/SoundSystemCreate
+file C_003D6590 Library/Sound/SoundPosition
+file F_001CD448 Library/Sound/SoundBankList
+file C_003D4C0C MapObj/GrassMike
+file C_003D2DA0 MapObj/Picket
+file F_001CDA38 Library/LiveActor/ActorModelMtx
+file F_001CF588 Library/Thread/InitializeThread
+file C_003D67BC Library/Model/JointControllerCallback
+file F_001D1630 Library/Math/RumbleCalculator
+file F_001D193C Library/Save/SaveDataDirectorDone
+file C_003D67E0 Library/Message/MessageProject
+file C_003D67F0 Library/LiveActor/ChildHitActor
+file C_003D68B0 Library/Controller/PadDataPlayer
+file F_001CF7E8 Library/Collision/KCollisionServerHitSphere
+file F_001CFF9C Library/Collision/KCollisionServerHitSphereForPlayer
+file F_001D0B64 Library/Layout/LayoutProjection
+file C_003D6888 Library/Cfl/MiiIconBase
+file al::RailMoveMovement Library/Rail/RailMoveMovementInit
+note 001C0DA0 The heap for the scene's resources is only made if the last scene left none; says whether it was made.
+note al::ShaderSetter Sends the commands of one shader to the graphics chip, in its turn among everything that is drawn.
+note 0033C9A0 Follows references from shader to shader until it finds one that has a program, or NULL.
+note 001CC794 The user has two virtual functions: the first for its turn among the updates, the second for its turn among the drawing.
+note FireBar One arm of flames; FireBarCore turns it.
+note 001C232C For the limiters: too many of its kind play already.
+note al::ClippingDirector This is al::ClippingDirector: turns off actors that the camera can't see, and back on.
+note al::ClippingJudge Says whether the camera sees something.
+note 00330134 A sphere in both eyes' view; no limit to the distance if farDistance is negative.
+note 001C0084 The frustum of one eye; the other eye's is its mirror image.
+note 001C2AD8 Only the actors of the groups whose ViewCtrlArea the player is in are shown; those without a group always are.
+note al::ClippingGroup Actors that are only turned off together, when the camera sees none of them.
+note al::AnimPlayerMcl Plays the animations of a model's material colors.
+note al::AnimPlayerMtp Plays the animations that change a material's textures.
+note al::AnimPlayerMts Plays the animations that move a material's textures.
+note al::AnimPlayerVis Plays the animations that show and hide the parts of a model.
+note al::AnimPlayerSkl Plays the animations of a model's skeleton: one at a time, or several blended into one another.
+note al::AnimPlayerMat Really al::AnimPlayerMat, a name that the struct S_001C32D4 holds.
+note al::AnimPlayerSimple This is al::AnimPlayerSimple: one animation object that plays one animation at a time.
+note 001D8D84 Goes from the pose the joint had when the new animation started to the new one's.
+note 001C4F04 Waits until every file in the loader's list is there.
+note al::AnimPlayerBase What the players have in common: the animations of the model's archive, by name.
+note al::AreaShapeCube A box of 1000 units on each side before its matrix and scale; its base is at its bottom or in its middle.
+note al::AreaShapeSphere A ball with a radius of 500 units before its matrix and scale.
+note al::ParabolicPath The arc of a jump from one point to another; the height at a rate t is mCoefA * t * t + mCoefB * t.
+note sead::AudioMgrCtr The task that runs the sound system once a frame, while the sound thread is locked out.
+note al::SoundArchiveAccessor Turns the names of sounds into numbers and back, with the sound archive that is loaded.
+note 001C7EB4 Only the distance across the direction of the actor's gravity.
+note PaneMovementSwing Swings a pane in the photo to and fro, like something that hangs.
+note sead::SoundHandle Holds on to one sound that plays, to change or stop it; empty when the sound is over.
+note 001C9EEC The sounds stay paused for two frames, so it has to be called in every frame.
+note Hoppun A bouncing enemy that hides until the player is near; the player can stand on it, and it breaks when it is defeated.
+note 001E9848 The actor then doesn't touch its own collision parts, nor those with another special purpose.
+note al::SilhouetteModel A second model of an actor that is drawn as a flat shape where something hides the actor.
+note 00249230 The vector keeps its length.
+note al::SoundPosition Where a sound is heard from; its children give a point, a matrix or no place at all.
+note GrassMike Grass that is blown away by the player, an attack or a breath into the microphone, and may leave an item.
+note 0031B870 The item pops out to the front, turned by a quarter turn for each step of mItemDirIndex.
+note Picket A peg that ground pounds drive into the ground in two steps; an invincible player does both at once.
+note ErrEulaParam What the system's error and agreement screen is started with, and its answer.
+note 001CD904 Shows the agreement that StreetPass needs; says whether the player agreed.
+note al::JointControllerCallback The model calls it for each joint while it works out the pose, and it lets one controller change the joint.
+note al::RumbleCalculatorCosMultLinear A shake that gets weaker until it ends, along cosine curves.
+note 0033F514 Walks the archive's tree of names, which branches on single bits of the name.
+field al::ShaderSetter 4 const nw::gfx::ResShader* mShader
+field FireBar 6C sead::Vector3f mFrontDir
+field FireBar 78 sead::Matrix34f mLocalMtx
+field FireBar A8 sead::Matrix34f mMtx
+field FireBar D8 s32 mLengthType
+field al::Se 43 bool mIsStoppedByLimit
+field al::ClippingDirector 4 al::ClippingJudge* mJudge
+field al::ClippingJudge 0 al::ViewFrustum* mFrustum
+field al::ClippingJudge 8 sead::Vector3f unk8
+field al::ClippingJudge 14 sead::Vector3f unk14
+field al::ViewGroupHolder 0 al::AreaObjGroup* mViewCtrlAreaGroup
+field al::ViewGroupHolder 10 u8 unk10
+field al::ViewGroup 5 u8 unk5
+field al::ClippingGroupHolder 0 s32 mGroupNum
+field al::ClippingGroupHolder 4 al::ClippingGroup** mGroups
+field al::ClippingGroup 0 s32 mMaxInfoNum
+field al::ClippingGroup 4 s32 mInfoNum
+field al::ClippingGroup 8 al::ClippingActorInfo** mInfos
+field al::ClippingGroup C s32 mGroupId
+field al::ClippingGroup 10 bool mIsClipped
+field al::ClippingActorHolder 0 s32 mMaxActorNum
+field al::AnimInterpTable C s32 mRestInterpFrame
+field al::AnimInterpTable 10 s32 mInterpFrameMax
+field al::AnimPlayerSimple 10 C_003D80DC* mAnimObj
+field al::AreaShapeCube 14 bool mIsBottomBase
+field MiiTextureHolder C bool mIsDrawn
+field al::ParabolicPath 0 sead::Vector3f mStart
+field al::ParabolicPath C sead::Vector3f mUpDir
+field al::ParabolicPath 18 sead::Vector3f mHorizontalDir
+field al::ParabolicPath 24 f32 mCoefA
+field al::ParabolicPath 28 f32 mCoefB
+field al::ParabolicPath 2C f32 mHorizontalDistance
+field al::SoundHeapLevel 18 s32 mHeadIndex
+field PaneMovementSwing C const char* mPaneName
+field PaneMovementSwing 10 PaneMovementSound* mSoundTrigger
+field PaneMovementSwing 14 PaneMovementSound* mSoundSwing
+field PaneMovementSwing 18 sead::Vector3f mPaneRotate
+field PaneMovementSwing 24 f32 mRotateOffset
+field PaneMovementSwing 28 f32 mVelocity
+field PaneMovementSwing 2C f32 mAccel
+field PaneMovementSwing 30 f32 mMaxRotate
+field PaneMovementSwing 34 f32 mReboundRate
+field PaneMovementSwing 38 f32 mFriction
+field PaneMovementSwing 3C bool mIsUseAccel
+field sead::SoundHandle 4 nw::snd::SoundHandle mHandle
+field al::Se 20 sead::SoundHandle* mSoundHandle
+field nw::snd::internal::BasicSound 64 f32 mFadeVolumeOrigin
+field nw::snd::internal::BasicSound 68 f32 mFadeVolumeTarget
+field nw::snd::internal::BasicSound 6C s32 mFadeVolumeFrame
+field nw::snd::internal::BasicSound 70 s32 mFadeVolumeCounter
+field nw::snd::internal::BasicSound 88 bool mIsFadeOut
+field nw::snd::internal::BasicSound B8 f32 mPitch
+
+field nw::snd::internal::BasicSound C8 f32 mFxSends[2]
+field Hoppun 64 al::BreakModel* mBreakModel
+field Hoppun 68 EnemyStateBlowDown* mStateBlowDown
+field Hoppun 6C HoppunItemType mItemType
+field Hoppun 70 s32 mFloorTouchTimer
+field Hoppun 74 s32 mFireBallInvalidTimer
+field Hoppun 78 EnemyCounter* mEnemyCounter
+field al::SilhouetteModel 60 al::LiveActor* mParent
+field al::ExecutorActorModelDrawBase 18 s32 mLightType
+field al::ExecutorActorModelDrawBase 1C s32* mLightTypePtr
+field al::ExecutorActorModelDrawBase 20 s32* mListLightTypePtr
+field GrassMike 5D bool mIsTouched
+field GrassMike 5E bool mIsBlown
+field GrassMike 5F bool mIsUsePot
+field GrassMike 60 s32 mIsCoin
+field GrassMike 64 s32 mMicFrames
+field GrassMike 68 s32 mColor
+field GrassMike 6C s32 mItemIndex
+field GrassMike 70 s32 mItemDirIndex
+field GrassMike 74 sead::Vector3f mFrontDir
+field GrassMike 80 FlowerPot* mFlowerPot
+field Picket 60 s32 mPushNum
+field Picket 64 PicketItem mItem
+field Picket 68 sead::Vector3f mInitTrans
+field al::ShadowMask 68 const sead::Vector3f* mTransPtr
+field ErrEulaParam 0 s32 mErrorType
+field ErrEulaParam 4 s32 mErrorCode
+field ErrEulaParam 8 u16 mUpperScreenFlag
+field ErrEulaParam A u16 mLanguage
+field ErrEulaParam EE4 bool mIsHomeButton
+field ErrEulaParam EE5 bool mIsSoftwareReset
+field ErrEulaParam EE6 bool mIsAppJump
+field ErrEulaParam F70 s32 mReturnCode
+field ErrEulaParam F74 u16 mEulaVersion
+field al::JointControllerCallback 4 nw::os::IAllocator* mAllocator
+field al::JointControllerCallback 8 S_00338D78* mSkeleton
+field al::JointControllerCallback C void* mController
+field al::InitializeThread 0 sead::DelegateThread* mThread
+field al::InitializeThread 8 al::FunctorBase* mFunctor
+field al::RumbleCalculatorCosMultLinear 4 u32 mStep
+field al::RumbleCalculatorCosMultLinear 8 u32 mMaxStep
+field al::RumbleCalculatorCosMultLinear C sead::Vector3f mRumble
+field al::RumbleCalculatorCosMultLinear 18 f32 mCycleNum
+field al::RumbleCalculatorCosMultLinear 1C f32 mAxisPhase
+field al::RumbleCalculatorCosMultLinear 20 f32 mStrength
+field al::AnimPlayerSkl C S_001C4404* mGfxModel
+field al::AnimPlayerSkl 10 S_C_003D62A0_10* mAnimObj
+field al::AnimPlayerSkl 14 S_C_003D62A0_14* mBlender
+field al::AnimPlayerSkl 18 sead::PtrArrayImpl mBlendAnimObjs
+field nw::snd::SoundArchive 4 nw::snd::internal::SoundArchiveFileReader* mFileReader
+field nw::snd::internal::SoundArchiveFileReader 38 S_0033F514_38* mStringBlock
+field sead::AudioPlayer B4 sead::AudioDataMgr* mAudioDataMgr
+field al::ViewFrustum 44 f32 mEyeTanLeft
+field al::ViewFrustum 48 f32 mEyeSecantLeft
+field al::ViewFrustum 4C f32 mEyeTanRight
+field al::ViewFrustum 50 f32 mEyeSecantRight
+field al::LayoutResourceAccessor 144 sead::SafeString* mArchivePath
+field al::AnimPlayerMat C nw::gfx::Model* mGfxModel
+slot al::ShaderSetter 00 void execute()
+slot al::ShaderSetter 04 void draw()
+slot al::ClippingDirector 00 void execute()
+slot al::ClippingDirector 04 void draw()
+slot al::AnimPlayerBase 00 bool updatePlaying()
+slot al::AnimPlayerSimple 04 void init(S_001C34A0_* resModel, S_001C34A0* allocator)
+slot al::AnimPlayerSimple 08 void bindAnim(C_003D80DC* animObj)
+slot al::AreaShape 08 bool checkArrowCollision(sead::Vector3f* outHitPos, const sead::Vector3f& start, const sead::Vector3f& end)
+slot al::SoundArchiveAccessor 08 const char* getSoundName(s32 soundId)
+slot al::SoundArchiveAccessor 0C s32 getSoundId(const sead::SafeString& name)
+slot al::SoundArchiveAccessor 10 s32 getSoundPlayerId(s32 soundId)
+slot sead::SoundHandle 00 nw::snd::SoundHandle* detach()
+slot sead::SoundHandle 04 void stop(s32 fadeFrames)
+slot sead::SoundHandle 08 bool isAttached()
+slot sead::SoundHandle 0C sead::SoundHandle* reset()
+slot Hoppun 60 void setEnemyCounter(EnemyCounter* counter)
+slot al::SoundPosition 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot al::SoundPosition 0C void update()
+slot al::RumbleCalculatorCosMultLinear 00 void calcValues(sead::Vector3f* out, const sead::Vector3f& angles)
+slot SoundSystem 28 void createSeDirector()
+slot al::SeadAudioPlayer 10 void initialize(s32 a1)
+slot C_003DA0B0 08 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot C_003DA0B0 0C void calc(u32 prevHold, bool prevPointerOn)
+slot al::JointControllerCallback 00 const sead::Matrix34f* calcJoint(S_001CF730* skeleton, s32 jointIndex)
+func 001C0DA0 bool al::MemorySystem::createSceneHeap(const char* stageName)
+func 001C0ED4 void al::MemorySystem::createCourseSelectHeap()
+func 001C0F68 al::ShaderSetter::ShaderSetter(const nw::gfx::ResShader* shader, const char* listName)
+func 0033C9A0 const nw::gfx::ResShader* nw::gfx::dereferenceShader(const nw::gfx::ResShader* const* shader)
+func 001CC794 void al::registerExecutorUser(void* user, const char* listName)
+func 001CC7B8 void al::ExecuteDirector::registerUser(void* user, const char* listName)
+func 00310580 FireBar::FireBar(const sead::SafeString& name, const al::ActorInitInfo* info, const sead::Matrix34f* localMtx, const sead::Matrix34f* baseMtx, const s32* lengthType)
+func 001C1020 void al::ShadowKeeper::allocBuffer(s32 maxShadowNum)
+func 001C213C void al::ShadowKeeper::add(al::ShadowMask* shadow)
+func 001E7C74 void al::initShadowKeeper(al::LiveActor* actor, s32 maxShadowNum)
+func 001E6128 void al::addShadowMaskCylinder(al::LiveActor* actor, const al::ActorInitInfo& info, const char* name, const sead::Matrix34f* baseMtx, f32 radius, f32 height, f32 offsetX, f32 offsetY, f32 offsetZ)
+func 001E7BC4 al::ShadowMask* al::createShadowMaskCylinder(const char* name, const al::ActorInitInfo& info, const sead::Vector3f* size, const sead::Matrix34f* baseMtx, f32 dropLength, const sead::Vector3f* transPtr, const sead::Vector3f* scalePtr, const sead::Vector3f* offset, const sead::Vector3f* rotateDegree)
+func 002408B0 al::ShadowMask* al::createShadowVolume(const al::ShadowMaskInfo& maskInfo, const al::ActorInitInfo& info)
+func 00240914 al::ShadowMaskInfo::ShadowMaskInfo()
+func 001EB99C void al::setHitSensorMtxPtr(al::LiveActor* actor, const char* name, const sead::Matrix34f* mtx)
+func 001C232C void al::Se::stopByLimit()
+func 001CEA3C al::ClippingDirector::ClippingDirector(s32 maxActorNum)
+func 001C59C8 al::ClippingJudge::ClippingJudge()
+func 001C595C void al::ClippingJudge::update()
+func 003313F0 bool al::ClippingJudge::isClipped(const sead::Vector3f& position, s32 farClipFlag, f32 radius, f32 nearClipDistance)
+func 0033145C bool al::ClippingJudge::isOutOfFrustum(const sead::Vector3f& position, f32 radius, f32 nearClipDistance)
+func 0033012C bool al::ViewFrustum::isInFrustum(const sead::Vector3f& position, f32 radius, f32 nearDistance)
+func 00330134 bool al::ViewFrustum::isInFrustumFar(const sead::Vector3f& position, f32 radius, f32 nearDistance, f32 farDistance)
+func 001C0084 void al::ViewFrustum::setStereo(const sead::Matrix34f* viewMtx, const sead::Matrix44f* projectionMtx)
+func 001C2AD8 void al::ViewGroupHolder::update()
+func 001C2BE8 al::ViewGroupHolder::ViewGroupHolder()
+func 001DC0C8 void al::ClippingActorHolder::update(al::ClippingJudge* judge)
+func 001DC104 al::ClippingActorHolder::ClippingActorHolder(s32 maxActorNum)
+func 00243BA0 al::ClippingActorInfoList::ClippingActorInfoList(s32 maxInfoNum)
+func 001D402C void al::ClippingActorInfo::updateClipping(al::ClippingJudge* judge)
+func 003313BC bool al::ClippingActorInfo::judgeClipping(al::ClippingJudge* judge)
+func 001DC324 void al::ClippingGroupHolder::update(al::ClippingJudge* judge)
+func 001DC4DC al::ClippingGroupHolder::ClippingGroupHolder()
+func 001DC1DC void al::ClippingGroupHolder::registerInfo(al::ClippingActorInfo* actorInfo, s32 groupId, s32 maxActorNum)
+func 00243DF8 void al::ClippingActorInfoList::add(al::ClippingActorInfo* actorInfo)
+func 00243C64 al::ClippingActorInfo* al::ClippingActorInfoList::remove(const al::LiveActor* actor)
+func 001D7AD8 bool rp::isPlayerInAreaObj(const al::AreaObj* areaObj)
+func 001CD6A4 sead::StereoCamera* al::getSceneStereoCamera()
+func 001C2CC0 al::HitSensor* al::addHitSensor(al::LiveActor* actor, const char* name, u32 type, u16 maxHitNum, f32 radius, const sead::Vector3f& offset)
+func 001C2ED0 bool al::isMtpAnimEnd(const al::LiveActor* actor)
+func 001C2EE0 bool al::isMtsAnimEnd(const al::LiveActor* actor)
+func 001C2F04 bool al::isVisAnimEnd(const al::LiveActor* actor)
+func 001C4368 void al::AnimPlayerSkl::calcAnim()
+func 0024E384 S_0024E384* al::AnimPlayerSkl::getAnimObj(s32 index)
+func 001D9550 void al::AnimInterpTable::update()
+func 001D8D84 bool al::AnimInterpTable::interpJoint(sead::Matrix34f* transform, s32 jointIndex)
+func 001C4F04 void al::waitLoadDoneAllEntry(S_001C4F04* entries)
+func 0024E3EC al::AnimPlayerSimple::AnimPlayerSimple(S_00167854* gfxModel)
+func 001C50E4 al::AreaShapeCube::AreaShapeCube(bool isBottomBase)
+func 00337480 bool al::AreaShape::calcWorldPos(sead::Vector3f* outPos, const sead::Vector3f& localPos)
+func 00216D94 bool al::AreaShape::calcLocalPos(sead::Vector3f* outPos, const sead::Vector3f& worldPos)
+func 001C7424 void MiiTextureHolder::drawAll(s32 a1, s32 a2, s32 a3)
+func 001C7B48 al::ParabolicPath::ParabolicPath()
+func 0024F1A8 s32 al::getSoundPlayerId(s32 soundId)
+func 00331520 f32 al::ParabolicPath::calcLength(s32 divisionNum, f32 startRate, f32 endRate) const
+func 001C7E8C void al::getSceneCameraUpDir(sead::Vector3f* outDir)
+func 001C7EB4 f32 al::calcDistanceH(const al::LiveActor* actor, const sead::Vector3f& position)
+func 001C803C bool al::isNearTargetInAngle(const al::LiveActor* actor, const sead::Vector3f& targetPos, const sead::Vector3f& dir, f32 distance, f32 angleDegree)
+func 001C80F0 bool al::isPadHoldDown(s32 port)
+func 001C8100 bool al::isSameStageSwitchA(const al::IUseStageSwitch* userA, const al::IUseStageSwitch* userB)
+func 00335264 bool al::StageSwitchAccesser::isSameSwitch(const al::StageSwitchAccesser* other) const
+func 001C8268 void al::tryOffStageSwitchB(al::IUseStageSwitch* user)
+func 001C81C0 void al::resetPosition(al::LiveActor* actor, const sead::Vector3f& trans)
+func 001C8194 bool al::loadSoundItem(s32 itemId, s32 loadFlag, al::SeadAudioPlayer* player)
+func 00251440 bool al::FileLoader::loadSoundItem(s32 itemId, s32 loadFlag, al::SeadAudioPlayer* player)
+func 001D7DEC al::SoundHeapLevel::SoundHeapLevel(al::SeadAudioPlayer* audioPlayer, s32 maxItemNum)
+func 0032127C PaneMovementSwing::PaneMovementSwing(PhotoLayout* layout)
+func 0024C89C void nw::snd::SoundHandle::stop(s32 fadeFrames)
+func 0024C8B8 void nw::snd::SoundHandle::detachSound()
+func 0023F934 bool nw::snd::SoundHandle::isAttachedSound() const
+func 0022B5DC void nw::snd::internal::BasicSound::stop(s32 fadeFrames)
+func 001C9DF4 void C_003D5974::setPauseFadeFrames(s32 fadeFrames)
+func 001C9E7C void C_003D5974::setResumeFadeFrames(s32 fadeFrames)
+func 001C9EEC void C_003D5974::holdPause()
+func 001C9EC0 void C_003D72DC::holdPause(s32 pauseFadeFrames, s32 resumeFadeFrames)
+func 00276E0C void al::holdSePause(s32 pauseFadeFrames, s32 resumeFadeFrames)
+func 0024C878 void sead::SoundHandle::setVolume(s32 fadeFrames, f32 volume)
+func 0024C880 void nw::snd::SoundHandle::setVolume(s32 fadeFrames, f32 volume)
+func 002DA368 void nw::snd::SoundHandle::setPitch(f32 pitch)
+func 001E1890 void sead::SoundHandle::setFxSend(s32 auxBus, f32 send)
+func 00242D0C void nw::snd::internal::BasicSound::setFxSend(s32 auxBus, f32 send)
+func 002BDD54 void nw::snd::internal::BasicSound::setPitch(f32 pitch)
+func 002BD59C void nw::snd::internal::BasicSound::setLpfFreq(f32 lpfFreq)
+func 00335A18 bool sead::SoundHandle::isPaused() const
+func 002DA320 void sead::SoundHandle::pause(s32 fadeFrames)
+func 002DA344 void sead::SoundHandle::resume(s32 fadeFrames)
+func 001CAD8C al::Resource* al::findResource(const sead::SafeString& path)
+func 001CB1FC bool al::ResourceSystem::isEmptyCategory(const sead::SafeString& name)
+func 001CB284 void al::ResourceSystem::createCategoryShader(const sead::SafeString& category)
+func 001CBD38 bool al::addVecLimit(sead::Vector3f* vec, const sead::Vector3f& addVec, f32 limit)
+func 001CBE08 s32 al::getAreaObjArg2(const al::AreaObj* areaObj)
+func 00306C84 Hoppun::Hoppun(const sead::SafeString& name)
+func 0030691C void Hoppun::exeDie()
+func 00218808 void Hoppun::updateVelocity()
+func 00375210 bool Hoppun::isMsgDefeat(u32 msg, al::HitSensor* other, al::HitSensor* self) const
+func 001E8B68 bool rp::isMsgPlayerTrampleFromAbove(u32 msg, const al::HitSensor* other, const al::HitSensor* self, f32 speed)
+func 001CBEC8 bool al::isSensorDossun(const al::HitSensor* sensor)
+func 001E9848 void al::setColliderFilterSpecialPurpose(al::LiveActor* actor, const char* purposeName)
+func 0024C7FC bool al::isValidCollisionParts(const al::LiveActor* actor)
+func 001CC780 al::EffectObjectInfo::EffectObjectInfo()
+func 001E360C bool al::ExecuteTableHolderUpdate::tryRegisterUser(void* user, const char* listName)
+func 001E1E8C bool al::ExecuteTableHolderDraw::tryRegisterUser(void* user, const char* listName)
+func 002DAA1C void sead::Audio3DMgr::setSonicVelocity(f32 velocity)
+func 0023FB88 al::SilhouetteModel::SilhouetteModel(al::LiveActor* parent, const al::ActorInitInfo& info, const char* archivePath, const char* executorName, s32 isFixedModel)
+func 001E9390 void al::initFixedModel(al::LiveActor* actor, const al::ActorInitInfo& info, const char* archivePath, s32 blendAnimMax, const char* silhouettePath, const char* animArchivePath, const al::LiveActor* original, const char* silhouetteExecutorName)
+func 001CD318 void al::ExecutorActorModelDrawBase::createLightType(const s32* defaultLightType)
+func 001CD534 void al::addRandomVector(sead::Vector3f* out, const sead::Vector3f& vec, f32 range)
+func 00249230 void al::turnRandomVector(sead::Vector3f* out, const sead::Vector3f& vec, f32 range)
+func 001CDA38 void al::setModelMtx(al::LiveActor* actor, const sead::Matrix34f* mtx)
+func 001CD5F0 const sead::Vector3f* al::getSceneCameraAt()
+func 001CD448 al::SoundBankList::SoundBankList()
+func 0031C280 GrassMike::GrassMike(const sead::SafeString& name)
+func 0031BC1C void GrassMike::exeReaction()
+func 0031B870 void GrassMike::appearItem()
+func 00398ADC al::LiveActor* rp::createGrassMike(const sead::SafeString& name)
+func 00308A18 Picket::Picket(const sead::SafeString& name)
+func 003086F0 void Picket::appearItem()
+func 001CD8BC void al::setShadowTransPtr(al::LiveActor* actor, const sead::Vector3f* transPtr, s32 index)
+func 0039837C al::LiveActor* rp::createPicket(const sead::SafeString& name)
+func 00232628 s32 nn::applet::startLibraryApplet(s32 appletId, void* param, s32 paramSize, s32 handle)
+func 00297CD0 void nn::applet::initErrEulaParam(ErrEulaParam* param)
+func 00297D38 void nn::applet::startErrEula(u8* wakeupState, ErrEulaParam* param)
+func 001CD904 bool rp::startEulaApplet(bool isHomeButton, bool isSoftwareReset)
+func 001CF51C void al::InitializeThread::threadFunc(sead::Thread* thread, s32 message)
+func 001CF5D4 void al::InitializeThread::start()
+func 001CF5F8 al::InitializeThread::InitializeThread(const sead::SafeString& name, const al::FunctorBase& functor, sead::Heap* heap, s32 priority, s32 stackSize)
+func 001D1630 void al::RumbleCalculatorCosMultLinear::calc()
+func 001D1700 void al::RumbleCalculatorCosMultLinear::start(u32 maxStep)
+func 001E6DD0 al::RumbleCalculatorCosMultLinear::RumbleCalculatorCosMultLinear(u32 maxStep, f32 cycleNum, f32 axisPhase, f32 strength)
+func 001D1728 void al::SaveDataDirector::threadFunc()
+func 001D1764 void al::requestReadSaveData(const char* fileName, u32 size, u32 version)
+func 001D1790 bool al::SaveDataDirector::requestRead(const char* fileName, u32 size, u32 version)
+func 001D180C void al::requestWriteSaveData(const char* fileName, u32 size, u32 version)
+func 001D1838 bool al::SaveDataDirector::requestWrite(const char* fileName, u32 size, u32 version)
+func 001D18D4 bool al::requestFormatSaveData(s32 maxFileNum, s32 maxDirectoryNum)
+func 001D1928 bool al::isSaveDataAccessDone()
+func 001D193C bool al::SaveDataDirector::isDone()
+func 001E22AC void al::SaveDataSequenceFormat::init(s32 maxFileNum, s32 maxDirectoryNum)
+func 001CE854 void SoundSystem::createDefaultSeDirector()
+func 002699D0 al::SimpleLayoutAppearWait::SimpleLayoutAppearWait(const char* name, const char* archiveName, const al::LayoutInitInfo& info)
+func 001D13E4 al::RailMoveMovement::RailMoveMovement(al::LiveActor* actor, const al::ActorInitInfo& info, const char* speedArgName, const char* moveTypeArgName)
+func 001CA174 void* al::LayoutResourceAccessor::getAnimByIndex(sead::BufferedSafeString* outName, s32 index, u32* outSize)
+func 001C7FA0 F3 al::getPaneLocalRotate(const al::LayoutActor* layout, const sead::SafeString& paneName)
+func 001D9564 al::AnimInterpTable::AnimInterpTable(S_001C34A0* allocator, s32 jointNum, S_001D9564* skeleton)
+func 001C43B0 static al::AnimPlayerSkl* al::AnimPlayerSkl::tryCreate(S_001C34A0_* resModel, nw::gfx::Model* gfxModel, S_001C34A0* allocator, s32 blendAnimMax)
+func 001C4404 al::AnimPlayerSkl::AnimPlayerSkl(S_001C34A0_* resModel, S_001C4404* gfxModel, S_001C34A0* allocator, s32 blendAnimMax)
+func 002A63D0 S_002A63D0_* nw::gfx::createTransformAnimEvaluator(const S_002A63D0* description, S_001C34A0* allocator)
+func 002448F8 sead::AudioPlayer* al::getAudioPlayer()
+func 002401D4 s32 sead::AudioPlayer::getItemId(const sead::SafeString& name)
+func 00240208 s32 nw::snd::SoundArchive::getItemId(const char* name) const
+func 00240210 nw::snd::SoundArchive* sead::AudioDataMgr::getSoundArchive()
+func 0033F514 s32 nw::snd::internal::SoundArchiveFileReader::getItemId(const char* name) const
+func 0033F62C const char* nw::snd::internal::getSoundArchiveString(S_0033F514_38* stringBlock, s32 stringId)
+func 0034005C bool nw::snd::SoundArchive::readSoundInfo(s32 soundId, S_002BC8B8* outInfo) const
+func 002417C0 al::JointControllerCallback::JointControllerCallback(nw::os::IAllocator* allocator, S_00338D78* skeleton)
+func 00276768 f32 al::getSceneCameraAspect()
+func 00336A40 const char* sead::AudioPlayer::getItemName(s32 itemId)
+func 00277D98 al::LiveActorGroup::LiveActorGroup(const char* name, s32 maxActorNum)
+func 001C2D38 s32 al::calcHashCode(const char* str)
+func 001CA26C al::LayoutResourceAccessor::LayoutResourceAccessor(const char* archiveName)
+func 001D0B64 void rp::setLayoutProjection(al::LayoutKit* kit, s32 isLeftEye, s32 isWorldCamera)
+var 003E2AE4 al::SoundArchiveAccessor* sSoundArchiveAccessor
+local 001CF7E8 relX=0,0.16.s4 relY=0,0.19.s2 relZ=0,0.18.s6 edgeDist1=0,0.22.s1 edgeDist2=1b,0.8.s2 edgeDist3=27,0.10.s7 faceDist=35,0.8.s8 origin=0,0.11.r12 edgeNormal1=0,0.12.r2 edgeNormal2=1b,0.2.r12 edgeNormal3=27,0.3.r4 faceNormal=35,0.3.r1 cosEdge12=97,0.8.s4 cosEdge23=89,0.8.s1 cosEdge31=71,0.8.s2 cornerX=e9,0.13.s9 cornerY=e9,0.14.s5 cornerZ=e9,0.15.s6 cornerDistSq=11d,0.2.s1 pushDepth=de,0.2.s0
+local 001CFF9C relX=0,0.16.s4 relY=0,0.19.s2 relZ=0,0.18.s6 edgeDist1=0,0.22.s1 edgeDist2=1b,0.8.s2 edgeDist3=27,0.10.s7 faceDist=35,0.8.s8 origin=0,0.11.r12 edgeNormal1=0,0.12.r2 edgeNormal2=1b,0.2.r12 edgeNormal3=27,0.3.r4 faceNormal=35,0.3.r1 cosEdge12=97,0.8.s4 cosEdge23=89,0.8.s1 cosEdge31=71,0.8.s2 cornerX=e9,0.13.s9 cornerY=e9,0.14.s5 cornerZ=e9,0.15.s6 cornerDistSq=11d,0.2.s1 pushDepth=de,0.2.s0
+local 00330914 bottom=in.0.s16 top=10,1.0.s18 localStart=b70 localEnd=b48 localDir=b88 localHitPos=b58 localHitPos2=b2064 exitRateBottom=68,0.3.s0 exitRateTop=43,0.3.s0 exitRateBack=b5,0.4.s0 exitRateFront=8e,0.4.s0 exitRateRight=de,0.4.s0 exitRateLeft=10e,0.4.s0 enterRateTop=15b,0.3.s0 enterRateBottom=136,0.3.s0 enterRateFront=1a8,0.4.s0 enterRateBack=181,0.4.s0 enterRateRight=207,0.4.s0 enterRateLeft=1d9,0.4.s0
+local 001D8D84 rate=1a,0.5.s16 prevRate=1a,0.11.s0 prevTransform=in.0.r5 prevTransforms=4,0.3.r0 jointNum=4,0.11.F0 isNegativeDot=59,1.1.r6 dot=1a,0.58.s0 angle=5c,0.0.s0 sinAngle=5c,0.2.s0 absSinAngle=5c,0.5.s1 prevQuatRate=66,1.0.s19 quatRate=68,0.7.s18
+local 001D9564 prevTransforms=b,0.0.r4 interpFrames=1a,0.2.r0 jointCallback=26,0.2.r0 delegate=30,0.9.r0 callbacks=41,0.1.r4
+local 001CF5F8 thread=0,0.11.r7 delegate=10,0.1.r0
+local 0031BDA8 objectName=b28 checkedItemType=64,0.0.r0 itemType=7d,0.0.r2 flowerPot=a3,0.1.r0 trans=ad,0.4.r0 newTrans=b38 downOffset=b24
+local 0031B870 itemType=64,0.0.r5 offset=b50 upDir=b38 itemDir=b2c itemPos=b44 quat=b60
+local 0031C134 trans=7,0.2.r6 cameraPos=7,0.3.r0 cameraAt=1c,0.0.r0 micFrames=42,0.1.r0 cosAngle=1c,0.24.s16
+local 0030888C objectName=b20 item=29,0.4.r0 trans=3b,0.5.r0
+local 0030883C trans=b18 transPtr=0,0.1.r0
+local 00348CB0 trans=b18 pushNum=7,0.15.r0 transPtr=7,0.1.r0
+local 00348D64 trans=b20 trans2=b1020 transPtr=9,0.1.r0 transPtr2=26,0.1.r0
+local 00306648 stateBlowDown=0,0.8.r0 shadowSize=b38 shadowScale=b2c scaledShadowSize=b28 breakModel=7d,0.1.r0
+local 00306290 frontDir=b68 jumpVelocity=b80 upDir=b40 upArrow=b4c arrowStart=b34 velocity=b4080 verticalVelocity=b5080 horizontalVelocity=b58 newVelocity=b28
+local 00375210 dirToOther=b28 velocity=40,0.1.r0
+local 0030691C coinPos=b28
+local 00320F7C soundTriggerIter=b1020 soundSwingIter=b1018 soundTrigger=14,0.1.r0 soundSwing=24,0.1.r0
+local 001C595C viewMtx=0,0.2.r5 fovyDegree=0,0.4.s16 aspect=0,0.5.s0 projectionMtx=0,0.15.r0
+local 001C59C8 planes=17,0.2.r0
+local 003313F0 isInside=4,0.0.r0
+local 00330134 diff=b28 frontDistance=0,0.14.s17 upDistance=1d,0.6.s1 sideDistance=2d,0.6.s16 leftLimit=46,0.7.s0 rightLimit=46,0.9.s1 sideLimit=38,0.4.s0
+local 001C0084 invViewMtx=b58 eyePos=b1c eyeToCenter=b28 centerShift=0,0.53.s2 tanLeft=0,0.57.s2 tanRight=0,0.59.s1
+local 001C2BE8 defaultGroup=17,0.1.r0 firstGroup=20,0.2.r0
+local 001C2AD8 viewId=20,0.3.r2 group=28,0.0.r0
+local 001C7D78 phaseDegree=0,0.11.s0 stepInCycle=f,0.9.r1 isSwingEnd=20,1.0.r0
+local 00330860 localPos=b18 bottom=d,1.0.s0 top=d,1.1.s1 isInside=22,1.0.r0
+local 003311D0 localPos=b10
+local 001C3388 wasPlaying=3,1.0.r0
+local 001CC5C8 audioDataMgr=0,0.3.r0 audioPlayer=15,0.10.r0 tickTime=b18 randomSkipNum=24,0.13.r5
+local 001C2D94 materialIndex=0,0.3.r3 mesh=26,1.0.r0 meshBegin=0,0.9.r14 meshEnd=0,0.8.r0
+local 001C9F38 path=b60 file=19,0.10.r4
+local 001CE514 startResult=1f,0.7.r0 addressResult=36,0.2.r0 addressResult2=45,0.3.r0 stopResult=b,0.1.r0
+local 001CB284 categoryIndex=23,0.8.r1 categoryIndex2=32,0.12.r0 delegate=b48
+local 00310580 sensorOffset4M=b40 sensorOffset8M=b1040 shadowNum=0,0.42.r6 isUseShadow=b44
+local 001D32C8 prevFadeFrames=47,0.1.r5 defaultKind=51,0.1.r1 kindIndex=d,0.1.r6 kind=16,0.3.r1 areaTrackState=3d,0.2.r1 defaultTrackState=b20
+local 001C520C stageIter=b1040 defaultStageIter=b2048 listStageName=b48 listScenario=b44 listStageName2=b2040 lineListIter=b50 defaultLineListIter=b58 stageIndex=0,0.11.r5
+local 001CADCC resources=13,0.3.r4 categoryIndex=d,0.3.r0 dstIndex=5d,0.2.r0 srcIndex=64,1.0.r1 restNodeNum=48,1.1.r3
+local 001CD904 language=0,0.16.r0 eulaLanguage=14,1.0.r0
+local 001C7A58 endHeight=0,0.25.s16 startToEnd=b40 verticalVec=b34
+local 001C803C trans=0,0.5.r0 dirToTarget=b30 isNear=27,1.0.r0 diffX=0,0.10.s1 diffY=0,0.12.s0 diffZ=0,0.14.s2
+local 001CB1FC categoryIndex=d,0.3.r1 isEmpty=16,1.0.r0
+local 001CBD38 dirX=13,0.3.s5 dirY=0,0.9.s2 dirZ=0,0.9.s3 currentLength=13,0.5.s1 addLength=20,0.0.s0 addVecLength=20,0.1.s2
+local 001CD534 randomVec=b48
+local 001C7EB4 diff=b1c horizontalDiff=b34
+local 001D1630 rate=e,0.9.s0 phase=e,0.12.s0 phases=b20
+local 001D7D1C isLoaded=0,0.6.r1 index=d,0.3.r0
+local 00330578 commandSize=10,0.2.r2
+local 001C0DA0 isResourceHeapCreated=5,1.0.r5
+local 001C95CC playerTrans=b18
+local 001D0B64 upperProjection=b48 worldProjection=b1048
+local 001E8B68 dirToOther=b38 gravity=3,0.12.r0 otherVelocity=21,0.1.r0 isFromAbove=2a,1.0.r0
+local 001E9848 filter=6,1.0.r4
+local 001E9390 modelKeeper=e,1.0.r5 silhouetteModel=24,0.3.r0 baseMtx=b70
+local 001E6128 offset=b3c size=b5c rotateDegree=b68 transPtr=0,0.0.r4
+local 003708C8 savingWindow=29,1.0.r0 result=1a,0.0.r0
+local 0033F514 nameTree=in.0.r5 node=15,0.2.r4 nameLength=15,0.4.r0 leaf=13,1.0.r4 stringId=32,0.0.r2 bitIndex=1e,0.0.r2 foundName=32,0.1.r1
+local 001CA26C path=ba0 pathString=0,0.24.r1 bufferSize=25,0.0.r6 archivePath=2a,1.0.r4
+local 001C4CC8 animNum=0,0.5.r6 animIndex=d,0.2.r4 anim=19,1.0.r2 animName=20,0.1.r1 memberNum=29,0.17.k-44 animObj=41,1.0.r6 description=b30
+local 001C3F48 animNum=0,0.2.r7 animIndex=0,0.5.r4 fileName=13,0.1.r0 resourceTable=21,0.1.r0 anim=31,1.0.r7 fileName2=38,0.0.r0 animName=4e,0.11.r0 memberNum=64,0.7.k-220 animObj=7c,1.0.r5 description=be0
+local 001C3830 animNum=0,0.2.r7 animIndex=0,0.5.r4 fileName=13,0.1.r0 resourceTable=21,0.1.r0 anim=31,1.0.r7 fileName2=38,0.0.r0 animName=4e,0.11.r0 memberNum=64,0.7.k-220 animObj=7c,1.0.r5 description=be0
+local 001C3BBC animNum=0,0.2.r7 animIndex=0,0.5.r4 fileName=13,0.1.r0 resourceTable=21,0.1.r0 anim=31,1.0.r7 fileName2=38,0.0.r0 animName=4e,0.11.r0 memberNum=64,0.7.k-220 animObj=7c,1.0.r5 description=be0
+local 001C4404 animNum=28,0.3.r4 anim=3e,1.0.r7 animName=37,0.2.r1 maxMemberNum=32,0.0.r8 evaluator=1f2,0.14.r0 animBlender=68,1.0.r5 blendEvaluator=169,0.16.r5 description=b88 blendDescription=b68
+local 00248FD0 isStarted=2a,0.1.r0

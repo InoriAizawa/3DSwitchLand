@@ -1,0 +1,8 @@
+#pragma once
+
+
+class CourseSelectPlayerNrvRunEnd;
+class CourseSelectPlayerNrvWait;
+
+extern CourseSelectPlayerNrvWait sCourseSelectPlayerNrvWait;
+extern CourseSelectPlayerNrvRunEnd sCourseSelectPlayerNrvRunEnd;

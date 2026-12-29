@@ -1,0 +1,10 @@
+#pragma once
+
+
+class FireFlowerNrvAppearOnSpot;
+class FireFlowerNrvPopUpAbove;
+class FireFlowerNrvTakeOut;
+
+extern FireFlowerNrvAppearOnSpot sFireFlowerNrvAppearOnSpot;
+extern FireFlowerNrvPopUpAbove sFireFlowerNrvPopUpAbove;
+extern FireFlowerNrvTakeOut sFireFlowerNrvTakeOut;

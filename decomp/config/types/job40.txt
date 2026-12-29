@@ -1,0 +1,300 @@
+class S_0023248C nw::ut::FilePosition
+class C_003D7F88 nw::ut::RomFileStream
+class S_0029611C nn::applet::DisplayCaptureInfo
+class S_002327B8 nn::applet::CaptureBufferInfo
+class S_0023078C__ nw::gfx::SceneBuilder
+class C_003D8260 nw::gfx::ParticleEmitter
+class S_002A2014 nw::gfx::ResParticleEmitter
+class C_003D8474 nw::gfx::SceneEnvironmentSetting
+class S_00231F10 nw::anim::ResAnimGroupMemberPtr
+same S_002980AC nn::fs::FileInputStream
+same S_002327B8_ nn::applet::DisplayCaptureInfo
+same S_002A1CBC nw::gfx::ResParticleEmitter
+same S_002A6F90 nw::gfx::SceneEnvironmentSetting
+same S_00231EE8 nw::gfx::SceneNode
+same S_C_003D81F0_130 nw::ut::MoveArray
+same S_00232408 nw::ut::internal::LinkListImpl
+same S_00298240 nw::ut::FrameHeap
+enum Library/Nn/FrameBufferFormat s32 { cFrameBufferFormat_None = -1, cFrameBufferFormat_Rgba8 = 0, cFrameBufferFormat_Rgb8 = 1, cFrameBufferFormat_Rgb565 = 2, cFrameBufferFormat_Rgb5A1 = 3, cFrameBufferFormat_Rgba4 = 4 }
+struct nw::gfx::SkeletalModelDescription 20 nw::gfx::ModelDescription
+struct nw::anim::ResAnimGroupMember 1C
+struct nw::ut::FrameHeapState 10
+size nw::ut::FilePosition 8
+size nw::ut::RomFileStream 3C
+size nn::applet::DisplayCaptureInfo 20
+size nn::applet::CaptureBufferInfo 20
+size nw::gfx::SceneBuilder 28
+size nw::ut::FrameHeap 34
+file C_003D81F0 Library/Nw/TransformNode
+file F_0023078C Library/Nw/SceneBuilder
+file F_00231F10 Library/Nw/LinkList
+file C_003D7F88 Library/Nw/RomFileStream
+file F_002324F4 Library/Nn/AppletTransition
+file F_00233590 Library/Nn/JpegDecodeMcu
+file F_00234BE0 Library/Nn/JpegDecodeMcuRgb888
+note nw::ut::RomFileStream Reads a file as a stream: one that it opens itself, or one that is open already.
+note nw::ut::FilePosition Where a stream is in its file; never before the start or after the end.
+note 0023248C Origin 0 is the start, 1 the current position, 2 the end.
+note nn::applet::DisplayCaptureInfo What both screens show. A format of -1 stands for a screen that shows nothing.
+note nn::applet::CaptureBufferInfo Where the pictures of both screens lie in the memory that is shared with the other applet.
+note 002325A8 Loads a library applet ahead of time, so that it starts faster later.
+note 002324F4 Waits until an applet that was asked for ahead of time is registered and loaded.
+note 00232C98 Works out where each picture starts for the formats of the screens, and the size of them all.
+note 0023284C Copies a screen in blocks of 8 by 8 pixels, the way textures are stored. Screen 0 is the upper one, 1 the lower one.
+note 00232DD0 Asks every 10 ms whether the applet is there, until the time is up.
+note 00232B98 Waits for the answer to a message that was sent to the applet, and gives the handle that came with it.
+note 00232A04 Gives a system applet, such as the HOME Menu, the size and format of what the screens show.
+note 00232F78 Hands the screens over, starts the applet and ends this process if it is a system applet itself.
+note nw::gfx::SceneBuilder Makes the nodes for a branch of a graphics file, or works out how much memory they take.
+note 0023078C Makes a node for one resource by its type number, and its children if asked to. With isSizeOnly it only adds up the memory for them.
+note 00231658 The resource's rotation in radians becomes the local matrix; without a resource everything is an identity.
+note C_003D81F0 The parent of models, lights, cameras and particle sets.
+note 002319EC The pointers to the original values are counted only if the group makes them.
+note nw::anim::ResAnimGroupMember One value that animations can change: the kind of object that it is in, and which one it is there.
+note 00231F10 Writes an animated value to its target, and what is worked out from it: colors as bytes, normalized directions, flags of transforms.
+note 002A3668 Puts back the value that a target had before it was animated.
+note 002322D0 Option 1 clears memory that is given out, option 2 fills it with a value that shows up when debugging.
+note 00232408 Finds the innermost heap that the address lies in.
+note 002982AC Mode 1 gives back everything from the head, mode 2 everything from the tail.
+note 002985FC Takes memory from the head, or from the tail if the alignment is negative.
+note nw::ut::FrameHeap Gives out memory from both ends towards the middle. Single blocks cannot be given back, only everything since a saved state.
+note 0028B9A8 Unlike enterSleep it does not ask for the sound processor to be woken up again.
+note 002962BC Starts the system applet that was asked for, or goes to the HOME Menu if there is none.
+note 00233FA4 The counter holds a marker bit for the rows in its low bits; adding to its top bits overflows at the end of a row.
+note 0023450C Writes in blocks of 8 by 8 pixels, the way textures are stored; the table gives the place of each pixel in a block.
+note 00233614 Decodes one block of 64 coefficients: first the difference to the last DC value, then runs of zeros and values.
+field nw::ut::FilePosition 0 u32 mFileSize
+field nw::ut::FilePosition 4 u32 mPosition
+field nw::ut::RomFileStream 4 bool mIsOpen
+field nw::ut::RomFileStream 14 nw::ut::FilePosition mFilePosition
+field nw::ut::RomFileStream 1C nn::fs::FileInputStream mOwnFile
+field nw::ut::RomFileStream 34 nn::fs::FileInputStream* mFile
+field nw::ut::RomFileStream 38 bool mOwnsFile
+field nw::ut::RomFileStream 39 bool mClosesFile
+field nn::applet::DisplayCaptureInfo 0 s32 mUpperLeftAddress
+field nn::applet::DisplayCaptureInfo 4 s32 mUpperRightAddress
+field nn::applet::DisplayCaptureInfo 8 FrameBufferFormat mUpperFormat
+field nn::applet::DisplayCaptureInfo C s32 mUpperStride
+field nn::applet::DisplayCaptureInfo 10 s32 mLowerLeftAddress
+field nn::applet::DisplayCaptureInfo 14 s32 mLowerRightAddress
+field nn::applet::DisplayCaptureInfo 18 FrameBufferFormat mLowerFormat
+field nn::applet::DisplayCaptureInfo 1C s32 mLowerStride
+field nn::applet::CaptureBufferInfo 0 s32 mSize
+field nn::applet::CaptureBufferInfo 4 bool mIs3D
+field nn::applet::CaptureBufferInfo 8 s32 mUpperLeftOffset
+field nn::applet::CaptureBufferInfo C s32 mUpperRightOffset
+field nn::applet::CaptureBufferInfo 10 FrameBufferFormat mUpperFormat
+field nn::applet::CaptureBufferInfo 14 s32 mLowerLeftOffset
+field nn::applet::CaptureBufferInfo 18 s32 mLowerRightOffset
+field nn::applet::CaptureBufferInfo 1C FrameBufferFormat mLowerFormat
+field nw::gfx::SceneBuilder 0 nw::gfx::ResTransformNode* mResource
+field nw::gfx::SceneBuilder 4 bool mIsFixedSizeMemory
+field nw::gfx::SceneBuilder 8 s32 mMaxChildNum
+field nw::gfx::SceneBuilder C s32 mMaxCallbackNum
+field nw::gfx::SceneBuilder 10 MaterialBufferOption mBufferOption
+field nw::gfx::SceneBuilder 1C s32 mMaxAnimObjectNumPerGroup
+field nw::gfx::SceneBuilder 20 s32 mAdditionalParticleSetNum
+field nw::gfx::SceneBuilder 24 bool mIsAnimationEnabled
+field nw::gfx::SkeletalModelDescription 1C nw::gfx::Skeleton* mSharedSkeleton
+field C_003D81F0 4C nw::gfx::CalculatedTransform mLocalTransform
+field C_003D81F0 8C sead::Matrix34f mWorldMatrix
+field C_003D81F0 BC nw::gfx::CalculatedTransform mWorldTransform
+field C_003D81F0 FC sead::Matrix34f mInverseWorldMatrix
+field C_003D81F0 138 nw::gfx::SceneNodeDescription mTransformNodeDescription
+field C_003D81F0 130 nw::ut::MoveArray* mCallbacks
+field nw::anim::ResAnimGroupMember 0 u32 mTypeInfo
+field nw::anim::ResAnimGroupMember 8 s32 mTargetOffset
+field nw::anim::ResAnimGroupMember 10 AnimObjectType mObjectType
+field nw::anim::ResAnimGroupMember 14 s32 mMemberType
+field nw::anim::ResAnimGroupMemberPtr 0 nw::anim::ResAnimGroupMember* mMember
+field nw::ut::FrameHeap C void* mStart
+field nw::ut::FrameHeap 10 void* mEnd
+field nw::ut::FrameHeap 14 s32 mMagic
+field nw::ut::FrameHeap 18 nw::ut::internal::LinkListImpl mChildren
+field nw::ut::FrameHeap 24 s32 mOptions
+field nw::ut::FrameHeap 28 void* mHead
+field nw::ut::FrameHeap 2C void* mTail
+field nw::ut::FrameHeapState 0 s32 mTag
+field nw::ut::FrameHeapState 4 void* mHead
+field nw::ut::FrameHeapState 8 void* mTail
+field nw::ut::FrameHeapState C nw::ut::FrameHeapState* mPrevious
+field nw::ut::FrameHeap 30 nw::ut::FrameHeapState* mStates
+slot nw::ut::RomFileStream 0C bool canRead()
+slot nw::ut::RomFileStream 24 s32 read(void* buffer, u32 size)
+slot nw::ut::RomFileStream 38 void close()
+slot nw::ut::RomFileStream 40 void seek(s32 offset, s32 origin)
+slot nw::ut::RomFileStream 4C bool canSeek()
+func 0023248C void nw::ut::FilePosition::seek(s32 offset, s32 origin)
+func 00297E78 u32 nw::ut::FilePosition::skip(s32 offset)
+func 00297F98 nw::ut::RomFileStream::RomFileStream(const char* path)
+func 002980AC nw::ut::RomFileStream::RomFileStream(nn::fs::FileInputStream* file, bool closesFile)
+func 0029611C void nn::gxlow::getDisplayCaptureInfo(nn::applet::DisplayCaptureInfo* info)
+func 00232F14 void nn::applet::getDisplayCaptureInfo(nn::applet::DisplayCaptureInfo* info)
+func 00232C98 void nn::applet::CaptureBufferInfo::calculateOffsets()
+func 00232B54 s32 nn::applet::sendCaptureBufferInfo(nn::applet::CaptureBufferInfo* info, s32 size)
+func 002327B8 void nn::applet::copyScreens(s32 buffer, nn::applet::DisplayCaptureInfo* capture, nn::applet::CaptureBufferInfo* info)
+func 0023284C void nn::applet::copyScreen(s32 buffer, nn::applet::DisplayCaptureInfo* capture, s32 screen, bool isRightEye)
+func 00232A04 s32 nn::applet::sendScreensToSystemApplet(s32 appletId)
+func 00232DD0 bool nn::applet::waitForRegistration(s32 appletId, s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 00232B98 s32 nn::applet::waitForResponse(s32 senderId, s32* handle)
+func 002329F4 bool nn::applet::isSleepEnabled()
+func 002324F4 void nn::applet::waitForPreloadedLibraryApplet(s32 appletId)
+func 002325A8 s32 nn::applet::preloadLibraryApplet(s32 appletId)
+func 00232728 s32 nn::applet::prepareToStartLibraryApplet(s32 appletId)
+func 00232F78 s32 nn::applet::startSystemApplet(s32 appletId, void* parameter, s32 parameterSize, s32 handle)
+func 002330E4 s32 nn::applet::prepareToStartSystemApplet(s32 appletId)
+func 00233188 s32 nn::applet::jumpToHomeMenu(void* parameter, s32 parameterSize, s32 handle)
+func 00233310 void nn::applet::prepareToJumpToHomeMenu()
+func 00233330 void nn::applet::getAppletManInfo(s32 position, u8* activePosition, s32* requestedId, s32* homeMenuId, s32* activeId)
+func 00232AE0 s32 nn::applet::ipcGetAppletManInfo(s32 position, u8* activePosition, s32* requestedId, s32* homeMenuId, s32* activeId)
+func 00296A70 bool nn::applet::getAppletInfo(s32 appletId, u64* programId, u8* mediaType, u8* isRegistered, u8* isLoaded, s32* attributes)
+func 00296E38 s32 nn::applet::ipcGetAppletInfo(s32 appletId, u64* programId, u8* mediaType, u8* isRegistered, u8* isLoaded, s32* attributes)
+func 00296F94 s32 nn::applet::ipcPreloadLibraryApplet(s32 appletId)
+func 00296F48 s32 nn::applet::ipcStartLibraryApplet(s32 appletId, void* parameter, s32 parameterSize, s32 handle)
+func 00297084 s32 nn::applet::ipcPrepareToStartLibraryApplet(s32 appletId)
+func 00296EFC s32 nn::applet::ipcStartSystemApplet(s32 appletId, void* parameter, s32 parameterSize, s32 handle)
+func 0029704C s32 nn::applet::ipcPrepareToStartSystemApplet(s32 appletId)
+func 00296EAC s32 nn::applet::ipcJumpToHomeMenu(void* parameter, s32 parameterSize, s32 handle)
+func 0029701C s32 nn::applet::ipcPrepareToJumpToHomeMenu()
+func 00296FCC s32 nn::applet::ipcSendCaptureBufferInfo(nn::applet::CaptureBufferInfo* info, s32 size)
+func 0029694C s32 nn::applet::sendScreensToLibraryApplet(s32 appletId)
+func 00296D58 void nn::applet::preloadLibraryAppletImpl()
+func 00296D38 void nn::applet::startLibraryAppletImpl()
+func 00296D28 void nn::applet::prepareToStartLibraryAppletImpl()
+func 00296D08 void nn::applet::startSystemAppletImpl()
+func 00296CF8 void nn::applet::prepareToStartSystemAppletImpl()
+func 00297018 void nn::applet::prepareToJumpToHomeMenuImpl()
+func 00296BBC void nn::applet::copyBlock24Bit(s32 out, s32 in, s32 stride, s32* pixelOffsets)
+func 00296B2C void nn::applet::copyBlock16Bit(s32 out, s32 in, s32 stride, s32* pixelOffsets)
+func 00291AE8 void nn::applet::releaseGraphicsRight()
+func 0023078C nw::gfx::SceneNode* nw::gfx::SceneBuilder::createNode(nw::os::MemorySizeCalculator* calculator, nw::os::MemorySizeCalculator* deviceCalculator, C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, nw::os::IAllocator* allocator, nw::os::IAllocator* deviceAllocator, bool isRecursive, bool isSizeOnly)
+func 00338918 void nw::gfx::SceneBuilder::createChildren(nw::os::MemorySizeCalculator* calculator, nw::os::MemorySizeCalculator* deviceCalculator, C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, nw::os::IAllocator* allocator, nw::os::IAllocator* deviceAllocator, bool isSizeOnly)
+func 0029BC40 nw::gfx::SceneNode* nw::gfx::SceneBuilder::create(nw::os::IAllocator* allocator, nw::os::IAllocator* deviceAllocator)
+func 0029FFF4 static nw::gfx::SkeletalModel* nw::gfx::SkeletalModel::create(const nw::gfx::SkeletalModelDescription& description, C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, nw::os::IAllocator* allocator)
+func 002A2014 static nw::gfx::ParticleEmitter* nw::gfx::ParticleEmitter::create(C_003D81F0* parent, const nw::gfx::ResParticleEmitter* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002A1CBC static void nw::gfx::ParticleEmitter::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResParticleEmitter* resource, const nw::gfx::SceneNodeDescription& description)
+func 002A75EC static nw::gfx::SceneEnvironmentSetting* nw::gfx::SceneEnvironmentSetting::create(const nw::gfx::ResTransformNode* resource, s32 unused, nw::os::IAllocator* allocator)
+func 002A6E4C static void nw::gfx::SceneEnvironmentSetting::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource)
+func 002B13E0 static nw::gfx::Camera* nw::gfx::Camera::create(C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002B105C static void nw::gfx::Camera::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource, s32 flags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 002A8B04 static C_003D85BC* C_003D85BC::create(C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002A89CC static void C_003D85BC::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource, s32 flags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 00299F04 static nw::gfx::VertexLight* nw::gfx::VertexLight::create(C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 00299DEC static void nw::gfx::VertexLight::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource, s32 flags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 0029AA78 static nw::gfx::AmbientLight* nw::gfx::AmbientLight::create(C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 0029A960 static void nw::gfx::AmbientLight::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource, s32 flags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 002A1754 static nw::gfx::HemiSphereLight* nw::gfx::HemiSphereLight::create(C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002A163C static void nw::gfx::HemiSphereLight::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource, s32 flags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 002A0DD0 s32 C_003D81F0::createCallbacks(nw::os::IAllocator* allocator)
+func 002A0F04 static C_003D81F0* C_003D81F0::create(C_003D81F0* parent, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 00231A90 static void C_003D81F0::addInitializeMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResTransformNode* resource, s32 flags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 00231EE8 bool nw::gfx::SceneNode::isDescendantOf(const nw::gfx::SceneNode* node)
+func 002319EC static void nw::gfx::AnimGroup::addInitializeMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::anim::ResAnimGroup* resAnimGroup, bool isCreateOriginalValues)
+func 00231658 nw::gfx::TransformNode::TransformNode(nw::os::IAllocator* allocator, const nw::gfx::ResTransformNode* resource, const nw::gfx::SceneNodeDescription& description)
+func 00231F10 void nw::gfx::setAnimValue(nw::anim::ResAnimGroupMemberPtr* member, void* target, const void* value)
+func 003433E0 void nw::gfx::setMaterialColorAnimValue(nw::anim::ResAnimGroupMemberPtr* member, void* target, const void* value)
+func 00343780 void nw::gfx::setTextureCoordinatorAnimValue(nw::anim::ResAnimGroupMemberPtr* member, void* target, const void* value)
+func 00343614 void nw::gfx::setCameraProjectionAnimValue(nw::anim::ResAnimGroupMemberPtr* member, void* target, const void* value)
+func 00343134 void nw::gfx::setFragmentLightAnimValue(nw::anim::ResAnimGroupMemberPtr* member, void* target, const void* value)
+func 00342FA0 void nw::gfx::setVertexLightAnimValue(nw::anim::ResAnimGroupMemberPtr* member, void* target, const void* value)
+func 00343564 void nw::gfx::setHemiSphereLightAnimValue(nw::anim::ResAnimGroupMemberPtr* member, void* target, const void* value)
+func 002A50A8 void nw::gfx::setTransformAnimValue(nw::gfx::CalculatedTransform* target, const nw::math::Transform3* value)
+func 002A3668 void nw::gfx::AnimEvaluator::restoreOriginalValue(s32 memberIndex)
+func 002322D0 void nw::ut::FrameHeap::fillAllocated(void* start, s32 size)
+func 00232308 void nw::ut::FrameHeap::fillFreed(void* start, s32 size)
+func 00298240 void nw::ut::FrameHeap::initializeBase(s32 magic, void* start, void* end, s32 options)
+func 002982AC void nw::ut::FrameHeap::free(s32 mode)
+func 0029833C void nw::ut::FrameHeap::finalizeBase()
+func 002984CC bool nw::ut::FrameHeap::restoreState(s32 tag)
+func 00298570 bool nw::ut::FrameHeap::saveState(s32 tag)
+func 002985FC void* nw::ut::FrameHeap::alloc(s32 size, s32 alignment)
+func 00232408 static nw::ut::FrameHeap* nw::ut::FrameHeap::findContaining(nw::ut::internal::LinkListImpl* heaps, void* address)
+func 0028B9A8 void nn::dsp::sleepForApplet()
+func 00296278 s32 nn::gxlow::ipcImportDisplayCaptureInfo(s32* session, nn::applet::DisplayCaptureInfo* info)
+func 002962BC s32 nn::applet::leaveToSystemApplet()
+func 00296D68 void nn::os::SharedMemoryBlock::attach(s32 handle, s32 size, s32 otherPermission)
+var 003F9400 nn::applet::CaptureBufferInfo sCaptureBufferInfo
+var 003E2444 s32 sPreloadedLibraryAppletId
+var 003E2448 s32 sLibraryAppletId
+var 003E244C void* sLibraryAppletParameter
+var 003E2450 s32 sLibraryAppletParameterSize
+var 003E2454 s32* sLibraryAppletHandle
+var 003E2458 s32 sSystemAppletId
+var 003E245C void* sSystemAppletParameter
+var 003E2460 s32 sSystemAppletParameterSize
+var 003E2464 s32* sSystemAppletHandle
+var 0042F260 nw::ut::internal::LinkListImpl sHeaps
+var 003F1AC8 s32 sUnusedFillValue
+var 003F1ACC s32 sAllocatedFillValue
+var 003F1AD0 s32 sFreedFillValue
+local 0023078C description=b44 object=d,0.2.r6 parentNode=38f,1.0.r0 runtimeTypeInfo=38a,0.3.r0 resSkeleton=1a5,0.3.r10 animGroupEntry=24a,0.0.r1 animGroupOffset=24a,0.1.r14
+local 00231658 angleX=47,0.11.s2 angleY=47,0.12.s0 angleZ=47,0.13.s1 absAngleX=68,0.0.s2 absAngleY=6f,0.0.s0 absAngleZ=76,0.0.s1 isNegativeX=59,1.0.r3 isNegativeY=5f,1.0.r12 isNegativeZ=64,1.0.r7 sinX=7a,0.30.s5 cosX=7a,0.31.s4 cosY=7a,0.36.s3 sinY=7a,0.37.s2 sinZ=7a,0.42.s0 cosZ=a6,0.0.s6 fractionY=7a,0.22.s0 fractionX=7a,0.24.s2 fractionZ=7a,0.26.s1 sampleX=7a,0.19.r2 sampleY=7a,0.28.r2 sampleZ=7a,0.35.r2
+local 002319EC memberSize=0,0.11.r1 size=0,0.29.r3
+local 00231A90 descriptionFlags=b2c
+local 00231C50 animResult=0,0.5.r7 animGroupTable=c,1.0.r1 resAnimGroupAddress=f,1.0.r2 initializeResult=22,0.6.r0 memberTable=48,1.0.r2 member=4a,0.0.r3 memberEntry=4c,0.0.r2 memberOffset=4c,0.1.r3 targetObject=69,0.0.r2 newAnimGroup=22,0.5.r6
+local 00231EAC result=0,0.4.r0 nodeResult=0,0.7.r4
+local 00231F10 resMember=0,0.0.r0 transformFlags=1b,0.3.r0 newTransformFlags=2d,0.0.r1 scaleX=22,0.2.s0 samplerOffset=44,0.1.r3 sampler=47,1.0.r2 samplerColor=4d,0.9.r4 samplerPtr=b100c mapperPtr=b200c mapperOffset=5b,0.1.r2 mapper=5f,1.0.r1 texture=66,1.0.r1 isVisible=88,0.0.r0 visibilityAddress=88,0.1.r1 viewUpdaterType=9b,0.0.r2 isLightEnabled=c2,0.1.r1
+local 00232408 heapLink=8,0.0.r4 heap=12,0.1.r0 nextLink=0,0.1.r2
+local 0023248C position=0,0.2.r5 newPosition=d,0.2.r6
+local 002324F4 appletFlags=b28 wasSleepEnabled=0,0.4.r7 isFound=10,0.8.r0
+local 002325A8 wasSleepEnabled=0,0.5.r5 result=9,0.5.r4
+local 00232628 wasSleepEnabled=12,0.4.r6 result=1d,0.10.r5
+local 00232728 wasSleepEnabled=0,0.5.r5 rawResult=9,0.3.r0 result=1f,1.0.r6
+local 002327B8 lowerBuffer=3,0.8.r0
+local 0023284C pixelOffsets=b44 screenInfo=5,0.0.r1 format=5,0.3.r3 address=a,1.0.r11 stride=b,0.0.r12 pixelBits=e,1.0.r1 pixelSize=10,0.0.r1 blockSize=1f,0.1.r2 copyBlock=2e,0.2.r7 output=46,0.0.r5 column=46,0.2.k-72 inputStep=4c,0.0.r9 input=4e,0.1.r6 row=4e,0.2.r4 nextColumn=5c,0.7.F0
+local 00232AE0 result=0,0.13.r0
+local 00232B54 result=0,0.6.r4
+local 00232B98 receivedHandle=b34 parameterSize=b30 signal=b2c sender=b28 receivedSignal=0,0.0.r6 receivedSenderId=2b,0.1.r5 callbackResult=20,0.11.r11 result=6,0.16.r0 isAccepted=in.0.r8
+local 00232C98 lowerPixelSize=0,0.2.r1 lowerSize=14,0.4.r3 upperPixelSize=14,0.5.r1 endOffset=2a,0.4.r2
+local 00232DD0 isRegistered=b3c startTickLow=0,0.3.r0 startTickHigh=0,0.3.r1 result=8,0.3.r0 tickLow=27,0.0.r0 tickHigh=27,0.0.r1 elapsedHigh=27,0.17.r3 elapsedLow=27,0.19.F1
+local 00232F78 appletType=0,0.8.r1 wasSleepEnabled=29,0.1.r9 startResult=2e,0.7.r0 result=2e,0.9.r8
+local 002330E4 wasSleepEnabled=0,0.8.r5 result=c,0.5.r6
+local 00233188 receivedHomeMenuId=b3c requestedId=b38 activeId=b40 homeMenuId=16,0.1.r9 result=44,0.6.r0
+local 00233330 result=0,0.13.r8 currentActiveId=b28 currentHomeMenuId=b24 currentRequestedId=b20 currentActivePosition=b1c
+local 002335E0 leftBitNum=0,0.5.r12
+local 00233614 tableOffset=3,1.0.r14 dcEntry=1a,0.1.r10 dcCodeSize=1a,0.2.r11 dcBitNum=73,1.0.r9 dcTable=4e,0.0.r2 dcMaxCode=4e,0.3.r2 dcCode=4e,0.1.r11 bitBuffer=89,0.1.r6 dcMinCode=66,0.0.r10 dcSymbolIndex=70,0.1.r11 dcDifference=76,0.0.r0 dcNegativeOffset=2f,1.0.r1 dcBits=31,0.0.r0 dc=77,0.2.r2 coef=77,0.5.r8 coefEnd=77,0.6.r3 acEntry=8b,0.1.r10 acCodeSize=8b,0.2.r11 runSize=8b,0.3.r9 acTable=cf,0.0.r2 acMaxCode=cf,0.3.r2 acCode=cf,0.1.r11 acMinCode=e7,0.0.r10 acSymbolIndex=f1,0.1.r11 runEnd=95,0.1.r2 acBitNum=9d,0.0.r9 ac=9d,0.2.r0 acNegativeOffset=aa,1.0.r1 acBits=ac,0.0.r0 error=101,0.0.r10
+local 00233A74 workRow=0,0.117.r0 coefRow=0,0.118.r14 quantTable=0,0.119.r1 workColumn=85,0.2.r0 outputRow=85,0.3.r1 workColumnEnd=85,0.0.r14 position=d9,0.0.F0 end=d9,0.0.F1 factors=0,0.121.r11 otherCoefs=89,0.12.r2
+local 00233FA4 rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.5.r4 counter=0,0.6.r2 cr=8,0.0.r5 cb=8,0.1.r6
+local 00234000 rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.5.r4 luma=0,0.6.r5 counter=0,0.7.r2 cr=9,0.0.r6 cb=9,0.3.r7 isRowEnd=9,0.6.F1 rowsLeft=14,0.1.F0
+local 00234070 rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 luma=0,0.5.r5 counter=0,0.6.r2 cr=8,0.0.r6 cb=8,0.1.r7
+local 002340E4 rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 luma=0,0.5.r5 counter=0,0.6.r2 cr=9,0.0.r7 cb=9,0.1.r0 cbCr=d,0.0.r9 isRowEnd=9,0.3.F1 rowsLeft=19,0.1.F0 isBlockEnd=19,0.0.F1
+local 0023416C rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 counter=0,0.8.r2 crPair=a,0.0.r6 cbPair=a,0.1.r7 chromaPairs=a,0.6.r5 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 channelMask=a,0.3.r14
+local 0023424C rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.6.r4 luma=0,0.7.r5 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r7 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 channelMask=a,0.3.r14 isRowEnd=a,0.4.F1 rowsLeft=29,0.1.F0 green=10,0.6.r6 red=10,0.7.r11 blue=10,0.8.r10
+local 00234324 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 counter=0,0.8.r2 cr=9,0.0.r6 cb=9,0.1.r7 cbCr=9,0.6.r6 greenFactors=9,0.3.r11 redBlueFactors=9,0.3.r8 channelMask=9,0.3.r14 green=9,0.15.r6 red=9,0.13.r9 blue=9,0.14.r8
+local 002343F8 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 counter=0,0.8.r2 cr=9,0.0.r6 cb=9,0.1.r7 cbCr=9,0.6.r7 greenFactors=9,0.3.r8 greenOffset=9,0.3.r9 redBlueFactors=9,0.3.r10 redOffset=9,0.3.r11 blueOffset=9,0.3.r12 channelMask=9,0.3.r14 isRowEnd=9,0.4.F1 rowsLeft=37,0.1.F0 green=f,0.9.r6 red=f,0.10.r11 blue=f,0.11.r12 isBlockEnd=37,0.0.F1
+local 0023450C output=0,0.4.r1 chroma=0,0.5.r4 pixelOffsets=0,0.7.r3 counter=0,0.8.r2 crPair=9,0.0.r6 cbPair=9,0.1.r7 chromaPairs=9,0.6.r6 greenFactors=9,0.3.r8 greenOffset=9,0.3.r9 redBlueFactors=9,0.3.r10 redOffset=9,0.3.r11 blueOffset=9,0.3.r12 channelMask=9,0.3.r14 pixelOffset=9,0.27.r10
+local 00234604 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 pixelOffsets=0,0.8.r3 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r7 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 channelMask=a,0.3.r14 isRowEnd=a,0.4.F1 rowsLeft=2a,0.1.F0 green=10,0.6.r6 red=10,0.7.r11 blue=10,0.8.r10 pixelOffset=10,0.10.r7
+local 00234718 rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 luma=0,0.5.r5 lowerOutput=0,0.8.k-40 pixelOffsets=0,0.9.r3 counter=0,0.10.r2 cr=c,0.0.r6 cb=c,0.1.r7 cbCr=c,0.6.r6 greenFactors=c,0.3.r11 redBlueFactors=c,0.3.r8 channelMask=c,0.3.r14 green=c,0.15.r6 red=c,0.13.r9 blue=c,0.14.r8 pixelOffset=c,0.23.r12 isBlockEnd=2d,0.0.F1
+local 0023481C rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 luma=0,0.5.r5 lowerOutput=0,0.8.k-40 pixelOffsets=0,0.9.r3 counter=0,0.10.r2 cr=c,0.0.r6 cb=c,0.1.r7 cbCr=c,0.6.r7 greenFactors=c,0.3.r8 greenOffset=c,0.3.r9 redBlueFactors=c,0.3.r10 redOffset=c,0.3.r11 blueOffset=c,0.3.r12 channelMask=c,0.3.r14 isRowEnd=c,0.4.F1 rowsLeft=3a,0.1.F0 green=12,0.9.r6 red=12,0.10.r11 blue=12,0.11.r12 pixelOffset=12,0.31.r7 isBlockEnd=3a,0.0.F1
+local 0023495C rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 counter=0,0.9.r2 crPair=b,0.0.r6 cbPair=b,0.1.r7 chromaPairs=b,0.6.r5 greenFactors=b,0.3.r8 greenOffset=b,0.3.r9 redBlueFactors=b,0.3.r10 redOffset=b,0.3.r11 blueOffset=b,0.3.r12
+local 00234A38 rowSize=0,0.1.r3 output=0,0.5.r1 chroma=0,0.7.r4 luma=0,0.8.r5 counter=0,0.10.r2 cr=b,0.0.r6 cb=b,0.1.r7 cbCr=b,0.6.r7 greenFactors=b,0.3.r8 greenOffset=b,0.3.r9 redBlueFactors=b,0.3.r10 redOffset=b,0.3.r11 blueOffset=b,0.3.r12 isRowEnd=b,0.4.F1 rowsLeft=29,0.1.F0 green=11,0.6.r6 red=11,0.7.r11 blue=11,0.8.r10
+local 00234B08 rowSize=0,0.1.r3 output=0,0.5.r1 chroma=0,0.6.r4 luma=0,0.7.r5 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r6 greenFactors=a,0.3.r11 redBlueFactors=a,0.3.r8 green=a,0.15.r6
+local 00234BE0 rowSize=0,0.1.r3 output=0,0.5.r1 chroma=0,0.6.r4 luma=0,0.7.r5 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r7 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 isRowEnd=a,0.4.F1 rowsLeft=37,0.1.F0 green=10,0.9.r6 red=10,0.10.r11 blue=10,0.11.r12 isBlockEnd=37,0.0.F1
+local 00234CF0 output=0,0.5.r1 chroma=0,0.6.r4 pixelOffsets=0,0.8.r3 counter=0,0.9.r2 crPair=a,0.0.r6 cbPair=a,0.1.r7 chromaPairs=a,0.6.r6 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 pixelOffset=a,0.27.r10
+local 00234DE4 output=0,0.5.r1 chroma=0,0.6.r4 luma=0,0.7.r5 pixelOffsets=0,0.9.r3 counter=0,0.10.r2 cr=b,0.0.r6 cb=b,0.1.r7 cbCr=b,0.6.r7 greenFactors=b,0.3.r8 greenOffset=b,0.3.r9 redBlueFactors=b,0.3.r10 redOffset=b,0.3.r11 blueOffset=b,0.3.r12 isRowEnd=b,0.4.F1 rowsLeft=2a,0.1.F0 green=11,0.6.r6 red=11,0.7.r11 blue=11,0.8.r10 pixelOffset=11,0.10.r7
+local 00234F34 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 lowerOutput=0,0.9.k-40 pixelOffsets=0,0.10.r3 counter=0,0.11.r2 cr=d,0.0.r6 cb=d,0.1.r7 cbCr=d,0.6.r6 greenFactors=d,0.3.r11 redBlueFactors=d,0.3.r8 green=d,0.15.r6 pixelOffset=d,0.21.r10 isBlockEnd=2f,0.0.F1
+local 0023503C rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 lowerOutput=0,0.9.k-40 pixelOffsets=0,0.10.r3 counter=0,0.11.r2 cr=d,0.0.r6 cb=d,0.1.r7 cbCr=d,0.6.r7 greenFactors=d,0.3.r8 greenOffset=d,0.3.r9 redBlueFactors=d,0.3.r10 redOffset=d,0.3.r11 blueOffset=d,0.3.r12 isRowEnd=d,0.4.F1 rowsLeft=3a,0.1.F0 green=13,0.9.r6 red=13,0.10.r11 blue=13,0.11.r12 pixelOffset=13,0.19.r8 isBlockEnd=3a,0.0.F1
+local 00235198 rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 counter=0,0.8.r2 crPair=a,0.0.r6 cbPair=a,0.1.r7 chromaPairs=a,0.6.r5 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 alpha=a,0.3.r14
+local 00235270 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.6.r4 luma=0,0.7.r5 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r7 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 alpha=a,0.3.r14 isRowEnd=a,0.4.F1 rowsLeft=26,0.1.F0
+local 00235338 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 counter=0,0.8.r2 cr=9,0.0.r6 cb=9,0.1.r7 cbCr=9,0.6.r6 greenFactors=9,0.3.r11 redBlueFactors=9,0.3.r8
+local 002353FC rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 counter=0,0.8.r2 cr=9,0.0.r6 cb=9,0.1.r7 cbCr=9,0.6.r7 greenFactors=9,0.3.r8 greenOffset=9,0.3.r9 redBlueFactors=9,0.3.r10 redOffset=9,0.3.r11 blueOffset=9,0.3.r12 alpha=9,0.3.r14 isRowEnd=9,0.4.F1 rowsLeft=35,0.1.F0 isBlockEnd=35,0.0.F1
+local 0023550C output=0,0.4.r1 chroma=0,0.5.r4 pixelOffsets=0,0.7.r3 counter=0,0.8.r2 crPair=9,0.0.r6 cbPair=9,0.1.r7 chromaPairs=9,0.6.r6 greenFactors=9,0.3.r8 greenOffset=9,0.3.r9 redBlueFactors=9,0.3.r10 redOffset=9,0.3.r11 blueOffset=9,0.3.r12 alpha=9,0.3.r14 pixelOffset=9,0.29.r10
+local 00235608 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 pixelOffsets=0,0.8.r3 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r7 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 alpha=a,0.3.r14 isRowEnd=a,0.4.F1 rowsLeft=28,0.1.F0 pixelOffset=10,0.15.r10
+local 00235718 rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 luma=0,0.5.r5 lowerOutput=0,0.8.k-40 pixelOffsets=0,0.9.r3 counter=0,0.10.r2 cr=c,0.0.r6 cb=c,0.1.r7 cbCr=c,0.6.r6 greenFactors=c,0.3.r11 redBlueFactors=c,0.3.r8 pixelOffset=c,0.22.r8 isBlockEnd=29,0.0.F1
+local 0023580C rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 luma=0,0.5.r5 lowerOutput=0,0.8.k-40 pixelOffsets=0,0.9.r3 counter=0,0.10.r2 cr=c,0.0.r6 cb=c,0.1.r7 cbCr=c,0.6.r7 greenFactors=c,0.3.r8 greenOffset=c,0.3.r9 redBlueFactors=c,0.3.r10 redOffset=c,0.3.r11 blueOffset=c,0.3.r12 alpha=c,0.3.r14 isRowEnd=c,0.4.F1 rowsLeft=39,0.1.F0 pixelOffset=12,0.15.r14 isBlockEnd=39,0.0.F1
+local 00235948 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 counter=0,0.9.r2 crPair=b,0.0.r6 cbPair=b,0.1.r7 chromaPairs=b,0.6.r5 greenFactors=b,0.3.r8 greenOffset=b,0.3.r9 redBlueFactors=b,0.3.r10 redOffset=b,0.3.r11 blueOffset=b,0.3.r12
+local 00235A24 rowSize=0,0.1.r3 output=0,0.5.r1 chroma=0,0.7.r4 luma=0,0.8.r5 counter=0,0.10.r2 cr=b,0.0.r6 cb=b,0.1.r7 cbCr=b,0.6.r7 greenFactors=b,0.3.r8 greenOffset=b,0.3.r9 redBlueFactors=b,0.3.r10 redOffset=b,0.3.r11 blueOffset=b,0.3.r12 isRowEnd=b,0.4.F1 rowsLeft=29,0.1.F0 green=11,0.6.r6 red=11,0.7.r11 blue=11,0.8.r10
+local 00235AF4 rowSize=0,0.1.r3 output=0,0.5.r1 chroma=0,0.6.r4 luma=0,0.7.r5 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r6 greenFactors=a,0.3.r11 redBlueFactors=a,0.3.r8 green=a,0.15.r6
+local 00235BCC rowSize=0,0.1.r3 output=0,0.5.r1 chroma=0,0.6.r4 luma=0,0.7.r5 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r7 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 isRowEnd=a,0.4.F1 rowsLeft=37,0.1.F0 green=10,0.9.r6 red=10,0.10.r11 blue=10,0.11.r12 isBlockEnd=37,0.0.F1
+local 00235CDC rowSize=0,0.1.r3 output=0,0.3.r1 chroma=0,0.4.r4 counter=0,0.8.r2 crPair=a,0.0.r6 cbPair=a,0.1.r7 chromaPairs=a,0.6.r5 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 alpha=a,0.3.r14
+local 00235DBC rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.6.r4 luma=0,0.7.r5 counter=0,0.9.r2 cr=a,0.0.r6 cb=a,0.1.r7 cbCr=a,0.6.r7 greenFactors=a,0.3.r8 greenOffset=a,0.3.r9 redBlueFactors=a,0.3.r10 redOffset=a,0.3.r11 blueOffset=a,0.3.r12 alpha=a,0.3.r14 isRowEnd=a,0.4.F1 rowsLeft=26,0.1.F0
+local 00235E84 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 counter=0,0.8.r2 cr=9,0.0.r6 cb=9,0.1.r7 cbCr=9,0.6.r6 greenFactors=9,0.3.r11 redBlueFactors=9,0.3.r8
+local 00235F48 rowSize=0,0.1.r3 output=0,0.4.r1 chroma=0,0.5.r4 luma=0,0.6.r5 counter=0,0.8.r2 cr=9,0.0.r6 cb=9,0.1.r7 cbCr=9,0.6.r7 greenFactors=9,0.3.r8 greenOffset=9,0.3.r9 redBlueFactors=9,0.3.r10 redOffset=9,0.3.r11 blueOffset=9,0.3.r12 alpha=9,0.3.r14 isRowEnd=9,0.4.F1 rowsLeft=35,0.1.F0 isBlockEnd=35,0.0.F1
+local 002360A4 ifdIndex=0,0.3.k-68 tagIndex=0,0.5.r7 start=0,0.6.k-64 dataOutput=bd,0.3.r12 entryOutput=119,0.0.r0 typeOutput=43,0.2.r1 countOutput=4a,0.2.r1 offsetOutput=9e,0.2.r1 dataOffset=9e,0.3.r4 dataEnd=b0,0.2.r1 ifdEnd=0,0.7.r8 valueNum=4a,0.4.r4 leftShortNum=ec,0.3.r4 leftLongNum=108,0.4.r4 shortValue=f0,0.3.r3 longValue=10d,0.0.r1
+local 00297E78 position=a,1.0.r5 newPosition=4,0.3.r6
+local 00297EF4 readSize=0,0.12.r0
+local 00297F54 isOpen=4,1.1.F0 fileHandle=7,0.2.r0
+local 00297F98 widePath=b220 pathSize=0,0.29.r2 result=24,0.9.r0
+local 002A0DD0 result=0,0.5.r7 callbacks=10,0.0.r0 members=13,0.3.r1 capacity=13,0.5.r2 fixedCallbacks=1c,0.1.r9 elements=20,0.5.r0
+local 002A0F04 node=11,0.0.r5 grandparent=19,0.0.r0 hasRoom=28,0.3.r0 newCapacity=31,1.0.r6 newChildren=3f,0.8.r7 childNum=3f,0.9.r9 child=3f,0.5.r12
+local 002A10CC callback=d,0.0.r7 callbackAllocator=d,0.1.r8 elements=1d,0.0.r1

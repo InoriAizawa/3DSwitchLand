@@ -1,0 +1,648 @@
+class 003CEB18 AttackRevolvingPanel
+class 003BCE2C AttackRevolvingPanelNrvWait
+class 003BCE3C AttackRevolvingPanelNrvRotate
+class 003BA594 BlockDragonNrvWait
+class 003BA5A4 BlockDragonNrvMove
+class 003BA5B4 BlockDragonNrvDown
+class 003ADDE4 al::PropellerCameraNrvWait
+class 003ADDF4 al::PropellerCameraNrvStandBy
+class 003ADE04 al::PropellerCameraNrvAir
+class 003ADE14 al::PropellerCameraNrvFlyStart
+class 003ADE24 al::PropellerCameraNrvFly
+class 003ADE34 al::PropellerCameraNrvFallStart
+class 003ADE44 al::PropellerCameraNrvFall
+class 003ADE54 al::PropellerCameraNrvEnd
+class 003CED80 DemoLuigiLetter
+class 003B8DC8 DemoLuigiLetterNrvCut
+class 003B8DD8 DemoLuigiLetterNrvPhoto
+class 003B8DE8 DemoLuigiLetterNrvEnd
+class 003CEDA8 DemoLuigiRescue
+class 003B8DF8 DemoLuigiRescueNrvCut
+class 003B149C EffectObjWaterColumnNrvAppear
+class 003CEF00 KoopaStateDashAttack
+class 003C249C KoopaStateDashAttackNrvAttack
+class 003C24AC KoopaStateDashAttackNrvEnd
+class 003CEF28 KoopaStateDemoBattleMiddle
+class 003C1B78 KoopaStateDemoBattleMiddleNrvRoar
+class S_C_003CEC48_74 BombHeiTailTargetQueue
+class 003CEFFC ButtonDecide
+class 003B98E8 ButtonDecideNrvWait
+class 003B98F8 ButtonDecideNrvPush
+class 003B9908 ButtonDecideNrvPushOut
+class 003B9918 ButtonDecideNrvDecide
+class 003B9928 ButtonDecideNrvDecideEnd
+class 003B9938 ButtonDecideNrvDisable
+class 003CF0B0 PlayerActionBindEndFall
+class 003CF0E8 PlayerActionBindEndJump
+class 003CF120 PlayerActionJumpBroad
+class 003CF188 PlayerActionBrakeAnim
+class 003CF1AC PlayerActionSquatEnd
+class 003CF1D0 PlayerActionSwimHipDrop
+class 003CF214 PlayerActionSwimJump
+class 003CF24C PlayerActionJumpTurn
+class 003CF270 PlayerActionWallSlideFall
+class 003CE2C4 PlayerWallTouchInfo
+class 003CF2A8 PlayerActionWallJump
+class 003CF304 PlayerUpperPunchTimer
+class 003CF324 PlayerHandVisAnimCtrl
+class 003CF334 PlayerRollingAttackChecker
+class 003CF34C PlayerWaterFlow
+class 003C2244 PunpunStateShellAttackNrvSpinSign
+class 003C2254 PunpunStateShellAttackNrvJumpStart
+class 003C2264 PunpunStateShellAttackNrvJump
+class 003C2274 PunpunStateShellAttackNrvAirWait
+class 003C2284 PunpunStateShellAttackNrvFall
+class 003C2294 PunpunStateShellAttackNrvLand
+class 003C22A4 PunpunStateShellAttackNrvBrake
+class S_C_003CF398_2C PunpunStateShellAttackParam
+class 003CF3C0 RollingShakeMapParts
+class 003BF17C RollingShakeMapPartsNrvWait
+class 003BF18C RollingShakeMapPartsNrvShake
+class 003B91F0 StartEventFirstStageNrvStandBy
+class 003B9200 StartEventFirstStageNrvDemo
+class 003B9210 StartEventFirstStageNrvEnd
+class 003CF59C BunbunAndPunpunTagObj
+class 003BA26C BunbunAndPunpunTagObjNrvStandBy
+class 003BA27C BunbunAndPunpunTagObjNrvDemo
+class 003BA28C BunbunAndPunpunTagObjNrvBattle
+class 003BA29C BunbunAndPunpunTagObjNrvBattleBunbun
+class 003BA2AC BunbunAndPunpunTagObjNrvBattlePunpun
+class 003D0384 SeVolumeDirector
+class S_00199B64 SeVolumeModifierHolder
+class S_00199B64_8_0 SeVolumeModifier
+class 003D769C al::LinearInterpolator
+class C_003D6054 al::ExecutorActorModelDraw
+class S_001BBE74 al::MaterialDrawGroup
+class 003CF2E0 PlayerActionFlag
+class S_001E07D0 al::ActorLightCtrl
+class 003A8904 al::CameraDashAngleTunerNrvWait
+class 003A8914 al::CameraDashAngleTunerNrvDashStart
+class 003A8924 al::CameraDashAngleTunerNrvDash
+class 003A8934 al::CameraDashAngleTunerNrvDashEnd
+class C_003CD31C PlayerJumpBroadParamLong
+class C_003CE884 PlayerJumpBroadParamShort
+class C_003D58F4 PlayerJumpBroadParam
+class C_003D72DC al::SeDirector
+parent C_003CD31C C_003D58F4
+parent C_003CE884 C_003D58F4
+same S_00197C5C PlayerWallTouchInfo
+same S_00198A34 PlayerWaterFlow
+same S_001E6778 al::LinearInterpolator
+same S_001BBFA4 al::ActorLightCtrl
+same S_0019134C_ nw::gfx::Camera
+same S_00190F50__ nw::gfx::ShaderContext
+same S_001BBE74_24 nw::gfx::RenderContext
+same S_001BC474 nw::gfx::RenderContext
+same S_00334678 al::ActorMaterialCtrl
+same S_00258C50 PlayerActionFlag_4
+same S_002CD200 C_003CDE10
+same S_00254200 sead::Vector4f
+same S_002E1814 sead::Controller
+same S_00196830 C_003D58F4
+same S_00197EE8 PlayerActionWallSlide_4
+same S_001E3C5C al::SoundPlayerList
+same S_001E3C9C al::SoundVolumeControl
+enum Player/PlayerActionSwimHipDropState s32 { cPlayerActionSwimHipDropState_None = 0, cPlayerActionSwimHipDropState_Start = 1, cPlayerActionSwimHipDropState_Drop = 2, cPlayerActionSwimHipDropState_Land = 3, cPlayerActionSwimHipDropState_End = 4 }
+struct SeVolumePreset 8
+struct al::MaterialDrawEntry 14
+struct nw::gfx::ResShape 34
+struct al::SoundVolumeControlHolder C
+size SeVolumeModifierHolder C
+size SeVolumeModifier 28
+size al::MaterialDrawGroup 2C
+file C_003CEB18 MapObj/AttackRevolvingPanel
+file C_003CEBB0 Enemy/BlockDragon
+file C_003CEC48 Enemy/BombHeiTailGenerator
+file F_00193A6C Enemy/BombHeiTailGeneratorGenerate
+file F_00193C80 Library/Camera/CameraDashAngleTunerUpdate
+file C_003CECE0 Library/Camera/CameraDashAngleTuner
+file C_003CED1C Library/Camera/PropellerCamera
+file F_001941E8 Library/Camera/PropellerCameraReset
+file F_001941FC Library/Camera/PropellerCameraExeFallStart
+file F_001946EC Library/Camera/PropellerCameraExeFly
+file C_003CED30 Layout/CounterTimeLimitMini
+file F_00194AD4 Scene/CourseSelectSceneUtil
+file C_003CED80 Demo/DemoLuigiLetter
+file C_003CEDA8 Demo/DemoLuigiRescue
+file C_003CEDD0 MapObj/EffectObjWaterColumn
+file C_003CEE68 MapObj/GeneratorBoxHopChild
+file C_003CEF00 Boss/KoopaStateDashAttack
+file C_003CEF28 Boss/KoopaStateDemoBattleMiddle
+file F_00195D5C Layout/ButtonCreate
+file C_003CEF68 Layout/ButtonHold
+file C_003CEFFC Layout/ButtonDecide
+file C_003CF0B0 Player/PlayerActionBindEndFall
+file C_003CF0E8 Player/PlayerActionBindEndJump
+file C_003CF120 Player/PlayerActionJumpBroad
+file C_003CF188 Player/PlayerActionBrakeAnim
+file C_003CF1AC Player/PlayerActionSquatEnd
+file F_00196E74 Player/PlayerActionSquatEndSetup
+file C_003CF1D0 Player/PlayerActionSwimHipDrop
+file C_003CF214 Player/PlayerActionSwimJump
+file C_003CF24C Player/PlayerActionJumpTurn
+file C_003CF270 Player/PlayerActionWallSlideFall
+file C_003CF2A8 Player/PlayerActionWallJump
+file C_003CF2E0 Player/PlayerActionFlag
+file C_003CF304 Player/PlayerUpperPunchTimer
+file PlayerSuperStarDashCounter Player/PlayerSuperStarDashCounter
+file C_003CF324 Player/PlayerHandVisAnimCtrl
+file C_003CF334 Player/PlayerRollingAttackChecker
+file C_003CF340 Player/PlayerBoomerangAttack
+file C_003CF34C Player/PlayerWaterFlow
+file F_00198A34 Player/PlayerWaterFlowUpdate
+file C_003CF398 Boss/PunpunStateShellAttack
+file F_00198DF4 Boss/PunpunStateShellAttackChangeShell
+file F_00198CA4 Boss/PunpunStateShellAttackFall
+file C_003CF3C0 MapObj/RollingShakeMapParts
+file F_0019950C MapObj/RollingShakeMapPartsShake
+file C_003CF458 Demo/StartEventFirstStage
+file C_003CF504 MapObj/SwitchRotateMapParts
+file F_00199954 MapObj/SwitchRotateMapPartsMove
+file C_003CF59C Boss/BunbunAndPunpunTagObj
+file C_003D0384 Sound/SeVolumeDirector
+file C_003D6054 Library/Execute/ExecutorActorModelDraw
+file C_003CD31C Player/PlayerJumpBroadParamLong
+file C_003CE884 Player/PlayerJumpBroadParamShort
+file C_003D58F4 Player/PlayerJumpBroadParam
+file C_003D72DC Library/Sound/SeDirector
+note AttackRevolvingPanel A panel that turns twice around its X axis when the player rolls, pounds or punches into it.
+note BlockDragon Moves a head, a tail and up to seven blocks between them along a rail; it goes down when all the blocks are broken.
+note BombHeiTailGenerator Throws out bombs with tails at an interval, at its child objects in turn or straight down.
+note al::PropellerCameraNrvStandBy The player wears a propeller box, but has not left the ground yet.
+note DemoLuigiLetter The demo in which a letter from Luigi arrives: a cut, then the photo until the player presses A.
+note KoopaStateDashAttack Bowser runs to a point in front of the player and swings; the swing depends on the side the player is on.
+note KoopaStateDemoBattleMiddle Bowser roars in the middle of the battle.
+note ButtonDecide A button that decides when the pen is lifted on it; when the pen leaves it first, nothing happens.
+note PlayerActionBindEndFall The player falls after something that held them let go of them without a jump.
+note PlayerActionBindEndJump The player jumps off something that held them; the holder gives the animation, gravity and what the pad may do.
+note PlayerActionJumpBroad The long jump out of a crouch while running.
+note PlayerActionBrakeAnim Plays an animation while the player's speed goes down by a rate.
+note PlayerActionSwimHipDrop The ground pound under water.
+note PlayerActionSwimJump The jump out of the water from the surface.
+note PlayerActionJumpTurn The high jump right after a turn of the running player.
+note PlayerActionWallSlideFall The fall after a slide along a wall; remembers the wall, so that a wall jump stays possible for a moment.
+note PlayerActionWallJump The jump off a wall.
+note PlayerUpperPunchTimer Counts five frames after the player has hit something from below.
+note PlayerHandVisAnimCtrl Shows the shape of the player's hand that the frame of the hand's control joint asks for.
+note PlayerRollingAttackChecker Tells whether the player attacks by rolling: in the roll itself and in the jumps out of it.
+note PlayerWaterFlow The velocity of the water that the player is in.
+note PunpunStateShellAttack Pom Pom hides in her shell, jumps above the player or one of the linked places and drops.
+note RollingShakeMapParts Wobbles when the player rolls into it.
+note StartEventFirstStage The start of the first course: the camera flies in to the player.
+note SwitchRotateMapParts Turns around an axis while its stage switch is on, and back when it is off.
+note BunbunAndPunpunTagObj The battle against Boom Boom and Pom Pom together: their entry, the music and what happens when one of them is beaten.
+note SeVolumeDirector Turns groups of sounds down for a while; how loud each group stays depends on the preset, such as a demo or the timer running out.
+note SeVolumeModifier Twelve volume controls, one per group of sounds, that move to the volumes of a preset.
+note al::ExecutorActorModelDraw Draws all actors that share one model, material by material, so that a material's commands are sent only once for all of them.
+note al::MaterialDrawGroup All meshes of one material, of every actor that is shown, sorted so that actors in the same light follow each other.
+note al::MaterialDrawEntry One mesh of one actor; the light is sent only where it changes from the entry before.
+note al::ExecutorActorModelDrawBase The base of the drawers that draw all actors sharing one model; it should be called al::ExecutorActorModelDrawBase, a name that S_001CA3C8 holds.
+note PlayerActionFlag A flag that every action in the air takes back when it ends; nothing in the game sets it.
+note PlayerJumpBroadParam The speeds of the long jump: far within the first frames of a slide, shorter and higher after them.
+note al::SeDirector Holds the players of all sounds and the volume that all but one of them share while the game is paused.
+field AttackRevolvingPanel 60 sead::Quatf mInitQuat
+field AttackRevolvingPanel 70 f32 mRotateDegree
+field BlockDragon 60 al::MtxConnector* mMtxConnector
+field BlockDragon 70 s32 mBlockNum
+field BlockDragon 74 f32 mPartsInterval
+field BlockDragon 78 f32 mMoveSpeed
+field BlockDragon 7C al::LiveActor* mLeadingPart
+field BlockDragon 88 s32 mBlockTypes[7]
+field BlockDragon A4 sead::Vector3f mInitTrans
+field BlockDragon B0 sead::Vector3f mClippingCenter
+field BlockDragon BC f32 mShadowLength
+field BlockDragon C0 f32 mShadowSizePercent
+field BombHeiTailGenerator 74 BombHeiTailTargetQueue* mTargets
+field BombHeiTailTargetQueue 0 sead::Vector3f* mBuffer
+field BombHeiTailTargetQueue 4 s32 mCapacity
+field BombHeiTailTargetQueue 8 s32 mFirst
+field BombHeiTailTargetQueue C s32 mCount
+field DemoLuigiLetter 14 al::SimpleLayoutAppearWaitEnd* mGuideAButton
+field DemoLuigiLetter 18 al::WipeSimple* mWipeFadeBlack
+field DemoLuigiLetter 1C al::WipeSimple* mWipeRing
+field DemoLuigiLetter 20 al::AudioKeeper* mAudioKeeper
+field KoopaStateDashAttack C Koopa* mKoopa
+field KoopaStateDashAttack 10 sead::Vector3f mStartTrans
+field KoopaStateDashAttack 1C bool mIsReverse
+field KoopaStateDemoBattleMiddle C Koopa* mKoopa
+field PlayerActionBindEndJump 58 C_003D0BE8* mBindPuppetInfo
+field PlayerActionJumpBroad 4 PlayerActionParts* mParts
+field PlayerActionBrakeAnim 4 PlayerActionParts* mParts
+field PlayerActionBrakeAnim 8 const char* mAnimName
+field PlayerActionBrakeAnim C f32 mBrakeRate
+field PlayerActionSwimHipDrop C PlayerActionParts* mParts
+field PlayerActionSwimHipDrop 10 C_003D1254* mActiveFlag
+field PlayerActionSwimHipDrop 14 PlayerActionSwimHipDropState mState
+field PlayerActionSwimHipDrop 18 PlayerActionSwimHipDropState mNextState
+field PlayerActionSwimHipDrop 1C u32 mStateFrame
+field PlayerActionSwimHipDrop 24 u32 mGroundFrame
+field PlayerActionJumpTurn 4 PlayerActionParts* mParts
+field PlayerWallTouchInfo 8 bool mIsTouch
+field PlayerWallTouchInfo 9 bool mIsTouched
+field PlayerWallTouchInfo C sead::Vector3f mPosition
+field PlayerWallTouchInfo 18 sead::Vector3f mWallNormal
+field PlayerWallTouchInfo 24 sead::Vector3f mFirstPosition
+field PlayerWallTouchInfo 30 sead::Vector3f mFirstWallNormal
+field PlayerParts 9C PlayerWallTouchInfo* mWallTouchInfo
+field PlayerActionWallSlideFall 58 PlayerWallTouchInfo* mWallTouchInfo
+field PlayerActionWallJump 58 PlayerActionWallSlide_4* mWallSlide
+field PlayerActionWallJump 5C PlayerWallTouchInfo* mWallTouchInfo
+field PlayerActionWallJump 60 C_003D15F0* mJumpHeight
+field PlayerUpperPunchTimer 4 s32 mFrame
+field PlayerParts D0 PlayerUpperPunchTimer* mUpperPunchTimer
+field PlayerHandVisAnimCtrl 4 PlayerDecoration* mHand
+field PlayerHandVisAnimCtrl 8 const char* mAnimName
+field PlayerHandVisAnimCtrl C PlayerHandControlJoint* mControlJoint
+field PlayerHandVisAnimCtrl 10 f32 mFrameOffset
+field PlayerWaterFlow 4 sead::Vector3f mVelocity
+field PlayerWaterFlow 10 C_003CDE10* mFlowChecker
+field PunpunStateShellAttackParam 0 const s32* mAttackNum
+field PunpunStateShellAttackParam 4 const s32* mBrakeStep
+field PunpunStateShellAttackParam 8 const f32* mJumpHeight
+field PunpunStateShellAttackParam C const f32* mRiseSpeed
+field PunpunStateShellAttackParam 10 const f32* mMoveSpeed
+field PunpunStateShellAttackParam 14 const s32* mAirWaitStep
+field PunpunStateShellAttackParam 18 const f32* mFallSpeed
+field PunpunStateShellAttackParam 1C const f32* mFallGravity
+field PunpunStateShellAttackParam 20 const f32* mFallAirResistance
+field PunpunStateShellAttackParam 24 const s32* mLandWaitStep
+field PunpunStateShellAttackParam 28 const f32* mSpinSpeed
+field PunpunStateShellAttack C Punpun* mPunpun
+field PunpunStateShellAttack 10 al::PartsModel* mShell
+field PunpunStateShellAttack 14 f32 mColliderRadius
+field PunpunStateShellAttack 18 f32 mColliderOffsetY
+field PunpunStateShellAttack 1C f32 mSensorRadius
+field PunpunStateShellAttack 20 sead::Vector3f mSensorOffset
+field PunpunStateShellAttack 2C PunpunStateShellAttackParam* mParam
+field PunpunStateShellAttack 34 sead::PtrArray<PunpunMovePoint> mPoints
+field PunpunStateShellAttack 40 PunpunMovePoint** mCurrentPoint
+field PunpunStateShellAttack 44 sead::Vector3f mStartTrans
+field PunpunStateShellAttack 50 s32 mAttackNum
+field PunpunStateShellAttack 54 sead::Vector3f mTarget
+field PunpunStateShellAttack 60 bool mIsUsePoints
+field PunpunStateShellAttack 64 s32 mJumpStep
+field RollingShakeMapParts 60 sead::Quatf mInitQuat
+field StartEventFirstStage 60 sead::Matrix34f mBaseMtx
+field StartEventFirstStage 90 al::CameraTicket* mCamera
+field StartEventFirstStage 94 al::WipeSimple* mWipe
+field SwitchRotateMapParts 60 sead::Quatf mInitQuat
+field SwitchRotateMapParts 70 f32 mCurrentDegree
+field SwitchRotateMapParts 74 s32 mAxis
+field SwitchRotateMapParts 78 f32 mRotateDegree
+field SwitchRotateMapParts 7C s32 mRotateStep
+field SwitchRotateMapParts 80 f32 mRotateSpeed
+field BunbunAndPunpunTagObj 60 PlayerPuppet* mPuppet
+field BunbunAndPunpunTagObj 64 al::CameraTicket* mCamera
+field BunbunAndPunpunTagObj 68 Bunbun* mBunbun
+field BunbunAndPunpunTagObj 6C Punpun* mPunpun
+field BunbunAndPunpunTagObj 70 bool mIsBgmStopped
+field SeVolumePreset 0 const char* mName
+field SeVolumePreset 4 const f32* mVolumes
+field SeVolumeDirector 10 SeVolumeModifierHolder* mModifiers
+field SeVolumeModifierHolder 0 sead::PtrArray<SeVolumeModifier> mModifiers
+field SeVolumeModifier 0 sead::PtrArray<al::SoundVolumeControl> mVolumeControls
+field SeVolumeModifier C const char* mPresetName
+field SeVolumeModifier 10 const char* mPrevPresetName
+field SeVolumeModifier 14 s32 mHoldFrame
+field SeVolumeModifier 18 s32 mEndFrame
+field SeVolumeModifier 1C sead::PtrArray<al::LinearInterpolator> mInterpolators
+field al::LinearInterpolator 4 f32 mValue
+field al::LinearInterpolator 8 f32 mTarget
+field al::LinearInterpolator C s32 mRestFrame
+field al::MaterialDrawEntry 0 nw::gfx::Model* mModel
+field al::MaterialDrawEntry 4 nw::gfx::ResMesh* mMesh
+field al::MaterialDrawEntry 8 al::ActorLightCtrl* mChangedLightCtrl
+field al::MaterialDrawEntry C al::ActorLightCtrl* mLightCtrl
+field al::MaterialDrawEntry 10 al::ActorMaterialCtrl* mMaterialCtrl
+field al::MaterialDrawGroup 0 const char* mMaterialName
+field al::MaterialDrawGroup 4 s32 mMeshNum
+field al::MaterialDrawGroup 8 s32 mMaxEntryNum
+field al::MaterialDrawGroup C s32 mEntryNum
+field al::MaterialDrawGroup 10 al::MaterialDrawEntry** mEntries
+field al::MaterialDrawGroup 14 s32 mUpdateFlags
+field al::MaterialDrawGroup 18 s32 mAnimFlags
+field al::MaterialDrawGroup 1C nw::gfx::Material* mMaterial
+field al::MaterialDrawGroup 20 nw::gfx::ResMesh* mMesh
+field al::MaterialDrawGroup 24 nw::gfx::RenderContext* mRenderContext
+field al::MaterialDrawGroup 28 al::CommandListCache* mCommandListCache
+field al::ExecutorActorModelDraw 24 s32 mModelNum
+field al::ExecutorActorModelDraw 28 s32 mGroupNum
+field al::ExecutorActorModelDraw 2C al::MaterialDrawGroup** mGroups
+field al::ExecutorActorModelDraw 30 s32 mMeshNum
+field al::ExecutorActorModelDraw 34 s32* mGroupIndices
+field nw::gfx::ResMesh 18 s32 mShapeIndex
+field nw::gfx::ResMesh 1C s32 mMaterialIndex
+field nw::gfx::ResMesh 24 bool mIsVisible
+field nw::gfx::ResMesh 25 u8 mPriority
+field nw::gfx::ResMesh 26 s16 mMeshVisibilityIndex
+field nw::gfx::ResMesh 28 s32 mPrimitiveIndex
+field al::ExecutorActorModelDrawBase 8 nw::gfx::Model* mModel
+field al::ExecutorActorModelDrawBase C nw::gfx::ResModel* mResModel
+field al::ExecutorActorModelDrawBase 10 nw::gfx::ResGraphicsFile** mResFile
+field al::ExecutorActorModelDrawBase 14 nw::gfx::RenderContext* mRenderContext
+field al::ExecutorActorModelDrawBase 18 ActorLightType mLightType
+field al::ExecutorActorModelDrawBase 1C ActorLightType* mLightTypePtr
+field al::ExecutorActorModelDrawBase 20 ActorLightType* mListLightTypePtr
+field nw::gfx::SceneEnvironment 64 nw::gfx::Camera* mCamera
+field PlayerActionFlag 8 bool mIsOn
+field PlayerActionAir 40 PlayerActionFlag_4* mFlag
+field al::SoundVolumeControlHolder 0 sead::PtrArray<al::SoundVolumeControl> mVolumeControls
+field sead::ControllerMgr D0 sead::PtrArray<sead::Controller> mControllers
+field PlayerBindEndParam 0 const char* mAnimName
+field PlayerBindEndParam C bool mIsUseInput
+field PlayerBindEndParam 10 s32 mIgnoreInputFrame
+field PlayerBindEndParam 14 bool mIsValidSideMove
+field PlayerBindEndParam 15 bool mIsValidTurn
+field PlayerBindEndParam 16 bool mIsValidBackMove
+field PlayerBindEndParam 18 f32 mGravityAccel
+field PlayerActionJumpBroad 8 PlayerJumpBroadParam* mParam
+field al::SeDirector 4 al::SoundVolumeControl* mVolumeControl
+field al::SeDirector 8 al::SoundVolumeControl* mPauseVolumeControl
+field al::SeDirector C al::SoundPlayerList* mPlayerList
+field al::AudioSystem 24 al::SeDirector* mSeDirector
+slot C_003D0BE8 0C const PlayerBindEndParam* getBindEndParam()
+slot PlayerActionJumpBroad 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionJumpBroad 0C void moveCollision()
+slot PlayerActionJumpBroad 10 void move()
+slot PlayerActionJumpBroad 14 void setup()
+slot PlayerActionJumpBroad 18 void end()
+slot PlayerActionBrakeAnim 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionBrakeAnim 0C void moveCollision()
+slot PlayerActionBrakeAnim 10 void move()
+slot PlayerActionBrakeAnim 14 void setup()
+slot PlayerActionBrakeAnim 18 void end()
+slot PlayerActionSwimHipDrop 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionSwimHipDrop 08 bool isEnd()
+slot PlayerActionSwimHipDrop 0C void moveCollision()
+slot PlayerActionSwimHipDrop 10 void move()
+slot PlayerActionSwimHipDrop 14 void setup()
+slot PlayerActionSwimHipDrop 18 void end()
+slot PlayerActionJumpTurn 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionJumpTurn 0C void moveCollision()
+slot PlayerActionJumpTurn 10 void move()
+slot PlayerActionJumpTurn 14 void setup()
+slot PlayerActionJumpTurn 18 void end()
+slot PlayerUpperPunchTimer 00 void start(s32 frameNum)
+slot PlayerUpperPunchTimer 04 bool isActive()
+slot PlayerHandVisAnimCtrl 00 void init()
+slot PlayerHandVisAnimCtrl 04 void update()
+slot PlayerConst 160 f32 getWallJumpFrontSpeed()
+slot PlayerConst 164 f32 getWallJumpGravityAccel()
+slot PlayerConst 168 f32 getWallJumpUpSpeed()
+slot PlayerConst 180 s32 getWallJumpIgnoreInputFrame()
+slot PlayerConst 198 f32 getJumpBroadFrontSpeedMin()
+slot PlayerConst 19C f32 getJumpBroadBrakeAccel()
+slot PlayerConst 1A0 f32 getJumpBroadSideAccel()
+slot PlayerConst 1C0 f32 getJumpTurnGravityAccel()
+slot PlayerConst 1C4 f32 getJumpTurnUpSpeed()
+slot PlayerConst 1C8 f32 getJumpTurnFrontSpeed()
+slot PlayerConst 1CC f32 getJumpTurnBackAccel()
+slot PlayerConst 1D0 f32 getJumpTurnFrontAccel()
+slot PlayerConst 1D4 f32 getJumpTurnSideAccel()
+slot PlayerConst 37C f32 getSwimHipDropSpeed()
+slot PlayerConst 380 f32 getSwimHipDropBrakeAccel()
+slot PlayerConst 384 f32 getSwimHipDropEndSpeed()
+slot PlayerConst 388 u32 getSwimHipDropLandFrame()
+slot PlayerConst 38C u32 getSwimHipDropLandWaitFrame()
+slot PlayerConst 3D4 f32 getSwimJumpUpSpeed()
+slot C_003D72DC 00 void init(sead::AudioPlayer* audioPlayer, s32 exceptPlayerId)
+slot C_003D72DC 04 void update()
+slot al::LinearInterpolator 08 bool update()
+slot al::LinearInterpolator 0C f32 getValue()
+slot al::ExecutorActorModelDrawBase 08 void addModelNum()
+slot al::ExecutorActorModelDrawBase 0C void createDrawers()
+slot al::ExecutorActorModelDrawBase 10 void draw()
+slot al::ExecutorActorModelDrawBase 14 void addModel(nw::gfx::Model* model, al::ActorLightCtrl* lightCtrl, al::ActorMaterialCtrl* materialCtrl)
+slot al::ExecutorActorModelDrawBase 18 void removeModel(nw::gfx::Model* model)
+slot al::ExecutorActorModelDrawBase 1C void updateLight(al::ActorLightCtrl* lightCtrl)
+slot PlayerActionFlag_4 04 void off()
+slot C_003CDE10 00 void calcWaterFlow(sead::Vector3f* outFlow, const sead::Vector3f& position)
+slot PlayerConst 194 u32 getJumpBroadShortStartFrame()
+slot PlayerConst 1A8 f32 getJumpBroadLongGravityAccel()
+slot PlayerConst 1AC f32 getJumpBroadLongUpSpeed()
+slot PlayerConst 1B0 f32 getJumpBroadLongFrontSpeed()
+slot PlayerConst 1B4 f32 getJumpBroadShortGravityAccel()
+slot PlayerConst 1B8 f32 getJumpBroadShortUpSpeed()
+slot PlayerConst 1BC f32 getJumpBroadShortFrontSpeed()
+slot PlayerJumpBroadParam 00 f32 getFrontSpeed()
+slot PlayerJumpBroadParam 04 f32 getGravityAccel(f32 upSpeed)
+slot PlayerJumpBroadParam 08 f32 getUpSpeed(f32 upSpeed)
+func 001928B8 AttackRevolvingPanel::AttackRevolvingPanel(const sead::SafeString& name)
+func 0019347C BlockDragon::BlockDragon(const sead::SafeString& name)
+func 00192B40 void BlockDragon::startDownAllParts()
+func 00193C24 BombHeiTailGenerator::BombHeiTailGenerator(const sead::SafeString& name)
+func 00253E9C void al::tryGetChildTrans(sead::Vector3f* trans, const al::ActorInitInfo& info, s32 index)
+func 00193C80 void rp::invalidateCameraOperation()
+func 00193F20 void rp::validateCameraOperation()
+func 001941FC void al::PropellerCamera::exeFallStart()
+func 001946EC void al::PropellerCamera::exeFly()
+func 00253D00 void al::PropellerCamera::calcLookAt(sead::Vector3f* pos, const sead::Vector3f* at, f32 angleV)
+func 001954FC DemoLuigiLetter::DemoLuigiLetter(const char* stageName)
+func 00195590 DemoLuigiRescue::DemoLuigiRescue(const char* stageName)
+func 001957E4 EffectObjWaterColumn::EffectObjWaterColumn(const sead::SafeString& name)
+func 00195928 GeneratorBoxHopChild::GeneratorBoxHopChild(const sead::SafeString& name)
+func 00195C44 KoopaStateDashAttack::KoopaStateDashAttack(Koopa* koopa)
+func 00195CC4 KoopaStateDemoBattleMiddle::KoopaStateDemoBattleMiddle(Koopa* koopa)
+func 00253CD4 bool rp::isPlayerWearPropeller()
+func 00258474 bool rp::isPlayerFlyPropeller()
+func 001931AC void BlockDragon::startMove()
+func 001DB67C void al::turnQuatUpToDir(sead::Quatf* outQuat, const sead::Quatf& quat, const sead::Vector3f& dir, f32 maxRadian)
+func 00195D5C ButtonBase* rp::createButton(al::LayoutActor* layout, const char* paneName, const char* name, bool isNoTouch, bool isStartAppear)
+func 00195F2C void rp::convertTouchPosToLayoutPos(sead::Vector2f* outPos, const sead::Vector2f& touchPos)
+func 001D7A34 const sead::Vector2f& al::getPadTouchPos(s32 port)
+func 00243F40 bool al::isInPane(nw::lyt::Pane* pane, const sead::Vector2f& position)
+func 00253B74 ButtonTouch::ButtonTouch(nw::lyt::Pane* pane)
+func 001962A8 ButtonDecide::ButtonDecide(ButtonTouch* touch, ButtonPaneAnim* anim, const char* name)
+func 001962F8 PlayerActionBindEndFall::PlayerActionBindEndFall(PlayerActionParts* parts, PlayerActionFlag_4* flag)
+func 001963D4 PlayerActionBindEndJump::PlayerActionBindEndJump(PlayerActionParts* parts, PlayerActionFlag_4* flag, C_003D0BE8* bindPuppetInfo)
+func 00196E58 PlayerActionBrakeAnim::PlayerActionBrakeAnim(PlayerActionParts* parts, const char* animName, f32 brakeRate)
+func 00196EAC PlayerActionSquatEnd::PlayerActionSquatEnd(PlayerActionParts* parts)
+func 00197004 void PlayerActionSwimHipDrop::updateDrop()
+func 001971F8 void PlayerActionSwimHipDrop::updateStart()
+func 001972E4 PlayerActionSwimHipDrop::PlayerActionSwimHipDrop(PlayerActionParts* parts, C_003D1254* activeFlag)
+func 001974B8 PlayerActionSwimJump::PlayerActionSwimJump(PlayerActionParts* parts, PlayerActionFlag_4* flag)
+func 001974D0 void PlayerActionJumpTurn::updateHorizontalVelocity(sead::Vector3f* velocity)
+func 0019772C void PlayerActionJumpTurn::updateVerticalVelocity(sead::Vector3f* velocity)
+func 00197B88 PlayerActionJumpTurn::PlayerActionJumpTurn(PlayerActionParts* parts)
+func 00253A54 void PlayerWallTouchInfo::set(const PlayerProperty* property, const sead::Vector3f& wallNormal)
+func 00197C5C PlayerActionWallSlideFall::PlayerActionWallSlideFall(PlayerActionParts* parts, PlayerActionFlag_4* flag, PlayerWallTouchInfo* wallTouchInfo)
+func 00197EE8 PlayerActionWallJump::PlayerActionWallJump(PlayerActionParts* parts, PlayerActionFlag_4* flag, PlayerActionWallSlide_4* wallSlide, PlayerWallTouchInfo* wallTouchInfo, C_003D15F0* jumpHeight)
+func 001981B8 void PlayerUpperPunchTimer::update(PlayerTrigger* trigger)
+func 00198800 PlayerSuperStarDashCounter::PlayerSuperStarDashCounter()
+func 0019893C PlayerHandVisAnimCtrl::PlayerHandVisAnimCtrl(PlayerDecoration* hand, const char* animName, PlayerHandControlJoint* controlJoint, f32 frameOffset)
+func 00198958 PlayerRollingAttackChecker::PlayerRollingAttackChecker(PlayerActionGraph* actionGraph)
+func 00198A7C PlayerWaterFlow::PlayerWaterFlow(C_003CDE10* flowChecker)
+func 00198A34 void PlayerWaterFlow::update(const sead::Vector3f& position)
+func 0025D038 PunpunStateShellAttack::PunpunStateShellAttack(Punpun* punpun, const al::ActorInitInfo& info, bool isUsePoints)
+func 00199134 void PunpunStateShellAttack::initPoints(const al::ActorInitInfo& info)
+func 00198CA4 void PunpunStateShellAttack::exeFall()
+func 00198DF4 void PunpunStateShellAttack::exeChangeShell()
+func 001992AC void PunpunStateShellAttack::selectNearestPoint()
+func 002537E4 void PunpunStateShellAttack::updateSpin()
+func 00199388 void PunpunStateBattle::enableAllPoints()
+func 002537D8 void al::setColliderOffsetY(al::LiveActor* actor, f32 offsetY)
+func 0019950C void RollingShakeMapParts::exeShake()
+func 00199648 RollingShakeMapParts::RollingShakeMapParts(const sead::SafeString& name)
+func 001E3128 f32 al::calcNerveSmoothValue(const al::IUseNerve* user, s32 startStep, s32 endStep, f32 start, f32 end)
+func 0025373C f32 al::calcNerveEaseInValue(const al::IUseNerve* user, s32 stepMax, f32 start, f32 end)
+func 001997D8 StartEventFirstStage::StartEventFirstStage(const sead::SafeString& name)
+func 0024B5EC bool al::tryGetMatrixTR(sead::Matrix34f* mtx, const al::ActorInitInfo& info)
+func 00199A50 SwitchRotateMapParts::SwitchRotateMapParts(const sead::SafeString& name)
+func 0019A0DC BunbunAndPunpunTagObj::BunbunAndPunpunTagObj(const sead::SafeString& name)
+func 00212954 void BunbunAndPunpunTagObj::updateBattle()
+func 00199C9C SeVolumeModifierHolder::SeVolumeModifierHolder()
+func 00199B64 void SeVolumeModifierHolder::hold(s32 index, const char* presetName, s32 startFrames, s32 endFrames, s32 holdFrames)
+func 00253620 const char* SeVolumeModifier::changePreset(const char* presetName, s32 frameNum)
+func 001A2F08 SeVolumeDirector::SeVolumeDirector()
+func 001E6778 void al::LinearInterpolator::reset()
+func 001E6794 void al::LinearInterpolator::start(s32 frameNum, f32 start, f32 target)
+func 00332608 f32 al::SoundVolumeControl::getVolume()
+func 00273A60 void al::setSeVolume(C_003D5974* control, f32 volume)
+func 002557BC void al::SoundPlayerList::addVolumeControl(s32 playerId, al::SoundVolumeControl* control)
+func 001BED98 al::ExecutorActorModelDraw::ExecutorActorModelDraw(const char* name)
+func 001BC474 al::MaterialDrawGroup::MaterialDrawGroup(const char* materialName, nw::gfx::Material* material, nw::gfx::ResMesh* mesh, nw::gfx::ResShape* shape, nw::gfx::RenderContext* renderContext, s32 modelNum, s32 meshNum)
+func 001BC608 al::MaterialDrawGroup::~MaterialDrawGroup()
+func 001BC2B8 void al::MaterialDrawGroup::add(nw::gfx::Model* model, nw::gfx::ResMesh* mesh, al::ActorLightCtrl* lightCtrl, al::ActorMaterialCtrl* materialCtrl)
+func 001BBE74 void al::MaterialDrawGroup::remove(nw::gfx::Model* model, nw::gfx::ResMesh* mesh)
+func 001BBFA4 void al::MaterialDrawGroup::updateLight(al::ActorLightCtrl* lightCtrl)
+func 0032F444 void al::MaterialDrawGroup::draw()
+func 00192564 s32 al::calcMaterialGroupIndices(nw::gfx::ResModel* resModel, s32* outMeshNum, s32** outGroupIndices)
+func 00332658 bool al::ActorLightCtrl::isSameLight(const al::ActorLightCtrl* other)
+func 00334664 bool al::ActorMaterialCtrl::isExistCtrl()
+func 001C2E84 bool al::isInvalidFog(bool isForce)
+func 00191488 void nw::gfx::sendMaterialFog(nw::gfx::Material* material, bool isForceFog)
+func 001913F0 void nw::gfx::sendMaterialTextures(nw::gfx::Material* material)
+func 0019155C void nw::gfx::sendMaterialTextureCoordinators(nw::gfx::Camera* camera, nw::gfx::ShaderContext* shaderContext, nw::gfx::Material* material)
+func 00191508 void nw::gfx::sendMaterialColors(nw::gfx::Material* material, s32 updateFlags, bool isUseLightColor)
+func 00190F50 void nw::gfx::drawMesh(nw::gfx::ResMesh* mesh, nw::gfx::Model* model, nw::gfx::ShaderContext* shaderContext, nw::gfx::Model** lastModel, bool isUseIdentityMatrix)
+func 0019134C void nw::gfx::sendMaterialWithShader(nw::gfx::Camera* camera, nw::gfx::ShaderContext* shaderContext, nw::gfx::Material* material)
+func 002F41B0 void nw::gfx::sendMaterial(nw::gfx::Camera* camera, nw::gfx::ShaderContext* shaderContext, nw::gfx::Material* material)
+func 002F36B0 void nw::gfx::sendModelMatrix(nw::gfx::Model* model, nw::gfx::Model** lastModel, bool isUseIdentityMatrix)
+func 00254144 void nw::gfx::sendLookupTable(S_00254144* table, s32 tableType)
+func 002A13C4 void nw::gfx::sendLightPosition(s32 lightIndex, const sead::Vector4f* position)
+func 00191C8C bool nw::gfx::isExistTextureProjection(nw::gfx::Material* material)
+func 001CD354 al::ExecutorActorModelDrawBase::ExecutorActorModelDrawBase(const char* name)
+func 00334678 void al::ActorMaterialCtrl::update()
+func 001926F0 void nw::gfx::sendLightConstantColor(nw::gfx::Material* material)
+func 00191CDC void nw::gfx::sendMeshShaderMode(nw::gfx::ShaderContext* shaderContext, const nw::gfx::ResMesh* mesh, const nw::gfx::ResShape* shape)
+func 00197F20 PlayerActionFlag::PlayerActionFlag()
+func 002CD200 void rp::calcWaterFlow(sead::Vector3f* outFlow, C_003CDE10* flowChecker, const sead::Vector3f& position)
+func 00254200 void al::rotateVector4(sead::Vector4f* out, const sead::Matrix34f& mtx, const sead::Vector4f& vec)
+func 00254D94 void nw::gfx::writeMatrixToCommand(f32* command, const sead::Matrix34f& mtx)
+func 002B38D0 void nw::gfx::resetVertexUniforms()
+func 00280278 const sead::Vector3f& rp::getKoopaLastSwitchTrans(const Koopa* koopa)
+func 00397AA4 AttackRevolvingPanel* rp::createAttackRevolvingPanel(const sead::SafeString& name)
+func 00397ADC BlockDragon* rp::createBlockDragon(const sead::SafeString& name)
+func 00397B14 BombHeiTailGenerator* rp::createBombHeiTailGenerator(const sead::SafeString& name)
+func 0039925C DemoLuigiLetter* rp::createDemoLuigiLetter(const char* stageName)
+func 00399284 DemoLuigiRescue* rp::createDemoLuigiRescue(const char* stageName)
+func 00397B4C GeneratorBoxHopChild* rp::createGeneratorBoxHopChild(const sead::SafeString& name)
+func 00397B84 RollingShakeMapParts* rp::createRollingShakeMapParts(const sead::SafeString& name)
+func 0039AF54 StartEventFirstStage* rp::createStartEventFirstStage(const sead::SafeString& name)
+func 00397BBC SwitchRotateMapParts* rp::createSwitchRotateMapParts(const sead::SafeString& name)
+func 00397BF4 BunbunAndPunpunTagObj* rp::createBunbunAndPunpunTagObj(const sead::SafeString& name)
+func 00255708 al::SoundVolumeControlHolder::SoundVolumeControlHolder(s32 maxChildNum, const sead::SafeString& name, s32 num)
+func 0019283C void AttackRevolvingPanel::init(const al::ActorInitInfo& info)
+func 00192C78 void BlockDragon::init(const al::ActorInitInfo& info)
+func 00193568 void BombHeiTailGenerator::init(const al::ActorInitInfo& info)
+func 001956E8 void EffectObjWaterColumn::init(const al::ActorInitInfo& info)
+func 00195878 void GeneratorBoxHopChild::init(const al::ActorInitInfo& info)
+func 00199484 void RollingShakeMapParts::init(const al::ActorInitInfo& info)
+func 0019968C void StartEventFirstStage::init(const al::ActorInitInfo& info)
+func 0019981C void SwitchRotateMapParts::init(const al::ActorInitInfo& info)
+func 00199F50 void BunbunAndPunpunTagObj::init(const al::ActorInitInfo& info)
+func 00253F8C bool al::turnQuatFrontToDir(sead::Quatf* outQuat, const sead::Quatf& quat, const sead::Vector3f& dir, f32 maxRadian)
+func 00256C28 bool al::isValidAudioKeeper(const al::IUseAudioKeeper* user)
+func 00253E58 bool al::normalizeOrFront(sead::Vector3f* outVec, const sead::Vector3f& vec)
+func 00253B30 void al::tryStartSeByAction(al::IUseAudioKeeper* user, const sead::SafeString& actionName)
+func 003270C4 s32 getCourseCollectCoinNum(s32 serialIndex)
+func 00196830 PlayerActionJumpBroad::PlayerActionJumpBroad(PlayerActionParts* parts, PlayerJumpBroadParam* param)
+func 003287F8 bool rp::isEndDemoAnimCamera(const al::CameraTicket* ticket)
+func 001E2BC4 al::SeDirector::SeDirector()
+func 001E3C5C void al::SoundPlayerList::addVolumeControlAll(al::SoundVolumeControl* control)
+func 001E3C9C void al::SoundPlayerList::addVolumeControlExcept(al::SoundVolumeControl* control, s32 exceptPlayerId)
+func 002774FC void al::holdSeVolumeSystem(const char* presetName, s32 startFrames, s32 endFrames)
+func 002558E0 al::SeDirector* al::getSeDirector()
+var 003AD920 SeVolumePreset sSeVolumePresets[18]
+var 003EFA1C s32 sSeVolumePresetNum
+var 003AD8F0 s32 sSeVolumePlayerIds[12]
+local 00190F50 resModel=0,0.7.r0 shapesOffset=0,0.10.r1 shapeEntry=e,0.0.r1 shapeOffset=e,0.1.r0 shape=in.0.r4 primitiveIndex=14,0.2.k-68 commandSize=18,0.3.r5 skeletalModel=18,0.32.r5 primitiveSetsOffset=44,0.1.r1 primitiveSetIter=e7,0.2.r0 primitiveSetNum=49,0.0.r1 primitiveSetEntry=e7,0.4.k-116 primitiveSetEnd=4b,0.1.r1 primitiveSet=50,0.0.r1 boneNum=54,0.1.r5 skeleton=58,0.1.r4 resSkeleton=5d,0.0.r7 commandHeader=70,0.4.k-80 boneIndex=7b,0.2.r0 bone=7e,1.0.r1 boneEntry=82,0.0.r1 boneOffset=82,0.1.r2 boneMtx=8f,0.2.r1 primitiveEntry=a8,0.0.r1 primitive=a8,0.1.r0 streamIter=b0,1.0.r4 streamEnd=b2,0.0.r5 stream=d6,1.0.r0 streamCommandSize=db,0.1.r6 endCommandSize=ed,0.2.r2
+local 001913F0 enableBits=0,0.0.r6 textureIndex=0,0.1.r4 mapperEntry=8,0.1.r0 mapperOffset=8,0.2.r1 mapper=c,1.0.r1 commandSize=10,0.0.r2
+local 00191488 materialFlags=0,0.2.r5 fogMode=11,0.0.r0
+local 0019155C coordinatorNum=1f,0.4.r8 coordinatorIndex=159,0.0.r5 coordinator=3c,0.3.r4 mappingMethod=70,0.1.r0 mappingValues=b60 texTranslates=be8 isTranslateUsed=c4,0.0.r9 texMtx=b120 workMtx=bd8 projectionMtx=b90 nearClip=c9,0.9.s20 farClip=c9,0.13.s21 projection=c9,0.17.r9 projectionType=c9,0.21.r0 rowNum=131,0.2.r3 commandHeader=137,0.3.r1 nextCommand=149,0.6.r0
+local 00191B94 materials=0,0.1.r12 layerA=0,0.11.F0 layerB=0,0.11.F1 materialIndexA=0,0.0.r14 materialIndexB=0,0.6.r3 priorityA=10,0.2.F0 priorityB=10,0.2.F1 materialsOffset=16,0.2.r12 materialA=1b,1.0.r0 materialB=2a,1.0.r2 nameA=27,1.0.r0 nameB=16,0.3.r1 compareResult=36,0.0.r0
+local 00191DF4 viewMtx=0,0.7.k-48 light=0,0.28.r0 lightType=0,0.29.r2 lightDir=ba0 dirToLight=b90 lightPos=b10a0 spotDir=b68 spotPos=b78 distanceTable=64,1.0.r0 spotTable=b1,1.0.r0 spotDistanceTable=114,1.0.r0 spotCommand=b2098 spotDirX=132,0.26.s1 lightConfig=96,0.7.r2
+local 00192564 meshNum=0,0.3.r5 groupIndices=0,0.5.r0 fillPtr=c,0.0.r2 fillCount=10,0.0.r0 groupNum=16,0.1.r10 meshIndex=16,0.2.r9 mesh=25,0.1.r1 materialIndex=2a,0.1.r1 material=2f,1.0.r7 otherMeshIndex=36,0.0.r4 otherMaterialIndex=43,0.1.r1 otherMaterial=46,1.0.r0 materialName=4f,0.0.r2 otherMaterialName=53,0.0.r1 isSameMaterial=56,0.1.r0
+local 001926F0 stagesOffset=0,0.6.r0 stage=b,0.1.r0 stageCommand=b,0.3.r0
+local 001BBE74 entry=6,0.0.r12 moveOffset=10,0.3.r4 moveCount=14,1.0.r1 lastIndex=40,0.2.r1 nextEntry=3c,0.1.r1
+local 001BBFA4 entry=b,0.0.r3 removedEntry=10,0.0.r12 removeOffset=1a,0.2.r6 removeCount=1d,1.0.r2 removeLastIndex=4b,0.2.r0 nextEntry=47,0.1.r0 otherEntry=5c,0.0.r1 isLightChanged=65,0.1.r9 isSameLightFound=6c,0.1.r7 insertIndex=6c,0.2.r5 newEntry=83,0.3.r7 isExistCtrl=8f,0.1.r0 lastIndex=94,0.1.r0 insertOffset=9a,0.2.r2 insertCount=9d,1.0.r1
+local 001BC2B8 entry=b,0.0.r1 isLightChanged=14,0.1.r9 isSameLightFound=1b,0.1.r7 newEntry=32,0.3.r7 isExistCtrl=3e,0.1.r0 lastIndex=43,0.1.r0 insertOffset=49,0.3.r2 insertCount=4d,1.0.r1
+local 001BC474 maxEntryNum=1c,0.28.r0 entry=46,0.1.r0
+local 001BE508 materialGroupNum=0,0.4.r0 groupIndex=0,0.10.r9 meshIndex=0,0.12.r8 mesh=20,1.0.r2 material=29,1.0.r11 shapeOffset=3a,0.1.r0 materialName=4b,0.0.k-92 sameMaterialMeshNum=70,1.0.r7 otherMeshIndex=71,0.0.r5 otherMaterialIndex=5b,0.2.r0 otherMaterial=66,1.0.r0 isSameMaterial=6d,0.0.r0 isDrawnAfter=94,0.7.r0 animIndex=bc,0.2.r0 materialAnim=c5,1.0.r8 memberNum=cc,0.1.r0 animMember=d4,1.0.r0 memberDict=e5,1.0.r0 memberTarget=f6,1.0.r7 targetGroupIndex=123,0.1.r5 isTargetGroup=127,0.4.r0 memberType=13c,0.0.r0 animFlag=147,0.0.r0
+local 001BEC38 groupIndex=8,0.1.r1 meshes=11,1.0.r0 resModel=e,0.0.r0 meshesOffset=e,0.1.r2 meshEntry=13,0.1.r0 mesh=13,0.0.r2
+local 001BED08 groupIndex=a,0.1.r1 meshes=a,0.3.r0 resModel=10,0.0.r0 meshesOffset=10,0.1.r2 meshEntry=15,0.2.r0 mesh=15,0.1.r2
+local 00254144 tableCommands=21,1.0.r5 commandsOffset=1d,0.0.r2 commandsSize=1d,0.2.r4
+local 002A13C4 halfX=0,0.4.r5 exponentX=a,0.2.r7 mantissaX=c,1.0.r6 halfY=17,0.1.r3 exponentY=17,0.3.r7 mantissaY=1f,1.0.r6 halfXY=2a,0.0.r2 halfZ=2a,0.3.r1 exponentZ=30,0.0.r5 mantissaZ=34,1.0.r4
+local 002F36B0 normalMtx=34,0.0.r3 typeInfo=1a,0.3.r0 nextCommand=27,1.10.r0
+local 002F41B0 textureEnableBits=64,0.15.r7 textureIndex=64,0.16.r4 mapper=7a,1.0.r1 mapperCommandSize=7e,0.0.r2 bumpTexture=ab,0.6.r10 bumpMode=ab,0.7.r6 fresnelConfig=ab,0.9.r12 layerConfig=ab,0.9.r8 isDepthTest=159,1.0.r12 fragmentOperation=143,0.9.r0 blendMode=1b3,0.9.r2 isDepthWrite=166,1.0.r6
+local 0032F444 lastModel=b2c isLightColorSent=21,1.0.r10 entryIndex=6,0.11.r6 entry=13,0.1.r4 meshVisibilities=5c,0.1.r3 meshVisibility=64,1.0.r0 visibilitiesOffset=61,0.1.r3
+local 0019279C isReceived=22,1.0.r0
+local 0019283C quat=0,0.12.r0
+local 00192A08 mtxConnector=0,0.2.r0 upDir=b40 startPos=b34 arrowVec=b28
+local 00192AC4 bodyPart=8,0.2.r5 isBroken=11,0.3.r0
+local 00192C78 startFunctor=b78 blockNum=54,0.0.r1 partsGroup=59,0.1.r0 part=6a,0.1.r6 head=7f,0.2.r2 body=13b,0.2.r2 questionBlock=93,0.1.r0 tail=72,0.1.r0 blockType=8d,0.1.r8 quat=b50 frontDir=b1040 shadowSize=9f,0.15.r0 newShadowSize=b4068 gravity=9f,0.35.r0 railPart=e4,0.3.r6 railCoord=e4,0.9.s0 followingPartNum=e4,0.11.r0
+local 001931E0 bodyPart=c,0.2.r6 isBodyPartDown=c,0.6.r0 part=2d,0.2.r6 isPartDown=2d,0.6.r0 partQuat=36,0.7.r7 isTurning=36,0.15.r7 gravity=36,0.20.r0 upDir=b40 partTrans=73,0.2.r2 isReachedEdge=7e,0.1.r0 isLoop=83,0.1.r0
+local 00193568 targetQueue=21,0.1.r0 targetNum=29,0.3.r0 targetBuffer=31,0.2.r0 ringIndex=46,0.4.r1 clippingRadius=b5,1.1.s17 flyFrame=5a,0.36.s0 lifeFrame=b5,1.0.s16 target=8d,1.0.r0 targetRingIndex=8f,0.2.r1 targetDistance=96,0.17.s18 targetFlyFrame=96,0.21.s0 targetLifeFrame=96,0.28.s0 bombNum=b9,0.12.r5 bombGroup=b9,0.13.r0 bomb=d4,0.0.r6
+local 00193A6C bomb=7,0.1.r0 trans=a,1.13.r6 target=2f,1.0.r0 targetX=a,1.28.s16 targetY=a,1.28.s17 targetZ=a,1.28.s18 toTarget=b48 flyFrame=3f,0.18.s0 ringIndex=31,0.2.r1
+local 00193CD8 playerVelocity=a,0.1.r0 convergeRate=20,1.0.s19 isWait=22,0.1.r0 decayRate=79,0.1.s0 zoomOutOffset=80,0.3.s0 isDash=2d,0.2.r0 angleDiff=32,0.1.s0 offsetDiff=3a,0.1.s0 atToPos=b50 posDir=b1044 newPos=b2038
+local 00193FF0 isReachedEdge=0,0.3.r0 playerTrans=7,0.0.r0 nearestCoord=7,0.4.s0
+local 00194034 frontDir=b30 posOffset=b24 frontMtx=b1060 newPosition=b1018
+local 001941FC targetPos=b3c targetAt=b30 rate=0,0.23.s16 startRate=0,0.28.s17 newPos=b2024 newAt=b104c
+local 00194370 currentCamera=9,0.1.r4 startCamera=9,0.1.r6 targetPos=b3c targetAt=b30 rate=20,0.22.s16 startRate=20,0.27.s17 newPos=b2024 newAt=b104c
+local 001946EC pos=b28 at=b1c playerVelocity=0,0.34.r0
+local 00194988 startCamera=0,0.9.r0
+local 00194AD4 courseId=b10 collectCoinNum=0,0.1.r0
+local 00194B40 isKoopa=10,0.2.r0
+local 00194BF8 isNeedStretch=d,0.1.r0
+local 00195878 trans=0,0.13.r0
+local 00195980 koopaTrans=0,0.7.r0 switchTrans=0,0.21.r0
+local 00195AA8 playerTrans=b38 dirToPlayer=b2c targetPos=b50 rate=15,0.46.s16 turnTarget=4e,0.0.r0
+local 001DB67C upDir=b28
+local 00195D5C boxPaneName=b70 touch=1e,0.0.r0 paneAnim=2b,0.2.r0 button=37,0.1.r0
+local 0032B3B4 isReleased=f,0.1.r0 touchPad=c,1.0.r0 firstController=9,0.1.r0
+local 0032B404 isHeld=f,0.1.r0 touchPad=c,1.0.r0 firstController=9,0.1.r0
+local 0032B454 controller=a,0.1.r1 touchPad=d,1.0.r1 touchPos=b10
+local 0032B4DC controller=a,0.1.r1 touchPad=d,1.0.r1 touchPos=b10
+local 00196310 animNameString=b18
+local 00196408 frontSpeed=1c,0.3.s0 horizontalSpeed=1c,0.10.s4 scale=2b,0.0.s3 upVelocity=31,0.5.s0
+local 001965C8 sideAccel=0,0.63.s4 frontSpeedMin=0,0.63.s5 brakeAccel=0,0.22.s0 horizontalVelocity=b34 verticalVelocity=b48 upSpeed=0,0.36.s0 newVerticalVelocity=b1048 newUpSpeed=0,0.69.s17 fallSpeedMax=4d,0.3.s0 speed=4d,0.10.s4 scale=5b,0.0.s2 newVelocity=b2028
+local 00197004 dropSpeed=13,0.4.s5 newDropSpeed=13,0.34.s0
+local 001971F8 animName=b28 dropVelocity=b20
+local 00197348 frontSpeed=0,0.11.s0 frontVelocity=b34 verticalVelocity=b40 jumpVelocity=b1040 animName=b28
+local 001974D0 frontInput=20,0.10.s16 frontAccel=2f,0.4.s18 frontSpeed=3b,0.12.s16 newFrontSpeed=3b,0.23.s16 sideInput=62,0.20.s17
+local 0019772C oppositeGravity=0,0.7.r5 gravityVelocity=b30 newVelocity=b1024 upSpeed=0,0.37.s16 fallSpeedMax=2d,0.3.s0 speed=2d,0.11.s4 scale=3c,0.0.s3
+local 00197854 jumpVelocity=b40 verticalVelocity=b1034 frontVelocity=b1040 newVelocity=b1020 animName=b28
+local 001979E8 verticalVelocity=b30 horizontalVelocity=b24 newVelocity=b18
+local 00197B9C wallHit=b28
+local 00197C7C wallHit=b4c oppositeGravity=0,0.52.r5 upSpeed=0,0.56.s0 velocity=0,0.60.r6 animName=b28
+local 00197E04 wallJumpAnimName=b20 fallAnimName=b18 isWallJumpAnimEnd=15,1.0.r0
+local 00199134 pointNum=0,0.3.r0 point=37,0.7.r0 startPoint=8,0.8.r4 trans=8,0.10.r0 quat=8,0.19.r0
+local 00199388 pointIter=0,0.4.r1 point=a,0.0.r2
+local 0025D038 param=0,0.46.r0 shellModel=0,0.38.r0
+local 00198CA4 gravity=6,0.1.r0 fallVelocity=b20
+local 00198DF4 shellRadius=f,0.36.s17 shellOffsetY=f,0.17.s0 sensorOffset=b20
+local 00198F38 targetPos=b50 targetY=24,0.11.s1 jumpFrame=24,0.29.r5 jumpStep=24,0.30.s0 rate=43,0.3.s0 smoothRate=51,0.1.s16 trans=51,0.5.r6 newTrans=b202c
+local 001992AC pointIter=0,0.11.r5 point=13,0.0.r6 nearestDistance=0,0.4.s4 distance=17,0.12.s0 nearestPoint=2e,0.2.r1
+local 00199484 quat=0,0.12.r0
+local 0019950C shakeRate=20,0.0.s17 radian=20,0.10.s0 upDir=b28
+local 0019968C stereovisionDistance=b14 nearClipDistance=b1c farClipDistance=b18
+local 0019981C quat=0,0.8.r0 offFunctor=b38 onFunctor=b20
+local 00199954 returnDegree=a,0.1.s1 rotatedDegree=10,0.0.s0
+local 00199ABC modifiers=0,0.4.r0 modifier=15,0.2.r5
+local 00199B64 modifier=0,0.3.r4 currentPresetName=0,0.10.r0
+local 00199BC4 modifier=c,0.1.r5 holdFrame=c,0.3.F0 interpolator=1d,0.1.r6 volumeControl=25,0.1.r8
+local 00199C9C modifier=12,1.0.r4 interpolator=2a,0.1.r0 interpolatorNum=2f,0.1.r1
+local 00253620 preset=0,0.1.r7 prevPresetName=0,0.6.k-64 presetIndex=0,0.12.r4 volumeControl=21,0.4.r1 interpolator=21,0.5.r9 volume=21,0.6.r6 currentVolume=37,0.1.s0
+local 00255708 volumeControl=12,0.1.r0
+local 002557BC playerCtrl=13,0.0.r6
+local 00199F50 linkNum=0,0.11.r0 objectName=12,0.2.r0 punpun=2c,0.1.r0 bunbun=1b,0.1.r0

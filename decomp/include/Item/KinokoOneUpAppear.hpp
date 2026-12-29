@@ -1,0 +1,10 @@
+#pragma once
+
+
+class KinokoOneUpNrvAppearOnSpot;
+class KinokoOneUpNrvPopUpAbove;
+class KinokoOneUpNrvPopUpStop;
+
+extern KinokoOneUpNrvAppearOnSpot sKinokoOneUpNrvAppearOnSpot;
+extern KinokoOneUpNrvPopUpAbove sKinokoOneUpNrvPopUpAbove;
+extern KinokoOneUpNrvPopUpStop sKinokoOneUpNrvPopUpStop;

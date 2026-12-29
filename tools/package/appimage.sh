@@ -38,6 +38,7 @@ mkdir -p "$appdir/usr/bin" "$appdir/usr/share/3dnewland" "$appdir/usr/share/appl
 cp "$build/3dnewland" "$appdir/usr/bin/3dnewland"
 strip -s "$appdir/usr/bin/3dnewland"
 # the recompiler, where the launcher looks for it: usr/share/3dnewland/recomp/tools/nl/recomp/build_module.py
+[ -f "$root/tools/nl/recomp/decomp.bin" ] || { echo "tools/nl/recomp/decomp.bin: missing, the decompiled game code (python3 tools/nl/decomp.py makes it, or copy it with its .sum)" >&2; exit 1; }
 grep -v '^#' "$root/tools/nl/recomp/bundle_files.txt" | tr -d '\r' | while read -r file; do
   [ -n "$file" ] || continue
   mkdir -p "$appdir/usr/share/3dnewland/recomp/$(dirname "$file")"

@@ -1,0 +1,6 @@
+#pragma once
+
+
+class PunpunStateShellAttackNrvRecoverShell;
+
+extern PunpunStateShellAttackNrvRecoverShell sPunpunStateShellAttackNrvRecoverShell;

@@ -1,0 +1,578 @@
+class S_00167CA4__0 nw::gfx::ResGraphicsFileData
+class S_0023078C nw::os::MemorySizeCalculator
+class S_0025C32C nw::ut::ResDictionaryNode
+class S_0025C32C__0 nw::ut::ResDictionary
+class S_0022E1FC__0 nw::anim::ResMaterialAnimMember
+class S_002B2058 nw::gfx::CloneMaterialResult
+class S_002B2EF4 nw::gfx::CloneFragmentLightingTableResult
+class S_0022DFD4 nw::gfx::CloneLightingLookupTableResult
+class S_002B2EF4_ nw::gfx::ResFragmentLightingTable
+class S_0022DFD4_ nw::gfx::ResLightingLookupTable
+class S_002AF454__0 nw::anim::ResVisibilityAnimMember
+class 003D8488 nw::gfx::UnbufferedMaterialActivator
+class S_0022E734 nw::gfx::ResolveReferenceResult
+class S_002B3B58_ nw::gfx::CommandBuffer
+class S_002C9638_0 nw::anim::ResTexturePatternAnimMember
+class C_003DA328 nw::eft::GraphicsFileResource
+class S_002A3B90 nw::gfx::FrameBufferObject
+class S_002A8744__ nw::gfx::ResFogUpdater
+class S_002A91BC nw::gfx::ResVertexStream
+class S_002B53D0_ nw::lyt::AnimResource
+class S_002B5DB0 nw::lyt::ResAnimBlock
+class S_C_003D875C_18 nw::lyt::AnimationLink
+class S_0022C858_0 nw::dev::Stopwatch
+class S_0022C858 nw::dev::AutoStopwatch
+class C_003D85BC nw::gfx::Fog
+same S_001C34A0 nw::os::IAllocator
+same S_00230624 nw::os::IAllocator
+same S_00168758_0 nw::gfx::ResMaterialData
+same S_002A9C94_0 nw::gfx::ResMaterialData
+same S_002A9348__0 nw::gfx::ResMaterialData
+same S_002A94A4 nw::gfx::ResMaterialData
+same S_0022E1FC__ nw::gfx::ResMaterialData
+same S_002B2764 nw::gfx::ResMaterialData
+same S_0019134C_2C nw::gfx::ResMaterialData
+same S_0019134C_30 nw::gfx::ResMaterialData
+same S_0019134C_34 nw::gfx::ResMaterialData
+same S_002F49F4 nw::gfx::ResMaterialData
+same S_0019134C_40 nw::gfx::ResMaterialData
+same S_0019134C_44 nw::gfx::ResMaterialData
+same S_0019134C_48 nw::gfx::ResMaterialData
+same S_0019134C_4C nw::gfx::ResMaterialData
+same S_0019134C_50 nw::gfx::ResMaterialData
+same S_002F3ABC_ nw::gfx::ResMaterialData
+same S_002A9C94 nw::gfx::ResMaterial
+same S_002A9348_ nw::gfx::ResMaterial
+same S_002AA6CC_0 nw::gfx::ResGraphicsFileData
+same S_0022E400_ nw::gfx::ResGraphicsFileData
+same S_002AA6CC nw::gfx::ResGraphicsFile
+same S_0033C914 nw::os::MemorySizeCalculator
+same S_0022E1FC nw::gfx::Material
+same S_002B2BF0 nw::gfx::ResFragmentShader
+same S_002AAF64_0 nw::gfx::ResFragmentShader
+same S_002AB228_0 nw::gfx::ResFragmentShader
+same S_002AAE4C__0 nw::gfx::ResTextureMapper
+same S_002AAE4C nw::gfx::ResTextureMapper
+same S_002AAEAC_0 nw::gfx::ResTextureMapper
+same S_0033C914__0 nw::gfx::ResTextureMapper
+same S_002AAEE8_0 nw::gfx::ResTextureMapper
+same S_002AAF34_0 nw::gfx::ResTextureMapper
+same S_002AD4CC nw::gfx::ResModel
+same S_002ADD98_0 nw::gfx::ResModel
+same S_0022E384 nw::gfx::ResLookupTable
+same S_0022E3B4_0 nw::gfx::ResLookupTable
+same S_0022E5E0 nw::gfx::ResTexture
+same S_0022E864_0 nw::gfx::ResReferenceLookupTable
+same S_0022E400 nw::gfx::ResReferenceLookupTable
+same S_0022E894 nw::gfx::ResolveReferenceResult
+same S_002ADFF4_0 nw::gfx::ResShader
+same S_002AE048_0 nw::gfx::ResShader
+same S_002ADF40_0 nw::gfx::ResShape
+same S_002B3B58 nw::gfx::ResSeparateDataShape
+same S_002B3D68 nw::gfx::ResShaderProgram
+same S_002F3ABC nw::gfx::ResShaderProgram
+same S_002AD99C_0 nw::gfx::ResMesh
+same S_002ADA04_0 nw::gfx::ResFragmentLight
+same S_002ADB44 nw::gfx::ResFragmentLight
+same S_002AD4A0_0 nw::gfx::ResFog
+same S_002AD424_0 nw::gfx::ResFog
+same S_0022E694_0 nw::anim::ResAnim
+same S_0022E644_0 nw::anim::ResAnim
+same S_002B3494_10 nw::ut::MoveArray
+same S_00338D78_10 nw::ut::MoveArray
+same S_00338D78_14 nw::ut::MoveArray
+same S_002A8744 C_003D85BC
+same S_002A8744_8 nw::gfx::ResFog
+same S_0022EB50 nw::gfx::ResFog
+same S_002A8744_150 nw::gfx::ResFogUpdater
+same S_002A8744_ sead::Matrix44f
+same S_002B53D0 nw::ut::BinaryBlockHeader
+same S_00249CD0_C nw::lyt::ResAnimBlock
+same S_002B6098 nw::lyt::Pane
+same S_002B6ED4 nw::lyt::Pane
+same S_002B5F14 nw::lyt::Pane
+same S_002B80D4_ nw::lyt::ResBlockSet
+same S_002B5588 nw::lyt::Group
+same S_002B5588_ nw::lyt::GroupContainer
+enum Library/Nw/MaterialBufferOption s32 { cMaterialBufferOption_None = 0, cMaterialBufferOption_ShaderParameter = 1, cMaterialBufferOption_ShadingParameter = 2, cMaterialBufferOption_MaterialColor = 4, cMaterialBufferOption_Rasterization = 8, cMaterialBufferOption_TextureCoordinator = 0x10, cMaterialBufferOption_TextureMapper = 0x20, cMaterialBufferOption_ProceduralTextureMapper = 0x40, cMaterialBufferOption_FragmentLighting = 0x80, cMaterialBufferOption_FragmentLightingTable = 0x100, cMaterialBufferOption_TextureCombiner = 0x200, cMaterialBufferOption_AlphaTest = 0x400, cMaterialBufferOption_FragmentOperation = 0x800, cMaterialBufferOption_SceneEnvironment = 0x1000 }
+struct nw::gfx::ResMaterialData 2D8
+struct nw::gfx::ResFragmentShader F4
+struct nw::gfx::ResTextureMapper 28
+struct nw::gfx::ResMeshNodeVisibility 8
+struct nw::gfx::ModelDescription 1C nw::gfx::SceneNodeDescription
+struct nw::gfx::ResLookupTable 4
+struct nw::gfx::ResTexture 4
+struct nw::gfx::ResSeparateDataShape 40
+struct nw::gfx::ResFog CC nw::gfx::ResTransformNode
+struct nw::gfx::TransformPose 10
+struct nw::gfx::MatrixPose 10
+struct nw::ut::BinaryBlockHeader 8
+struct nw::lyt::ResHermiteKey C
+struct nw::lyt::ResGroup 1C
+size nw::gfx::Material 58
+size nw::gfx::UnbufferedMaterialActivator 8
+size nw::gfx::ResMesh 84
+size nw::eft::GraphicsFileResource 34
+size nw::ut::MoveArray 14
+size nw::gfx::FrameBufferObject 1C
+size nw::gfx::ResFogUpdater 10
+size nw::gfx::ResImageLookupTable 14
+size C_003D85BC 16C
+size nw::gfx::ResVertexStream 24
+size nw::lyt::AnimResource 10
+size nw::lyt::AnimationLink 10
+size nw::dev::Stopwatch 38
+size nw::dev::AutoStopwatch 4
+file C_003D884C Library/Nw/Layout
+file F_0022CE80 Library/Nw/LayoutTexMap
+file F_0022D194 Library/Nw/GlBuffer
+file F_0022D924 Library/Nw/GlTexture
+file F_0022E384 Library/Nw/ResLookupTable
+file C_003DA328 Library/Nw/ResGraphicsFile
+file F_0022E694 Library/Nw/ResAnim
+file C_003D85BC Library/Nw/Fog
+note nw::gfx::ResMaterialData A material as it lies in a graphics file, and the copies of it that a model's own materials have.
+note nw::gfx::ResGraphicsFileData For each kind of content, how much of it there is and the dictionary that finds it by name.
+note nw::gfx::Material The real nw::gfx::Material (the name sits on a struct): a material of a model, with copies of the parts that change.
+note nw::gfx::ResTextureMapper mAllocator is only set in a copy: it is what freed it again.
+note nw::anim::ResVisibilityAnimMember mMeshIndex holds the offset of the node's name instead if the object is a mesh node's visibility.
+note nw::gfx::CommandBuffer Where commands go instead of the current command list.
+note 0022E864 A table that is no reference is its own result.
+note 0022E644 Nothing in an animation needs it: the loop does nothing.
+note nw::ut::MoveArray The first word is the allocator that the array itself comes from. The upper two bits of the capacity say whether the array can grow (1) or not (0).
+note 002AF590 The parameters after the resource are a ModelDescription passed by value.
+note nw::gfx::ResFogUpdater The type is one of FogType.
+note 002A8D24 The lookup table is made anew only when the camera's depth range or the fog has changed.
+note 002A89CC The parameters after the resource are a SceneNodeDescription passed by value.
+note nw::gfx::ResVertexStream The buffer object is only a mark that the stream has been placed: its own address.
+note 002A91BC The stream stays where the file is and is only flushed, or is copied to main or video memory of the driver.
+note nw::lyt::ResAnimBlock The offsets of the texture names follow it. A content is all animations of one pane or material.
+note 002B9600 Five numbers for each texture matrix: translation, rotation and scale; they lie behind the texture maps.
+note nw::lyt::ResGroup The names of the panes follow it, 16 characters each.
+note nw::dev::Stopwatch Measures how long a function takes. The range of groups is empty in the game, so nothing is measured.
+note nw::gfx::ResolveReferenceResult What a texture, shader or lookup table in another file stands for, looked up by its name in the file that is being set up.
+note nw::gfx::Fog Fades what is far away; its lookup table is made from the camera's depth range and a ResFogUpdater.
+field nw::gfx::ResMaterialData 0 s32 mTypeInfo
+field nw::gfx::ResMaterialData C s32 mNameOffset
+field nw::gfx::ResMaterialData 18 u32 mFlags
+field nw::gfx::ResMaterialData 168 s32 mTextureCoordinatorNum
+field nw::gfx::ResMaterialData 274 s32 mTextureMapperOffsets[3]
+field nw::gfx::ResMaterialData 280 s32 mProceduralTextureMapperOffset
+field nw::gfx::ResMaterialData 284 s32 mShaderOffset
+field nw::gfx::ResMaterialData 288 s32 mFragmentShaderOffset
+field nw::gfx::ResMaterialData 28C s32 mShaderProgramIndex
+field nw::gfx::ResMaterialData 290 s32 mShaderParameterNum
+field nw::gfx::ResMaterialData 294 s32 mShaderParametersOffset
+field nw::gfx::ResMaterialData 298 s32 mLightSetIndex
+field nw::gfx::ResMaterialData 29C s32 mFogIndex
+field nw::gfx::ResMaterialData 2A8 u32 mTextureCoordinatorsHash
+field nw::gfx::ResMaterialData 2AC u32 mTextureSamplersHash
+field nw::gfx::ResMaterialData 2B0 u32 mTextureMappersHash
+field nw::gfx::ResMaterialData 2B4 u32 mMaterialColorHash
+field nw::gfx::ResMaterialData 2B8 u32 mRasterizationHash
+field nw::gfx::ResMaterialData 2C0 u32 mFragmentLightingTableHash
+field nw::gfx::ResMaterialData 2C4 u32 mFragmentLightingTableParametersHash
+field nw::gfx::ResMaterialData 2D0 u32 mFragmentOperationHash
+field nw::gfx::ResMaterial 0 nw::gfx::ResMaterialData* mData
+field nw::gfx::ResGraphicsFile 0 nw::gfx::ResGraphicsFileData* mData
+field nw::gfx::ResGraphicsFileData 1C s32 mModelNum
+field nw::gfx::ResGraphicsFileData 20 s32 mModelsOffset
+field nw::gfx::ResGraphicsFileData 24 s32 mTextureNum
+field nw::gfx::ResGraphicsFileData 28 s32 mTexturesOffset
+field nw::gfx::ResGraphicsFileData 2C s32 mLookupTableSetNum
+field nw::gfx::ResGraphicsFileData 30 s32 mLookupTableSetsOffset
+field nw::gfx::ResGraphicsFileData 34 s32 mMaterialNum
+field nw::gfx::ResGraphicsFileData 38 s32 mMaterialsOffset
+field nw::gfx::ResGraphicsFileData 3C s32 mShaderNum
+field nw::gfx::ResGraphicsFileData 40 s32 mShadersOffset
+field nw::gfx::ResGraphicsFileData 44 s32 mCameraNum
+field nw::gfx::ResGraphicsFileData 48 s32 mCamerasOffset
+field nw::gfx::ResGraphicsFileData 4C s32 mLightNum
+field nw::gfx::ResGraphicsFileData 50 s32 mLightsOffset
+field nw::gfx::ResGraphicsFileData 54 s32 mFogNum
+field nw::gfx::ResGraphicsFileData 58 s32 mFogsOffset
+field nw::gfx::ResGraphicsFileData 5C s32 mSceneNum
+field nw::gfx::ResGraphicsFileData 60 s32 mScenesOffset
+field nw::gfx::ResGraphicsFileData 64 s32 mSkeletalAnimNum
+field nw::gfx::ResGraphicsFileData 68 s32 mSkeletalAnimsOffset
+field nw::gfx::ResGraphicsFileData 6C s32 mMaterialAnimNum
+field nw::gfx::ResGraphicsFileData 70 s32 mMaterialAnimsOffset
+field nw::gfx::ResGraphicsFileData 74 s32 mVisibilityAnimNum
+field nw::gfx::ResGraphicsFileData 78 s32 mVisibilityAnimsOffset
+field nw::gfx::ResGraphicsFileData 7C s32 mCameraAnimNum
+field nw::gfx::ResGraphicsFileData 80 s32 mCameraAnimsOffset
+field nw::gfx::ResGraphicsFileData 84 s32 mLightAnimNum
+field nw::gfx::ResGraphicsFileData 88 s32 mLightAnimsOffset
+field nw::os::MemorySizeCalculator 0 u32 mSize
+field nw::os::MemorySizeCalculator 4 s32 mAlignment
+field nw::os::MemorySizeCalculator 8 s32 mMaxAlignment
+field nw::ut::ResDictionaryNode 0 s32 mRefBit
+field nw::ut::ResDictionaryNode 4 u16 mLeftIndex
+field nw::ut::ResDictionaryNode 6 u16 mRightIndex
+field nw::ut::ResDictionaryNode 8 s32 mNameOffset
+field nw::gfx::Material 4 nw::os::IAllocator* mAllocator
+field nw::gfx::Material 8 nw::gfx::ResMaterialData* mOriginal
+field nw::gfx::Material C nw::os::IAllocator* mBuffersAllocator
+field nw::gfx::Material 10 nw::gfx::ResMaterialData** mBuffersBegin
+field nw::gfx::Material 14 nw::gfx::ResMaterialData** mBuffersEnd
+field nw::gfx::Material 18 u32 mBuffersCapacity
+field nw::gfx::Material 20 nw::gfx::ResShaderProgram* mShaderProgram
+field nw::gfx::Material 24 s32 mBufferNum
+field nw::gfx::Material 28 nw::gfx::ResMaterialData* mShaderParameter
+field nw::gfx::Material 2C nw::gfx::ResMaterialData* mShadingParameter
+field nw::gfx::Material 30 nw::gfx::ResMaterialData* mMaterialColor
+field nw::gfx::Material 34 nw::gfx::ResMaterialData* mRasterization
+field nw::gfx::Material 38 nw::gfx::ResMaterialData* mTextureCoordinator
+field nw::gfx::Material 3C nw::gfx::ResMaterialData* mTextureMapper
+field nw::gfx::Material 40 nw::gfx::ResMaterialData* mFragmentLighting
+field nw::gfx::Material 44 nw::gfx::ResMaterialData* mFragmentLightingTable
+field nw::gfx::Material 48 nw::gfx::ResMaterialData* mTextureCombiner
+field nw::gfx::Material 4C nw::gfx::ResMaterialData* mAlphaTest
+field nw::gfx::Material 50 nw::gfx::ResMaterialData* mFragmentOperation
+field nw::gfx::Material 54 nw::gfx::ResMaterialData* mSceneEnvironment
+field nw::anim::ResMaterialAnimMember 10 AnimObjectType mObjectType
+field nw::anim::ResMaterialAnimMember 18 nw::gfx::ResMaterialData* mMaterial
+field nw::anim::ResMaterialAnimMember 20 s32 mObjectIndex
+field nw::gfx::CloneMaterialResult 0 nw::gfx::ResMaterialData* mMaterial
+field nw::gfx::CloneMaterialResult 4 s32 mResult
+field nw::gfx::CloneFragmentLightingTableResult 0 nw::gfx::ResFragmentLightingTable* mTable
+field nw::gfx::CloneFragmentLightingTableResult 4 s32 mResult
+field nw::gfx::CloneLightingLookupTableResult 0 nw::gfx::ResLightingLookupTable* mTable
+field nw::gfx::CloneLightingLookupTableResult 4 s32 mResult
+field nw::gfx::ResFragmentLightingTable 0 s32 mReflectanceROffset
+field nw::gfx::ResFragmentLightingTable 4 s32 mReflectanceGOffset
+field nw::gfx::ResFragmentLightingTable 8 s32 mReflectanceBOffset
+field nw::gfx::ResFragmentLightingTable C s32 mDistribution0Offset
+field nw::gfx::ResFragmentLightingTable 10 s32 mDistribution1Offset
+field nw::gfx::ResFragmentLightingTable 14 s32 mFresnelOffset
+field nw::gfx::ResLightingLookupTable 8 s32 mTableOffset
+field nw::gfx::ResFragmentShader 28 s32 mLightingTableOffset
+field nw::gfx::ResTextureMapper 0 u32 mTypeInfo
+field nw::gfx::ResTextureMapper 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ResTextureMapper 8 s32 mTextureOffset
+field nw::gfx::ResTextureMapper C s32 mSamplerOffset
+field nw::gfx::ResModel B4 s32 mMeshNum
+field nw::gfx::ResModel B8 s32 mMeshesOffset
+field nw::gfx::ResModel BC s32 mMaterialNum
+field nw::gfx::ResModel C0 s32 mMaterialsOffset
+field nw::gfx::ResModel C4 s32 mShapeNum
+field nw::gfx::ResModel C8 s32 mShapesOffset
+field nw::gfx::ResModel CC s32 mMeshNodeVisibilityNum
+field nw::gfx::ResModel D0 s32 mMeshNodeVisibilitiesOffset
+field nw::gfx::ResModel D4 bool mIsVisible
+field nw::gfx::ResMeshNodeVisibility 0 s32 mNameOffset
+field nw::gfx::ResMeshNodeVisibility 4 bool mIsVisible
+field nw::gfx::ModelDescription 10 MaterialBufferOption mBufferOption
+field nw::anim::ResVisibilityAnimMember 0 u32 mTypeInfo
+field nw::anim::ResVisibilityAnimMember 8 s32 mTargetOffset
+field nw::anim::ResVisibilityAnimMember 10 AnimObjectType mObjectType
+field nw::anim::ResVisibilityAnimMember 14 s32 mMemberType
+field nw::anim::ResVisibilityAnimMember 1C s32 mMeshIndex
+field nw::anim::ResMaterialAnimMember 0 u32 mTypeInfo
+field nw::anim::ResMaterialAnimMember 8 s32 mTargetOffset
+field nw::anim::ResMaterialAnimMember 1C s32 mMaterialNameOffset
+field nw::gfx::ResLookupTable 0 u32 mTypeInfo
+field nw::gfx::ResTexture 0 u32 mTypeInfo
+field nw::gfx::ResReferenceLookupTable 4 s32 mSetNameOffset
+field nw::gfx::ResReferenceLookupTable 8 s32 mTableNameOffset
+field nw::gfx::ResReferenceTexture 18 s32 mNameOffset
+field nw::gfx::ResolveReferenceResult 0 void* mTarget
+field nw::gfx::ResolveReferenceResult 4 bool mIsResolved
+field nw::gfx::ResShape 0 u32 mTypeInfo
+field nw::gfx::ResShape 18 u32 mFlags
+field nw::gfx::ResSeparateDataShape 0 u32 mTypeInfo
+field nw::gfx::ResSeparateDataShape 34 s32 mBaseAddress
+field nw::gfx::ResSeparateDataShape 38 s32 mVertexAttributeNum
+field nw::gfx::ResSeparateDataShape 3C s32 mVertexAttributesOffset
+field nw::gfx::CommandBuffer 0 u32* mBegin
+field nw::gfx::CommandBuffer 4 u32* mEnd
+field nw::gfx::CommandBuffer 8 u32* mCurrent
+field nw::gfx::CommandBuffer C s32 mSize
+field nw::gfx::ResMesh 2C u32 mFlags
+field nw::gfx::ResMesh 30 u32 mVertexScaleCommand[12]
+field nw::gfx::ResMesh 60 void* mActivateCommand
+field nw::gfx::ResMesh 64 s32 mActivateCommandSize
+field nw::gfx::ResMesh 68 void* mDeactivateCommand
+field nw::gfx::ResMesh 6C s32 mDeactivateCommandSize
+field nw::gfx::ResMesh 80 nw::os::IAllocator* mCommandAllocator
+field nw::gfx::ResFog B4 f32 mColor[4]
+field nw::gfx::ResFog C4 s32 mLookupTableOffset
+field nw::gfx::ResFog C8 s32 mUpdaterOffset
+field nw::anim::ResTexturePatternAnimMember 10 s32 mTextureNum
+field nw::anim::ResTexturePatternAnimMember 14 s32 mTexturesOffset
+field nw::eft::GraphicsFileResource 30 nw::gfx::ResGraphicsFile mGraphicsFile
+field nw::gfx::ResModel 0 s32 mTypeInfo
+field nw::gfx::ResModel C s32 mNameOffset
+field nw::gfx::ResModel 28 s32 mAnimGroupNum
+field nw::gfx::ResModel 2C s32 mAnimGroupsOffset
+field nw::ut::MoveArray 0 nw::os::IAllocator* mOwnerAllocator
+field nw::ut::MoveArray 4 nw::os::IAllocator* mAllocator
+field nw::ut::MoveArray 8 void** mBegin
+field nw::ut::MoveArray C void** mEnd
+field nw::ut::MoveArray 10 u32 mCapacity
+field nw::gfx::TransformPose 0 nw::os::IAllocator* mAllocator
+field nw::gfx::TransformPose 4 nw::gfx::CalculatedTransform* mBegin
+field nw::gfx::TransformPose 8 nw::gfx::CalculatedTransform* mEnd
+field nw::gfx::TransformPose C u32 mCapacity
+field nw::gfx::MatrixPose 0 nw::os::IAllocator* mAllocator
+field nw::gfx::MatrixPose 4 sead::Matrix34f* mBegin
+field nw::gfx::MatrixPose 8 sead::Matrix34f* mEnd
+field nw::gfx::MatrixPose C u32 mCapacity
+field nw::gfx::FrameBufferObject 0 s32 mFrameBuffer
+field nw::gfx::FrameBufferObject 14 void* mColorBuffer
+field nw::gfx::FrameBufferObject 18 void* mDepthBuffer
+field nw::gfx::ResFogUpdater 0 u32 mType
+field nw::gfx::ResFogUpdater 4 f32 mMinDepth
+field nw::gfx::ResFogUpdater 8 f32 mMaxDepth
+field nw::gfx::ResFogUpdater C f32 mDensity
+field C_003D85BC 148 nw::gfx::ResFog* mDynamicResource
+field C_003D85BC 14C nw::os::IAllocator* mDynamicResourceAllocator
+field C_003D85BC 150 nw::gfx::ResFogUpdater* mTableValues
+field C_003D85BC 154 nw::os::IAllocator* mTableValuesAllocator
+field C_003D85BC 158 f32 mNear
+field C_003D85BC 15C f32 mFar
+field C_003D85BC 160 f32 mWScale
+field C_003D85BC 164 nw::gfx::AnimGroup* mAnimGroup
+field C_003D85BC 168 nw::gfx::ResFog* mOriginalValue
+field nw::gfx::ResVertexStream 0 u32 mTypeInfo
+field nw::gfx::ResVertexStream 8 u32 mFlags
+field nw::gfx::ResVertexStream C s32 mBufferObject
+field nw::gfx::ResVertexStream 10 s32 mRequestedMemoryArea
+field nw::gfx::ResVertexStream 14 s32 mStreamSize
+field nw::gfx::ResVertexStream 18 s32 mStreamOffset
+field nw::gfx::ResVertexStream 1C s32 mAddress
+field nw::gfx::ResVertexStream 20 s32 mMemoryArea
+field nw::gfx::Camera 294 f32 mWScale
+field nw::ut::BinaryBlockHeader 0 u32 mKind
+field nw::ut::BinaryBlockHeader 4 u32 mSize
+field nw::lyt::AnimResource 0 const nw::ut::BinaryFileHeader* mFile
+field nw::lyt::AnimResource 4 nw::lyt::ResAnimBlock* mAnimBlock
+field nw::lyt::AnimResource 8 nw::ut::BinaryBlockHeader* mTagBlock
+field nw::lyt::AnimResource C nw::ut::BinaryBlockHeader* mShareBlock
+field nw::lyt::ResAnimBlock 0 u32 mKind
+field nw::lyt::ResAnimBlock 4 u32 mSize
+field nw::lyt::ResAnimBlock 8 u16 mFrameSize
+field nw::lyt::ResAnimBlock A bool mIsLoop
+field nw::lyt::ResAnimBlock C u16 mTextureNum
+field nw::lyt::ResAnimBlock E u16 mContentNum
+field nw::lyt::ResAnimBlock 10 s32 mContentOffsetsOffset
+field nw::lyt::AnimationLink 0 nw::ut::internal::LinkListNode mLink
+field nw::lyt::AnimationLink C u16 mIndex
+field nw::lyt::AnimationLink E bool mIsDisabled
+field nw::lyt::ResHermiteKey 0 f32 mFrame
+field nw::lyt::ResHermiteKey 4 f32 mValue
+field nw::lyt::ResHermiteKey 8 f32 mSlope
+field nw::lyt::Layout 4 nw::ut::internal::LinkListImpl mAnimTransforms
+field nw::lyt::Layout 18 sead::Vector2f mLayoutSize
+field nw::lyt::ResGroup 0 u32 mKind
+field nw::lyt::ResGroup 4 u32 mSize
+field nw::lyt::ResGroup 8 char mName[16]
+field nw::lyt::ResGroup 18 u16 mPaneNum
+field nw::dev::Stopwatch 0 nw::ut::internal::LinkListNode mLink
+field nw::dev::Stopwatch 8 s32 mCallCount
+field nw::dev::Stopwatch C s32 mGroupId
+field nw::dev::Stopwatch 10 const char* mName
+field nw::dev::Stopwatch 18 u32 mTotalTimeLow
+field nw::dev::Stopwatch 20 u32 mStartTimeLow
+field nw::dev::Stopwatch 28 u32 mMinTimeLow
+field nw::dev::Stopwatch 30 u32 mMaxTimeLow
+field nw::dev::AutoStopwatch 0 nw::dev::Stopwatch* mStopwatch
+field nw::dev::Stopwatch 1C s32 mTotalTimeHigh
+field nw::dev::Stopwatch 24 s32 mStartTimeHigh
+field nw::dev::Stopwatch 2C s32 mMinTimeHigh
+field nw::dev::Stopwatch 34 s32 mMaxTimeHigh
+field nw::gfx::ResVertexStream 4 s32 mUsage
+field al::FogDirector 4 C_003D85BC* mFog
+slot nw::lyt::Layout 10 void createAnimTransformFromFile(const nw::ut::BinaryFileHeader* file, nw::lyt::ResourceAccessor* resourceAccessor)
+slot nw::lyt::Layout 14 nw::lyt::AnimTransform* createAnimTransformFromResource(const nw::lyt::AnimResource* resource, nw::lyt::ResourceAccessor* resourceAccessor)
+slot nw::lyt::Layout 1C void bindAnimation(nw::lyt::AnimTransform* animation)
+slot nw::lyt::Layout 20 void unbindAnimation(nw::lyt::AnimTransform* animation)
+slot nw::lyt::Layout 30 void animate(s32 options)
+slot nw::lyt::Layout 34 void calculateMtx(nw::lyt::DrawInfo* drawInfo)
+slot nw::lyt::Layout 40 nw::lyt::Pane* buildPaneObj(s32 kind, const void* block, const nw::lyt::ResBlockSet* blockSet)
+func 0022DF88 nw::gfx::ResMaterialData* nw::gfx::Material::getPart(MaterialBufferOption part)
+func 002B1EBC s32 nw::gfx::Material::createBuffers(nw::os::IAllocator* allocator)
+func 0022E2C0 bool nw::gfx::Material::isAnimTargetBuffered(AnimObjectType objectType)
+func 0022E1FC void* nw::gfx::Material::getAnimTarget(nw::anim::ResMaterialAnimMember** member, nw::gfx::ResMaterialData* material)
+func 002B2058 nw::gfx::CloneMaterialResult nw::gfx::cloneMaterial(nw::gfx::Material* material, nw::os::IAllocator* allocator, MaterialBufferOption bufferOption)
+func 002B25C8 void nw::gfx::destroyClonedMaterial(nw::os::IAllocator* allocator, nw::gfx::ResMaterialData* material)
+func 002B2764 void nw::gfx::addMaterialMemorySize(nw::os::MemorySizeCalculator* calculator, nw::gfx::ResMaterialData* material, s32 bufferNum, MaterialBufferOption bufferOption)
+func 002B2BF0 void nw::gfx::destroyClonedFragmentShader(nw::os::IAllocator* allocator, nw::gfx::ResFragmentShader* fragmentShader)
+func 002B2EF4 nw::gfx::CloneFragmentLightingTableResult nw::gfx::cloneFragmentLightingTable(nw::gfx::Material* material, nw::os::IAllocator* allocator, nw::gfx::ResFragmentLightingTable* table)
+func 0022DFD4 nw::gfx::CloneLightingLookupTableResult nw::gfx::cloneLightingLookupTable(nw::gfx::Material* material, nw::os::IAllocator* allocator, nw::gfx::ResLightingLookupTable* table)
+func 002AAE4C nw::gfx::ResTextureMapper* nw::gfx::cloneTextureMapper(nw::gfx::ResTextureMapper** textureMapper, nw::os::IAllocator* allocator)
+func 002AAEAC void nw::gfx::destroyClonedTextureMapper(nw::gfx::ResTextureMapper** textureMapper)
+func 0033C914 void nw::gfx::addTextureMapperMemorySize(nw::gfx::ResTextureMapper** textureMapper, nw::os::MemorySizeCalculator* calculator)
+func 0022E128 sead::Matrix44f* nn::math::MTX44Identity()
+func 00377D48 void* __aeabi_vec_cctor_nocookie_nodtor(void* dst, const void* src, s32 size, s32 num, void* copyConstructor)
+func 002A3BB0 static nw::gfx::BufferedMaterialActivator* nw::gfx::BufferedMaterialActivator::create(nw::os::IAllocator* allocator)
+func 002A77E8 static nw::gfx::UnbufferedMaterialActivator* nw::gfx::UnbufferedMaterialActivator::create(nw::os::IAllocator* allocator)
+func 002AA6CC void nw::gfx::ResGraphicsFile::cleanup()
+func 0022E384 void nw::gfx::cleanupLookupTable(nw::gfx::ResLookupTable** table)
+func 0022E3B4 s32 nw::gfx::setupLookupTable(nw::gfx::ResLookupTable** table)
+func 0022E400 s32 nw::gfx::setupLookupTableReference(nw::gfx::ResReferenceLookupTable* reference, nw::gfx::ResGraphicsFileData* file)
+func 002AB6B4 nw::gfx::ResolveReferenceResult nw::gfx::resolveLookupTableReference(nw::gfx::ResReferenceLookupTable* reference, nw::gfx::ResGraphicsFileData* file)
+func 0022E734 void nw::gfx::resolveTextureReference(nw::gfx::ResolveReferenceResult* result, nw::gfx::ResReferenceTexture* reference, nw::gfx::ResGraphicsFileData* file)
+func 0022E894 void nw::gfx::ResolveReferenceResult::assign(const nw::gfx::ResolveReferenceResult* other)
+func 0022E864 nw::gfx::ResImageLookupTable* nw::gfx::dereferenceLookupTable(nw::gfx::ResReferenceLookupTable** table)
+func 0022E5E0 void nw::gfx::cleanupTexture(nw::gfx::ResTexture** texture)
+func 0022E644 void nw::gfx::cleanupAnim(nw::anim::ResAnim** anim)
+func 0022E694 s32 nw::gfx::setupAnim(nw::anim::ResAnim** anim, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002C9638 s32 nw::gfx::setupTexturePatternAnimMember(nw::anim::ResTexturePatternAnimMember** member, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002A9B98 s32 nw::gfx::setupMaterial(nw::gfx::ResMaterial* material, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002A9C94 void nw::gfx::cleanupMaterial(nw::gfx::ResMaterial* material)
+func 002A94A4 s32 nw::gfx::setupMaterialTextureMappers(nw::gfx::ResMaterial* material, nw::os::IAllocator* allocator, nw::gfx::ResMaterialData* data, nw::gfx::ResGraphicsFileData* file)
+func 002A9348 s32 nw::gfx::setupMaterialShader(nw::gfx::ResMaterial* material, nw::os::IAllocator* allocator, nw::gfx::ResShader* shader, nw::gfx::ResGraphicsFileData* file)
+func 002AB1E0 s32 nw::gfx::setupFragmentShader(nw::gfx::ResFragmentShader** fragmentShader, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002AB228 void nw::gfx::cleanupFragmentShader(nw::gfx::ResFragmentShader** fragmentShader)
+func 002A98FC void nw::gfx::updateFragmentLightingTableHash(nw::gfx::ResMaterial* material)
+func 002AAEE8 s32 nw::gfx::setupTextureMapper(nw::gfx::ResTextureMapper** textureMapper, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002AAF34 void nw::gfx::cleanupTextureMapper(nw::gfx::ResTextureMapper** textureMapper)
+func 002AD424 s32 nw::gfx::setupFog(nw::gfx::ResFog** fog, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002AD4A0 void nw::gfx::cleanupFog(nw::gfx::ResFog** fog)
+func 002AD4CC s32 nw::gfx::setupMesh(nw::gfx::ResMesh** mesh, nw::gfx::ResModel* model, nw::os::IAllocator* allocator)
+func 002AD99C void nw::gfx::cleanupMesh(nw::gfx::ResMesh** mesh)
+func 002ADA04 s32 nw::gfx::setupLight(nw::gfx::ResFragmentLight** light, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002ADB44 void nw::gfx::cleanupLight(nw::gfx::ResFragmentLight** light)
+func 002ADBD4 s32 nw::gfx::setupModel(nw::gfx::ResModel** model, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002ADD98 void nw::gfx::cleanupModel(nw::gfx::ResModel** model)
+func 002ADED4 s32 nw::gfx::setupShape(nw::gfx::ResShape** shape, nw::os::IAllocator* allocator)
+func 002ADF40 void nw::gfx::cleanupShape(nw::gfx::ResShape** shape)
+func 002ADFF4 s32 nw::gfx::setupResolvedShader(nw::gfx::ResShader** shader, nw::os::IAllocator* allocator)
+func 002AE048 void nw::gfx::cleanupShader(nw::gfx::ResShader** shader)
+func 002B3B58 s32 nw::gfx::makeVertexDeactivateCommand(nw::gfx::CommandBuffer* buffer, const nw::gfx::ResSeparateDataShape* shape)
+func 00392D58 void nw::gfx::makeVertexActivateCommand(nw::gfx::CommandBuffer* buffer, nw::gfx::ResSeparateDataShape* shape, const nw::gfx::ResShaderProgram* shaderProgram)
+func 002B3D68 s32 nw::gfx::getVertexActivateCommandSize(const nw::gfx::ResSeparateDataShape* shape, const nw::gfx::ResShaderProgram* shaderProgram)
+func 002B3DDC s32 nw::gfx::getVertexDeactivateCommandSize(const nw::gfx::ResSeparateDataShape* shape)
+func 002A3B90 void nw::gfx::FrameBufferObject::setFrameBuffer(s32 frameBuffer)
+func 002B3814 void nw::gfx::getFrameBufferAddresses(s32 frameBuffer, void** colorBuffer, void** depthBuffer)
+func 0022D9A4 static void glTexParameteri(s32 target, s32 name, s32 value)
+func 0022D9B8 static void glTexParameterf(s32 target, s32 name, f32 value)
+func 0022D9D0 static void glTexImage2D(s32 target, s32 level, s32 internalFormat, s32 width, s32 height, s32 border, s32 format, s32 type, const void* data)
+func 0022DD6C static void glGetRenderbufferParameteriv(s32 target, s32 name, s32* value)
+func 0022DEA4 static void glGetFramebufferAttachmentParameteriv(s32 target, s32 attachment, s32 name, s32* value)
+func 002A85A4 s32 C_003D85BC::createAnimGroup(nw::os::IAllocator* allocator)
+func 002A8744 void C_003D85BC::makeLookupTable(nw::gfx::ResImageLookupTable* table, const nw::gfx::ResFogUpdater* updater, const sead::Matrix44f* inverseProjectionMatrix)
+func 002A8D24 void C_003D85BC::update(const nw::gfx::Camera* camera)
+func 002A8B04 static C_003D85BC* C_003D85BC::create(C_003D81F0* parent, const nw::gfx::ResFog* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002A849C static C_003D85BC* C_003D85BC::createDynamic(const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002A89CC static void C_003D85BC::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResFog* resource, u32 nodeFlags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+func 002A8194 nw::gfx::ResFog* nw::gfx::createResFog(nw::os::IAllocator* allocator, const char* name)
+func 0022EB50 void nw::gfx::destroyResFog(nw::os::IAllocator* allocator, nw::gfx::ResFog* resource)
+func 0022E8A8 bool nw::gfx::isNearlyEqual(f32 a, f32 b)
+func 002A91BC void nw::gfx::placeVertexStream(s32 bufferObject, nw::gfx::ResVertexStream* stream, s32 memoryArea)
+func 002B53D0 void nw::lyt::AnimResource::set(const nw::ut::BinaryFileHeader* file)
+func 0022D018 f32 nw::lyt::calcHermiteValue(const nw::lyt::ResHermiteKey* keys, s32 keyNum, f32 frame)
+func 002B6ED4 void nw::lyt::Pane::addAnimationLink(nw::lyt::AnimationLink* link)
+func 002B5588 void nw::lyt::GroupContainer::appendGroup(nw::lyt::Group* group)
+func 002B6960 void nw::lyt::Pane::appendChild(nw::lyt::Pane* child)
+func 002B7460 nw::lyt::Group::Group(const nw::lyt::ResGroup* resGroup, nw::lyt::Pane* rootPane)
+func 002B83BC void* nw::lyt::allocFromLayoutAllocator(u32 size, u32 alignment)
+func 0022C858 void nw::dev::AutoStopwatch::stop()
+func 002B9A88 nw::dev::Stopwatch::Stopwatch(s32 groupId, const char* name)
+func 0025C32C nw::ut::ResDictionaryNode* nw::ut::findDictionaryNode(nw::ut::ResDictionary** dictionary, const char* name, s32 length)
+var 00430C98 sead::Matrix44f sIdentityMtx44
+var 003F38A0 s32 sIdentityMtx44Guard
+var 003F073C void* sSetupImageLookupTableFunc
+var 003F0740 void* sSetupReferenceLookupTableFunc
+var 003F0744 void* sCleanupImageLookupTableFunc
+var 003F0748 void* sCleanupReferenceLookupTableFunc
+var 003F074C void* sSetupBinaryShaderFunc
+var 003F0750 void* sSetupReferenceShaderFunc
+var 003F0754 void* sSetupImageTextureFunc
+var 003F0758 void* sSetupCubeTextureFunc
+var 003F075C void* sSetupReferenceTextureFunc
+var 003F0760 void* sSetupProceduralTextureFunc
+var 003F0764 void* sSetupShadowTextureFunc
+var 003F0768 void* sCleanupImageTextureFunc
+var 003F076C void* sCleanupCubeTextureFunc
+var 003F0770 void* sCleanupReferenceTextureFunc
+var 003F0774 void* sCleanupProceduralTextureFunc
+var 003F0778 void* sCleanupShadowTextureFunc
+var 003EF6D0 void* sSetupSeparateDataShapeFunc
+var 003EF6D4 void* sSetupParticleShapeFunc
+var 003EF6D8 void* sCleanupSeparateDataShapeFunc
+var 003EF6DC void* sCleanupParticleShapeFunc
+var 003F1A9C void* sSetupPixelBasedTextureMapperFunc
+var 003F1AA0 void* sSetupProceduralTextureMapperFunc
+var 003F1AA4 void* sCleanupPixelBasedTextureMapperFunc
+var 003F1AA8 void* sCleanupProceduralTextureMapperFunc
+var 003F1AAC void* sClonePixelBasedTextureMapperFunc
+var 003F1AB0 void* sCloneProceduralTextureMapperFunc
+var 003F1AB4 void* sDestroyPixelBasedTextureMapperFunc
+var 003F1AB8 void* sDestroyProceduralTextureMapperFunc
+var 00430D30 nw::ut::internal::LinkListImpl sStopwatchList
+var 003F38AC s32 sStopwatchListGuard
+var 00430D40 nw::dev::Stopwatch sCalculateMtxStopwatch
+var 003F38B0 s32 sCalculateMtxStopwatchGuard
+var 00430D78 nw::dev::Stopwatch sAnimateStopwatch
+var 003F38B4 s32 sAnimateStopwatchGuard
+var 003F0934 s32 sStopwatchMinGroupId
+var 003F0938 s32 sStopwatchMaxGroupId
+var 003F03E8 nw::os::IAllocator* sDefaultAllocator
+local 002AEB00 result=0,0.3.k-52 meshNum=0,0.5.r7 meshOffsets=9,0.7.r0 meshes=1d,0.9.r9 resMeshesOffset=45,0.0.r1 resMeshOffsets=49,1.0.r0 resMesh=4b,0.0.r1 mesh=50,0.0.r8 isModelVisible=68,1.0.r0 originalMeshVisibilities=69,0.6.r4 isMeshVisible=91,0.2.r2 meshOffset=8b,0.1.r2
+local 002AED80 member=d,1.0.r0 memberOffset=11,0.1.r1 nameOffset=21,0.0.r1 materialName=34,0.0.r5 materialsOffset=37,0.1.r1 materials=3a,1.0.r0 materialIndex=49,0.3.r0 material=51,0.1.r5 isBuffered=51,0.7.r0 targetMaterial=5a,1.0.r2 objectMaterial=79,1.0.r0 originalValue=90,0.3.r0 hasOriginalValue=83,0.9.r0 resMember=b20 materialDictionary=b24 target=64,0.2.r0
+local 002AF014 result=0,0.3.r8 resGroup=12,1.0.r0 groupType=1b,0.0.r6 newAnimGroup=34,0.5.r7 initializeResult=34,0.6.r0
+local 002AF1F8 member=11,1.0.r0 memberOffset=15,0.1.r1 objectType=1a,0.1.r1 visibilityKind=41,0.0.r0 target=41,0.1.r1 meshIndex=57,0.2.r1 meshOffset=61,0.1.r3 meshTarget=66,0.0.r0 nodeNameOffset=26,0.0.r1 nodeName=in.0.r11 nodeVisibilities=2d,1.0.r0 nodeIndex=70,0.0.r0 nodeTarget=82,0.2.r1 resMember=b28 nodeDictionary=b2c
+local 002AF454 nodeNameOffset=b,0.1.r1 nodeName=in.0.r6 nodeVisibilities=13,1.0.r0 nodeIndex=22,0.3.r0 nodeDictionary=b18 targetOffset=33,0.0.r1 targetOffsetAddress=33,0.1.r0
+local 002AF590 nodeFlagsCopy=b8 size=0,0.52.r1 bufferNum=45,0.3.r9 resAnimGroups=a1,1.0.r0
+local 002AF8C8 result=0,0.10.r8 nodeNum=d,0.9.r5 nodeVisibilities=35,0.6.r11 resNodeVisibility=67,1.0.r2 nameOffset=6e,0.2.r12 originalVisibilities=7b,0.6.r7 resNode=9e,1.0.r1 isNodeVisible=a7,0.2.r2
+local 002AFBA0 memory=d,0.7.r0 model=17,1.0.r4 modelResource=d,0.0.r9 isAdded=ba,0.3.r0 newCapacity=c3,1.0.r6 newChildren=d1,0.8.r8 childNum=d1,0.9.r9 child=d1,0.5.r12
+local 002B1EBC result=0,0.4.r4 buffers=a,0.5.r0 bufferArray=b2c
+local 002B2058 clone=0,0.13.r0 parameterOffsets=82,0.1.r8 resParameter=ac,0.2.r10 componentNum=ba,0.0.r4 parameter=c3,0.6.r0 sourceMapper=eb,1.0.r0 clonedMapper=f2,0.2.r0 mapperOffset=f9,0.2.r1 sourceProceduralMapper=10b,1.0.r0 clonedProceduralMapper=110,0.2.r0 sourceFragmentShader=11f,0.2.r5 fragmentShader=125,0.5.r0 resultCode=f,0.1.r1
+local 002B25C8 proceduralTextureMapper=14,1.0.r0 textureMapper=25,1.0.r1 parameter=4a,1.0.r1 parameterOffsets=57,0.3.r1
+local 002B2764 bufferCalculator=b30 componentNum=40,0.0.r2 proceduralTextureMapper=71,1.0.r0 fragmentShader=82,0.0.F0 lightingTable=99,1.0.r0
+local 002B2BF0 lightingTable=a,1.0.r5 reflectanceR=11,1.0.r0 reflectanceG=2d,1.0.r0 reflectanceB=49,1.0.r0 distribution0=65,1.0.r0 distribution1=81,1.0.r0 fresnel=9d,1.0.r0
+local 002B2EF4 resultCode=0,0.5.r4 clone=0,0.10.r0
+local 0022DFD4 clone=0,0.9.r0 cloneTable=11,0.10.r0 sourceTable=28,1.0.r7
+local 002AE8F0 result=0,0.8.r6 materialNum=40,0.1.r7 materials=44,0.6.r5 material=72,0.4.r2 sharedMaterialNum=b,0.9.r5 sharedMaterials=b,0.15.r7 sharedMaterial=33,0.6.r3
+local 002AE510 result=0,0.4.r0 activatorHandle=b24 activator=40,0.0.r2
+local 002AE698 preCallbacks=76,0.3.r0 postCallbacks=83,0.6.r0 fixedPreCallbacks=2c,0.1.r8 fixedPostCallbacks=49,0.9.r8
+local 002AFFD0 preCallback=2a,0.0.r6 postCallback=50,0.0.r6 material=79,0.0.r6
+local 002B36BC preCallback=d,0.0.r5 postCallback=33,0.0.r5
+local 002A3BB0 activator=0,0.6.r0
+local 002A77E8 activator=0,0.6.r0
+local 002B31D0 material=0,0.9.r0
+local 002A8024 result=0,0.4.r0 tableValues=a,0.6.r2 originalValue=35,1.0.r8 tableValuesHandle=b24
+local 002A8194 resource=0,0.9.r4 nameLength=in.0.r10 nameBuffer=23,0.4.r0 ownName=1b,1.0.r0 lookupTable=78,0.26.r6 updater=8b,0.6.r2 commands=a0,0.8.r0
+local 002A85A4 result=0,0.5.r8 resAnimGroups=c,1.0.r1 resGroup=f,1.0.r2 newAnimGroup=22,0.5.r4 members=45,1.0.r2 member=48,1.0.r3
+local 002A8744 value=65,0.0.s0 prevValue=92,0.0.s16 step=92,0.1.r4 entryNum=0,0.0.r6 depthRate=2b,0.5.s0 exponent=54,0.5.s0 difference=68,0.2.s1 differenceBits=72,0.7.r0 valueBits=7e,0.0.r1 entry=86,0.4.r2 commandIndex=8c,1.0.r1
+local 002A8B04 isAdded=70,0.7.r0 newCapacity=44,1.0.r6 newChildren=52,0.8.r7 childNum=66,0.3.r9 child=52,0.5.r12
+local 002A8D24 updater=in.0.r5 lookupTable=0,0.2.r8 projection=e,0.3.r0 nearClip=e,0.4.s16 farClip=e,0.6.s17
+local 002A89CC nodeFlagsCopy=b8
+local 0022EB50 ownName=d,1.0.r1 updater=14,0.0.r1 lookupTable=20,0.0.r0 commands=27,0.0.r1 lookupTableMemory=2f,0.2.r1
+local 002A91BC area=0,0.7.r2 vramAddress=29,0.5.r8 mainMemoryCopy=12,0.6.r7
+local 002B3814 renderBufferTarget=0,0.9.r6 renderBuffer=b20 address=b24
+local 002AD4CC commandAllocator=0,0.0.r5 shape=in.0.r11 material=1a,1.0.r6 shaderProgram=in.0.r8 activateSize=35,0.3.r6 deactivateSize=35,0.5.r0 commands=35,0.15.r10 interleavedStream=87,1.0.k-72 streamIndex=87,1.1.k-64 attributeIndex=10d,0.2.k-68 firstAttribute=83,1.0.r0 attribute=a1,0.0.r0 usage=a4,0.0.r1 dimension=ac,0.0.r2 scale=d0,0.2.s0 scaleIndex=df,0.0.r0 unscaledIndex=ba,0.0.r0 nextAttribute=11e,1.0.r0
+local 002ADA04 result=0,0.3.r4 distanceReference=12,1.0.r0 distanceResult=18,0.2.r7 distanceSampler=1d,1.0.r0 angleSampler=2f,1.0.r0 angleReference=3a,1.0.r0 angleResult=43,0.1.r0 distanceTable=b20 angleTable=b1020
+local 002ADBD4 result=0,0.6.r6 shape=12,1.0.r0 material=30,1.0.r0 mesh=60,1.0.r0 resShape=b28 resMesh=b2028
+local 002ADD98 shape=f,1.0.r0 material=2b,1.0.r0 resShape=b18 resMesh=b2018
+local 002AE048 programOffset=in.0.r4 programOffsetsEnd=24,0.0.r7 program=2d,1.0.r6 commandCachePart=45,0.1.r1 commandAllocator=4e,0.0.r0
+local 002B3B58 registerNum=0,0.0.r3 loaderNum=0,0.1.r4 wordNum=0,0.2.r2 attribute=14,1.0.r6 attributeFlags=16,0.0.r10 commandWordNum=35,0.22.r5 registerCommand=50,0.0.r1 usedSize=5e,0.1.r1 hasRoom=6d,0.0.r3
+local 002B3D68 wordNum=0,0.0.r2 attribute=f,1.0.r12
+local 002B3DDC registerNum=0,0.0.r1 wordNum=0,0.1.r5 attribute=f,1.0.r3 totalWordNum=1d,0.2.r0
+local 0022E400 result=0,0.1.r4 target=d,1.0.r3
+local 0022E734 name=in.0.r7 textures=d,1.0.r0 found=20,1.0.r0 isResolved=12,0.0.r5 nextReference=26,0.2.r1
+local 0022E694 result=0,0.2.r6 memberIndex=0,0.5.r4 member=e,1.0.r0 memberResult=1b,1.0.r0 textureMember=b20
+local 002A9B98 result=0,0.6.r4 fragmentShader=b20 fragmentShaderResult=28,0.3.r0
+local 002AA6CC model=b20 lightAnim=b1020 cameraAnim=b2020 visibilityAnim=b3020 materialAnim=b4020 skeletalAnim=b5020 texture=b6020 shader=b7020 fog=b8020 light=b9020 lookupTableSet=ba020
+local 002AD4A0 table=b8
+local 002ADB44 distanceTable=b10 angleTable=b1010
+local 002AF1B0 meshes=2,0.2.r1
+local 002B84E0 hasRootGroup=0,0.17.r11 groupDepth=0,0.20.r7 blockIndex=0,0.21.r9 block=0,0.23.r5 container=6e,0.7.r0 newPane=5b,0.6.r10
+local 002B80D4 picture=42,0.10.r0 bounding=10,0.10.r0
+local 002B7460 resNameChar=0,0.8.r0 nameChar=0,0.13.r1 nameLength=0,0.15.r2 paneLink=2c,0.2.r0
+local 002B53D0 kind=17,0.0.r2
+local 002B5DC0 textureInfo=b34 textures=11,1.0.r3 texture=17,0.1.r1 animLinks=3c,0.2.r0 link=46,0.0.r1
+local 002B5F14 index=0,0.2.r5 link=0,0.1.r4 contentOffsets=0,0.8.r11 contentName=d,0.1.r1 target=13,0.3.r0
+local 002B6098 content=0,0.7.r0 info=18,0.3.r4 kind=18,0.5.r0 element=31,0.2.r1 elementIndex=31,0.4.r10 colorElement=85,0.2.r9 color=85,0.7.s0 visibilityElement=45,0.1.r0 stepKeys=45,0.3.r12 keyNum=45,0.4.r1 isShown=72,1.1.r0 first=58,0.0.r0 last=64,1.0.r1 middle=5b,0.3.r2
+local 002B6358 content=8,0.3.r0 infoIndex=d0,0.2.k-92 info=1a,0.4.r4 kind=1a,0.6.r0 colorElement=37,0.2.r5 color=37,0.7.s0 colorIndex=37,0.9.r1 elementOffset=78,0.0.r0 texMapIndex=78,0.2.r9 stepKeys=7e,0.1.r12 keyNum=7e,0.2.r1 textureIndex=86,1.0.r0 first=8f,0.0.r0 last=8f,0.1.r1 middle=92,0.3.r2 texture=ac,0.1.r10 srtElement=51,0.1.r1 srtIndex=51,0.3.r8 srtElementIndex=59,0.2.r9 srtValue=59,0.6.s22
+local 0022D018 first=f,0.0.r3 last=f,0.1.r2 middle=12,0.1.r12 keysEnd=6,0.1.r2 prevKey=1f,0.2.r3 nextFrame=1f,0.5.s2 prevFrame=36,0.0.s3 inverseLength=36,0.11.s0
+local 0022C858 nowLow=9,0.1.r0 nowHigh=9,0.1.r1 elapsedHigh=9,0.6.r5
+local 002B8778 nowLow=1e,0.1.r0 nowHigh=1e,0.1.r1
+local 002B827C nowLow=1e,0.1.r0 nowHigh=1e,0.1.r1
+local 002B8468 animTransform=0,0.7.r0
+local 002B8418 animTransform=7,0.3.r4
+local 0022D194 boundBuffer=e,1.0.r8 targetIndex=7,0.4.r1 memoryFlags=14,1.0.r5
+local 0022D300 bufferNode=0,0.3.r6 newStorage=69,1.0.r0 newNode=1c,1.0.r0 newNodeStorage=2f,1.0.r0
+local 0022D9D0 nativeFormat=b28 isNativeFormat=b2c memoryFlags=0,0.14.r3 texture=6d,0.2.r0 setLevel=6b,1.0.r2

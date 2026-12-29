@@ -1,0 +1,12 @@
+#pragma once
+
+
+class PeachNrvCaptivityJump;
+class PeachNrvCaptivityReaction;
+class PeachNrvCaptivityWait;
+class PeachNrvCaptivityWalk;
+
+extern PeachNrvCaptivityWait sPeachNrvCaptivityWait;
+extern PeachNrvCaptivityReaction sPeachNrvCaptivityReaction;
+extern PeachNrvCaptivityJump sPeachNrvCaptivityJump;
+extern PeachNrvCaptivityWalk sPeachNrvCaptivityWalk;

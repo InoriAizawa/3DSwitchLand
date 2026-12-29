@@ -29,7 +29,8 @@
 #include <zlib.h>
 #endif
 
-#define STATE_VERSION 1
+/* 2: threads in decompiled functions ("FRMS": kernel.c k_state_save_frames), which versions before 2026-12-28 can't run */
+#define STATE_VERSION 2
 extern uint32_t g_text_lo, g_text_hi;   /* main.c: the game's code, as loaded */
 extern uint64_t g_code_hash;
 
@@ -67,6 +68,12 @@ static int find_section(const uint8_t *p, size_t n, const char *tag, SRd *r) {
 typedef struct { uint32_t addr, size; } Range;
 static int add_range(Range *out, int n, int max, uint64_t lo, uint64_t hi) {   /* [lo, hi) without the code */
     if (hi <= lo) return n;
+    uint32_t own_lo, own_hi; rt_decomp_range(&own_lo, &own_hi);   /* (the decompiled functions' constants: the native code's) */
+    own_lo &= ~0xffffu; own_hi = (own_hi + 0xffffu) & ~0xffffu;   /* (committed 64 KB at a time) */
+    if (lo < own_hi && hi > own_lo) {
+        n = add_range(out, n, max, lo, own_lo);
+        return add_range(out, n, max, own_hi, hi);
+    }
     if (lo < g_text_hi && hi > g_text_lo) {
         n = add_range(out, n, max, lo, g_text_lo);
         return add_range(out, n, max, g_text_hi, hi);
@@ -180,12 +187,12 @@ static void quick_path(char *out, size_t n) {   /* <user>/states/native-quick.st
     snprintf(out, n, "%s/native-quick.state", dir);
 }
 
-typedef struct { SBuf body; char path[1100]; } SaveJob;
+typedef struct { SBuf body; uint32_t version; char path[1100]; } SaveJob;
 static pthread_t save_thread; static int save_running;
 static void *save_job(void *p) {
     k_background_thread();   /* the game plays on while the state is compressed and written */
     SaveJob *j = p;
-    Header h = { { 'M', 'S', 'R', 'N', 'A', 'T', 'S', 'T' }, STATE_VERSION, 0, j->body.n, g_code_hash };
+    Header h = { { 'M', 'S', 'R', 'N', 'A', 'T', 'S', 'T' }, j->version, 0, j->body.n, g_code_hash };
     uint8_t *data = j->body.p; size_t size = j->body.n; uint8_t *packed = NULL;
 #ifdef NL_HAVE_ZLIB
     uLongf bound = compressBound((uLong)j->body.n);
@@ -206,7 +213,7 @@ static void *save_job(void *p) {
 static void save_wait(void) { if (save_running) { pthread_join(save_thread, NULL); save_running = 0; } }
 
 /* the settings overlay's Quick save, on the main thread between frames */
-static void state_body(SBuf *body) {   /* the game frozen, the GPU worker done */
+static uint32_t state_body(SBuf *body) {   /* the game frozen, the GPU worker done; the format's version: 1 without a thread in a decompiled function */
     dsp_pause(1);
     SBuf s = { 0 };
     memory_save(&s); section(body, "MEM ", &s);
@@ -217,7 +224,9 @@ static void state_body(SBuf *body) {   /* the game frozen, the GPU worker done *
     dsp_state_save(&s); section(body, "DSP ", &s);
     fs_state_save(&s); section(body, "FS  ", &s);
     k_state_save_objects(&s); section(body, "OBJS", &s);   /* last: every object named above */
+    k_state_save_frames(&s); const uint32_t version = s.n > 4 ? STATE_VERSION : 1; section(body, "FRMS", &s);
     dsp_pause(0);
+    return version;
 }
 int nl_state_take(uint8_t **data, size_t *n) {
     save_wait();
@@ -257,7 +266,7 @@ void nl_state_quick_save(void) {
     if (k_freeze(1000)) { say("Not saved: the game is busy, try again"); return; }
     if (gsp_quiesce(1000)) { gsp_release(); k_thaw(); say("Not saved: the GPU is busy, try again"); return; }
     SaveJob *j = calloc(1, sizeof *j);
-    state_body(&j->body);
+    j->version = state_body(&j->body);
     gsp_release();
     k_thaw();
     quick_path(j->path, sizeof j->path);
@@ -274,7 +283,7 @@ void nl_state_quick_load(void) {
     FILE *f = fopen(path, "rb");
     if (!f) { say("No quick save yet"); return; }
     Header h; uint8_t *data = NULL; size_t n = 0;
-    int ok = fread(&h, sizeof h, 1, f) == 1 && !memcmp(h.magic, "MSRNATST", 8) && h.version == STATE_VERSION && h.size < (4ull << 30);
+    int ok = fread(&h, sizeof h, 1, f) == 1 && !memcmp(h.magic, "MSRNATST", 8) && h.version >= 1 && h.version <= STATE_VERSION && h.size < (4ull << 30);
     if (ok) {
         fseek(f, 0, SEEK_END); long end = ftell(f); fseek(f, (long)sizeof h, SEEK_SET);
         size_t packed = end > (long)sizeof h ? (size_t)end - sizeof h : 0;
@@ -295,16 +304,24 @@ void nl_state_quick_load(void) {
     if (h.code_hash != g_code_hash) { free(data); say("Not loaded: the quick save is from other game files or mods"); return; }
     const int r = nl_state_put(data, n, getenv("PWR_STEP") != NULL, 0);
     free(data);
-    say(r == -2 ? "The quick save is damaged" : r == -3 ? "Not loaded: the game is busy, try again" : r ? "Loaded, but the quick save was damaged" : "Loaded");
+    say(r == -2 ? "The quick save is damaged" : r == -3 ? "Not loaded: the game is busy, try again" :
+        r == -4 ? "Not loaded: the quick save is from a version with other game code" : r ? "Loaded, but the quick save was damaged" : "Loaded");
 }
 
-/* 0 loaded; -1 loaded, but damaged; -2 not a state, -3 the game would not stop: nothing done */
+/* 0 loaded; -1 loaded, but damaged; -2 not a state, -3 the game would not stop, -4 from other game code: nothing done */
 int nl_state_put(const uint8_t *data, size_t n, int step, int foreign) {
     save_wait();
     SRd mem, kern, serv, gsp, pica, dsp, fs, objs;
     if (find_section(data, n, "MEM ", &mem) || find_section(data, n, "KERN", &kern) || find_section(data, n, "SERV", &serv) ||
         find_section(data, n, "GSP ", &gsp) || find_section(data, n, "PICA", &pica) || find_section(data, n, "DSP ", &dsp) ||
         find_section(data, n, "FS  ", &fs) || find_section(data, n, "OBJS", &objs)) return -2;
+    {   /* made where the game's functions were compiled from other sources: its threads would go back into other code */
+        SRd frames; uint32_t where = 0;
+        if (!find_section(data, n, "FRMS", &frames) && !k_state_frames_fit(&frames, &where)) {
+            fprintf(stderr, "state: a thread stands in a function at %08x that this version has not or has otherwise\n", where);
+            return -4;
+        }
+    }
 
     if (k_freeze(1000)) return -3;
     g_fs_foreign = foreign;

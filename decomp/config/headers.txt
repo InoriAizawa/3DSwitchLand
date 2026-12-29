@@ -1,0 +1,10 @@
+# The headers written by hand, which the tools read. tools/sources.py makes all others from config/types.
+Math/Angle.hpp
+Math/Vector.hpp
+Raw.hpp
+System/Container.hpp
+System/Heap.hpp
+System/Random.hpp
+System/RuntimeTypeInfo.hpp
+System/SafeString.hpp
+Types.hpp

@@ -1,0 +1,18 @@
+# What the game's compiler brought along, found by what it does and by comparing it with A Link Between Worlds, which has the
+# same library: ADDRESS WHAT. The checker does these itself.
+0029234C copy
+002926D4 copy
+0028F098 copy
+0028BA3C copy
+0028844C copy
+0010A3AC copy
+0028D1E8 clear          # __aeabi_memclr4
+0028840C clear          # __aeabi_memclr
+0028B328 set_eabi       # __aeabi_memset
+0010C89C set            # memset
+00288704 idivmod
+0028966C udivmod
+0028BAC4 ldivmod
+0028AB6C uldivmod
+003A0B10 l2f
+003A0B08 ul2f

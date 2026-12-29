@@ -5,13 +5,18 @@
 [![Discord](https://img.shields.io/discord/1576040809227227343?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/AxmxK2dmRR)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/rengar)
 
-*Super Mario 3D Land* (Nintendo 3DS) on PC, without an emulator: the game's own code,
-recompiled from your copy into a native program, on one screen. The 3DS's top screen
-fills your display at its shape (16:9, 16:10, 21:9 or 32:9) and the touch screen is never
-shown: its menus are drawn over the game and its buttons are on your controller.
+A PC port of ***Super Mario 3D Land*** (Nintendo 3DS), built on a decompilation of the game and made to play on
+one screen, without an emulator. The 3DS's top screen fills your display at its shape (16:9, 16:10, 21:9 or 32:9)
+and the touch screen is never shown: its menus are drawn over the game and its buttons are on your controller.
 
-3DNewLand holds nothing from the game. You supply your own decrypted dump of
-*Super Mario 3D Land*; the launcher builds the native code from it once.
+The game's code is in [`decomp/`](decomp) as C++, written from the original function by function, and
+runs on a native runtime that stands in for the console's hardware. That is the **USA release** (revision 1):
+16,778 of its 17,670 functions run from the decompiled source, and the launcher recompiles the rest
+from your copy. The **European, Japanese, Korean and
+Taiwanese releases** still run recompiled code: all of it is translated from your copy's machine code.
+
+**3DNewLand does not include any copyrighted assets.** You need your own copy of the game: a decrypted dump of
+*Super Mario 3D Land*, from which the launcher builds the native code once.
 
 ## Features
 
@@ -340,8 +345,12 @@ problems on Issues only, and ideas on Feature Requests only.
 
 ## How it works
 
-`tools/nl/recomp/` translates the game's ARM code (its `code.bin`, from your dump) into C++,
-built into a library the program loads. `native/` runs it: the 3DS's operating system
+`decomp/` is the game's code as C++: `tools/nl/decomp.py` compiles it for the 3DS's processor
+when the program is built, into `decomp.bin`. On the player's computer, `tools/nl/recomp/` translates that and what
+it lacks of the game's ARM code (its `code.bin`, from your dump) into code for the computer's own processor,
+built into a library the program loads. A decompiled function calls the others at their addresses in the
+game and keeps its variables where the game has them, so mods, cheats, save states and the port's
+changes work with either kind. `native/` runs it: the 3DS's operating system
 services, the graphics chip (PICA200) on Vulkan or OpenGL, the DSP's audio, the touch screen
 and buttons, all in the program, with no 3DS system files. The touch screen's draws are
 recorded and drawn again over the top screen when they hold a menu, and the game's frames are
@@ -349,9 +358,15 @@ blended for the faster frame rates.
 
 ## Build
 
-No dump is needed to build: the program holds nothing from the game. It needs CMake, Ninja,
+No dump is needed to build: the program holds none of the game's data. It needs CMake, Ninja,
 GCC or Clang, SDL2, the Vulkan headers and loader, glslc (or glslangValidator), zstd, and
 libpng with zlib. The version is `NL_NATIVE_VERSION` in `native/CMakeLists.txt`.
+
+**The decompiled code.** The build turns [`decomp/`](decomp) into `tools/nl/recomp/decomp.bin`, which needs
+Python 3 and a recent clang with the ARM target (23 works). Without them it says so, and all of the game's
+code is recompiled from the dump. CMake's `NL_DECOMP=ON` makes that an error, and `NL_DECOMP=OFF` leaves the decompiled code out.
+`decomp.bin` is the same for every system: made on one computer, it can be copied to another together with `decomp.bin.sum`.
+All packages of a release need the same one: online play checks that both players run the same code.
 
 ### Windows (MSYS2 UCRT64)
 
@@ -400,9 +415,14 @@ python tools/nl/recomp/build_module.py --dump <dump.cci> --user <user folder> [-
 ```
 
 It needs Python 3 with capstone, and a C++ compiler. The library goes into
-`<user>/nl/recomp/`. It is code translated from the game: keep it for your own use.
+`<user>/nl/recomp/`. It is code translated from the game: keep it for your own use. Without
+`decomp.bin` beside the script, or for another release of the game, all of it comes from the dump.
 
 ## Credits
+
+The real names of the game's functions and classes in `decomp/` come from
+[RedPepper](https://github.com/3dsdecomp/redpepper), a matching decompilation of *Super Mario 3D Land* by 3dsdecomp and
+contributors (GPL-3.0).
 
 3DNewLand is built on [msr2ds](https://github.com/gminustwo/msr2ds), the native
 *Metroid: Samus Returns* port: its recompiler, 3DS runtime, renderer, launcher and menus.
@@ -410,13 +430,14 @@ The 60 FPS patch the MODS tab installs is
 AlonBorodAHub's ([mario-3d-land-60fps](https://github.com/AlonBorodAHub/mario-3d-land-60fps));
 it is downloaded from its author's GitHub and is not part of 3DNewLand.
 
-Two players was made with the help of [RedPepper](https://github.com/3dsdecomp/redpepper), the decompilation of
-*Super Mario 3D Land*, whose names for the game's functions showed the way. Online play uses
+Two players was made with RedPepper's help, too: its names showed the way. Online play uses
 [libdatachannel](https://github.com/paullouisageneau/libdatachannel) and libjuice (MPL 2.0), usrsctp (BSD), plog (MIT)
 and Mbed TLS (Apache 2.0): the `LICENSE-online-*` files in the packages.
 
 ## License
 
 `native/` is GPL-3.0-or-later (`native/LICENSE`); `src/` and `tools/` are GPL-2.0-or-later
-(`license.txt`). Dear ImGui and AMD FidelityFX FSR 1 are MIT. *Super Mario 3D Land* belongs to
-Nintendo; this project contains none of it and is not affiliated with Nintendo.
+(`license.txt`). Dear ImGui and AMD FidelityFX FSR 1 are MIT. RedPepper's names in `decomp/config/` are GPL-3.0. These
+licenses cover the port, not the game's code: neither the decompiled source in `decomp/` nor what is compiled from it, which a
+build and the downloads contain (`decomp.bin`). *Super Mario 3D Land* belongs to Nintendo. This project includes no
+assets of the game and is not affiliated with Nintendo.

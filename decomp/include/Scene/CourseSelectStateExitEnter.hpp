@@ -1,0 +1,12 @@
+#pragma once
+
+
+class CourseSelectStateExitNrvEnterCourse;
+class CourseSelectStateExitNrvEnterDokan;
+class CourseSelectStateExitNrvEnterMysteryBox;
+class CourseSelectStateExitNrvRunToWorld;
+
+extern CourseSelectStateExitNrvEnterCourse sCourseSelectStateExitNrvEnterCourse;
+extern CourseSelectStateExitNrvEnterMysteryBox sCourseSelectStateExitNrvEnterMysteryBox;
+extern CourseSelectStateExitNrvEnterDokan sCourseSelectStateExitNrvEnterDokan;
+extern CourseSelectStateExitNrvRunToWorld sCourseSelectStateExitNrvRunToWorld;

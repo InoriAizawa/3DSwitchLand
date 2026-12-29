@@ -28,3 +28,6 @@ evtrace.txt
 # resume notes for the next session (never published)
 /NOTES.local.md
 /Play/
+# the decompiled code, compiled (tools/nl/decomp.py)
+/tools/nl/recomp/decomp.bin
+/tools/nl/recomp/decomp.bin.sum

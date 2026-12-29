@@ -1,0 +1,8 @@
+#pragma once
+
+
+class PunpunStateShellAttackNrvBrake;
+class PunpunStateShellAttackNrvLand;
+
+extern PunpunStateShellAttackNrvLand sPunpunStateShellAttackNrvLand;
+extern PunpunStateShellAttackNrvBrake sPunpunStateShellAttackNrvBrake;

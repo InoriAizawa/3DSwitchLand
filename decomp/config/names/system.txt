@@ -1,0 +1,74 @@
+# The engine's basics, by comparison with A Link Between Worlds, which has the same library
+0027CB40 sead::Vector3f::setAdd
+0027CB5C sead::Vector3f::setSub
+0027CC5C sead::Vector3f::setMul
+0027CC74 sead::Vector3f::setDiv
+0027CC98 sead::Vector3f::setMulAdd
+0027CCB4 sead::Vector3f::normalize
+0028E940 sead::ListNode::insertFront
+0028E95C sead::ListNode::erase
+0027A814 sead::PtrArrayImpl::setBuffer
+0024B124 sead::Random::getU32
+00105E18 sead::Random::init
+00271D50 sead::IDisposer::~IDisposer
+003D9C3C vtable for sead::SafeString
+003D9C60 vtable for sead::WSafeString
+003D9C94 vtable for sead::FixedSafeString<1024>
+003D9CA8 vtable for sead::FixedSafeString<127>
+003D9CBC vtable for sead::FixedSafeString<128>
+003D9CD0 vtable for sead::FixedSafeString<256>
+003D9CE4 vtable for sead::FixedSafeString<32>
+003D9CF8 vtable for sead::FixedSafeString<512>
+003D9D0C vtable for sead::FixedSafeString<64>
+003D9D20 vtable for sead::FixedSafeString<96>
+003DA210 vtable for sead::FixedSafeStringBase<1024>
+003DA224 vtable for sead::FixedSafeStringBase<128>
+003DA238 vtable for sead::FixedSafeStringBase<127>
+003DA24C vtable for sead::FixedSafeStringBase<256>
+003DA260 vtable for sead::FixedSafeStringBase<32>
+003DA274 vtable for sead::FixedSafeStringBase<512>
+003DA288 vtable for sead::FixedSafeStringBase<64>
+003DA29C vtable for sead::FixedSafeStringBase<96>
+003DA510 vtable for sead::BufferedSafeString
+003D7ABC vtable for sead::FormatFixedSafeString<128>
+003D7AD0 vtable for sead::FormatFixedSafeString<256>
+003D7AE4 vtable for sead::FormatFixedSafeString<32>
+003D7AF8 vtable for sead::FormatFixedSafeString<64>
+0028E1DC sead::BufferedSafeString::format
+0028AE5C sead::BufferedSafeString::formatV
+003DAC50 vtable for sead::IDisposer
+002932A8 operator new(unsigned int)
+002743A4 operator delete(void*)
+0029336C sead::IDisposer::IDisposer
+00292A70 operator new[](unsigned int)
+00293080 sead::Heap::getCurrent
+003DA020 vtable for sead::WFixedSafeString<6>
+003D9FF8 vtable for sead::WFixedSafeString<256>
+003DA00C vtable for sead::WFixedSafeString<64>
+003DA300 vtable for sead::WFixedSafeStringBase<6>
+003DA554 vtable for sead::WFormatFixedSafeString<128>
+003DA568 vtable for sead::WFormatFixedSafeString<16>
+003DA57C vtable for sead::WFormatFixedSafeString<2>
+003DA590 vtable for sead::WFormatFixedSafeString<4>
+003DA5A4 vtable for sead::WFormatFixedSafeString<5>
+003DA5B8 vtable for sead::WFormatFixedSafeString<6>
+003DA5CC vtable for sead::WFormatFixedSafeString<8>
+0025271C sead::WBufferedSafeString::formatV
+002453C0 sead::WBufferedSafeString::format
+0039E0F4 sead::WBufferedSafeString::assureTermination() const
+004305C8 sead::Vector3f::ex
+004305D4 sead::Vector3f::ey
+004305E0 sead::Vector3f::ez
+004305EC sead::Vector3f::ones
+004305F8 sead::Vector3f::zero
+003DA190 vtable for sead::HeapSafeString
+001EC3E0 sead::FormatFixedSafeString<128>::~FormatFixedSafeString()
+002DDC58 sead::FixedSafeString<1024>::~FixedSafeString()
+002DDC5C sead::FixedSafeString<256>::~FixedSafeString()
+003DA4C0 vtable for sead::FormatFixedSafeString<16>
+001090CC sead::FixedSafeString<128>::FixedSafeString(sead::SafeString const&)
+003F362C sead::Vector2f::ex
+003F3634 sead::Vector2f::ey
+003F363C sead::Vector2f::ones
+003F3644 sead::Vector2f::zero
+00430500 sead::Quatf::unit

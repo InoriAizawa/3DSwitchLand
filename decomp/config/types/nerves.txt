@@ -1,0 +1,14 @@
+# al::Nerve: what an actor is doing now; one object for each kind, without data.
+slot al::Nerve 00 void execute(al::NerveKeeper* keeper)
+same S_00128DE0 al::LiveActor
+field al::NerveKeeper 0 void* mHost
+field al::NerveKeeper 4 al::Nerve* mNerve
+field al::NerveKeeper 8 al::Nerve* mNextNerve
+field al::NerveKeeper C s32 mStep
+field al::NerveKeeper 10 al::NerveStateCtrl* mStateCtrl
+field al::NerveKeeper 14 al::NerveActionCtrl* mActionCtrl
+func 001BEE5C void al::NerveKeeper::setNerve(al::Nerve* nerve)
+func 00250608 al::NerveKeeper::NerveKeeper(void* host, al::Nerve* nerve, s32 maxStates)
+func 002806A0 bool al::isNerve(al::LiveActor* actor, al::Nerve* nerve)
+func 00280608 void al::setNerve(al::LiveActor* actor, al::Nerve* nerve)
+func 001EBD8C void al::initNerve(al::LiveActor* actor, al::Nerve* nerve, s32 maxStates)

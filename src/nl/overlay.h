@@ -181,8 +181,9 @@ inline constexpr std::array<const char*, 3> StereoNames = {"Off", "Side by side 
 inline constexpr float StereoDepthMin = .1f;
 inline constexpr float RumbleStrengthMin = .25f, RumbleStrengthMax = 2.f;   ///< (#17) vibration strength
 
-/// Frame rate choices, as FrameRate::Choices: the game's own 30, and 60, 90, 120 and 144 by frame interpolation.
-inline constexpr std::array<const char*, 5> FrameRateNames = {"30 FPS (original)", "60 FPS", "90 FPS", "120 FPS", "144 FPS"};
+/// Frame rate choices, as FrameRate::Choices: the game's own 30, and the rest by frame interpolation.
+inline constexpr std::array<const char*, 8> FrameRateNames = {"30 FPS (original)", "60 FPS",  "90 FPS",  "120 FPS",
+                                                              "144 FPS",           "165 FPS", "240 FPS", "Your display's"};
 
 /// The damage multipliers' choices, as Cheats::DamageTakenChoices and DamageDealtChoices.
 inline constexpr std::array<const char*, 6> DamageTakenNames = {"25%", "50%", "75%", "100% (the game's)", "150%", "200%"};

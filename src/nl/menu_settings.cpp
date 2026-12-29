@@ -549,8 +549,8 @@ void Overlay::PageDisplay(Edit& m) {
         int rate = std::min(static_cast<int>(std::find(choices.begin(), choices.end(), p.frame_rate) - choices.begin()),
                             static_cast<int>(FrameRateNames.size()) - 1);
         if (Rows::Choice("Frame rate", &rate, FrameRateNames.data(), static_cast<int>(FrameRateNames.size()), 1,
-                         "The game runs at 30; the pictures in between are made here, so that everything moves smoothly. Choose the rate your "
-                         "display shows.") &&
+                         "The game runs at 30; the pictures in between are made here, so that everything moves smoothly. \"Your display's\" "
+                         "is the refresh rate of the display the game is on.") &&
             rate < static_cast<int>(choices.size())) {
             p.frame_rate = choices[static_cast<std::size_t>(rate)];
             m.player_changed = true;

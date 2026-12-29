@@ -587,14 +587,23 @@ double video_display_hz(void) {
    Faster than the display: mailbox (frames replaced, the game never waits for it), else FIFO. Without V-Sync: mailbox,
    else immediate (tearing). */
 static VkPresentModeKHR sc_present_mode;   /* the swapchain's (create_swapchain) */
-static VkPresentModeKHR present_mode(void) {
+static VkPresentModeKHR present_mode_at(int fps) {
     const double hz = video_display_hz();
-    if (opt_vsync && (target_fps <= 60 || (hz > 0 && target_fps <= hz + 1))) return VK_PRESENT_MODE_FIFO_KHR;
+    if (opt_vsync && (fps <= 60 || (hz > 0 && fps <= hz + 1))) return VK_PRESENT_MODE_FIFO_KHR;
     VkPresentModeKHR modes[16]; uint32_t n = 16;
     if (vkGetPhysicalDeviceSurfacePresentModesKHR(phys, surf, &n, modes) != VK_SUCCESS && n == 0) return VK_PRESENT_MODE_FIFO_KHR;
     for (uint32_t i = 0; i < n; i++) if (modes[i] == VK_PRESENT_MODE_MAILBOX_KHR) return VK_PRESENT_MODE_MAILBOX_KHR;
     if (!opt_vsync) for (uint32_t i = 0; i < n; i++) if (modes[i] == VK_PRESENT_MODE_IMMEDIATE_KHR) return VK_PRESENT_MODE_IMMEDIATE_KHR;
     return VK_PRESENT_MODE_FIFO_KHR;
+}
+static VkPresentModeKHR present_mode(void) { return present_mode_at(target_fps); }
+/* Faster than the display where every picture waits for it (a driver with FIFO alone): the display's rate, which the
+   main loop then keeps to. Its ticks, held up by the display, had given the game its VBlanks too late: 240 FPS on a
+   120 Hz display ran the game at half speed (2026-12-29). 0: any rate will do. */
+int video_rate_cap(int fps) {
+    const double hz = swap ? video_display_hz() : 0;
+    if (hz <= 0 || fps <= 60 || fps <= hz + 1 || present_mode_at(fps) != VK_PRESENT_MODE_FIFO_KHR) return 0;
+    return hz < 60 ? 60 : (int)(hz + 0.5);
 }
 /* the frame rate (also while playing: the overlay's Frame rate) */
 static void gl_interval(void);

@@ -38,6 +38,7 @@ extern "C" int pica_vk_preload_progress(int* done, int* total);   // (#32) nativ
 
 #ifdef NL_NATIVE
 extern "C" void nl_coop_want(int on);   // runtime/nl/coop.cpp
+extern "C" void nl_coop_ways(int share, int bounce);
 extern "C" int nl_coop_bubble(int p, const char** name);
 extern "C" int nl_coop_holding(void);
 #include "nl/coop_net.h"
@@ -269,6 +270,9 @@ void PlayerSettings::Publish() const {
     const bool held = nl_coop_holding();
 #else
     const bool held = false;
+#endif
+#ifdef NL_NATIVE
+    if (!held) nl_coop_ways(s.share_items, s.coop_bounce);
 #endif
     if (!held) {
         P::zoom = s.camera_zoom;

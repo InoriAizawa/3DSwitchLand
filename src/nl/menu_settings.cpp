@@ -362,8 +362,15 @@ void Overlay::PageCoop(Edit& m) {
     m.player_changed |= Rows::Switch("Two players here", &p.two_players, false,
                                      "Mario and Luigi play the courses together, from the next course you enter. The second player has the "
                                      "second controller; with one controller, the second player has it and the first one the keyboard.\n\n"
-                                     "Who falls, or is left behind, floats in a bubble beside the other: jump to come back. The course "
+                                     "Who falls, or is left behind, floats in a bubble beside the other: jump to come back. Hold L and R "
+                                     "together to go into a bubble yourself, for a hard jump or to catch up; that costs no life. The course "
                                      "starts again only when both are out. The picture is 16:9 with two players.");
+    m.player_changed |= Rows::Switch("Power-ups for both", &p.share_items, true,
+                                     "A power-up one brother takes is the other's too, unless he already has one of his own. Off: only who "
+                                     "takes it has it. Online, the host's choice counts for both of you.");
+    m.player_changed |= Rows::Switch("Bounce off each other", &p.coop_bounce, true,
+                                     "Landing on the other brother's head bounces you off it, higher with the jump button held. Off: you fall "
+                                     "through each other. Online, the host's choice counts for both of you.");
     Rows::EndDisabled();
     Rows::Section("Online");
     if (!net.available) {

@@ -96,6 +96,8 @@ void PlayerSettings::Load(const std::string& path) {
     language = static_cast<int>(file.Number("General", "language", language));
     if (language < -1 || language > 11) language = -1;   // (the release's own: LanguageFor)
     flag("two_players", two_players);
+    flag("coop_share_items", share_items);
+    flag("coop_bounce", coop_bounce);
     flag("online_direct", online_direct);
     online_name = file.String("General", "online_name", online_name);
     flag("online_public", online_public);
@@ -175,6 +177,8 @@ void PlayerSettings::Save(const std::string& path) const {
     number("damage_dealt", damage_dealt);
     number("language", language);
     flag("two_players", two_players);
+    flag("coop_share_items", share_items);
+    flag("coop_bounce", coop_bounce);
     flag("online_direct", online_direct);
     file.SetString("General", "online_name", online_name);
     flag("online_public", online_public);

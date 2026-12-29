@@ -52,8 +52,9 @@ Updates
 -------
 When a new version is out, a button at the top of the start screen says so. "Update now"
 downloads it and replaces this program's files where they are (the same folder or the same
-AppImage), then starts the new version. Your saves, settings, mods and the native code are
-kept. "What's new" opens the release's page.
+AppImage), then starts the new version. Your saves, settings and mods are kept, and so is the
+native code, unless the new version needs it built again: then it does that by itself from
+your game file, once. "What's new" opens the release's page.
 
 Your files
 ----------
@@ -106,11 +107,13 @@ parts from the emulator-based Samus Returns port it grew from are GPL 2.0 or lat
 (LICENSE-GPL-2.0.txt). zstd, which reads compressed game files, is BSD (LICENSE-zstd.txt).
 shaderc, which compiles the game's vertex shaders for the graphics card, is Apache 2.0 (in
 the Windows zip: LICENSE-shaderc.txt). Dear ImGui and AMD FidelityFX FSR 1 are MIT. The
-menu's letters are Inter, under the SIL Open Font License (LICENSE-Inter-OFL.txt). The
+menu's plain letters are Inter, under the SIL Open Font License (LICENSE-Inter-OFL.txt). The
 system archives in sysdata/ (the Mii data, the bad word list, the font) are free
 replacements, described in sysdata/README.md; the font's license is
 sysdata/OFL-Montserrat.txt. The Linux AppImage also holds MHGU Recomp's second display code
 (MIT, LICENSE-MHGU-Recomp.txt). Online play uses libdatachannel and libjuice (MPL 2.0),
 usrsctp (BSD), plog (MIT) and Mbed TLS (Apache 2.0): the LICENSE-online files, which also
 say where their sources are.
-Super Mario 3D Land belongs to Nintendo; this program contains none of it.
+The game's code is not covered by these licenses: neither the decompiled source in the project's
+repository nor what is compiled from it here (recomp/tools/nl/recomp/decomp.bin). Super Mario
+3D Land belongs to Nintendo. This program contains none of its assets and needs your own copy.

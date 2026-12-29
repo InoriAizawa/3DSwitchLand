@@ -17,6 +17,7 @@
 #include <unordered_map>
 
 #include "common/cityhash.h"
+#include "nl/menu_look.h"
 #include "nl/presentation.h"
 
 namespace NlHud {
@@ -180,6 +181,24 @@ public:
             next = r.r32(c + 12);
         }
         return cw;
+    }
+
+    /// How far in a character is drawn, how much of its cell is, and how far on the next one starts
+    void Spacing(u32 index, int& left, int& width, int& advance) const {
+        left = 0, width = cw, advance = cw;
+        for (std::size_t next = widths, guard = 0; next && guard < 256; ++guard) {
+            const std::size_t c = next - 8;
+            if (!r.is(c, "CWDH")) return;
+            const u32 lo = r.r16(c + 8), hi = r.r16(c + 10);
+            if (index >= lo && index <= hi) {
+                const std::size_t p = c + 16 + 3 * std::size_t{index - lo};
+                left = static_cast<std::int8_t>(r.r8(p));
+                width = std::clamp(static_cast<int>(r.r8(p + 1)), 0, cw);
+                advance = static_cast<int>(r.r8(p + 2));
+                return;
+            }
+            next = r.r32(c + 12);
+        }
     }
 
     const u8* SheetData(u32 i) const { return d.data() + data + std::size_t{sheet_size} * i; }
@@ -666,13 +685,86 @@ bool ButtonsChanged(const Sheet& s, const u8* level0) {
     return true;
 }
 
+// The characters of a font that `wanted` names, their insides alone (without the outline)
+template <typename Wanted> NL::Look::Lettering::Letters LettersOf(Font& f, Wanted&& wanted) {
+    NL::Look::Lettering::Letters out;
+    for (const auto& [code, index] : f.glyphs) {
+        if (code != 'E' && !wanted(code)) continue;
+        int left, width, advance;
+        f.Spacing(index, left, width, advance);
+        NL::Look::Lettering::Letter l;
+        l.code = code;
+        l.left = static_cast<float>(left);
+        l.advance = static_cast<float>(advance);
+        const auto g = f.Get(code);
+        if (g && !g->colors && width > 0) {
+            l.w = width;
+            l.h = g->h;
+            l.ink.resize(static_cast<std::size_t>(l.w * l.h));
+            for (int y = 0; y < l.h; ++y)
+                for (int x = 0; x < l.w; ++x) {
+                    const std::size_t from = static_cast<std::size_t>(y * g->w + x);
+                    l.ink[static_cast<std::size_t>(y * l.w + x)] = Byte(g->a[from] * g->l[from]);
+                }
+            if (code == 'E') {
+                std::vector<float> ink(l.ink.size());
+                for (std::size_t i = 0; i < ink.size(); ++i) ink[i] = static_cast<float>(l.ink[i]) / 255.f;
+                const Box b = Bounds(ink, l.w, l.h);
+                out.cap = b.h();
+                out.feet = b.y1;
+            }
+        }
+        if (wanted(code)) out.all.push_back(std::move(l));
+    }
+    return out;
+}
+
+// The menu's lettering, or nothing. Super Mario 3D World's Mario font is spread over several: MarioFont128Solid has the
+// letters without an outline but no digits, no Q and no X; MarioFont64 has all of them, with one, and in the places of the
+// brackets and the percent sign pictures (a Fire Flower, a crown, a Super Mushroom).
+std::shared_ptr<const NL::Look::Lettering> ReadMenuLetters(const std::filesystem::path& user_nl) {
+    if (!NlWorld::Have(user_nl, NlWorld::Switch)) return nullptr;
+    auto out = std::make_shared<NL::Look::Lettering>();
+    for (const char* language : {"UsEn", "EuEn"}) {
+        const Bytes b = NlWorld::Yaz0(NlWorld::ReadFile(NlWorld::Folder(user_nl, NlWorld::Switch) / (std::string("font-") + language + ".szs")));
+        for (const auto& f : NlWorld::Archive(b)) {
+            const std::string name = f.name.substr(f.name.rfind('/') + 1);
+            const bool solid = !name.compare(0, 17, "MarioFont128Solid"), figures = !name.compare(0, 11, "MarioFont64"), words = !name.compare(0, 14, "nintendo_NTLG_");
+            if (!solid && !figures && !words) continue;
+            Font font;
+            if (!font.Open(Bytes(b.begin() + static_cast<std::ptrdiff_t>(f.at), b.begin() + static_cast<std::ptrdiff_t>(f.at + f.size))) || font.land) continue;
+            const auto letter = [](u32 c) { return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); };
+            if (solid) out->title = LettersOf(font, [&](u32 c) { return letter(c) || c == ' ' || c == '!' || c == '\'' || c == '-' || (c > 0xA0 && c < 0x100); });
+            else if (figures) out->figures = LettersOf(font, [&](u32 c) { return letter(c) || (c >= '0' && c <= '9') || c == '+' || c == '/'; });
+            else out->words = LettersOf(font, [](u32 c) { return (c >= 0x20 && c < 0x100) || (c >= 0x2013 && c <= 0x2026); });
+        }
+        const auto whole = [](const NL::Look::Lettering::Letters& l, std::size_t least) { return l.cap > 8.f && l.all.size() >= least; };
+        if (whole(out->title, 52) && whole(out->figures, 62) && whole(out->words, 90)) return out;
+        *out = {};
+    }
+    std::fprintf(stderr, "nl: menu: Super Mario 3D World's letters can't be read: Inter's\n");
+    return nullptr;
+}
+
 }  // namespace
+
+void LoadMenuLetters(const std::filesystem::path& user_nl) {
+    if (!NlWorld::Have(user_nl, NlWorld::Switch)) return NL::Look::UseLettering(nullptr);
+    if (NL::Look::HasLettering()) return;
+    std::thread([user_nl] {
+        if (auto letters = ReadMenuLetters(user_nl)) {
+            NL::Look::UseLettering(std::move(letters));
+            std::fprintf(stderr, "nl: menu: in Super Mario 3D World's lettering\n");
+        }
+    }).detach();
+}
 
 void Start(const std::filesystem::path& user_nl, GameFile game) {
     if (active) return;
     for (int s : {NlWorld::Switch, NlWorld::WiiU}) have[static_cast<std::size_t>(s)] = NlWorld::Have(user_nl, s);
     NL::Presentation::hud_worlds = (have[NlWorld::Switch] ? 1 << NlWorld::Switch : 0) | (have[NlWorld::WiiU] ? 1 << NlWorld::WiiU : 0);
     if (!have[NlWorld::Switch] && !have[NlWorld::WiiU]) return;
+    LoadMenuLetters(user_nl);
     active = true;
     std::thread(Load, user_nl, std::move(game)).detach();
 }

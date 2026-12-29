@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
+#include <mutex>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -28,8 +29,61 @@ struct Made {
     Face face;
     float px;
     ImFont* font;
+    bool game;   // the game's lettering, not Inter
 };
 std::vector<Made> made;   // by face, then size
+
+// (never taken apart: a program that ends at once, --prepare, can still have the thread that reads the letters)
+std::mutex& letters_lock = *new std::mutex;
+std::shared_ptr<const Lettering>& letters_given = *new std::shared_ptr<const Lettering>;
+int letters_version = 0, letters_made = 0;
+
+/// A letter of the game's to be put into the letters' texture once that is made
+struct Pending {
+    int rect;
+    int w, h;
+    std::vector<std::uint8_t> ink;
+};
+
+/// `l` drawn `scale` times its size with its picture's corner at (x, y), on whole pixels (x0, y0 on): each the average of
+/// what it covers, or between its neighbors where the letter is made larger
+Pending Drawn(const Lettering::Letter& l, float scale, float x, float y, int* x0, int* y0) {
+    *x0 = static_cast<int>(std::floor(x));
+    *y0 = static_cast<int>(std::floor(y));
+    Pending p{-1, static_cast<int>(std::ceil(x + static_cast<float>(l.w) * scale)) - *x0, static_cast<int>(std::ceil(y + static_cast<float>(l.h) * scale)) - *y0, {}};
+    p.w = std::max(p.w, 1), p.h = std::max(p.h, 1);
+    if (!l.w || !l.h) {
+        p.ink.assign(static_cast<std::size_t>(p.w * p.h), 0);
+        return p;
+    }
+    // (one axis at a time: the span of the letter's pixels that each new one covers, and their weights)
+    const auto axis = [&](const std::vector<float>& in, int width, int lines, int out_width, float from) {   // (rows and columns change places)
+        std::vector<float> out(static_cast<std::size_t>(out_width * lines), 0.f);
+        const float half = std::max(.5f / scale, .5f);
+        for (int i = 0; i < out_width; ++i) {
+            const float c = (static_cast<float>(i) + .5f + from) / scale, a = c - half, b = c + half;
+            float all = 0.f;
+            for (int j = static_cast<int>(std::floor(a)); j < static_cast<int>(std::ceil(b)); ++j) {
+                const float w = std::min(b, static_cast<float>(j + 1)) - std::max(a, static_cast<float>(j));
+                if (w <= 0.f) continue;
+                all += w;
+                if (j < 0 || j >= width) continue;
+                for (int k = 0; k < lines; ++k) out[static_cast<std::size_t>(i * lines + k)] += w * in[static_cast<std::size_t>(k * width + j)];
+            }
+            for (int k = 0; k < lines && all > 0.f; ++k) out[static_cast<std::size_t>(i * lines + k)] /= all;
+        }
+        return out;
+    };
+    std::vector<float> v(l.ink.begin(), l.ink.end());
+    v = axis(v, l.w, l.h, p.w, static_cast<float>(*x0) - x);
+    v = axis(v, l.h, p.w, p.h, static_cast<float>(*y0) - y);
+    p.ink.resize(v.size());
+    for (std::size_t i = 0; i < v.size(); ++i) p.ink[i] = static_cast<std::uint8_t>(std::clamp(v[i] + .5f, 0.f, 255.f));
+    return p;
+}
+
+// Inter's measures, parts of its size (from the top of its tallest letters to the bottom of its lowest)
+constexpr float InterCap = 1490.f / 2478.f, InterFeet = 1984.f / 2478.f;
 
 /// A picture in the letters' texture
 struct Picture {
@@ -95,7 +149,30 @@ void Shrunk(const std::vector<std::uint8_t>& from, int side, int to, std::uint32
 
 } // namespace
 
+void UseLettering(std::shared_ptr<const Lettering> letters) {
+    std::scoped_lock lock{letters_lock};
+    if (!letters && !letters_given) return;
+    letters_given = std::move(letters);
+    ++letters_version;
+}
+bool HasLettering() {
+    std::scoped_lock lock{letters_lock};
+    return letters_given != nullptr;
+}
+bool LetteringChanged() {
+    std::scoped_lock lock{letters_lock};
+    return letters_version != letters_made;
+}
+
 void LoadFonts(ImFontAtlas* atlas, float scale, float start) {
+    std::shared_ptr<const Lettering> game;
+    {
+        std::scoped_lock lock{letters_lock};
+        game = letters_given;
+        letters_made = letters_version;
+    }
+    std::vector<Pending> pending;
+    std::vector<std::pair<ImFont*, float>> lines;   // (the game's fonts and how high a line of theirs is, set once they are made)
     atlas->Clear();
     made.clear();
     made_in = atlas;
@@ -115,13 +192,38 @@ void LoadFonts(ImFontAtlas* atlas, float scale, float start) {
     for (const Size& z : sizes) {
         if (z.start && start <= 0.f) continue;
         const float px = std::clamp(std::round(z.px * (z.start ? start : scale)), 8.f, 128.f);
-        if (std::any_of(made.begin(), made.end(), [&](const Made& m) { return m.face == z.face && std::fabs(m.px - px) < 1.5f; })) continue;
+        const bool lettered = game && !z.start;
+        if (std::any_of(made.begin(), made.end(), [&](const Made& m) { return m.face == z.face && m.game == lettered && std::fabs(m.px - px) < 1.5f; })) continue;
         ImFontConfig config;
         config.FontDataOwnedByAtlas = false;
         config.PixelSnapH = false;
         const auto& [file, end] = files[z.face];
-        if (ImFont* font = atlas->AddFontFromMemoryTTF(const_cast<unsigned char*>(file), static_cast<int>(end - file), px, &config, ranges)) {
-            made.push_back({z.face, px, font});
+        // (the game's: Inter for every character first, its capitals as high and on the same line; the game's go over them)
+        const float cap = px * (z.face == Bold ? .64f : InterCap), feet = std::round(px * .5f + cap * .5f), own = lettered ? cap / InterCap : px;
+        if (lettered) config.GlyphOffset.y = feet - std::ceil(own * InterFeet);
+        ImFont* const font = atlas->AddFontFromMemoryTTF(const_cast<unsigned char*>(file), static_cast<int>(end - file), own, &config, ranges);
+        if (!font) continue;
+        made.push_back({z.face, px, font, lettered});
+        if (!lettered) continue;
+        lines.emplace_back(font, px);
+        const auto put = [&](const Lettering::Letters& from, auto&& wanted) {
+            if (from.cap <= 0.f) return;
+            const float s = cap / from.cap;
+            for (const auto& l : from.all) {
+                if (!wanted(l.code)) continue;
+                int x = 0, y = 0;
+                Pending p = Drawn(l, s, l.left * s, feet - from.feet * s, &x, &y);
+                // (whole pixels from letter to letter: each stays as sharp as it was made)
+                p.rect = atlas->AddCustomRectFontGlyph(font, static_cast<ImWchar>(l.code), p.w, p.h, std::round(l.advance * s),
+                                                       {static_cast<float>(x), static_cast<float>(y)});
+                pending.push_back(std::move(p));
+            }
+        };
+        if (z.face == Bold) {
+            put(game->figures, [](std::uint32_t) { return true; });
+            put(game->title, [](std::uint32_t) { return true; });
+        } else {
+            put(game->words, [](std::uint32_t) { return true; });
         }
     }
     if (made.empty()) atlas->AddFontDefault();
@@ -145,6 +247,13 @@ void LoadFonts(ImFontAtlas* atlas, float scale, float start) {
     int width = 0, height = 0;
     atlas->GetTexDataAsRGBA32(&pixels, &width, &height);   // (built here; the renderer takes these same pixels)
     auto* const out = reinterpret_cast<std::uint32_t*>(pixels);
+    for (const Pending& p : pending) {
+        const ImFontAtlasCustomRect* r = atlas->GetCustomRectByIndex(p.rect);
+        if (!r->IsPacked()) continue;
+        for (int y = 0; y < p.h; ++y)
+            for (int x = 0; x < p.w; ++x) out[(r->Y + y) * width + r->X + x] = IM_COL32(255, 255, 255, p.ink[static_cast<std::size_t>(y * p.w + x)]);
+    }
+    for (const auto& [font, line] : lines) font->FontSize = line;
     for (Picture* p : {&icons[0], &icons[1], &glow}) {
         if (p->rect < 0) continue;
         const ImFontAtlasCustomRect* r = atlas->GetCustomRectByIndex(p->rect);
@@ -172,8 +281,9 @@ void LoadFonts(ImFontAtlas* atlas, float scale, float start) {
 
 ImFont* Font(Face face, float px) {
     ImFont* largest = nullptr;
+    const bool game = !plain && std::any_of(made.begin(), made.end(), [&](const Made& m) { return m.face == face && m.game; });
     for (const Made& m : made) {
-        if (m.face != face) continue;
+        if (m.face != face || m.game != game) continue;
         largest = m.font;
         if (px <= m.px * 1.04f) return m.font;
     }

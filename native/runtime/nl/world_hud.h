@@ -23,6 +23,9 @@ using GameFile = std::function<NlWorld::Bytes(const std::string& path)>;
 
 /// Reads the fonts of both games, on a thread of its own; nothing without 3D World's files. Once, before the game draws.
 void Start(const std::filesystem::path& user_nl, GameFile game);
+/// The menu's words in that game's lettering (nl/menu_look.h), read on a thread of its own when the Switch version's files
+/// are there (the Wii U version's Mario font lacks a third of the letters); without them, Inter's again
+void LoadMenuLetters(const std::filesystem::path& user_nl);
 /// 3D World's files are there (Find is worth asking)
 bool Active();
 bool Have(int source);

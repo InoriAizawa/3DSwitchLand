@@ -1,0 +1,138 @@
+{
+    "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+    "format": 1,
+    "name": "3DNewLand",
+    "repo": "gminustwo/3DNewLand",
+    "inputs": [
+        {
+            "id": "game",
+            "label": "Your decrypted dump of Super Mario 3D Land (.3ds, .cci, .cxi or .zcci)",
+            "help": "The game plays from this file, so keep it where it is. The USA release (revision 1), the European and Japanese ones (revision 2), and the Korean and Taiwanese ones work. Other revisions and encrypted dumps are refused.",
+            "role": "game",
+            "formats": [{ "type": "file", "extensions": ["3ds", "cci", "cxi", "zcci", "zcxi"] }],
+            "check": { "ids": ["0004000000054000", "0004000000053F00", "0004000000054100", "0004000000089D00", "0004000000089E00"] }
+        }
+    ],
+    "prepare": {
+        "program": ["3dnewland.exe", "3dnewland.app", "3dnewland-x86_64.AppImage"],
+        "args": ["--prepare", "--game={input:game}", "--done={data}/3dnewland.prepared"],
+        "label": "Building the game's native code from your dump (a few minutes, once; the build tools are about 105 MB)",
+        "done": ["{data}/3dnewland.prepared"]
+    },
+    "start": {
+        "program": ["3dnewland.exe", "3dnewland.app", "3dnewland-x86_64.AppImage"],
+        "args": ["--direct", "--game={input:game}"]
+    },
+    "config": [
+        {
+            "id": "main",
+            "format": "ini",
+            "file": [{ "path": "{data}/user/nl/settings.ini" }]
+        }
+    ],
+    "settings": [
+        {
+            "id": "fullscreen", "label": "Fullscreen", "group": "Display",
+            "help": "Fills your screen. F11 also switches in the game.",
+            "choices": [
+                { "label": "Off", "set": { "native/fullscreen": "false" } },
+                { "label": "On", "set": { "native/fullscreen": "true" } }
+            ],
+            "defaults": { "native/fullscreen": "false" }
+        },
+        {
+            "id": "resolution", "label": "Internal resolution", "group": "Display",
+            "help": "How sharp the game draws. The 3DS's top screen is 240 lines; higher needs a stronger graphics card.",
+            "choices": [
+                { "label": "Match window", "set": { "native/resolution": "0" } },
+                { "label": "1x (240p)", "set": { "native/resolution": "1" } },
+                { "label": "2x (480p)", "set": { "native/resolution": "2" } },
+                { "label": "3x (720p)", "set": { "native/resolution": "3" } },
+                { "label": "4x (960p)", "set": { "native/resolution": "4" } },
+                { "label": "5x (1200p)", "set": { "native/resolution": "5" } },
+                { "label": "6x (1440p)", "set": { "native/resolution": "6" } },
+                { "label": "7x (1680p)", "set": { "native/resolution": "7" } },
+                { "label": "8x (1920p)", "set": { "native/resolution": "8" } },
+                { "label": "9x (2160p, 4K)", "set": { "native/resolution": "9" } },
+                { "label": "10x (2400p)", "set": { "native/resolution": "10" } }
+            ],
+            "defaults": { "native/resolution": "4" }
+        },
+        {
+            "id": "upscaling", "label": "Upscaling", "group": "Display",
+            "help": "How the picture is enlarged to your window. FSR 1 is sharper, linear is lighter.",
+            "choices": [
+                { "label": "FSR 1 (sharper)", "set": { "native/filter": "fsr" } },
+                { "label": "Linear (lighter)", "set": { "native/filter": "linear" } }
+            ],
+            "defaults": { "native/filter": "fsr" }
+        },
+        {
+            "id": "frame_rate", "label": "Frame rate", "group": "Display",
+            "help": "The game runs at 30. Above that, frames are made between the game's own for smoother motion, one frame behind.",
+            "choices": [
+                { "label": "30 FPS (original)", "set": { "General/frame_rate": "30" } },
+                { "label": "60 FPS", "set": { "General/frame_rate": "60" } },
+                { "label": "90 FPS", "set": { "General/frame_rate": "90" } },
+                { "label": "120 FPS", "set": { "General/frame_rate": "120" } },
+                { "label": "144 FPS", "set": { "General/frame_rate": "144" } }
+            ],
+            "defaults": { "General/frame_rate": "60" }
+        },
+        {
+            "id": "vsync", "label": "V-Sync", "group": "Display",
+            "help": "No screen tearing. Turn it off only if your screen has its own sync (G-Sync, FreeSync).",
+            "choices": [
+                { "label": "On", "set": { "native/vsync": "true" } },
+                { "label": "Off", "set": { "native/vsync": "false" } }
+            ],
+            "defaults": { "native/vsync": "true" }
+        },
+        {
+            "id": "show_fps", "label": "Show FPS", "group": "Display",
+            "help": "Frames per second in the corner.",
+            "choices": [
+                { "label": "Off", "set": { "General/show_fps": "false" } },
+                { "label": "On", "set": { "General/show_fps": "true" } }
+            ],
+            "defaults": { "General/show_fps": "false" }
+        }
+    ],
+    "saves": ["{data}/user/native-save/3dnewland/savedata", "{data}/user/native-save/savedata"],
+    "folders": {
+        "saves": [{ "path": "{data}/user/native-save/3dnewland/savedata" }, { "path": "{data}/user/native-save/savedata" }],
+        "logs": [{ "path": "{data}/user/logs" }],
+        "mods": [{ "path": "{data}/user/mods" }],
+        "states": [{ "path": "{data}/user/states" }]
+    },
+    "actions": [
+        {
+            "id": "saves",
+            "label": "Saves",
+            "help": "The game's save, GameData.bin: its three files and its settings.",
+            "open": "saves"
+        },
+        {
+            "id": "logs",
+            "label": "Logs",
+            "help": "One log per play session, named by its date and time; the newest 10 are kept. A bug report needs the one from the session with the problem.",
+            "open": "logs"
+        },
+        {
+            "id": "mods",
+            "label": "Open Mods Folder",
+            "help": "Texture packs go in textures/, game mods (files in place of the game's) in game/<mod>/romfs/.",
+            "open": "mods"
+        },
+        {
+            "id": "states",
+            "label": "Save states",
+            "help": "Back + RB saves one, Back + LB loads it (F5 and F8 on the keyboard).",
+            "open": "states"
+        }
+    ],
+    "system": {
+        "linux": { "glibc": "2.38" },
+        "macos": { "version": "13" }
+    }
+}

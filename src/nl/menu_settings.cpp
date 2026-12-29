@@ -362,8 +362,15 @@ void Overlay::PageCoop(Edit& m) {
     m.player_changed |= Rows::Switch("Two players here", &p.two_players, false,
                                      "Mario and Luigi play the courses together, from the next course you enter. The second player has the "
                                      "second controller; with one controller, the second player has it and the first one the keyboard.\n\n"
-                                     "Who falls, or is left behind, floats in a bubble beside the other: jump to come back. The course "
+                                     "Who falls, or is left behind, floats in a bubble beside the other: jump to come back. Hold L and R "
+                                     "together to go into a bubble yourself, for a hard jump or to catch up; that costs no life. The course "
                                      "starts again only when both are out. The picture is 16:9 with two players.");
+    m.player_changed |= Rows::Switch("Power-ups for both", &p.share_items, true,
+                                     "A power-up one brother takes is the other's too, unless he already has one of his own. Off: only who "
+                                     "takes it has it. Online, the host's choice counts for both of you.");
+    m.player_changed |= Rows::Switch("Bounce off each other", &p.coop_bounce, true,
+                                     "Landing on the other brother's head bounces you off it, higher with the jump button held. Off: you fall "
+                                     "through each other. Online, the host's choice counts for both of you.");
     Rows::EndDisabled();
     Rows::Section("Online");
     if (!net.available) {
@@ -542,8 +549,8 @@ void Overlay::PageDisplay(Edit& m) {
         int rate = std::min(static_cast<int>(std::find(choices.begin(), choices.end(), p.frame_rate) - choices.begin()),
                             static_cast<int>(FrameRateNames.size()) - 1);
         if (Rows::Choice("Frame rate", &rate, FrameRateNames.data(), static_cast<int>(FrameRateNames.size()), 1,
-                         "The game runs at 30; the pictures in between are made here, so that everything moves smoothly. Choose the rate your "
-                         "display shows.") &&
+                         "The game runs at 30; the pictures in between are made here, so that everything moves smoothly. \"Your display's\" "
+                         "is the refresh rate of the display the game is on.") &&
             rate < static_cast<int>(choices.size())) {
             p.frame_rate = choices[static_cast<std::size_t>(rate)];
             m.player_changed = true;
@@ -582,6 +589,9 @@ void Overlay::PageDisplay(Edit& m) {
         on_off("4:3 mode", p.aspect_4_3, false, "A 4:3 view: the 3DS's width with a quarter more of the level above and below. It fills a 4:3 screen, with "
                                                 "bars at the sides of a wider one. Widescreen, ultrawide and Fill 16:10 wait while it's on.");
     }
+    m.player_changed |= Rows::Switch("Camera keeps to Mario", &p.camera_lock, false,
+                                     "The game moves its camera before Mario: as he runs he is a little ahead of it, and as he stops it catches up. On, it "
+                                     "stays right with him. Off while you play online.");
     // (#13) Samus Returns' Camera zoom: here the course camera's field of view (nl/camera_fov.cpp)
     m.player_changed |= Rows::Number("Camera zoom", &p.camera_zoom, CameraZoomMin, CameraZoomMax, .05f, 1.f, "%.2f",
                                      "The camera in a course: below 1 it takes in more around Mario (0.70 the widest), above 1 it comes closer. 1 is "
@@ -726,6 +736,8 @@ void Overlay::PageHud(Edit& m) {
             p.hud_place = Standard.hud_place;
             m.player_changed = true;
         }
+        m.player_changed |= Rows::Number("HUD size", &p.hud_size, .5f, 1.5f, .05f, 1.f, "%.2f",
+                                         "How large the coins, the time and the rest of a course's HUD are, times the game's own size.");
     }
     if (m.emulator.ultrawide_option) {
         m.player_changed |= Rows::Switch("HUD within 16:9", &p.hud_within_16_9, false,

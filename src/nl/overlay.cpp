@@ -37,7 +37,9 @@ extern "C" int pica_vk_preload_progress(int* done, int* total);   // (#32) nativ
 #endif
 
 #ifdef NL_NATIVE
+extern "C" int nl_title_prompt(void);     // runtime/nl/screen.cpp
 extern "C" void nl_coop_want(int on);   // runtime/nl/coop.cpp
+extern "C" void nl_coop_ways(int share, int bounce);
 extern "C" int nl_coop_bubble(int p, const char** name);
 extern "C" int nl_coop_holding(void);
 #include "nl/coop_net.h"
@@ -126,6 +128,7 @@ void PlayerSettings::Load(const QString& path) {
     QSettings file(path, QSettings::IniFormat);
     widescreen = file.value(QStringLiteral("widescreen"), widescreen).toBool();
     ultrawide = file.value(QStringLiteral("ultrawide"), ultrawide).toBool() && widescreen;   // never on without 16:9
+    camera_lock = file.value(QStringLiteral("camera_lock"), camera_lock).toBool();
     camera_zoom = std::clamp(file.value(QStringLiteral("camera_zoom"), camera_zoom).toFloat(),
                              CameraZoomMin, CameraZoomMax);
     hud_scale = file.value(QStringLiteral("hud_scale"), hud_scale).toFloat();
@@ -143,6 +146,7 @@ void PlayerSettings::Load(const QString& path) {
         if (v >= Presentation::HudHidden && v < Presentation::HudPlaces) hud_place[i] = v;
     }
     for (std::size_t i = 0; i < hud_from.size(); i++) hud_from[i] = std::clamp(file.value(QString::fromLatin1(HudFromKeys[i]), hud_from[i]).toInt(), 0, 2);
+    hud_size = file.value(QStringLiteral("hud_size"), hud_size).toFloat();
     panel_scale = file.value(QStringLiteral("panel_scale"), panel_scale).toFloat();
     fit_pause = file.value(QStringLiteral("fit_pause"), fit_pause).toBool();
     menu_backdrop = file.value(QStringLiteral("menu_backdrop"), menu_backdrop).toFloat();
@@ -188,6 +192,7 @@ void PlayerSettings::Save(const QString& path) const {
     QSettings file(path, QSettings::IniFormat);
     file.setValue(QStringLiteral("widescreen"), widescreen);
     file.setValue(QStringLiteral("ultrawide"), ultrawide);
+    file.setValue(QStringLiteral("camera_lock"), camera_lock);
     file.setValue(QStringLiteral("camera_zoom"), camera_zoom);
     file.setValue(QStringLiteral("hud_scale"), hud_scale);
     file.setValue(QStringLiteral("hud_opacity"), hud_opacity);
@@ -201,6 +206,7 @@ void PlayerSettings::Save(const QString& path) const {
     file.setValue(QStringLiteral("show_hud"), show_hud);
     for (std::size_t i = 0; i < hud_place.size(); i++) file.setValue(QString::fromLatin1(HudKeys[i]), hud_place[i]);
     for (std::size_t i = 0; i < hud_from.size(); i++) file.setValue(QString::fromLatin1(HudFromKeys[i]), hud_from[i]);
+    file.setValue(QStringLiteral("hud_size"), hud_size);
     file.setValue(QStringLiteral("panel_scale"), panel_scale);
     file.setValue(QStringLiteral("fit_pause"), fit_pause);
     file.setValue(QStringLiteral("menu_backdrop"), menu_backdrop);
@@ -270,8 +276,12 @@ void PlayerSettings::Publish() const {
 #else
     const bool held = false;
 #endif
+#ifdef NL_NATIVE
+    if (!held) nl_coop_ways(s.share_items, s.coop_bounce);
+#endif
     if (!held) {
         P::zoom = s.camera_zoom;
+        P::camera_lock = s.camera_lock;
         P::wide_culling = s.wide_culling;
     }
     P::hud_scale = s.hud_scale;
@@ -286,6 +296,7 @@ void PlayerSettings::Publish() const {
     P::show_hud = s.show_hud;
     for (std::size_t i = 0; i < s.hud_place.size(); i++) P::hud_place[i] = s.hud_place[i];
     for (std::size_t i = 0; i < s.hud_from.size(); i++) P::hud_from[i] = s.hud_from[i];
+    P::hud_size = s.hud_size;
     P::panel_scale = s.panel_scale;
     P::fit_pause = s.fit_pause;
     P::menu_backdrop = s.menu_backdrop;
@@ -760,12 +771,12 @@ void Overlay::DrawHint(float height) {
         hint_started = -1.0;
         return;
     }
-    // 3DNewLand: the title's own "Press A to Start!" is on the touch screen, which is not shown: the hint says it, with
-    // the buttons of the device in use (ButtonGlyphs::Keys: Enter on the keyboard)
+    // 3DNewLand: with the buttons of the device in use (ButtonGlyphs::Keys: Enter on the keyboard). Where the title's own
+    // "Press A to Start!" shows (screen.cpp nl_title_prompt), at the bottom left, the hint is at the top.
     const std::string choose = ButtonGlyphs::Keys("{Choose}"), settings = ButtonGlyphs::Keys("{Close}");
     const float px = 17.f * k, cap = 21.f * k, gap = 7.f * k, pad = 11.f * k;
     auto* draw = ImGui::GetForegroundDrawList();
-    const float y = height - 18.f * k - cap - pad;
+    const float y = nl_title_prompt() ? 18.f * k + pad : height - 18.f * k - cap - pad;
     const auto row = [&](bool shown) {   // (measured, then drawn)
         float x = 18.f * k + pad;
         const auto words = [&](const char* text) {

@@ -28,6 +28,7 @@ void PlayerSettings::Load(const std::string& path) {
     flag("fill_16_10", fill_16_10);
     fill_16_10 = fill_16_10 && widescreen;   // the same: it keeps 16:9's width
     flag("aspect_4_3", aspect_4_3);
+    flag("camera_lock", camera_lock);
     number("camera_zoom", camera_zoom);
     camera_zoom = std::clamp(camera_zoom, CameraZoomMin, CameraZoomMax);
     flag("wide_culling", wide_culling);
@@ -46,6 +47,7 @@ void PlayerSettings::Load(const std::string& path) {
         if (v >= Presentation::HudHidden && v < Presentation::HudPlaces) hud_place[i] = v;
     }
     for (std::size_t i = 0; i < hud_from.size(); i++) hud_from[i] = std::clamp(static_cast<int>(file.Number("General", HudFromKeys[i], hud_from[i])), 0, 2);
+    number("hud_size", hud_size);
     number("panel_scale", panel_scale);
     flag("fit_pause", fit_pause);
     number("menu_backdrop", menu_backdrop);
@@ -96,6 +98,8 @@ void PlayerSettings::Load(const std::string& path) {
     language = static_cast<int>(file.Number("General", "language", language));
     if (language < -1 || language > 11) language = -1;   // (the release's own: LanguageFor)
     flag("two_players", two_players);
+    flag("coop_share_items", share_items);
+    flag("coop_bounce", coop_bounce);
     flag("online_direct", online_direct);
     online_name = file.String("General", "online_name", online_name);
     flag("online_public", online_public);
@@ -123,6 +127,7 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("ultrawide", ultrawide);
     flag("fill_16_10", fill_16_10);
     flag("aspect_4_3", aspect_4_3);
+    flag("camera_lock", camera_lock);
     number("camera_zoom", camera_zoom);
     flag("wide_culling", wide_culling);
     number("hud_scale", hud_scale);
@@ -137,6 +142,7 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("show_hud", show_hud);
     for (std::size_t i = 0; i < hud_place.size(); i++) number(HudKeys[i], hud_place[i]);
     for (std::size_t i = 0; i < hud_from.size(); i++) number(HudFromKeys[i], hud_from[i]);
+    number("hud_size", hud_size);
     number("panel_scale", panel_scale);
     flag("fit_pause", fit_pause);
     number("menu_backdrop", menu_backdrop);
@@ -175,6 +181,8 @@ void PlayerSettings::Save(const std::string& path) const {
     number("damage_dealt", damage_dealt);
     number("language", language);
     flag("two_players", two_players);
+    flag("coop_share_items", share_items);
+    flag("coop_bounce", coop_bounce);
     flag("online_direct", online_direct);
     file.SetString("General", "online_name", online_name);
     flag("online_public", online_public);

@@ -20,7 +20,9 @@ namespace NL::FrameRate {
 /// The rates offered to the player.
 /// (Super Mario 3D Land draws 30 frames a second, two of the 3DS's 60 Hz VBlanks each: 30 shows them as they are, and
 /// from 60 up the pictures between are made by frame interpolation, native/runtime/frame_interp.c)
-inline constexpr std::array<int, 5> Choices{30, 60, 90, 120, 144};
+/// (#40) Display: the refresh rate of the display the window is on, whatever it is (native/runtime/main.c fps_choice).
+inline constexpr int Display = 1000;
+inline constexpr std::array<int, 8> Choices{30, 60, 90, 120, 144, 165, 240, Display};
 
 /// Frames per second chosen by the player; 0 leaves the emulator as upstream.
 inline std::atomic<int> target{0};

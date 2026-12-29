@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Linux release on a Linux system (here: WSL Ubuntu 24.04): dist/3dnewland-<version>-<arch>.AppImage, where
+# Builds the Linux release on a Linux system (the releases': Ubuntu 22.04 in a container, linux/Containerfile, for glibc 2.35): dist/3dnewland-<version>-<arch>.AppImage, where
 # <arch> is this system's (x86_64 or aarch64; build the aarch64 one on an AArch64 Linux system).
 #   tools/package/appimage.sh [build folder] [SDL2 source folder] [zstd source folder]
 # Needs: cmake, ninja, g++, the Vulkan headers and loader (libvulkan-dev), glslc or glslangValidator, libpng and zlib

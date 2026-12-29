@@ -1561,7 +1561,9 @@ int pica_top_hud_timer(float box[4]) {
     /* the timer rests in the HUD's upper right corner (x 0.98 and y -0.99 of its edges); anything else up there is not
        it: the binoculars' "Goal" sign, with the timer gone, had the touch screen's HUD placed by it, across the
        middle of their view (2026-12-06, the user's clip at 2:28) */
-    const int here = hud_tr_frame == g_pica_ui_frame && hud_tr[1] > hud_tr[0] && hud_tr[1] >= .9f * view[2] && hud_tr[2] <= -.9f * view[3];
+    /* (nor anything taller than its zoom, or beyond the screen's edge: the pieces would be sized by that, #52) */
+    const int here = hud_tr_frame == g_pica_ui_frame && hud_tr[1] > hud_tr[0] && hud_tr[1] >= .9f * view[2] && hud_tr[2] <= -.9f * view[3] &&
+                     hud_tr[1] - hud_tr[0] <= 1.35f * HUD_TIMER_H * view[0] && hud_tr[1] <= view[2] + .03f;
     if (!here) {
         if (!rest_ok || !zoomed || g_pica_ui_frame - seen > 15) { zoomed = 0; return 0; }   /* (blinked out: where it was) */
     } else {
@@ -1592,7 +1594,8 @@ void pica_hud_spot(int place, int stack, float top, float side, float w, float h
    own box there is it: the "10" of a clock drifts through the time's corner (S8-1), and the two were moved as one. */
 typedef struct { float x0, x1, y0, y1; unsigned frame; } HudCorner;
 static HudCorner hud_now[2], hud_last[2];
-static int hud_piece_move(float x0, float x1, float y0, float y1, float cx, float cy, float sx, float sy, float ex, float ey, float *mox, float *moy) {
+static int hud_piece_move(float x0, float x1, float y0, float y1, float cx, float cy, float sx, float sy, float ex, float ey, float *msx, float *msy, float *mox, float *moy) {
+    extern float nl_hud_size(void);
     extern int nl_hud_in_course(void), nl_hud_place(int piece, int *stack);
     extern int g_fi_replaying;
     if (!(cx > 1.f / 3) || !(fabsf(cy) > 1.f / 3)) return 0;
@@ -1615,20 +1618,24 @@ static int hud_piece_move(float x0, float x1, float y0, float y1, float cx, floa
     there = rests[time] || (!known && x1 > .9f) ? 1.f : there < 0.f ? 0.f : there > 1.f ? 1.f : there;
     if (!g_fi_replaying) { if (x0 < n->x0) n->x0 = x0; if (x1 > n->x1) n->x1 = x1; if (y0 < n->y0) n->y0 = y0; if (y1 > n->y1) n->y1 = y1; }
     int stack; const int place = nl_hud_place(time ? 2 : 0, &stack);
-    if (place == (time ? 2 : 0) && !stack) return 0;   /* where the game has it */
+    const float k = nl_hud_size(); const int own = place == (time ? 2 : 0) && !stack;
+    if (own && k == 1.f) return 0;   /* where the game has it, as large */
     if (place < 0) return there > .3f;
     const float h = HUD_TIMER_H * sx, top = .9836f * sx + ex - sx, side = .9863f * sy + ey - sy;
     const float own_w = known ? l->y1 - l->y0 : .392f, w = (time ? .411f : own_w < .345f ? .302f : .392f) * sy;   /* (the coins: one digit or two) */
     const float at_y = time ? -side : .972f * sy + ey - sy - w;   /* its lower right corner where the game has it */
-    float tx, ty; pica_hud_spot(place, stack, top, side, w, h, &tx, &ty);
+    float tx, ty; pica_hud_spot(place, stack, top, side, w * k, h * k, &tx, &ty);
+    if (own && !time) ty = at_y + w - w * k;   /* (the coins keep their own left edge) */
     if (time && known && there == 1.f) {   /* zoomed (pica_top_hud_timer), it grows down and to the left: from its place's own edges */
         const float z = (l->x1 - l->x0) / HUD_TIMER_H;
         if (z > 1.01f && z < 1.3f) {
-            if (place >= 3) tx += h * (z - 1.f);
-            if (place % 3 == 0) ty -= w * (z - 1.f); else if (place % 3 == 1) ty -= w * (z - 1.f) * .5f;
+            if (place >= 3) tx += h * k * (z - 1.f);
+            if (place % 3 == 0) ty -= w * k * (z - 1.f); else if (place % 3 == 1) ty -= w * k * (z - 1.f) * .5f;
         }
     }
-    *mox += (tx - (top - h)) * there; *moy += (ty - at_y) * there;
+    /* its box there, k as large about its lower right corner; on the way there, between the two */
+    *mox += (tx - (top - h) + (*mox - (top - h)) * (k - 1.f)) * there; *moy += (ty - at_y + (*moy - at_y) * (k - 1.f)) * there;
+    *msx *= 1.f + (k - 1.f) * there; *msy *= 1.f + (k - 1.f) * there;
     return 0;
 }
 typedef struct { float x0, x1, y0, y1; } UiBox;
@@ -1937,7 +1944,7 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
             if (py0 < hud_tr[2]) hud_tr[2] = py0; if (py1 > hud_tr[3]) hud_tr[3] = py1;
         }
     }
-    if (hud_piece_move(x0, x1, y0, y1, cx, cy, sx, sy, ex, ey, mox, moy)) return 3;   /* (measured first: the rest of the HUD goes by it) */
+    if (hud_piece_move(x0, x1, y0, y1, cx, cy, sx, sy, ex, ey, msx, msy, mox, moy)) return 3;   /* (measured first: the rest of the HUD goes by it) */
     if (told) { extern uint32_t g_pica_list_va; extern uint64_t pica_vsgen_key(void); extern uint32_t pica_tex_key(void);
                 fprintf(stderr, "uidbg: box x %.3f..%.3f y %.3f..%.3f w %.1f..%.1f scale %.3f %.3f edges %.3f %.3f -> off %.3f %.3f (%u vertices, tex %08x key %08x dim %08x fmt %u, frame %u, list %08x, shader %016llx, blend %08x, world aspect %.3f)\n",
                         x0, x1, y0, y1, w0, w1, sx, sy, ex, ey, *mox, *moy, count, R(0x085) << 3, pica_tex_key(), R(0x082), R(0x08E) & 15, g_pica_ui_frame, g_pica_list_va, (unsigned long long)pica_vsgen_key(), R(0x101), pica_world_aspect());

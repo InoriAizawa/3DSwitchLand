@@ -7,8 +7,8 @@
 // "the player": a player's own code, himself; any other actor, the one it deals with (who touches it, sent it a message
 // or took one from it: Tie), else the nearer one in play; the scene, the interface and the
 // camera's areas, the one still in play; the camera, the point between the two (its view widening as they part).
-// A player who dies, or is left far behind, floats in a bubble by the other and comes back with a jump; the course starts
-// again only when both are out.
+// A player who dies, is left far behind or wants to (L and R together) floats in a bubble by the other and comes back with
+// a jump; the course starts again only when both are out. Who takes hold of the goal pole takes the other along (Follow).
 //
 // Everything a frame's outcome depends on is in the game's own memory (State, in the spare end of its constants' last
 // page), so a save state has it, and two copies that start from one state and get the same inputs stay the same.
@@ -16,6 +16,7 @@
 #include <array>
 #include <atomic>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -49,7 +50,7 @@ GameAddrOnce SensorPass{0x1ccde0};      // an actor's sensors: its attackSensor 
 GameAddrOnce SetNerve{0x280608};        // (an actor, its new state)
 GameAddrOnce MayHold{0x1d2d08}, BeginHold{0x1cd818};   // (an object's sensor, the player's): may it take hold of him; it does
 constexpr uint32_t MsgStand = 0x1b, MsgMayHold = 0x37;
-constexpr uint32_t Stands[] = {0x127254, 0x13a478, 0x147d40, 0x14a870, 0x2f5668};   // the receiveMsg that count who stands on them
+constexpr uint32_t Stands[] = {0x127254, 0x13a478, 0x147d38, 0x14a870, 0x2f5668};   // the receiveMsg that count who stands on them
 // The form a player keeps from course to course (small, fire, the tail, ...). The game has it twice, for its one player: in
 // a running record (KeepForm notes his form as a course ends; ForgetForms, which the first of the two runs into, empties
 // the record as a course begins: filled from the file again) and in his file, where a course that was cleared puts it
@@ -65,6 +66,19 @@ constexpr uint32_t PadTrigger = 0, PadRelease = 4, PadHold = 0x10c, PadStick = 0
 // A player's status object (+0x98) answers questions: the first, whether he is on the ground; the fifth, whether his death
 // has begun. Its +8 is his action graph: the node he is in, whose +4 is the action.
 constexpr uint32_t StatusAt = 0x98, OnGround = 0, Dying = 4, ActionSetup = 0x14, ActionTeardown = 0x18;
+
+// A player's parts (his object's +0x74), what holds him (its sensor) and his own body's sensor, what an object moves him by
+// while it holds him (his puppet: its functions, called for the one held), and his head's place.
+constexpr uint32_t PartsAt = 0x74, HeldByAt = 0x8c, BodyAt = 0x90, PuppetAt = 0x94, HeadAt = 0xb8;
+constexpr uint32_t TriggerAt = 0x20, BinderAt = 0x28, FigureAt = 0x40, GraphAt = 0x48;   // (+ in his parts)
+constexpr uint32_t Trampled = 1;        // the trigger that bounces him off what he lands on
+GameAddrOnce SetTrigger{0x26ebe0}, CancelBind{0x13029c}, ChangeNode{0x257788}, ChangeByItem{0x225e14};
+GameAddrOnce PuppetAction{0x327520}, PuppetSound{0x327560};
+GameAddrOnce GoalPole{0x3d4148};        // the goal pole's table; which kind it is, at its +0x64 (2: the last one, with Peach)
+// The voices: each brother's sounds are the same ones, played from his own bank. The game loads one brother's and has one
+// object put his bank in as a sound starts (Mario's leaves it as it is).
+GameAddrOnce Sounds{0x268e5c}, LoadBank{0x1df520}, LoadLuigi{0x2f5470}, LoadMario{0x2d2a3c}, MarioVoice{0x3449a8}, LuigiVoice{0x3448c8}, LuigiVoices{0x41e270};
+constexpr uint32_t MarioBank = 0x3000000, LuigiBank = 0x3000001, LoaderAt = 0x14;
 
 // The scene's lists of what it updates and draws each have a fixed room, made for one player ("player [Movement]" holds
 // 1): the rows a player's actors, shadows and silhouettes go into, doubled. {the row's room, as the game has it}
@@ -103,6 +117,7 @@ struct State {
     // one last took hold of him
     struct { uint32_t from, holder, began; } hold[2];
     struct { uint32_t actor, at[2]; } stood[6];           // a trampoline or a note block, and when each last stood on it
+    uint32_t more;               // (since 0.2.3) the rest, in the scene's heap (More); 0 in a save state made before
 };
 // (every release's constants end before StateAt, in that same last page)
 constexpr uint32_t StateAt = 0x3e0e60, StateEnd = 0x3e1000, Magic = 0x504F4F43;   // "COOP"
@@ -114,6 +129,21 @@ constexpr uint32_t KeptAt = StateEnd - sizeof(Kept), KeptMagic = 0x4D524F46;   /
 static_assert(StateAt + sizeof(State) <= KeptAt);
 Kept& K() { return *reinterpret_cast<Kept*>(g_mem + KeptAt); }
 State& S() { return *reinterpret_cast<State*>(g_mem + StateAt); }
+// What doesn't fit there, made with the second player
+struct More {
+    // The way they have come: a mark where one of them was, wherever none was near yet. The farther a player's nearest mark
+    // is along it, the farther he is in the course (Behind).
+    uint32_t marks;              // how many there have been: the last MarksKept are here
+    float mark[256][3];
+    uint32_t falling;            // frames the one left behind has waited for the other's fall to end
+    uint32_t squeezed[2];        // frames each has held L and R together
+    uint32_t brought;            // bit p: he is in the bubble because the other went through a pipe: out of it by himself
+    uint32_t bounced[2];         // the frame each last bounced off the other
+    uint32_t voices;             // the other brother's voice is loaded too
+    struct { uint32_t pole, follower, since, jumped, top; float from[3]; } goal;   // (follower: the player's number + 1)
+    struct { uint32_t table, text; char chars[16]; } wait;   // one of the game's strings: what he does under the pole's top
+};
+constexpr uint32_t MarksKept = 256;
 bool On() { return S().magic == Magic; }   // a course with two players
 
 thread_local int who;            // whose code this thread runs: 0 the first player's (or no player's), 1 the second's
@@ -121,6 +151,7 @@ thread_local uint32_t asking;    // the actor whose code this thread runs (0: no
 thread_local bool moving;        // in a player's own code (run from here): his movement, or a function of his another actor calls
 thread_local int touching = -1;  // the player whose sensor touches the actor's own, in its answer to that (-1: none)
 bool nearest;                    // PWR_NL_COOP_NEAREST=1 (a test): who an actor deals with by distance alone, as up to 0.2.1
+bool told;                       // PWR_NL_COOP_TELL (a test)
 bool installed, twin;            // (twin: a test, PWR_NL_COOP=2: the second player is the same brother)
 std::atomic<bool> wanted{false}; // two players in the courses entered from now on
 
@@ -128,6 +159,7 @@ std::atomic<bool> wanted{false}; // two players in the courses entered from now 
 extern "C" uint32_t g_text_hi;   // main.c: where the game's code ends
 bool Code(uint32_t a) { return a >= 0x00100000 && a < g_text_hi && !(a & 3); }
 bool Valid(uint32_t a) { return a >= 0x00100000 && !(a & 3) && k_region_state(a) != 0; }
+More* M() { return On() && Valid(S().more) ? reinterpret_cast<More*>(g_mem + S().more) : nullptr; }
 float Float(uint32_t a) { const uint32_t v = rd32(a); float f; std::memcpy(&f, &v, 4); return f; }
 void SetFloat(uint32_t a, float f) { uint32_t v; std::memcpy(&v, &f, 4); wr32(a, v); }
 
@@ -142,6 +174,14 @@ uint32_t Run(CPU* c, uint32_t function, uint32_t r0 = 0, uint32_t r1 = 0, uint32
     rt_run(c);
     const uint32_t r = c->r[0];
     *c = at;
+    return r;
+}
+uint32_t RunAs(CPU* c, int p, uint32_t function, uint32_t r0 = 0, uint32_t r1 = 0, uint32_t r2 = 0) {   // as player p's code
+    const int before = who;
+    const bool own = moving;
+    who = p; moving = true;
+    const uint32_t r = Run(c, function, r0, r1, r2);
+    who = before; moving = own;
     return r;
 }
 // The function just entered, run to its end from its own hook, then back to its caller with what it answered.
@@ -350,6 +390,8 @@ void ScriptFrame() {
 constexpr uint32_t JumpButtons = 0x3;   // A and B
 constexpr uint32_t BubbleWait = 45;     // frames in a bubble before jumping brings him back
 constexpr float FarApart = 1700.0f, TooFar = 2600.0f;
+constexpr float FallsAway = 900.0f;     // apart, one of them falling
+constexpr uint32_t BroughtWait = 20, WishButtons = 0x6000, WishFrames = 8;   // (L and R, held together that long)
 constexpr float WarpStep = 1200.0f;     // farther in one frame than anyone runs, jumps or falls: a pipe, a door, a warp box
 bool Answer(CPU* c, int p, uint32_t question) {
     const uint32_t status = rd32(S().p[p].actor + StatusAt), table = Valid(status) ? rd32(status) : 0;
@@ -390,6 +432,7 @@ bool ToNormal(CPU* c, int p) {
 }
 void ToBubble(CPU* c, int p, const char* why, bool died) {
     Player& me = S().p[p];
+    if (M() && Valid(rd32(me.actor + HeldByAt))) RunAs(c, p, CancelBind, me.actor);   // (what holds him lets go of him)
     if (!ToNormal(c, p)) return;
     // A hit while small stays noted (an object of his own, its +0x10), as the course starts over after it: he died again
     // each time he came back (found in 1-2, 2026-12-17).
@@ -400,10 +443,11 @@ void ToBubble(CPU* c, int p, const char* why, bool died) {
     }
     me.bubble = 1; me.dying = 0; me.since = S().frames;
     S().hold[p] = {};
+    if (More* m = M()) { m->brought &= ~(1u << p); m->squeezed[p] = 0; }
     if (died) Run(c, TakeLife);
     std::fprintf(stderr, "[coop] frame %u: %s in a bubble (%s)\n", S().frames, Name(p), why);
 }
-void BubbleFrame(int p, uint32_t pressed) {   // in place of his movement
+void BubbleFrame(CPU* c, int p, uint32_t pressed) {   // in place of his movement
     const uint32_t other = Trans(S().p[1 - p].actor), mine = Trans(S().p[p].actor);
     if (!other || !mine || !InPlay(1 - p)) return;   // (both out: the course is about to start again)
     const uint32_t gone = S().frames - S().p[p].since;
@@ -414,10 +458,208 @@ void BubbleFrame(int p, uint32_t pressed) {   // in place of his movement
         at[k] = Float(mine + 4 * k) + (to - Float(mine + 4 * k)) * pull;
     }
     Place(p, at);
-    if (gone < BubbleWait || !(pressed & JumpButtons)) return;
+    More* const m = M();
+    if (m && (m->brought >> p & 1) && gone >= BroughtWait && !S().hold[1 - p].holder && Answer(c, 1 - p, OnGround)) {
+        const float beside[3] = {Float(other), Float(other + 4) + 5.0f, Float(other + 8)};   // (there is room for a player)
+        Place(p, beside);
+    } else if (gone < BubbleWait || !(pressed & JumpButtons)) {
+        return;
+    }
+    if (m) m->brought &= ~(1u << p);
     S().p[p].bubble = 0;
     S().p[p].back = S().frames;
     std::fprintf(stderr, "[coop] frame %u: %s back in play\n", S().frames, Name(p));
+}
+
+// ---- the way they have come, and who is behind on it ----
+constexpr float MarkApart = 450.0f, FallSpeed = -12.0f;
+constexpr uint32_t FallWait = 180;
+bool Falling(CPU* c, int p) {
+    const uint32_t own = Property(p);
+    return Valid(own) && Float(own + 0x28) < FallSpeed && !Answer(c, p, OnGround);
+}
+uint32_t Nearest(const More& m, uint32_t at, float* far) {   // the number of the mark nearest to that place
+    uint32_t best = 0;
+    float least = 1e30f;
+    for (uint32_t n = m.marks > MarksKept ? m.marks - MarksKept : 0; n < m.marks; ++n) {
+        const float* k = m.mark[n % MarksKept];
+        const float x = Float(at) - k[0], y = Float(at + 4) - k[1], z = Float(at + 8) - k[2], d = x * x + y * y + z * z;
+        if (d < least) { least = d; best = n; }
+    }
+    if (far) *far = least;
+    return best;
+}
+void Mark(CPU* c, More& m) {
+    for (int p = 0; p < 2; ++p) {
+        const uint32_t at = Trans(S().p[p].actor);
+        if (!at || !InPlay(p) || Falling(c, p)) continue;
+        float far = 1e30f;
+        Nearest(m, at, &far);
+        if (far < MarkApart * MarkApart) continue;
+        float* k = m.mark[m.marks++ % MarksKept];
+        for (uint32_t i = 0; i < 3; ++i) k[i] = Float(at + 4 * i);
+    }
+}
+int Behind(const More& m) {   // -1: they are at the same one
+    const uint32_t a = Nearest(m, Trans(S().p[0].actor), nullptr), b = Nearest(m, Trans(S().p[1].actor), nullptr);
+    return a == b ? -1 : a < b ? 0 : 1;
+}
+
+// ---- one lands on the other's head, and bounces ----
+std::atomic<bool> bounces{true}, shares{true};   // (the settings: Bounce off each other, Power-ups for both)
+void Bounce(CPU* c, More& m) {
+    if (!bounces.load() || !InPlay(0) || !InPlay(1)) return;
+    for (int p = 0; p < 2; ++p) {
+        const State& s = S();
+        const int q = 1 - p;
+        const uint32_t mine = Property(p), his = Property(q), feet = Trans(s.p[p].actor), under = Trans(s.p[q].actor), head = s.p[q].actor + HeadAt;
+        if (!Valid(mine) || !Valid(his) || Valid(rd32(s.p[p].actor + HeldByAt)) || Valid(rd32(s.p[q].actor + HeldByAt))) continue;
+        const float fall = Float(mine + 0x28), x = Float(feet) - Float(under), z = Float(feet + 8) - Float(under + 8);
+        const float y = Float(feet + 4), top = Float(head + 4) + 20.0f, middle = (Float(head + 4) + Float(under + 4)) * 0.5f;
+        if (fall > -4.0f || fall > Float(his + 0x28) - 2.0f || x * x + z * z > 70.0f * 70.0f || y > top || y < middle) continue;
+        if ((m.bounced[p] && s.frames - m.bounced[p] < 10) || (s.p[p].back && s.frames - s.p[p].back < 40) || Answer(c, p, OnGround)) continue;
+        const uint32_t parts = rd32(s.p[p].actor + PartsAt), trigger = Valid(parts) ? rd32(parts + TriggerAt) : 0;
+        if (!Valid(trigger)) continue;
+        m.bounced[p] = s.frames;
+        RunAs(c, p, SetTrigger, trigger, Trampled);
+        std::fprintf(stderr, "[coop] frame %u: %s bounces off %s\n", s.frames, Name(p), Name(q));
+    }
+}
+
+// ---- the goal pole: who takes hold of it takes the other along ----
+// The pole holds one player and drives him to the end: down the pole, a jump off it, his pose. The other is held by nothing
+// (his own object says the pole), and does what the first does, from the pole's other side, a little nearer to it once
+// they are off it.
+constexpr uint32_t GoalReach = 10, GoalJump = 26;   // (frames: from where he was to the pole; the jump)
+int Follower() { const More* m = M(); return m ? static_cast<int>(m->goal.follower) - 1 : -1; }
+void Follow(CPU* c, uint32_t sensor, int p) {   // p has just been taken hold of
+    More* m = M();
+    const uint32_t pole = rd32(sensor + 0x28);
+    if (!m || m->goal.follower || !Valid(pole) || rd32(pole) != GoalPole || rd32(pole + 0x64) == 2) return;
+    State& s = S();
+    const int q = 1 - p;
+    Player& him = s.p[q];
+    if (him.dying || Answer(c, q, Dying)) return;
+    const uint32_t parts = rd32(him.actor + PartsAt), binder = Valid(parts) ? rd32(parts + BinderAt) : 0, graph = Graph(q), puppet = rd32(him.actor + PuppetAt);
+    const uint32_t at = Trans(him.actor);
+    if (!Valid(binder) || !Valid(graph) || !Valid(puppet) || !at || !Valid(rd32(binder + 0xc))) return;
+    if (Valid(rd32(him.actor + HeldByAt))) RunAs(c, q, CancelBind, him.actor);
+    if (him.bubble) { him.bubble = 0; him.back = s.frames; }
+    s.hold[q] = {};
+    // as his own code does when something takes hold of him
+    wr32(puppet + 0x30, 0);
+    std::memset(g_mem + puppet + 0x34, 0, 3);
+    wr32(puppet + 0x10, sensor);
+    wr32(puppet + 0x14, rd32(him.actor + BodyAt));
+    wr32(him.actor + HeldByAt, sensor);
+    wr32(graph + 4, rd32(binder + 0xc));
+    RunAs(c, q, ChangeNode, graph);
+    m->goal = {pole, static_cast<uint32_t>(q) + 1, s.frames, 0, 0, {Float(at), Float(at + 4), Float(at + 8)}};
+    std::fprintf(stderr, "[coop] frame %u: %s takes hold of the goal pole, %s with him\n", s.frames, Name(p), Name(q));
+}
+void FollowFrame(int q) {   // before his movement: where he is, and which way he looks
+    const More& m = *M();
+    const State& s = S();
+    const uint32_t mine = Property(q), his = Property(1 - q), pole = Trans(m.goal.pole);
+    if (!Valid(mine) || !Valid(his) || !pole) return;
+    const float near = std::min(1.0f, static_cast<float>(s.frames - m.goal.since) / static_cast<float>(GoalReach));
+    const float turned = m.goal.jumped ? std::min(1.0f, static_cast<float>(s.frames - m.goal.jumped) / static_cast<float>(GoalJump)) : 0.0f;
+    float at[3];
+    for (uint32_t k = 0; k < 3; ++k) {
+        float to = Float(his + 4 * k);
+        if (m.goal.jumped && k != 1) to = Float(pole + 4 * k) + (to - Float(pole + 4 * k)) * 0.57f;
+        if (m.goal.top && !m.goal.jumped && k == 1) to = std::max(to - 130.0f, std::min(to, Float(pole + 4) + 90.0f));   // (the first stands on its top)
+        at[k] = m.goal.from[k] + (to - m.goal.from[k]) * near;
+    }
+    Place(q, at);
+    const double angle = 3.14159265358979 * (1.0 - static_cast<double>(turned));   // (half a turn from the first's)
+    const float sine = static_cast<float>(SameMath::Sin(angle)), cosine = static_cast<float>(SameMath::Sin(angle + 1.5707963267949));
+    const float x = Float(his + 0xc), z = Float(his + 0x14);
+    SetFloat(mine + 0xc, x * cosine + z * sine);
+    SetFloat(mine + 0x10, Float(his + 0x10));
+    SetFloat(mine + 0x14, z * cosine - x * sine);
+    for (uint32_t k = 0; k < 12; k += 4) wr32(mine + 0x18 + k, rd32(his + 0x18 + k));
+}
+void PuppetHook(CPU* c) {   // what the pole has the first do (r1 its name) or say, the other does too
+    thread_local bool again;
+    const int q = again ? -1 : Follower();
+    if (q < 0 || c->r[0] != rd32(S().p[1 - q].actor + PuppetAt)) return;
+    More& m = *M();
+    const uint32_t does = c->r[15];
+    uint32_t what = c->r[1];   // (a string: its table, its text)
+    const uint32_t name = Valid(what) ? rd32(what + 4) : 0;
+    const auto is = [&](const char* text) { return does == PuppetAction && name && k_region_state(name) && !std::strncmp(reinterpret_cast<const char*>(g_mem + name), text, std::strlen(text)); };
+    if (!m.goal.jumped && is("GoalPoleJump")) m.goal.jumped = S().frames;
+    if (is("GoalPoleTop")) {   // (a handstand on its top: there is room for one)
+        m.goal.top = 1;
+        std::snprintf(m.wait.chars, sizeof m.wait.chars, "GoalPoleWait");
+        m.wait.table = rd32(what);
+        what = S().more + static_cast<uint32_t>(offsetof(More, wait));
+        m.wait.text = what + 8;
+    }
+    again = true;
+    RunAs(c, q, does, rd32(S().p[q].actor + PuppetAt), what);
+    again = false;
+}
+
+// ---- each brother's own voice ----
+int Speaker(uint32_t sound) {   // whose sound it is: one of those his models have (each has a list of them, and a model for each form)
+    for (int p = 0; p < 2; ++p) {
+        const uint32_t models = rd32(S().p[p].actor + 0xa4);
+        for (uint32_t i = 0; Valid(models) && i < 7; ++i) {
+            const uint32_t model = rd32(models + 0x10 + 4 * i), keeper = Valid(model) ? rd32(model + 0x38) : 0, list = Valid(keeper) ? rd32(keeper + 0xc) : 0;
+            const uint32_t n = Valid(list) ? rd32(list + 0x14) : 0, nodes = n && n <= 32 ? rd32(list + 0x1c) : 0;
+            for (uint32_t k = 0; Valid(nodes) && k < n; ++k) if (const uint32_t node = rd32(nodes + 4 * k); Valid(node) && rd32(node + 8) == sound) return p;
+        }
+    }
+    return -1;
+}
+void VoiceHook(CPU* c) {   // a sound starts (r1: its +0x14), with the bank of the file's brother
+    const More* m = M();
+    if (!m || !m->voices || (S().brothers != 1 && S().brothers != 2)) return;
+    const int p = Speaker(c->r[1] - 0x14);
+    if (p < 0) return;
+    const bool luigi = (S().brothers == 1) == (p == 1);
+    if (told) std::fprintf(stderr, "[coop] frame %u: %s's sound %08x: %s\n", S().frames, Name(p), rd32(c->r[1] - 0x14 + 0x2c), luigi ? "Luigi" : "Mario");
+    if (luigi == (c->r[15] == LuigiVoice)) return;
+    if (!luigi) return Answered(c, 0);
+    c->r[0] = LuigiVoices;
+    c->r[15] = LuigiVoice;
+}
+void VoicesHook(CPU* c) {   // a voice is loaded, with the bank it needs for one brother: for the other one first
+    thread_local bool again;
+    if (!wanted.load() || again) return;
+    const CPU at = *c;
+    again = true;
+    c->r[15] = at.r[15] == LoadLuigi ? LoadMario : LoadLuigi;
+    c->r[13] = (at.r[13] - 0x40) & ~7u;
+    c->r[14] = EXIT_MAGIC;
+    rt_run(c);
+    *c = at;
+    again = false;
+}
+bool OtherVoice(CPU* c) {   // his main bank, for the course
+    const uint32_t sounds = Run(c, Sounds), loader = Valid(sounds) ? rd32(sounds + LoaderAt) : 0;
+    if (!Valid(loader)) return false;
+    bool both = true;
+    for (const uint32_t bank : {MarioBank, LuigiBank}) both = (Run(c, LoadBank, loader, bank, ~0u) & 0xff) && both;
+    std::fprintf(stderr, "[coop] both brothers' voices: %s\n", both ? "loaded" : "no room for the second");
+    return both;
+}
+
+// ---- a power-up for both ----
+void ItemHook(CPU* c) {   // a form's holder (r0) gets an item's form (r1: which): the other one too, unless he has one already
+    thread_local bool again;
+    if (again || !M() || !shares.load() || !InPlay(0) || !InPlay(1)) return;
+    const auto figure = [](int p) { const uint32_t parts = rd32(S().p[p].actor + PartsAt); return Valid(parts) ? rd32(parts + FigureAt) : 0; };
+    const int p = c->r[0] == figure(0) ? 0 : c->r[0] == figure(1) ? 1 : -1;
+    if (p < 0) return;
+    const uint32_t his = figure(1 - p);
+    if (!Valid(his) || rd32(his + 4) > 1) return;
+    again = true;
+    RunAs(c, 1 - p, ChangeByItem, his, c->r[1]);
+    again = false;
+    std::fprintf(stderr, "[coop] frame %u: %s's power-up for %s too\n", S().frames, Name(p), Name(1 - p));
 }
 
 // ---- a frame of the course ----
@@ -435,7 +677,11 @@ void FrameStart(CPU* c) {   // once, before the first player moves: the point be
     for (int p = 0; p < 2; ++p) {
         constexpr float Far = WarpStep * WarpStep;
         if (!(jump[p] > Far && jump[1 - p] < Far && InPlay(p) && !s.p[1 - p].dying)) continue;
-        if (!s.p[1 - p].bubble) ToBubble(c, 1 - p, "brought along", false);
+        if (Follower() >= 0) break;
+        if (!s.p[1 - p].bubble) {
+            ToBubble(c, 1 - p, "brought along", false);
+            if (More* m = M(); m && s.p[1 - p].bubble) m->brought |= 1u << (1 - p);
+        }
         if (s.p[1 - p].bubble) {
             const float above[3] = {Float(at[p]), Float(at[p] + 4) + 260.0f, Float(at[p] + 8)};
             Place(1 - p, above);
@@ -447,14 +693,28 @@ void FrameStart(CPU* c) {   // once, before the first player moves: the point be
     }
     for (int p = 0; p < 2; ++p) for (uint32_t k = 0; k < 3; ++k) s.last[p][k] = Float(at[p] + 4 * k);
     s.seen = 1;
+    More* const m = M();
+    if (m) { Mark(c, *m); Bounce(c, *m); }
     const bool both = InPlay(0) && InPlay(1);
     const float far = both ? std::sqrt(Apart(s.p[0].actor, s.p[1].actor)) : 0.0f;
-    s.share += std::clamp((both ? 0.5f : Lead() ? 1.0f : 0.0f) - s.share, -0.025f, 0.025f);
+    // (one falls away from the other: the camera stays with the other)
+    const int falls = m && both && far > FallsAway ? (Falling(c, 0) ? 0 : Falling(c, 1) ? 1 : -1) : -1;
+    s.share += std::clamp((falls >= 0 ? (falls ? 0.0f : 1.0f) : both ? 0.5f : Lead() ? 1.0f : 0.0f) - s.share, -0.025f, 0.025f);
     for (uint32_t k = 0; k < 12; k += 4) SetFloat(s.between + k, Float(a + k) + (Float(b + k) - Float(a + k)) * s.share);
     s.widen += std::clamp(1.0f + 0.45f * std::clamp((far - 500.0f) / 1200.0f, 0.0f, 1.0f) - s.widen, -0.01f, 0.015f);
     s.apart = far > FarApart ? s.apart + 1 : 0;
-    if (far < TooFar && s.apart < 45) return;
-    // who leaves the other behind: the one moving away from him faster
+    if (Follower() >= 0) return;
+    if (far < TooFar && s.apart < 45) { if (m) m->falling = 0; return; }
+    // Who leaves the other behind: the one farther along the way they have come (#75: it was the one moving away faster,
+    // so who fell into a pit left the other behind, and the one who stood safely was in the bubble as he died). A fall
+    // is waited for: he dies, and the bubble is his, or he lands, farther along or not.
+    if (m && falls >= 0 && m->falling < FallWait) { ++m->falling; return; }
+    if (m) m->falling = 0;
+    if (const int behind = m ? Behind(*m) : -1; behind >= 0) {
+        ToBubble(c, behind, "left behind", false);
+        s.apart = 0;
+        return;
+    }
     const uint32_t pa = Property(0), pb = Property(1);
     float away = 0;
     if (Valid(pa) && Valid(pb))
@@ -541,9 +801,15 @@ void MovementHook(CPU* c) {
         SecondPad();
     }
     Player& me = S().p[p];
+    const uint32_t pad = p || script ? me.pad : FirstPad();
+    if (More* const m = M()) {   // his own wish: L and R together
+        const bool may = !me.bubble && InPlay(0) && InPlay(1) && !m->goal.follower && !Valid(rd32(me.actor + HeldByAt));
+        m->squeezed[p] = may && Valid(pad) && (rd32(pad + PadHold) & WishButtons) == WishButtons ? m->squeezed[p] + 1 : 0;
+        if (m->squeezed[p] >= WishFrames) ToBubble(c, p, "his own wish", false);
+        if (Follower() == p) FollowFrame(p);
+    }
     if (me.bubble) {
-        const uint32_t pad = p || script ? me.pad : FirstPad();
-        BubbleFrame(p, pad ? rd32(pad + PadTrigger) : 0);
+        BubbleFrame(c, p, pad ? rd32(pad + PadTrigger) : 0);
         if (me.bubble) return HeldStill(c, p, pad);
     }
     who = p; moving = true;
@@ -595,7 +861,6 @@ void PlayerHook(CPU* c) {
     }
 }
 // PWR_NL_COOP_TELL: each new contact between a player and an object (their classes' tables, their sensors' names)
-bool told;
 void ToldTouch(uint32_t host, uint32_t sensor, uint32_t their, uint32_t other) {
     const int p = PlayerOf(their) >= 0 ? PlayerOf(their) : PlayerOf(host);
     if (p < 0 || PlayerOf(host) == PlayerOf(their)) return;
@@ -637,12 +902,21 @@ bool HoldsOther(uint32_t actor, int p) {
     return actor && (other.holder == actor || (other.from == actor && other.began && S().frames - other.began < 4));
 }
 void HoldHook(CPU* c) {   // a player's sensor (r1) asks an object's (r0) to take hold of him, or tells it to begin
-    if (!On() || nearest) return;
+    thread_local bool again;
+    if (!On() || nearest || again) return;
     const uint32_t actor = Valid(c->r[0]) ? rd32(c->r[0] + 0x28) : 0;
     const int p = Valid(c->r[1]) ? PlayerOf(rd32(c->r[1] + 0x28)) : -1;
     if (p < 0) return;
     if (HoldsOther(actor, p)) return Answered(c, 0);
-    if (c->r[15] == BeginHold) { S().hold[p].from = actor; S().hold[p].began = S().frames; }
+    if (c->r[15] != BeginHold) return;
+    S().hold[p].from = actor; S().hold[p].began = S().frames;
+    if (M() && Valid(actor) && rd32(actor) == GoalPole) {
+        const uint32_t sensor = c->r[0];
+        again = true;
+        RunThis(c);
+        again = false;
+        Follow(c, sensor, p);
+    }
 }
 // A trampoline or a note block counts that someone stands on it, not who, and then throws up whoever touches it: the one
 // beside or under it jumped as the other landed (#46).
@@ -735,6 +1009,7 @@ void RegisterHook(CPU* c) {   // a scene registers its player: in a course, a se
     const uint32_t named = Valid(scene) ? rd32(scene + 0x20) : 0, name = Valid(named) ? rd32(named + 8) : 0;
     const uint32_t second = Run(c, New, PlayerSize, scene), between = Run(c, New, 12, scene);
     const uint32_t pads[2] = {Run(c, New, PadBytes, scene), Run(c, New, PadBytes, scene)};
+    const uint32_t more = Run(c, New, sizeof(More), scene);
     if (!Valid(second) || !Valid(between) || !Valid(pads[0]) || !Valid(pads[1])) {
         std::fprintf(stderr, "[coop] no memory for a second player: this course has one\n");
         return;
@@ -750,10 +1025,12 @@ void RegisterHook(CPU* c) {   // a scene registers its player: in a course, a se
     s.p[0].pad = pads[0]; s.p[1].pad = pads[1];
     s.between = between; s.share = 0.5f; s.widen = 1.0f;
     s.brothers = twin ? 3 : first_luigi ? 2 : 1;
+    if (Valid(more)) { std::memset(g_mem + more, 0, sizeof(More)); s.more = more; }
     s.magic = Magic;   // (from here on the accessor answers with him in his own setup)
     Run(c, rd32(rd32(second) + InitSpecial), second, info, mine);
     who = 0;
     *c = at;
+    if (More* m = M()) m->voices = !twin && OtherVoice(c);
     if (const uint32_t start = Trans(second)) {
         const float beside[3] = {Float(start) + 100.0f, Float(start + 4), Float(start + 8)};
         Place(1, beside);
@@ -779,18 +1056,19 @@ extern "C" void nl_coop_session(int on) {
     Want();
     if (!on) NL::GetOverlay().GetPlayerSettings().Publish();   // (the player's own cheats and view again)
 }
-// The host's rules, as both copies play by them: the cheats (bits 0-23) and the damage settings (their choices' places:
-// taken at bit 24, dealt at bit 28)
+// The host's rules, as both copies play by them: the cheats (bits 0-23), the damage settings (their choices' places:
+// taken at bit 24, dealt at bit 28), power-ups for both (27) and bouncing off each other (31)
 template <std::size_t N>
 uint32_t Choice(const std::array<int, N>& choices, int percent) {
     for (std::size_t i = 0; i < N; ++i) if (choices[i] == percent) return static_cast<uint32_t>(i);
     for (std::size_t i = 0; i < N; ++i) if (choices[i] == 100) return static_cast<uint32_t>(i);
     return 0;
 }
+extern "C" void nl_coop_ways(int share, int bounce) { shares = share != 0; bounces = bounce != 0; }
 extern "C" uint32_t nl_coop_rules(void) {
     namespace C = NL::Cheats;
     return (C::enabled.load() & 0x00FFFFFFu) | Choice(C::DamageTakenChoices, C::damage_taken.load()) << 24 |
-           Choice(C::DamageDealtChoices, C::damage_dealt.load()) << 28;
+           Choice(C::DamageDealtChoices, C::damage_dealt.load()) << 28 | (shares.load() ? 1u << 27 : 0) | (bounces.load() ? 1u << 31 : 0);
 }
 // Held on both: from before the game across runs its first frame (coop_net.c), then each frame. What the player's own
 // settings would change in the game (the camera zoom, the culling) is the same for both too; the settings applied again
@@ -800,6 +1078,8 @@ extern "C" void nl_coop_rules_hold(uint32_t rules) {
     C::enabled = rules & 0x00FFFFFFu;
     C::damage_taken = C::DamageTakenChoices[std::min<std::size_t>(rules >> 24 & 7, C::DamageTakenChoices.size() - 1)];
     C::damage_dealt = C::DamageDealtChoices[std::min<std::size_t>(rules >> 28 & 7, C::DamageDealtChoices.size() - 1)];
+    shares = rules >> 27 & 1;
+    bounces = rules >> 31 & 1;
     NL::Presentation::zoom = 1.f;
     NL::Presentation::wide_culling = true;
 }
@@ -849,6 +1129,8 @@ extern "C" void nl_coop_install(void) {
     ok = ok && rt_add_call_hook(MayHold, HoldHook) && rt_add_call_hook(BeginHold, HoldHook);
     ok = ok && rt_add_call_hook(KeepForm, KeepFormHook) && rt_add_call_hook(GiveForm, GiveFormHook) && rt_add_call_hook(FileForm, FileFormHook) && rt_add_call_hook(FileNone, FileNoneHook) &&
          rt_add_call_hook(ForgetForms, ForgetFormsHook) && rt_add_call_hook(ForgetForms2, ForgetFormsHook);
+    ok = ok && rt_add_call_hook(ChangeByItem, ItemHook) && rt_add_call_hook(PuppetAction, PuppetHook) && rt_add_call_hook(PuppetSound, PuppetHook);
+    ok = ok && rt_add_call_hook(LoadLuigi, VoicesHook) && rt_add_call_hook(LoadMario, VoicesHook) && rt_add_call_hook(MarioVoice, VoiceHook) && rt_add_call_hook(LuigiVoice, VoiceHook);
     for (const uint32_t f : Stands) ok = ok && Rel(f) && rt_add_call_hook(Rel(f), StandHook);
     for (const uint32_t f : {Rel(Control.usa), Rel(AttackSensor.usa), Rel(ReceiveMsg.usa)}) ok = ok && rt_add_call_hook(f, PlayerHook);
     ok = ok && rt_add_call_hook(GetPlayer, [](CPU* c) {

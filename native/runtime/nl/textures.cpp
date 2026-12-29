@@ -210,6 +210,23 @@ constexpr std::array<std::array<u64, 3>, 9> Aliases{{
     {0xD6A7A5871C01ED1Full, 0x899A8FC266947786ull, 0x0E0A2E641CA605A1ull},
 }};
 
+// Letters and buttons the HD packs name as another revision of the game has them (#42: a player's list, matched by
+// picture): the game's own hash here, then the packs' name
+constexpr std::array<std::array<u64, 2>, 12> OtherNames{{
+    {0x6BB4D72E77036E75ull, 0x63748A9D8C45099Eull},
+    {0xAA61216AF8CB5508ull, 0xE0E0CC0246D11686ull},
+    {0x96F7A72AA2270E61ull, 0x1FDC23BA70C45560ull},
+    {0xDCC7047F06224C25ull, 0x1A6AFCBF8F756704ull},
+    {0x737035F67B3651EEull, 0x4120550645EFC43Full},
+    {0xD306E452A7A4BFF3ull, 0x76F30968B9D51DA8ull},
+    {0x0B05A639741C97FCull, 0x9B9443EF678860F1ull},
+    {0xAD59732C2A07024Cull, 0xAC881F297F7F642Aull},
+    {0x41503F6038F04979ull, 0xD20E1B26A9CDD0FFull},
+    {0xFBD7A467BD47A0D7ull, 0xDADDB9EB0EDD35BEull},
+    {0xE1B1345C9F7E91DDull, 0x94BB47C7CD3F0680ull},
+    {0x8431E2D904F99CDAull, 0xACB40F75A7B9A47Bull},
+}};
+
 // The file for a texture's hash: its own name's, or an alias's, from the pack highest in the list (an add-on above
 // the main pack wins whichever of the names each uses); 0 when no pack names it. Called with `lock` held.
 u64 Resolve(u64 hash) {
@@ -219,6 +236,8 @@ u64 Resolve(u64 hash) {
         for (std::size_t i = 1; i < names.size(); ++i)
             if (files.count(names[i]) && (!best || file_pack[names[i]] < file_pack[best])) best = names[i];
     }
+    for (const auto& [own, other] : OtherNames)
+        if (own == hash && files.count(other) && (!best || file_pack[other] < file_pack[best])) best = other;
     return best;
 }
 bool use_new_hash = false, flip_png = true;

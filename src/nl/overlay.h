@@ -40,6 +40,7 @@ struct PlayerSettings {
     bool ultrawide = true;   ///< With widescreen: the view fills a window wider than 16:9, up to 32:9 (never on without it)
     bool fill_16_10 = true;  ///< With widescreen: the view fills a window taller than 16:9, down to 16:10 (never on without it)
     bool aspect_4_3 = false; ///< 3dnewland: 4:3 mode (Presentation::aspect_4_3), in place of widescreen while on
+    bool camera_lock = false; ///< The camera keeps to Mario, without the step he is ahead (#51)
     float camera_zoom = 1.f; ///< The view in play: below 1 wider, above 1 closer
     bool wide_culling = true; ///< 3dnewland: the game draws all of a wider view (Presentation::wide_culling)
     float hud_scale = .6f;
@@ -58,6 +59,7 @@ struct PlayerSettings {
     /// 3DNewLand: whose picture the HUD's parts have (Presentation::hud_from), HudFromKeys order: 0 the game's own, 1 Super
     /// Mario 3D World's (Switch), 2 (Wii U); the game's own while none was added
     std::array<int, 4> hud_from{1, 1, 1, 1};
+    float hud_size = 1.f;     ///< The size of a course's HUD, times the game's (#54)
     float panel_scale = 1.f;
     bool fit_pause = true;  ///< The pause screen laid out over the whole window, its pieces keeping their shape
     float menu_backdrop = .5f; ///< How dark the game behind the touch-screen menus is (nl_overlay_place)
@@ -102,6 +104,8 @@ struct PlayerSettings {
     std::string online_name;    ///< 3dnewland: the name a hosted room has (the public list shows it; "Player" when empty)
     bool online_public = false; ///< 3dnewland: rooms hosted here are in the public list
     bool two_players = false; ///< 3dnewland: a second player in the courses (runtime/nl/coop.cpp), on a second controller
+    bool share_items = true;  ///< 3dnewland: a power-up one brother takes is the other's too, unless he has one (coop.cpp)
+    bool coop_bounce = true;  ///< 3dnewland: one brother landing on the other bounces off him (coop.cpp)
     bool discord_presence = true; ///< 3dnewland: Discord Rich Presence (runtime/nl/discord.cpp)
     /// 3dnewland (a PC): a Randovania seed's game connection (runtime/soc.c) takes other devices' connections, not
     /// only this computer's. Off by default; the Android app always takes them.
@@ -177,8 +181,9 @@ inline constexpr std::array<const char*, 3> StereoNames = {"Off", "Side by side 
 inline constexpr float StereoDepthMin = .1f;
 inline constexpr float RumbleStrengthMin = .25f, RumbleStrengthMax = 2.f;   ///< (#17) vibration strength
 
-/// Frame rate choices, as FrameRate::Choices: the game's own 30, and 60, 90, 120 and 144 by frame interpolation.
-inline constexpr std::array<const char*, 5> FrameRateNames = {"30 FPS (original)", "60 FPS", "90 FPS", "120 FPS", "144 FPS"};
+/// Frame rate choices, as FrameRate::Choices: the game's own 30, and the rest by frame interpolation.
+inline constexpr std::array<const char*, 8> FrameRateNames = {"30 FPS (original)", "60 FPS",  "90 FPS",  "120 FPS",
+                                                              "144 FPS",           "165 FPS", "240 FPS", "Your display's"};
 
 /// The damage multipliers' choices, as Cheats::DamageTakenChoices and DamageDealtChoices.
 inline constexpr std::array<const char*, 6> DamageTakenNames = {"25%", "50%", "75%", "100% (the game's)", "150%", "200%"};

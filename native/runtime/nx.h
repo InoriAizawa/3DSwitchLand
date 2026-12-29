@@ -63,8 +63,6 @@ int nl_nx_where(uintptr_t addr, char *out, size_t n);
 /* timegm (the C library has none) */
 #include <time.h>
 time_t nl_nx_timegm(struct tm *tm);
-/* The console's own font (its menus' one, a TrueType file in shared memory, there while the program runs); NULL without */
-const void *nl_nx_font(size_t *size);
 
 #ifdef __cplusplus
 }

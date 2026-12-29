@@ -49,7 +49,7 @@ void PlayerSettings::Load(const std::string& path) {
     flag("fit_pause", fit_pause);
     number("menu_backdrop", menu_backdrop);
     flag("control_hints", control_hints);
-    number("menu_scale", menu_scale);
+    number("menu_size", menu_scale);
     flag("show_fps", show_fps);
     frame_rate = static_cast<int>(file.Number("General", "frame_rate", frame_rate));
     if (std::find(FrameRate::Choices.begin(), FrameRate::Choices.end(), frame_rate) == FrameRate::Choices.end()) {
@@ -139,7 +139,7 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("fit_pause", fit_pause);
     number("menu_backdrop", menu_backdrop);
     flag("control_hints", control_hints);
-    number("menu_scale", menu_scale);
+    number("menu_size", menu_scale);
     flag("show_fps", show_fps);
     number("frame_rate", frame_rate);
     number("bloom", bloom);

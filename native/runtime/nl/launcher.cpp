@@ -1478,7 +1478,7 @@ void StartBuild(bool android) {
                 S.code_note.clear();
                 S.android_note = error.empty()
                     ? "Built in " + took + ": copy the folder user/nl/recomp-android and your game file to the phone " +
-                          "(over USB, into its Download folder for example), then choose both on the app's Game tab."
+                          "(over USB, into its Download folder for example), then choose both in the app (Game files)."
                     : "The Android build failed: " + error;
             } else {
                 S.code = error.empty() ? Code::Ready : Code::Failed;
@@ -3941,7 +3941,7 @@ void ReadGame() {
     S.game = game;
     S.game_note = CheckGame(S.game);
 #ifdef __ANDROID__
-    if (S.game.empty()) S.game_note = "Choose your game file with Browse...: a decrypted .3ds, .cci, .cxi or .zcci on this phone.";
+    if (S.game.empty()) S.game_note = "Choose your game file: a decrypted .3ds, .cci, .cxi or .zcci on this phone.";
 #elif defined(__SWITCH__)
     if (S.game.empty()) S.game_note = "Copy your game file, a decrypted .3ds, .cci, .cxi or .zcci, to the SD card's switch/3dnewland/user folder, then start 3DNewLand again.";
 #endif

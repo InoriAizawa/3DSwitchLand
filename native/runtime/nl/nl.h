@@ -245,6 +245,7 @@ void nl_fps60_install(void);
 int  nl_textures_add_pack(const char *dir);   /* the enabled packs, highest priority first, before the game starts */
 void nl_textures_start(void);
 int  nl_textures_active(void);
+unsigned nl_textures_version(void);   /* another number when the HUD is to have other pictures (nl/world_hud.h): the replacements are asked for again */
 /* (#13) the packs hidden for a moment, to compare with the game's own textures: L3 or T (video.c), not saved; the
    renderers draw a texture's original while hidden (it stays uploaded beside its replacement, so the switch is at once) */
 int  nl_textures_hidden(void);

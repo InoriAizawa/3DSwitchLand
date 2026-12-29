@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <utility>
 #include <vector>
 #include <imgui.h>
 #include <imgui_internal.h>
@@ -502,6 +503,47 @@ void Overlay::StartFiles(Edit& m, bool appearing) {
 #endif
     }
     card.End();
+
+    // Super Mario 3D World's letters, numbers, stars and faces for the HUD, from the player's copy of it
+    {
+        const bool nx = l.worlds & 1 << 1, wiiu = l.worlds & 1 << 2;
+        card.Begin(false, Icon::Star, "HUD from Super Mario 3D World",
+                   nx && wiiu ? "Added, from the Switch and the Wii U version" : nx ? "Added, from the Switch version" : wiiu ? "Added, from the Wii U version" : "Not added",
+                   nx || wiiu ? Good : TextDim);
+#if defined(__ANDROID__) || defined(__SWITCH__)
+        card.Say("The HUD's letters, numbers, stars and faces as Super Mario 3D World has them. Add them in 3DNewLand on a PC from your own copy of that game, "
+                 "then copy the 3d-world folder it makes (in its user/nl folder) into user/nl here.");
+#else
+        card.Say("The HUD's letters, numbers, stars and faces as Super Mario 3D World has them, from your own copy of that game. Choose for each part in "
+                 "Settings, HUD.");
+        if (!nx || !wiiu) {
+            card.Say(nx     ? "The Wii U version can be added too: a .wua file, a .7z or .zip with it, or its extracted folder (with content in it)."
+                     : wiiu ? "The Switch version can be added too: the folder with its extracted files (with romfs in it)."
+                            : "Wii U: a .wua file, a .7z or .zip with it, or its extracted folder (with content in it). Switch (+ Bowser's Fury): the folder with "
+                              "its extracted files (with romfs in it), or a port's that has them.");
+        }
+#endif
+        card.Say(l.world_note, l.world_bad ? Bad : l.world_working ? Clean::Text : Good);
+        // (the card's other buttons go away once pressed: a pad's cursor moves to its first, which is always there)
+        static bool to_first = false;
+        const bool move = std::exchange(to_first, false) && ImGui::GetCurrentContext()->NavCursorVisible;
+        const auto first = [&](const char* label) {
+            const bool hit = card.Button("##world_a", label);
+            if (move) Focus(ImGui::GetItemID());
+            return hit;
+        };
+        const auto other = [&](const char* id, const char* label) { return card.Button(id, label) && (to_first = true); };
+        if (l.world_working) {
+            card.Bar(-1.f);
+            if (first("Cancel")) Act(Action::LauncherWorldCancel);
+        } else {
+            if (l.can_browse && first("Choose a file...")) Act(Action::LauncherWorldFile);
+            if (l.can_browse && other("##world_b", "Choose a folder...")) Act(Action::LauncherWorldFolder);
+            if (nx && other("##world_c", wiiu ? "Remove the Switch's" : "Remove")) Act(Action::LauncherWorldRemove, 0, "switch");
+            if (wiiu && other("##world_d", nx ? "Remove the Wii U's" : "Remove")) Act(Action::LauncherWorldRemove, 0, "wiiu");
+        }
+        card.End();
+    }
 
 #ifndef __ANDROID__
     if ((l.can_browse || !l.keep_folder.empty()) && l.sync == Sync::Off) {   // (#38; the save server does the same)

@@ -27,6 +27,7 @@
 #include "ini.h"
 #include "mods.h"
 #include "nl.h"
+#include "world_hud.h"
 #include "common/cityhash.h"
 #ifdef NL_HAVE_PNG
 #include <png.h>
@@ -280,6 +281,11 @@ std::unordered_set<u64> dump_seen, dump_hashes;   // texture contents offered, h
 std::atomic<unsigned> dumped{0}, dump_failed{0};
 unsigned dump_generation = 0;
 
+void Flip(std::vector<u8>& rgba, u32 w, u32 h) {   // its rows the other way round
+    const std::size_t row = std::size_t{w} * 4;
+    for (u32 y = 0; y < h / 2; ++y) std::swap_ranges(&rgba[y * row], &rgba[y * row] + row, &rgba[(h - 1 - y) * row]);
+}
+
 bool DecodePng(const fs::path& path, Image& out) {
 #ifdef NL_HAVE_PNG
     std::ifstream file(path, std::ios::binary);
@@ -370,13 +376,13 @@ void OriginalSize(const fs::path& path, u32& w, u32& h) {
 
 // Halves a replacement up to `times` times, never below the game's own size: each pixel the average of four, its color
 // weighted by their alpha (transparent texels' color, often black, then stays out of the edges)
-bool Shrink(Image& image, u32 min_w, u32 min_h, unsigned times) {
+bool Shrink(std::vector<u8>& rgba, u32& image_w, u32& image_h, u32 min_w, u32 min_h, unsigned times) {
     bool any = false;
-    for (; times && image.w % 2 == 0 && image.h % 2 == 0 && image.w / 2 >= min_w && image.h / 2 >= min_h; --times) {
-        const u32 w = image.w / 2, h = image.h / 2, src_w = image.w;
+    for (; times && image_w % 2 == 0 && image_h % 2 == 0 && image_w / 2 >= min_w && image_h / 2 >= min_h; --times) {
+        const u32 w = image_w / 2, h = image_h / 2, src_w = image_w;
         std::vector<u8> out(std::size_t{w} * h * 4);
         for (u32 y = 0; y < h; ++y) {
-            const u8* r0 = image.rgba.data() + (std::size_t{y} * 2) * src_w * 4;
+            const u8* r0 = rgba.data() + (std::size_t{y} * 2) * src_w * 4;
             const u8* r1 = r0 + std::size_t{src_w} * 4;
             u8* o = out.data() + std::size_t{y} * w * 4;
             for (u32 x = 0; x < w; ++x, r0 += 8, r1 += 8, o += 4) {
@@ -390,12 +396,40 @@ bool Shrink(Image& image, u32 min_w, u32 min_h, unsigned times) {
                 o[3] = static_cast<u8>((sum_a + 2) / 4);
             }
         }
-        image.rgba = std::move(out);
-        image.w = w;
-        image.h = h;
+        rgba = std::move(out);
+        image_w = w;
+        image_h = h;
         any = true;
     }
     return any;
+}
+
+// A sheet of the game's fonts drawn as in Super Mario 3D World (nl/world_hud.h), on a worker (lock not held). What isn't that
+// game's in it comes from a texture pack that has the sheet.
+bool DrawSheet(u64 key, Image& out) {
+    u32 w, h;
+    int fmt;
+    std::vector<u8> level0;
+    if (!NlHud::Original(key, &w, &h, &fmt, &level0)) return false;
+    fs::path file;
+    if (!files.empty()) {
+        const u64 hash = use_new_hash ? Common::CityHash64(reinterpret_cast<const char*>(level0.data()), level0.size()) : LegacyHash(level0.data(), w, h, fmt);
+        std::lock_guard<std::mutex> guard(lock);
+        if (const u64 pack = Resolve(hash)) file = files[pack];
+    }
+    Image pack;
+    NlHud::Picture from, made;
+    if (!file.empty() && DecodePng(file, pack)) {
+        Flip(pack.rgba, pack.w, pack.h);   // (the pictures here have their rows bottom-up, world_hud.cpp's as the data)
+        from = {pack.w, pack.h, std::move(pack.rgba)};
+    }
+    if (!NlHud::Make(key, from.rgba.empty() ? nullptr : &from, &made)) return false;
+    Flip(made.rgba, made.w, made.h);
+    if (detail_halvings) Shrink(made.rgba, made.w, made.h, w, h, detail_halvings);
+    out.w = made.w;
+    out.h = made.h;
+    out.rgba = std::move(made.rgba);
+    return true;
 }
 
 // Queues the PNG of a pack hash (lock held)
@@ -460,15 +494,16 @@ void Worker() {
             continue;
         }
         if (image.state != State::Queued) continue;
-        const fs::path path = files[key];
         const bool stage = stage_make && staged_bytes < StageBudget;
+        const auto file = files.find(key);
+        const fs::path path = file != files.end() ? file->second : fs::path();
         guard.unlock();
         Image decoded;
-        const bool ok = DecodePng(path, decoded);
-        if (ok && detail_halvings) {
+        const bool ours = NlHud::Ours(key), ok = ours ? DrawSheet(key, decoded) : DecodePng(path, decoded);
+        if (ok && !ours && detail_halvings) {
             u32 min_w, min_h;
             OriginalSize(path, min_w, min_h);
-            if (Shrink(decoded, min_w, min_h, detail_halvings)) shrunk++;
+            if (Shrink(decoded.rgba, decoded.w, decoded.h, min_w, min_h, detail_halvings)) shrunk++;
         }
         void* staged = ok && stage ? stage_make(decoded.rgba.data(), decoded.w, decoded.h) : nullptr;
         guard.lock();
@@ -481,7 +516,8 @@ void Worker() {
             loaded++;
         } else {
             image.state = State::Failed;
-            if (failed++ < 8) std::fprintf(stderr, "nl: texture %s could not be read\n", Utf8(path).c_str());
+            if (ours) std::fprintf(stderr, "nl: hud: a font sheet could not be drawn from Super Mario 3D World's\n");
+            else if (failed++ < 8) std::fprintf(stderr, "nl: texture %s could not be read\n", Utf8(path).c_str());
         }
     }
 }
@@ -546,6 +582,19 @@ extern "C" int nl_textures_add_pack(const char* dir) {
 extern "C" void nl_textures_start(void) {
     const char* settings = nl_settings_file();
     if (settings && *settings && NlIni::File(settings).Bool("native", "dump_textures", false)) nl_textures_set_dump(1);
+    if (settings && *settings) {
+        const int detail = static_cast<int>(NlIni::File(settings).Number("native", "texture_detail", 1));
+        detail_halvings = detail >= 4 ? 2 : detail >= 2 ? 1 : 0;
+        // the HUD's letters and pictures from Super Mario 3D World, when the player added them
+        NlHud::Start(FromUtf8(settings).parent_path(), [](const std::string& path) {
+            std::size_t size = 0;
+            uint8_t* data = nl_romfs_file(path.c_str(), &size);
+            NlWorld::Bytes bytes(data, data ? data + size : data);
+            std::free(data);
+            return bytes;
+        });
+        if (NlHud::Active()) StartWorkers();
+    }
 #ifndef NL_HAVE_PNG
     if (!files.empty()) std::fprintf(stderr, "nl: texture packs need libpng, which this build lacks\n");
     return;
@@ -553,8 +602,6 @@ extern "C" void nl_textures_start(void) {
     if (files.empty() || active) return;
     sync_find = std::getenv("PWR_TEXPACK_SYNC") != nullptr;
     if (settings && *settings) {
-        const int detail = static_cast<int>(NlIni::File(settings).Number("native", "texture_detail", 1));
-        detail_halvings = detail >= 4 ? 2 : detail >= 2 ? 1 : 0;
         if (detail_halvings) std::fprintf(stderr, "nl: texture packs at %s size\n", detail_halvings == 2 ? "a quarter" : "half");
     }
     StartWorkers();
@@ -616,7 +663,8 @@ extern "C" void nl_texture_dump(const uint8_t* level0, uint32_t w, uint32_t h, i
 
 extern "C" unsigned nl_textures_dumped(void) { return dumped.load(); }
 
-extern "C" int nl_textures_active(void) { return active.load(std::memory_order_relaxed); }
+extern "C" int nl_textures_active(void) { return active.load(std::memory_order_relaxed) || NlHud::Active(); }
+extern "C" unsigned nl_textures_version(void) { return NlHud::Active() ? NlHud::Version() : 0; }
 
 namespace { std::atomic<int> hidden{0}; }
 extern "C" int nl_textures_hidden(void) { return hidden.load(std::memory_order_relaxed); }
@@ -629,7 +677,18 @@ extern "C" int nl_textures_toggle_hidden(void) {
 
 extern "C" uint64_t nl_texture_find(const uint8_t* level0, uint32_t w, uint32_t h, int fmt, uint64_t content, int* pending) {
     *pending = 0;
-    if (!active.load(std::memory_order_relaxed) || fmt < 0 || fmt > 13 || !w || !h || (w % 8) || (h % 8)) return 0;
+    if (fmt < 0 || fmt > 13 || !w || !h || (w % 8) || (h % 8)) return 0;
+    if (NlHud::Active()) {   // (before the packs: the player chose it for this part of the HUD)
+        bool wait = false;
+        const u64 key = NlHud::Find(level0, w, h, fmt, content, &wait);
+        if (wait) *pending = 1;
+        if (key) {
+            std::lock_guard<std::mutex> guard(lock);
+            Request(key);
+        }
+        if (wait || key) return key;
+    }
+    if (!active.load(std::memory_order_relaxed)) return 0;
     const u64 seen = content ^ (static_cast<u64>(w) << 40) ^ (static_cast<u64>(h) << 20) ^ static_cast<u64>(fmt);
     const std::size_t bytes = std::size_t{w} * h * FormatBits[fmt] / 8;
     {

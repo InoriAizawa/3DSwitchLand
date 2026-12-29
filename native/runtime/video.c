@@ -2661,10 +2661,9 @@ int video_frame(void) {
         case SDL_KEYDOWN: case SDL_KEYUP:
             if (e.type == SDL_KEYDOWN && !e.key.repeat) nl_input_device(0, 0);   /* the keyboard names the buttons now */
             if (hotkey(&e.key)) break;
-            {   /* Samus Returns' touch navigation: T toggles it (Tab is Start); while on, the circle pad's keys or the arrows
+            {   /* Samus Returns' touch navigation (never on here): while on, the circle pad's keys or the arrows
                    move, A's key or Enter is the finger, B's key or Escape leaves (the pad's layout: A on the right, B below) */
                 SDL_Keycode c = e.key.keysym.sym; int down = e.type == SDL_KEYDOWN, ctl = input_key_control(c);
-                if (c == SDLK_t && ctl < 0) { if (down && !e.key.repeat) nl_touch_toggle(); break; }
                 if (nl_touch_active()) {
                     if (down && (c == SDLK_UP || ctl == C_CUP)) nl_touch_step(0, -1);
                     else if (down && (c == SDLK_DOWN || ctl == C_CDOWN)) nl_touch_step(0, 1);

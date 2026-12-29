@@ -100,6 +100,11 @@ enum HudPiece : int { HudCoins, HudItem, HudTime, HudCourse, HudMedals, HudLives
 enum HudPlace : int { HudHidden = -1, HudTopLeft, HudTopMiddle, HudTopRight, HudBottomLeft, HudBottomMiddle, HudBottomRight,
                       HudPlaces };
 inline std::atomic<int> hud_place[HudPieces] = {HudTopLeft, HudTopMiddle, HudTopRight, HudBottomLeft, HudBottomMiddle, HudBottomRight};
+/// 3DNewLand: whose picture the HUD's parts have (the text; the digits, coin and clock; the Star Medals; Mario's and Luigi's
+/// faces): 0 the game's own, 1 Super Mario 3D World's from the Switch version, 2 from the Wii U version (nl/world_hud.h); one
+/// that wasn't added: the other's. hud_worlds: which were added (1 << 1, 1 << 2).
+inline std::atomic<int> hud_from[4] = {1, 1, 1, 1};
+inline std::atomic<int> hud_worlds{0};
 
 /// Height of the bottom-screen panel (pause menu, file select...) relative to the game view.
 inline std::atomic<float> panel_scale{1.f};

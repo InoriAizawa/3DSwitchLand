@@ -1561,7 +1561,9 @@ int pica_top_hud_timer(float box[4]) {
     /* the timer rests in the HUD's upper right corner (x 0.98 and y -0.99 of its edges); anything else up there is not
        it: the binoculars' "Goal" sign, with the timer gone, had the touch screen's HUD placed by it, across the
        middle of their view (2026-12-06, the user's clip at 2:28) */
-    const int here = hud_tr_frame == g_pica_ui_frame && hud_tr[1] > hud_tr[0] && hud_tr[1] >= .9f * view[2] && hud_tr[2] <= -.9f * view[3];
+    /* (nor anything taller than its zoom, or beyond the screen's edge: the pieces would be sized by that, #52) */
+    const int here = hud_tr_frame == g_pica_ui_frame && hud_tr[1] > hud_tr[0] && hud_tr[1] >= .9f * view[2] && hud_tr[2] <= -.9f * view[3] &&
+                     hud_tr[1] - hud_tr[0] <= 1.35f * HUD_TIMER_H * view[0] && hud_tr[1] <= view[2] + .03f;
     if (!here) {
         if (!rest_ok || !zoomed || g_pica_ui_frame - seen > 15) { zoomed = 0; return 0; }   /* (blinked out: where it was) */
     } else {

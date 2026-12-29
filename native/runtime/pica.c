@@ -725,8 +725,14 @@ static int hud_replay(void) {
         looked_gen = rec_ready_gen;
     }
     const int n = looked_n;
-    float gb[HUD_GROUPS][4];
-    for (int g = 0; g < HUD_GROUPS; g++) { gb[g][0] = gb[g][2] = 1e9f; gb[g][1] = gb[g][3] = -1e9f; }
+    /* Each group's box is its layout's: how tall it is there (its rows on the touch screen) never changes, and how wide it
+       is is told by the draws within those rows alone. The rays and the ring that fly off a Star Medal as it is taken are
+       drawn with their group but don't count: with them in its box, the medals were drawn at half to a fifth of their size
+       as long as they showed (#78). The ring and the medals are always as wide, too. */
+    static const float rows[HUD_GROUPS][2] = { { -.732f, .548f }, { .682f, .975f }, { .683f, .958f }, { .683f, .958f } };
+    static const float across[HUD_GROUPS][2] = { { -.480f, .480f }, { 0.f, 0.f }, { -.287f, .275f }, { 0.f, 0.f } };
+    float gb[HUD_GROUPS][4], any[HUD_GROUPS][2];   /* (any: how wide with all of its draws, for a group with none within its rows) */
+    for (int g = 0; g < HUD_GROUPS; g++) { gb[g][0] = gb[g][2] = any[g][0] = 1e9f; gb[g][1] = gb[g][3] = any[g][1] = -1e9f; }
     for (int i = 0; i < n; i++) {
         const float *b = hud_box[i];
         int g = HUD_NONE;
@@ -739,10 +745,14 @@ static int hud_replay(void) {
         }
         hud_group[i] = (signed char)g;
         if (g != HUD_NONE) {
-            if (b[0] < gb[g][0]) gb[g][0] = b[0]; if (b[1] > gb[g][1]) gb[g][1] = b[1];
+            gb[g][0] = rows[g][0]; gb[g][1] = rows[g][1];
+            if (across[g][1] > across[g][0]) { gb[g][2] = across[g][0]; gb[g][3] = across[g][1]; continue; }
+            if (b[2] < any[g][0]) any[g][0] = b[2]; if (b[3] > any[g][1]) any[g][1] = b[3];
+            if (b[0] < rows[g][0] - .02f || b[1] > rows[g][1] + .02f) continue;
             if (b[2] < gb[g][2]) gb[g][2] = b[2]; if (b[3] > gb[g][3]) gb[g][3] = b[3];
         }
     }
+    for (int g = 0; g < HUD_GROUPS; g++) if (!(gb[g][3] > gb[g][2])) { gb[g][2] = any[g][0]; gb[g][3] = any[g][1]; }
     for (int i = n; i < HUD_MAX_DRAWS; i++) hud_group[i] = HUD_NONE;
     {   /* PWR_NL_HUDLOG=2: each touch-screen frame whose ring group differs from the one before, with every draw's box,
            texture and color buffer; =3: the draws with a VRAM texture every frame (tests) */
@@ -796,7 +806,7 @@ static int hud_replay(void) {
             told++;
             fprintf(stderr, "hud: timer x %.4f..%.4f y %.3f..%.3f; %d draws;", tb[0], tb[1], tb[2], tb[3], n);
             static const char *const name[HUD_GROUPS] = { "ring", "name", "medals", "lives" };
-            for (int g = 0; g < HUD_GROUPS; g++) fprintf(stderr, " %s x %.2f..%.2f y %.2f..%.2f scale %.3f %.3f at %.1f %.1f;", name[g], gb[g][0], gb[g][1], gb[g][2], gb[g][3],
+            for (int g = 0; g < HUD_GROUPS; g++) fprintf(stderr, " %s x %.3f..%.3f y %.3f..%.3f scale %.3f %.3f at %.1f %.1f;", name[g], gb[g][0], gb[g][1], gb[g][2], gb[g][3],
                                                        hud_place[g][0], hud_place[g][1], hud_place[g][2], hud_place[g][3]);
             fputc('\n', stderr);
         }

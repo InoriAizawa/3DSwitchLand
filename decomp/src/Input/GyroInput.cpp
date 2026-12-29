@@ -167,7 +167,7 @@ s32 nn::hid::GetGyroscope()
 nn::hid::GyroscopeReader::GyroscopeReader(nn::hid::AccelerometerReader* accelerometerReader, s32 gyroscope)
     : mAccelerometerReader(nn::hid::GetAccelerometer())
 {
-    s32 gyroscopeStatus[15];
+    s32 gyroscopeStatus[480];
     s32 b3b8[228];
     s32 v18;
     mIsFirstRead = true;

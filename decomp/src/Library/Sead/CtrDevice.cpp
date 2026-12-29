@@ -32,7 +32,7 @@ nn::hid::TouchPanel* nn::hid::GetTouchPanel()
 
 bool nn::hid::GyroscopeReader::ReadLatest(nn::hid::GyroscopeStatus* status)
 {
-    s32 gyroscopeStatus[15];
+    s32 gyroscopeStatus[480];
     s32 b3a0[228];
     if (mBufferedNum != 0) {
         field<s32>(b3a0, 0x38C) = 0;

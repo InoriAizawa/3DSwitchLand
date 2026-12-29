@@ -37,6 +37,7 @@ extern "C" int pica_vk_preload_progress(int* done, int* total);   // (#32) nativ
 #endif
 
 #ifdef NL_NATIVE
+extern "C" int nl_title_prompt(void);     // runtime/nl/screen.cpp
 extern "C" void nl_coop_want(int on);   // runtime/nl/coop.cpp
 extern "C" void nl_coop_ways(int share, int bounce);
 extern "C" int nl_coop_bubble(int p, const char** name);
@@ -764,12 +765,12 @@ void Overlay::DrawHint(float height) {
         hint_started = -1.0;
         return;
     }
-    // 3DNewLand: the title's own "Press A to Start!" is on the touch screen, which is not shown: the hint says it, with
-    // the buttons of the device in use (ButtonGlyphs::Keys: Enter on the keyboard)
+    // 3DNewLand: with the buttons of the device in use (ButtonGlyphs::Keys: Enter on the keyboard). Where the title's own
+    // "Press A to Start!" shows (screen.cpp nl_title_prompt), at the bottom left, the hint is at the top.
     const std::string choose = ButtonGlyphs::Keys("{Choose}"), settings = ButtonGlyphs::Keys("{Close}");
     const float px = 17.f * k, cap = 21.f * k, gap = 7.f * k, pad = 11.f * k;
     auto* draw = ImGui::GetForegroundDrawList();
-    const float y = height - 18.f * k - cap - pad;
+    const float y = nl_title_prompt() ? 18.f * k + pad : height - 18.f * k - cap - pad;
     const auto row = [&](bool shown) {   // (measured, then drawn)
         float x = 18.f * k + pad;
         const auto words = [&](const char* text) {

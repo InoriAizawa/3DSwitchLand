@@ -50,7 +50,7 @@ GameAddrOnce SensorPass{0x1ccde0};      // an actor's sensors: its attackSensor 
 GameAddrOnce SetNerve{0x280608};        // (an actor, its new state)
 GameAddrOnce MayHold{0x1d2d08}, BeginHold{0x1cd818};   // (an object's sensor, the player's): may it take hold of him; it does
 constexpr uint32_t MsgStand = 0x1b, MsgMayHold = 0x37;
-constexpr uint32_t Stands[] = {0x127254, 0x13a478, 0x147d40, 0x14a870, 0x2f5668};   // the receiveMsg that count who stands on them
+constexpr uint32_t Stands[] = {0x127254, 0x13a478, 0x147d38, 0x14a870, 0x2f5668};   // the receiveMsg that count who stands on them
 // The form a player keeps from course to course (small, fire, the tail, ...). The game has it twice, for its one player: in
 // a running record (KeepForm notes his form as a course ends; ForgetForms, which the first of the two runs into, empties
 // the record as a course begins: filled from the file again) and in his file, where a course that was cleared puts it
@@ -77,7 +77,7 @@ GameAddrOnce PuppetAction{0x327520}, PuppetSound{0x327560};
 GameAddrOnce GoalPole{0x3d4148};        // the goal pole's table; which kind it is, at its +0x64 (2: the last one, with Peach)
 // The voices: each brother's sounds are the same ones, played from his own bank. The game loads one brother's and has one
 // object put his bank in as a sound starts (Mario's leaves it as it is).
-GameAddrOnce Sounds{0x268e5c}, LoadBank{0x1df520}, LoadVoice{0x2f5478}, MarioVoice{0x3449a8}, LuigiVoice{0x3448c8}, LuigiVoices{0x41e270};
+GameAddrOnce Sounds{0x268e5c}, LoadBank{0x1df520}, LoadLuigi{0x2f5470}, LoadMario{0x2d2a3c}, MarioVoice{0x3449a8}, LuigiVoice{0x3448c8}, LuigiVoices{0x41e270};
 constexpr uint32_t MarioBank = 0x3000000, LuigiBank = 0x3000001, LoaderAt = 0x14;
 
 // The scene's lists of what it updates and draws each have a fixed room, made for one player ("player [Movement]" holds
@@ -626,12 +626,12 @@ void VoiceHook(CPU* c) {   // a sound starts (r1: its +0x14), with the bank of t
     c->r[0] = LuigiVoices;
     c->r[15] = LuigiVoice;
 }
-void VoicesHook(CPU* c) {   // a voice is loaded, with the bank it needs for one brother (r3: Luigi): for the other one first
+void VoicesHook(CPU* c) {   // a voice is loaded, with the bank it needs for one brother: for the other one first
     thread_local bool again;
     if (!wanted.load() || again) return;
     const CPU at = *c;
     again = true;
-    c->r[3] = !at.r[3];
+    c->r[15] = at.r[15] == LoadLuigi ? LoadMario : LoadLuigi;
     c->r[13] = (at.r[13] - 0x40) & ~7u;
     c->r[14] = EXIT_MAGIC;
     rt_run(c);
@@ -1130,7 +1130,7 @@ extern "C" void nl_coop_install(void) {
     ok = ok && rt_add_call_hook(KeepForm, KeepFormHook) && rt_add_call_hook(GiveForm, GiveFormHook) && rt_add_call_hook(FileForm, FileFormHook) && rt_add_call_hook(FileNone, FileNoneHook) &&
          rt_add_call_hook(ForgetForms, ForgetFormsHook) && rt_add_call_hook(ForgetForms2, ForgetFormsHook);
     ok = ok && rt_add_call_hook(ChangeByItem, ItemHook) && rt_add_call_hook(PuppetAction, PuppetHook) && rt_add_call_hook(PuppetSound, PuppetHook);
-    ok = ok && rt_add_call_hook(LoadVoice, VoicesHook) && rt_add_call_hook(MarioVoice, VoiceHook) && rt_add_call_hook(LuigiVoice, VoiceHook);
+    ok = ok && rt_add_call_hook(LoadLuigi, VoicesHook) && rt_add_call_hook(LoadMario, VoicesHook) && rt_add_call_hook(MarioVoice, VoiceHook) && rt_add_call_hook(LuigiVoice, VoiceHook);
     for (const uint32_t f : Stands) ok = ok && Rel(f) && rt_add_call_hook(Rel(f), StandHook);
     for (const uint32_t f : {Rel(Control.usa), Rel(AttackSensor.usa), Rel(ReceiveMsg.usa)}) ok = ok && rt_add_call_hook(f, PlayerHook);
     ok = ok && rt_add_call_hook(GetPlayer, [](CPU* c) {

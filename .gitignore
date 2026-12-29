@@ -1,0 +1,31 @@
+# Game data and anything derived from it. Never commit these.
+*.3ds
+*.cci
+*.cxi
+*.cia
+*.romfs
+*.bcfnt
+*.ips
+generated/
+extracted/
+userdata/
+
+# Console keys
+*.keys
+
+# Build output
+build*/
+dist*/
+*.o
+*.a
+*.elf
+*.nro
+*.nso
+*.nsp
+*.nacp
+*.log
+
+# Local, unpacked build dependencies
+/.deps/
+
+__pycache__/

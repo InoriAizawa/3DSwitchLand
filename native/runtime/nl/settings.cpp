@@ -46,6 +46,7 @@ void PlayerSettings::Load(const std::string& path) {
         if (v >= Presentation::HudHidden && v < Presentation::HudPlaces) hud_place[i] = v;
     }
     for (std::size_t i = 0; i < hud_from.size(); i++) hud_from[i] = std::clamp(static_cast<int>(file.Number("General", HudFromKeys[i], hud_from[i])), 0, 2);
+    number("hud_size", hud_size);
     number("panel_scale", panel_scale);
     flag("fit_pause", fit_pause);
     number("menu_backdrop", menu_backdrop);
@@ -139,6 +140,7 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("show_hud", show_hud);
     for (std::size_t i = 0; i < hud_place.size(); i++) number(HudKeys[i], hud_place[i]);
     for (std::size_t i = 0; i < hud_from.size(); i++) number(HudFromKeys[i], hud_from[i]);
+    number("hud_size", hud_size);
     number("panel_scale", panel_scale);
     flag("fit_pause", fit_pause);
     number("menu_backdrop", menu_backdrop);

@@ -145,6 +145,7 @@ void PlayerSettings::Load(const QString& path) {
         if (v >= Presentation::HudHidden && v < Presentation::HudPlaces) hud_place[i] = v;
     }
     for (std::size_t i = 0; i < hud_from.size(); i++) hud_from[i] = std::clamp(file.value(QString::fromLatin1(HudFromKeys[i]), hud_from[i]).toInt(), 0, 2);
+    hud_size = file.value(QStringLiteral("hud_size"), hud_size).toFloat();
     panel_scale = file.value(QStringLiteral("panel_scale"), panel_scale).toFloat();
     fit_pause = file.value(QStringLiteral("fit_pause"), fit_pause).toBool();
     menu_backdrop = file.value(QStringLiteral("menu_backdrop"), menu_backdrop).toFloat();
@@ -203,6 +204,7 @@ void PlayerSettings::Save(const QString& path) const {
     file.setValue(QStringLiteral("show_hud"), show_hud);
     for (std::size_t i = 0; i < hud_place.size(); i++) file.setValue(QString::fromLatin1(HudKeys[i]), hud_place[i]);
     for (std::size_t i = 0; i < hud_from.size(); i++) file.setValue(QString::fromLatin1(HudFromKeys[i]), hud_from[i]);
+    file.setValue(QStringLiteral("hud_size"), hud_size);
     file.setValue(QStringLiteral("panel_scale"), panel_scale);
     file.setValue(QStringLiteral("fit_pause"), fit_pause);
     file.setValue(QStringLiteral("menu_backdrop"), menu_backdrop);
@@ -291,6 +293,7 @@ void PlayerSettings::Publish() const {
     P::show_hud = s.show_hud;
     for (std::size_t i = 0; i < s.hud_place.size(); i++) P::hud_place[i] = s.hud_place[i];
     for (std::size_t i = 0; i < s.hud_from.size(); i++) P::hud_from[i] = s.hud_from[i];
+    P::hud_size = s.hud_size;
     P::panel_scale = s.panel_scale;
     P::fit_pause = s.fit_pause;
     P::menu_backdrop = s.menu_backdrop;

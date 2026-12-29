@@ -58,6 +58,7 @@ struct PlayerSettings {
     /// 3DNewLand: whose picture the HUD's parts have (Presentation::hud_from), HudFromKeys order: 0 the game's own, 1 Super
     /// Mario 3D World's (Switch), 2 (Wii U); the game's own while none was added
     std::array<int, 4> hud_from{1, 1, 1, 1};
+    float hud_size = 1.f;     ///< The size of a course's HUD, times the game's (#54)
     float panel_scale = 1.f;
     bool fit_pause = true;  ///< The pause screen laid out over the whole window, its pieces keeping their shape
     float menu_backdrop = .5f; ///< How dark the game behind the touch-screen menus is (nl_overlay_place)

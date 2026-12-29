@@ -266,6 +266,7 @@ extern "C" void nl_ui_edges(float* ex, float* ey) {
 
 // The HUD tab's places (#19): where a piece of a course's HUD goes (P::HudPiece; a P::HudPlace, -1 left out) and how many
 // pieces are in the same place nearer its edge (pica.c hud_replay: the touch screen's; pica_sw.c: the coins and the time).
+extern "C" float nl_hud_size(void) { return std::clamp(P::hud_size.load(std::memory_order_relaxed), .5f, 1.5f); }   // (#54)
 extern "C" int nl_hud_place(int piece, int* stack) {
     *stack = 0;
     if (piece < 0 || piece >= P::HudPieces || !P::show_hud.load(std::memory_order_relaxed)) return P::HudHidden;

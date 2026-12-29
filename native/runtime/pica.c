@@ -793,7 +793,8 @@ static int hud_replay(void) {
     }
     {   /* each group's place: its scale (across the 240, along the 400) and offset (top-screen buffer pixels) */
         float ux = 1.f, uy = 1.f; nl_ui_scale(&ux, &uy);
-        const float h = tb[1] - tb[0];
+        extern float nl_hud_size(void);
+        const float h = (tb[1] - tb[0]) * nl_hud_size();
         for (int g = 0; g < HUD_GROUPS; g++) {
             hud_place[g][0] = 0.f;
             const float *s = gb[g];

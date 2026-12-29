@@ -108,6 +108,7 @@ inline std::atomic<int> hud_worlds{0};
 
 /// Height of the bottom-screen panel (pause menu, file select...) relative to the game view.
 inline std::atomic<float> panel_scale{1.f};
+inline std::atomic<float> hud_size{1.f};   // (#54) a course's HUD, times the game's size
 /// The pause screen (the touch screen's menus over play) laid out over the whole window: its bars and backgrounds to
 /// the window's edges, its buttons, text and columns keeping their shape at the sides and middle, the map wider.
 inline std::atomic<bool> fit_pause{true};

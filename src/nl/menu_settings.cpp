@@ -733,6 +733,8 @@ void Overlay::PageHud(Edit& m) {
             p.hud_place = Standard.hud_place;
             m.player_changed = true;
         }
+        m.player_changed |= Rows::Number("HUD size", &p.hud_size, .5f, 1.5f, .05f, 1.f, "%.2f",
+                                         "How large the coins, the time and the rest of a course's HUD are, times the game's own size.");
     }
     if (m.emulator.ultrawide_option) {
         m.player_changed |= Rows::Switch("HUD within 16:9", &p.hud_within_16_9, false,

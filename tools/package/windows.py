@@ -60,6 +60,8 @@ def main():
     # the recompiler, as the launcher looks for it: recomp/tools/nl/recomp/build_module.py
     bundle = ROOT / 'tools/nl/recomp/bundle_files.txt'
     files = [l.strip() for l in bundle.read_text().splitlines() if l.strip() and not l.startswith('#')]
+    if not (ROOT / 'tools/nl/recomp/decomp.bin').is_file():
+        sys.exit('tools/nl/recomp/decomp.bin: missing, the decompiled game code (python tools/nl/decomp.py makes it)')
     for f in files:
         d = out / 'recomp' / f
         d.parent.mkdir(parents=True, exist_ok=True)

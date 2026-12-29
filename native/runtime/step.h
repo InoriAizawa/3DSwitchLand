@@ -17,6 +17,7 @@ extern "C" {
 
 /* kernel.c */
 int  k_step(void);                 /* step mode is on */
+int  k_threads_sp(uint32_t *sp, int n);   /* the sp of each thread, for step.c's dumps */
 void k_step_want(int on);          /* the next save state loaded starts in it */
 void k_step_end(void);             /* back to the normal clock and scheduling, from any thread; the game goes on */
 

@@ -199,6 +199,14 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     while (p + 8 <= end) {
         uint32_t param = LW(p), hdr = LW(p + 4);
         uint32_t id = hdr & 0xffff, mask = (hdr >> 16) & 15, extra = (hdr >> 20) & 0xff, consec = hdr >> 31;
+        if (extra > (end - p - 8) / 4) {   /* a command longer than what is left of the list: damaged, or the list's end not where it should be */
+            static int told;
+            if (told++ < 5) {
+                fprintf(stderr, "pica: list %u at %08x (%u bytes, after %u jumps): the command at +0x%x (%08x %08x) reaches past its end; the rest left out\n", n_lists, va, size, jumps, p - va, param, hdr);
+                if (getenv("PWR_FAULT_LOG")) { char fn[64]; snprintf(fn, sizeof fn, "bad_list_%d.bin", told); FILE *f = fopen(fn, "wb"); if (f) { fwrite(buf, 1, end - va, f); fclose(f); } }
+            }
+            break;
+        }
         if (extra && !consec && id - 0x2C1u < 8 && mask == 15 && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
             /* a run of float uniform words to one port: what write_reg does with each, without asking again every time */
             const uint8_t *more = buf + (p + 8 - va);

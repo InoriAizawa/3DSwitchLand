@@ -28,6 +28,8 @@
 #include "nl/nl.h"
 #include "cpu.h"
 
+extern "C" void rt_mem_commit(uint32_t addr, size_t len);   // (runtime.c)
+
 #ifndef NL_AOT_RUNTIME_SHA256
 #error "NL_AOT_RUNTIME_SHA256 must be defined (the SHA-256 of aot_runtime.h)"
 #endif
@@ -64,17 +66,23 @@ const NlAot::Module* module;
 bool code_modded;   // a game mod changed the code (rt_code_changed)
 const NlAot::RegionSpan* spans;   // each function's addresses (nl_aot_region_spans; libraries built before it lack it)
 NlAot::u32 span_count;
-std::vector<NlAot::Handler> arm_handlers; // by (pc - text base) / 4
+const NlAot::Decomp* decomp;      // the decompiled functions among them (nl_aot_decomp), or null
+// by (pc - text base) / 4, up to the end of the decompiled functions' own addresses; untouched parts cost no memory
+NlAot::Handler* arm_handlers;
+uint32_t code_span;                 // the bytes of addresses it covers
 std::unordered_map<uint32_t, NlAot::Handler> thumb_handlers;
 std::vector<uint8_t*> pages; // every guest page, straight into g_mem
 
 /// A time slice in ARM11 cycles: long-running code returns to the dispatcher this often (at loop
 /// heads), so other guest threads get a turn (kernel.c k_slice_end).
-constexpr uint64_t kSlice = 268'111'856ull / 1000; // about 1 ms of the 3DS's CPU
+// about 1 ms of the 3DS's CPU
+// (a test: PWR_TEST_SLICE=<ms>: longer ones, so that step mode's order of the threads doesn't hang on how many instructions
+// the code takes, and the recompiled and the decompiled code can be compared, byte by byte)
+const uint64_t kSlice = 268'111'856ull / 1000 * (std::getenv("PWR_TEST_SLICE") ? std::max(1, std::atoi(std::getenv("PWR_TEST_SLICE"))) : 1);
 
 NlAot::Handler Lookup(uint32_t pc, uint32_t thumb) {
     const uint32_t offset = pc - module->text_base;
-    if (offset >= module->text_size) {
+    if (offset >= code_span) {
         return nullptr;
     }
     if (thumb) {
@@ -120,6 +128,19 @@ bool WriteExclusive64(void*, uint32_t a, uint64_t v, uint64_t expected) {
                  why, c->r[15], c->thumb ? "Thumb" : "ARM", c->r[0], c->r[1], c->r[2], c->r[3], c->r[4],
                  c->r[5], c->r[6], c->r[7], c->r[8], c->r[9], c->r[10], c->r[11], c->r[12], c->r[13],
                  c->r[14]);
+    if (std::getenv("PWR_PEEK")) {      // (a test) what the registers point to
+        for (int i = 0; i < 15; ++i) {
+            const uint32_t a = c->r[i] & ~3u;
+            if (a < 0x3E1000 || a >= 0x18000000 || (a >= 0x432000 && a < 0x08000000)) continue;
+            std::fprintf(stderr, "    r%d %08x:", i, a);
+            for (int k = 0; k < 32; ++k) {
+                uint32_t v;
+                std::memcpy(&v, g_mem + a + 4 * k, 4);
+                std::fprintf(stderr, " %08x", v);
+            }
+            std::fputc('\n', stderr);
+        }
+    }
     if (const char* out = std::getenv("NL_NATIVE_ENTRIES_OUT")) {
         // Like the emulator's recomp-jit-entries file: build_module.py --extra takes it.
         if (FILE* f = std::fopen(out, "a")) {
@@ -211,6 +232,8 @@ int InterpretUntilKnown(CPU* c, NlAot::Ctx& ctx) {
 
 } // namespace
 
+#include "shadow_check.h"   // (a test: PWR_SHADOW)
+
 extern "C" void rt_set_call_hook(uint32_t pc, void (*fn)(CPU*)) {
     hook_fn = fn;
     hook_pc = fn ? pc : 0xFFFFFFFFu;
@@ -218,6 +241,11 @@ extern "C" void rt_set_call_hook(uint32_t pc, void (*fn)(CPU*)) {
 // another hook (on an ARM function's entry); 0 when the table is full. Set before the game runs the function.
 extern "C" int rt_add_call_hook(uint32_t pc, void (*fn)(CPU*)) {
     if (hook_count == kMaxHooks || !fn) return 0;
+    static const bool tell = std::getenv("PWR_HOOK_LIST") != nullptr;   // (a test: tools/nl/recomp/decomp_keep.txt)
+    if (tell) std::fprintf(stderr, "hook: %08x\n", pc);
+    if (module && !Lookup(pc, 0)) {   // (a place inside a function that runs from the decompiled source has none)
+        std::fprintf(stderr, "native: a hook at %08x, where the native code has no entry: it never runs\n", pc);
+    }
     hook_pcs[hook_count] = pc; hook_fns[hook_count] = fn; hook_count++;
     hook_bits |= 1ull << ((pc >> 2) & 63);
     return 1;
@@ -267,6 +295,11 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
     auto get = reinterpret_cast<const NlAot::Module* (*)()>(dlsym(lib, "nl_aot_module"));
     auto get_spans = reinterpret_cast<const NlAot::RegionSpan* (*)(NlAot::u32*)>(dlsym(lib, "nl_aot_region_spans"));
 #endif
+#ifdef _WIN32
+    auto get_decomp = reinterpret_cast<const NlAot::Decomp* (*)()>(GetProcAddress(lib, "nl_aot_decomp"));
+#else
+    auto get_decomp = reinterpret_cast<const NlAot::Decomp* (*)()>(dlsym(lib, "nl_aot_decomp"));
+#endif
     if (get_spans) spans = get_spans(&span_count);
     module = get ? get() : nullptr;
     if (!module || module->version != NlAot::kModuleVersion ||
@@ -288,13 +321,29 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
         module = nullptr;
         return -1;
     }
-    arm_handlers.assign(module->text_size / 4 + 1, nullptr);
+    decomp = get_decomp ? get_decomp() : nullptr;
+    code_span = decomp ? decomp->base + decomp->size - module->text_base : module->text_size;
+    arm_handlers = static_cast<NlAot::Handler*>(std::calloc(code_span / 4 + 1, sizeof *arm_handlers));
+    if (!arm_handlers) {
+        std::fprintf(stderr, "native: out of memory\n");
+        module = nullptr;
+        return -1;
+    }
+    if (decomp) {   // the constants its code reads through pointers, where it looks for them
+        const NlAot::u32* w = decomp->words;
+        for (uint32_t i = 0; i < decomp->run_count; ++i) {
+            const auto& run = decomp->runs[i];
+            rt_mem_commit(run.address, run.count * 4u);
+            std::memcpy(g_mem + run.address, w, run.count * 4u);
+            w += run.count;
+        }
+    }
     size_t entries = 0;
     for (uint32_t s = 0; s < module->shard_count; ++s) {
         const auto& shard = module->shards[s];
         for (uint32_t i = 0; i < *shard.count; ++i) {
             const auto& e = shard.entries[i];
-            if (!e.handler || e.pc - module->text_base >= module->text_size) {
+            if (!e.handler || e.pc - module->text_base >= code_span) {
                 continue;
             }
             if (e.thumb) {
@@ -311,6 +360,63 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
     }
     std::fprintf(stderr, "native: %zu entry points in %u shards from %s\n", entries,
                  module->shard_count, path);
+    if (const char* off = decomp ? std::getenv("PWR_DECOMP_OFF") : nullptr) {
+        // (a test: PWR_DECOMP_OFF=<from>-<to>[,...] in hex: the decompiled functions of those addresses in the game give way
+        // to the game's own code, on the interpreter, to find the one that is wrong; with PWR_DECOMP_OLD=<a library built
+        // without decomp.bin> to that library's recompiled code, as fast as before)
+        size_t count = 0;
+        const NlAot::Module* old = nullptr;
+#ifdef _WIN32
+        if (const char* path_old = std::getenv("PWR_DECOMP_OLD")) {
+            HMODULE lib = LoadLibraryExA(path_old, nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+            auto get_old = lib ? reinterpret_cast<const NlAot::Module* (*)()>(GetProcAddress(lib, "nl_aot_module")) : nullptr;
+            old = get_old ? get_old() : nullptr;
+            if (old && (old->ctx_size != sizeof(NlAot::Ctx) || old->text_base != module->text_base)) old = nullptr;
+            std::fprintf(stderr, "native: PWR_DECOMP_OLD: %s\n", old ? "loaded" : "doesn't fit");
+        }
+#endif
+        std::unordered_set<NlAot::Handler> ours;
+        for (uint32_t i = 0; i < decomp->piece_count; ++i) ours.insert(arm_handlers[(decomp->pieces[i].address - module->text_base) / 4]);
+        for (const char* p = off; *p;) {
+            char* e;
+            const uint32_t lo = static_cast<uint32_t>(std::strtoul(p, &e, 16));
+            const uint32_t hi = *e == '-' ? static_cast<uint32_t>(std::strtoul(e + 1, &e, 16)) : lo + 4;
+            for (uint32_t a = std::max(lo, module->text_base) & ~3u; a < hi && a < module->text_base + module->text_size; a += 4) {
+                NlAot::Handler& h = arm_handlers[(a - module->text_base) / 4];
+                if (h && ours.count(h)) { h = nullptr; ++count; }
+            }
+            for (auto it = thumb_handlers.begin(); it != thumb_handlers.end();) {
+                if (it->first >= lo && it->first < hi && ours.count(it->second)) { it = thumb_handlers.erase(it); ++count; }
+                else ++it;
+            }
+            for (uint32_t k = 0; old && k < old->shard_count; ++k)
+                for (uint32_t i = 0; i < *old->shards[k].count; ++i) {
+                    const auto& o = old->shards[k].entries[i];
+                    if (!o.handler || o.pc < lo || o.pc >= hi || o.pc - module->text_base >= module->text_size) continue;
+                    if (o.thumb) thumb_handlers.emplace(o.pc, o.handler);
+                    else if (NlAot::Handler& h = arm_handlers[(o.pc - module->text_base) / 4]; !h) h = o.handler;
+                }
+            if (e == p) break;
+            p = *e == ',' ? e + 1 : e;
+        }
+        quiet_spans.push_back({module->text_base, module->text_base + module->text_size});
+        std::fprintf(stderr, "native: %zu decompiled functions turned off (PWR_DECOMP_OFF)\n", count);
+    }
+#ifdef _WIN32
+    if (const char* game = std::getenv("PWR_SHADOW")) shadow.Load(game);
+#endif
+    if (decomp) {
+        std::fprintf(stderr, "native: %u of the game's functions run from the decompiled source, the rest are recompiled\n",
+                     decomp->functions);
+    } else {
+        std::fprintf(stderr, "native: all of the game's functions are recompiled ones\n");
+    }
+    if (std::getenv("PWR_TEST_COURSE")) {   // <number> (a test, USA): whatever course is entered on the world map, that one starts (world x 8 + course, both from 0)
+        rt_add_call_hook(0x257D88, [](CPU* c) {   // ProductStageStartParam::setCourse
+            c->r[1] = static_cast<uint32_t>(std::atoi(std::getenv("PWR_TEST_COURSE")));
+            std::fprintf(stderr, "test: course %u-%u instead\n", c->r[1] / 8 + 1, c->r[1] % 8 + 1);
+        });
+    }
     if (const char* list = std::getenv("PWR_CALL_TRACE")) {   // <hex>[,<hex>...]: each call of those ARM functions
         for (const char* p = list; *p;) {
             char* end;
@@ -343,9 +449,9 @@ static std::pair<size_t, size_t> TurnOff(const std::vector<uint32_t>& words, boo
         if (const NlAot::Handler h = Lookup(s.entry, s.thumb)) off.insert(h);
     }
     size_t entries = 0;
-    for (auto& h : arm_handlers) {
-        if (h && off.count(h)) {
-            h = nullptr;
+    for (NlAot::Handler* h = arm_handlers; h != arm_handlers + code_span / 4; ++h) {
+        if (*h && off.count(*h)) {
+            *h = nullptr;
             ++entries;
         }
     }
@@ -384,7 +490,9 @@ extern "C" void rt_code_changed(uint32_t base, const uint8_t* original, uint32_t
     if (!module) return;
     code_modded = true;
     std::vector<uint32_t> changed;
-    for (uint32_t a = module->text_base; a + 4 <= module->text_base + module->text_size; a += 4) {
+    // (past the code too: a decompiled function has copies of the game's texts it uses, and gives way when one changes)
+    const uint32_t end = std::max(module->text_base + module->text_size, decomp ? base + original_size : 0u);
+    for (uint32_t a = module->text_base; a + 4 <= end; a += 4) {
         const uint32_t at = a - base;
         uint32_t was = 0, now = 0;
         if (at + 4 <= original_size) std::memcpy(&was, original + at, 4);
@@ -426,6 +534,44 @@ extern "C" void rt_interp_test(void) {
 
 extern "C" int rt_has_code(uint32_t pc) {
     return module && Lookup(pc & ~1u, pc & 1) != nullptr;
+}
+
+extern "C" uint64_t rt_decomp_hash(void) {
+    if (!decomp) return 0;
+    uint64_t hash = 14695981039346656037ull;
+    const auto add = [&hash](uint32_t v) { hash = (hash ^ v) * 1099511628211ull; };
+    add(decomp->functions);
+    const NlAot::u32* w = decomp->words;
+    for (uint32_t i = 0; i < decomp->run_count; ++i) {   // their constants...
+        const auto& run = decomp->runs[i];
+        add(run.address);
+        for (uint32_t k = 0; k < run.count; ++k) add(*w++);
+    }
+    for (uint32_t i = 0; i < decomp->piece_count; ++i) {   // ...and each one's code
+        add(decomp->pieces[i].address);
+        add(decomp->pieces[i].hash);
+    }
+    return hash;
+}
+// The decompiled functions' own addresses ([*lo, *hi); both 0 without them): not the game's memory (state.c).
+extern "C" void rt_decomp_range(uint32_t* lo, uint32_t* hi) {
+    *lo = decomp ? decomp->base : 0;
+    *hi = decomp ? decomp->base + decomp->size : 0;
+}
+
+// What code is at an address of theirs that a thread can return to: a number that is the same only for the same code (0:
+// none). The address in the function counts, too.
+extern "C" uint32_t rt_decomp_code_at(uint32_t pc) {
+    if (!decomp || pc - decomp->base >= decomp->size || (pc & 3) || !arm_handlers[(pc - module->text_base) / 4]) {
+        return 0;
+    }
+    const auto* end = decomp->pieces + decomp->piece_count;
+    const auto* p = std::upper_bound(decomp->pieces, end, pc, [](uint32_t a, const NlAot::DecompPiece& q) { return a < q.address; });
+    if (p == decomp->pieces || pc - (p - 1)->address >= (p - 1)->size) {
+        return 0;
+    }
+    const uint32_t h = (p - 1)->hash ^ ((pc - (p - 1)->address) * 0x9E3779B1u);
+    return h ? h : 1;
 }
 
 extern "C" void rt_cpu_init(CPU* c, uint32_t entry) {
@@ -514,23 +660,70 @@ void FuncCountNote(uint32_t pc) {
     func_count.state.store(2, std::memory_order_relaxed);
     if (!func_count.counts[pc]++) func_count.first[pc] = t;
 }
+
+// PWR_CALL_LOG=<file>[,<calls>] (a test): each entry of the game's code through the dispatcher goes to a file, 9 words each
+// (a thread's number, pc, r0-r3, sp, lr, s0), up to that many (20 million): the decompiled functions' calls next to the
+// recompiled ones' show the first that differs (tools/nl/decomp_trace.py).
+std::FILE* call_log = nullptr;
+std::mutex call_log_lock;
+uint64_t call_log_left = 0;
+const bool call_log_on = [] {
+    const char* e = std::getenv("PWR_CALL_LOG");
+    if (!e || !*e) return false;
+    std::string path = e;
+    call_log_left = 20000000;
+    if (const size_t comma = path.rfind(','); comma != std::string::npos) {
+        call_log_left = std::strtoull(path.c_str() + comma + 1, nullptr, 10);
+        path.resize(comma);
+    }
+    call_log = std::fopen(path.c_str(), "wb");
+    return call_log != nullptr;
+}();
+void CallLogNote(const NlAot::Ctx& c) {
+    static std::atomic<uint32_t> threads{0};
+    thread_local const uint32_t thread = threads.fetch_add(1);
+    if (c.r[15] - module->text_base >= module->text_size) return;   // (not the decompiled functions' own addresses)
+    const uint32_t s0 = c.s[0];
+    const uint32_t words[9] = {thread, c.r[15] | c.thumb, c.r[0], c.r[1], c.r[2], c.r[3], c.r[13], c.r[14], s0};
+    std::lock_guard<std::mutex> g(call_log_lock);
+    if (!call_log_left) return;
+    std::fwrite(words, sizeof words, 1, call_log);
+    if (!--call_log_left || (call_log_left & 0xFFF) == 0) std::fflush(call_log);
+}
 }  // namespace
 
 extern "C" void rt_run(CPU* c) {
     auto& ctx = *reinterpret_cast<NlAot::Ctx*>(c);
     GuestMxcsr mxcsr(ctx.fpscr);
     struct Depth {   // save states never stop a thread inside a nested call (kernel.c k_freeze)
+#ifdef _WIN32
+        Depth() { k_nest(1); ++Shadow::depth; }
+        ~Depth() { if (shadow.on) shadow.Drop(); --Shadow::depth; k_nest(-1); }
+#else
         Depth() { k_nest(1); }
         ~Depth() { k_nest(-1); }
+#endif
     } depth;
     for (;;) {
         if (ctx.r[15] == EXIT_MAGIC || k_abandoned()) {
             return;
         }
+#ifdef _WIN32
+        if (shadow.on && shadow.Trying()) {
+            ctx.budget = Shadow::kMost;   // (kernel.c sets it to 0 for another thread's turn, which waits here)
+            if (ctx.ticks >= Shadow::kMost) {   // (it takes too long, or never ends)
+                shadow.Leave(ctx, "stuck", 0);
+                continue;
+            }
+            ctx.exit = NlAot::Exit::Branch;
+        } else
+#endif
+        {
         k_ticks_note(ctx.ticks);
         ctx.ticks = 0;
         ctx.budget = k_preempt_take() ? 0 : kSlice;
         ctx.exit = NlAot::Exit::Branch;
+        }
         NlAot::Handler handler;
         while ((handler = Lookup(ctx.r[15], ctx.thumb)) != nullptr) {
             if (ctx.r[15] == hook_pc && !ctx.thumb) {
@@ -546,6 +739,10 @@ extern "C" void rt_run(CPU* c) {
                 if (ctx.r[15] != at) continue;   // the hook ran the function itself, or answered for it (nl/coop.cpp)
             }
             if (func_count.state.load(std::memory_order_relaxed) != 0) FuncCountNote(ctx.r[15] | ctx.thumb);
+            if (call_log_on) CallLogNote(ctx);
+#ifdef _WIN32
+            if (shadow.on) handler = shadow.Step(ctx, handler);
+#endif
             handler(ctx);
             if (ctx.exit != NlAot::Exit::Branch || ctx.ticks >= ctx.budget) {
                 break;
@@ -555,6 +752,9 @@ extern "C" void rt_run(CPU* c) {
             if (ctx.r[15] == EXIT_MAGIC) {
                 return;
             }
+#ifdef _WIN32
+            if (shadow.on && shadow.Leave(ctx, "lost", ctx.r[15])) continue;
+#endif
             // Code the module lacks (reached only through a pointer computed at run time): the emulator-based
             // build runs it on its JIT; here the fallback interpreter runs it until it reaches the module's code.
             NoteMissing(c);
@@ -567,6 +767,16 @@ extern "C" void rt_run(CPU* c) {
                 continue;
             }
         }
+#ifdef _WIN32
+        if (shadow.on && shadow.Trying()) {
+            if (ctx.exit == NlAot::Exit::Branch) continue;
+            if (ctx.exit == NlAot::Exit::Svc && ctx.svc == 0x28) {   // (svcGetSystemTick)
+                if (!shadow.Second()) { rt_svc(c, ctx.svc, ctx.r[15] - (ctx.thumb ? 2 : 4)); shadow.Tick(ctx); continue; }
+                if (shadow.TickAgain(ctx)) continue;
+            }
+            if (shadow.Leave(ctx, ctx.exit == NlAot::Exit::Svc ? "svc" : "patched", ctx.svc)) continue;
+        }
+#endif
         switch (ctx.exit) {
         case NlAot::Exit::Branch:
             // The slice ran out: a scheduling point, like a system call.
@@ -687,7 +897,7 @@ extern "C" void nl_watch_tick(void) {
             if (fp) {
                 fp_at = std::atof(e);
                 if (watch_handlers.empty()) {
-                    for (uint32_t i = 0; i < arm_handlers.size(); ++i)
+                    for (uint32_t i = 0; i < code_span / 4; ++i)
                         if (arm_handlers[i]) watch_handlers.push_back({reinterpret_cast<uintptr_t>(arm_handlers[i]), module->text_base + 4 * i});
                     for (auto& [pc, h] : thumb_handlers) watch_handlers.push_back({reinterpret_cast<uintptr_t>(h), pc});
                     std::sort(watch_handlers.begin(), watch_handlers.end());
@@ -707,7 +917,7 @@ extern "C" void nl_watch_tick(void) {
         watch_guest = static_cast<uint32_t>(std::strtoul(e, &end, 16));
         at = *end == '@' ? std::atof(end + 1) : 0.0;
         watch_rw = std::strstr(e, ":rw") != nullptr; watch_game = std::strstr(e, ":game") != nullptr;
-        for (uint32_t i = 0; i < arm_handlers.size(); ++i)
+        for (uint32_t i = 0; i < code_span / 4; ++i)
             if (arm_handlers[i]) watch_handlers.push_back({reinterpret_cast<uintptr_t>(arm_handlers[i]), module->text_base + 4 * i});
         for (auto& [pc, h] : thumb_handlers) watch_handlers.push_back({reinterpret_cast<uintptr_t>(h), pc});
         std::sort(watch_handlers.begin(), watch_handlers.end());

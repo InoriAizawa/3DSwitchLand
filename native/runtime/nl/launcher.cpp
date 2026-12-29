@@ -871,6 +871,18 @@ void CheckCode() {
         const std::string json = ReadText(S.user / "nl" / CodeFolder / "module.json");
         const std::string runtime = JsonValue(json, "runtime_sha256"), built = JsonValue(json, "built");
         code = runtime == NL_AOT_RUNTIME_SHA256 ? Code::Ready : Code::Outdated;
+        // The USA release's functions come from the decompiled source (recomp/tools/nl/recomp/decomp.bin, beside
+        // build_module.py): code built without them, or with another version's, is built again. A phone has no recompiler
+        // beside it: its code is the PC's
+        if (code == Code::Ready && g_release == NL_USA) {
+            static const std::string shipped = [] {
+                const fs::path script = Scripts();
+                std::error_code e;
+                const fs::path file = script.parent_path() / "decomp.bin";
+                return !script.empty() && fs::is_regular_file(file, e) ? Sha256(file).substr(0, 16) : std::string{};
+            }();
+            if (!shipped.empty() && JsonValue(json, "decomp") != shipped) code = Code::Outdated;
+        }
         if (!built.empty()) note = "Built " + built + (code == Code::Ready ? "." : " for another version of 3dnewland.");
         // made from the game file's release (dump.h): another's code does not fit it (the game refuses it,
         // dispatch.cpp). Built before 3dnewland knew more than one: the USA release's

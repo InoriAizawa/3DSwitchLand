@@ -4,7 +4,7 @@
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
 project(nl_native C CXX)
-set(NL_NATIVE_VERSION "0.2.3a")   # the launcher shows it; the native code's module.json records it
+set(NL_NATIVE_VERSION "0.2.3b")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp)
 set(NL_UPDATE_REPO "gminustwo/3DNewLand" CACHE STRING "GitHub repository whose releases the launcher offers as updates")
@@ -329,6 +329,34 @@ string(REPLACE "\r" "" NL_VSGEN_TEXT "${NL_VSGEN_TEXT}")
 string(SHA256 NL_VSGEN_SHA256 "${NL_VSGEN_TEXT}")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/runtime/pica_vsgen.c)
 set_source_files_properties(runtime/pica_vsgen.c PROPERTIES COMPILE_DEFINITIONS NL_VSGEN_SHA256="${NL_VSGEN_SHA256}")
+# The USA release's game code comes from the decompiled source in decomp/: tools/nl/decomp.py compiles it into decomp.bin,
+# beside the recompiler, which builds the player's code from it (and from the player's dump, what it lacks). It needs Python
+# and a recent clang with the ARM target; a file made from the same sources on another machine is taken as it is.
+set(NL_DECOMP "auto" CACHE STRING "auto: decomp/ if this machine can; ON: an error if it can't; OFF: only recompiled code")
+set(NL_DECOMP_BIN ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/recomp/decomp.bin)
+if(NL_DECOMP STREQUAL "OFF")
+    file(REMOVE ${NL_DECOMP_BIN} ${NL_DECOMP_BIN}.sum)
+elseif(NOT CMAKE_CROSSCOMPILING)
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_FOUND)
+        file(GLOB_RECURSE NL_DECOMP_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/src/* ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/include/*
+             ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/config/*)
+        set(NL_DECOMP_ARGS "")
+        if(NL_DECOMP STREQUAL "auto")
+            set(NL_DECOMP_ARGS --auto)
+        endif()
+        add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/decomp.py --work ${CMAKE_CURRENT_BINARY_DIR}/decomp ${NL_DECOMP_ARGS}
+            COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            DEPENDS ${NL_DECOMP_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/decomp.py ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/decomp_keep.txt
+            COMMENT "The decompiled game code" VERBATIM)
+        add_custom_target(nl-decomp ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp)
+    elseif(NOT NL_DECOMP STREQUAL "auto")
+        message(FATAL_ERROR "NL_DECOMP: needs Python 3")
+    else()
+        message(STATUS "3dnewland: no Python 3, the game's code is recompiled only")
+    endif()
+endif()
 # The settings overlay is the emulator-based build's (src/nl/overlay.cpp) on Dear ImGui (externals/nl-imgui, unmodified
 # upstream, MIT), its Vulkan functions loaded at run time as there.
 set(NL_IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../externals/nl-imgui)

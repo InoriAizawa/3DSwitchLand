@@ -28,6 +28,7 @@ void PlayerSettings::Load(const std::string& path) {
     flag("fill_16_10", fill_16_10);
     fill_16_10 = fill_16_10 && widescreen;   // the same: it keeps 16:9's width
     flag("aspect_4_3", aspect_4_3);
+    flag("camera_lock", camera_lock);
     number("camera_zoom", camera_zoom);
     camera_zoom = std::clamp(camera_zoom, CameraZoomMin, CameraZoomMax);
     flag("wide_culling", wide_culling);
@@ -126,6 +127,7 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("ultrawide", ultrawide);
     flag("fill_16_10", fill_16_10);
     flag("aspect_4_3", aspect_4_3);
+    flag("camera_lock", camera_lock);
     number("camera_zoom", camera_zoom);
     flag("wide_culling", wide_culling);
     number("hud_scale", hud_scale);

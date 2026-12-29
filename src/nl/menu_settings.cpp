@@ -589,6 +589,9 @@ void Overlay::PageDisplay(Edit& m) {
         on_off("4:3 mode", p.aspect_4_3, false, "A 4:3 view: the 3DS's width with a quarter more of the level above and below. It fills a 4:3 screen, with "
                                                 "bars at the sides of a wider one. Widescreen, ultrawide and Fill 16:10 wait while it's on.");
     }
+    m.player_changed |= Rows::Switch("Camera keeps to Mario", &p.camera_lock, false,
+                                     "The game moves its camera before Mario: as he runs he is a little ahead of it, and as he stops it catches up. On, it "
+                                     "stays right with him. Off while you play online.");
     // (#13) Samus Returns' Camera zoom: here the course camera's field of view (nl/camera_fov.cpp)
     m.player_changed |= Rows::Number("Camera zoom", &p.camera_zoom, CameraZoomMin, CameraZoomMax, .05f, 1.f, "%.2f",
                                      "The camera in a course: below 1 it takes in more around Mario (0.70 the widest), above 1 it comes closer. 1 is "

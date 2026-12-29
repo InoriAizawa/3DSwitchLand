@@ -128,6 +128,7 @@ void PlayerSettings::Load(const QString& path) {
     QSettings file(path, QSettings::IniFormat);
     widescreen = file.value(QStringLiteral("widescreen"), widescreen).toBool();
     ultrawide = file.value(QStringLiteral("ultrawide"), ultrawide).toBool() && widescreen;   // never on without 16:9
+    camera_lock = file.value(QStringLiteral("camera_lock"), camera_lock).toBool();
     camera_zoom = std::clamp(file.value(QStringLiteral("camera_zoom"), camera_zoom).toFloat(),
                              CameraZoomMin, CameraZoomMax);
     hud_scale = file.value(QStringLiteral("hud_scale"), hud_scale).toFloat();
@@ -191,6 +192,7 @@ void PlayerSettings::Save(const QString& path) const {
     QSettings file(path, QSettings::IniFormat);
     file.setValue(QStringLiteral("widescreen"), widescreen);
     file.setValue(QStringLiteral("ultrawide"), ultrawide);
+    file.setValue(QStringLiteral("camera_lock"), camera_lock);
     file.setValue(QStringLiteral("camera_zoom"), camera_zoom);
     file.setValue(QStringLiteral("hud_scale"), hud_scale);
     file.setValue(QStringLiteral("hud_opacity"), hud_opacity);
@@ -279,6 +281,7 @@ void PlayerSettings::Publish() const {
 #endif
     if (!held) {
         P::zoom = s.camera_zoom;
+        P::camera_lock = s.camera_lock;
         P::wide_culling = s.wide_culling;
     }
     P::hud_scale = s.hud_scale;

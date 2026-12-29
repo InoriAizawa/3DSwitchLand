@@ -80,6 +80,7 @@ def main():
     shutil.copy2(ROOT / 'native/LICENSE', out / 'LICENSE-GPL-3.0.txt')
     shutil.copy2(ROOT / 'license.txt', out / 'LICENSE-GPL-2.0.txt')
     shutil.copy2(ROOT / 'externals/nl-imgui/LICENSE.txt', out / 'LICENSE-Dear-ImGui.txt')
+    shutil.copy2(ROOT / 'externals/inter/OFL.txt', out / 'LICENSE-Inter-OFL.txt')   # the menu's letters
     for f in sorted((ROOT / 'build/netdeps-win/licenses').glob('*')):   # online co-op's libraries (tools/build_netdeps.sh; linked in with -DNL_NETDEPS)
         shutil.copy2(f, out / f'LICENSE-online-{f.name}')
     shutil.copy2(ROOT / 'native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt', out / 'LICENSE-AMD-FidelityFX.txt')

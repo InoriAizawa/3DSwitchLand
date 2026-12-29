@@ -14,12 +14,15 @@ runs on a native runtime that stands in for the console's hardware. That is the 
 16,778 of its 17,670 functions run from the decompiled source, and the launcher recompiles the rest
 from your copy. The **European, Japanese, Korean and
 Taiwanese releases** still run recompiled code: all of it is translated from your copy's machine code.
+See [The decompilation](#the-decompilation).
 
 **3DNewLand does not include any copyrighted assets.** You need your own copy of the game: a decrypted dump of
 *Super Mario 3D Land*, from which the launcher builds the native code once.
 
 ## Features
 
+- **Decompiled, not emulated**: the USA release plays from C++ source that anyone can read, in this repository, made into
+  code for your computer's own processor. See [The decompilation](#the-decompilation).
 - **One screen** in every view: the game's menus, notices and file select appear in the
   middle of the picture (a pause menu as its buttons alone); the stocked item and the camera's
   turns are buttons. **3DS mode** shows the game as the 3DS does instead: both screens, the top
@@ -72,13 +75,13 @@ Taiwanese releases** still run recompiled code: all of it is translated from you
 
 These releases of the game work, each in its own languages (**Language**, on the start screen's settings, the Game tab):
 
-| Release | Revision | Languages |
-| --- | --- | --- |
-| USA (CTR-P-AREE) | 1 | English, French, Spanish |
-| Europe (CTR-P-AREP) | 2 | English, French, German, Spanish, Italian, Dutch, Portuguese, Russian |
-| Japan (CTR-P-AREJ) | 2 | Japanese |
-| Korea (CTR-P-AREK) | the first | Korean |
-| Taiwan (CTR-P-AREW) | the first | Traditional Chinese, English |
+| Release | Revision | Languages | The game's code |
+| --- | --- | --- | --- |
+| USA (CTR-P-AREE) | 1 | English, French, Spanish | Decompiled |
+| Europe (CTR-P-AREP) | 2 | English, French, German, Spanish, Italian, Dutch, Portuguese, Russian | Recompiled |
+| Japan (CTR-P-AREJ) | 2 | Japanese | Recompiled |
+| Korea (CTR-P-AREK) | the first | Korean | Recompiled |
+| Taiwan (CTR-P-AREW) | the first | Traditional Chinese, English | Recompiled |
 
 Other revisions of them (the first USA printing, for example) are not supported: the launcher says so when it builds
 the native code. A save works in every release. The native code and save states belong to the release they were made
@@ -294,6 +297,8 @@ with it on).
   mods (files in place of the game's, in `user/mods/game/<mod>/romfs/`) and texture packs (the
   Textures tab dumps the game's textures with Azahar's names, and loads packs made from them)
   work.
+- The decompiled code (USA release) is new. Its functions were checked against the game's own, but not every course has been
+  played to its end with it. If something behaves differently than on a 3DS, a report with the log helps.
 - The European, Japanese, Korean and Taiwanese releases are new here, and have been played far less than the USA one. In
   a bug report, say which one you play (the log names it too).
 
@@ -348,6 +353,22 @@ Ideas and feature requests go on
 [Discussions > Feature Requests](https://github.com/gminustwo/3DNewLand/discussions/categories/feature-requests)
 instead, where others can upvote them; if someone asked already, upvote theirs. Please report
 problems on Issues only, and ideas on Feature Requests only.
+
+## The decompilation
+
+[`decomp/`](decomp) holds the source of *Super Mario 3D Land* (USA, revision 1) as C++: every one of its 17,670 functions is
+written, with classes, names and comments, sorted by what it belongs to (`Player`, `Enemy`, `MapObj`, `Library`...). It
+isn't a matching decompilation, one that compiles to the game's exact bytes. Instead, each function was run next to
+the game's own on the same memory, about fifty times, and everything that the two do was compared.
+[decomp/README.md](decomp/README.md) has the results and says how to work on it.
+
+- **The port runs 16,778 of the functions from this source.** The launcher recompiles the other 892 from your copy: those
+  whose check had no clear result or didn't reach all of the function, and those that the port can't run from here yet (one
+  that uses a variable whose place in the game isn't known, for example).
+- **The other releases** differ from the USA one in their code, so all of theirs is recompiled for now.
+- **None of the game's assets are in it**: no levels, models, textures, sounds or messages. They come from your own copy when you play.
+- Many of its names come from [RedPepper](https://github.com/3dsdecomp/redpepper), the matching decompilation by 3dsdecomp
+  ([Credits](#credits)).
 
 ## How it works
 

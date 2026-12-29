@@ -7,18 +7,46 @@
 // and the value on the right, the chosen one red with its value on a yellow plate, its explanation on a card at the
 // right, the buttons along the bottom; in Super Mario 3D Land's colors, its red and yellow over the brown of a Super
 // Leaf. The start screen (Clean): a dark window, flat cards, one red button for what comes next. Everything is drawn
-// here; the letters are Inter's (externals/inter, OFL).
+// here. The settings' words are in the Mario games' own lettering, as 3D New World's and Reluxe's menus are, when the
+// player has added Super Mario 3D World's Switch version (Lettering; none of it is in the program: 3D Land's own font has
+// only the letters its HUD uses). Without it, for what its fonts lack and on the start screen: Inter (externals/inter, OFL).
 
 #pragma once
 
 #include <cmath>
+#include <cstdint>
+#include <memory>
 #include <string>
+#include <vector>
 #include <imgui.h>
 #include <imgui_internal.h>
 
 namespace NL::Look {
 
 enum Face { Regular, SemiBold, Bold };
+
+/// A game's letters, read from the player's own copy (native/runtime/nl/world_hud.cpp): how much of each pixel is covered
+struct Lettering {
+    struct Letter {
+        std::uint32_t code = 0;
+        int w = 0, h = 0;                 ///< Its picture; nothing for a space
+        float left = 0.f, advance = 0.f;
+        std::vector<std::uint8_t> ink;
+    };
+    struct Letters {
+        float cap = 0.f, feet = 0.f;      ///< A capital's height, and where it stands from the picture's top
+        std::vector<Letter> all;
+    };
+    Letters title, figures;   ///< The Mario font: its plain letters; the digits and what those lack
+    Letters words;            ///< The font of that game's menus: the explanations
+};
+/// The settings' lettering from now on; null: Inter. From any thread: the letters are made anew before the next frame.
+void UseLettering(std::shared_ptr<const Lettering> letters);
+bool HasLettering();
+/// Other letters were given since LoadFonts last made them
+bool LetteringChanged();
+/// The start screen is being drawn: Inter's letters
+inline bool plain = false;
 
 /// The letters at the sizes the menu uses, and the icon, into `atlas`: `k` the settings' scale, `s` the start screen's
 /// (0: not the start screen's letters and icon). Between two frames; the renderer's texture is made from it after.

@@ -147,6 +147,9 @@ added, the Switch's or the Wii U's):
 - **Star Medals**: 3D World has none, so its Green Stars take their place, dotted while not found yet.
 - **Mario's and Luigi's faces**.
 
+With the Switch version added, the settings menu is in that game's lettering too. (The Wii U version's Mario font lacks a third
+of the letters, and 3D Land's own has only those that its HUD uses, so without the Switch version the menu keeps its plain letters.)
+
 They go before a texture pack's, which still has everything else. T (or Back and the left stick's click) shows the game's own to compare. On Android
 and the Switch, add them on a PC, then copy its `user/nl/3d-world` folder into `user/nl` there.
 

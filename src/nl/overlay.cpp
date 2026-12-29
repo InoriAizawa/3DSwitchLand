@@ -367,7 +367,7 @@ void Overlay::FitFonts(float settings, float start) {
     } else if (font_steady < 15) {
         ++font_steady;
     }
-    if ((settings == font_k && start == font_s) || (fonts_fitted && font_steady < 15)) return;
+    if (!Look::LetteringChanged() && ((settings == font_k && start == font_s) || (fonts_fitted && font_steady < 15))) return;
     fonts_fitted = true;
     font_k = settings;
     font_s = start;
@@ -677,6 +677,7 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
     FitFonts(Look::k, launching ? Clean::s : 0.f);
     static const ImGuiStyle base_style = ImGui::GetStyle();
     ImGui::GetStyle() = base_style;
+    Look::plain = launching && screen != Screen::Settings;
     // whole pixels, the size the fonts are made at: each letter is shown as it was drawn
     io.FontDefault = Look::Font(Look::SemiBold, 20.f * Look::k);
     io.FontGlobalScale = 20.f * Look::k / io.FontDefault->FontSize;

@@ -26,6 +26,8 @@
 #include "nl/button_glyphs.h"
 #include "nl/cheats.h"
 #include "nl/frame_rate.h"
+#include "nl/menu_look.h"
+#include "nl/menu_rows.h"
 #include "nl/overlay.h"
 #include "nl/presentation.h"
 
@@ -116,433 +118,6 @@ constexpr std::span<const ControlHint> HintSets[] = {
     FileOpenHints, TouchHints,      MapPinsTouchHints,
 };
 enum HintSet { PauseMap, PauseSamus, MapPins, FileList, FileOpen, Touch, MapPinsTouch };
-
-/// The menu's look, after Super Mario 3D Land's own menus (their yellow buttons, white text, Mario's red): a warm dark
-/// panel with rounded corners and a soft yellow edge, yellow for headings, lines and what is on, red marking what is
-/// chosen or focused, Bahnschrift, and switches for the on/off rows. (`Cyan` and `Orange` keep their names from the
-/// menu it grew from: they are this theme's accent and focus colors.) Every color here is multiplied by `alpha`: the
-/// menu fades in (DrawMenu).
-namespace Theme {
-constexpr ImU32 Cyan = IM_COL32(255, 210, 40, 255);     // the accent: the game's button yellow
-constexpr ImU32 Orange = IM_COL32(236, 62, 52, 255);    // what is chosen: Mario's red
-constexpr ImU32 TextDim = IM_COL32(232, 214, 176, 255);
-constexpr ImU32 PanelTop = IM_COL32(64, 38, 22, 255);   // (opaque: in HDR the game behind is far brighter than a glass)
-constexpr ImU32 PanelBottom = IM_COL32(30, 17, 10, 255);
-ImFont* body_font = nullptr;    // the text's (Overlay::LoadFonts)
-ImFont* title_font = nullptr;   // the UI font again at twice the size: the header's
-
-ImU32 Fade(ImU32 col, float alpha) {
-    const float a = static_cast<float>((col >> IM_COL32_A_SHIFT) & 0xFF) * std::clamp(alpha, 0.f, 1.f);
-    return (col & ~IM_COL32_A_MASK) | (static_cast<ImU32>(a + .5f) << IM_COL32_A_SHIFT);
-}
-/// The six corners of a box from `a` to `b` with its top-left and bottom-right corners cut by `cut`.
-void ChamferPoints(ImVec2 a, ImVec2 b, float cut, ImVec2 out[6]) {
-    cut = std::min(cut, std::min(b.x - a.x, b.y - a.y) * .5f);
-    out[0] = {a.x + cut, a.y};
-    out[1] = {b.x, a.y};
-    out[2] = {b.x, b.y - cut};
-    out[3] = {b.x - cut, b.y};
-    out[4] = {a.x, b.y};
-    out[5] = {a.x, a.y + cut};
-}
-/// A panel of that shape: a vertical gradient, an edge with a soft glow outside it.
-void Panel(ImDrawList* draw, ImVec2 a, ImVec2 b, float cut, ImU32 top, ImU32 bottom, ImU32 edge, float thickness) {
-    if (b.x - a.x < 2.f || b.y - a.y < 2.f) return;
-    const float r = std::min(cut * .7f, std::min(b.x - a.x, b.y - a.y) * .5f);   // rounded, as the game's menus are
-    const int start = draw->VtxBuffer.Size;
-    draw->AddRectFilled(a, b, top, r);
-    ImGui::ShadeVertsLinearColorGradientKeepAlpha(draw, start, draw->VtxBuffer.Size, a, {a.x, b.y}, top, bottom);
-    for (int i = 3; i >= 1; --i) {   // a soft glow: wider and fainter outward
-        const float o = thickness * 1.2f * static_cast<float>(i);
-        draw->AddRect({a.x - o, a.y - o}, {b.x + o, b.y + o}, Fade(edge, .06f * static_cast<float>(4 - i)), r + o, 0, thickness * 1.5f);
-    }
-    draw->AddRect(a, b, edge, r, 0, thickness * 1.6f);
-}
-/// Horizontal lines every `step` pixels inside such a panel: the visor's scan lines.
-void Scanlines(ImDrawList* draw, ImVec2 a, ImVec2 b, float cut, float step, ImU32 col) {
-    step = std::max(2.f, step);
-    for (float y = std::floor(a.y) + .5f; y < b.y; y += step) {
-        const float l = a.x + std::max(0.f, cut - (y - a.y)), r = b.x - std::max(0.f, cut - (b.y - y));
-        if (r > l) draw->AddLine({l, y}, {r, y}, col, 1.f);
-    }
-}
-/// L-shaped brackets just outside the panel's whole corners (top right, bottom left).
-void CornerBrackets(ImDrawList* draw, ImVec2 a, ImVec2 b, float length, ImU32 col, float thickness) {
-    const float o = thickness * 2.5f;
-    const ImVec2 tr[3] = {{b.x - length, a.y - o}, {b.x + o, a.y - o}, {b.x + o, a.y + length}};
-    const ImVec2 bl[3] = {{a.x - o, b.y - length}, {a.x - o, b.y + o}, {a.x + length, b.y + o}};
-    draw->AddPolyline(tr, 3, col, ImDrawFlags_None, thickness);
-    draw->AddPolyline(bl, 3, col, ImDrawFlags_None, thickness);
-}
-/// The one of the two fonts nearest above `px`: small capitals from the header's larger letters came out soft.
-ImFont* Pick(ImFont* font, float px) {
-    if (!font) font = ImGui::GetFont();
-    return font == title_font && body_font && px <= body_font->FontSize ? body_font : font;
-}
-/// Text `px` high with `tracking` pixels between letters, its left middle at `pos`; a `glow` haloes it. Its width.
-float Text(ImDrawList* draw, ImFont* font, float px, ImVec2 pos, ImU32 col, const char* text, float tracking,
-           ImU32 glow = 0) {
-    font = Pick(font, px);
-    const float h = font->CalcTextSizeA(px, FLT_MAX, 0.f, "A").y;
-    const auto run = [&](ImVec2 at, ImU32 c) {
-        float x = at.x;
-        for (const char* p = text; *p; ++p) {
-            draw->AddText(font, px, {std::floor(x + .5f), std::floor(at.y - h * .5f + .5f)}, c, p, p + 1);
-            x += font->CalcTextSizeA(px, FLT_MAX, 0.f, p, p + 1).x + tracking;
-        }
-        return x - tracking - at.x;
-    };
-    if (glow) {
-        const float r = std::max(1.f, px * .07f);
-        for (int i = 0; i < 8; ++i) {
-            const float t = static_cast<float>(i) * .7854f;
-            run({pos.x + std::cos(t) * r, pos.y + std::sin(t) * r}, glow);
-        }
-    }
-    return run(pos, col);
-}
-/// The width Text would draw.
-float Measure(ImFont* font, float px, const char* text, float tracking) {
-    font = Pick(font, px);
-    float w = 0.f;
-    for (const char* p = text; *p; ++p) w += font->CalcTextSizeA(px, FLT_MAX, 0.f, p, p + 1).x + (p[1] ? tracking : 0.f);
-    return w;
-}
-/// A line fading out to both ends, `y` high, from `x0` to `x1`.
-void Rule(ImDrawList* draw, float x0, float x1, float y, ImU32 col) {
-    const float mid = (x0 + x1) * .5f;
-    const ImU32 clear = Fade(col, 0.f);
-    draw->AddRectFilledMultiColor({x0, y}, {mid, y + 1.f}, clear, col, col, clear);
-    draw->AddRectFilledMultiColor({mid, y}, {x1, y + 1.f}, col, clear, clear, col);
-}
-} // namespace Theme
-
-/// The menu's ImGui colors, in Theme's scheme: dark glass, cyan lines, orange for what is chosen or focused.
-void ApplyStyle() {
-    ImGui::StyleColorsDark();
-    auto& style = ImGui::GetStyle();
-    style.WindowRounding = 0.f;   // (the menu draws its own panel: Theme::Panel)
-    style.ChildRounding = 0.f;
-    style.FrameRounding = 2.f;
-    style.PopupRounding = 2.f;
-    style.GrabRounding = 2.f;
-    style.ScrollbarRounding = 2.f;
-    style.TabRounding = 0.f;
-    style.WindowBorderSize = 0.f;
-    style.FrameBorderSize = 0.f;
-    style.PopupBorderSize = 1.f;
-    style.TabBarBorderSize = 1.f;
-    style.TabBarOverlineSize = 2.f;
-    style.WindowPadding = {26.f, 18.f};
-    style.FramePadding = {12.f, 7.f};
-    style.ItemSpacing = {10.f, 9.f};
-    style.ItemInnerSpacing = {10.f, 6.f};
-    style.ScrollbarSize = 10.f;
-    style.GrabMinSize = 14.f;
-    auto* c = style.Colors;
-    const ImVec4 cyan{1.f, .82f, .16f, 1.f}, orange{.93f, .24f, .20f, 1.f};   // (the theme's yellow and red: Theme)
-    const auto a = [](ImVec4 v, float alpha) { v.w = alpha; return v; };
-    c[ImGuiCol_Text] = {1.f, .97f, .90f, 1.f};
-    c[ImGuiCol_TextDisabled] = {.78f, .68f, .52f, 1.f};
-    c[ImGuiCol_WindowBg] = {0.f, 0.f, 0.f, 0.f};
-    c[ImGuiCol_ChildBg] = {0.f, 0.f, 0.f, 0.f};
-    c[ImGuiCol_PopupBg] = {.16f, .09f, .05f, 1.f};
-    c[ImGuiCol_Border] = a(cyan, .45f);
-    c[ImGuiCol_BorderShadow] = {0.f, 0.f, 0.f, 0.f};
-    c[ImGuiCol_FrameBg] = {.33f, .20f, .11f, .85f};
-    c[ImGuiCol_FrameBgHovered] = a(cyan, .25f);
-    c[ImGuiCol_FrameBgActive] = a(cyan, .40f);
-    c[ImGuiCol_TitleBg] = c[ImGuiCol_TitleBgActive] = {.25f, .15f, .08f, 1.f};
-    c[ImGuiCol_ScrollbarBg] = {.10f, .06f, .03f, .40f};
-    c[ImGuiCol_ScrollbarGrab] = a(cyan, .30f);
-    c[ImGuiCol_ScrollbarGrabHovered] = a(cyan, .50f);
-    c[ImGuiCol_ScrollbarGrabActive] = a(cyan, .70f);
-    c[ImGuiCol_CheckMark] = orange;
-    c[ImGuiCol_SliderGrab] = a(cyan, .80f);
-    c[ImGuiCol_SliderGrabActive] = orange;
-    c[ImGuiCol_Button] = {.42f, .26f, .13f, .90f};
-    c[ImGuiCol_ButtonHovered] = a(cyan, .40f);
-    c[ImGuiCol_ButtonActive] = a(orange, .70f);
-    c[ImGuiCol_Header] = a(cyan, .22f);
-    c[ImGuiCol_HeaderHovered] = a(cyan, .38f);
-    c[ImGuiCol_HeaderActive] = a(cyan, .55f);
-    c[ImGuiCol_Separator] = a(cyan, .35f);
-    c[ImGuiCol_Tab] = {0.f, 0.f, 0.f, 0.f};
-    c[ImGuiCol_TabHovered] = a(cyan, .22f);
-    c[ImGuiCol_TabSelected] = a(cyan, .14f);
-    c[ImGuiCol_TabSelectedOverline] = orange;
-    c[ImGuiCol_TabDimmed] = {0.f, 0.f, 0.f, 0.f};
-    c[ImGuiCol_TabDimmedSelected] = a(cyan, .10f);
-    c[ImGuiCol_TabDimmedSelectedOverline] = a(orange, .6f);
-    c[ImGuiCol_NavCursor] = orange;
-    c[ImGuiCol_PlotHistogram] = cyan;   // the launcher's build progress
-    c[ImGuiCol_TextSelectedBg] = a(cyan, .35f);
-    c[ImGuiCol_ModalWindowDimBg] = {.06f, .03f, .01f, .60f};
-}
-
-/// A switch in place of a checkbox (the menu's on/off rows), as ImGui::Checkbox is called: a pill whose knob slides
-/// right and lights it cyan when on; text before a "##" follows it, wrapped to the width there is.
-bool OnOff(const char* label, bool* value) {
-    ImGuiWindow* window = ImGui::GetCurrentWindow();
-    if (window->SkipItems) return false;
-    const ImGuiStyle& style = ImGui::GetStyle();
-    const ImGuiID id = window->GetID(label);
-    const float h = ImGui::GetFrameHeight(), w = h * 1.75f;
-    const ImVec2 pos = window->DC.CursorPos;
-    const char* label_end = ImGui::FindRenderedTextEnd(label);
-    const float wrap = std::max(1.f, ImGui::GetContentRegionAvail().x - w - style.ItemInnerSpacing.x);
-    const ImVec2 label_size = ImGui::CalcTextSize(label, label_end, false, wrap);
-    const float height = std::max(h, label_size.y + style.FramePadding.y * 2.f);
-    const ImRect bb(pos, {pos.x + w + (label_size.x > 0.f ? style.ItemInnerSpacing.x + label_size.x : 0.f), pos.y + height});
-    ImGui::ItemSize(bb, style.FramePadding.y);
-    if (!ImGui::ItemAdd(bb, id)) return false;
-    bool hovered = false, held = false;
-    const bool pressed = ImGui::ButtonBehavior(bb, id, &hovered, &held);
-    if (pressed) {
-        *value = !*value;
-        ImGui::MarkItemEdited(id);
-    }
-    // the knob's place, eased toward on or off (kept with the switch's other state in ImGui's storage)
-    float* t = ImGui::GetStateStorage()->GetFloatRef(id ^ 0x70661eu, *value ? 1.f : 0.f);
-    *t += ((*value ? 1.f : 0.f) - *t) * std::min(1.f, ImGui::GetIO().DeltaTime * 16.f);
-    ImDrawList* draw = window->DrawList;
-    const float th = h * .64f, r = th * .5f;
-    const ImVec2 a{pos.x + 1.f, pos.y + (h - th) * .5f}, b{pos.x + w - 1.f, a.y + th};
-    const ImVec4 off = ImGui::GetStyleColorVec4(hovered ? ImGuiCol_FrameBgHovered : ImGuiCol_FrameBg);
-    const ImVec4 on{1.f, .82f, .16f, hovered ? .95f : .85f};
-    const ImVec4 track{off.x + (on.x - off.x) * *t, off.y + (on.y - off.y) * *t, off.z + (on.z - off.z) * *t,
-                       off.w + (on.w - off.w) * *t};
-    draw->AddRectFilled(a, b, ImGui::GetColorU32(track), r);
-    draw->AddRect(a, b, ImGui::GetColorU32({1.f, .82f, .16f, .35f + .3f * *t}), r, 0, 1.f);
-    const ImVec2 knob{a.x + r + (b.x - a.x - 2.f * r) * *t, a.y + r};
-    draw->AddCircleFilled(knob, r - 2.5f, ImGui::GetColorU32(ImVec4{1.f, .97f - .1f * *t, .9f - .5f * *t, .8f + .2f * *t}));
-    ImGui::RenderNavCursor(bb, id);
-    if (label_size.x > 0.f) {
-        ImGui::RenderTextWrapped({pos.x + w + style.ItemInnerSpacing.x, pos.y + style.FramePadding.y}, label, label_end, wrap);
-    }
-    return pressed;
-}
-
-/// A heading inside a page: its title in small spaced capitals, a rule running on to the right edge.
-void Section(const char* title) {
-    const float px = ImGui::GetFontSize() * .72f, tracking = px * .18f, h = ImGui::GetFontSize() * 1.6f;
-    if (ImGui::GetCursorPosY() > ImGui::GetStyle().ItemSpacing.y * 2.f) ImGui::Dummy({0.f, ImGui::GetFontSize() * .35f});
-    const ImVec2 at = ImGui::GetCursorScreenPos();
-    const float right = at.x + ImGui::GetContentRegionAvail().x, mid = at.y + h * .5f;
-    ImDrawList* draw = ImGui::GetWindowDrawList();
-    const float w = Theme::Text(draw, Theme::title_font, px, {at.x, mid}, ImGui::GetColorU32(ImVec4{1.f, .82f, .16f, .9f}), title, tracking);
-    const ImU32 line = ImGui::GetColorU32(ImVec4{1.f, .82f, .16f, .35f}), clear = ImGui::GetColorU32(ImVec4{1.f, .82f, .16f, 0.f});
-    draw->AddRectFilledMultiColor({at.x + w + px, mid}, {right, mid + 1.f}, line, clear, clear, line);   // fading out to the right
-    ImGui::Dummy({0.f, h});
-}
-
-/// A row's label, wrapped before `column` (window local) so no font runs it under the row's
-/// control, which follows at `column`.
-void Label(const char* text, float column) {
-    ImGui::AlignTextToFramePadding();
-    ImGui::PushTextWrapPos(column - ImGui::GetStyle().ItemSpacing.x);
-    ImGui::TextUnformatted(text);
-    ImGui::PopTextWrapPos();
-    ImGui::SameLine(column);
-}
-
-/// Explanatory text, dimmed and wrapped to the width available.
-void Note(const char* text) {
-    ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-    ImGui::TextWrapped("%s", text);
-    ImGui::PopStyleColor();
-}
-
-/// The HUD tab's grid (#19; from A Link Between Screens, where the user had it made): the view in small, with its corners
-/// and the middles of its top and bottom edges, each holding the HUD's pieces placed there, a button each, and a Hidden
-/// tray under it. A piece is picked up (its button), then put down where it goes (any place; the tray leaves it out);
-/// pieces in one place stack from its edge in HudPiece order. With a pad: the D-pad moves between them, A picks up and
-/// puts down. Returns whether a place changed.
-bool HudGrid(std::array<int, 6>& place) {
-    static constexpr std::array<const char*, 6> names{"Coins", "Stored item", "Time", "Course", "Star Medals", "Lives"};
-    constexpr int pieces = static_cast<int>(names.size());
-    static int moving = -1;      // the piece picked up (-1: none)
-    static int focus_next = -9;  // the button to focus as the grid next draws: a place (0-5), the tray (-1), a piece (10 + i)
-    static int drawn = -1;       // the frame it last drew: a piece still picked up as the tab was left is put back
-    if (drawn != ImGui::GetFrameCount() - 1) moving = -1, focus_next = -9;
-    drawn = ImGui::GetFrameCount();
-    bool changed = false;
-    ImDrawList* draw = ImGui::GetWindowDrawList();
-    const float font = ImGui::GetFontSize();
-    const float w = std::min(ImGui::GetContentRegionAvail().x, font * 40.f), h = std::round(w * 9.f / 16.f);
-    const ImVec2 at = ImGui::GetCursorScreenPos();
-    const auto accent = [](float alpha) {
-        ImVec4 c = ImGui::GetStyleColorVec4(ImGuiCol_CheckMark);
-        c.w = alpha;
-        return ImGui::GetColorU32(c);
-    };
-    const ImU32 lit_line = ImGui::GetColorU32(ImGuiCol_Text);
-    // the view: a dark field in a frame, "The view" faint in its middle
-    draw->AddRectFilled(at, {at.x + w, at.y + h}, ImGui::GetColorU32(ImGuiCol_FrameBg), 6.f);
-    draw->AddRect(at, {at.x + w, at.y + h}, accent(.6f), 6.f, 0, 2.f);
-    {
-        const char* text = moving >= 0 ? "Where does it go?" : "The view";
-        const ImVec2 size = ImGui::CalcTextSize(text);
-        draw->AddText({at.x + (w - size.x) * .5f, at.y + (h - size.y) * .5f},
-                      ImGui::GetColorU32(moving >= 0 ? ImGuiCol_Text : ImGuiCol_TextDisabled), text);
-    }
-    const float pad = std::round(font * .45f), cw = (w - pad * 4.f) / 3.f, ch = std::round(h * .42f);
-    const float gap = std::round(font * .2f), chip_h = std::min(ImGui::GetFrameHeight(), (ch - 7.f * gap) / 6.f);
-    const auto cell = [&](int c) {
-        const ImVec2 a{at.x + pad + static_cast<float>(c % 3) * (cw + pad), c < 3 ? at.y + pad : at.y + h - pad - ch};
-        return ImRect(a, {a.x + cw, a.y + ch});
-    };
-    // a piece's button (or, while one is picked up, its label in a frame) in its place, the stack's next slot
-    const auto chip = [&](int piece, ImVec2 pos, float width, bool button) {
-        const ImVec2 size{width, chip_h};
-        if (button) {
-            ImGui::SetCursorScreenPos(pos);
-            ImGui::PushID(100 + piece);
-            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, {ImGui::GetStyle().FramePadding.x * .5f, 0.f});
-            const bool hit = ImGui::Button(names[static_cast<std::size_t>(piece)], size);
-            ImGui::PopStyleVar();
-            // (the focus moved on to the button that now does what comes next: FocusItem, the one just drawn;
-            // SetKeyboardFocusHere tabs to the next tab stop, which a place, an InvisibleButton, is not)
-            if (focus_next == 10 + piece) { ImGui::FocusItem(); focus_next = -9; }
-            if (hit) {
-                moving = piece;
-                focus_next = place[static_cast<std::size_t>(piece)];
-            }
-            ImGui::PopID();
-            return;
-        }
-        draw->AddRectFilled(pos, {pos.x + size.x, pos.y + size.y}, ImGui::GetColorU32(piece == moving ? ImGuiCol_ButtonActive : ImGuiCol_Button), 2.f);
-        const char* text = names[static_cast<std::size_t>(piece)];
-        const ImVec2 ts = ImGui::CalcTextSize(text);
-        ImGui::PushClipRect(pos, {pos.x + size.x, pos.y + size.y}, true);
-        draw->AddText({pos.x + std::max(4.f, (size.x - ts.x) * .5f), pos.y + (size.y - ts.y) * .5f}, ImGui::GetColorU32(ImGuiCol_Text), text);
-        ImGui::PopClipRect();
-    };
-    // a place (or the tray, -1) while a piece is picked up: a button that puts it there
-    const auto target = [&](int to, const ImRect& r) {
-        ImGui::SetCursorScreenPos(r.Min);
-        ImGui::PushID(200 + to);
-        const bool hit = ImGui::InvisibleButton("place", r.GetSize(), ImGuiButtonFlags_EnableNav);
-        if (focus_next == to) { ImGui::FocusItem(); focus_next = -9; }
-        if (hit) {
-            changed |= place[static_cast<std::size_t>(moving)] != to;
-            place[static_cast<std::size_t>(moving)] = to;
-            focus_next = 10 + moving;
-            moving = -1;
-        }
-        const bool lit = ImGui::IsItemHovered() || ImGui::IsItemFocused();
-        ImGui::PopID();
-        draw->AddRectFilled(r.Min, r.Max, accent(lit ? .30f : .08f), 4.f);
-        draw->AddRect(r.Min, r.Max, lit ? lit_line : accent(.6f), 4.f, 0, lit ? 3.f : 1.5f);
-    };
-    for (int c = 0; c < 6; c++) {
-        const ImRect r = cell(c);
-        const bool picked = moving >= 0;
-        if (picked) target(c, r);
-        else draw->AddRect(r.Min, r.Max, accent(.22f), 4.f, 0, 1.f);
-        // its pieces, stacked from the view's edge (the top's down, the bottom's up)
-        int k = 0;
-        for (int i = 0; i < pieces; i++) {
-            if (place[static_cast<std::size_t>(i)] != c) continue;
-            const float y = c < 3 ? r.Min.y + gap + static_cast<float>(k) * (chip_h + gap)
-                                  : r.Max.y - gap - chip_h - static_cast<float>(k) * (chip_h + gap);
-            chip(i, {r.Min.x + gap, y}, cw - 2.f * gap, !picked && moving < 0);
-            k++;
-        }
-    }
-    // the tray: the pieces left out
-    const float tray_y = at.y + h + pad, tray_h = std::max(chip_h, font) + 2.f * gap;
-    const ImRect tray({at.x, tray_y}, {at.x + w, tray_y + tray_h});
-    {
-        const char* label = "Hidden:";
-        const ImVec2 ls = ImGui::CalcTextSize(label);
-        draw->AddText({tray.Min.x + pad, tray.Min.y + (tray_h - ls.y) * .5f}, ImGui::GetColorU32(ImGuiCol_TextDisabled), label);
-        float x = tray.Min.x + pad * 2.f + ls.x;
-        const float tw = (tray.Max.x - x - gap * static_cast<float>(pieces + 1)) / static_cast<float>(pieces);
-        const bool picked = moving >= 0;
-        if (picked) target(-1, {{x, tray.Min.y}, tray.Max});
-        else draw->AddRect({x, tray.Min.y}, tray.Max, accent(.22f), 4.f, 0, 1.f);
-        bool any = false;
-        for (int i = 0; i < pieces; i++) {
-            if (place[static_cast<std::size_t>(i)] != -1) continue;
-            chip(i, {x + gap, tray.Min.y + gap}, tw, !picked && moving < 0);
-            x += tw + gap;
-            any = true;
-        }
-        if (!any && moving < 0) {
-            const char* none = "(none)";
-            draw->AddText({x + gap * 2.f, tray.Min.y + (tray_h - ImGui::CalcTextSize(none).y) * .5f},
-                          ImGui::GetColorU32(ImGuiCol_TextDisabled), none);
-        }
-    }
-    ImGui::SetCursorScreenPos({at.x, tray.Max.y + ImGui::GetStyle().ItemSpacing.y});
-    ImGui::Dummy({w, 0.f});
-    return changed;
-}
-
-/// The height Note(text) takes, spacing included.
-float NoteHeight(const char* text) {
-    return ImGui::CalcTextSize(text, nullptr, false, ImGui::GetContentRegionAvail().x).y +
-           ImGui::GetStyle().ItemSpacing.y;
-}
-
-/// A video preset's internal resolution, within what the menu offers.
-int PresetResolution(const VideoPreset& preset, const EmulatorSettings& e) {
-    return std::clamp(preset.resolution, 1, std::max(e.max_resolution, 1));
-}
-
-/// The video preset (VideoPresets) the Display tab's settings make, or -1: Custom.
-int VideoPresetOf(const PlayerSettings& p, const EmulatorSettings& e) {
-    for (std::size_t i = 0; i < VideoPresets.size(); ++i) {
-        const auto& preset = VideoPresets[i];
-        const bool rate = preset.frame_rate <= 30 ? p.frame_rate == preset.frame_rate
-                                                  : p.frame_rate >= preset.frame_rate;
-        // power-saving waits count only for the preset that turns them on (Minimum); the others leave them
-        if (rate && e.resolution == PresetResolution(preset, e) &&
-            (!e.aniso_option || e.aniso == preset.aniso) &&
-            (!e.performance_options ||
-             (e.fsr == preset.fsr && p.wide_culling != preset.only_3ds_view &&
-              (!preset.power_saving || e.power_saving)))) {
-            return static_cast<int>(i);
-        }
-    }
-    return -1;
-}
-
-void ApplyVideoPreset(const VideoPreset& preset, PlayerSettings& p, EmulatorSettings& e) {
-    e.resolution = PresetResolution(preset, e);
-    if (e.aniso_option) {
-        e.aniso = preset.aniso;
-    }
-    if (e.performance_options) {
-        e.fsr = preset.fsr;
-        p.wide_culling = !preset.only_3ds_view;
-        e.power_saving = e.power_saving || preset.power_saving;
-    }
-    if (preset.frame_rate <= 30 || p.frame_rate < preset.frame_rate) {
-        p.frame_rate = preset.frame_rate;
-    }
-}
-
-/// What a video preset sets, for the note under the Video preset row.
-std::string VideoPresetNote(const VideoPreset& preset, const EmulatorSettings& e) {
-    std::string note = std::string(ResolutionNames[PresetResolution(preset, e)]) + " internal resolution";
-    if (e.aniso_option) {
-        const auto aniso = std::find(AnisoChoices.begin(), AnisoChoices.end(), preset.aniso);
-        note += preset.aniso > 1 ? std::string(", ") + AnisoNames[aniso - AnisoChoices.begin()] +
-                                       " anisotropic filtering"
-                                 : ", no anisotropic filtering";
-    }
-    if (e.performance_options) {
-        note += preset.fsr ? ", FSR 1 upscaling" : ", linear upscaling";
-    }
-    note += ", " + std::to_string(preset.frame_rate) + " FPS (a faster rate you chose stays)";
-    if (e.performance_options && preset.only_3ds_view) {
-        note += preset.power_saving ? "; only the 3DS's view drawn, power-saving waits (below)"
-                                    : "; only the 3DS's view drawn (below)";
-    }
-    return note + ".";
-}
 
 } // namespace
 
@@ -757,86 +332,39 @@ Overlay::Overlay() {
     // right one (overlay_host.cpp PadKeyOf: an Xbox or PlayStation pad chooses with the bottom one).
     io.ConfigNavSwapGamepadButtons = true;
     io.ConfigNavCursorVisibleAuto = true;
-    ApplyStyle();
-
-    LoadFonts(font_size);
-}
-
-#ifdef __SWITCH__
-extern "C" const void* nl_nx_font(size_t* size);   // the console's own font (native/runtime/nx.c)
-#endif
-
-/// The menu's font at `size` pixels, and at twice that for its header.
-void Overlay::LoadFonts(float size) {
-    auto& io = ImGui::GetIO();
-    io.Fonts->Clear();
-    Theme::body_font = Theme::title_font = nullptr;
-    font_size = size;
-#ifdef __SWITCH__
-    if (std::size_t bytes = 0; const void* own = nl_nx_font(&bytes)) {   // the console's own, as in its menus
-        ImFontConfig config;
-        config.FontDataOwnedByAtlas = false;
-        config.OversampleH = 1;
-        void* const data = const_cast<void*>(own);
-        Theme::body_font = io.Fonts->AddFontFromMemoryTTF(data, static_cast<int>(bytes), size, &config);
-        if (Theme::body_font) Theme::title_font = io.Fonts->AddFontFromMemoryTTF(data, static_cast<int>(bytes), size * 2.f, &config);
-    }
-#endif
-    // Bahnschrift first (Windows 10 and later), the menus' face in the other ports (Theme). Linux distributions keep the same
-    // fonts in different folders: SteamOS and Arch, Debian and Ubuntu, then Fedora. Then Android, then a Mac.
-    for (const char* path : {"C:/Windows/Fonts/bahnschrift.ttf",
-                             "C:/Windows/Fonts/segoeui.ttf",
-                             "C:/Windows/Fonts/arial.ttf",
-                             "/usr/share/fonts/noto/NotoSans-Regular.ttf",
-                             "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-                             "/usr/share/fonts/google-noto/NotoSans-Regular.ttf",
-                             "/usr/share/fonts/google-noto-vf/NotoSans[wght].ttf",
-                             "/usr/share/fonts/TTF/DejaVuSans.ttf",
-                             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-                             "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
-                             "/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf",
-                             "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-                             "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
-                             "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Regular.ttf",
-                             "/system/fonts/Roboto-Regular.ttf",
-                             "/system/fonts/DroidSans.ttf",
-                             "/System/Library/Fonts/Supplemental/Arial.ttf",
-                             "/Library/Fonts/Arial.ttf"}) {
-        if (Theme::body_font) break;
-        std::error_code error;
-        if (!std::filesystem::exists(path, error)) continue;
-        Theme::body_font = io.Fonts->AddFontFromFileTTF(path, size);
-        if (!Theme::body_font) continue;
-        Theme::title_font = io.Fonts->AddFontFromFileTTF(path, size * 2.f);
-    }
-    if (!Theme::body_font) {
-        ImFontConfig config;
-        config.SizePixels = size;
-        io.Fonts->AddFontDefault(&config);
-    }
+    LoadFonts();
 }
 
 extern "C" void video_menu_queue(int take);   // video.c: the graphics queue, shared with the game's renderer
 
+/// The letters and the icon at the scales in use
+void Overlay::LoadFonts() {
+    Look::LoadFonts(ImGui::GetIO().Fonts, font_k, font_s);
+}
+
 /// The fonts made again when the text's size changed (the window's or the menu's size), once it has stayed the same for a
 /// moment: letters made at another size and stretched are soft (32 pixels shown at 64 on a 4K display). Between two frames.
-void Overlay::FitFonts(float size) {
-    if (size != font_wanted) {
-        font_wanted = size;
+/// `start`: the start screen's scale, 0 while a game runs (its letters and the icon are left out).
+void Overlay::FitFonts(float settings, float start) {
+    if (settings != wanted_k || start != wanted_s) {
+        wanted_k = settings;
+        wanted_s = start;
         font_steady = 0;
     } else if (font_steady < 15) {
         ++font_steady;
     }
-    if (size == font_size || (fonts_fitted && font_steady < 15)) return;
+    if ((settings == font_k && start == font_s) || (fonts_fitted && font_steady < 15)) return;
     fonts_fitted = true;
+    font_k = settings;
+    font_s = start;
 #ifdef NL_OPENGL
     if (opengl) {
         ImGui_ImplOpenGL3_DestroyFontsTexture();   // (its NewFrame makes the new one)
-        LoadFonts(size);
+        LoadFonts();
         return;
     }
 #endif
-    LoadFonts(size);
+    LoadFonts();
     video_menu_queue(1);
     ImGui_ImplVulkan_CreateFontsTexture();   // (waits for the frames drawn with the old one)
     video_menu_queue(0);
@@ -1125,19 +653,19 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
         io.AddMouseButtonEvent(0, false);
     }
 
-    // Sizes follow the view: designed at 1080p, scaled by the menu size setting, and small enough
-    // for the 780 x 700 menu to fit in the view with a margin.
-    const float scale =
-        std::min(std::clamp(static_cast<float>(height) / 1080.f, .6f, 3.f) *
-                     GetPlayerSettings().menu_scale,
-                 std::min(static_cast<float>(width) / (SwitchMenu() ? 1140.f : 820.f), static_cast<float>(height) / 740.f));
+    // Sizes follow the view: the settings are laid out for 1280 x 720, the start screen for 960 x 720. The menu's size
+    // setting is taken once its row is let go: the row would move away under the mouse.
+    const bool launching = launcher_active.load();   // the launcher: no game behind the menu
+    const float w = static_cast<float>(width), h = static_cast<float>(height);
+    if (!(show && Rows::Holding())) menu_size = std::clamp(GetPlayerSettings().menu_scale, .7f, 1.3f);
+    Look::k = std::max(.3f, std::min(h / 720.f, w / 1280.f) * menu_size);
+    Clean::s = std::max(.3f, std::min(h / 720.f, w / 960.f));
+    FitFonts(Look::k, launching ? Clean::s : 0.f);
     static const ImGuiStyle base_style = ImGui::GetStyle();
     ImGui::GetStyle() = base_style;
-    ImGui::GetStyle().ScaleAllSizes(scale);
-    // whole pixels, the size the fonts are made at: each letter is shown as it was drawn (past 96, an 8K display, they are stretched)
-    const float text = std::round(24.f * scale);
-    FitFonts(std::min(text, 96.f));
-    io.FontGlobalScale = text / font_size;
+    // whole pixels, the size the fonts are made at: each letter is shown as it was drawn
+    io.FontDefault = Look::Font(Look::SemiBold, 20.f * Look::k);
+    io.FontGlobalScale = 20.f * Look::k / io.FontDefault->FontSize;
 
     // A controller's press shows the focus and acts at once: after the mouse moved over the menu, ImGui hid the focus
     // and took the next press only to show it again (the launcher's Play wanted A twice, 2026-12-05)
@@ -1149,26 +677,25 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
     }
     new_frame();
     ImGui::NewFrame();
-    const bool launching = launcher_active.load();   // the launcher: no game behind the menu
     if (!launching) {
-        DrawPreload(scale, static_cast<float>(width), static_cast<float>(height));
-        DrawHint(scale, static_cast<float>(width), static_cast<float>(height));
+        DrawPreload(w, h);
+        DrawHint(h);
     }
     if (!show) {
-        DrawControlHints(static_cast<float>(width), static_cast<float>(height));
+        DrawControlHints(w, h);
     }
-    if (!launching) DrawCoopState(scale, static_cast<float>(width), static_cast<float>(height), show);
+    if (!launching) DrawCoopState(w, show);
     if (GetPlayerSettings().show_fps && !launching) {
-        DrawFps(scale, static_cast<float>(width));
+        DrawFps(w);
     }
     if (!show && !launching) {   // (#1) phones and tablets: the touch controls (nl/touch_controls.cpp), under the menu
-        nl_touchpad_draw(static_cast<float>(width), static_cast<float>(height));
+        nl_touchpad_draw(w, h);
     }
     if (show) {
         if (!was_visible) {
             ImGui::SetNextWindowFocus();
         }
-        DrawMenu(scale, !was_visible);
+        DrawMenu(!was_visible);
     }
     was_visible = show;
     typing.store(show && ImGui::GetIO().WantTextInput);
@@ -1178,8 +705,8 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
 // 3DNewLand (#32): the pipelines of earlier sessions being built at the start, with a bar. A build whose shaders changed
 // builds them all again once (17 s on a GTX 650, over a minute on a Mali-G52 phone), and the screen stayed black
 // meanwhile: it looked like a hang. Shown once it has taken a second (it is a tenth of one with the driver's cache).
-void Overlay::DrawPreload(float scale, float width, float height) {
-#ifdef NL_NATIVE
+void Overlay::DrawPreload(float width, float height) {
+    using namespace Look;
     static double seen = -1.0;
     int done = 0, total = 0;
     if (!pica_vk_preload_progress(&done, &total) || total <= 0) {
@@ -1191,29 +718,33 @@ void Overlay::DrawPreload(float scale, float width, float height) {
     char line[96];
     std::snprintf(line, sizeof line, "Preparing the graphics: %d of %d", std::min(done, total), total);
     const char* note = "Once after an update or a new graphics driver";
-    auto* font = ImGui::GetFont();
-    const float size = 24.f * scale, small = 18.f * scale, pad = 14.f * scale;
-    const ImVec2 a = font->CalcTextSizeA(size, FLT_MAX, 0.f, line);
-    const ImVec2 b = font->CalcTextSizeA(small, FLT_MAX, 0.f, note);
-    const float box_w = std::max(a.x, b.x) + 2.f * pad, bar_h = 8.f * scale;
-    const float box_h = a.y + b.y + bar_h + 3.f * pad;
-    const float x = (width - box_w) * .5f, y = height - box_h - 40.f * scale;
+    const float size = 20.f * k, small = 14.f * k, pad = 16.f * k;
+    const ImVec2 a = Measure(Bold, size, line), b = Measure(SemiBold, small, note);
+    const float box_w = std::max(a.x, b.x) + 2.f * pad, bar_h = 6.f * k, bar_w = box_w - 2.f * pad;
+    const float box_h = a.y + b.y + bar_h + 2.f * pad + 16.f * k;
+    const float x = (width - box_w) * .5f, y = height - box_h - 34.f * k;
     auto* draw = ImGui::GetForegroundDrawList();
-    draw->AddRectFilled({x, y}, {x + box_w, y + box_h}, IM_COL32(30, 17, 10, 215), 6.f * scale);
-    draw->AddText(font, size, {x + pad, y + pad}, IM_COL32(255, 247, 230, 255), line);
-    const float bar_y = y + pad + a.y + pad * .6f, bar_w = box_w - 2.f * pad;
-    draw->AddRectFilled({x + pad, bar_y}, {x + pad + bar_w, bar_y + bar_h}, IM_COL32(80, 55, 35, 255), bar_h * .5f);
-    draw->AddRectFilled({x + pad, bar_y}, {x + pad + bar_w * std::min(1.f, static_cast<float>(done) / total), bar_y + bar_h},
-                        IM_COL32(255, 204, 0, 255), bar_h * .5f);
-    draw->AddText(font, small, {x + pad, bar_y + bar_h + pad * .6f}, IM_COL32(230, 210, 180, 230), note);
-#else
-    (void)scale;
-    (void)width;
-    (void)height;
-#endif
+    draw->AddRectFilled({x, y}, {x + box_w, y + box_h}, Color(Card, .92f), 9.f * k);
+    draw->AddRect({x, y}, {x + box_w, y + box_h}, Color(Line), 9.f * k, 0, std::max(1.f, 1.3f * k));
+    Look::Text(draw, Bold, size, {x + pad, y + pad}, Color(White), line);
+    const float bar_y = y + pad + a.y + 9.f * k;
+    draw->AddRectFilled({x + pad, bar_y}, {x + pad + bar_w, bar_y + bar_h}, Color(Row), bar_h * .5f);
+    draw->AddRectFilled({x + pad, bar_y}, {x + pad + bar_w * std::min(1.f, static_cast<float>(done) / static_cast<float>(total)), bar_y + bar_h},
+                        Color(Yellow), bar_h * .5f);
+    Look::Text(draw, SemiBold, small, {x + pad, bar_y + bar_h + 7.f * k}, Color(Dim), note);
 }
 
-void Overlay::DrawHint(float scale, float width, float height) {
+/// Words over the game on a dark plate, centered on `x`; its height
+static float Plate(ImDrawList* draw, float x, float y, Look::Face face, float px, const char* text, float strength) {
+    using namespace Look;
+    const ImVec2 z = Measure(face, px, text), pad{px * .7f, px * .32f};
+    draw->AddRectFilled({x - z.x * .5f - pad.x, y}, {x + z.x * .5f + pad.x, y + z.y + pad.y * 2.f}, Color(Backdrop, strength), z.y * .5f + pad.y);
+    Look::Text(draw, face, px, {x - z.x * .5f, y + pad.y}, Color(White), text);
+    return z.y + pad.y * 2.f;
+}
+
+void Overlay::DrawHint(float height) {
+    using namespace Look;
     const double started = hint_started.load();
     if (started < 0.0) {
         return;
@@ -1227,19 +758,39 @@ void Overlay::DrawHint(float scale, float width, float height) {
         return;
     }
     // 3DNewLand: the title's own "Press A to Start!" is on the touch screen, which is not shown: the hint says it, with
-    // the button of the device in use (ButtonGlyphs::Keys: Enter on the keyboard)
-    const std::string hint = ButtonGlyphs::Keys("Press {Choose} to start        F1 or Back + Start: settings");
-    const char* label = hint.c_str();
-    const float size = 22.f * scale;
-    const ImVec2 text = ImGui::GetFont()->CalcTextSizeA(size, FLT_MAX, 0.f, label);
-    const float pad = 10.f * scale;
-    const ImVec2 pos{18.f * scale + pad, height - 18.f * scale - pad - text.y};
+    // the buttons of the device in use (ButtonGlyphs::Keys: Enter on the keyboard)
+    const std::string choose = ButtonGlyphs::Keys("{Choose}"), settings = ButtonGlyphs::Keys("{Close}");
+    const float px = 17.f * k, cap = 21.f * k, gap = 7.f * k, pad = 11.f * k;
     auto* draw = ImGui::GetForegroundDrawList();
-    draw->AddRectFilled({pos.x - pad, pos.y - pad}, {pos.x + text.x + pad, pos.y + text.y + pad},
-                        IM_COL32(30, 17, 10, static_cast<int>(200 * alpha)), 6.f * scale);
-    draw->AddText(ImGui::GetFont(), size, pos, IM_COL32(255, 247, 230, static_cast<int>(255 * alpha)),
-                  label);
-    (void)width;
+    const float y = height - 18.f * k - cap - pad;
+    const auto row = [&](bool shown) {   // (measured, then drawn)
+        float x = 18.f * k + pad;
+        const auto words = [&](const char* text) {
+            const ImVec2 z = Measure(SemiBold, px, text);
+            if (shown) Look::Text(draw, SemiBold, px, {x, y + (cap - z.y) * .5f}, Color(White, alpha), text);
+            x += z.x + gap;
+        };
+        const auto button = [&](const std::string& name) { x += ButtonCap(draw, {x, y}, cap, name, shown) + gap; };
+        words("Press");
+        button(choose);
+        words("to start");
+        x += 16.f * k;
+        // "Create + Options or F1": each button on a cap of its own
+        for (std::size_t from = 0; from < settings.size();) {
+            const std::size_t plus = settings.find(" + ", from), either = settings.find(" or ", from), to = std::min({plus, either, settings.size()});
+            button(settings.substr(from, to - from));
+            if (to == settings.size()) break;
+            words(to == plus ? "+" : "or");
+            from = to + (to == plus ? 3 : 4);
+        }
+        words("Settings");
+        return x - gap;
+    };
+    const float right = row(false);
+    draw->AddRectFilled({18.f * k, y - pad}, {right + pad, y + cap + pad}, Color(Backdrop, alpha), 9.f * k);
+    ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * alpha);   // (the caps')
+    row(true);
+    ImGui::PopStyleVar();
 }
 
 void Overlay::DrawControlHints(float width, float height) {
@@ -1297,6 +848,7 @@ void Overlay::DrawControlHints(float width, float height) {
 
     // A column beside the panel, sized by the view so it fits in the room the 4:3 panel leaves
     // in a 16:9 view; over the view's corner when the window has no room beside it.
+    using namespace Look;
     const float size = std::clamp(height * .026f, 14.f, 72.f);
     const float pad = size * .6f;
     const float gap = size * .5f;
@@ -1304,7 +856,7 @@ void Overlay::DrawControlHints(float width, float height) {
     const bool beside = room >= size * 6.f;
     const float box_w = beside ? std::min(room, size * 13.f) : std::min(width - 2.f * gap, size * 15.f);
     const float text_w = box_w - 2.f * pad;
-    auto* font = ImGui::GetFont();
+    ImFont* const font = Font(SemiBold, size);
     const auto hints = HintSets[hint_set];
     std::vector<std::string> keys;
     for (const auto& hint : hints) {
@@ -1325,508 +877,26 @@ void Overlay::DrawControlHints(float width, float height) {
         y = std::min(y, y0 + (y1 - y0) * (210.f / 240.f) - gap - box_h);
     }
 
-    const auto alpha = [this](int value) { return static_cast<int>(value * hint_alpha); };
     auto* draw = ImGui::GetForegroundDrawList();
-    draw->AddRectFilled({x, y}, {x + box_w, y + box_h}, IM_COL32(4, 14, 22, alpha(215)),
+    draw->AddRectFilled({x, y}, {x + box_w, y + box_h}, Color(Backdrop, hint_alpha),
                         size * .3f);
     draw->AddRectFilled({x, y + size * .4f}, {x + size * .12f, y + box_h - size * .4f},
-                        IM_COL32(60, 170, 220, alpha(255)));
+                        Color(Red, hint_alpha));
     float line_y = y + pad;
     for (std::size_t i = 0; i < hints.size(); ++i) {
-        draw->AddText(font, size, {x + pad, line_y}, IM_COL32(110, 205, 250, alpha(255)),
+        draw->AddText(font, size, {x + pad, line_y}, Color(Yellow, hint_alpha),
                       keys[i].c_str(), nullptr, text_w);
         line_y += font->CalcTextSizeA(size, FLT_MAX, text_w, keys[i].c_str()).y;
-        draw->AddText(font, size, {x + pad, line_y}, IM_COL32(220, 240, 255, alpha(255)),
+        draw->AddText(font, size, {x + pad, line_y}, Color(White, hint_alpha),
                       hints[i].action, nullptr, text_w);
         line_y += font->CalcTextSizeA(size, FLT_MAX, text_w, hints[i].action).y + size * .5f;
     }
 }
 
-/// 3dnewland: a gamepad combo's capture (Quick save, Quick load) counting down to when it takes what is held. `until`
-/// is on the host's clock (steady_clock, seconds).
-static std::string ComboPrompt(double until, bool brief, bool any = false) {   // any: one button or none will do
-    const double now =
-        std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
-    const int left = std::max(0, static_cast<int>(std::ceil(until - now)));
-    char text[96];
-    std::snprintf(text, sizeof(text),
-                  brief ? "Hold the buttons: %d" : any ? "Hold it, or nothing for off: %d"
-                                                       : "Hold two gamepad buttons or more: %d   (Esc cancels)", left);
-    return text;
-}
-
-void Overlay::DrawControls(float scale, float label_width,
-                           const std::function<void()>& default_focus, const std::function<void()>& vibration) {
-    ControlsSnapshot snapshot;
-    {
-        std::scoped_lock lock{mutex};
-        snapshot = controls;
-    }
-    // One page that scrolls as a whole, in sections (2026-11-14, the user: "the controls is not right. I can't really see
-    // much of what I'm seeing when I scroll down on the page": the bindings scrolled in a region two rows high, between
-    // the options above and the reference below)
-    const bool native = snapshot.profile == "3dnewland";
-    if (!native) ImGui::TextDisabled("Profile: %s", snapshot.profile.c_str());
-    Section("LAYOUT");
-    const float half = (ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ItemSpacing.x) / 2.f;
-    ImGui::BeginDisabled(!snapshot.controller_connected);
-    if (ImGui::Button("Gamepad layout", {half, 0.f})) {
-        Act(OverlayAction::Kind::GamepadLayout);
-    }
-    ImGui::EndDisabled();
-    if (snapshot.controller_connected) default_focus();
-    ImGui::SameLine();
-    if (ImGui::Button("Keyboard layout", {half, 0.f})) {
-        Act(OverlayAction::Kind::KeyboardLayout);
-    }
-    if (!snapshot.controller_connected) default_focus();   // (focus stays off a disabled button)
-    // 3DNewLand: the camera (the 3DS D-pad) on the right stick, the pad's D-pad moving Mario as the left stick does
-    if (snapshot.right_stick_option) {
-        bool on = snapshot.right_stick_dpad;
-        if (OnOff("Camera on the right stick (the D-pad moves Mario); on by default", &on)) {
-            Act(OverlayAction::Kind::RightStickDpad, on ? 1 : 0);
-        }
-    }
-    // 3dnewland: menus choose with the game's A as bound below (on: the 3DS's layout, A on the right), not with A /
-    // Cross, the bottom button (off, the default)
-    if (snapshot.menu_layout_option) {
-        bool on = snapshot.menu_confirm_right;
-        if (OnOff("Nintendo menu layout (the game's A confirms, as bound below)", &on)) {
-            Act(OverlayAction::Kind::MenuConfirmRight, on ? 1 : 0);
-        }
-    }
-    // 3dnewland (#35): the triggers are buttons like the others below; how far one is pulled before it counts. It shows
-    // at once and is saved when let go.
-    if (snapshot.trigger_option) {
-        int press = snapshot.trigger_press;
-        Label("Trigger press point", label_width);
-        ImGui::SetNextItemWidth(-FLT_MIN);
-        if (ImGui::SliderInt("##triggerpress", &press, 10, 90, "%d%% of its travel")) {
-            std::scoped_lock lock{mutex};
-            controls.trigger_press = press;
-        }
-        if (ImGui::IsItemDeactivatedAfterEdit()) {
-            Act(OverlayAction::Kind::TriggerPress, press);
-        }
-        // 3DNewLand: the left stick's dead zone (round), shown at once and saved when let go
-        int dead = snapshot.stick_deadzone;
-        Label("Stick dead zone", label_width);
-        ImGui::SetNextItemWidth(-FLT_MIN);
-        if (ImGui::SliderInt("##stickdead", &dead, 0, 30, "%d%% of its travel")) {
-            std::scoped_lock lock{mutex};
-            controls.stick_deadzone = dead;
-        }
-        if (ImGui::IsItemDeactivatedAfterEdit()) {
-            Act(OverlayAction::Kind::StickDeadzone, dead);
-        }
-    }
-    vibration();   // (#17: the player's settings, Draw's)
-
-    // The reference, at the page's end: 3DNewLand names the keys or buttons of the device in use (ButtonGlyphs::Keys).
-    std::vector<std::string> reference;
-    if (native) {
-        reference = {
-            ButtonGlyphs::Keys("Move: {Stick}        Jump: {A} or {B}        Run: hold {Y} or {X}"),
-            ButtonGlyphs::Keys("Crouch: {L} or {R} (also {ZL} or {ZR})        Stocked item: {Select}"),
-            ButtonGlyphs::Keys("Settings: {Close}        Fullscreen: F11"),
-            "Fast-forward, held: the right stick's click, or G",
-        };
-        // a pad chooses and goes back in menus with its own layout's buttons (nl/glyphs.cpp), whatever A and B do in play
-        const u32 dev = ButtonGlyphs::device.load();
-        if (dev == ButtonGlyphs::Xbox || dev == ButtonGlyphs::PlayStation || dev == ButtonGlyphs::Nintendo) {
-            reference.push_back(ButtonGlyphs::Keys(snapshot.menu_confirm_right
-                ? "In menus: {Choose} chooses, {Back} goes back"
-                : "In menus: {Choose} chooses, {Back} goes back (the rows above are for play)"));
-            if (snapshot.right_stick_dpad) {
-                reference.push_back("Camera: the right stick        The D-pad moves Mario, as the left stick");
-            }
-        } else if (dev == ButtonGlyphs::Keyboard) {
-            reference.push_back("Camera: the D-pad's Left and Right keys, or drag with the right mouse button");
-        }
-    } else {
-        reference = {
-            "Jump: A or B        Run: Y or X        Crouch: L or R        Stocked item: Select",
-            "Settings: F1 or Back + Start        Fullscreen: F11",
-        };
-    }
-    const auto bind_row = [&](const ControlsSnapshot::Row& row) {
-        ImGui::PushID(row.id);
-        Label(row.label.c_str(), label_width);
-        if (snapshot.capturing == row.id) {
-            const std::string prompt = row.id >= ControlsSnapshot::ComboRow ? ComboPrompt(snapshot.combo_until, false, row.id == ControlsSnapshot::ComboRow + 2)
-                                       : row.id >= 100 ? "Move a stick...   (Esc cancels)"
-                                                       : "Press a button, trigger or key...   (Esc cancels)";
-            // The same ID whatever the label, so focus stays on the row while it changes.
-            ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
-            if (ImGui::Button((prompt + "###bind").c_str(), {-FLT_MIN, 0.f})) {
-                Act(OverlayAction::Kind::CancelBind);
-            }
-            ImGui::PopStyleColor();
-        } else if (ImGui::Button((row.binding + "###bind").c_str(), {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::Bind, row.id);
-        }
-        ImGui::PopID();
-    };
-    Section("BUTTONS");
-    for (const auto& row : snapshot.rows) {
-        if (row.id < ControlsSnapshot::ComboRow) bind_row(row);
-    }
-    if (native) {
-        Section("SHORTCUTS");
-        for (const auto& row : snapshot.rows) {
-            if (row.id >= ControlsSnapshot::ComboRow) bind_row(row);
-        }
-    }
-    Section("REFERENCE");
-    for (const auto& line : reference) {
-        Note(line.c_str());
-    }
-}
-
-ModsSnapshot Overlay::ModsCopy() {
-    std::scoped_lock lock{mutex};
-    return mods;
-}
-
-bool Overlay::ModsTabShown() const {
-    return was_visible && (tab == 5 || tab == 6);   // DrawMenu's Mods and Textures
-}
-
-void Overlay::ChangeMods(OverlayAction::Kind kind, int value,
-                         const std::function<void(ModsSnapshot&)>& edit) {
-    std::scoped_lock lock{mutex};
-    edit(mods);
-    actions.push_back({kind, emulator, value});
-}
-
-int Overlay::DrawModList(const ModsSnapshot& snapshot,
-                         std::vector<ModsSnapshot::Entry> ModsSnapshot::*list,
-                         OverlayAction::Kind toggle, OverlayAction::Kind up,
-                         OverlayAction::Kind down, const std::function<void()>& default_focus) {
-    const auto& entries = snapshot.*list;
-    const int count = static_cast<int>(entries.size());
-    for (int i = 0; i < count; ++i) {
-        const auto& entry = entries[i];
-        // By name, so the cursor stays with an entry as it moves.
-        ImGui::PushID(entry.name.c_str());
-        bool enabled = entry.enabled;
-        if (OnOff(entry.name.c_str(), &enabled)) {
-            ChangeMods(toggle, i,
-                       [list, i, enabled](ModsSnapshot& m) { (m.*list)[i].enabled = enabled; });
-        }
-        if (i == 0) {
-            default_focus();
-        }
-        // The details follow the name when they fit before the arrows, else go under it.
-        const auto& style = ImGui::GetStyle();
-        const float arrows_x =
-            ImGui::GetContentRegionMax().x - ImGui::GetFrameHeight() * 2.f - style.ItemSpacing.x;
-        ImGui::SameLine();
-        const float detail_end =
-            ImGui::GetCursorPosX() + ImGui::CalcTextSize(entry.detail.c_str()).x;
-        const bool beside = detail_end + style.ItemSpacing.x <= arrows_x;
-        if (beside) {
-            ImGui::TextDisabled("%s", entry.detail.c_str());
-            ImGui::SameLine();
-        }
-        ImGui::SameLine(std::max(ImGui::GetCursorPosX(), arrows_x));
-        ImGui::BeginDisabled(i == 0);
-        if (ImGui::ArrowButton("##up", ImGuiDir_Up)) {
-            ChangeMods(up, i, [list, i](ModsSnapshot& m) {
-                std::swap((m.*list)[i], (m.*list)[i - 1]);
-            });
-        }
-        ImGui::EndDisabled();
-        ImGui::SameLine();
-        ImGui::BeginDisabled(i + 1 == count);
-        if (ImGui::ArrowButton("##down", ImGuiDir_Down)) {
-            ChangeMods(down, i, [list, i](ModsSnapshot& m) {
-                std::swap((m.*list)[i], (m.*list)[i + 1]);
-            });
-        }
-        ImGui::EndDisabled();
-        if (!beside) {
-            const float indent = ImGui::GetFrameHeight() + style.ItemInnerSpacing.x;
-            ImGui::Indent(indent);
-            ImGui::PushTextWrapPos(arrows_x - style.ItemSpacing.x);
-            Note(entry.detail.c_str());
-            ImGui::PopTextWrapPos();
-            ImGui::Unindent(indent);
-        }
-        ImGui::PopID();
-    }
-    return count;
-}
-
-void Overlay::DrawModsFooter(const ModsSnapshot& snapshot, const char* note) {
-    if (snapshot.restart_needed) {
-        ImGui::TextColored({.53f, .89f, .6f, 1.f}, "Restart the game to load the changes.");
-        ImGui::SameLine();
-        if (ImGui::SmallButton("Restart now")) {
-            Act(OverlayAction::Kind::Restart);
-            SetVisible(false);
-        }
-    } else {
-        Note(note);
-    }
-}
-
-void Overlay::DrawGameMods(const std::function<void()>& default_focus) {
-    const ModsSnapshot snapshot = ModsCopy();
-    Note("Game mods, as 3DS emulators take them: romfs, exefs, code patches. The first one listed "
-         "wins where mods overlap.");
-    // Below the list: the folder button and a line about restarting.
-    const char* const mods_note = "Mods load when the game starts.";
-    // 3dnewland: AlonBorodAHub's 60 FPS patch made into a mod here (launcher.cpp: downloaded from its GitHub, the
-    // executable header from the player's own game file)
-    const bool fps60_row = snapshot.fps60_option != 0;
-    const std::string fps60_text =
-        snapshot.fps60_state == 2 || snapshot.fps60_state == 3 ? snapshot.fps60_note
-        : "The game draws 60 frames a second (its play stays at 30); the FPS above fill in between. A preview by "
-          "AlonBorodAHub, downloaded from its GitHub. Save states made with it on load only with it on.";
-    const float fps60_height =
-        fps60_row ? ImGui::GetFrameHeightWithSpacing() + NoteHeight(fps60_text.c_str()) : 0.f;
-    const float footer =
-        ImGui::GetFrameHeightWithSpacing() + fps60_height +
-        (snapshot.restart_needed ? ImGui::GetTextLineHeightWithSpacing() : NoteHeight(mods_note));
-    const float height = std::max(ImGui::GetFrameHeightWithSpacing() * 2.f,
-                                  ImGui::GetContentRegionAvail().y - footer);
-    ImGui::BeginChild("##mods", {0.f, height}, ImGuiChildFlags_NavFlattened);
-    if (snapshot.mods.empty()) {
-        ImGui::TextWrapped("No mods yet. Put each mod in its own folder in %s",
-                           snapshot.mod_folder.c_str());
-    }
-    const int count = DrawModList(snapshot, &ModsSnapshot::mods, OverlayAction::Kind::GameMod,
-                                  OverlayAction::Kind::GameModUp, OverlayAction::Kind::GameModDown,
-                                  default_focus);
-    ImGui::EndChild();
-
-#if !defined(__ANDROID__) && !defined(__SWITCH__)   // 3dnewland's Android app: the folder above, reached from a PC over USB
-    if (ImGui::Button("Open the mods folder", {-FLT_MIN, 0.f})) {
-        Act(OverlayAction::Kind::GameModsFolder);
-    }
-#endif
-    if (count == 0) {
-        default_focus();
-    }
-    if (fps60_row) {
-        if (snapshot.fps60_state == 1) {
-            ImGui::ProgressBar(-1.f * static_cast<float>(ImGui::GetTime()), {-FLT_MIN, 0.f}, snapshot.fps60_note.c_str());
-        } else if (ImGui::Button(snapshot.fps60_installed ? "Install the 60 FPS patch by AlonBorodAHub again"
-                                                          : "Install the 60 FPS patch by AlonBorodAHub (3 KB)",
-                                 {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::Fps60Install, 1);
-        }
-        Note(fps60_text.c_str());
-    }
-    DrawModsFooter(snapshot, mods_note);
-}
-
-void Overlay::DrawTexturePacks(float label_width, const std::function<void()>& default_focus) {
-    const ModsSnapshot snapshot = ModsCopy();
-    Note("Texture packs: the first one listed wins where packs overlap.");
-    // Below the list: the folder button, two options and a line about restarting.
-    const char* const packs_note =
-        "Packs load when the game starts. Dumps go to user/dump/textures.";
-    // 3dnewland, while dumping (#64): how many so far, and a button to their folder
-    char dump_note[160] = "";
-    if (snapshot.dump && !snapshot.dump_folder.empty()) {
-        std::snprintf(dump_note, sizeof(dump_note), "%u textures dumped so far, as the game draws them.", snapshot.dumped);
-    }
-    const float footer =
-#ifdef __ANDROID__
-        ImGui::GetFrameHeightWithSpacing() * 3.f + (*dump_note ? NoteHeight(dump_note) : 0.f) +
-#else
-        ImGui::GetFrameHeightWithSpacing() * (*dump_note ? 4.f : 3.f) + (*dump_note ? NoteHeight(dump_note) : 0.f) +
-#endif
-        (snapshot.restart_needed ? ImGui::GetTextLineHeightWithSpacing() : NoteHeight(packs_note));
-    const float height = std::max(ImGui::GetFrameHeightWithSpacing() * 2.f,
-                                  ImGui::GetContentRegionAvail().y - footer);
-    ImGui::BeginChild("##packs", {0.f, height}, ImGuiChildFlags_NavFlattened);
-    if (snapshot.packs.empty()) {
-        ImGui::TextWrapped("No texture packs yet. Put each pack in its own folder in %s",
-                           snapshot.folder.c_str());
-    }
-    const int count = DrawModList(snapshot, &ModsSnapshot::packs, OverlayAction::Kind::TexturePack,
-                                  OverlayAction::Kind::TexturePackUp,
-                                  OverlayAction::Kind::TexturePackDown, default_focus);
-    ImGui::EndChild();
-
-#if !defined(__ANDROID__) && !defined(__SWITCH__)   // 3dnewland's Android app: the folder above, reached from a PC over USB
-    if (ImGui::Button("Open the texture packs folder", {-FLT_MIN, 0.f})) {
-        Act(OverlayAction::Kind::ModsFolder);
-    }
-#endif
-    if (count == 0) {
-        default_focus();
-    }
-    const auto toggle = [&](const char* label, const char* id, bool value, OverlayAction::Kind kind,
-                            bool ModsSnapshot::*field) {
-        Label(label, label_width);
-        if (OnOff(id, &value)) {
-            ChangeMods(kind, value ? 1 : 0, [field, value](ModsSnapshot& m) { m.*field = value; });
-        }
-    };
-    ImGui::BeginDisabled(!snapshot.texture_options);
-    toggle("Preload textures", "##preload", snapshot.preload, OverlayAction::Kind::PreloadTextures,
-           &ModsSnapshot::preload);
-    ImGui::EndDisabled();
-    ImGui::BeginDisabled(!snapshot.dump_option);
-    toggle("Dump game textures", "##dump", snapshot.dump, OverlayAction::Kind::DumpTextures,
-           &ModsSnapshot::dump);
-    ImGui::EndDisabled();
-    if (*dump_note) {
-        Note(dump_note);
-#ifndef __ANDROID__
-        if (ImGui::Button("Open the dumped textures folder", {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::DumpFolder);
-        }
-#endif
-    }
-    DrawModsFooter(snapshot, packs_note);
-}
-
-// 3DNewLand: the CO-OP page: two players on this computer, or online with a friend (runtime/nl/coop.cpp, coop_net.c)
-bool Overlay::DrawCoop(PlayerSettings& p, bool in_launcher, float label_width) {
-    bool changed = false;
-#ifdef NL_NATIVE
-    const auto row = [&](const char* label) {
-        Label(label, label_width);
-        ImGui::SetNextItemWidth(-FLT_MIN);
-    };
-    CoopNetStatus net;
-    coop_net_status(&net);
-    const bool online = net.phase != NET_OFF;
-    Note("Mario and Luigi play the courses together. Who falls, or is left behind, floats in a bubble beside the other: "
-         "jump to come back. The course starts again only when both are out. The picture is 16:9 with two players.");
-    ImGui::Spacing();
-    row("Two players here");
-    ImGui::BeginDisabled(online);
-    changed |= OnOff("##twoplayers", &p.two_players);
-    ImGui::EndDisabled();
-    Note("On this computer, from the next course you enter. The second player has the second controller; with one "
-         "controller, the second player has it and the first one the keyboard.");
-    ImGui::Spacing();
-    ImGui::Separator();
-    ImGui::Spacing();
-    if (!net.available) {
-        row("Online");
-        ImGui::TextUnformatted("Not in this build");
-        return changed;
-    }
-    const auto name_row = [&] {
-        row("Your name");
-        char name[33];
-        std::snprintf(name, sizeof name, "%s", p.online_name.c_str());
-        if (ImGui::InputTextWithHint("##coopname", "Player", name, sizeof name)) {
-            p.online_name = name;
-            changed = true;
-        }
-    };
-    const auto public_row = [&] {
-        row("Show my room in the public list");
-        changed |= OnOff("##cooppublic", &p.online_public);
-        Note(p.online_public ? "Anyone with the same version of 3DNewLand sees your room under your name, and can join it "
-                               "without the code."
-                             : "Only a friend you give the code to can join.");
-    };
-    if (in_launcher) {
-        row("Online");
-        ImGui::TextUnformatted("With a friend, by a room code or the public list");
-        name_row();
-        public_row();
-        Note("Start the game, then open this page in its menu (F1, or Back + Start) to host a game or join one.");
-    } else if (!online) {
-        const ImVec2 button{-FLT_MIN, 0.f};
-        name_row();
-        row("Play online");
-        if (ImGui::Button("Host: a friend joins my game", button)) coop_net_host();
-        Note("You are player 1. Your friend joins wherever you are, and plays the courses with you from the next one you enter.");
-        public_row();
-        static char code[16];
-        row("Friend's room code");
-        ImGui::InputTextWithHint("##roomcode", "six letters and digits", code, sizeof code, ImGuiInputTextFlags_CharsUppercase);
-        // the menu's choose button types in the field when it is reached, as Enter and a click do (ImGui's own is the top one)
-        const ImGuiKey choose = ImGui::GetIO().ConfigNavSwapGamepadButtons ? ImGuiKey_GamepadFaceRight : ImGuiKey_GamepadFaceDown;
-        if (ImGui::IsItemFocused() && !ImGui::IsItemActive() && ImGui::IsKeyPressed(choose, false)) ImGui::SetKeyboardFocusHere(-1);
-        row("");
-        ImGui::BeginDisabled(std::strlen(code) < 6);
-        if (ImGui::Button("Join my friend's game", button)) coop_net_join(code);
-        ImGui::EndDisabled();
-        row("");
-        if (net.seeking) {
-            ImGui::TextUnformatted("Looking for a public room...");
-            row("");
-            if (ImGui::Button("Cancel##anyroom", button)) coop_net_leave();
-        } else if (ImGui::Button("Join any public room", button)) {
-            coop_net_join_any();
-        }
-        Note("You are player 2. Your own game waits, with your place in it and your saves as they are, and comes back when you leave.");
-        ImGui::Spacing();
-        ImGui::SeparatorText("Public rooms");
-        CoopNetRoom rooms[20];
-        const int found = coop_net_rooms(rooms, 20);
-        if (!found) Note("None right now. Rooms of the same version of 3DNewLand, with the same release of the game and the same game mods, show here.");
-        for (int i = 0; i < found; ++i) {
-            char line[96];
-            std::snprintf(line, sizeof line, "%s's room    %d of %d players###room%d", rooms[i].name, rooms[i].players, rooms[i].max, i);
-            ImGui::BeginDisabled(rooms[i].players >= rooms[i].max);
-            if (ImGui::Button(line, button)) coop_net_join(rooms[i].code);
-            ImGui::EndDisabled();
-        }
-        if (net.text[0]) {
-            ImGui::Spacing();
-            ImGui::PushStyleColor(ImGuiCol_Text, ImGui::ColorConvertU32ToFloat4(Theme::Orange));
-            ImGui::TextWrapped("%s", net.text);
-            ImGui::PopStyleColor();
-        }
-    } else {
-        if (net.host && net.code[0]) {
-            row("Your room code");
-            ImGui::PushStyleColor(ImGuiCol_Text, ImGui::ColorConvertU32ToFloat4(Theme::Orange));
-            ImGui::TextUnformatted(net.code);
-            ImGui::PopStyleColor();
-            Note("Give it to your friend: they type it on this page of their own copy, the same version as yours.");
-        }
-        row("Online");
-        if (net.phase == NET_PLAYING) {
-            ImGui::Text("Playing as player %d%s", net.host ? 1 : 2, net.host ? " (the host)" : "");
-            row("Connection");
-            ImGui::Text("%s, %d ms", net.relayed ? "Private relay" : "Direct", net.ping_ms);
-            Note(net.host ? "The maps and menus are yours; your friend can pause too. Save states wait until the session ends."
-                          : "The maps and menus are your friend's; you can pause too. Save states wait until the session ends.");
-        } else if (net.phase == NET_SENDING && net.progress > 0.f) {
-            ImGui::ProgressBar(net.progress, {-FLT_MIN, 0.f});
-        } else {
-            ImGui::TextWrapped("%s", net.text[0] ? net.text : "...");
-        }
-        ImGui::Spacing();
-        row("");
-        if (ImGui::Button(net.phase == NET_PLAYING ? "Leave the session" : "Cancel", {-FLT_MIN, 0.f})) coop_net_leave();
-    }
-    ImGui::Spacing();
-    row("Private relay only");
-    ImGui::BeginDisabled(online);
-    bool relay_only = !p.online_direct;
-    if (OnOff("##relayonly", &relay_only)) {
-        p.online_direct = !relay_only;
-        changed = true;
-    }
-    ImGui::EndDisabled();
-    Note("On: everything goes through the relay, and neither of you can see the other's internet address. Off: straight to "
-         "each other when that works, which can be a little quicker. Both of you need the same setting.");
-#else
-    (void)p; (void)in_launcher; (void)label_width;
-#endif
-    return changed;
-}
-
 // What the online session is doing, over the game: the room's code while a friend is awaited, the game on its way, the
 // other player late, why it ended (for some seconds); else a player in a bubble, and how he comes back (the bubble itself
 // is not drawn). Not under the menu, whose page says it.
-void Overlay::DrawCoopState(float scale, float width, float height, bool menu) {
-#ifdef NL_NATIVE
-    (void)height;
+void Overlay::DrawCoopState(float width, bool menu) {
     static int last = NET_OFF;
     static double ended = -100.0;
     static std::string why;
@@ -1852,849 +922,55 @@ void Overlay::DrawCoopState(float scale, float width, float height, bool menu) {
         else if (bubble == 1) text = std::string(name) + " is in a bubble";
     }
     if (text.empty()) return;
-    const float size = 22.f * scale;
-    const ImVec2 t = ImGui::GetFont()->CalcTextSizeA(size, FLT_MAX, 0.f, text.c_str());
-    const ImVec2 pos{(width - t.x) / 2.f, (GetPlayerSettings().show_fps ? 38.f : 12.f) * scale};
-    auto* draw = ImGui::GetForegroundDrawList();
-    draw->AddRectFilled({pos.x - 12.f * scale, pos.y - 6.f * scale}, {pos.x + t.x + 12.f * scale, pos.y + t.y + 6.f * scale},
-                        IM_COL32(0, 0, 0, 170), 8.f * scale);
-    draw->AddText(ImGui::GetFont(), size, pos, IM_COL32(255, 255, 255, 255), text.c_str());
-#else
-    (void)scale; (void)width; (void)height; (void)menu;
-#endif
+    Plate(ImGui::GetForegroundDrawList(), width * .5f, (GetPlayerSettings().show_fps ? 38.f : 10.f) * Look::k, Look::Bold, 20.f * Look::k, text.c_str(), .85f);
 }
 
-void Overlay::DrawFps(float scale, float width) {
+void Overlay::DrawFps(float width) {
     char label[32];
     std::snprintf(label, sizeof(label), "%.0f FPS", fps);
-    const float size = 18.f * scale;
-    const ImVec2 text = ImGui::GetFont()->CalcTextSizeA(size, FLT_MAX, 0.f, label);
-    const ImVec2 pos{(width - text.x) / 2.f, 8.f * scale};
-    auto* draw = ImGui::GetForegroundDrawList();
-    draw->AddRectFilled({pos.x - 6.f * scale, pos.y - 3.f * scale},
-                        {pos.x + text.x + 6.f * scale, pos.y + text.y + 3.f * scale},
-                        IM_COL32(0, 0, 0, 140), 4.f * scale);
-    draw->AddText(ImGui::GetFont(), size, pos, IM_COL32(220, 240, 255, 255), label);
+    Plate(ImGui::GetForegroundDrawList(), width * .5f, 8.f * Look::k, Look::SemiBold, 14.f * Look::k, label, .7f);
 }
 
-void Overlay::DrawMenu(float scale, bool appearing) {
-    auto& io = ImGui::GetIO();
-    // Snapshots edited by the widgets; changes are published or queued below.
-    PlayerSettings p;
-    EmulatorSettings e;
-    LauncherSnapshot l;
+/// The page's rows as they are now, for a finger on them (OnPage, TouchScroll; the step is ImGui's own, UpdateMouseWheel)
+void Overlay::TouchPage() {
+    const ImRect& r = ImGui::GetCurrentWindow()->InnerRect;
+    const float at[4] = {r.Min.x, r.Min.y, r.Max.x, r.Max.y};
+    for (int i = 0; i < 4; ++i) page_rect[i].store(at[i], std::memory_order_relaxed);
+    touch_slop.store(ImGui::GetFontSize() * .45f, std::memory_order_relaxed);
+    scroll_step = std::max(1.f, std::trunc(std::min(5.f * ImGui::GetFontSize(), r.GetHeight() * .67f)));
+}
+
+/// The menu: the settings over the game (menu_settings.cpp), or the launcher's start screen (menu_start.cpp), from which
+/// they open too.
+void Overlay::DrawMenu(bool appearing) {
+    // Snapshots edited by the pages; changes are published or queued below.
+    Edit m;
     {
         std::scoped_lock lock{mutex};
-        p = player;
-        e = emulator;
-        l = launcher;
+        m.player = player;
+        m.emulator = emulator;
+        m.controls = controls;
+        m.launcher = launcher;
     }
-    const PlayerSettings before = p;
-    bool player_changed = false;
-    bool emulator_changed = false;
+    const PlayerSettings before = m.player;
+    for (auto& edge : page_rect) edge.store(0.f, std::memory_order_relaxed);   // (until a page says where it is: TouchPage)
 
-    // An eighth page, REPORT (a bug report sent to GitHub with a session's log): the launcher's, and the game's menu's
-    const int TabCount = l.report_tab ? 9 : 8;
-    if (tab >= TabCount) tab = 0;
-    if (ImGui::IsKeyPressed(ImGuiKey_GamepadL1, false) || ImGui::IsKeyPressed(ImGuiKey_PageUp, false)) {
-        requested_tab = (tab + TabCount - 1) % TabCount;
-    }
-    if (ImGui::IsKeyPressed(ImGuiKey_GamepadR1, false) || ImGui::IsKeyPressed(ImGuiKey_PageDown, false)) {
-        requested_tab = (tab + 1) % TabCount;
-    }
-
-    // The menu fades in and rises a little as it opens (0.18 s), the view behind it dimmed (Theme).
-    static double opened_at = 0.0;
-    if (appearing) opened_at = Now();
-    const float rise = static_cast<float>(std::clamp((Now() - opened_at) / .18, 0.0, 1.0));
-    const float ease = rise * rise * (3.f - 2.f * rise);
-    ImDrawList* back = ImGui::GetBackgroundDrawList();
-    if (l.active) {   // the launcher, no game behind it: a sky, lighter at the top, with soft clouds drifting across
-        const ImVec2 d = io.DisplaySize;
-        back->AddRectFilledMultiColor({0.f, 0.f}, d, IM_COL32(104, 182, 246, 255), IM_COL32(104, 182, 246, 255),
-                                      IM_COL32(34, 102, 196, 255), IM_COL32(34, 102, 196, 255));
-        const float t = static_cast<float>(Now());
-        static constexpr float clouds[6][4] = {   // height (share of the screen), size, speed, phase
-            {.18f, .10f, .010f, .05f}, {.30f, .07f, .016f, .55f}, {.62f, .12f, .008f, .30f},
-            {.80f, .09f, .013f, .80f}, {.45f, .06f, .020f, .15f}, {.10f, .05f, .018f, .70f}};
-        for (const auto& c : clouds) {
-            const float r = c[1] * d.y, x = std::fmod(c[3] + t * c[2], 1.f) * (d.x + 6.f * r) - 3.f * r, y = c[0] * d.y;
-            for (int k = 0; k < 4; ++k) {   // a cloud: four puffs, the middle ones higher
-                const float px = x + (static_cast<float>(k) - 1.5f) * r * .9f, py = y - ((k == 1 || k == 2) ? r * .35f : 0.f);
-                back->AddCircleFilled({px, py}, r * ((k == 1 || k == 2) ? .85f : .65f), IM_COL32(255, 255, 255, 40), 32);
-            }
-        }
-    } else {
-        back->AddRectFilled({0.f, 0.f}, io.DisplaySize, IM_COL32(12, 6, 2, static_cast<int>(120.f * ease)));
-    }
-
-    const ImVec2 size{(SwitchMenu() ? 1100.f : 780.f) * scale, 700.f * scale};   // (the header and the tabs: 60 more than before)
-    ImGui::SetNextWindowPos({io.DisplaySize.x * .5f, io.DisplaySize.y * .5f + (1.f - ease) * 16.f * scale},
-                            ImGuiCond_Always, {.5f, .5f});
-    ImGui::SetNextWindowSize(size, ImGuiCond_Always);
-    ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ease);
-    ImGui::Begin("3DNewLand##settings", nullptr,
-                 ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoTitleBar |
-                     ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoCollapse |
-                     ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar);
-    {   // the panel under everything the window draws, then the header: 3D NEW LAND / SUPER MARIO 3D LAND over a fading rule
-        ImDrawList* draw = ImGui::GetWindowDrawList();
-        const ImVec2 a = ImGui::GetWindowPos(), b{a.x + size.x, a.y + size.y};
-        const float cut = 26.f * scale;
-        draw->PushClipRectFullScreen();   // (the edge's glow and the brackets stand outside the window)
-        Theme::Panel(draw, a, b, cut, Theme::Fade(Theme::PanelTop, ease), Theme::Fade(Theme::PanelBottom, ease),
-                     Theme::Fade(Theme::Cyan, .75f * ease), 1.5f * scale);
-
-        draw->PopClipRect();
-        const ImVec2 pad = ImGui::GetStyle().WindowPadding;
-        const float header = 44.f * scale, mid = a.y + pad.y + header * .5f;
-        const float title = Theme::Text(draw, Theme::title_font, 32.f * scale, {a.x + pad.x + 6.f * scale, mid},
-                                        Theme::Fade(Theme::Cyan, ease), "3D NEW LAND", 5.f * scale,
-                                        Theme::Fade(Theme::Orange, .22f * ease));
-        Theme::Text(draw, Theme::title_font, 17.f * scale, {a.x + pad.x + 6.f * scale + title + 16.f * scale, mid + 4.f * scale},
-                    Theme::Fade(Theme::TextDim, ease), "SUPER MARIO 3D LAND", 4.f * scale);
-        const char* page = l.active ? "LAUNCHER" : "SETTINGS";
-        const float page_w = Theme::Measure(Theme::title_font, 15.f * scale, page, 3.f * scale);
-        Theme::Text(draw, Theme::title_font, 15.f * scale, {b.x - pad.x - page_w, mid + 4.f * scale},
-                    Theme::Fade(Theme::Orange, .85f * ease), page, 3.f * scale);
-        Theme::Rule(draw, a.x + pad.x, b.x - pad.x, a.y + pad.y + header + 2.f * scale, Theme::Fade(Theme::Cyan, .6f * ease));
-        ImGui::Dummy({0.f, header + 6.f * scale});
-    }
-
-    // Labels take 40% of the width and wrap when they need more. Each tab is a page that
-    // scrolls above the footer (a separator and a line of text) when the view is too short.
-    const float label_width = ImGui::GetContentRegionAvail().x * .4f;
-    const float footer =
-        ImGui::GetTextLineHeightWithSpacing() + ImGui::GetStyle().ItemSpacing.y + 1.f;
-    const auto row = [&](const char* label) {
-        Label(label, label_width);
-        ImGui::SetNextItemWidth(-FLT_MIN);
-    };
-    // The pages' tabs: a strip of their names in capitals, the page shown lit with an orange bar under it. LB / RB,
-    // PageUp / PageDown (above) or a click change it; focus stays in the page.
-    if (requested_tab >= 0) tab = requested_tab;
-    {
-        static constexpr const char* names[9] = {"GAME", "CO-OP", "DISPLAY", "HUD", "CONTROLS", "MODS", "TEXTURES", "CHEATS", "REPORT"};
-        ImDrawList* draw = ImGui::GetWindowDrawList();
-        float px = 17.f * scale, track = 2.5f * scale;
-        const float pad = 14.f * scale, h = 36.f * scale;
-        const ImVec2 start = ImGui::GetCursorScreenPos();
-        const float avail = ImGui::GetContentRegionAvail().x;
-        float widths[9], total = 0.f;
-        for (int i = 0; i < TabCount; ++i) total += widths[i] = Theme::Measure(Theme::title_font, px, names[i], track);
-        if (const float room = avail - TabCount * pad * 2.f; total > room && total > 0.f) {   // (the launcher's eight: smaller)
-            const float k = std::max(.6f, room / total);
-            px *= k;
-            track *= k;
-            for (int i = 0; i < TabCount; ++i) widths[i] *= k;
-            total *= k;
-        }
-        const float gap = std::max(pad * 2.f, (avail - total) / TabCount);   // the strip spans the panel
-        float x = start.x;
-        ImGui::PushItemFlag(ImGuiItemFlags_NoNav, true);
-        for (int i = 0; i < TabCount; ++i) {
-            const float w = widths[i] + gap;
-            ImGui::SetCursorScreenPos({x, start.y});
-            ImGui::PushID(i);
-            if (ImGui::InvisibleButton("##tab", {w, h})) tab = i;
-            const bool hovered = ImGui::IsItemHovered();
-            ImGui::PopID();
-            const bool on = tab == i;
-            if (on || hovered) {
-                draw->AddRectFilledMultiColor({x, start.y}, {x + w, start.y + h}, Theme::Fade(Theme::Cyan, 0.f),
-                                              Theme::Fade(Theme::Cyan, 0.f), Theme::Fade(Theme::Cyan, (on ? .22f : .10f) * ease),
-                                              Theme::Fade(Theme::Cyan, (on ? .22f : .10f) * ease));
-            }
-            if (on) draw->AddRectFilled({x + 4.f * scale, start.y + h - 3.f * scale}, {x + w - 4.f * scale, start.y + h},
-                                        Theme::Fade(Theme::Orange, ease));
-            Theme::Text(draw, Theme::title_font, px, {x + gap * .5f, start.y + h * .5f},
-                        Theme::Fade(on ? Theme::Cyan : Theme::TextDim, ease), names[i], track,
-                        on ? Theme::Fade(Theme::Cyan, .12f * ease) : 0);
-            x += w;
-        }
-        ImGui::PopItemFlag();
-        Theme::Rule(draw, start.x, start.x + avail, start.y + h + 1.f, Theme::Fade(Theme::Cyan, .35f * ease));
-        ImGui::SetCursorScreenPos({start.x, start.y + h + 8.f * scale});
-    }
-    // A page newly shown (the menu opened, or another tab) focuses the row it names (default_focus). Opening the menu
-    // starts its navigation; another tab moves the focus there itself (ImGui kept it near the old page's focused row).
-    static int shown_tab = -1;
-    const bool fresh = appearing || shown_tab != tab;
-    shown_tab = tab;
-    if (fresh && !appearing) ImGui::NavMoveRequestCancel();   // (ImGui's own PageUp / PageDown: a page up or down)
-    const auto tab_item = [&](const char*, int index) {
-        if (index != tab) return false;
-        ImGui::BeginChild("##page", {0.f, -footer}, ImGuiChildFlags_NavFlattened);
-        if (fresh && !appearing) ImGui::SetScrollY(0.f);   // (one scrolling region for every page: from its top)
-        {   // (a finger's: OnPage, TouchScroll; the step is ImGui's own, UpdateMouseWheel)
-            const ImRect& r = ImGui::GetCurrentWindow()->InnerRect;
-            const float at[4] = {r.Min.x, r.Min.y, r.Max.x, r.Max.y};
-            for (int k = 0; k < 4; k++) page_rect[k].store(at[k], std::memory_order_relaxed);
-            touch_slop.store(ImGui::GetFontSize() * .45f, std::memory_order_relaxed);
-            scroll_step = std::max(1.f, std::trunc(std::min(5.f * ImGui::GetFontSize(), r.GetHeight() * .67f)));
-        }
-        return true;
-    };
-    const auto end_tab_item = [] { ImGui::EndChild(); };
-
-    // 3dnewland's 3DS mode (PlayerSettings::original_3ds): in the launcher its setting, in the game what the game
-    // started with (Presentation::original). The Display and HUD tabs' rows that it sets wait while it is on.
-    const bool original_running = Presentation::original.load(std::memory_order_relaxed);
-    const bool original = l.active ? p.original_3ds : original_running;
-    const auto original_row = [&] {
-#ifdef NL_NATIVE
-        row("3DS mode");
-        player_changed |= OnOff("##original3ds", &p.original_3ds);
-        if (!l.active && p.original_3ds != original_running) {
-            ImGui::TextColored({.53f, .89f, .6f, 1.f}, p.original_3ds ? "Restart the game to play in 3DS mode."
-                                                                       : "Restart the game to leave 3DS mode.");
-            ImGui::SameLine();
-            if (ImGui::SmallButton("Restart now##original3ds")) {
-                Act(OverlayAction::Kind::Restart);
-                SetVisible(false);
-            }
-        } else {
-            Note("The game as the 3DS shows it: both screens, the top one above the touch screen, in the 3DS's 5:3 "
-                 "view, with the game's own HUD and menus on the touch screen: the mouse (or a touch screen) is the "
-                 "stylus. Your video and texture settings still apply; widescreen, 4:3 mode and the HUD tab wait "
-                 "while it's on. Off by default.");
-        }
-#endif
-    };
-    // 3dnewland's Skip the launcher (PlayerSettings::skip_launcher): the launcher's, under Play (not in the Android app)
-    const auto skip_row = [&] {
-#if defined(NL_NATIVE) && !defined(__ANDROID__) && !defined(__SWITCH__)   // (the Switch's game cannot go back to it)
-        row("Skip the launcher");
-        player_changed |= OnOff("##skiplauncher", &p.skip_launcher);
-        Note("From the next start, 3DNewLand goes straight into the game. Quit to the launcher in the game's menu "
-             "comes back here; so does an update waiting, or the game failing to start or crashing. Off by default.");
-#endif
-    };
-    // The note over the rows that wait while it is on
-    const auto original_note = [&](const char* what) {
-        if (!original) return;
-        ImGui::PushTextWrapPos(0.f);
-        ImGui::TextColored({1.f, .82f, .16f, 1.f}, "%s", l.active ? "3DS mode is on (GAME tab)." : "In 3DS mode (GAME tab).");
-        ImGui::PopTextWrapPos();
-        Note(what);
-        ImGui::Spacing();
-    };
-
-    {
-        const auto default_focus = [&] {
-            if (appearing) {
-                ImGui::SetItemDefaultFocus();
-            } else if (fresh) {   // (near the page's top, where tab_item scrolled it)
-                ImGui::SetFocusID(ImGui::GetItemID(), ImGui::GetCurrentWindow());
-                ImGui::SetNavCursorVisible(true);
-            }
-        };
-        if (tab_item("Game", 0)) {
-            if (l.active) {
-                DrawLauncher(l, label_width, default_focus, [&] {
-                    original_row();
-                    skip_row();
-                });
-                // The game reads the language when it starts: in the launcher only, as in the emulator-based 1.x
-                row("Language");
-                const auto languages = LanguagesOf(g_release);   // (the game file's release: the launcher's CheckGame, dump.h)
-                if (languages.size() == 1) {
-                    ImGui::TextUnformatted(languages.front().name);
-                    Note("The game's text: this release of the game has no other.");
-                } else {
-                    std::array<const char*, 16> names{};
-                    int language = 0;
-                    const int playing = LanguageFor(g_release, p.language);
-                    for (std::size_t i = 0; i < languages.size() && i < names.size(); ++i) {
-                        names[i] = languages[i].name;
-                        if (languages[i].value == playing) language = static_cast<int>(i);
-                    }
-                    if (ImGui::Combo("##language", &language, names.data(), static_cast<int>(languages.size())) && language >= 0 &&
-                        language < static_cast<int>(languages.size())) {
-                        p.language = languages[static_cast<std::size_t>(language)].value;
-                        player_changed = true;
-                    }
-                    Note("The game's text.");
-                }
-            }
-            row("Volume");
-            emulator_changed |= ImGui::SliderInt("##volume", &e.volume, 0, 100, "%d%%");
-            if (!l.active) {   // (the launcher's is under Play, and its Save sync under Saves)
-                original_row();
-                DrawSaveSync(l, label_width);
-            }
-#if defined(NL_NATIVE) && !defined(__ANDROID__)
-            // 3dnewland: Discord Rich Presence (runtime/nl/discord.cpp), on and off at once
-            row("Discord Rich Presence");
-            player_changed |= OnOff("##discord", &p.discord_presence);
-            Note("Your Discord profile shows that you're playing, the course or world map you're on and your Star Medals. "
-                 "It needs the Discord app open on this computer.");
-#endif
-
-            ImGui::Spacing();
-            const ImVec2 button{-FLT_MIN, 0.f};
-            if (l.active) {
-#ifdef __ANDROID__
-                // 3dnewland's Android app: no folders to open; a PC reaches this one over USB
-                Note(("The user folder (saves, settings, game mods, texture packs, the game file and the native "
-                      "code): " + l.folder + ". From a PC over USB: Android/data/io.github.gminustwo.newland/files/user.")
-                         .c_str());
-#elif defined(__SWITCH__)
-                Note("The user folder (saves, settings, game mods, texture packs, the game file and the native code) is "
-                     "switch/3dnewland/user on the SD card.");
-#else
-                if (ImGui::Button("Open the user folder", button)) {
-                    Act(OverlayAction::Kind::LauncherFolder);
-                }
-                Note(("Saves, settings, game mods and texture packs: " + l.folder).c_str());
-#endif
-                if (!l.discord.empty()) {   // the project's Discord server
-                    if (ImGui::Button("Join the Mario Recomps Discord", button)) {
-                        Act(OverlayAction::Kind::LauncherDiscord);
-                    }
-                    Note("Opens the invite in your browser: chat and news. Bug reports go on GitHub Issues, from the REPORT tab.");
-                }
-                if (!l.support.empty()) {   // supporting the project (the launcher only)
-                    if (ImGui::Button("Buy Me a Coffee", button)) {
-                        Act(OverlayAction::Kind::LauncherSupport);
-                    }
-                    Note("Opens buymeacoffee.com/rengar in your browser, to support 3DNewLand's development.");
-                }
-            } else {
-                if (ImGui::Button("Resume", button)) {
-                    SetVisible(false);
-                }
-                default_focus();
-                ImGui::BeginDisabled(!e.quick_saves);
-                // 3dnewland: beside each, its gamepad combo (Back + RB, Back + LB by default); choosing it counts down
-                // five seconds and takes what is held then (overlay_host.cpp)
-                ControlsSnapshot c;
-                {
-                    std::scoped_lock lock{mutex};
-                    c = controls;
-                }
-                const float spacing = ImGui::GetStyle().ItemSpacing.x;
-                const float combo_width = std::floor((ImGui::GetContentRegionAvail().x - spacing) * 0.45f);
-                const auto quick = [&](const char* label, OverlayAction::Kind kind, int i) {
-                    if (ImGui::Button(label, {ImGui::GetContentRegionAvail().x - combo_width - spacing, 0.f})) {
-                        Act(kind);
-                        SetVisible(false);
-                    }
-                    ImGui::SameLine();
-                    const int row = ControlsSnapshot::ComboRow + i;
-                    ImGui::PushID(row);
-                    if (c.capturing == row) {
-                        ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
-                        if (ImGui::Button((ComboPrompt(c.combo_until, true) + "###combo").c_str(), {-FLT_MIN, 0.f})) {
-                            Act(OverlayAction::Kind::CancelBind);
-                        }
-                        ImGui::PopStyleColor();
-                    } else {
-                        const std::string text = c.combos[i].empty() ? "Set a gamepad combo" : "Gamepad " + c.combos[i];
-                        if (ImGui::Button((text + "###combo").c_str(), {-FLT_MIN, 0.f})) {
-                            Act(OverlayAction::Kind::Bind, row);
-                        }
-                    }
-                    ImGui::PopID();
-                };
-                quick("Quick save", OverlayAction::Kind::QuickSave, 0);
-                quick("Quick load", OverlayAction::Kind::QuickLoad, 1);
-                ImGui::EndDisabled();
-                if (ImGui::Button("Restart", button)) {
-                    Act(OverlayAction::Kind::Restart);
-                    SetVisible(false);
-                }
-                if (!l.discord.empty()) {   // the project's Discord server, as in the launcher
-                    if (ImGui::Button("Join the Mario Recomps Discord", button)) {
-                        Act(OverlayAction::Kind::LauncherDiscord);
-                    }
-                    Note("Opens the invite in your browser. Bug reports go on GitHub Issues, from the REPORT tab.");
-                }
-                if (l.quit_to_launcher) {   // started by a launcher's process: Quit ends the program, this goes back to it
-                    if (ImGui::Button("Quit to the launcher", button)) {
-                        Act(OverlayAction::Kind::QuitToLauncher);
-                        SetVisible(false);
-                    }
-                }
-            }
-            if (ImGui::Button("Quit", button)) {
-                Act(OverlayAction::Kind::Quit);
-            }
-            end_tab_item();
-        }
-        if (tab_item("Co-op", 1)) {
-            player_changed |= DrawCoop(p, l.active, label_width);
-            end_tab_item();
-        }
-        if (tab_item("Display", 2)) {
-            original_note("It shows the 3DS's 5:3 view: widescreen, ultrawide, Fill 16:10 and 4:3 mode wait until it's "
-                          "off.");
-            if (e.deck_preset) {
-                // msr2ds measured on a Steam Deck OLED (2026-11-03, Samus Returns): 3x, the Deck's own 720p, left 40% of
-                // the GPU spare at 60 FPS; Super Mario 3D Land on a Deck is not measured yet.
-                const bool in_use = e.resolution == 3 && e.vsync && p.frame_rate == 60;
-                if (ImGui::Button("Steam Deck: 3x resolution, 60 FPS, V-Sync", {-FLT_MIN, 0.f})) {
-                    e.resolution = 3;
-                    e.vsync = true;
-                    emulator_changed = true;
-                    p.frame_rate = 60;
-                    player_changed = true;
-                }
-                default_focus();
-                Note(in_use ? "In use: 3x internal resolution, 60 FPS, V-Sync. For even frames, set the Deck's refresh "
-                              "rate to 60 Hz (Quick Access menu, Performance)."
-                            : "Sets 3x internal resolution (the Deck's 720p), 60 FPS and V-Sync. For even frames, set "
-                              "the Deck's refresh rate to 60 Hz (Quick Access menu, Performance).");
-                ImGui::Spacing();
-            }
-            // Minimum, Medium, High, Ultra, or Custom: the player's own values, brought back once a preset replaced them
-            row("Video preset");
-            const int preset = VideoPresetOf(p, e);
-            if (ImGui::BeginCombo("##preset", preset >= 0 ? VideoPresets[preset].name : "Custom")) {
-                for (int i = 0; i < static_cast<int>(VideoPresets.size()); ++i) {
-                    if (ImGui::Selectable(VideoPresets[i].name, preset == i) && preset != i) {
-                        ApplyVideoPreset(VideoPresets[i], p, e);
-                        emulator_changed = player_changed = true;
-                    }
-                    if (preset == i) {
-                        ImGui::SetItemDefaultFocus();
-                    }
-                }
-                ImGui::BeginDisabled(!p.custom_video);
-                if (ImGui::Selectable("Custom", preset < 0) && preset >= 0) {
-                    e.resolution = std::clamp(p.custom_resolution, 0, e.max_resolution);
-                    if (e.aniso_option) {
-                        e.aniso = AnisoChoice(p.custom_aniso);
-                    }
-                    if (e.performance_options) {
-                        e.fsr = p.custom_fsr;
-                        p.wide_culling = p.custom_wide_culling;
-                        e.power_saving = p.custom_power_saving;
-                    }
-                    p.frame_rate = p.custom_frame_rate;
-                    emulator_changed = player_changed = true;
-                }
-                ImGui::EndDisabled();
-                if (preset < 0) {
-                    ImGui::SetItemDefaultFocus();
-                }
-                ImGui::EndCombo();
-            }
-            if (!e.deck_preset) {
-                default_focus();
-            }
-            {
-                const int shown = VideoPresetOf(p, e);
-                Note(shown >= 0 ? VideoPresetNote(VideoPresets[shown], e).c_str()
-                     : e.performance_options
-                         ? "Custom: the internal resolution, anisotropic filtering, upscaling, frame rate and the "
-                           "options for slower computers as you set them below. They are kept when you choose a "
-                           "preset: Custom brings them back."
-                         : "Custom: the internal resolution and frame rate as you set them below. They are kept when "
-                           "you choose a preset: Custom brings them back.");
-            }
-            row("Fullscreen");
-            emulator_changed |= OnOff("##fullscreen", &e.fullscreen);
-            ImGui::BeginDisabled(original);
-            ImGui::BeginDisabled(p.aspect_4_3);   // (4:3 mode has the 3DS's width: these wait while it is on)
-            // Ultrawide widens the 16:9 view: on, it turns Widescreen on; Widescreen off turns it off
-            row("Widescreen (16:9)");
-            if (OnOff("##widescreen", &p.widescreen)) {
-                player_changed = true;
-                p.ultrawide = p.ultrawide && p.widescreen;
-                p.fill_16_10 = p.fill_16_10 && p.widescreen;
-            }
-            if (e.ultrawide_option) {
-                row("Ultrawide (up to 32:9)");
-                if (OnOff("##ultrawide", &p.ultrawide)) {
-                    player_changed = true;
-                    p.widescreen = p.widescreen || p.ultrawide;
-                }
-                Note("In play, a window wider than 16:9 shows more of the level. It needs Widescreen "
-                     "(16:9), which it turns on.");
-                // #38: the same below 16:9, down to 16:10
-                row("Fill 16:10 screens");
-                if (OnOff("##fill1610", &p.fill_16_10)) {
-                    player_changed = true;
-                    p.widescreen = p.widescreen || p.fill_16_10;
-                }
-                Note("In play, a window taller than 16:9, down to 16:10 (Steam Deck, most laptops, a Mac in "
-                     "fullscreen), shows more of the level above and below instead of bars. It needs Widescreen "
-                     "(16:9), which it turns on.");
-            }
-            ImGui::EndDisabled();
-            if (e.ultrawide_option) {
-                row("4:3 mode");
-                player_changed |= OnOff("##aspect43", &p.aspect_4_3);
-                Note("A 4:3 view: the 3DS's width with a quarter more of the level above and below. It fills a 4:3 "
-                     "screen, with bars at the sides of a wider one. Widescreen, ultrawide and Fill 16:10 wait while "
-                     "it's on.");
-            }
-            // (#13) Samus Returns' Camera zoom (msr2ds, 0.70 to 1.50): here the course camera's field of view
-            // (nl/camera_fov.cpp); 3DS mode keeps the game's (AsPlayed)
-            row("Camera zoom");
-            player_changed |= ImGui::SliderFloat("##zoom", &p.camera_zoom, CameraZoomMin, CameraZoomMax, "%.2f");
-            Note("The camera in a course: below 1 it takes in more around Mario (0.70 the widest), above 1 it comes "
-                 "closer. 1 by default, the game's own.");
-            ImGui::EndDisabled();
-            if (e.hdr_option) {
-                row("HDR");
-                bool hdr = p.hdr && e.hdr_option == 2;
-                ImGui::BeginDisabled(e.hdr_option < 2);
-                if (OnOff("##hdr", &hdr)) {
-                    p.hdr = hdr;
-                    player_changed = true;
-                }
-                ImGui::EndDisabled();
-                if (e.hdr_option < 2) {
-                    Note("Turn on Use HDR in Windows' display settings first.");
-                }
-                if (hdr) {
-                    // (#18) the highlights' default: 2.5x paper white, up to the display's peak (video.c
-                    // hdr_peak_default, HDR_HIGHLIGHTS_OVER_PAPER); down to 100 nits: at paper white or below, no
-                    // whites brighter than paper white
-                    constexpr float kHdrHighlightsOverPaper = 2.5f;
-                    const float paper_now = p.hdr_paper > 0.f ? p.hdr_paper : e.display_paper;
-                    const float peak_default = std::min(e.display_peak, kHdrHighlightsOverPaper * paper_now);
-                    row("HDR highlights");
-                    int peak = static_cast<int>(p.hdr_peak > 0.f ? p.hdr_peak : peak_default);
-                    if (ImGui::SliderInt("##hdrpeak", &peak, 100, 4000, "%d nits")) {
-                        p.hdr_peak = static_cast<float>(peak);
-                        player_changed = true;
-                    }
-                    row("HDR paper white");
-                    int paper = static_cast<int>(p.hdr_paper > 0.f ? p.hdr_paper : e.display_paper);
-                    if (ImGui::SliderInt("##hdrpaper", &paper, 80, 500, "%d nits")) {
-                        p.hdr_paper = static_cast<float>(paper);
-                        player_changed = true;
-                    }
-                    Note("Highlights: how bright the game's whitest parts get (clouds, white clothes, lights, glows, "
-                         "the course's HUD). Lower it if whites look too bright or washed out; at paper white or "
-                         "below, nothing is brighter than paper white. Paper white: the brightness of everything "
-                         "else, and of these menus.");
-                    // 2026-11-15, the user: a reset to the defaults (0: the display's peak up to 1000 nits, and the
-                    // brightness Windows gives SDR content)
-                    if (p.hdr_peak > 0.f || p.hdr_paper > 0.f) {
-                        row("");
-                        if (ImGui::Button("Reset HDR to the defaults", {ImGui::GetContentRegionAvail().x, 0.f})) {
-                            p.hdr_peak = p.hdr_paper = 0.f;
-                            player_changed = true;
-                        }
-                        char note[224];
-                        std::snprintf(note, sizeof note,
-                                      "The defaults: highlights at %d nits (2.5 times paper white, up to the display's "
-                                      "peak and 1000), paper white at %d nits (Windows' SDR content brightness).",
-                                      static_cast<int>(std::min(e.display_peak, kHdrHighlightsOverPaper * e.display_paper)),
-                                      static_cast<int>(e.display_paper));
-                        Note(note);
-                    }
-                }
-            }
-            if (e.stereo_option) {   // 3dnewland: stereoscopic 3D (#17), the presenter's (video.c) with Vulkan only
-                const bool vulkan = e.renderer_active != 2;
-                row("Stereoscopic 3D");
-                ImGui::BeginDisabled(!vulkan);
-                if (ImGui::Combo("##stereo", &p.stereo, StereoNames.data(), static_cast<int>(StereoNames.size()))) {
-                    player_changed = true;
-                }
-                ImGui::EndDisabled();
-                Note(!vulkan ? "Needs Vulkan: set Graphics API to Automatic or Vulkan, then restart."
-                             : "The game's own 3D, as a 3DS shows it with its 3D slider up, for 3D TVs, Acer SpatialLabs "
-                               "displays and VR headsets. Half width squeezes each eye into half the screen (3D TVs, "
-                               "SpatialLabs). Full width gives each eye half the window at its own shape (VR players, "
-                               "a window twice as wide).");
-                if (p.stereo && vulkan) {
-                    row("3D depth");
-                    int depth = static_cast<int>(std::lround(p.stereo_depth * 100.f));
-                    if (ImGui::SliderInt("##stereodepth", &depth, static_cast<int>(StereoDepthMin * 100.f), 100, "%d%%")) {
-                        p.stereo_depth = static_cast<float>(depth) / 100.f;
-                        player_changed = true;
-                    }
-                    row("Swap eyes");
-                    player_changed |= OnOff("##stereoswap", &p.stereo_swap);
-                    Note("3D depth is the 3DS's 3D slider. Swap eyes puts the right eye's picture on the left, for "
-                         "cross-eyed viewing or a display that takes the eyes the other way round.");
-                }
-            }
-            if (e.bloom_option) {   // 3dnewland's picture: anti-aliasing, texture packs' filtering, color (#51, #25)
-                row("Anti-aliasing (FXAA)");
-                player_changed |= OnOff("##fxaa", &p.fxaa);
-                Note("Smooths the game's jagged edges, before the picture is scaled to the window. A higher internal "
-                     "resolution smooths them too, at a higher cost.");
-                row("Smooth texture packs");
-                player_changed |= OnOff("##smoothpacks", &p.smooth_packs);
-                Note("A texture pack's textures filtered smoothly, also where the game shows its own with sharp "
-                     "pixels.");
-                // (#13) the game's distance fog
-                row("Distance fog");
-                player_changed |= OnOff("##fog", &p.fog);
-                Note("The haze the game puts over the far parts of a level. Off: they stay clear. On by default.");
-                auto percent = [&](const char* label, const char* id, float& value) {
-                    row(label);
-                    int v = static_cast<int>(std::lround(value * 100.f));
-                    if (ImGui::SliderInt(id, &v, 50, 150, "%d%%")) {
-                        value = static_cast<float>(v) / 100.f;
-                        player_changed = true;
-                    }
-                };
-                percent("Brightness", "##brightness", p.brightness);
-                percent("Contrast", "##contrast", p.contrast);
-                percent("Saturation", "##saturation", p.saturation);
-                if (p.brightness != 1.f || p.contrast != 1.f || p.saturation != 1.f) {
-                    row("");
-                    if (ImGui::Button("Colors as the game draws them", {ImGui::GetContentRegionAvail().x, 0.f})) {
-                        p.brightness = p.contrast = p.saturation = 1.f;
-                        player_changed = true;
-                    }
-                }
-            }
-            row("Internal resolution");
-            const int resolutions =
-                std::clamp(e.max_resolution + 1, 2, static_cast<int>(ResolutionNames.size()));
-            int resolution = std::clamp(e.resolution, 0, resolutions - 1);
-            if (ImGui::Combo("##resolution", &resolution, ResolutionNames.data(), resolutions)) {
-                e.resolution = resolution;
-                emulator_changed = true;
-            }
-            if (e.aniso_option) {
-                row("Anisotropic filtering");
-                int aniso = static_cast<int>(
-                    std::find(AnisoChoices.begin(), AnisoChoices.end(), AnisoChoice(e.aniso)) - AnisoChoices.begin());
-                if (ImGui::Combo("##aniso", &aniso, AnisoNames.data(), static_cast<int>(AnisoNames.size()))) {
-                    e.aniso = AnisoChoices[aniso];
-                    emulator_changed = true;
-                }
-            }
-            if (e.performance_options) {
-                // FSR 1 sharpens the picture to the window's size in two passes there; linear is one plain stretch
-                row("Upscaling");
-                static constexpr std::array<const char*, 2> upscaling{"FSR 1 (sharper)", "Linear (lighter)"};
-                int filter = e.fsr ? 0 : 1;
-                if (ImGui::Combo("##upscaling", &filter, upscaling.data(), static_cast<int>(upscaling.size()))) {
-                    e.fsr = filter == 0;
-                    emulator_changed = true;
-                }
-            }
-            row("Frame rate");
-            const auto& choices = FrameRate::Choices;
-            int rate = static_cast<int>(std::find(choices.begin(), choices.end(), p.frame_rate) -
-                                        choices.begin());
-            if (ImGui::Combo("##framerate", &rate, FrameRateNames.data(),
-                             static_cast<int>(FrameRateNames.size())) &&
-                rate < static_cast<int>(choices.size())) {
-                p.frame_rate = choices[rate];
-                player_changed = true;
-            }
-            row("V-Sync");
-            emulator_changed |= OnOff("##vsync", &e.vsync);
-            row("Show FPS");
-            player_changed |= OnOff("##fps", &p.show_fps);
-            row("Menu size");
-            player_changed |= ImGui::SliderFloat("##menu", &p.menu_scale, .7f, 1.5f, "%.2f");
-            if (e.performance_options) {
-                ImGui::Spacing();
-                ImGui::SeparatorText("For slower computers");
-                row("Power-saving waits");
-                emulator_changed |= OnOff("##powersaving", &e.power_saving);
-                Note("While the game waits (for the next frame, for the graphics), it sleeps instead of checking in a "
-                     "loop: more of a slow processor for the game, and on a handheld or laptop more power for the "
-                     "graphics. On by default with 4 processor threads or fewer.");
-                // checked lightens the load, as the row above: the setting kept is wide_culling, its opposite
-                row("Draw only the 3DS's view");
-                bool only_3ds = !p.wide_culling;
-                if (OnOff("##only3ds", &only_3ds)) {
-                    p.wide_culling = !only_3ds;
-                    player_changed = true;
-                }
-                Note("With widescreen or ultrawide, the game draws only what the 3DS's own screen would show, so "
-                     "enemies, coins and blocks at the sides appear as they come within it: fewer draws. A taller view "
-                     "(4:3 mode, Fill 16:10) then keeps the 3DS's framing.");
-                row("Texture pack size");
-                static constexpr std::array<const char*, 3> sizes{"Full", "Half (a quarter of the memory)",
-                                                                  "Quarter (a sixteenth)"};
-                int size = e.texture_detail >= 4 ? 2 : e.texture_detail >= 2 ? 1 : 0;
-                if (ImGui::Combo("##packsize", &size, sizes.data(), static_cast<int>(sizes.size()))) {
-                    e.texture_detail = size == 2 ? 4 : size == 1 ? 2 : 1;
-                    emulator_changed = true;
-                }
-                if (!l.active && e.texture_detail != e.texture_detail_running) {
-                    ImGui::TextColored({.53f, .89f, .6f, 1.f}, "Restart the game to load the packs at this size.");
-                    ImGui::SameLine();
-                    if (ImGui::SmallButton("Restart now##packsize")) {
-                        Act(OverlayAction::Kind::Restart);
-                        SetVisible(false);
-                    }
-                } else {
-                    Note("Texture pack images are shrunk as they load, never below the game's own size: less graphics "
-                         "memory and less to upload, for graphics with 2 GB or less. Applies when the game starts.");
-                }
-                if (e.renderer_option) {
-                    row("Graphics API");
-                    static constexpr std::array<const char*, 3> apis{"Automatic", "Vulkan", "OpenGL"};
-                    if (ImGui::Combo("##renderer", &e.renderer, apis.data(), static_cast<int>(apis.size()))) {
-                        emulator_changed = true;
-                    }
-                    if (!l.active && e.renderer != e.renderer_running) {
-                        ImGui::TextColored({.53f, .89f, .6f, 1.f}, "Restart the game to use it.");
-                        ImGui::SameLine();
-                        if (ImGui::SmallButton("Restart now##renderer")) {
-                            Act(OverlayAction::Kind::Restart);
-                            SetVisible(false);
-                        }
-                    } else {
-                        Note(e.renderer_active == 2
-                                 ? "In use: OpenGL, for graphics without Vulkan 1.3 (no HDR with it). Automatic uses "
-                                   "Vulkan where it can."
-                                 : "Automatic uses Vulkan where the graphics have Vulkan 1.3, else OpenGL 3.3 (no HDR "
-                                   "with it).");
-                    }
-                }
-            }
-            end_tab_item();
-        }
-        if (tab_item("HUD", 3)) {
-            original_note("The HUD and the menus are the game's own, on the touch screen: these rows are for the single "
-                          "screen, and wait until it's off.");
-            ImGui::BeginDisabled(original);
-            // (#19) each piece of a course's HUD hidden or moved, as A Link Between Screens' HUD tab: all of them here
-            row("Show the HUD");
-            player_changed |= OnOff("##showhud", &p.show_hud);
-            if (!original) default_focus();
-            Note("The coins, the stored item, the time, the course's number, the Star Medals and the lives in a course. Off: "
-                 "the picture alone. The world map and the menus keep theirs.");
-            ImGui::BeginDisabled(!p.show_hud);
-            Section("WHERE THE HUD GOES");
-            player_changed |= HudGrid(p.hud_place);
-            Note("Pick a piece, then the place it goes; Hidden leaves it out. Pieces in one place stack from the edge. The "
-                 "stored item still drops with its button while it's hidden, and the time still runs.");
-            if (ImGui::Button("Default places##hudplaces")) {
-                p.hud_place = PlayerSettings{}.hud_place;
-                player_changed = true;
-            }
-            ImGui::EndDisabled();
-            if (e.ultrawide_option) {
-                row("HUD within 16:9");
-                player_changed |= OnOff("##hud169", &p.hud_within_16_9);
-                Note("In a view wider than 16:9 (21:9, 32:9), the coins, the time and the rest of the game's HUD keep to "
-                     "the edges of its middle 16:9 instead of the window's. Off by default.");
-            }
-            row("Touch-screen menus' size");
-            player_changed |= ImGui::SliderFloat("##panel", &p.panel_scale, .5f, 1.f, "%.2f");
-            Note("The file select, the pause menu and the game's other menus and notices, which the 3DS shows on its "
-                 "touch screen, are drawn in the middle of the view: their height there.");
-            row("Behind the menus");
-            player_changed |= ImGui::SliderFloat("##backdrop", &p.menu_backdrop, 0.f, 1.f, "%.2f");
-            Note("How much the game behind those menus is darkened.");
-            ImGui::EndDisabled();
-            end_tab_item();
-        }
-        if (tab_item("Controls", 4)) {
-            DrawControls(scale, label_width, default_focus, [&] {
-                // (#1) the touch controls: phones and tablets (Android; elsewhere only for a test)
-#ifndef __ANDROID__
-                static const bool touch_here = std::getenv("PWR_NL_TOUCH_CONTROLS") != nullptr;
-#else
-                constexpr bool touch_here = true;
-#endif
-                if (touch_here) {
-                    row("Touch controls");
-                    player_changed |= OnOff("##touchcontrols", &p.touch_controls);
-                    Note("The 3DS's buttons and circle pad drawn over the game, to play with your fingers. They go away "
-                         "while a controller is used and come back at a touch. On by default.");
-                    ImGui::BeginDisabled(!p.touch_controls);   // (#39)
-                    row("Touch buttons");
-                    int look = p.touch_white ? 1 : 0;
-                    if (ImGui::Combo("##touchlook", &look, "Dark, colored letters\0White, black letters\0")) {
-                        p.touch_white = look == 1;
-                        player_changed = true;
-                    }
-                    ImGui::EndDisabled();
-                }
-                // (#17) vibration made from the game's shakes and hits (nl/rumble.cpp)
-                row("Vibration");
-                player_changed |= OnOff("##rumble", &p.rumble);
-                ImGui::BeginDisabled(!p.rumble);
-                row("Vibration strength");
-                int pct = static_cast<int>(p.rumble_strength * 100.f + .5f);
-                if (ImGui::SliderInt("##rumblestrength", &pct, static_cast<int>(RumbleStrengthMin * 100.f),
-                                     static_cast<int>(RumbleStrengthMax * 100.f), "%d%%")) {
-                    p.rumble_strength = static_cast<float>(pct) / 100.f;
-                    player_changed = true;
-                }
-                ImGui::EndDisabled();
-                Note("The controller shakes when the game's camera does (a ground pound's landing, Mario hurt, a "
-                     "Thwomp, Bowser, explosions), as strongly as it does, and when Mario loses a life. On by default.");
-            });
-            end_tab_item();
-        }
-        if (tab_item("Mods", 5)) {
-            DrawGameMods(default_focus);
-            end_tab_item();
-        }
-        if (tab_item("Textures", 6)) {
-            DrawTexturePacks(label_width, default_focus);
-            end_tab_item();
-        }
-        if (tab_item("Cheats", 7)) {
-            row("Invincible");
-            player_changed |= OnOff("##invincible", &p.invincible);
-            default_focus();
-            Note("Enemies, spikes and other hits don't hurt Mario: he keeps his suit and his life. Falling into a pit, "
-                 "lava or poison still costs a life (Infinite lives keeps the count).");
-            row("Infinite lives");
-            player_changed |= OnOff("##lives", &p.infinite_lives);
-            Note("Mario loses no life when he falls, is hit or runs out of time: the count stays where it is.");
-            row("Stop the timer");
-            player_changed |= OnOff("##stoptimer", &p.stop_timer);
-            Note("A course's timer stays at its full time while this is on: it never runs down or out. Turned on "
-                 "partway through a course, the timer fills back up; time a clock adds is kept.");
-            end_tab_item();
-        }
-        if (l.report_tab && tab_item("Report", 8)) {
-            if (fresh) {
-                Act(OverlayAction::Kind::LauncherReportLogs);   // (the logs as they are now)
-                report_logs_pending = l.report_logs.empty();     // (the game's menu reads them when the tab first opens)
-            }
-            DrawReport(l, label_width, default_focus);
-            end_tab_item();
-        }
-    }
-    requested_tab = -1;
-
-    {   // the footer: a fading rule, then the controls
-        const ImVec2 at = ImGui::GetCursorScreenPos();
-        Theme::Rule(ImGui::GetWindowDrawList(), at.x, at.x + ImGui::GetContentRegionAvail().x, at.y,
-                    Theme::Fade(Theme::Cyan, .45f * ease));
-        ImGui::Dummy({0.f, 1.f});
-    }
-    const std::string help = ButtonGlyphs::Keys(l.active ? "{Choose} choose     {Tabs} tabs"
-                                                         : "{Choose} choose     {Back} back     {Tabs} tabs     {Close} close");
-    ImGui::TextDisabled("%s", help.c_str());
-    ImGui::End();
-    ImGui::PopStyleVar();
-
-    // Video settings that make no preset are the player's own (set by hand, the Steam Deck button, an older version's
-    // settings.ini): kept, so the Video preset row's Custom brings them back after a preset replaced them
-    if (VideoPresetOf(p, e) < 0 &&
-        (!p.custom_video || p.custom_resolution != e.resolution || p.custom_aniso != e.aniso ||
-         p.custom_fsr != e.fsr || p.custom_frame_rate != p.frame_rate ||
-         p.custom_wide_culling != p.wide_culling || p.custom_power_saving != e.power_saving)) {
-        p.custom_video = true;
-        p.custom_resolution = e.resolution;
-        p.custom_aniso = e.aniso;
-        p.custom_fsr = e.fsr;
-        p.custom_frame_rate = p.frame_rate;
-        p.custom_wide_culling = p.wide_culling;
-        p.custom_power_saving = e.power_saving;
-        player_changed = true;
-    }
+    static Screen shown = Screen::Settings;
+    if (!m.launcher.active) screen = Screen::Settings;
+    else if (appearing) screen = Screen::Start;
+    const bool fresh = appearing || shown != screen;
+    shown = screen;
+    bool close = false;
+    if (screen == Screen::Settings) close = !DrawSettings(m, fresh);
+    else DrawStart(m, fresh);
 
     {
         std::scoped_lock lock{mutex};
-        player = p;
-        emulator = e;
+        player = m.player;
+        emulator = m.emulator;
     }
-    if (player_changed) {
+    if (m.player_changed) {
+        const PlayerSettings& p = m.player;
         PlayerChanged(p.widescreen != before.widescreen || p.ultrawide != before.ultrawide || p.fill_16_10 != before.fill_16_10 ||
                       p.aspect_4_3 != before.aspect_4_3 ||
                       p.panel_scale != before.panel_scale || p.fit_pause != before.fit_pause);
@@ -2702,735 +978,20 @@ void Overlay::DrawMenu(float scale, bool appearing) {
             Act(OverlayAction::Kind::FrameRate);
         }
     }
-    if (emulator_changed) {
+    if (m.emulator_changed) {
         EmulatorChanged();
     }
 
     // The focus shown from the start, so Enter, Space or the pad's button works on the focused button at once
     // (ImGui hides it until a direction is pressed, and ignores activation while it is hidden).
-    if (appearing) {
+    if (fresh) {
         ImGui::SetNavCursorVisible(true);
     }
-
-    // Back out of the menu with B (the bottom face button) or Escape when nothing is being edited.
-    if (!ImGui::IsAnyItemActive() && (ImGui::IsKeyPressed(ImGuiKey_GamepadFaceDown, false) ||
-                                      ImGui::IsKeyPressed(ImGuiKey_Escape, false) ||
-                                      ImGui::IsKeyPressed(ImGuiKey_GamepadBack, false) ||
-                                      ImGui::IsKeyPressed(ImGuiKey_GamepadStart, false))) {
+    if (close && m.launcher.active) {   // back to the start screen; what was changed is kept (SetVisible does it in the game)
+        screen = Screen::Start;
+        Act(OverlayAction::Kind::Player);
+    } else if (close) {
         SetVisible(false);
-    }
-}
-
-void Overlay::DrawLauncher(const LauncherSnapshot& l, float label_width,
-                           const std::function<void()>& default_focus, const std::function<void()>& after_play) {
-    using Code = LauncherSnapshot::Code;
-    using Update = LauncherSnapshot::Update;
-    const auto& style = ImGui::GetStyle();
-    const ImVec4 good{.53f, .89f, .6f, 1.f}, bad{1.f, .55f, .45f, 1.f}, accent{1.f, .82f, .16f, 1.f};
-    // A newer release (3dnewland's launcher looks when it starts): put in place here, or its page
-    if (l.update != Update::None) {
-        ImGui::PushTextWrapPos(0.f);
-        ImGui::TextColored(accent, "3DNewLand %s is available.", l.update_version.c_str());
-        ImGui::PopTextWrapPos();
-        const float half = (ImGui::GetContentRegionAvail().x - style.ItemSpacing.x) / 2.f;
-        if (l.update == Update::Working) {
-            if (l.update_progress >= 0.f) {
-                ImGui::ProgressBar(l.update_progress, {-FLT_MIN, 0.f});
-            }
-        } else if (l.update_installable) {
-            if (ImGui::Button(l.update == Update::Failed ? "Try again" : "Update now", {half, 0.f})) {
-                Act(OverlayAction::Kind::LauncherUpdate);
-            }
-            ImGui::SameLine();
-            if (ImGui::Button("What's new", {half, 0.f})) {
-                Act(OverlayAction::Kind::LauncherUpdatePage);
-            }
-        } else if (ImGui::Button("Open the download page", {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::LauncherUpdatePage);
-        }
-        if (!l.update_note.empty()) {
-            ImGui::PushTextWrapPos(0.f);
-            if (l.update == Update::Failed) {
-                ImGui::TextColored(bad, "%s", l.update_note.c_str());
-            } else {
-                Note(l.update_note.c_str());
-            }
-            ImGui::PopTextWrapPos();
-        }
-        ImGui::Separator();
-        ImGui::Spacing();
-    }
-    // Play: the first and largest button, focused when it can start the game
-    ImGui::BeginDisabled(!l.can_play);
-    ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonHovered));
-    if (ImGui::Button("Play", {-FLT_MIN, ImGui::GetFrameHeight() * 1.7f})) {
-        Act(OverlayAction::Kind::LauncherPlay);
-    }
-    ImGui::PopStyleColor();
-    ImGui::EndDisabled();
-    // Focused too when it becomes possible after the page showed (the game file and the native code still being
-    // looked at in its first frame left the focus on the GAME tab: the pad's A chose the tab, 2026-12-05), and when
-    // the launcher comes back after a game
-    // (ImGui's first pick of a newly shown window, a frame later, could take the focus back to the tab: Play takes it
-    // again for the next frames until it holds, then never against the player's own moves)
-    static bool could_play = false;
-    static int play_focus_frames = 0;
-    if (ImGui::IsWindowAppearing() || (l.can_play && !could_play)) play_focus_frames = 30;
-    if (l.can_play) {
-        default_focus();
-        const ImGuiID play = ImGui::GetItemID();
-        if (play_focus_frames > 0) {
-            play_focus_frames--;
-            if (ImGui::GetFocusID() == play) {
-                play_focus_frames = 0;
-            } else {
-                ImGui::SetFocusID(play, ImGui::GetCurrentWindow());
-                ImGui::SetNavCursorVisible(true);
-            }
-        }
-    }
-    could_play = l.can_play;
-    after_play();
-    ImGui::Spacing();
-
-    // The game file: typed or chosen with the file dialog
-    if (l.game != game_input_from) {
-        game_input_from = l.game;
-        std::snprintf(game_input.data(), game_input.size(), "%s", l.game.c_str());
-    }
-    Label("Game file", label_width);
-    const float browse = l.can_browse ? ImGui::CalcTextSize("Browse...").x + style.FramePadding.x * 2.f : 0.f;
-    ImGui::SetNextItemWidth(l.can_browse ? -(browse + style.ItemSpacing.x) : -FLT_MIN);
-    ImGui::InputTextWithHint("##game", "Super Mario 3D Land, a decrypted .3ds, .cci, .cxi or .zcci", game_input.data(),
-                             game_input.size());
-    if (ImGui::IsItemDeactivatedAfterEdit()) {
-        Act(OverlayAction::Kind::LauncherGame, 0, game_input.data());
-    }
-    if (!l.can_play && l.game.empty()) {
-        default_focus();
-    }
-    if (l.can_browse) {
-        ImGui::SameLine();
-        ImGui::BeginDisabled(l.pick != 0);
-        if (ImGui::Button("Browse...")) {
-            Act(OverlayAction::Kind::LauncherBrowse);
-        }
-        ImGui::EndDisabled();
-    }
-    // the Android app's copies of what its picker chose: how far, then what came of it
-    const auto picked = [&](int which) {
-        if (l.pick == which) {
-            ImGui::ProgressBar(l.pick_progress >= 0.f ? l.pick_progress : 0.f, {-FLT_MIN, 0.f});
-        } else if (!l.pick_note[which - 1].empty()) {
-            ImGui::PushTextWrapPos(0.f);
-            ImGui::TextColored(l.pick_bad[which - 1] ? bad : good, "%s", l.pick_note[which - 1].c_str());
-            ImGui::PopTextWrapPos();
-        }
-    };
-    if (l.pick == 1 || !l.pick_note[0].empty()) {
-        ImGui::SetCursorPosX(label_width);
-        ImGui::BeginGroup();
-        picked(1);
-        ImGui::EndGroup();
-    }
-    if (!l.game_note.empty() && !(l.game.empty() && (l.pick == 1 || l.pick_bad[0]))) {   // (the pick's own words then)
-        ImGui::SetCursorPosX(label_width);
-        ImGui::PushTextWrapPos(0.f);
-        ImGui::TextColored(bad, "%s", l.game_note.c_str());
-        ImGui::PopTextWrapPos();
-    }
-
-    // The native code: the game's code recompiled from the game file, built once
-    Label("Native code", label_width);
-    static constexpr const char* states[] = {"Not built yet", "Ready", "Built by another version: rebuild it",
-                                             "Building...", "The build failed", "Built from another release: rebuild it"};
-    const ImVec4 color = l.code == Code::Ready ? good : l.code == Code::Building ? ImGui::GetStyleColorVec4(ImGuiCol_Text) : bad;
-    ImGui::PushTextWrapPos(0.f);
-    ImGui::TextColored(color, "%s", states[static_cast<int>(l.code)]);
-    ImGui::PopTextWrapPos();
-    ImGui::SetCursorPosX(label_width);
-    ImGui::BeginGroup();
-    const float width = ImGui::GetContentRegionAvail().x;
-    if (l.code == Code::Building) {
-        if (l.progress >= 0.f) {
-            ImGui::ProgressBar(l.progress, {width, 0.f});
-        }
-        if (ImGui::Button("Cancel", {width, 0.f})) {
-            Act(OverlayAction::Kind::LauncherCancel);
-        }
-    } else if (!l.can_build) {
-        // 3dnewland's Android app: the native code comes from a PC (its launcher's Build for Android)
-#ifdef __SWITCH__
-        if (l.code != Code::Ready) {
-            ImGui::PushTextWrapPos(0.f);
-            Note("Build it on a PC: in 3DNewLand for Windows or Linux, choose the same game file and click Build for "
-                 "Android on its Game tab (the Switch runs the same code). Copy the recomp-android folder it makes (in "
-                 "its user/nl folder) to the SD card's switch/3dnewland/user/nl folder, then start 3DNewLand again.");
-            ImGui::PopTextWrapPos();
-        }
-#else
-        if (l.code != Code::Ready) {
-            ImGui::PushTextWrapPos(0.f);
-            Note("Build it on a PC: in 3DNewLand for Windows or Linux, choose the same game file and click Build for "
-                 "Android on its Game tab. Copy the recomp-android folder it makes (in its user/nl folder) to this "
-                 "phone, into Download for example. Here, open it and tap Use this folder.");
-            ImGui::PopTextWrapPos();
-            ImGui::BeginDisabled(l.pick != 0);
-            if (ImGui::Button("Choose recomp-android...", {width, 0.f})) {
-                Act(OverlayAction::Kind::LauncherBrowseCode);
-            }
-            ImGui::EndDisabled();
-        }
-        picked(2);
-        // while the setup isn't done: the video that shows it, the PC's part and the phone's
-        if (l.code != Code::Ready || l.game.empty() || !l.game_note.empty()) {
-            if (ImGui::Button("How to install (video)", {width, 0.f})) {
-                Act(OverlayAction::Kind::LauncherAndroidGuide);
-            }
-            ImGui::PushTextWrapPos(0.f);
-            Note("Every step on the PC and the phone, in a video that opens in your browser.");
-            ImGui::PopTextWrapPos();
-        }
-#endif
-    } else {
-        ImGui::BeginDisabled(l.game.empty() || !l.game_note.empty());
-        if (ImGui::Button(l.code == Code::Missing ? "Build the native code" : "Rebuild the native code", {width, 0.f})) {
-            Act(OverlayAction::Kind::LauncherBuild);
-        }
-        ImGui::EndDisabled();
-        if (!l.can_play && !l.game.empty() && l.game_note.empty()) {
-            default_focus();
-        }
-    }
-    if (!l.code_note.empty()) {
-        ImGui::PushTextWrapPos(0.f);
-        Note(l.code_note.c_str());
-        ImGui::PopTextWrapPos();
-    }
-    if (l.code == Code::Ready && !l.direct.empty()) {
-        ImGui::PushTextWrapPos(0.f);
-        Note(("To play without this menu, start " + l.direct + " in the program's folder.").c_str());
-        ImGui::PopTextWrapPos();
-    }
-    if (l.android_build && l.code != Code::Building) {   // the Android app's native code, built here for it
-        ImGui::Spacing();
-        ImGui::BeginDisabled(l.game.empty() || !l.game_note.empty());
-        if (ImGui::Button("Build for Android", {width, 0.f})) {
-            Act(OverlayAction::Kind::LauncherBuildAndroid);
-        }
-        ImGui::EndDisabled();
-        ImGui::PushTextWrapPos(0.f);
-        Note(l.android_note.empty() ? "The native code for 3DNewLand's Android app, from the same game file: a few "
-                                      "minutes, then copied to the phone or handheld."
-                                    : l.android_note.c_str());
-        ImGui::PopTextWrapPos();
-    }
-    ImGui::EndGroup();
-    ImGui::Spacing();
-
-    // 3dnewland's Android app on an Adreno GPU: the game's Vulkan driver, the system's or one the player installed
-    if (l.gpu_driver_option) {
-        Label("GPU driver", label_width);
-        ImGui::BeginGroup();
-        const float half = (ImGui::GetContentRegionAvail().x - style.ItemSpacing.x) / 2.f;
-        std::string current = "System driver";
-        for (const auto& d : l.gpu_drivers) {
-            if (d.first == l.gpu_driver) {
-                current = d.second;
-            }
-        }
-        ImGui::SetNextItemWidth(-FLT_MIN);
-        if (ImGui::BeginCombo("##gpudriver", current.c_str())) {
-            if (ImGui::Selectable("System driver", l.gpu_driver.empty())) {
-                Act(OverlayAction::Kind::LauncherGpuDriver, 0, "");
-            }
-            for (const auto& d : l.gpu_drivers) {
-                if (ImGui::Selectable((d.second + "##" + d.first).c_str(), d.first == l.gpu_driver)) {
-                    Act(OverlayAction::Kind::LauncherGpuDriver, 0, d.first);
-                }
-            }
-            ImGui::EndCombo();
-        }
-        if (ImGui::Button("Install a driver...", {half, 0.f})) {
-            Act(OverlayAction::Kind::LauncherGpuDriverInstall);
-        }
-        ImGui::SameLine();
-        ImGui::BeginDisabled(l.gpu_driver.empty());
-        if (ImGui::Button("Remove it", {half, 0.f})) {
-            Act(OverlayAction::Kind::LauncherGpuDriverRemove, 0, l.gpu_driver);
-        }
-        ImGui::EndDisabled();
-        ImGui::PushTextWrapPos(0.f);
-        if (!l.gpu_driver_note.empty()) {
-            ImGui::TextColored(l.gpu_driver_bad ? bad : good, "%s", l.gpu_driver_note.c_str());
-        }
-        Note("For the game: a driver package (.zip) made for emulators like Azahar and Eden, such as Mesa's Turnip. If "
-             "the game closes or draws wrongly with it, choose System driver.");
-        ImGui::PopTextWrapPos();
-        ImGui::EndGroup();
-        ImGui::Spacing();
-    }
-
-    // 3dnewland's Android app: the user folder on the phone's storage or the SD card, and a move between them (#39).
-    // The confirmation's buttons take the IDs of the one they replace, so a pad's focus stays on the first.
-    if (l.place_option) {
-        using Place = LauncherSnapshot::Place;
-        Label("User folder", label_width);
-        ImGui::BeginGroup();
-        ImGui::PushTextWrapPos(0.f);
-        ImGui::TextUnformatted(l.place_on_sd ? "On the SD card" : "On the phone's storage");
-        const float half = (ImGui::GetContentRegionAvail().x - style.ItemSpacing.x) / 2.f;
-        if (l.place == Place::Confirm) {
-            ImGui::TextColored(accent, "%s", l.place_note.c_str());
-            if (ImGui::Button("Move###place_a", {half, 0.f})) {
-                Act(OverlayAction::Kind::LauncherPlaceConfirm);
-            }
-            ImGui::SameLine();
-            if (ImGui::Button("Cancel###place_b", {half, 0.f})) {
-                Act(OverlayAction::Kind::LauncherPlaceCancel);
-            }
-        } else if (l.place == Place::Moving) {
-            ImGui::ProgressBar(l.place_progress >= 0.f ? l.place_progress : 0.f, {-FLT_MIN, 0.f});
-            Note(l.place_note.c_str());
-        } else {
-            ImGui::BeginDisabled(!l.place_on_sd && !l.place_sd);
-            if (ImGui::Button(l.place_on_sd ? "Move to the phone's storage###place_a" : "Move to the SD card###place_a",
-                              {-FLT_MIN, 0.f})) {
-                Act(OverlayAction::Kind::LauncherPlaceMove);
-            }
-            ImGui::EndDisabled();
-            if (!l.place_note.empty()) {
-                ImGui::TextColored(l.place_bad ? bad : good, "%s", l.place_note.c_str());
-            } else if (!l.place_on_sd && !l.place_sd) {
-                Note("No SD card was found.");
-            }
-        }
-        Note("Uninstalling the app deletes the user folder, on the SD card too: keep a copy of your saves.");
-        ImGui::PopTextWrapPos();
-        ImGui::EndGroup();
-        ImGui::Spacing();
-    }
-
-    // Saves from a 3DS (a Checkpoint or JKSM backup) or another emulator, in place of the ones here. The
-    // confirmation's buttons take the IDs of the two they replace, so a pad's focus stays on the first.
-    using Saves = LauncherSnapshot::Saves;
-    Label("Saves", label_width);
-    ImGui::BeginGroup();
-    ImGui::PushTextWrapPos(0.f);
-    {
-        const float half = (ImGui::GetContentRegionAvail().x - style.ItemSpacing.x) / 2.f;
-        if (l.saves == Saves::Confirm) {
-            ImGui::TextColored(accent, "Import the saves in %s?", l.saves_from.c_str());
-            Note(l.saves_detail.c_str());
-            Note("They replace all three files here. The current ones are kept in user/nl/save-backups.");
-            if (ImGui::Button("Import###saves_a", {half, 0.f})) {
-                Act(OverlayAction::Kind::LauncherImportConfirm);
-            }
-            ImGui::SameLine();
-            if (ImGui::Button("Cancel###saves_b", {half, 0.f})) {
-                Act(OverlayAction::Kind::LauncherImportCancel);
-            }
-        } else {
-#if defined(__ANDROID__) || defined(__SWITCH__)   // 3dnewland's Android app: no dialogs or folders to open; Find saves looks in the user folder (#76)
-            ImGui::BeginDisabled(l.saves == Saves::Searching);
-            if (ImGui::Button("Find saves###saves_a", {-FLT_MIN, 0.f})) {
-                Act(OverlayAction::Kind::LauncherImportSaves);
-            }
-            ImGui::EndDisabled();
-#else
-            ImGui::BeginDisabled(l.saves == Saves::Searching);
-            if (l.can_browse) {
-                if (ImGui::Button("Import saves...###saves_a", {half, 0.f})) {
-                    Act(OverlayAction::Kind::LauncherImportSaves);
-                }
-                ImGui::SameLine();
-            }
-            if (ImGui::Button("Open saves folder###saves_b", {l.can_browse ? half : -FLT_MIN, 0.f})) {
-                Act(OverlayAction::Kind::LauncherSavesFolder);
-            }
-            ImGui::EndDisabled();
-#endif
-            if (l.saves == Saves::Done) {
-                ImGui::TextColored(good, "%s", l.saves_note.c_str());
-            } else if (l.saves == Saves::Failed) {
-                ImGui::TextColored(bad, "%s", l.saves_note.c_str());
-            } else if (l.saves == Saves::Searching) {
-                Note(l.saves_note.c_str());
-            } else if (l.can_browse) {
-                Note("From a 3DS (a Checkpoint or JKSM backup) or another emulator (Citra, Lime3DS, Azahar): "
-                     "choose the folder they are in.");
-            } else {
-#ifdef __ANDROID__
-                Note("From a 3DS (a Checkpoint or JKSM backup) or another emulator (Azahar, Citra, Lime3DS): copy "
-                     "its save folder anywhere into the user folder over USB, then Find saves.");
-#elif defined(__SWITCH__)
-                Note("From a 3DS (a Checkpoint or JKSM backup) or another emulator (Azahar, Citra, Lime3DS): copy "
-                     "its save folder anywhere into switch/3dnewland/user on the SD card, then Find saves.");
-#else
-                Note(("From a 3DS or another emulator: copy its profile0, profile1 and profile2 folders into " +
-                      l.saves_folder + ".").c_str());
-#endif
-            }
-        }
-    }
-    ImGui::PopTextWrapPos();
-    ImGui::EndGroup();
-    ImGui::Spacing();
-#ifndef __ANDROID__
-    if ((l.can_browse || !l.keep_folder.empty()) && l.sync == LauncherSnapshot::Sync::Off) {   // (#38; the save server does the same)
-        Label("Saves folder", label_width);
-        ImGui::BeginGroup();
-        ImGui::PushTextWrapPos(0.f);
-        const float half = (ImGui::GetContentRegionAvail().x - style.ItemSpacing.x) / 2.f;
-        if (l.keep_confirm) {
-            ImGui::TextColored(accent, "%s", l.keep_detail.c_str());
-            Note("Use them to go on from there. This computer's own stay in the user folder.");
-            if (ImGui::Button("Use those saves###keep_a", {half, 0.f})) Act(OverlayAction::Kind::LauncherKeepConfirm);
-            ImGui::SameLine();
-            if (ImGui::Button("Cancel###keep_b", {half, 0.f})) Act(OverlayAction::Kind::LauncherKeepCancel);
-        } else {
-            ImGui::TextUnformatted(l.keep_folder.empty() ? "In the user folder" : l.keep_folder.c_str());
-            if (l.keep_lost) {
-                ImGui::TextColored(bad, "This folder isn't there now, so the game waits: without it, it would start a new "
-                                        "save. Connect the drive or let the folder sync, or choose another.");
-            }
-            ImGui::BeginDisabled(l.saves == Saves::Searching);
-            if (l.can_browse && ImGui::Button(l.keep_folder.empty() ? "Keep them in another folder...###keep_a" : "Choose another...###keep_a",
-                                              {-FLT_MIN, 0.f})) {
-                Act(OverlayAction::Kind::LauncherKeepSaves);
-            }
-            if (!l.keep_folder.empty() && ImGui::Button("Back to the user folder###keep_b", {-FLT_MIN, 0.f})) {
-                Act(OverlayAction::Kind::LauncherKeepBack);
-            }
-            ImGui::EndDisabled();
-            if (!l.keep_note.empty()) ImGui::TextColored(l.keep_bad ? bad : good, "%s", l.keep_note.c_str());
-            Note("To go on from the same saves on several computers: choose, on each, a folder that Dropbox, Google Drive, "
-                 "OneDrive or Syncthing keeps the same on all of them. Quit the game and let it finish syncing before you "
-                 "play on another one.");
-        }
-        ImGui::PopTextWrapPos();
-        ImGui::EndGroup();
-        {   // what came of a choice, or its question, brought into view
-            static int shown = 0;
-            const int now = l.keep_confirm ? 2 : l.keep_note.empty() ? 0 : 1;
-            if (now != shown && now) ImGui::SetScrollHereY(1.f);
-            shown = now;
-        }
-        ImGui::Spacing();
-    }
-#endif
-    DrawSaveSync(l, label_width);
-
-    Note((l.version + ": the game's code runs as native code built from your own dump, on a small "
-          "3DS runtime of its own. Nothing of the game comes with this program." +
-          (l.updates_by_recomplauncher ? " RecompLauncher keeps it up to date." : "")).c_str());
-    ImGui::Separator();
-}
-
-// 3dnewland's save sync with the player's own save server (native/runtime/nl/save_sync.cpp), shown only while it is
-// on: what it did last and, when this device and another both changed the save, its two answers, each asked again
-// before it is done. The question's buttons take the IDs of the two they replace, the yes the one chosen, so a pad's
-// focus stays on it: chosen twice, it is done.
-void Overlay::DrawSaveSync(const LauncherSnapshot& l, float label_width) {
-    using Sync = LauncherSnapshot::Sync;
-    if (l.sync != Sync::Conflict) sync_confirm = 0;
-    if (l.sync == Sync::Off) return;
-    const auto& style = ImGui::GetStyle();
-    const ImVec4 good{.53f, .89f, .6f, 1.f}, bad{1.f, .55f, .45f, 1.f}, accent{.43f, .8f, .98f, 1.f};
-    Label("Save sync", label_width);
-    ImGui::BeginGroup();
-    ImGui::PushTextWrapPos(0.f);
-    if (l.sync == Sync::Synced) {
-        ImGui::TextColored(good, "%s", l.sync_text.c_str());
-    } else if (l.sync == Sync::Conflict || l.sync == Sync::Failed) {
-        ImGui::TextColored(bad, "%s", l.sync_text.c_str());
-    } else if (l.sync == Sync::Offline) {
-        ImGui::TextColored(accent, "%s", l.sync_text.c_str());
-    } else {
-        Note(l.sync_text.c_str());
-    }
-    const float half = (ImGui::GetContentRegionAvail().x - style.ItemSpacing.x) / 2.f;
-    if (l.sync == Sync::Conflict) {
-        Note(("This device's save: changed " + (l.sync_local_when.empty() ? std::string("since the last sync")
-                                                                          : l.sync_local_when) +
-              ". The server's: " + l.sync_server + ".")
-                 .c_str());
-        if (sync_confirm == 0) {
-            if (ImGui::Button("Keep this device's save###sync_a", {-FLT_MIN, 0.f})) {
-                sync_confirm = 1;
-            }
-            if (ImGui::Button("Use the server's save###sync_b", {-FLT_MIN, 0.f})) {
-                sync_confirm = 2;
-            }
-        } else {
-            ImGui::TextColored(accent, "%s",
-                               sync_confirm == 1 ? "Keep this device's save? It goes to the server as the newest; the "
-                                                   "other stays in the server's history."
-                               : l.sync_booted   ? "Use the server's save? It replaces this device's at the game's next "
-                                                   "start."
-                                                 : "Use the server's save? This device's is replaced (a copy is kept "
-                                                   "in user/save-sync/backups).");
-            // (the answer takes the ID of the button chosen, so pressing it again says yes)
-            const bool keep = sync_confirm == 1;
-            if (ImGui::Button(keep ? "Keep it###sync_a" : "Use it###sync_b", {half, 0.f})) {
-                Act(keep ? OverlayAction::Kind::LauncherSyncKeep : OverlayAction::Kind::LauncherSyncUseServer);
-                sync_confirm = 0;
-            }
-            ImGui::SameLine();
-            if (ImGui::Button(keep ? "Cancel###sync_b" : "Cancel###sync_a", {half, 0.f})) {
-                sync_confirm = 0;
-            }
-        }
-    } else if (l.sync == Sync::Offline || l.sync == Sync::Failed) {
-        if (ImGui::Button("Try again###sync_a", {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::LauncherSyncRetry);
-        }
-    }
-    ImGui::PopTextWrapPos();
-    ImGui::EndGroup();
-    ImGui::Spacing();
-}
-
-// The REPORT tab (3dnewland's launcher, launcher.cpp's bug reports section): the repository's bug report form, asked
-// here and sent to GitHub Issues with the log of the play session the player chooses. Sending signs them in to GitHub
-// with a code; the log goes up first, and no report goes without it.
-void Overlay::DrawReport(const LauncherSnapshot& l, float label_width, const std::function<void()>& default_focus) {
-    using Report = LauncherSnapshot::Report;
-    const auto& style = ImGui::GetStyle();
-    const ImVec4 good{.53f, .89f, .6f, 1.f}, bad{1.f, .55f, .45f, 1.f}, accent{1.f, .82f, .16f, 1.f};
-    const float half = (ImGui::GetContentRegionAvail().x - style.ItemSpacing.x) / 2.f;
-    const auto wrapped = [](const ImVec4& color, const std::string& text) {
-        ImGui::PushTextWrapPos(0.f);
-        ImGui::TextColored(color, "%s", text.c_str());
-        ImGui::PopTextWrapPos();
-    };
-    // the logs, newest first, as the launcher found them when the tab was shown
-    const auto log_list = [&] {
-        for (const auto& log : l.report_logs) {
-            ImGui::PushTextWrapPos(0.f);
-            ImGui::TextUnformatted(log.when.c_str());
-            ImGui::SameLine();
-            if (log.ended_badly) ImGui::TextColored(bad, "%s", log.detail.c_str());
-            else ImGui::TextDisabled("%s", log.detail.c_str());
-            ImGui::PopTextWrapPos();
-        }
-    };
-
-    if (!l.report_option) {   // no app to sign in with in this build, or no curl: the form on GitHub
-#ifdef __ANDROID__
-        Note("Bug reports go on 3DNewLand's GitHub Issues, with the log of the play session where the problem happened. "
-             "The button opens the bug report form in your browser. The logs are in the user folder's logs folder "
-             "(Android/data/io.github.gminustwo.newland/files/user/logs): attach the one from that session.");
-#elif defined(__SWITCH__)
-        Note("Bug reports go on 3DNewLand's GitHub Issues (github.com/gminustwo/3DNewLand/issues), with the log of the "
-             "play session where the problem happened: switch/3dnewland/user/logs on the SD card, each named by its date and time.");
-#else
-        Note("Bug reports go on 3DNewLand's GitHub Issues, with the log of the play session where the problem happened. "
-             "The button opens the bug report form in your browser and the logs folder: drag the log of that session "
-             "into the form's Session log box.");
-#endif
-        if (ImGui::Button("Open the bug report form", {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::LauncherReportWebForm);
-        }
-        default_focus();
-        Section("THE SESSIONS' LOGS");
-        if (l.report_logs.empty()) Note("No logs yet: each start of the game writes one.");
-        log_list();
-        return;
-    }
-
-    if (l.report == Report::SigningIn) {
-        Section("SIGN IN TO GITHUB");
-        Note("Enter this code on GitHub's page, which opened in your browser:");
-        {   // the code, large, in the menu's orange
-            const float px = ImGui::GetFontSize() * 2.2f;
-            const ImVec2 at = ImGui::GetCursorScreenPos();
-            Theme::Text(ImGui::GetWindowDrawList(), Theme::title_font, px, {at.x, at.y + px * .6f}, Theme::Orange,
-                        l.report_code.empty() ? "..." : l.report_code.c_str(), px * .12f, Theme::Fade(Theme::Orange, .15f));
-            ImGui::Dummy({0.f, px * 1.25f});
-        }
-        if (ImGui::Button("Open the page again", {half, 0.f})) {
-            Act(OverlayAction::Kind::LauncherReportCodePage);
-        }
-        default_focus();
-        ImGui::SameLine();
-        if (ImGui::Button("Copy the code", {half, 0.f})) {
-            Act(OverlayAction::Kind::LauncherReportCopyCode);
-        }
-        if (ImGui::Button("Cancel", {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::LauncherReportCancel);
-        }
-        std::string page = l.report_code_page;
-        if (page.rfind("https://", 0) == 0) page.erase(0, 8);
-        Note(("On a phone or another computer: open " + page + " and enter the code there. Sign in with your GitHub "
-              "account (a free one is enough) and allow 3DNewLand bug reports: it may open issues on 3DNewLand and make a gist "
-              "for your log, nothing else. The report goes out under your GitHub name, so you see the replies. " +
-              std::string(l.active ? "This launcher keeps the sign-in until it closes." : "The game keeps the sign-in until it closes."))
-                 .c_str());
-        return;
-    }
-    if (l.report == Report::Sending) {
-        Section("SENDING");
-        wrapped(accent, l.report_note + "...");
-        Note("The log goes up first, then the issue that links it.");
-        return;
-    }
-    if (l.report == Report::Sent) {
-        Section("SENT");
-        wrapped(good, l.report_note);
-        if (ImGui::Button("Open the issue", {half, 0.f})) {
-            Act(OverlayAction::Kind::LauncherReportOpenIssue);
-        }
-        default_focus();
-        ImGui::SameLine();
-        if (ImGui::Button("Write another report", {half, 0.f})) {
-            Act(OverlayAction::Kind::LauncherReportNew);
-            report_title.fill(0);
-            report_what.fill(0);
-            report_where.fill(0);
-            report_setup.fill(0);
-            report_media.fill(0);
-            report_own_dump = report_log_checked = false;
-            report_log.clear();
-        }
-        Note("On the issue's page you can add screenshots or a clip, and answer questions about it.");
-        return;
-    }
-
-    // Idle, or Failed: the form's fields
-    Note("A bug report for 3DNewLand's GitHub Issues, sent with the log of the play session where the problem happened. "
-         "One problem per report, please.");
-    if (l.report == Report::Failed && !l.report_note.empty()) {   // (at the top: the page shows from there again)
-        wrapped(bad, l.report_note);
-        if (ImGui::Button("Open the bug report form on GitHub instead", {-FLT_MIN, 0.f})) {
-            Act(OverlayAction::Kind::LauncherReportWebForm);
-        }
-    } else if (!l.report_note.empty()) {
-        Note(l.report_note.c_str());
-    }
-    Section("SESSION LOG");
-    const LauncherSnapshot::SessionLog* chosen = nullptr;   // by its file name; the newest when none was chosen
-    for (const auto& log : l.report_logs) {
-        if (log.name == report_log) chosen = &log;
-    }
-    if (!chosen && !l.report_logs.empty()) chosen = &l.report_logs.front();
-    Label("The session", label_width);
-    if (!chosen) {
-        ImGui::TextDisabled("No logs yet: each start of the game writes one");
-    } else {
-        ImGui::SetNextItemWidth(-FLT_MIN);
-        if (ImGui::BeginCombo("##reportlog", chosen->when.c_str())) {
-            for (const auto& log : l.report_logs) {
-                if (ImGui::Selectable((log.when + ": " + log.detail + "##" + log.name).c_str(), &log == chosen)) {
-                    report_log = log.name;
-                }
-                if (&log == chosen) ImGui::SetItemDefaultFocus();
-            }
-            ImGui::EndCombo();
-        }
-        default_focus();
-        if (report_logs_pending) {   // (they came a frame after the tab opened: the list, not the button below it)
-            report_logs_pending = false;
-            ImGui::SetFocusID(ImGui::GetItemID(), ImGui::GetCurrentWindow());
-            ImGui::SetNavCursorVisible(true);
-        }
-        ImGui::SetCursorPosX(label_width);
-        if (chosen->ended_badly) wrapped(bad, chosen->detail);
-        else wrapped(ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled), chosen->detail);
-    }
-    Note(l.active ? "Each start of the game writes its own log, named by when it started (the newest 10 are kept). Choose "
-                    "the one from the session where the problem happened, not a later start."
-                  : "Each start of the game writes its own log. This session's is first: it goes up as it is now. For a "
-                    "problem in an earlier session, choose that one.");
-#ifndef __ANDROID__
-    if (ImGui::Button("Open the logs folder", {-FLT_MIN, 0.f})) {
-        Act(OverlayAction::Kind::LauncherReportLogsFolder);
-    }
-#endif
-    if (!chosen) default_focus();
-
-    const float line = ImGui::GetTextLineHeight();
-    const auto note_under = [&](const char* text) {   // a field's explanation, under it in its column
-        ImGui::SetCursorPosX(label_width);
-        ImGui::PushTextWrapPos(0.f);
-        Note(text);
-        ImGui::PopTextWrapPos();
-    };
-    // Leaving a field keeps what was typed: ImGui's Escape (and a pad's B, the way out of a box of several lines)
-    // puts back what the field held before, which would throw a written report away
-    static std::string typed[5];
-    const auto keep = [](std::string& kept, char* buf, std::size_t size) {
-        if (ImGui::IsItemActive()) {
-            kept = buf;
-        } else if (ImGui::IsItemDeactivated() && kept != buf) {
-            std::snprintf(buf, size, "%s", kept.c_str());
-        }
-    };
-    Section("THE PROBLEM");
-    Label("Title", label_width);
-    ImGui::SetNextItemWidth(-FLT_MIN);
-    ImGui::InputTextWithHint("##reporttitle", "Short: what went wrong, and where", report_title.data(), report_title.size());
-    keep(typed[0], report_title.data(), report_title.size());
-    Label("What happened?", label_width);
-    ImGui::InputTextMultiline("##reportwhat", report_what.data(), report_what.size(), {-FLT_MIN, line * 4.5f});
-    keep(typed[1], report_what.data(), report_what.size());
-    note_under("What you saw or heard, and what you expected instead.");
-    Label("Where, and how to make it happen", label_width);
-    ImGui::InputTextMultiline("##reportwhere", report_where.data(), report_where.size(), {-FLT_MIN, line * 4.5f});
-    keep(typed[2], report_where.data(), report_where.size());
-    note_under("The area (or a menu, a cutscene, the launcher) and the moment. Does it happen every time? The steps to "
-               "get there help a lot.");
-    Section("IF YOU CAN");
-    Label("Your setup", label_width);
-    ImGui::InputTextMultiline("##reportsetup", report_setup.data(), report_setup.size(), {-FLT_MIN, line * 3.f});
-    keep(typed[3], report_setup.data(), report_setup.size());
-    note_under("Your controller and whether you start 3DNewLand through Steam, your display and aspect ratio, the frame "
-               "rate, texture packs or game mods. Your PC, graphics, controllers and settings are in the log already.");
-    Label("Screenshots or video", label_width);
-    ImGui::SetNextItemWidth(-FLT_MIN);
-    ImGui::InputTextWithHint("##reportmedia", "Links to them", report_media.data(), report_media.size());
-    keep(typed[4], report_media.data(), report_media.size());
-    note_under("Or add them on the issue's page once it is sent.");
-
-    Section("BEFORE YOU SEND IT");
-    OnOff("I'm playing my own decrypted dump of the game##reportdump", &report_own_dump);
-    OnOff("The log above is from the play session where the problem happened, not from a later start of the game "
-          "(I checked its date and time)##reportlogok",
-          &report_log_checked);
-    Note("The report and the log go on GitHub, where anyone can read them. The log names no account, and it writes "
-         "your home folder as ~ or %USERPROFILE%.");
-
-    std::vector<const char*> missing;
-    if (!chosen) missing.push_back("a log");
-    if (!report_title[0]) missing.push_back("a title");
-    if (!report_what[0]) missing.push_back("what happened");
-    if (!report_where[0]) missing.push_back("where and how");
-    if (!report_own_dump || !report_log_checked) missing.push_back("both checks");
-    ImGui::BeginDisabled(!missing.empty());
-    ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonHovered));
-    if (ImGui::Button(l.report_signed_in ? "Send the report" : "Sign in to GitHub and send",
-                      {-FLT_MIN, ImGui::GetFrameHeight() * 1.5f}) &&
-        missing.empty() && chosen) {
-        std::string fields = chosen->name;
-        for (const char* text : {report_title.data(), report_what.data(), report_where.data(), report_setup.data(),
-                                 report_media.data()}) {
-            fields += '\x1f';
-            fields += text;
-        }
-        Act(OverlayAction::Kind::LauncherReportSend, 0, fields);
-    }
-    ImGui::PopStyleColor();
-    ImGui::EndDisabled();
-    if (!missing.empty()) {
-        std::string needs = "To send it: ";
-        for (std::size_t i = 0; i < missing.size(); ++i) {
-            needs += (i == 0 ? "" : i + 1 == missing.size() ? " and " : ", ") + std::string(missing[i]);
-        }
-        Note((needs + ".").c_str());
-    } else if (l.report == Report::Failed && !l.report_note.empty()) {
-        wrapped(bad, l.report_note);   // (and at the top)
-    } else if (!l.report_signed_in) {
-        Note("GitHub's sign-in page opens with a code to enter: the report then goes out under your GitHub name.");
     }
 }
 

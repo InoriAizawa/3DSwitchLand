@@ -55,6 +55,7 @@ cp "$root/tools/package/README.txt" "$appdir/usr/share/doc/3dnewland/README.txt"
 cp "$root/native/LICENSE" "$appdir/usr/share/doc/3dnewland/LICENSE-GPL-3.0.txt"
 cp "$root/license.txt" "$appdir/usr/share/doc/3dnewland/LICENSE-GPL-2.0.txt"
 cp "$root/externals/nl-imgui/LICENSE.txt" "$appdir/usr/share/doc/3dnewland/LICENSE-Dear-ImGui.txt"
+cp "$root/externals/inter/OFL.txt" "$appdir/usr/share/doc/3dnewland/LICENSE-Inter-OFL.txt"   # the menu's letters
 for f in "$netdeps"/licenses/*; do cp "$f" "$appdir/usr/share/doc/3dnewland/LICENSE-online-$(basename "$f")"; done   # online co-op's libraries
 cp "$root/native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt" "$appdir/usr/share/doc/3dnewland/"
 cp "$root/native/runtime/drm_lease/LICENSE-MHGU-Recomp.txt" "$appdir/usr/share/doc/3dnewland/"   # the leased second display, MIT

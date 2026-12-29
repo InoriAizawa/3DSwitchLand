@@ -21,12 +21,12 @@ First start
    Linux / Steam Deck: make the AppImage executable and start it.
    macOS (Apple Silicon, macOS 13 or newer): unzip it and open 3dnewland.app. It is not
    notarized: the first time, choose "Open Anyway" in System Settings, Privacy & Security.
-2. GAME tab, "Game file": choose your dump with Browse... or type its path.
+2. "Choose the game": your dump. (Its path can be typed too, on the page Game files.)
 3. "Build the native code". This takes a few minutes the first time, then it is done.
 4. Play.
 
-The same menu opens in the game with F1, or Back + Start on a controller. The launcher comes
-back when the game closes.
+The gear at the top of the start screen opens the settings; F1, or Back + Start on a
+controller, opens them in the game. The start screen comes back when the game closes.
 
 3dnewland-direct.exe, beside 3dnewland.exe, starts the game straight away, without the
 launcher: use it for a desktop shortcut, Steam or a frontend. When the game cannot start yet
@@ -39,10 +39,10 @@ The Android app (3dnewland-<version>-android-arm64.apk: Android 10 or newer, a 6
 phone or handheld with Vulkan 1.1 or newer; a controller, or the touch controls drawn over the
 game, on by default) cannot build the native code itself:
 the PC version builds it for the app.
-1. On the PC, with your game file chosen: GAME tab, "Build for Android" (a few minutes).
+1. On the PC, with your game file chosen: Game files, "Build for Android" (a few minutes).
 2. Copy your game file and the PC's user/nl/recomp-android folder to the device, into its
    Download folder for example.
-3. Install the APK and start it. On its GAME tab, "Browse..." takes the game file and
+3. Install the APK and start it. On its page Game files, "Choose..." takes the game file and
    "Choose recomp-android..." the folder (open it, then "Use this folder"). Play.
 They can also be put in place by hand over USB, as a video shows
 (https://youtu.be/MQ2ipegMHRg): the game file in
@@ -50,22 +50,22 @@ Android/data/io.github.gminustwo.newland/files/user, the folder in user/nl there
 
 Updates
 -------
-When a new version is out, the launcher's GAME tab says so when it starts. "Update now"
+When a new version is out, a button at the top of the start screen says so. "Update now"
 downloads it and replaces this program's files where they are (the same folder or the same
 AppImage), then starts the new version. Your saves, settings, mods and the native code are
 kept. "What's new" opens the release's page.
 
 Your files
 ----------
-Everything goes in the user folder ("Open the user folder" on the GAME tab): user\ beside
+Everything goes in the user folder (Game files, "User folder" opens it): user\ beside
 3dnewland.exe, user/ beside the AppImage on Linux, ~/Library/Application Support/3dnewland
 on a Mac (or a user folder you make beside 3dnewland.app). It holds your saves
 (native-save/3dnewland/savedata/GameData.bin), settings, logs, save states, the native code and its
 build tools. To bring saves from a 3DS or an emulator, use "Import saves..." and choose the
 folder they are in (a Checkpoint or JKSM backup, or the emulator's folder); your current
 saves are kept in nl/save-backups.
-To go on from the same saves on several computers, choose a "Saves folder" on each one's GAME
-tab: one that Dropbox, Google Drive, OneDrive or Syncthing keeps the same on all of them. Quit
+To go on from the same saves on several computers, choose a folder for them on each one (Game
+files, "Where the saves are kept"): one that Dropbox, Google Drive, OneDrive or Syncthing keeps the same on all of them. Quit
 the game and let it finish syncing before you play on another computer.
 
 Controls
@@ -106,6 +106,7 @@ parts from the emulator-based Samus Returns port it grew from are GPL 2.0 or lat
 (LICENSE-GPL-2.0.txt). zstd, which reads compressed game files, is BSD (LICENSE-zstd.txt).
 shaderc, which compiles the game's vertex shaders for the graphics card, is Apache 2.0 (in
 the Windows zip: LICENSE-shaderc.txt). Dear ImGui and AMD FidelityFX FSR 1 are MIT. The
+menu's letters are Inter, under the SIL Open Font License (LICENSE-Inter-OFL.txt). The
 system archives in sysdata/ (the Mii data, the bad word list, the font) are free
 replacements, described in sysdata/README.md; the font's license is
 sysdata/OFL-Montserrat.txt. The Linux AppImage also holds MHGU Recomp's second display code

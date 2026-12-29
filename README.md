@@ -34,19 +34,19 @@ Taiwanese releases** still run recompiled code: all of it is translated from you
   private relay. See [Playing together](#playing-together).
 - **30 FPS as the game runs it, and 60, 90, 120 or 144 FPS** by frame interpolation (pictures
   between the game's frames, one frame behind). Or the game itself draws 60 frames a second
-  with AlonBorodAHub's 60 FPS patch (a preview; the MODS tab installs it), its play still at 30.
+  with AlonBorodAHub's 60 FPS patch (a preview; the Mods tab installs it), its play still at 30.
 - **Up to 4K internal resolution** (9x, 2160 lines) and beyond, FSR 1 upscaling, FXAA,
   anisotropic filtering, video presets, a camera zoom (out to 0.70 to see more around Mario,
   or in to 1.50), and the distance fog off if you like.
 - **HDR** (HDR10 or scRGB), with highlight and paper-white levels and a reset (the whites go to 2.5 times paper white by default).
 - **Texture packs** in Azahar's format. Back and the left stick's click (or T) turn them off and
-  on in play, to compare with the game's own; the CONTROLS tab changes the buttons or turns the
+  on in play, to compare with the game's own; the Controls tab changes the buttons or turns the
   shortcut off.
 - Stereoscopic 3D (side by side), V-Sync, an FPS counter.
 - **Controller vibration** (the 3DS has none): the controller shakes when the game's camera does
   (a ground pound's landing, Mario hurt, Thwomps, Bowser, explosions), as strongly as it does,
-  and when Mario loses a life. On by default, with a strength setting (CONTROLS tab).
-- A launcher, a settings menu styled for the game (F1, or Back + Start on a controller),
+  and when Mario loses a life. On by default, with a strength setting (Controls tab).
+- A start screen, a settings menu (F1, or Back + Start on a controller) that says what each setting does,
   controller rebinding, save states (Select + R to save, Select + L to load: Back + RB and
   Back + LB on an Xbox pad), fast-forward (held), cheats (invincible, infinite lives, stop
   the timer), a log of every play session, in-game updates.
@@ -62,13 +62,13 @@ Taiwanese releases** still run recompiled code: all of it is translated from you
    `~/Library/Application Support/3dnewland`, or in a `user` folder you make beside
    `3dnewland.app`). The Mac app is not notarized: the first time, choose **Open Anyway** in
    System Settings, Privacy & Security (or run `xattr -dr com.apple.quarantine 3dnewland.app`).
-3. Start `3dnewland.exe` (or the AppImage). In the launcher's GAME tab, choose your
+3. Start `3dnewland.exe` (or the AppImage). **Choose the game**: your
    decrypted dump of **Super Mario 3D Land**: a `.3ds`, `.cci`, `.cxi` or `.zcci` file, of one of
-   the releases below. The launcher checks it and builds the native code (a few minutes, once).
+   the releases below. The start screen checks it, and **Build the native code** makes the native code (a few minutes, once).
 4. Press **Play**. `3dnewland-direct.exe`, beside the program,
-   starts the game without the launcher; so does **Skip the launcher**.
+   starts the game without the start screen; so does **Skip the start screen** in the settings.
 
-These releases of the game work, each in its own languages (**Language** on the launcher's GAME tab):
+These releases of the game work, each in its own languages (**Language**, on the start screen's settings, the Game tab):
 
 | Release | Revision | Languages |
 | --- | --- | --- |
@@ -90,14 +90,14 @@ The app is `3dnewland-<version>-android-arm64.apk` on
 [Releases](https://github.com/gminustwo/3DNewLand/releases) (the newest release that has it). It
 needs Android 10 or newer on a 64-bit phone or handheld with Vulkan 1.1 or newer (1.3 is the
 best tested). Play with a controller, or with the touch controls: the 3DS's buttons and circle
-pad drawn over the game (CONTROLS tab, on by default; they step aside while a controller is
+pad drawn over the game (Controls tab, on by default; they step aside while a controller is
 used). Android's Back button opens the settings. It can't build the native code itself, so the PC version builds it:
 
-1. On the PC, with your game file chosen: GAME tab, **Build for Android** (a few minutes).
+1. On the PC, with your game file chosen: **Game files**, **Build for Android** (a few minutes).
 2. Copy your game file and the PC's `user/nl/recomp-android` folder to the device, into its
    Download folder for example (over USB, or any way you like).
 3. Install the APK (allow your browser to install apps when Android asks) and start it.
-4. On its GAME tab, **Browse...** takes the game file and **Choose recomp-android...** the folder
+4. On its page **Game files**, **Choose...** takes the game file and **Choose recomp-android...** the folder
    (open it, then **Use this folder**). The app copies both into its own folder. Play.
 
 Both can also be put in place by hand over USB, after the app's first start: the game file in
@@ -111,7 +111,7 @@ at the title and in the Mii menu of a new save ([#50](https://github.com/gminust
 fixed since 0.2.3, but not yet confirmed on a real Switch. It needs a Switch that already runs Atmosphère and the homebrew menu, and a game to start the menu from.
 
 1. Unzip `3dnewland-<version>-switch.zip` to the top of the SD card: it makes `switch/3dnewland/3dnewland.nro`.
-2. On a PC, with your game file chosen: GAME tab, **Build for Android** (a few minutes). The Switch runs the same code.
+2. On a PC, with your game file chosen: **Game files**, **Build for Android** (a few minutes). The Switch runs the same code.
 3. Copy your game file to `switch/3dnewland/user` on the SD card, and the PC's `user/nl/recomp-android` folder to
    `switch/3dnewland/user/nl`.
 4. Hold **R** while starting any game, until the homebrew menu opens, and choose 3DNewLand there. Started from the
@@ -127,7 +127,7 @@ the PC.
 
 ## Playing together
 
-The menu's **CO-OP** tab (F1, or Back + Start). Mario and Luigi play every course together; each has his own power-ups.
+The menu's **Co-op** tab (F1, or Back + Start). Mario and Luigi play every course together; each has his own power-ups.
 Who falls loses a life and floats in a bubble beside the other; who is left far behind, or stays behind when the other
 goes down a pipe or through a warp, floats along in one too. The top of the screen says when jumping brings him back.
 The course starts again only when both are out, and either one ends it at its goal pole. The camera follows both and
@@ -140,7 +140,7 @@ widens as they part. With two players the picture is 16:9. In Toad Houses and on
   with your friend as player 2.
 - **Online, to join:** type the code and choose **Join my friend's game**. Your own game waits: your place in it comes
   back when you leave, and your saves are never touched (your friend's are kept apart, in `user/native-save-online`).
-- **Public rooms:** with **Show my room in the public list** on, the room you host is listed under **Your name**, and
+- **Public rooms:** with **In the public list** on, the room you host is listed under **Your name**, and
   anyone can join it without the code. To join one, pick it under **Public rooms**, or choose **Join any public room**.
   The list shows the rooms of your own version of 3DNewLand, with the same game mods.
 
@@ -179,7 +179,7 @@ goes back with its right one; in play its buttons keep the game's layout by posi
 Ⓐ Ⓑ Ⓧ Ⓨ in its text follow the device: Cross, Circle, Triangle and Square with a PlayStation
 controller, and the keys bound to them on the keyboard (Ⓕ, a space sign, Ⓡ, Ⓥ by default). A
 Nintendo layout for menus, rebinding every control, the right stick's role, the trigger press
-point and the stick's dead zone (5% by default) are on the settings' CONTROLS tab.
+point and the stick's dead zone (5% by default) are on the settings' Controls tab.
 
 On the 3DS the stocked item and the camera arrows are on the touch screen: here they are
 touches 3DNewLand makes for you while a course is on. On a world map, Back shows its touch screen
@@ -192,15 +192,21 @@ picks.
 
 ## Settings
 
-The settings menu (F1, Back + Start) has these tabs:
+The start screen has the game itself: **Play**, **Game files** (the game file, the native code, the build for Android, saves
+import, where the saves are kept, the user folder) and **Mods**, and at its top the update when there is one, the project's
+Discord (chat and news; bugs still go to GitHub Issues), **Buy Me a Coffee** (support the project), the settings (the gear)
+and quit.
 
-- **GAME**: volume, 3DS mode (from the next start), **Discord Rich Presence** (on: with the Discord
+The settings (the start screen's gear; F1 or Back + Start in the game) are rows on tabs: up and down choose a row, left and
+right change it (hold them for a value), LB and RB (Q and E) change the tab. The card at the right says what the row does; a
+value in yellow isn't the default. The mouse and touch work everywhere. The tabs:
+
+- **Game**: volume, 3DS mode (from the next start), **Discord Rich Presence** (on: with the Discord
   app open on the same computer, your profile shows the course or world map you're on and your
-  Star Medals; not in the Android app), quick save and load, restart, quit. In the
-  launcher: the game file, the native code, the language (the ones your release has), saves
-  import, updates, **Join the Discord** (chat and news; bugs still go to GitHub Issues) and
-  **Buy Me a Coffee** (support the project). The game's menu has the Discord button too.
-- **DISPLAY**: video presets, fullscreen, widescreen, ultrawide, fill 16:10, 4:3 mode (a quarter
+  Star Medals; not in the Android app); in the game also quick save and load, restart and quit, on the start screen the
+  language (the ones your release has) and **Skip the start screen**.
+- **Co-op**: two players here or online ([Playing together](#playing-together)).
+- **Display**: video presets, fullscreen, widescreen, ultrawide, fill 16:10, 4:3 mode (a quarter
   more of the level above and below), HDR, stereoscopic 3D, FXAA, smooth texture packs,
   brightness, contrast and saturation, internal resolution, anisotropic filtering, upscaling,
   frame rate (30, 60, 90, 120, 144), V-Sync, the FPS counter, the menu's size; for slower
@@ -213,12 +219,12 @@ The settings menu (F1, Back + Start) has these tabs:
   touch-screen menus drawn over the game and how much the game behind them is darkened. The
   item, the course, the medals and the lives are the touch screen's, drawn on the one screen by
   the game itself.
-- **CHEATS**: Invincible (enemies and spikes don't hurt Mario; a pit, lava or poison still costs
+- **Cheats**: Invincible (enemies and spikes don't hurt Mario; a pit, lava or poison still costs
   a life), Infinite lives (no life is lost) and Stop the timer (a course's timer stays at its
   full time and never runs down).
-- **TEXTURES**: texture packs (in `user/mods/textures/`, each in its own folder; the first
+- **Textures**: texture packs (in `user/mods/textures/`, each in its own folder; the first
   listed wins) and the dumping of the game's textures.
-- **CONTROLS** (on Android also the touch buttons' look, dark or white), **MODS** and **REPORT** (your session logs, and the bug report form). MODS lists
+- **Controls** (on Android also the touch buttons' look, dark or white), **Mods** and **Report** (your session logs, and the bug report form). Mods lists
   the game mods (in `user/mods/game/`) and installs AlonBorodAHub's 60 FPS patch as one (made for the USA release, and
   offered with it only): it
   downloads the patch (3 KB) from its author's GitHub, checks it, and makes the executable
@@ -228,11 +234,11 @@ The settings menu (F1, Back + Start) has these tabs:
 
 Saves are in `user/native-save/3dnewland/savedata/GameData.bin` (the game's own file: its three files
 and its settings). Up to 0.2.1 they were in `user/native-save/savedata`, which the other 3DS ports use too when they
-are in the same folder; they are copied to the new place on the first start, and the old copy stays. **Import saves...** in the launcher brings them from a 3DS backup
+are in the same folder; they are copied to the new place on the first start, and the old copy stays. **Import saves...** (Game files) brings them from a 3DS backup
 (Checkpoint, JKSM) or a 3DS emulator's folder (Azahar, Citra, Lime3DS); the saves it replaces
 go to `user/nl/save-backups/` first.
 
-**On several computers:** the launcher's **Saves folder** (GAME tab; not in the Android app) keeps the saves in a folder
+**On several computers:** **Where the saves are kept** (Game files; not in the Android app) keeps the saves in a folder
 you choose instead, one that Dropbox, Google Drive, OneDrive or Syncthing keeps the same on all of them. Choose it on each
 computer: the first one's saves go there (in a `3DNewLand` folder), and the others ask whether to use them. Quit the game
 and let the folder finish syncing before you play on another computer. If the folder isn't there when you start, the
@@ -254,7 +260,7 @@ with it on).
   are not shown: press A or Start on the title.
 - The save import is built in (from msr2ds) but has not been tried with this game yet. Game
   mods (files in place of the game's, in `user/mods/game/<mod>/romfs/`) and texture packs (the
-  TEXTURES tab dumps the game's textures with Azahar's names, and loads packs made from them)
+  Textures tab dumps the game's textures with Azahar's names, and loads packs made from them)
   work.
 - The European, Japanese, Korean and Taiwanese releases are new here, and have been played far less than the USA one. In
   a bug report, say which one you play (the log names it too).
@@ -277,11 +283,11 @@ Before you let it through:
 
 Open an issue on the [Issues](https://github.com/gminustwo/3DNewLand/issues/new/choose) page
 and pick **Bug report**: the form asks for what helps.
-Please check the open issues first, and report one problem per issue. The REPORT tab of the
+Please check the open issues first, and report one problem per issue. The Report tab of the
 settings lists your session logs by date and time and opens the form. What to have at hand:
 
-- **3DNewLand's version**: at the bottom of the launcher's GAME tab and on the log's first
-  line, e.g. "3DNewLand 0.1.0". Newer versions may already fix it: the launcher offers
+- **3DNewLand's version**: at the bottom right of the start screen and on the log's first
+  line, e.g. "3DNewLand 0.1.0". Newer versions may already fix it: the start screen offers
   updates.
 - **What happened and where**: the world and course (or menu, cutscene, the launcher) and
   the moment, whether it happens every time, and how to get there.
@@ -290,7 +296,7 @@ settings lists your session logs by date and time and opens the form. What to ha
   (`3dnewland_2026-12-05_09-43-50.log`), and the newest 10 are kept, so a later start never
   overwrites it: if you started the game again afterwards, pick the right one by its date
   and time, and drag it into the issue. It's in the `logs` folder of your user folder
-  (**Open the user folder** in the launcher opens it):
+  (Game files, **User folder** opens it):
   - Windows: `user\logs` next to `3dnewland.exe` (or `%LOCALAPPDATA%\3dnewland\user\logs` if
     that folder can't be written)
   - Steam Deck / Linux: `user/logs` beside the AppImage (or

@@ -57,7 +57,7 @@ struct PlayerSettings {
     bool fit_pause = true;  ///< The pause screen laid out over the whole window, its pieces keeping their shape
     float menu_backdrop = .5f; ///< How dark the game behind the touch-screen menus is (nl_overlay_place)
     bool control_hints = true;  ///< Help text beside the pause menu, file select and touch mode
-    float menu_scale = 1.34f;
+    float menu_scale = 1.f;   ///< The settings' size (menu_look.h): .7..1.3, 1 = laid out for the whole view
     bool show_fps = false;
     int frame_rate = 60; ///< One of FrameRate::Choices (nl/frame_rate.h)
     // 3dnewland's picture (EmulatorSettings::bloom_option, hdr_option)
@@ -492,16 +492,6 @@ struct OverlayAction {
     std::string text{};
 };
 
-/// The Switch's menu is wider: its screen is seen from closer. PWR_SWITCH_MENU=1 shows it in a PC's build (tests).
-inline bool SwitchMenu() {
-#ifdef __SWITCH__
-    return true;
-#else
-    static const bool test = std::getenv("PWR_SWITCH_MENU") != nullptr;
-    return test;
-#endif
-}
-
 class Overlay final : public OverlayHook::Interface {
 public:
     Overlay();
@@ -571,42 +561,52 @@ private:
     float scroll_step = 100.f;               ///< Pixels of a wheel's notch there (ImGui's), for TouchScroll
     void Push(const Event& event);
     void Act(OverlayAction::Kind kind, int value = 0, std::string text = {});
-    /// The launcher's part of the Game tab: Play, the game file, the native code. after_play draws the rows that go
-    /// right under Play (how it starts the game).
-    void DrawLauncher(const LauncherSnapshot& launcher, float label_width,
-                      const std::function<void()>& default_focus, const std::function<void()>& after_play);
-    /// The launcher's REPORT tab: a bug report, sent to GitHub with a play session's log.
-    void DrawReport(const LauncherSnapshot& launcher, float label_width,
-                    const std::function<void()>& default_focus);
-    /// 3dnewland: the Save sync row (the launcher's Game tab and the game's), only while save sync is on.
-    void DrawSaveSync(const LauncherSnapshot& launcher, float label_width);
-    void DrawControls(float scale, float label_width, const std::function<void()>& default_focus,
-                      const std::function<void()>& vibration);
-    void DrawGameMods(const std::function<void()>& default_focus);
-    void DrawTexturePacks(float label_width, const std::function<void()>& default_focus);
-    /// The rows of a mod list: enable each one, move it up or down. Returns how many there are.
-    int DrawModList(const ModsSnapshot& snapshot,
-                    std::vector<ModsSnapshot::Entry> ModsSnapshot::*list, OverlayAction::Kind toggle,
-                    OverlayAction::Kind up, OverlayAction::Kind down,
-                    const std::function<void()>& default_focus);
+    void TouchPage();   ///< The window being drawn is the page a finger scrolls (page_rect)
+
+    /// What a frame's pages show and change; DrawMenu puts the changes in place.
+    struct Edit {
+        PlayerSettings player;
+        EmulatorSettings emulator;
+        ControlsSnapshot controls;
+        LauncherSnapshot launcher;
+        bool player_changed = false, emulator_changed = false;
+    };
+    // The settings (menu_settings.cpp): the bar of tabs, a page each
+    enum Tab { TabGame, TabCoop, TabDisplay, TabHud, TabControls, TabMods, TabTextures, TabCheats, TabReport, TabCount };
+    bool DrawSettings(Edit& m, bool appearing);   ///< False once it is to close
+    void PageGame(Edit& m);
+    void PageCoop(Edit& m);
+    void PageDisplay(Edit& m);
+    void PageHud(Edit& m);
+    void PageControls(Edit& m);
+    void PageMods(Edit& m);
+    void PageTextures(Edit& m);
+    void PageCheats(Edit& m);
+    void PageReport(Edit& m);   ///< A bug report, sent to GitHub with a play session's log
+    void RestartRow(const char* why);
+    void SyncRows(const LauncherSnapshot& launcher);   ///< Save sync, only while it is on
+    void ModRows(const ModsSnapshot& snapshot, std::vector<ModsSnapshot::Entry> ModsSnapshot::*list, OverlayAction::Kind toggle,
+                 OverlayAction::Kind up, OverlayAction::Kind down);
+    // The launcher's start screen, its game files and an update (menu_start.cpp)
+    enum class Screen { Start, Files, Update, Settings };
+    void DrawStart(Edit& m, bool appearing);
+    void StartHome(Edit& m, bool appearing);
+    void StartFiles(Edit& m, bool appearing);
+    void StartUpdate(Edit& m, bool appearing);
     /// A Mods change shows at once; the Qt thread applies it and sends a fresh snapshot.
     void ChangeMods(OverlayAction::Kind kind, int value,
                     const std::function<void(ModsSnapshot&)>& edit);
-    /// Below a mod list: the restart offer after a change, else `note`.
-    void DrawModsFooter(const ModsSnapshot& snapshot, const char* note);
     ModsSnapshot ModsCopy();
     /// Beside the pause menu and file select: the controls the game only offers by touch, and
     /// how to reach them with touch mode; in touch mode, its own controls.
     void DrawControlHints(float width, float height);
-    void DrawMenu(float scale, bool appearing);
-    void DrawHint(float scale, float width, float height);
-    void DrawPreload(float scale, float width, float height);   ///< (#32) the start's pipeline preload, with a bar
-    bool DrawCoop(PlayerSettings& p, bool in_launcher, float label_width);
-    void DrawCoopState(float scale, float width, float height, bool menu);
-    void DrawFps(float scale, float width);
-    /// The fonts made at `size` pixels; made again at another size once the text has stayed at it for a moment
-    void LoadFonts(float size);
-    void FitFonts(float size);
+    void DrawMenu(bool appearing);
+    void DrawHint(float height);
+    void DrawPreload(float width, float height);   ///< (#32) the start's pipeline preload, with a bar
+    void DrawCoopState(float width, bool menu);
+    void DrawFps(float width);
+    void LoadFonts();
+    void FitFonts(float settings, float start);
     /// One frame of the menu up to ImGui::Render, after the backend's `new_frame`; the backend then draws it.
     void BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_frame)());
     void PlayerChanged(bool layout);
@@ -630,13 +630,15 @@ private:
     ImGuiContext* context{};
     bool backend_ready = false;
     bool opengl = false; ///< The backend is OpenGL's (InitOpenGL), not Vulkan's
-    float font_size = 32.f;          ///< What the fonts are made at now (LoadFonts)
-    float font_wanted = 0.f;         ///< FitFonts: the size last asked for, for so many frames
+    float font_k = 1.f, font_s = 0.f;       ///< The scales the fonts are made at now (LoadFonts)
+    float wanted_k = 0.f, wanted_s = 0.f;   ///< FitFonts: those last asked for, for so many frames
     int font_steady = 0;
+    float menu_size = 1.f;                  ///< PlayerSettings::menu_scale, as the menu is drawn
     bool fonts_fitted = false;
     double previous_time = 0.0;
     int tab = 0;
-    int requested_tab = -1;
+    bool page_fresh = false;   ///< The settings' page starts from its top again
+    Screen screen = Screen::Settings;
     bool was_visible = false;
     float fps = 0.f;
     int hint_set = -1;      ///< Control hints shown (or fading out), an index in the hint sets
@@ -648,7 +650,6 @@ private:
     int sync_confirm = 0;                ///< Save sync's conflict: the answer being asked again (1 keep, 2 the server's)
     // The REPORT tab's fields, kept while the launcher (or the game) is open
     std::string report_log;               ///< The chosen log's file name ("": the newest)
-    bool report_logs_pending = false;     ///< The tab opened before the logs were read: focus the list when they come
     std::array<char, 256> report_title{};
     std::array<char, 4096> report_what{};
     std::array<char, 4096> report_where{};

@@ -489,7 +489,7 @@ inline std::string Keys(std::string_view text) {
             if (t == "Morph") return named(CZL, "?");
             if (t == "Choose") return "Enter";
             if (t == "Back") return "Esc";
-            if (t == "Tabs") return "PgUp / PgDn";
+            if (t == "Tabs") return "Q / E";
             if (t == "Close") return "F1";
             return std::string(t);
         }

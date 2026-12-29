@@ -86,6 +86,7 @@ cp "$root/tools/package/README.txt" "$c/Resources/doc/README.txt"
 cp "$root/native/LICENSE" "$c/Resources/doc/LICENSE-GPL-3.0.txt"
 cp "$root/license.txt" "$c/Resources/doc/LICENSE-GPL-2.0.txt"
 cp "$root/externals/nl-imgui/LICENSE.txt" "$c/Resources/doc/LICENSE-Dear-ImGui.txt"
+cp "$root/externals/inter/OFL.txt" "$c/Resources/doc/LICENSE-Inter-OFL.txt"   # the menu's letters
 for f in "$netdeps"/licenses/*; do cp "$f" "$c/Resources/doc/LICENSE-online-$(basename "$f")"; done   # online co-op's libraries
 cp "$root/native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt" "$c/Resources/doc/"
 cp "$NL_ZSTD_SOURCE/LICENSE" "$c/Resources/doc/LICENSE-zstd.txt"

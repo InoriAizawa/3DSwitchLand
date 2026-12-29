@@ -3,19 +3,19 @@
 #   cmake -S native -B build-native -G Ninja && cmake --build build-native
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
-project(nl_native C CXX)
-set(NL_NATIVE_VERSION "0.2.3c")   # the launcher shows it; the native code's module.json records it
+project(nl_native C CXX ASM)
+set(NL_NATIVE_VERSION "0.2.3d")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp)
 set(NL_UPDATE_REPO "gminustwo/3DNewLand" CACHE STRING "GitHub repository whose releases the launcher offers as updates")
 # Discord Rich Presence (runtime/nl/discord.cpp): the project's application on Discord's developer portal (empty: none),
-# and its server's invite (the Join the Discord buttons of the launcher's GAME tab and the game's menu). Both are plain
+# and its server's invite (the Discord buttons of the start screen and the settings' Game tab). Both are plain
 # variables, not cache entries, so a build folder configured before they were set (with "") still gets them.
 set(NL_DISCORD_APP_ID "1580288426840817666")
 set(NL_DISCORD_INVITE "https://discord.gg/AxmxK2dmRR")
 # Bug reports from the launcher (launcher.cpp, the bug reports section): the client ID of the project's GitHub App the
 # player signs in to (GitHub's device sign-in; it opens issues on NL_UPDATE_REPO and makes the log's gist). Empty: the
-# REPORT tab opens the repository's bug report form instead.
+# Report tab opens the repository's bug report form instead.
 set(NL_REPORT_CLIENT_ID "" CACHE STRING "GitHub App client ID for the launcher's bug reports (empty: the web form)")
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 20)
@@ -219,7 +219,9 @@ set(NL_NATIVE_SOURCES
   runtime/nl/music.cpp runtime/nl/music_decoders.c
   runtime/nl/launcher.cpp runtime/nl/discord.cpp runtime/nl/coop.cpp
   runtime/nl/save_sync.cpp runtime/recomp_saves/recomp_saves_client.cpp runtime/recomp_saves/recomp_saves_sync.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/overlay.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/overlay.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_look.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_rows.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_settings.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_start.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_files.S
   ${SHO}/pica.vert.inc ${SHO}/pica_vs.vert.inc ${SHO}/pica.frag.inc
   ${SHO}/present.vert.inc ${SHO}/present.frag.inc
   ${SHO}/fsr_easu.frag.inc ${SHO}/fsr_rcas.frag.inc ${SHO}/pica_nd.frag.inc ${SHO}/nl.vert.inc ${SHO}/nl.frag.inc
@@ -311,6 +313,11 @@ target_include_directories(3dnewland PRIVATE runtime/nl/compat runtime ${SHO} ${
 # The music mods' decoders (runtime/nl/music.cpp; externals/audio-decoders, unmodified: their warnings left out)
 target_include_directories(3dnewland PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../externals/audio-decoders)
 set_source_files_properties(runtime/nl/music_decoders.c PROPERTIES COMPILE_OPTIONS "-w")
+# The menu's icon and letters (Inter, externals/inter, OFL) inside the program, by paths from the repository's folder
+set(NL_MENU_FILES tools/package/3dnewland.png externals/inter/Inter-Regular.ttf externals/inter/Inter-SemiBold.ttf externals/inter/Inter-Bold.ttf)
+list(TRANSFORM NL_MENU_FILES PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/../")
+set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_files.S PROPERTIES
+                            INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/.." OBJECT_DEPENDS "${NL_MENU_FILES}")
 target_compile_definitions(3dnewland PRIVATE _FILE_OFFSET_BITS=64 NL_AOT_RUNTIME_SHA256="${NL_AOT_RUNTIME_SHA256}" NL_NATIVE
                            NL_NATIVE_VERSION="${NL_NATIVE_VERSION}" NL_UPDATE_REPO="${NL_UPDATE_REPO}")
 # Only the two files that use them, so changing an ID rebuilds those two and not the whole game

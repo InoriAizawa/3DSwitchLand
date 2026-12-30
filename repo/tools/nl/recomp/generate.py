@@ -288,8 +288,9 @@ def render_region(an, region):
                       ['SetF(c, %d, fp%d);' % (n, n) for n in set_floats] + ['c.ticks = tk;'])
     loads = ' '.join(['r%d = c.r[%d];' % (r, r) for r in regs] + ['f%s = c.%s;' % (f, f) for f in flags] +
                      ['fp%d = F(c, %d);' % (n, n) for n in floats] + ['tk = c.ticks;'])
-    call = lambda head, handler, back: ('%s%s if (const Handler h = %s) { h(c); if (__builtin_expect(c.r[15] == 0x%su, 1)) { %s goto L_%s; } } return;'
-                                        % (head, stores, handler, back, loads, back))
+    # (back in the caller: straight on, unless the program has a hook there: NlAot::Goes)
+    call = lambda head, handler, back: ('%s%s if (const Handler h = %s) { h(c); if (__builtin_expect(c.r[15] == 0x%su && Goes(c, 0x%su, 0x%Xu), 1)) { %s goto L_%s; } } return;'
+                                        % (head, stores, handler, back, back, (int(back, 16) - an.base) // 4, loads, back))
     body = [re.sub(r'NL_CALL_AT\(0x(\w+)u\);', lambda m: call('', 'NlNext(c, tk)', m.group(1)), line) for line in body]
     body = [re.sub(r'NL_CALL\((0x\w+u), (0x\w+u), 0x(\w+)u\);', lambda m: call('c.r[15] = %s; c.thumb = 0; ' % m.group(1),
                    'MayCall(c, tk) ? c.chain[%s] : nullptr' % m.group(2), m.group(3)), line) for line in body]

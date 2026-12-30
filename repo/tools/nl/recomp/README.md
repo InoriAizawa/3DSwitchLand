@@ -49,7 +49,8 @@ dispatcher's table of ARM functions, by address) and called, and when it comes b
 instruction after the call, the caller goes on there. When it comes back anywhere else, or the
 callee is not in the table (it is hooked, Thumb or not recompiled), or the time slice or the
 host stack set aside for this (`Ctx::stack_limit`) is used up, the caller returns too, down to
-the dispatcher, which goes on from the guest's PC. A jump into another function is a tail call.
+the dispatcher, which goes on from the guest's PC. So it does when the program has a hook on
+the return address (`Ctx::returns`), or the hook would never run. A jump into another function is a tail call.
 All guest state is in the context at each call and return and the guest's call stack stays in
 guest memory, so a system call, which leaves every host frame, can still switch guest threads at
 any time. `PWR_NO_CHAIN=1` sends each call through the dispatcher (for comparing). A region

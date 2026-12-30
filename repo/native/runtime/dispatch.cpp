@@ -61,6 +61,7 @@ SAME(there, there);
 SAME(base, base);
 SAME(chain, chain);
 SAME(stack_limit, stack_limit);
+SAME(returns, returns);
 SAME(mem, mem);
 #undef SAME
 
@@ -222,6 +223,11 @@ uint32_t hook_pcs[kMaxHooks];
 void (*hook_fns[kMaxHooks])(CPU*);
 int hook_count;
 uint64_t hook_bits;   // bit (pc >> 2) & 63 of each hooked pc
+// Those of the hooks on return addresses (a bl before them): the function that made the call goes on by itself there
+// (NlAot::Goes). Without this, from the day the recompiled functions call one another (2026-12-28), none of these ran:
+// a sound request queued twice froze the game again (nl/screen.cpp), and the camera's copies of its field of view
+// (nl/camera_fov.cpp) took the widened one.
+std::atomic<uint64_t> return_bits{0};
 
 void NoteMissing(const CPU* c) {
     const uint32_t at = c->r[15] | c->thumb;
@@ -324,6 +330,9 @@ extern "C" int rt_add_call_hook(uint32_t pc, void (*fn)(CPU*)) {
     if (hook_count == kMaxHooks || !fn) return 0;
     hook_pcs[hook_count] = pc; hook_fns[hook_count] = fn; hook_count++;
     hook_bits |= 1ull << ((pc >> 2) & 63);
+    const uint32_t before = module && pc - 4 - module->text_base < module->text_size ? rd32(pc - 4) : 0;
+    if ((before & 0x0F000000u) == 0x0B000000u || (before & 0x0FFFFFF0u) == 0x012FFF30u)   // bl, blx <register>
+        return_bits.fetch_or(1ull << ((pc >> 2) & 63), std::memory_order_relaxed);
     ChainNote(pc);
     return 1;
 }
@@ -646,6 +655,7 @@ extern "C" void rt_run(CPU* c) {
         }
         k_ticks_note(ctx.ticks);
         ctx.ticks = 0;
+        ctx.returns = return_bits.load(std::memory_order_relaxed);
         ctx.budget = k_preempt_take() ? 0 : kSlice;
         ctx.exit = NlAot::Exit::Branch;
         NlAot::Handler handler = nullptr;

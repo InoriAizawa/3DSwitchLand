@@ -86,6 +86,7 @@ struct Ctx {
     u8* base = nullptr;
     const Handler* chain = nullptr; ///< by (address - text base) / 4: the ARM function to call there, or null: by the dispatcher
     u64 stack_limit = 0;        ///< no host calls below this host stack address: back to the dispatcher, which starts afresh
+    u64 returns = 0;            ///< bit (address >> 2) & 63 of each return address with a hook: those `chain` decides
     MemoryCallbacks mem;
 };
 
@@ -94,6 +95,12 @@ struct Entry {
     u32 thumb;
     Handler handler;
 };
+
+/// Whether a call that came back to `at` goes on in the function that made it. Not where the program has a hook on the
+/// return address: back to the dispatcher, which runs it.
+NL_AOT_INLINE bool Goes(const Ctx& c, u32 at, u32 index) {
+    return !(c.returns >> ((at >> 2) & 63) & 1) || c.chain[index];
+}
 
 // -- memory ---------------------------------------------------------------------------------
 

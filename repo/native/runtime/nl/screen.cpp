@@ -921,6 +921,11 @@ extern "C" void nl_sm3dl_rumble_install(void) {
 // runs with the 60 FPS patch, 2026-12-06). With the lock held, a request found in the list is taken out of its place
 // first (the cut mended with the next pointer it had on entry), so the function hangs it at the end once, as a request
 // queued again would be on the 3DS, and every request behind it stays queued. Logged each time (the first 20).
+// (The requests are the sound's: a voice's wave buffers, their thread the one that spun.) A list that ran in a circle
+// already was walked 4096 steps here and left to the game, which froze as before (60 FPS on a busy PC, some seconds after
+// a state was loaded, 2026-12-29): the circle is cut where it closes. One can only close if the request's next pointer is
+// written between the game's clearing it and its taking the lock (another voice's list holding it still): it is cleared
+// again with the lock held.
 namespace {
 // The Korean and Taiwanese games have the same function compiled another way, and the list a word further on in its owner
 // (QueueList: the word after the lock says which).
@@ -968,7 +973,10 @@ extern "C" void nl_sm3dl_fixes_install(void) {
         const QueueEntry q = *e;
         *e = QueueEntry{};
         uint32_t prev = 0, at = rd32(q.owner + QueueList);
-        for (int steps = 0; at && steps < 4096; steps++) {
+        constexpr int kMost = 256;   // (a voice has a few)
+        uint32_t seen[kMost];
+        wr32(q.node + 0x14, 0);
+        for (int steps = 0; at && steps < kMost; steps++) {
             if (at == q.node) {   // in the list already: out of its place, the rest of the list behind it kept
                 if (prev) wr32(prev + 0x14, q.next);
                 else wr32(q.owner + QueueList, q.next);
@@ -976,9 +984,28 @@ extern "C" void nl_sm3dl_fixes_install(void) {
                 if (told.fetch_add(1, std::memory_order_relaxed) < 20)
                     std::fprintf(stderr, "nl: a job request queued while still queued (%08x in %08x's list, %d ahead of it): hung at the "
                                          "end once (the freeze at 0x1FB114)\n", q.node, q.owner, steps);
+                break;
+            }
+            if (at < 0x00100000u || at >= 0x20000000u) return;
+            prev = at;
+            at = rd32(at + 0x14);
+        }
+        prev = 0;
+        at = rd32(q.owner + QueueList);
+        for (int steps = 0; at; steps++) {   // a circle: cut
+            bool again = steps == kMost || at == q.node;
+            for (int i = 0; i < steps && !again; i++) again = seen[i] == at;
+            if (again) {
+                if (prev) wr32(prev + 0x14, 0);
+                else wr32(q.owner + QueueList, 0);
+                static std::atomic<int> told{0};
+                if (told.fetch_add(1, std::memory_order_relaxed) < 20)
+                    std::fprintf(stderr, "nl: %08x's list of job requests ran in a circle after %d of them: cut there (the freeze at "
+                                         "0x1FB114)\n", q.owner, steps);
                 return;
             }
             if (at < 0x00100000u || at >= 0x20000000u) return;
+            seen[steps] = at;
             prev = at;
             at = rd32(at + 0x14);
         }

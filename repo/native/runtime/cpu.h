@@ -50,6 +50,7 @@ typedef struct CPU {
     uint8_t *base;            /* g_mem */
     const void *chain;        /* the functions the recompiled code calls by itself (dispatch.cpp) */
     uint64_t stack_limit;     /* no host calls below this host stack address */
+    uint64_t returns;         /* bit (address >> 2) & 63 of each return address with a hook (dispatch.cpp) */
     MemoryCallbacks mem;
 } CPU;
 

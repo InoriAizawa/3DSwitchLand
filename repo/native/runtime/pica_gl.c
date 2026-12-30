@@ -2185,6 +2185,11 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
             }
         }
     }
+    {   /* the touch screen's backdrop, and the course HUD's looking pass (pica.c), as pica_vk.c: without it a course was played
+           under the touch screen's picture, which covered four fifths of it (2026-12-29) */
+        extern int pica_overlay_skip(const Vtx *shaded, const uint32_t *slots, uint32_t count);
+        if (pica_overlay_skip(vcache, vlist_slot, nvlist)) return;
+    }
     for (int attempt = 0; attempt < 2; attempt++) {
         if (ensure_pass()) return;
         GLuint tex[3]; int flush = 0;

@@ -84,6 +84,10 @@ static int preload_on = 1;   /* pwr_gl_programs.bin read at the start and writte
 static const char *clip_z;   /* CLIP_Z(z, w)'s body in the vertex shaders: Vulkan's depth range or OpenGL's */
 static GLuint vs_cpu_sh, vs_int_sh, fs_gen_sh[2];   /* pica.vert, pica_vs.vert, generic pica.frag (and without its depth write) */
 static GLuint prog_cpu[2], prog_interp[2];   /* with pica.vert, with the interpreter: the generic fragment shader */
+/* On the Switch the generic programs come last (2026-12-29): a console took 14 s to make the four of them, a black screen
+   before the title. The compile thread makes the two it uses (pica.vert's) once it has been through the last run's
+   programs; until then a draw waits for its own (prog_now: 25 ms, made by whichever of the two threads comes to it first) */
+static int generic_last;
 static GLuint vao, vao_gpu, white, fbo_a, fbo_b, lut_buf, lut_tex, prog_buf, prog_tex, attr_f32_tex, attr_u32_tex;
 static uint32_t prog_version = UINT32_MAX;
 #define LUT_PLACES 1024
@@ -122,7 +126,7 @@ static void prof_report(void) {
     if (now - last < 2000.0) return;
 #ifdef PICA_SECTIONS
     static const char *const sn[SEC_N] = { "else", "list", "right eye's list", "uniforms", "tables", "draw", "vertex plan", "index look", "shade here", "gl", "texture", "program",
-        "uniform block", "room", "block copy", "job", "index copy", "state", "WAIT", "ISSUE", "FLUSH", "skipped" };
+        "uniform block", "room", "block copy", "job", "index copy", "state", "WAIT", "ISSUE", "FLUSH", "skipped", "OWED", "fi keep", "fi buffers", "fi pairs", "fi blend", "fi state" };
     SEC(g_sec); fprintf(stderr, "sections: in %.0f ms:", now - last);
     for (int i = 0; i < SEC_N; i++) { fprintf(stderr, " %s %.1f (%u)", sn[i], g_sec_ms[i], g_sec_n[i]); g_sec_ms[i] = 0; g_sec_n[i] = 0; } fputc('\n', stderr);
 #endif
@@ -552,6 +556,7 @@ static uint8_t *cs_buffer(GLuint *buf, uint8_t **map, uint32_t *have, uint32_t b
 /* the picture `from` (w x h, 1x) into the buffer, a fence after it; 0 when done */
 static int cs_read(GLuint from, uint32_t w, uint32_t h, GLuint *buf, uint8_t **map, uint32_t *have, GLsync *fence) {
     if (!cs_ready() || (w & 7) || (h & 7) || !cs_buffer(buf, map, have, w * h * 4)) return -1;
+    draws_go();   /* (with their own program) */
     glUseProgram(cs_prog);
     bind_scratch(from);
     const GLfloat d[4] = { (GLfloat)w, (GLfloat)h, 0, 0 }; glUniform4fv(cs_dim, 1, d);
@@ -1070,7 +1075,7 @@ static GLuint sampler_for(int unit) {
 enum { VS_CPU, VS_INTERP, VS_GEN };
 typedef struct { uint64_t key; char *text; GLuint sh; atomic_int state; } Gen;   /* state 0 not compiled yet, 1 compiled (sh), -1 failed */
 typedef struct { uint32_t vs; int nd, spec; uint64_t fs; uint32_t sc[NSC]; GLuint prog; GLsync done; atomic_int state;
-                 void *bin; GLsizei bin_len; GLenum bin_fmt; atomic_ullong used; } Prog;   /* state 0 queued, 1 made (done: its fence), 2 ready, -1 failed; used: use_clock at its last draw (0: not in this run) */
+                 void *bin; GLsizei bin_len; GLenum bin_fmt; atomic_ullong used; atomic_int taken; } Prog;   /* state 0 queued, 1 made (done: its fence), 2 ready, -1 failed; used: use_clock at its last draw (0: not in this run); taken: a thread makes it */
 #define MAX_GEN 16384
 #define MAX_PROG 16384
 #define CACHE_KEEP 4096
@@ -1084,6 +1089,7 @@ static pthread_mutex_t save_lock = PTHREAD_MUTEX_INITIALIZER;   /* the binaries,
 static atomic_int cache_dirty;
 static char cache_stamp[256];
 #define CACHE_FILE "pwr_gl_programs.bin"
+#define START_FILE "pwr_gl_programs.start.bin"   /* programs a build was handed out with (tools/sdcard.sh), beside the player's own */
 #define CACHE_MAGIC "MSRGLP01"
 
 /* the shaders' first lines (shaders/pica.*): GLSL 3.30; the fragment shader's specialization constants (all 0: generic) */
@@ -1158,7 +1164,7 @@ static int prog_find(uint32_t vs, uint64_t fs, int nd, const uint32_t *sc, int a
     }
     Prog *p = &progs[i];
     p->vs = vs; p->fs = fs; p->nd = nd; p->spec = sc != NULL; if (sc) memcpy(p->sc, sc, sizeof p->sc); else memset(p->sc, 0, sizeof p->sc);
-    p->prog = 0; p->done = NULL; p->bin = NULL; p->bin_len = 0; p->bin_fmt = 0; atomic_store(&p->used, 0); atomic_store(&p->state, 0);
+    p->prog = 0; p->done = NULL; p->bin = NULL; p->bin_len = 0; p->bin_fmt = 0; atomic_store(&p->used, 0); atomic_store(&p->taken, 0); atomic_store(&p->state, 0);
     prog_hash[j] = i + 1;
     atomic_store(&nprog, i + 1);
     return i;
@@ -1223,7 +1229,7 @@ static void cache_save(void) {
     FILE *f = ord && gen_kept ? fopen(CACHE_FILE ".tmp", "wb") : NULL;
     if (!f) { free(ord); free(gen_kept); pthread_mutex_unlock(&save_lock); return; }
     uint32_t nk = 0;   /* (the uses read once, as the GX thread goes on stamping them) */
-    for (int i = 0; i < np; i++) if (atomic_load(&progs[i].state) >= 1) { ord[nk][0] = atomic_load_explicit(&progs[i].used, memory_order_relaxed); ord[nk][1] = (uint64_t)i; nk++; }
+    for (int i = 0; i < np; i++) if (atomic_load(&progs[i].state) >= 1 && (progs[i].spec || progs[i].vs >= VS_GEN)) { ord[nk][0] = atomic_load_explicit(&progs[i].used, memory_order_relaxed); ord[nk][1] = (uint64_t)i; nk++; }
     qsort(ord, nk, sizeof *ord, keep_cmp);
     if (nk > CACHE_KEEP) nk = CACHE_KEEP;
     for (uint32_t k = 0; k < nk; k++) { const uint32_t vs = progs[ord[k][1]].vs; if (vs >= VS_GEN && vs - VS_GEN < (uint32_t)ng) gen_kept[vs - VS_GEN] = 1; }
@@ -1253,13 +1259,14 @@ static void cache_save(void) {
 }
 /* at exit (main thread): what the compiles made since the last save */
 void pica_gl_saves_wait(void) { if (state == 1 && atomic_load(&cache_dirty)) cache_save(); }
-/* at the start (GX thread): the last run's translations and programs, queued to be made again now */
-static void cache_load(void) {
-    FILE *f = fopen(CACHE_FILE, "rb");
+/* at the start (GX thread): the last run's translations and programs, queued to be made again now; then those a build
+   came with that are not among them */
+static void cache_load(const char *file) {
+    FILE *f = fopen(file, "rb");
     if (!f) return;
     char magic[8], stamp[sizeof cache_stamp]; uint32_t n = 0; int ok = 1, nv = 0, np = 0, nb = 0;
     if (fread(magic, 1, 8, f) != 8 || memcmp(magic, CACHE_MAGIC, 8) || fread(stamp, 1, sizeof stamp, f) != sizeof stamp || memcmp(stamp, cache_stamp, sizeof stamp)) {
-        fprintf(stderr, "pica_gl: " CACHE_FILE " is from another build or graphics driver: programs are made when needed and saved again\n");
+        fprintf(stderr, "pica_gl: %s is from another build or graphics driver: programs are made when needed and saved again\n", file);
         fclose(f); return;
     }
     const double t0 = prof_now();
@@ -1282,7 +1289,7 @@ static void cache_load(void) {
         uint32_t vs = kind;
         if (kind == VS_GEN) { const int g = gen_find(vkey, NULL, 0); if (g < 0) { free(bin); continue; } vs = VS_GEN + (uint32_t)g; }
         else if (kind != VS_CPU && kind != VS_INTERP) { free(bin); continue; }
-        if ((kind == VS_CPU) == (gpu_vs != 0)) { free(bin); continue; }   /* the other mode's: left out (and out of the next save) */
+        if ((kind == VS_CPU) == (gpu_vs != 0) || (kind == VS_CPU && !spec)) { free(bin); continue; }   /* the other mode's: left out (and out of the next save) */
         const int j = prog_find(vs, fs, (int)nd & 1, spec ? sc : NULL, 1);
         if (j < 0 || j != atomic_load(&nprog) - 1) { free(bin); continue; }
         Prog *p = &progs[j];
@@ -1290,11 +1297,123 @@ static void cache_load(void) {
         compile_queue(j); np++; nb += bin != NULL;
     }
     fclose(f);
-    fprintf(stderr, "pica_gl: " CACHE_FILE ": %d translations, %d programs (%d binaries) queued (%.0f ms)%s\n", nv, np, nb, prof_now() - t0, ok ? "" : ", the rest unreadable");
+    fprintf(stderr, "pica_gl: %s: %d translations, %d programs (%d binaries) queued (%.0f ms)%s\n", file, nv, np, nb, prof_now() - t0, ok ? "" : ", the rest unreadable");
 }
 
-/* the compile thread: makes each queued program, from its binary if it has one (no compiling), else from its shaders
-   (compiled once each, kept for the next programs), and saves the cache when idle (at most every 5 s) */
+/* On the Switch without OpenGL's lock (nl_gl_lock.h): linking is where its driver makes the GPU's code (nvc0_program_translate:
+   20 ms, no state of the driver's in it; the code goes to the GPU at the first draw, under the lock), and the GX worker and
+   the presenter waited it out: a stutter for each new effect, the generic program ready to stand in all the while
+   (2026-12-29). PWR_GL_LINK_LOCKED=1: under the lock, as before */
+static void link_program(GLuint prog) {
+#ifdef __SWITCH__
+    static int locked = -1; if (locked < 0) locked = getenv("PWR_GL_LINK_LOCKED") != NULL;
+    if (!locked) { (nl_glLinkProgram)(prog); return; }
+#endif
+    glLinkProgram(prog);
+}
+/* makes program i, from its binary if it has one (no compiling), else from its shaders. On the compile thread each
+   fragment shader is compiled once and kept for the next programs; here: on the GX thread, in its own context (prog_now) */
+static void make_program(int i, int here) {
+    static int trace = -1; if (trace < 0) trace = getenv("PWR_VSGEN_TRACE") != NULL;
+    static struct { uint64_t key; GLuint sh; } fsc[4096]; static int nfsc;   /* fragment shaders by key (the compile thread's) */
+    const int binaries = get_program_binary && program_binary && program_parameteri;
+    Prog *p = &progs[i];
+    const double t0 = prof_now();
+    GLuint prog = 0; int from_bin = 0; double t_fs = t0, t_link = t0;
+    if (p->bin && program_binary) {
+        prog = glCreateProgram();
+        program_binary(prog, p->bin_fmt, p->bin, p->bin_len);
+        GLint ok = 0; glGetProgramiv(prog, GL_LINK_STATUS, &ok);
+        if (ok) from_bin = 1; else { glDeleteProgram(prog); prog = 0; }   /* (another driver's: made from its shaders) */
+    }
+    if (!prog) {
+        GLuint vs = p->vs == VS_CPU ? vs_cpu_sh : p->vs == VS_INTERP ? vs_int_sh : 0;
+        if (p->vs >= VS_GEN) {   /* a translation: compiled with its first program */
+            Gen *g = &gens[p->vs - VS_GEN];
+            if (atomic_load(&g->state) == 0) {
+                g->sh = nl_gl_shader("translated", GL_VERTEX_SHADER, NULL, g->text);
+                if (!g->sh && getenv("PWR_GL_DEBUG")) fprintf(stderr, "%s\n", g->text);
+                if (g->sh) g_vsgen_compiled++; else g_vsgen_failed++;
+                atomic_store(&g->state, g->sh ? 1 : -1);
+            }
+            vs = g->sh;
+        }
+        if (!p->spec && !fs_gen_sh[p->nd]) {   /* (generic_last) */
+            char header[2048]; fs_header(header, sizeof header, p->nd, NULL);
+            fs_gen_sh[p->nd] = nl_gl_shader("pica", GL_FRAGMENT_SHADER, header, pica_frag);
+        }
+        GLuint fs = !p->spec ? fs_gen_sh[p->nd] : 0;
+        if (p->spec) {
+            int k = 0; while (!here && k < nfsc && fsc[k].key != p->fs) k++;
+            if (!here && k < nfsc) fs = fsc[k].sh;
+            else {
+                static int text_on = -1; if (text_on < 0) { const char *v = getenv("PWR_GL_FRAG_TEXT"); text_on = !v || strcmp(v, "0"); }
+                char *text = text_on ? pica_frag_text(p->sc, p->nd) : NULL;   /* (short text of its own: pica_frag_text.h) */
+                if (text) { fs = nl_gl_shader("pica (its own text)", GL_FRAGMENT_SHADER, NULL, text); free(text); }
+                if (!fs) {
+                    char header[2048]; fs_header(header, sizeof header, p->nd, p->sc);
+                    fs = nl_gl_shader("pica (specialized)", GL_FRAGMENT_SHADER, header, pica_frag);
+                }
+                if (fs && !here && nfsc < (int)(sizeof fsc / sizeof *fsc)) { fsc[nfsc].key = p->fs; fsc[nfsc].sh = fs; nfsc++; }
+            }
+        }
+        t_fs = t_link = prof_now();
+        if (vs && fs) {
+            prog = glCreateProgram();
+            glAttachShader(prog, vs); glAttachShader(prog, fs);
+            if (binaries) program_parameteri(prog, 0x8257 /* GL_PROGRAM_BINARY_RETRIEVABLE_HINT */, GL_TRUE);
+            link_program(prog); t_link = prof_now();
+            GLint ok = 0; glGetProgramiv(prog, GL_LINK_STATUS, &ok);
+            if (here && p->spec) glDeleteShader(fs);   /* (the program keeps it) */
+            if (!ok) {
+                char log[1024] = ""; glGetProgramInfoLog(prog, sizeof log, NULL, log);
+                fprintf(stderr, "pica_gl: program (vertex %u, fragment %016llx) failed: %s\n", p->vs, (unsigned long long)p->fs, log);
+                glDeleteProgram(prog); prog = 0;
+            } else if (binaries) {   /* kept for the next start */
+                GLint len = 0; glGetProgramiv(prog, 0x8741 /* GL_PROGRAM_BINARY_LENGTH */, &len);
+                void *bin = len > 0 ? malloc((size_t)len) : NULL; GLenum fmt = 0; GLsizei got = 0;
+                if (bin) get_program_binary(prog, len, &got, &fmt, bin);
+                pthread_mutex_lock(&save_lock);
+                free(p->bin); p->bin = got > 0 ? bin : NULL; p->bin_len = got; p->bin_fmt = fmt;
+                pthread_mutex_unlock(&save_lock);
+                if (got <= 0) free(bin);
+            }
+        }
+    }
+    if (prog) {
+        setup_program(prog);
+        p->prog = prog;
+        if (here) st_valid = 0; else { p->done = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0); glFlush(); }
+        atomic_fetch_add(&nlinked, 1);
+        if (!from_bin) atomic_store(&cache_dirty, 1);
+        atomic_store(&p->state, here ? 2 : 1);
+    } else atomic_store(&p->state, -1);
+    if (trace) fprintf(stderr, "pica_gl: program %d (vertex %u, %s fragment) %s%s in %.1f ms (its shader %.1f, linking %.1f)\n", i, p->vs, p->spec ? "specialized" : "generic",
+                       !prog ? "failed" : from_bin ? "loaded" : "made", here ? " for a draw waiting" : "", prof_now() - t0, t_fs - t0, t_link - t_fs);
+}
+/* the program a draw cannot do without, no generic one there yet (generic_last): made now, or waited for if the compile
+   thread is at it. 0: failed */
+static GLuint prog_now(uint32_t vs, uint64_t fs, int nd, const uint32_t *sc) {
+    const int i = sc ? prog_find(vs, fs, nd, sc, 1) : -1;
+    if (i >= 0) {
+        Prog *p = &progs[i];
+        if (atomic_load(&p->state) == 0 && !atomic_exchange(&p->taken, 1)) make_program(i, 1);
+        while (atomic_load(&p->state) == 0) { const struct timespec ts = { 0, 200000 }; nanosleep(&ts, NULL); }
+        if (atomic_load(&p->state) == 1) {
+            glClientWaitSync(p->done, GL_SYNC_FLUSH_COMMANDS_BIT, 1000000000);
+            glDeleteSync(p->done); p->done = NULL; atomic_store(&p->state, 2);
+        }
+        if (atomic_load(&p->state) == 2) return p->prog;
+    }
+    if (!prog_cpu[nd]) {   /* (it failed, a full table, no compile thread) */
+        char header[2048]; fs_header(header, sizeof header, nd, NULL);
+        const GLuint sh = nl_gl_shader("pica", GL_FRAGMENT_SHADER, header, pica_frag);
+        if (sh && (prog_cpu[nd] = nl_gl_link("pica", vs_cpu_sh, sh))) { setup_program(prog_cpu[nd]); st_valid = 0; }
+        if (sh) glDeleteShader(sh);
+    }
+    return prog_cpu[nd];
+}
+/* the compile thread: makes each queued program and saves the cache when idle (at most every 5 s) */
 void *pica_gl_compiler(void *arg) {
     (void)arg;
     if (vgl_compiler_bind()) {
@@ -1306,9 +1425,6 @@ void *pica_gl_compiler(void *arg) {
 #ifdef __SWITCH__
     { extern void nl_nx_sample_me(const char *name); nl_nx_sample_me("shaders"); }   /* (PWR_NX_SAMPLE=shaders) */
 #endif
-    static int trace = -1; if (trace < 0) trace = getenv("PWR_VSGEN_TRACE") != NULL;
-    static struct { uint64_t key; GLuint sh; } fsc[4096]; static int nfsc;   /* fragment shaders by key (this thread's) */
-    const int binaries = get_program_binary && program_binary && program_parameteri;
     double last_save = prof_now();
     for (;;) {
         pthread_mutex_lock(&jq_lock);
@@ -1323,73 +1439,7 @@ void *pica_gl_compiler(void *arg) {
         }
         const int i = jq[jq_head]; jq_head = (jq_head + 1) % (MAX_PROG + 1);
         pthread_mutex_unlock(&jq_lock);
-        Prog *p = &progs[i];
-        const double t0 = prof_now();
-        GLuint prog = 0; int from_bin = 0; double t_fs = t0, t_link = t0;
-        if (p->bin && program_binary) {
-            prog = glCreateProgram();
-            program_binary(prog, p->bin_fmt, p->bin, p->bin_len);
-            GLint ok = 0; glGetProgramiv(prog, GL_LINK_STATUS, &ok);
-            if (ok) from_bin = 1; else { glDeleteProgram(prog); prog = 0; }   /* (another driver's: made from its shaders) */
-        }
-        if (!prog) {
-            GLuint vs = p->vs == VS_CPU ? vs_cpu_sh : p->vs == VS_INTERP ? vs_int_sh : 0;
-            if (p->vs >= VS_GEN) {   /* a translation: compiled with its first program */
-                Gen *g = &gens[p->vs - VS_GEN];
-                if (atomic_load(&g->state) == 0) {
-                    g->sh = nl_gl_shader("translated", GL_VERTEX_SHADER, NULL, g->text);
-                    if (!g->sh && getenv("PWR_GL_DEBUG")) fprintf(stderr, "%s\n", g->text);
-                    if (g->sh) g_vsgen_compiled++; else g_vsgen_failed++;
-                    atomic_store(&g->state, g->sh ? 1 : -1);
-                }
-                vs = g->sh;
-            }
-            GLuint fs = !p->spec ? fs_gen_sh[p->nd] : 0;
-            if (p->spec) {
-                int k = 0; while (k < nfsc && fsc[k].key != p->fs) k++;
-                if (k < nfsc) fs = fsc[k].sh;
-                else {
-                    static int text_on = -1; if (text_on < 0) { const char *v = getenv("PWR_GL_FRAG_TEXT"); text_on = !v || strcmp(v, "0"); }
-                    char *text = text_on ? pica_frag_text(p->sc, p->nd) : NULL;   /* (short text of its own: pica_frag_text.h) */
-                    if (text) { fs = nl_gl_shader("pica (its own text)", GL_FRAGMENT_SHADER, NULL, text); free(text); }
-                    if (!fs) {
-                        char header[2048]; fs_header(header, sizeof header, p->nd, p->sc);
-                        fs = nl_gl_shader("pica (specialized)", GL_FRAGMENT_SHADER, header, pica_frag);
-                    }
-                    if (fs && nfsc < (int)(sizeof fsc / sizeof *fsc)) { fsc[nfsc].key = p->fs; fsc[nfsc].sh = fs; nfsc++; }
-                }
-            }
-            t_fs = t_link = prof_now();
-            if (vs && fs) {
-                prog = glCreateProgram();
-                glAttachShader(prog, vs); glAttachShader(prog, fs);
-                if (binaries) program_parameteri(prog, 0x8257 /* GL_PROGRAM_BINARY_RETRIEVABLE_HINT */, GL_TRUE);
-                glLinkProgram(prog); t_link = prof_now();
-                GLint ok = 0; glGetProgramiv(prog, GL_LINK_STATUS, &ok);
-                if (!ok) {
-                    char log[1024] = ""; glGetProgramInfoLog(prog, sizeof log, NULL, log);
-                    fprintf(stderr, "pica_gl: program (vertex %u, fragment %016llx) failed: %s\n", p->vs, (unsigned long long)p->fs, log);
-                    glDeleteProgram(prog); prog = 0;
-                } else if (binaries) {   /* kept for the next start */
-                    GLint len = 0; glGetProgramiv(prog, 0x8741 /* GL_PROGRAM_BINARY_LENGTH */, &len);
-                    void *bin = len > 0 ? malloc((size_t)len) : NULL; GLenum fmt = 0; GLsizei got = 0;
-                    if (bin) get_program_binary(prog, len, &got, &fmt, bin);
-                    pthread_mutex_lock(&save_lock);
-                    free(p->bin); p->bin = got > 0 ? bin : NULL; p->bin_len = got; p->bin_fmt = fmt;
-                    pthread_mutex_unlock(&save_lock);
-                    if (got <= 0) free(bin);
-                }
-            }
-        }
-        if (prog) {
-            setup_program(prog);
-            p->prog = prog; p->done = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0); glFlush();
-            atomic_fetch_add(&nlinked, 1);
-            if (!from_bin) atomic_store(&cache_dirty, 1);
-            atomic_store(&p->state, 1);
-        } else atomic_store(&p->state, -1);
-        if (trace) fprintf(stderr, "pica_gl: program %d (vertex %u, %s fragment) %s in %.1f ms (its shader %.1f, linking %.1f)\n", i, p->vs, p->spec ? "specialized" : "generic",
-                           !prog ? "failed" : from_bin ? "loaded" : "made", prof_now() - t0, t_fs - t0, t_link - t_fs);
+        if (!atomic_exchange(&progs[i].taken, 1)) make_program(i, 0);   /* (not if the GX thread could not wait for it) */
     }
     return NULL;
 }
@@ -1476,15 +1526,18 @@ int pica_gl_init(void) {
     spec_on = getenv("PWR_VK_NOSPEC") == NULL;
     {   /* the shaders every program shares (kept for the compile thread's), and the programs with the generic fragment shader */
         char header[2048];
-        for (int nd = 0; nd < 2; nd++) {
+#ifdef __SWITCH__
+        generic_last = spec_on && !getenv("PWR_GL_GPU_VS") && !getenv("PWR_GL_GENERIC_FIRST");
+#endif
+        for (int nd = 0; nd < 2 && !generic_last; nd++) {
             fs_header(header, sizeof header, nd, NULL);
             if (!(fs_gen_sh[nd] = nl_gl_shader(nd ? "pica (no depth write)" : "pica", GL_FRAGMENT_SHADER, header, pica_frag))) return -1;
         }
         vs_header(header, sizeof header);
         vs_cpu_sh = nl_gl_shader("pica", GL_VERTEX_SHADER, header, pica_vert);
-        vs_int_sh = nl_gl_shader("pica_vs", GL_VERTEX_SHADER, header, pica_vs_vert);
+        if (!generic_last) vs_int_sh = nl_gl_shader("pica_vs", GL_VERTEX_SHADER, header, pica_vs_vert);
         if (!vs_cpu_sh) return -1;
-        for (int nd = 0; nd < 2; nd++) {
+        for (int nd = 0; nd < 2 && !generic_last; nd++) {
             if (!(prog_cpu[nd] = nl_gl_link("pica", vs_cpu_sh, fs_gen_sh[nd]))) return -1;
             setup_program(prog_cpu[nd]);
             if (vs_int_sh && (prog_interp[nd] = nl_gl_link("pica_vs", vs_int_sh, fs_gen_sh[nd]))) setup_program(prog_interp[nd]);
@@ -1569,7 +1622,8 @@ int pica_gl_init(void) {
             nl_gl_version() / 10, nl_gl_version() % 10, clip_control ? "Vulkan's" : "OpenGL's", gpu_vs ? "GPU" : "CPU",
             spec_on ? "specialized" : "generic", get_program_binary && program_binary && program_parameteri ? "kept" : "unavailable",
             dmap ? "mapped for good" : "mapped per draw");
-    if (preload_on && !getenv("PWR_NO_PRELOAD")) cache_load();
+    if (preload_on && !getenv("PWR_NO_PRELOAD")) { cache_load(CACHE_FILE); cache_load(START_FILE); }
+    for (int nd = 0; nd < 2 && generic_last; nd++) { const int i = prog_find(VS_CPU, (uint64_t)nd, nd, NULL, 1); if (i >= 0) compile_queue(i); }
     return 0;
 }
 
@@ -1643,13 +1697,14 @@ void pica_gl_ask_vblank(void) { if (state == 1) atomic_store(&owed_ask, 1); }
 void pica_gl_issue_owed(void) {
     if (!atomic_load(&owed_ask) || !gl_owner() || reset_pending || batch_open) return;
     atomic_store(&owed_ask, 0);
-    int n = 0;
+    int n = 0; const int sw = SEC(SEC_OWED);
     /* (not a target whose last two such read-outs nobody wanted: the top screen, read out for its scan-out copy, the
        glow's: its bytes come when something wants them; Federation Force had read out four every VBlank for nothing) */
     const int all = owed_all; owed_all = 0;
     for (int i = 0; i < nsurf; i++) if (surfs[i].owed && (all || surfs[i].unread < 2)) { wb_issue(&surfs[i]); surfs[i].by_vblank = 1; n++; }
     for (Alias *a; all && (a = alias_owing()); n++) alias_read(a);   /* (the copies: when wanted, or for a save state) */
     if (n) glFlush();
+    SEC(sw);
 }
 static void aliases_drop(void) { for (int i = 0; i < MAX_ALIAS; i++) alias_free(&aliases[i]); }
 static void aliases_forget(void) { for (int i = 0; i < MAX_ALIAS; i++) aliases[i].deferred = 0; }
@@ -2319,6 +2374,7 @@ static void pica_gl_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
         if (gpu) { const int gi = gen_current(); vs = gi >= 0 ? VS_GEN + (uint32_t)gi : VS_INTERP; }
         GLuint program = spec_on ? prog_ready(vs, fspec, nd, sc) : 0;
         if (!program && vs >= VS_GEN) program = prog_ready(vs, (uint64_t)nd, nd, NULL);   /* the translation with the generic one */
+        if (!program && generic_last) { program = prog_ready(VS_CPU, (uint64_t)nd, nd, NULL); if (!program) program = prog_now(vs, fspec, nd, sc); if (!program) return; }
         if (!program) { vs = gpu ? VS_INTERP : VS_CPU; program = gpu ? prog_interp[nd] : prog_cpu[nd]; }
         const int interp = vs == VS_INTERP;
         SEC(SEC_UNIFORM_BLOCK);

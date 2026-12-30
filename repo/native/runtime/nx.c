@@ -152,6 +152,46 @@ uint64_t __wrap_st_create_context(uint64_t api, uint64_t pipe, uint64_t visual, 
     return g_gl_last = __real_st_create_context(api, pipe, visual, share ? share : g_gl_share, options, no_error);
 }
 
+/* The driver's lists of the buffers its compute shaders use (Mesa 20.1's nouveau, a libdrm "bufctx" for each context). With
+   several contexts, each switch between them (the presenter's and the GX worker's: twice a picture) has everything bound
+   noted again, and nothing takes the first note away while the same buffer and texture stay bound, as the read-backs'
+   shader's do (pica_gl.c cs_read): the list grew by a note each picture, all of it gone through at every dispatch and
+   every flush, and a Switch's GX thread took 1 ms more a picture each minute, 11 after 12 (2026-12-29). What the list has
+   last noted in a place is not noted there again. PWR_NX_BUFCTX_AS_IT_IS=1: as before */
+#define CP_BINS 56   /* (nvc0_context.h NVC0_BIND_CP_COUNT: the compute list; the others have other counts) */
+static struct { void *ctx; struct { void *bo, *ref; uint32_t flags; } at[CP_BINS]; } g_cp_lists[8];
+static int cp_list(const void *ctx) { for (int i = 0; i < 8; i++) if (g_cp_lists[i].ctx == ctx) return i; return -1; }
+int __real_nouveau_bufctx_new(void *client, int bins, void **out);
+int __wrap_nouveau_bufctx_new(void *client, int bins, void **out) {
+    const int r = __real_nouveau_bufctx_new(client, bins, out);
+    if (!r && bins == CP_BINS && !getenv("PWR_NX_BUFCTX_AS_IT_IS")) {
+        const int i = cp_list(NULL);
+        if (i >= 0) { memset(&g_cp_lists[i], 0, sizeof g_cp_lists[i]); g_cp_lists[i].ctx = *out; }
+    }
+    return r;
+}
+void __real_nouveau_bufctx_del(void **ctx);
+void __wrap_nouveau_bufctx_del(void **ctx) {
+    const int i = *ctx ? cp_list(*ctx) : -1;
+    if (i >= 0) memset(&g_cp_lists[i], 0, sizeof g_cp_lists[i]);
+    __real_nouveau_bufctx_del(ctx);
+}
+void __real_nouveau_bufctx_reset(void *ctx, int bin);
+void __wrap_nouveau_bufctx_reset(void *ctx, int bin) {
+    const int i = cp_list(ctx);
+    if (i >= 0 && bin >= 0 && bin < CP_BINS) g_cp_lists[i].at[bin].ref = NULL;
+    __real_nouveau_bufctx_reset(ctx, bin);
+}
+void *__real_nouveau_bufctx_refn(void *ctx, int bin, void *bo, uint32_t flags);
+void *__wrap_nouveau_bufctx_refn(void *ctx, int bin, void *bo, uint32_t flags) {
+    const int i = cp_list(ctx);
+    if (i < 0 || bin < 0 || bin >= CP_BINS) return __real_nouveau_bufctx_refn(ctx, bin, bo, flags);
+    if (g_cp_lists[i].at[bin].ref && g_cp_lists[i].at[bin].bo == bo && g_cp_lists[i].at[bin].flags == flags) return g_cp_lists[i].at[bin].ref;
+    void *ref = __real_nouveau_bufctx_refn(ctx, bin, bo, flags);
+    g_cp_lists[i].at[bin].bo = bo; g_cp_lists[i].at[bin].flags = flags; g_cp_lists[i].at[bin].ref = ref;
+    return ref;
+}
+
 /* std::filesystem's copies give the copy the first file's permissions; the SD card has none, and the C library's "not
    implemented" made each copy fail (the saves' backups and imports). Nothing to do, then. (--wrap=fchmod, chmod) */
 int __wrap_fchmod(int fd, mode_t mode) { (void)fd; (void)mode; return 0; }
@@ -526,6 +566,11 @@ uint64_t nl_nx_thread_cpu_ns(void) {
                                                  : svcGetInfo(&ticks, InfoType_ThreadTickCountDeprecated, CUR_THREAD_HANDLE, (u64)-1);
     return R_SUCCEEDED(r) ? armTicksToNs(ticks) : 0;
 }
+
+/* This thread before the others: the GX worker and its vertex worker (gsp.c, pica_sw.c), which a picture waits for and which
+   wait for work most of the time. A program's lowest priority is 59, the one all threads have here (the kernel then gives
+   each 10 ms in turn), so the shaders' compiles (k_background_thread does nothing here) took turns with them. */
+void nl_nx_ahead(void) { if (!getenv("PWR_NX_SAME_PRIO")) svcSetThreadPriority(CUR_THREAD_HANDLE, NX_THREAD_PRIO - 1); }
 
 static void *nx_thread_main(void *p) {
     NxStart s = *(NxStart *)p;

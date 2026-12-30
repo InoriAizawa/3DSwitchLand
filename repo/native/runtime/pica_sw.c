@@ -821,6 +821,9 @@ static int sl_take(void) {   /* one part, if there is one */
 static void *sl_worker(void *arg) {
     k_game_thread();
     { extern void nl_thread_note(const char *name, int number); nl_thread_note("vertices", (int)(intptr_t)arg); }
+#ifdef __SWITCH__
+    { extern void nl_nx_ahead(void); nl_nx_ahead(); }
+#endif
     for (;;) {
         while (sl_take()) {}
         int more = 0;   /* (the next draw's come in a moment, mostly) */

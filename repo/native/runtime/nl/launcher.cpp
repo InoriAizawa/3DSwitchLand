@@ -3884,7 +3884,7 @@ void Setup(bool own_log = true) {
         std::error_code e;
         if (!fs::exists(S.settings, e)) {
             fs::create_directories(S.settings.parent_path(), e);
-            WriteText(S.settings, "[General]\nframe_rate=30\n[native]\nresolution=2\nfilter=linear\n");
+            WriteText(S.settings, "[General]\nframe_rate=30\n[native]\nresolution=3\nfilter=linear\n");   // (3x: the handheld screen's 720 lines, 4 to 6 ms of a Switch's GPU)
         }
     }
     own_log = false;   // the session's log has the launcher's lines too: the game runs in this same program (main.c)

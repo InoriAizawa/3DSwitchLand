@@ -14,8 +14,9 @@ cp "$P/build-switch/3dnewland.elf" "$out-symbols/"
 cp "$P"/user/nl/recomp-android/{libnl_aot.so,module.json} "$app/user/nl/recomp-android/"
 cp "$rom" "$app/user/game.3ds"
 # the shaders the game used in the emulator (which ones, not the console's own code for them): made at the start, before
-# they are wanted. Made from the game: like the rest here, not for the repository
-[ ! -f "$P/.deps/seen-programs.bin" ] || cp "$P/.deps/seen-programs.bin" "$app/pwr_gl_programs.bin"
+# they are wanted. In a file of its own: the console keeps its list of those it used itself in pwr_gl_programs.bin, which
+# copying a new build over the old one must not replace. Made from the game: like the rest here, not for the repository
+[ ! -f "$P/.deps/seen-programs.bin" ] || cp "$P/.deps/seen-programs.bin" "$app/pwr_gl_programs.start.bin"
 if [ "$sound" != --sound ]; then
     echo '{ "mute": true }' > "$app/user/graphics-only.json"
     { echo "# graphics only: no sound. Delete the next line to have sound."; echo "PWR_SETTINGS=user/graphics-only.json"; } > "$app/user/env.txt"

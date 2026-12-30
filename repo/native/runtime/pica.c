@@ -176,13 +176,15 @@ static void write_reg(uint32_t id, uint32_t value, uint32_t mask) {
 }
 
 /* Registers whose write is only kept (write_reg and pica_sw_write do nothing else for them), as the length of the run of
-   them from each on: most of a list's words, taken without asking about each. */
-static uint8_t plain_run[PICA_REG_COUNT + 1];
+   them from each on: most of a list's words, taken without asking about each. [1]: while frame interpolation runs a frame
+   again, whose buffers' addresses are moved (fi_remap_reg). Until 2026-12-29 each word of a run again went through
+   write_reg: 7 ms a picture in the emulator, a normal run's 2.5. */
+static uint8_t plain_run[2][PICA_REG_COUNT + 1];
 static void plain_make(void) {
-    for (int id = PICA_REG_COUNT - 1; id >= 0; id--) {
+    for (int again = 0; again < 2; again++) for (int id = PICA_REG_COUNT - 1; id >= 0; id--) {
         const int more = (id >= 0x0A8 && id < 0x0B8) || id == 0x0E6 || (id >= 0x0E8 && id <= 0x0EF) || (id >= 0x1C5 && id <= 0x1CF) || id == 0x22E || id == 0x22F ||
-                         (id >= 0x232 && id <= 0x235) || id == 0x23C || id == 0x23D || id == 0x245 || id >= 0x2C0;
-        plain_run[id] = more ? 0 : plain_run[id + 1] < 255 ? (uint8_t)(plain_run[id + 1] + 1) : 255;
+                         (id >= 0x232 && id <= 0x235) || id == 0x23C || id == 0x23D || id == 0x245 || id >= 0x2C0 || (again && fi_reg_moves((uint32_t)id));
+        plain_run[again][id] = more ? 0 : plain_run[again][id + 1] < 255 ? (uint8_t)(plain_run[again][id + 1] + 1) : 255;
     }
 }
 
@@ -241,13 +243,14 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     uint32_t p = va, end = va + size, jumps = 0; g_pica_list_va = va;
     jump_req = -1;
     const int sec_was = SEC(right_eye_skip ? SEC_LIST_RIGHT : SEC_LIST);
-    if (!plain_run[0]) plain_make();
+    if (!plain_run[0][0]) plain_make();
+    const int again = g_fi_replaying != 0; const uint8_t *const plain = plain_run[again];
     while (p + 8 <= end) {
         uint32_t param = LW(p), hdr = LW(p + 4);
         uint32_t id = hdr & 0xffff, mask = (hdr >> 16) & 15, extra = (hdr >> 20) & 0xff, consec = hdr >> 31;
-        if (id < PICA_REG_COUNT && !pica_imm_n && !g_fi_replaying && !dump_f && !reglog_n && !recording()) {
+        if (id < PICA_REG_COUNT && !pica_imm_n && !dump_f && !reglog_n && (again || !recording())) {
             if (!extra) {
-                if (plain_run[id]) { const uint32_t m = byte_mask[mask]; regs[id] = (regs[id] & ~m) | (param & m); p += 8; continue; }
+                if (plain[id]) { const uint32_t m = byte_mask[mask]; regs[id] = (regs[id] & ~m) | (param & m); p += 8; continue; }
                 if (mask == 15 && (id == 0x2C0 || id == 0x1C5)) { regs[id] = param; pica_sw_write(id, param); p += 8; continue; }
             } else if (mask != 15) {
             } else if (id == 0x232 && consec && extra == 3 && (param & 15) != 15) {   /* an attribute the same for every vertex */
@@ -255,7 +258,7 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
                 regs[id] = param; memcpy(&regs[id + 1], more, 12); pica_sw_fixed(param & 15, &regs[id + 1]);
                 p += 8 + 16;
                 continue;
-            } else if (consec && plain_run[id] > extra) {
+            } else if (consec && plain[id] > extra) {
                 regs[id] = param; memcpy(&regs[id + 1], buf + (p + 8 - va), 4 * (size_t)extra);
                 p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
                 continue;
@@ -269,10 +272,10 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
                 continue;
             }
         }
-        if (extra && !consec && id - 0x2C1u < 8 && mask == 15 && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
+        if (extra && !consec && id - 0x2C1u < 8 && mask == 15 && !dump_f && !reglog_n && !pica_imm_n) {
             /* a run of float uniform words to one port: what write_reg does with each, without asking again every time */
             const uint8_t *more = buf + (p + 8 - va);
-            if (recording()) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            if (!again && recording()) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
             const int sw = SEC(SEC_UNIFORMS);
             pica_sw_uniforms(&param, 1); pica_sw_uniforms(more, extra);
             SEC(sw);
@@ -280,10 +283,10 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
             p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
             continue;
         }
-        if (extra > 3 && !consec && mask == 15 && (id - 0x1C8u < 8 || id - 0x2CCu < 8 || id - 0x2D6u < 8) && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
+        if (extra > 3 && !consec && mask == 15 && (id - 0x1C8u < 8 || id - 0x2CCu < 8 || id - 0x2D6u < 8) && !dump_f && !reglog_n && !pica_imm_n) {
             /* a run of words for one table's port (lighting, vertex program), the same */
             const uint8_t *more = buf + (p + 8 - va);
-            if (recording()) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            if (!again && recording()) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
             const int sw = SEC(SEC_TABLES);
             pica_sw_table(id, &param, 1); pica_sw_table(id, more, extra);
             SEC(sw);

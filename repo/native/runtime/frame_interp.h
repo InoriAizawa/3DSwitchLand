@@ -19,12 +19,13 @@ extern int g_fi_replaying;
 extern volatile unsigned g_fi_pictures;
 /* gsp.c: the game's GX commands (before each runs; list: a command list's bytes) and its transfers (after) */
 void fi_note_cmd(const uint32_t w[8], const uint8_t *list);
-void fi_note_transfer(uint32_t out_dim, int eye);
+void fi_note_transfer(uint32_t out, uint32_t out_dim, int eye);
 /* pica.c: around each draw; buffer address registers and GX addresses while running a frame again */
 void fi_draw_pre(int indexed);
 int  pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used, uint32_t loff[12], uint32_t *ioff);
 void fi_draw_post(void);
 uint32_t fi_remap_reg(uint32_t id, uint32_t value);
+int fi_reg_moves(uint32_t id);   /* one of those it moves */
 int fi_frame_menu(void);   /* the frame run again had the touch screen's menu drawn into it */
 int fi_frame_hud(void);    /* the frame run again had the touch screen's course HUD drawn into it (pica.c hud_replay) */
 uint32_t fi_remap_va(uint32_t va);    /* a GX command's output */
@@ -37,6 +38,14 @@ double fi_moment(void);
 int  fi_has_picture(void);
 /* gsp.c: run the last frame again at moment t into FI_OUT_VA (on the GX worker); main.c asks and waits (ms) */
 int  gsp_fi_request(double t, int wait_ms, int more_ms);   /* 1 made, -1 begun but late, -2/0 not begun (behind the picture before / the game's commands) */
+/* 60 FPS (frame_interp.c, "at 60 FPS"): one picture between two frames of the game, then the game's own */
+void fi_set_paced(int paced);
+int  fi_paced(void);
+int  fi_pace_ask(void);              /* gsp.c's worker: the picture before the last frame is wanted now */
+void fi_pace_made(int made);
+void fi_pace_tick(void);             /* main.c, at each tick: the next picture shown */
+int  fi_pace_shows(void);            /* video.c: the pictures shown are those (not the game's framebuffer as it swaps) */
+uint32_t fi_shown_va(void);          /* gsp.c: the top screen's framebuffer to show; 0: the game's own */
 void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigned missed_behind);   /* main.c's stats line */
 
 #endif

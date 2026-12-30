@@ -233,6 +233,7 @@ static unsigned fi_asked, fi_missed, fi_missed_begun, fi_missed_behind;   /* fra
 static int set_frame_rate(int fps) {
     fps = fps >= 60 ? fps : 30;
     static int interp = -1; if (interp < 0) interp = getenv("PWR_NO_INTERP") == NULL;   /* PWR_NO_INTERP=1: no pictures between */
+    fi_set_paced(fps == 60);
     fi_set_enabled(interp && fps >= 60);
     fprintf(stderr, "native: %d FPS (the game's own 30%s)\n", fps, fps >= 60 ? (interp ? ", the pictures between interpolated" : ", no interpolation: each frame shown longer") : "");
     return fps;
@@ -1175,7 +1176,8 @@ int main(int argc, char **argv) {
         { extern void nl_watch_tick(void); nl_watch_tick(); }   /* PWR_NL_WATCH: a test (dispatch.cpp) */
         if (!k_step()) nl_camera_frame(now_s());   /* the camera zoom: the game's field of view widened for it (nl/camera_fov.cpp) */
         pt3 = now_s();
-        if (fi_enabled() && !video_stereo() && !fast_forward) {   /* frame interpolation: the picture for this moment, made by the GX worker
+        if (fi_paced()) fi_pace_tick();
+        else if (fi_enabled() && !video_stereo() && !fast_forward) {   /* frame interpolation: the picture for this moment, made by the GX worker
                                                    (gsp.c); not with stereoscopic 3D (it makes the left eye's only) */
             stage_set(STAGE_MAIN, "waiting for frame interpolation's picture");
             const double t = fi_moment();
@@ -1359,6 +1361,13 @@ int main(int argc, char **argv) {
                     extern void nl_test_mark_loaded(void); nl_test_mark_loaded();
                 }
                 static int quick_saved;   /* PWR_QUICK_SAVE_AT=<s>: the quick state saved at that run time (tests: a state made where a script stands) */
+                {   /* PWR_FPS_AT=<s>:<fps>,... (a test): the frame rate changed at those seconds, as in the menu */
+                    static const char *at; static int any = -1; if (any < 0) { at = getenv("PWR_FPS_AT"); any = at != NULL; }
+                    if (any && at && *at && t - t0 >= atof(at)) {
+                        const char *c = strchr(at, ':'); if (c) { extern void main_set_frame_rate(int fps); main_set_frame_rate(atoi(c + 1)); }
+                        at = strchr(at, ','); if (at) at++;
+                    }
+                }
                 if (getenv("PWR_QUICK_SAVE_AT") && !quick_saved && t - t0 >= atof(getenv("PWR_QUICK_SAVE_AT"))) {
                     extern void nl_state_quick_save(void); quick_saved = 1; nl_state_quick_save();
                 }

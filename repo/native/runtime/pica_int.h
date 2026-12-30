@@ -12,7 +12,8 @@ static inline double pica_tick_ms(void) { uint64_t t; __asm__ volatile("mrs %0, 
 /* PICA_SECTIONS (a build to measure with): the GX thread's time by what it does, each part without those within it
    (pica_gl.c prints them with PWR_GL_PROF=1). SEC(k): from here on it is k; gives what it was */
 enum { SEC_ELSE, SEC_LIST, SEC_LIST_RIGHT, SEC_UNIFORMS, SEC_TABLES, SEC_DRAW, SEC_VERTEX_PLAN, SEC_INDEX_LOOK, SEC_SHADE_HERE, SEC_GL, SEC_TEXTURE, SEC_PROGRAM,
-       SEC_UNIFORM_BLOCK, SEC_ROOM, SEC_BLOCK_COPY, SEC_JOB, SEC_INDEX_COPY, SEC_STATE, SEC_WAIT, SEC_ISSUE, SEC_FLUSH, SEC_SKIPPED, SEC_N };
+       SEC_UNIFORM_BLOCK, SEC_ROOM, SEC_BLOCK_COPY, SEC_JOB, SEC_INDEX_COPY, SEC_STATE, SEC_WAIT, SEC_ISSUE, SEC_FLUSH, SEC_SKIPPED, SEC_OWED,
+       SEC_FI_KEEP, SEC_FI_BUFFERS, SEC_FI_MATCH, SEC_FI_BLEND, SEC_FI_STATE, SEC_N };
 #ifdef PICA_SECTIONS
 extern double g_sec_ms[SEC_N]; extern unsigned g_sec_n[SEC_N]; extern int g_sec; extern uint64_t g_sec_t;
 static inline int SEC(int k) {

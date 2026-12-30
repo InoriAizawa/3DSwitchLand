@@ -62,6 +62,7 @@ typedef struct {
     int ok;
     int menu;   /* the touch screen's menu was drawn into its left eye (pica.c): its pictures get it too */
     int hud;    /* the touch screen's course HUD was drawn into it (pica.c hud_replay): its pictures get it too */
+    int same;   /* it drew the frame before again (a pause) */
     unsigned seq;   /* the game's frames shown when it was recorded (gsp.c g_gsp_top_frames) */
     uint32_t made[64][2]; int nmade;   /* VRAM the frame writes (its targets, its fills', copies' and transfers' outputs) */
     uint32_t vused;   /* its buffer copies' area (FI_VTX_PA): bytes taken */
@@ -83,6 +84,7 @@ static unsigned st_vcopy, st_vcopies, st_vfull;   /* bytes of buffers copied, dr
 static int rp_draws, rp_blended, rp_jumped, rp_unmatched; static uint32_t rp_key[6];   /* this picture's (PWR_FI_TRACE) */
 /* PWR_FI_TRACE=1: the first lines of each trace; =<s> above 1: every line from that run time (from the first ask) for 1.5 s */
 static double now_s(void);
+static void pace_reset(void);
 int fi_trace(int *count, int cap) {
     static double from = -2, t0;
     if (from == -2) { const char *e = getenv("PWR_FI_TRACE"); from = e ? atof(e) : -1; t0 = now_s(); }
@@ -93,7 +95,7 @@ int fi_trace(int *count, int cap) {
     return t >= from && t < from + 1.5;
 }
 static pthread_mutex_t L = PTHREAD_MUTEX_INITIALIZER;
-volatile unsigned g_fi_pictures;                 /* pictures made (video.c presents each) */
+volatile unsigned g_fi_pictures;                 /* pictures made (video.c presents each), at 60 FPS those shown */
 static double last_picture_t = -1;
 static double period = 1.0 / 60;   /* the time between the game's frames (fi_note_transfer) */
 
@@ -103,9 +105,92 @@ void fi_set_enabled(int enabled) {
     pthread_mutex_lock(&L);
     if (on != (enabled != 0)) { on = enabled != 0; phase = 0; cur_i = prev_i = -1; rec_i = 0; }
     pthread_mutex_unlock(&L);
+    pace_reset();
     fprintf(stderr, "[settings] frame interpolation %s\n", enabled ? "on" : "off");
 }
 int fi_enabled(void) { return on; }
+
+/* ---- at 60 FPS ----
+ * Two pictures for each of the game's frames: the one between N-1 and N (a run again at 0.5), and N as the game drew it.
+ * Until 2026-12-29 each tick asked for a picture at its own moment, two runs again a frame, before the game's commands: a
+ * Switch's takes 13 ms in a course, 60 of them a second were 80% of the GX thread, and the game ran at a third of its
+ * speed. Now the worker makes the one between once it has done the game's commands for N, and each tick shows the next
+ * of the row ..., N-1, between, N, ...; a tick with nothing ready shows the last again, which leaves the row a tick more
+ * room. Is there no time for the one between (the game's frames come late, or its own work and the run again do not fit
+ * into a frame), it is left out, N-1 shown a tick longer: 30 FPS, the game at its speed; it is tried again after a while.
+ * PWR_FI_EACH_TICK=1: as before. */
+enum { PC_WAITING, PC_MADE, PC_LEFT_OUT };
+static int paced;
+static pthread_mutex_t PL = PTHREAD_MUTEX_INITIALIZER;   /* (not L, which a run again holds) */
+static unsigned pc_n;              /* the game's frames recorded: N */
+static uint32_t pc_own[4]; static int pc_state[4]; static double pc_since[4];   /* by N & 3: its framebuffer, the picture before it, when it was recorded */
+static unsigned pc_pos;            /* the last shown: 2N - 1 the one between, 2N the frame */
+static uint32_t pc_va;             /* its framebuffer; 0: none yet */
+static int pc_ask;                 /* the worker's next job (its own) */
+static double pc_last, pc_run_ms, pc_own_ms, pc_lates, pc_ran, pc_share = 0.8;   /* pc_ran: the last run again's ms, 0 once counted; pc_share: a run again's part of the frame's own */ static int pc_pause, pc_len = 15, pc_good;
+static unsigned pc_shown, pc_held, pc_out, pc_late;   /* fi_stats */
+static void pace_reset(void) {
+    pthread_mutex_lock(&PL);
+    pc_va = 0; pc_pos = 2 * pc_n; pc_ask = 0; pc_last = 0; pc_lates = 0; pc_pause = 0; pc_len = 15; pc_good = 0;
+    pthread_mutex_unlock(&PL);
+}
+void fi_set_paced(int p) {
+    static int each = -1; if (each < 0) each = getenv("PWR_FI_EACH_TICK") != NULL;
+    p = p && !each;
+    if (p != paced) { paced = p; pace_reset(); }
+}
+int fi_paced(void) { return on && paced; }
+/* the worker, the game's frame N recorded: is there time for the picture before it */
+static void pace_frame(uint32_t out, int can) {
+    extern unsigned long long g_gx_busy_ns; static unsigned long long gx_was;
+    const double now = now_s(), gap = pc_last > 0 ? now - pc_last : 0; pc_last = now;
+    const double own = (double)(g_gx_busy_ns - gx_was) / 1e6; gx_was = g_gx_busy_ns;
+    static int always = -1; if (always < 0) always = getenv("PWR_FI_ALWAYS") != NULL;   /* (a test: none left out) */
+    const int wanted = can;
+    pthread_mutex_lock(&PL);
+    if (gap > 0 && gap < 0.1) pc_own_ms += (own - pc_own_ms) * 0.1;
+    if (pc_pause > 0) pc_pause--;
+    else if (gap > 1.25 / 30 && gap < 0.25) {
+        pc_late++; pc_good = 0;
+        if (own + pc_ran > 28) pc_lates += 1;   /* (late for want of this thread's time, not the game's own: a load, a busy scene) */
+        if (pc_lates > 2.5) { pc_pause = pc_len; pc_len = pc_len * 2 > 240 ? 240 : pc_len * 2; pc_lates = 0; }   /* three soon after each other */
+    } else { pc_lates -= pc_lates > 1.0 / 30 ? 1.0 / 30 : pc_lates; if (++pc_good >= 150) { pc_good = 0; pc_len = 15; } }
+    if (always) pc_pause = 0;
+    else if (can && !pc_pause && pc_own_ms + pc_run_ms > 31) {   /* (tried again in a second or two, or as the scene gets lighter) */
+        can = 0; pc_run_ms *= 0.997;
+        if (pc_run_ms > pc_own_ms * pc_share) pc_run_ms = pc_own_ms * pc_share;
+    }
+    pc_ran = 0;
+    const unsigned n = pc_n + 1, k = n & 3;
+    pc_own[k] = out; pc_since[k] = now;
+    pc_state[k] = can && !pc_pause ? PC_WAITING : PC_LEFT_OUT; pc_out += wanted && pc_state[k] == PC_LEFT_OUT;
+    pc_n = n;
+    pthread_mutex_unlock(&PL);
+}
+int fi_pace_ask(void) { return pc_ask; }
+void fi_pace_made(int made) {
+    pc_ask = 0;
+    pthread_mutex_lock(&PL);
+    if (pc_state[pc_n & 3] == PC_WAITING) pc_state[pc_n & 3] = made ? PC_MADE : PC_LEFT_OUT;
+    pthread_mutex_unlock(&PL);
+}
+void fi_pace_tick(void) {
+    if (!fi_paced()) return;
+    pthread_mutex_lock(&PL);
+    if (2 * pc_n - pc_pos > 3) pc_pos = 2 * pc_n - 2;   /* (too far behind: a load, a change of the rate) */
+    const unsigned next = pc_pos + 1, k = (next + 1) / 2;
+    uint32_t va = 0; int go = 0;
+    if (k <= pc_n && pc_n) {
+        if (next & 1) {
+            const int st = pc_state[k & 3];
+            if (st == PC_MADE && k == pc_n) { go = 1; va = FI_OUT_VA; }
+            else if (st != PC_WAITING || k != pc_n || now_s() - pc_since[k & 3] > 0.05) go = 1;   /* none: the last a tick longer */
+        } else { go = 1; va = pc_own[k & 3]; }
+    }
+    if (go) pc_pos = next;
+    if (va) { pc_va = va; g_fi_pictures++; pc_shown++; } else if (!go) pc_held++;
+    pthread_mutex_unlock(&PL);
+}
 
 static void frame_reset(FiFrame *f) {
     f->ncmd = 0; f->narena = 0; f->ndraw = 0; f->start.n = 0; f->ok = 0; f->nmade = 0; f->vused = 0; f->njump = 0; f->npart = 0;
@@ -125,8 +210,14 @@ static int made_has(const FiFrame *f, uint32_t va) {
 }
 
 /* gsp.c, before each GX command the game sent runs (not the runs again): kept while a frame's left eye is recorded */
+static void note_cmd(const uint32_t w[8], const uint8_t *list);
 void fi_note_cmd(const uint32_t w[8], const uint8_t *list) {
     if (!on || g_fi_replaying) return;
+    const int sw = SEC(SEC_FI_KEEP);
+    note_cmd(w, list);
+    SEC(sw);
+}
+static void note_cmd(const uint32_t w[8], const uint8_t *list) {
     FiFrame *f = &frames[rec_i];
     if (phase == 0) {   /* the frame's first command: the PICA state it starts from */
         frame_reset(f);
@@ -640,19 +731,19 @@ static void match_frames(FiFrame *n, const FiFrame *p) {
         int same = n->ndraw == p->ndraw && n->ndraw > 0;
         for (int i = 0; same && i < n->ndraw; i++)
             same = n->match[i] >= 0 && !memcmp(n->draws[i].cf, p->draws[n->match[i]].cf, sizeof n->draws[i].cf);
-        st_frames++; st_repeats += (unsigned)same;
+        st_frames++; st_repeats += (unsigned)same; n->same = same;
     }
 }
 
 /* gsp.c, after a display transfer the game sent ran: the top screen's left eye (eye 0: pica.c pica_top_eye), the end of
    the frame's recording; its right eye (1); or the touch screen (out_dim's height 320): the frame's end */
-void fi_note_transfer(uint32_t out_dim, int eye) {
+void fi_note_transfer(uint32_t out, uint32_t out_dim, int eye) {
     if (!on || g_fi_replaying) return;
     const uint32_t h = out_dim >> 16;
     if (h == 400 && eye == 0 && phase == 1) {
         pthread_mutex_lock(&L);
         FiFrame *f = &frames[rec_i];
-        f->ok = f->ncmd > 0;
+        f->ok = f->ncmd > 0; f->same = 0;
         if (f->ndraw) { memcpy(last_rec, f->draws[f->ndraw - 1].cf, sizeof last_rec); last_rec_ok = 1; }
         { extern int nl_overlay_menu_shown(void); f->menu = nl_overlay_menu_shown(); }
         { extern int pica_overlay_hud_shown(void); f->hud = pica_overlay_hud_shown(); }
@@ -671,14 +762,17 @@ void fi_note_transfer(uint32_t out_dim, int eye) {
             const double pred = frames[cur_i].anchor + period, err = f->done - pred;
             f->anchor = fabs(err) < period * 0.5 ? pred + err * (err > period * 0.1 ? 0.5 : 0.1) : f->done;
         }
-        match_frames(f, cur_i >= 0 && frames[cur_i].ok ? &frames[cur_i] : NULL);
+        { const int sw = SEC(SEC_FI_MATCH); match_frames(f, cur_i >= 0 && frames[cur_i].ok ? &frames[cur_i] : NULL); SEC(sw); }
         const int old_prev = prev_i;
         prev_i = cur_i; cur_i = rec_i;
         rec_i = old_prev >= 0 ? old_prev : (cur_i + 1) % 3;
         if (rec_i == cur_i || rec_i == prev_i) for (int k = 0; k < 3; k++) if (k != cur_i && k != prev_i) { rec_i = k; break; }
+        const int can = f->ok && prev_i >= 0 && frames[prev_i].ok && !f->same;
         pthread_mutex_unlock(&L);
+        if (paced) pace_frame(out, can);
         phase = 2;
     } else if (h == 320) {
+        if (paced && phase == 2) pc_ask = pc_state[pc_n & 3] == PC_WAITING;   /* (its commands are done: now) */
         phase = 0;
     }
 }
@@ -864,7 +958,15 @@ static void draw_particles(const FiFrame *n, const FiFrame *p, int i) {
     }
     st_draws++; st_blended++; rp_draws++; rp_blended++;
 }
+static void draw_pre(int indexed);
 void fi_draw_pre(int indexed) {
+    overridden = 0;
+    if (!on) return;
+    const int sw = SEC(g_fi_replaying ? SEC_FI_BLEND : SEC_FI_KEEP);
+    draw_pre(indexed);
+    SEC(sw);
+}
+static void draw_pre(int indexed) {
     overridden = 0;
     if (vb_lo == -2) { const char *e = getenv("PWR_FI_VBCHECK"); vb_lo = -1; if (e) { vb_lo = atoi(e); const char *d = strchr(e, '-'); vb_hi = d ? atoi(d + 1) : vb_lo; } }
     if (!on) return;
@@ -895,7 +997,7 @@ void fi_draw_pre(int indexed) {
         d->has_d = d->cam_row = 0;
         d->own[0] = d->own[1] = d->own[2] = ~0u;
         d->ibh = d->vbh = 0;
-        vtx_copy(f, rec_i, d, indexed);
+        { const int sw = SEC(SEC_FI_BUFFERS); vtx_copy(f, rec_i, d, indexed); SEC(sw); }
         if (vb_lo >= 0 && f->ndraw - 1 >= vb_lo && f->ndraw - 1 <= vb_hi) d->vbh = vb_hash(&d->ibh);
         {   /* (the frame's first draw: against the last one recorded before it, the frame before's; what the effects of
                that frame left in its table counted as the first draw's own, and a mesh was taken for a batch) */
@@ -1193,6 +1295,8 @@ void fi_draw_post(void) {
     }
 }
 
+/* the registers fi_remap_reg moves (pica.c writes the others straight) */
+int fi_reg_moves(uint32_t id) { return id == 0x11C || id == 0x11D || (id >= 0x085 && id <= 0x08A) || id == 0x095 || id == 0x09D; }
 /* pica.c, while running N again: a buffer address register (color, depth, a texture's) moved into the shadow VRAM */
 uint32_t fi_remap_reg(uint32_t id, uint32_t value) {
     if (!g_fi_replaying) return value;
@@ -1238,9 +1342,11 @@ void fi_replay_end(void) {
         }
         rp_draws = rp_blended = rp_jumped = rp_unmatched = 0;
     }
-    st_ms += (now_s() - st_begin) * 1e3; st_pictures++;
+    const double ms = (now_s() - st_begin) * 1e3;
+    st_ms += ms; st_pictures++; pc_ran = ms;
+    if (pc_own_ms > 2) { const double share = ms / pc_own_ms; pc_share += ((share < 0.3 ? 0.3 : share > 1.2 ? 1.2 : share) - pc_share) * 0.05; } pc_run_ms += (ms - pc_run_ms) * (ms > pc_run_ms ? 0.1 : 0.3);
     g_fi_replaying = 0;
-    g_fi_pictures++;
+    if (!paced) g_fi_pictures++;   /* (at 60 FPS: when shown, fi_pace_tick) */
     last_picture_t = now_s();
     pthread_mutex_unlock(&L);
 }
@@ -1279,11 +1385,21 @@ static int behind(void) {
     extern unsigned g_gsp_top_frames;
     return cur_i < 0 || g_gsp_top_frames - frames[cur_i].seq > 1;
 }
+int fi_pace_shows(void) { return fi_paced() && pc_va && !behind(); }
+uint32_t fi_shown_va(void) { return !on ? 0 : paced ? (fi_pace_shows() ? pc_va : 0) : fi_has_picture() ? FI_OUT_VA : 0; }
 int fi_has_picture(void) { return on && g_fi_pictures > 0 && last_picture_t > 0 && now_s() - last_picture_t < 0.25 && !behind(); }
 
 /* main.c's stats: the pictures made since the last call, their draws blended, their time on the GX worker */
 void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigned missed_behind) {
     if (!on) return;
+    if (paced) {
+        pthread_mutex_lock(&PL);
+        fprintf(stderr, "[perf] 60 FPS: %u pictures shown; of those between two frames %u left out for want of time; %u ticks with none ready, %u of the game's frames late; the game's own %.1f ms of the GX thread a frame, a picture between %.1f\n",
+                pc_shown, pc_out, pc_held, pc_late, pc_own_ms, pc_run_ms);
+        pc_shown = pc_out = pc_held = pc_late = 0;
+        pthread_mutex_unlock(&PL);
+        requests = missed = missed_begun = missed_behind = 0;
+    }
     pthread_mutex_lock(&L);
     if (st_pictures)
         fprintf(stderr, "[perf] frame interpolation: %u pictures (%u asked, %u not in time: %u begun by half the tick, %u behind the picture before), %.1f%% of their matched draws blended (%u jumps, %u batches of objects as in N, %u tables moved along), "

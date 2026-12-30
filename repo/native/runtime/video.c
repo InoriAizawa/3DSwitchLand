@@ -2359,6 +2359,7 @@ static int present_wanted(void) {
     const int menus = nl_overlay_visible() || nl_overlay_launcher_mode(), toast = toast_text && now < toast_until;
     extern volatile unsigned g_fi_pictures; static unsigned fi_seen;   /* frame interpolation's pictures (frame_interp.c) */
     const unsigned fi = g_fi_pictures;
+    { extern int fi_pace_shows(void); if (fi_pace_shows()) top = t; }   /* (its pictures come one a tick: fi) */
     if (!(every_tick || present_due || menus || menus != menus_were || toast != toast_was || toast_dirty || !t || t != top || (b != bottom && effective_layout() != L_SINGLE) ||
           fi != fi_seen || now - last >= 0.1)) return 0;
     fi_seen = fi;

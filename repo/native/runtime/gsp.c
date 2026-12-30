@@ -521,7 +521,7 @@ int gsp_screens(ScreenSource *top, ScreenSource *bottom) {
     g_lock();
     if (screen_from_regs) { screen_from_lcd_regs(0); screen_from_lcd_regs(1); }
     *top = screens[0]; *bottom = screens[1]; pthread_mutex_unlock(&G);
-    if (top->valid && fi_has_picture() && !video_stereo()) top->addr = FI_OUT_VA;   /* frame interpolation's picture (frame_interp.c) */
+    if (top->valid && !video_stereo()) { const uint32_t va = fi_shown_va(); if (va) top->addr = va; }   /* frame interpolation's picture (frame_interp.c) */
     return top->valid || bottom->valid;
 }
 
@@ -931,18 +931,19 @@ static void gx_exec(const uint32_t *w_in, uint8_t *snap, int irqs[2]) {
     irqs[0] = irq; irqs[1] = irq2;
     if (!g_fi_replaying && (w[0] & 0xff) == 0x03) {
         extern int g_pica_top_eye;
-        fi_note_transfer(w[4], g_pica_top_eye);
+        fi_note_transfer(w[2], w[4], g_pica_top_eye);
         { void pica_eye_transfer(uint32_t out_dim); pica_eye_transfer(w[4]); }   /* the right eye left out (pica.c) */
     }
 }
 
 /* ---- frame interpolation's runs again (frame_interp.c), on the GX worker between the game's commands ---- */
-static double fi_req_t; static unsigned fi_req_seq, fi_done_seq;
+static double fi_req_t; static unsigned fi_req_seq, fi_done_seq, fi_replays;
 static pthread_cond_t fi_done_cv = PTHREAD_COND_INITIALIZER;
 /* the last whole frame's left eye again, its draws at moment t, into FI_OUT_VA; the PICA state put back afterwards */
 static void gsp_fi_replay(double t) {
     const uint8_t *arena; const FiCmd *cmds; int ncmd; const SBuf *start;
     if (!fi_replay_begin(t, &arena, &cmds, &ncmd, &start)) return;
+    const int sw = SEC(SEC_FI_STATE);
     SBuf live = { 0 };
     pica_state_save(&live);
     { SRd r = { start->p, start->n, 0, 0 }; pica_state_load(&r); }
@@ -954,6 +955,7 @@ static void gsp_fi_replay(double t) {
         static const uint16_t buffers[] = { 0x11C, 0x11D, 0x085, 0x086, 0x087, 0x088, 0x089, 0x08A, 0x095, 0x09D };
         for (size_t b = 0; b < sizeof buffers / sizeof *buffers; b++) pica_regs[buffers[b]] = fi_remap_reg(buffers[b], pica_regs[buffers[b]]);
     }
+    SEC(sw);
     for (int i = 0; i < ncmd; i++) {
         uint32_t w[8]; memcpy(w, cmds[i].w, sizeof w);
         uint8_t *snap = NULL;
@@ -971,9 +973,11 @@ static void gsp_fi_replay(double t) {
         }
         int irqs[2]; gx_exec(w, snap, irqs);   /* (no interrupts: these are not the game's) */
     }
+    SEC(SEC_FI_STATE);
     { SRd r = { live.p, live.n, 0, 0 }; pica_state_load(&r); }
     free(live.p);
-    fi_replay_end();
+    SEC(sw);
+    fi_replay_end(); fi_replays++;
 }
 /* main.c, at each tick: the picture at moment t, made by the worker when it has none of the game's commands to run;
    waits up to wait_ms for it, and up to more_ms more once the worker has begun it. 1 when made, -1 begun but not made
@@ -1023,6 +1027,7 @@ static void *gx_worker(void *arg) {
     { extern void nl_thread_note(const char *name, int number); nl_thread_note("GX", -1); }
 #ifdef __SWITCH__
     { extern void nl_nx_sample_me(const char *name); nl_nx_sample_me("gx"); }
+    { extern void nl_nx_ahead(void); nl_nx_ahead(); }
 #endif
     (void)arg;
     k_game_thread();
@@ -1052,6 +1057,18 @@ static void *gx_worker(void *arg) {
                 gx_busy = 0; pthread_cond_broadcast(&gx_idle);
                 fi_done_seq = seq; pthread_cond_broadcast(&fi_done_cv);
                 GXT("fi end %u\n", seq);
+                continue;
+            }
+            if (!gx_busy && fi_pace_ask()) {   /* at 60 FPS: the picture before the frame whose commands are done */
+                gx_busy = 1;
+                pthread_mutex_unlock(&G);
+                stage_set(STAGE_GX, "making a picture between two game frames (frame interpolation)");
+                const unsigned was = fi_replays;
+                gsp_fi_replay(0.5);
+                fi_pace_made(fi_replays != was);
+                stage_set(STAGE_GX, NULL);
+                g_lock();
+                gx_busy = 0; pthread_cond_broadcast(&gx_idle);
                 continue;
             }
             if (!game_first && !gx_busy && pop_gx(w, qs)) break;

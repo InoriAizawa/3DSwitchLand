@@ -1,0 +1,14 @@
+#pragma once
+
+
+class BunbunAndPunpunTagObjNrvBattle;
+class BunbunAndPunpunTagObjNrvBattleBunbun;
+class BunbunAndPunpunTagObjNrvBattlePunpun;
+class CounterCoinNrvFlash;
+
+namespace rp { bool isPlayerIdle(); } // 00212B24
+
+extern CounterCoinNrvFlash sCounterCoinNrvFlash;
+extern BunbunAndPunpunTagObjNrvBattle sBunbunAndPunpunTagObjNrvBattle;
+extern BunbunAndPunpunTagObjNrvBattleBunbun sBunbunAndPunpunTagObjNrvBattleBunbun;
+extern BunbunAndPunpunTagObjNrvBattlePunpun sBunbunAndPunpunTagObjNrvBattlePunpun;

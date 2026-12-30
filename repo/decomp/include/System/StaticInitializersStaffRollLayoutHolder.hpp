@@ -1,0 +1,323 @@
+#pragma once
+
+#include "Math/Vector.hpp"
+#include "Types.hpp"
+
+class BlockDragonQuestionBlockNrvBefore;
+class BlockStateCoinRandom10NrvReaction;
+class BlockStateCoinRandom10NrvWaitNextHit;
+class BoomerangBrosStateAttackNrvAttack2nd;
+class BoomerangBrosStateAttackNrvAttack2ndEnd;
+class BoomerangBrosStateAttackNrvAttackEnd;
+class BoomerangBrosStateAttackNrvAttackWait;
+class BoomerangBrosStateAttackNrvCatch;
+class BridgePukupukuBreakBridgeNrvBreak;
+class BridgePukupukuBreakBridgeNrvWait;
+class BunbunStateKouraAttackNrvRecoverShellStart;
+class BunbunStateKouraAttackNrvSpin;
+class BunbunStateKouraAttackNrvSpinBrake;
+class BunbunStateKouraAttackNrvSpinSign;
+class BunbunStateKouraAttackNrvSpinStart;
+class ButtonPushNrvPush;
+class ButtonPushNrvWait;
+class CoinPopUpGatheringObserverNrvComplete;
+class CoinPopUpGatheringObserverNrvDisappearCoin;
+class CollectCoinBoardNrvLock;
+class CollectCoinBoardNrvOpen;
+class CollectCoinBoardNrvWait;
+class CourseSelectStateStartNrvEnd;
+class CourseSelectStateStartNrvStretchPath;
+class CourseSelectWorldButtonNrvWait;
+class DemoWorldIntervalNrvDemo2nd;
+class DemoWorldIntervalNrvPhoto;
+class DemoWorldIntervalNrvPhotoEnd;
+class FugumannenFromGeneratorNrvAppear;
+class FugumannenFromGeneratorNrvDisappear;
+class FugumannenFromGeneratorNrvFlyWait;
+class ItemStateScaleNrvReaction;
+class ItemStateScaleNrvWait;
+class ItemStateScaleParam;
+class KinopioHousePresentMessageNrvMessage;
+class KinopioHousePresentMessageNrvStartPuppet;
+class KoopaStateFirePlayerNrvFire;
+class KoopaStateJumpHorizontalNrvJump;
+class KoopaStateJumpHorizontalNrvLand;
+class KoopaStateJumpVerticalNrvJump;
+class KoopaStateJumpVerticalNrvLand;
+class KoopaStateReappearNrvJump;
+class KoopaStateReappearNrvLand;
+class KoopaStateReappearNrvWait;
+class ProductStateCourseSelectNrvDestroy;
+class ProductStateCourseSelectNrvDestroyDemo;
+class ProductStateCourseSelectNrvEndToTitle;
+class ProductStateCourseSelectNrvLoadDemo;
+class ProductStateCourseSelectNrvLoadMiss;
+class ProductStateCourseSelectNrvLoadStageClear;
+class ProductStateCourseSelectNrvLoadWorldDemo;
+class ProductStateCourseSelectNrvPlay;
+class ProductStateCourseSelectNrvPlayDemo;
+class ProductStateCourseSelectNrvPlayWorldDemo;
+class ProductStateKinopioGameOverNrvDestroy;
+class ProductStateKinopioGameOverNrvPlay;
+class ProductStateKinopioHouseNrvDestroy;
+class ProductStateKinopioHouseNrvDestroyPhotoAlbum;
+class ProductStateKinopioHouseNrvEnd;
+class ProductStateKinopioHouseNrvLoadEnd;
+class ProductStateKinopioHouseNrvPlay;
+class ProductStateKinopioHouseNrvPlayPhotoAlbum;
+class ProductStateMysteryBoxNrvDestroy;
+class ProductStateMysteryBoxNrvEndClear;
+class ProductStateMysteryBoxNrvEndGameOver;
+class ProductStateMysteryBoxNrvEndGameOverEnd;
+class ProductStateMysteryBoxNrvEndGoBack;
+class ProductStateMysteryBoxNrvEndMiss;
+class ProductStateMysteryBoxNrvLoadEnd;
+class ProductStateMysteryBoxNrvPlay;
+class RollingReflectMapPartsNrvReflect;
+class SaveDataAccessSequenceNrvError;
+class SaveDataAccessSequenceNrvFormat;
+class SaveDataAccessSequenceNrvFormatAppear;
+class SaveDataAccessSequenceNrvLoad;
+class SaveDataAccessSequenceNrvSave;
+class SaveDataAccessSequenceNrvSaveAppear;
+class SaveDataAccessSequenceNrvSaveCompleted;
+class SoundListenerTargetCamera;
+class SoundListenerTargetPlayer;
+class StageSceneStateGameOverNrvContinue;
+class StageSceneStateGameOverNrvDemo;
+class StageSceneStateGameOverNrvEnd;
+class StageSceneStateGameOverNrvMenu;
+class StageSceneStateGameOverNrvStandBy;
+class StageSceneStateGameOverNrvWait;
+class StartEventLuigiPrisonNrvDemo;
+class StartEventLuigiPrisonNrvDemoEnd;
+class StartEventLuigiPrisonNrvHurryUpEnd;
+class StartEventLuigiPrisonNrvHurryUpWait;
+class TitleSceneStateStreetPassNrvBegin00;
+class TitleSceneStateStreetPassNrvBegin01;
+class TitleSceneStateStreetPassNrvBegin02;
+class TitleSceneStateStreetPassNrvCheckAvailable;
+class TitleSceneStateStreetPassNrvCloseBackground;
+class TitleSceneStateStreetPassNrvCreate;
+class TitleSceneStateStreetPassNrvDisable;
+class TitleSceneStateStreetPassNrvEnd;
+class TitleSceneStateStreetPassNrvEula;
+class TitleSceneStateStreetPassNrvMessageBoxFull;
+class TitleSceneStateStreetPassNrvNotAvailable;
+class TitleSceneStateStreetPassNrvParentalLock;
+class TitleSceneStateStreetPassNrvSetting;
+class TitleSceneStateStreetPassNrvSuccess;
+class TitleSceneStateStreetPassNrvWireless;
+class VisibleSwitchMapPartsNrvOff;
+class VisibleSwitchMapPartsNrvOn;
+class WalkerStateFindParam;
+namespace al { class CameraVerticalAbsorberNrvAbsorb; }
+namespace al { class CameraVerticalAbsorberNrvFollow; }
+namespace al { class CameraVerticalAbsorberNrvFollowGround; }
+namespace al { class CameraVerticalAbsorberNrvFollowStart; }
+namespace al { class Nerve; }
+namespace al { class SimpleLayoutAppearWaitNrvAppear; }
+namespace al { class SimpleLayoutAppearWaitNrvWait; }
+namespace al { class SoundReplacer; }
+namespace al { class StageSeFxSend; }
+namespace nw { namespace ut { namespace internal { class RuntimeTypeInfo; } } }
+
+void initStaffRollLayoutHolderStatics(); // 0038C148
+void initStartEventLuigiPrisonStatics(); // 0038C1B8
+void initVisibleSwitchMapPartsStatics(); // 0038C220
+void initWalkerStateFindStatics(); // 0038C268
+void initItemStateScaleStatics(); // 0038C320
+void initBaseAnimEvaluatorTypeInfo(); // 0038C3C0
+void initCameraViewUpdaterStatics(); // 0038C3D8
+void initMaterialActivatorTypeInfo(); // 0038C444
+void initRotateViewUpdaterTypeInfo(); // 0038C45C
+void initSoundHeapStatics(); // 0038C474
+void initDspMasterSettingsStatics(); // 0038C4B0
+void initBoomerangBrosBoomerangStatics(); // 0038C4E4
+void initBunbunStateKouraAttackStatics(); // 0038C558
+void initCameraVerticalAbsorberStatics(); // 0038C5D0
+void initCourseSelectWorldButtonStatics(); // 0038C618
+void initDemoWorldIntervalStatics(); // 0038C650
+void initSoundListenerTargetsStatics(); // 0038C6A8
+void initKoopaStateReappearStatics(); // 0038C6FC
+void initKoopaStateFirePlayerStatics(); // 0038C754
+void initKoopaStateJumpHorizontalStatics(); // 0038C7CC
+void initKoopaStateJumpVerticalStatics(); // 0038C804
+void initProductStateMysteryBoxStatics(); // 0038C83C
+void initRollingReflectMapPartsStatics(); // 0038C924
+void initSaveDataAccessSequenceStatics(); // 0038C94C
+void initTitleSceneStateStreetPassStatics(); // 0038C9D4
+void initIMaterialActivatorTypeInfo(); // 0038CAEC
+void initParticleCollectionTypeInfo(); // 0038CB00
+void initPointViewportStatics(); // 0038CB18
+void initBlockStateCoinRandom10Statics(); // 0038CB4C
+void initFugumannenFromGeneratorStatics(); // 0038CB84
+void initButtonPushStatics(); // 0038CBCC
+void initStageSceneStateGameOverStatics(); // 0038CBF4
+void initActorStateParabolicMoveStatics(); // 0038CC5C
+void initBlockDragonQuestionBlockStatics(); // 0038CC74
+void initBoomerangBrosStateAttackStatics(); // 0038CCCC
+void initProductStateCourseSelectStatics(); // 0038CD44
+void initProductStateKinopioGameOverStatics(); // 0038CE5C
+void initProductStateKinopioHouseStatics(); // 0038CECC
+void initExecutorListLayoutDrawStatics(); // 0038CFA4
+void initSimpleLayoutAppearWaitStatics(); // 0038D2E4
+void initAimTargetViewUpdaterTypeInfo(); // 0038D30C
+void initBridgePukupukuBreakBridgeStatics(); // 0038D324
+void initStageSeStatics(); // 0038D34C
+void initCoinPopUpGatheringObserverStatics(); // 0038D378
+void initCourseSelectStateExitStatics(); // 0038D3B0
+void initKinopioHousePresentMessageStatics(); // 0038D428
+void func_0038D470(); // 0038D470
+void initSoundReplacerStatics(); // 0038D514
+void initOrthoProjectionUpdaterTypeInfo(); // 0038D53C
+void initTransformAnimEvaluatorTypeInfo(); // 0038D554
+void func_0038D56C(); // 0038D56C
+void initCourseSelectStateStartStatics(); // 0038D584
+void initSimpleLayoutAppearWaitEndStatics(); // 0038D69C
+void initCameraProjectionUpdaterStatics(); // 0038D6D4
+void initLookAtTargetViewUpdaterTypeInfo(); // 0038D700
+void initSceneEnvironmentSettingTypeInfo(); // 0038D718
+void initSimpleMaterialActivatorTypeInfo(); // 0038D730
+void initCollectCoinBoardStatics(); // 0038D748
+void initPunpunStageDamageLineStatics(); // 0038D7A4
+void initFrustumProjectionUpdaterTypeInfo(); // 0038D7BC
+
+extern s32 sMainThreadPriority;
+extern SaveDataAccessSequenceNrvFormatAppear sSaveDataAccessSequenceNrvFormatAppear;
+extern SaveDataAccessSequenceNrvFormat sSaveDataAccessSequenceNrvFormat;
+extern SaveDataAccessSequenceNrvLoad sSaveDataAccessSequenceNrvLoad;
+extern SaveDataAccessSequenceNrvSaveAppear sSaveDataAccessSequenceNrvSaveAppear;
+extern SaveDataAccessSequenceNrvSave sSaveDataAccessSequenceNrvSave;
+extern SaveDataAccessSequenceNrvSaveCompleted sSaveDataAccessSequenceNrvSaveCompleted;
+extern SaveDataAccessSequenceNrvError sSaveDataAccessSequenceNrvError;
+extern nw::ut::internal::RuntimeTypeInfo sCameraProjectionUpdaterTypeInfo;
+extern nw::ut::internal::RuntimeTypeInfo sCameraViewUpdaterTypeInfo;
+extern al::StageSeFxSend sStageSeFxSends[4];
+extern ProductStateCourseSelectNrvPlay sProductStateCourseSelectNrvPlay;
+extern ProductStateCourseSelectNrvDestroy sProductStateCourseSelectNrvDestroy;
+extern ProductStateCourseSelectNrvLoadStageClear sProductStateCourseSelectNrvLoadStageClear;
+extern ProductStateCourseSelectNrvLoadDemo sProductStateCourseSelectNrvLoadDemo;
+extern ProductStateCourseSelectNrvLoadMiss sProductStateCourseSelectNrvLoadMiss;
+extern ProductStateCourseSelectNrvLoadWorldDemo sProductStateCourseSelectNrvLoadWorldDemo;
+extern ProductStateCourseSelectNrvPlayWorldDemo sProductStateCourseSelectNrvPlayWorldDemo;
+extern ProductStateCourseSelectNrvPlayDemo sProductStateCourseSelectNrvPlayDemo;
+extern ProductStateCourseSelectNrvDestroyDemo sProductStateCourseSelectNrvDestroyDemo;
+extern ProductStateCourseSelectNrvEndToTitle sProductStateCourseSelectNrvEndToTitle;
+extern s32 sProductStateCourseSelectThreadPriorities[7];
+extern ProductStateKinopioGameOverNrvPlay sProductStateKinopioGameOverNrvPlay;
+extern ProductStateKinopioGameOverNrvDestroy sProductStateKinopioGameOverNrvDestroy;
+extern s32 sProductStateKinopioGameOverThreadPriorities[7];
+extern ProductStateKinopioHouseNrvLoadEnd sProductStateKinopioHouseNrvLoadEnd;
+extern ProductStateKinopioHouseNrvPlay sProductStateKinopioHouseNrvPlay;
+extern ProductStateKinopioHouseNrvDestroy sProductStateKinopioHouseNrvDestroy;
+extern ProductStateKinopioHouseNrvEnd sProductStateKinopioHouseNrvEnd;
+extern ProductStateKinopioHouseNrvPlayPhotoAlbum sProductStateKinopioHouseNrvPlayPhotoAlbum;
+extern ProductStateKinopioHouseNrvDestroyPhotoAlbum sProductStateKinopioHouseNrvDestroyPhotoAlbum;
+extern s32 sPhotoAlbumInitThreadPriority;
+extern ProductStateMysteryBoxNrvLoadEnd sProductStateMysteryBoxNrvLoadEnd;
+extern ProductStateMysteryBoxNrvPlay sProductStateMysteryBoxNrvPlay;
+extern ProductStateMysteryBoxNrvDestroy sProductStateMysteryBoxNrvDestroy;
+extern ProductStateMysteryBoxNrvEndClear sProductStateMysteryBoxNrvEndClear;
+extern ProductStateMysteryBoxNrvEndMiss sProductStateMysteryBoxNrvEndMiss;
+extern ProductStateMysteryBoxNrvEndGameOver sProductStateMysteryBoxNrvEndGameOver;
+extern ProductStateMysteryBoxNrvEndGameOverEnd sProductStateMysteryBoxNrvEndGameOverEnd;
+extern ProductStateMysteryBoxNrvEndGoBack sProductStateMysteryBoxNrvEndGoBack;
+extern s32 sProductStateMysteryBoxThreadPriorities[7];
+extern al::SoundReplacer sDefaultSoundReplacer;
+extern al::CameraVerticalAbsorberNrvAbsorb sCameraVerticalAbsorberNrvAbsorb;
+extern al::CameraVerticalAbsorberNrvFollowStart sCameraVerticalAbsorberNrvFollowStart;
+extern al::CameraVerticalAbsorberNrvFollow sCameraVerticalAbsorberNrvFollow;
+extern al::CameraVerticalAbsorberNrvFollowGround sCameraVerticalAbsorberNrvFollowGround;
+extern u32 sLayoutDrawCommand[34];
+extern u32 sLayoutDrawBottomCommand[34];
+extern al::SimpleLayoutAppearWaitNrvAppear sSimpleLayoutAppearWaitNrvAppear;
+extern al::SimpleLayoutAppearWaitNrvWait sSimpleLayoutAppearWaitNrvWait;
+extern nw::ut::internal::RuntimeTypeInfo sBaseAnimEvaluatorTypeInfo;
+extern nw::ut::internal::RuntimeTypeInfo sSceneEnvironmentSettingTypeInfo;
+extern nw::ut::internal::RuntimeTypeInfo sTransformAnimEvaluatorTypeInfo;
+extern KinopioHousePresentMessageNrvStartPuppet sKinopioHousePresentMessageNrvStartPuppet;
+extern KinopioHousePresentMessageNrvMessage sKinopioHousePresentMessageNrvMessage;
+extern SoundListenerTargetPlayer sSoundListenerTargetPlayer;
+extern SoundListenerTargetCamera sSoundListenerTargetCamera;
+extern CourseSelectStateStartNrvStretchPath sCourseSelectStateStartNrvStretchPath;
+extern CourseSelectStateStartNrvEnd sCourseSelectStateStartNrvEnd;
+extern StageSceneStateGameOverNrvStandBy sStageSceneStateGameOverNrvStandBy;
+extern StageSceneStateGameOverNrvWait sStageSceneStateGameOverNrvWait;
+extern StageSceneStateGameOverNrvDemo sStageSceneStateGameOverNrvDemo;
+extern StageSceneStateGameOverNrvMenu sStageSceneStateGameOverNrvMenu;
+extern StageSceneStateGameOverNrvContinue sStageSceneStateGameOverNrvContinue;
+extern StageSceneStateGameOverNrvEnd sStageSceneStateGameOverNrvEnd;
+extern CourseSelectWorldButtonNrvWait sCourseSelectWorldButtonNrvWait;
+extern TitleSceneStateStreetPassNrvEnd sTitleSceneStateStreetPassNrvEnd;
+extern TitleSceneStateStreetPassNrvCloseBackground sTitleSceneStateStreetPassNrvCloseBackground;
+extern TitleSceneStateStreetPassNrvBegin00 sTitleSceneStateStreetPassNrvBegin00;
+extern TitleSceneStateStreetPassNrvBegin01 sTitleSceneStateStreetPassNrvBegin01;
+extern TitleSceneStateStreetPassNrvBegin02 sTitleSceneStateStreetPassNrvBegin02;
+extern TitleSceneStateStreetPassNrvSetting sTitleSceneStateStreetPassNrvSetting;
+extern TitleSceneStateStreetPassNrvCheckAvailable sTitleSceneStateStreetPassNrvCheckAvailable;
+extern TitleSceneStateStreetPassNrvCreate sTitleSceneStateStreetPassNrvCreate;
+extern TitleSceneStateStreetPassNrvSuccess sTitleSceneStateStreetPassNrvSuccess;
+extern TitleSceneStateStreetPassNrvWireless sTitleSceneStateStreetPassNrvWireless;
+extern TitleSceneStateStreetPassNrvDisable sTitleSceneStateStreetPassNrvDisable;
+extern TitleSceneStateStreetPassNrvParentalLock sTitleSceneStateStreetPassNrvParentalLock;
+extern TitleSceneStateStreetPassNrvEula sTitleSceneStateStreetPassNrvEula;
+extern TitleSceneStateStreetPassNrvNotAvailable sTitleSceneStateStreetPassNrvNotAvailable;
+extern TitleSceneStateStreetPassNrvMessageBoxFull sTitleSceneStateStreetPassNrvMessageBoxFull;
+extern nw::ut::internal::RuntimeTypeInfo sIMaterialActivatorTypeInfo;
+extern DemoWorldIntervalNrvPhoto sDemoWorldIntervalNrvPhoto;
+extern DemoWorldIntervalNrvPhotoEnd sDemoWorldIntervalNrvPhotoEnd;
+extern DemoWorldIntervalNrvDemo2nd sDemoWorldIntervalNrvDemo2nd;
+extern StartEventLuigiPrisonNrvDemo sStartEventLuigiPrisonNrvDemo;
+extern StartEventLuigiPrisonNrvDemoEnd sStartEventLuigiPrisonNrvDemoEnd;
+extern StartEventLuigiPrisonNrvHurryUpWait sStartEventLuigiPrisonNrvHurryUpWait;
+extern StartEventLuigiPrisonNrvHurryUpEnd sStartEventLuigiPrisonNrvHurryUpEnd;
+extern ButtonPushNrvWait sButtonPushNrvWait;
+extern ButtonPushNrvPush sButtonPushNrvPush;
+extern ItemStateScaleNrvWait sItemStateScaleNrvWait;
+extern ItemStateScaleNrvReaction sItemStateScaleNrvReaction;
+extern BridgePukupukuBreakBridgeNrvWait sBridgePukupukuBreakBridgeNrvWait;
+extern BridgePukupukuBreakBridgeNrvBreak sBridgePukupukuBreakBridgeNrvBreak;
+extern RollingReflectMapPartsNrvReflect sRollingReflectMapPartsNrvReflect;
+extern VisibleSwitchMapPartsNrvOn sVisibleSwitchMapPartsNrvOn;
+extern VisibleSwitchMapPartsNrvOff sVisibleSwitchMapPartsNrvOff;
+extern CollectCoinBoardNrvWait sCollectCoinBoardNrvWait;
+extern CollectCoinBoardNrvOpen sCollectCoinBoardNrvOpen;
+extern CollectCoinBoardNrvLock sCollectCoinBoardNrvLock;
+extern BlockDragonQuestionBlockNrvBefore sBlockDragonQuestionBlockNrvBefore;
+extern BoomerangBrosStateAttackNrvAttack2nd sBoomerangBrosStateAttackNrvAttack2nd;
+extern BoomerangBrosStateAttackNrvAttackEnd sBoomerangBrosStateAttackNrvAttackEnd;
+extern BoomerangBrosStateAttackNrvAttack2ndEnd sBoomerangBrosStateAttackNrvAttack2ndEnd;
+extern BoomerangBrosStateAttackNrvCatch sBoomerangBrosStateAttackNrvCatch;
+extern BoomerangBrosStateAttackNrvAttackWait sBoomerangBrosStateAttackNrvAttackWait;
+extern FugumannenFromGeneratorNrvAppear sFugumannenFromGeneratorNrvAppear;
+extern FugumannenFromGeneratorNrvFlyWait sFugumannenFromGeneratorNrvFlyWait;
+extern FugumannenFromGeneratorNrvDisappear sFugumannenFromGeneratorNrvDisappear;
+extern al::Nerve sWalkerStateFindNrvJumpStart;
+extern al::Nerve sWalkerStateFindNrvJumpLoop;
+extern al::Nerve sWalkerStateFindNrvJumpEnd;
+extern CoinPopUpGatheringObserverNrvComplete sCoinPopUpGatheringObserverNrvComplete;
+extern CoinPopUpGatheringObserverNrvDisappearCoin sCoinPopUpGatheringObserverNrvDisappearCoin;
+extern BunbunStateKouraAttackNrvSpinSign sBunbunStateKouraAttackNrvSpinSign;
+extern BunbunStateKouraAttackNrvSpinStart sBunbunStateKouraAttackNrvSpinStart;
+extern BunbunStateKouraAttackNrvSpin sBunbunStateKouraAttackNrvSpin;
+extern BunbunStateKouraAttackNrvSpinBrake sBunbunStateKouraAttackNrvSpinBrake;
+extern BunbunStateKouraAttackNrvRecoverShellStart sBunbunStateKouraAttackNrvRecoverShellStart;
+extern BlockStateCoinRandom10NrvReaction sBlockStateCoinRandom10NrvReaction;
+extern BlockStateCoinRandom10NrvWaitNextHit sBlockStateCoinRandom10NrvWaitNextHit;
+extern KoopaStateReappearNrvWait sKoopaStateReappearNrvWait;
+extern KoopaStateReappearNrvJump sKoopaStateReappearNrvJump;
+extern KoopaStateReappearNrvLand sKoopaStateReappearNrvLand;
+extern KoopaStateFirePlayerNrvFire sKoopaStateFirePlayerNrvFire;
+extern KoopaStateJumpHorizontalNrvJump sKoopaStateJumpHorizontalNrvJump;
+extern KoopaStateJumpHorizontalNrvLand sKoopaStateJumpHorizontalNrvLand;
+extern KoopaStateJumpVerticalNrvJump sKoopaStateJumpVerticalNrvJump;
+extern KoopaStateJumpVerticalNrvLand sKoopaStateJumpVerticalNrvLand;
+extern sead::Vector3f sDefaultLookAtTarget;
+extern sead::Vector3f sDefaultLookAtUpward;
+extern ItemStateScaleParam sItemStateScaleParam;
+extern sead::Vector3f sCollectCoinBoardOffset;
+extern sead::Vector3f sBlockDragonCoinOffset;
+extern WalkerStateFindParam sWalkerStateFindParamDefault;
+extern sead::Vector3f sFirePlayerMouthOffset;
+extern sead::Vector3f sFirePlayerPlayerOffset;

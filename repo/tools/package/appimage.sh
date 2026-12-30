@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Linux release on a Linux system (here: WSL Ubuntu 24.04): dist/3dnewland-<version>-<arch>.AppImage, where
+# Builds the Linux release on a Linux system (the releases': Ubuntu 22.04 in a container, linux/Containerfile, for glibc 2.35): dist/3dnewland-<version>-<arch>.AppImage, where
 # <arch> is this system's (x86_64 or aarch64; build the aarch64 one on an AArch64 Linux system).
 #   tools/package/appimage.sh [build folder] [SDL2 source folder] [zstd source folder]
 # Needs: cmake, ninja, g++, the Vulkan headers and loader (libvulkan-dev), glslc or glslangValidator, libpng and zlib
@@ -38,6 +38,7 @@ mkdir -p "$appdir/usr/bin" "$appdir/usr/share/3dnewland" "$appdir/usr/share/appl
 cp "$build/3dnewland" "$appdir/usr/bin/3dnewland"
 strip -s "$appdir/usr/bin/3dnewland"
 # the recompiler, where the launcher looks for it: usr/share/3dnewland/recomp/tools/nl/recomp/build_module.py
+[ -f "$root/tools/nl/recomp/decomp.bin" ] || { echo "tools/nl/recomp/decomp.bin: missing, the decompiled game code (python3 tools/nl/decomp.py makes it, or copy it with its .sum)" >&2; exit 1; }
 grep -v '^#' "$root/tools/nl/recomp/bundle_files.txt" | tr -d '\r' | while read -r file; do
   [ -n "$file" ] || continue
   mkdir -p "$appdir/usr/share/3dnewland/recomp/$(dirname "$file")"
@@ -54,6 +55,7 @@ cp "$root/tools/package/README.txt" "$appdir/usr/share/doc/3dnewland/README.txt"
 cp "$root/native/LICENSE" "$appdir/usr/share/doc/3dnewland/LICENSE-GPL-3.0.txt"
 cp "$root/license.txt" "$appdir/usr/share/doc/3dnewland/LICENSE-GPL-2.0.txt"
 cp "$root/externals/nl-imgui/LICENSE.txt" "$appdir/usr/share/doc/3dnewland/LICENSE-Dear-ImGui.txt"
+cp "$root/externals/inter/OFL.txt" "$appdir/usr/share/doc/3dnewland/LICENSE-Inter-OFL.txt"   # the menu's letters
 for f in "$netdeps"/licenses/*; do cp "$f" "$appdir/usr/share/doc/3dnewland/LICENSE-online-$(basename "$f")"; done   # online co-op's libraries
 cp "$root/native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt" "$appdir/usr/share/doc/3dnewland/"
 cp "$root/native/runtime/drm_lease/LICENSE-MHGU-Recomp.txt" "$appdir/usr/share/doc/3dnewland/"   # the leased second display, MIT

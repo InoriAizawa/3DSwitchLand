@@ -1,0 +1,989 @@
+class S_0010FBE0 cfl::CreateID
+class S_0010F2DC cfl::AuthorID
+class S_0010DE1C cfl::CharInfo
+class S_001100CC cfl::RflMiiData
+class S_0010E54C_ cfl::AdditionalInfo
+class S_0010F3A0 cfl::Database
+class S_003EF178 cfl::Manager
+class S_0010F640 cfl::ResourceInfo
+class S_003EF05C cfl::HiddenDatabase
+class S_0010E4E8 cfl::FileAccessor
+class S_0010D52C cfl::IconDesc
+class S_0010CB08 cfl::CharModel
+class S_0010EE24 cfl::CharModelWork
+class S_0028186C cfl::Texture
+class S_00281404 cfl::Shape
+class S_002836F8 cfl::MaskPart
+class S_0010D21C cfl::WrappedPack
+class S_0010D188 cfl::UnwrapWork
+class S_0010EBAC sead::Matrix44f
+class S_00283CBC cfl::TextureHead
+class S_00281404_ cfl::Shader
+class 003D6888 MiiIcon
+class 003D6450 MiiIconDefault
+class 003D715C MiiIconStoreData
+class S_002F25E4 sead::DateTime
+class S_0026395C sead::DateSpan
+class S_00258264 CourseId
+class S_0014E884 MysteryBoxData
+class S_0016D1C8 KinopioHousePresentData
+class S_0014E7A8 MetMiiList
+class S_0014E270 HiddenMiiReader
+class C_003DA864 sead::Stream
+class 003D99F0 sead::RamReadStream
+class 003D9638 sead::RamStreamSrc
+class S_0016B03C MysteryBoxStreetPass
+class S_0013E728 GameDataCourse
+class S_0017BFA4 CourseSelectCursor
+class C_003CDFCC CourseSelectPlayer
+class C_003CD284 CourseSelectWorld
+class C_003CDFB8 CourseSelectLayout
+class C_003D1064 CourseSelectStateExit
+class S_001BCE14 DualWipe
+class S_001267AC WipeHolder
+class C_003CD21C CourseSelectScene
+class S_001EBFEC al::MiiSystem
+class C_003C54F8 TitleScene
+class C_003D5734 TitleLogo
+class C_003C5560 TitleMenu
+class 003B20D4 TitleSceneNrvTitleEnd
+class C_003C8E74 FileSelectMenu
+class 003B7FC8 FileSelectMenuNrvDecideNewFile
+class S_00281AA4 nn::fnd::DateTimeParameters
+class S_002DA42C sead::CalendarTime
+parent C_003D6450 MiiIcon
+same S_0010E54C cfl::CharInfo
+same S_00285750 cfl::CreateID
+same S_00285750_ cfl::CreateID
+same S_002843C0 cfl::CreateID
+same S_0010F364 cfl::AuthorID
+same S_0010E294 cfl::MiiDataOfficial
+same S_0010D044 cfl::StoreData
+same S_0010D5B4 cfl::IconDesc
+same S_00280790 cfl::CharModelWork
+same S_0010DD00 cfl::WrappedPack
+same S_0010DCE0 cfl::UnwrapWork
+same S_0010D960 cfl::UnwrapWork
+same S_0011596C cfl::HiddenDatabase
+same S_0010FC6C cfl::FileAccessor
+same S_002823B0 cfl::Shader
+same S_0028208C cfl::Shader
+same S_0024C12C_ MiiIcon
+same S_0016ADCC sead::DateTime
+same S_0014EA70 MysteryBoxData
+same S_0014E9B8 MysteryBoxData
+same S_0014EB04 MysteryBoxData
+same S_0025AE60 MysteryBoxData
+same S_0025B4EC MysteryBoxData
+same S_001B9C3C MysteryBoxData
+same S_0016D020 KinopioHousePresentData
+same S_0016D12C KinopioHousePresentData
+same S_0016CF98 KinopioHousePresentData
+same S_0016D1D4 KinopioHousePresentData
+same S_0016D17C KinopioHousePresentData
+same S_00327E18 MetMiiList
+same S_0014E654_ MetMiiList
+same S_0016B6C0 HiddenMiiReader
+same S_0014E654 sead::Stream
+same S_001DA410 al::StreetPassSystem
+same S_00244890 al::StreetPassSystem
+same S_0017BBC4 CourseSelectCursor
+same S_0017BF98 CourseSelectCursor
+same S_0017BE38 CourseSelectCursor
+same S_0017BA98 CourseSelectCursor
+same S_0026560C CourseSelectCursor
+same S_00188DA8 CourseSelectPlayer
+same S_00257E48 WipeHolder
+same S_001EBF28 al::MiiSystem
+same S_00326458 al::MiiSystem
+same S_001BE27C HiddenMiiReader
+same S_00325090 TitleLogo
+same S_001268F4 TitleMenu
+same S_00126D68 TitleMenu
+same S_00146420 FileSelectMenu
+same S_002DA42C_ nn::fnd::DateTimeParameters
+same S_0014C104 GameDataCommon
+enum Library/Cfl/CflResult s32 { cCflResult_Success = 0, cCflResult_NotInitialized = 1, cCflResult_InvalidParam = 2, cCflResult_Canceled = 3, cCflResult_NoDatabase = 4, cCflResult_InvalidData = 6, cCflResult_NotFound = 8, cCflResult_Recreated = 9, cCflResult_Busy = 0xA, cCflResult_FileError = 0xB }
+enum Library/Cfl/CflDataSource s32 { cCflDataSource_Official = 0, cCflDataSource_Default = 2, cCflDataSource_MiddleDB = 3, cCflDataSource_StoreDataOfficial = 4, cCflDataSource_StoreData = 5 }
+enum Library/Cfl/CflResourceKind s32 { cCflResourceKind_BeardShape = 0, cCflResourceKind_CapShape = 1, cCflResourceKind_FacelineShape = 2, cCflResourceKind_ForeheadShape = 3, cCflResourceKind_GlassesShape = 4, cCflResourceKind_HairShape = 5, cCflResourceKind_MaskShape = 6, cCflResourceKind_NoselineShape = 7, cCflResourceKind_NoseShape = 8, cCflResourceKind_CapTexture = 9, cCflResourceKind_EyeTexture = 0xA, cCflResourceKind_EyebrowTexture = 0xB, cCflResourceKind_BeardTexture = 0xC, cCflResourceKind_WrinkleTexture = 0xD, cCflResourceKind_MakeupTexture = 0xE, cCflResourceKind_GlassesTexture = 0xF, cCflResourceKind_MoleTexture = 0x10, cCflResourceKind_MouthTexture = 0x11, cCflResourceKind_MustacheTexture = 0x12, cCflResourceKind_NoselineTexture = 0x13 }
+struct cfl::HiddenEntry E
+struct cfl::MiiDataCore 48
+struct cfl::MiiDataOfficial 5C cfl::MiiDataCore
+struct cfl::HiddenMiiData 54 cfl::MiiDataCore
+struct cfl::StoreData 60 cfl::MiiDataOfficial
+struct cfl::ResourcePart 8
+struct cfl::VertexAttribute 14
+struct cfl::Primitive 8
+struct cfl::Coordinate 6
+struct cfl::CommandList 1C
+struct StreetPassLock 1
+size cfl::CharInfo 120
+size cfl::CreateID A
+size cfl::AuthorID 8
+size cfl::AdditionalInfo 44
+size cfl::Database E560
+size cfl::ResourceInfo B8
+size cfl::Manager E0
+size cfl::HiddenDatabase 2A28
+size cfl::IconDesc 1C
+size cfl::CharModel B0
+size cfl::Texture 34
+size cfl::Shape 74
+size cfl::CharModelWork 780
+size cfl::MaskPart 4C
+size cfl::UnwrapWork 28
+size sead::Matrix44f 40
+size cfl::TextureHead 8
+size cfl::Shader 54
+size MysteryBoxData 70
+size KinopioHousePresentData 20
+size MetMiiList 690
+size GameDataFile 60
+size GameDataCourse 20
+file C_003D6450 Library/Cfl/MiiIcon
+file F_0010CCF0 Library/Cfl/CflResource
+file F_0010CDB8 Library/Cfl/CflMatrix
+file F_0010D0F0 Library/Cfl/CflMatrixTranslation
+file F_0010D298 Library/Cfl/CflManager
+file F_0010E200 Library/Cfl/CflDatabase
+file F_0010E9B8 Library/Cfl/CflDefaultMii
+file F_0010EA64 Library/Cfl/CflColor
+file F_0010EFD8 Library/Cfl/CflDatabaseInit
+file F_0010F330 Library/Cfl/CflCreateID
+file F_0010F3A0 Library/Cfl/CflHiddenDatabase
+file F_0010FC6C Library/Cfl/CflWrap
+file C_003CD21C Scene/CourseSelectScene
+note cfl::CreateID What a Mii is recognized by; the first byte has flags (0x80: a normal Mii, 0x20: only temporary).
+note cfl::AuthorID The console that a Mii was made on.
+note cfl::CharInfo A Mii with each of its parts in a field of its own.
+note cfl::HiddenEntry A Mii of the hidden database, in a list from the oldest (head) to the newest (tail).
+note cfl::MiiDataCore A Mii the way it is saved, its parts packed into bits.
+note cfl::StoreData A Mii that lies outside of the console's database, such as in a save.
+note cfl::RflMiiData A Mii of the Wii.
+note cfl::AdditionalInfo What a game wants to know about a Mii besides its picture: name, birthday, favorite color and so on.
+note cfl::Database The console's Miis: those of the Mii Maker, those met elsewhere (hidden) and those shown most recently.
+note cfl::IconDesc How a Mii's picture is made. Background type 0 is the Mii's favorite color, 1 the given color, 2 none.
+note cfl::MaskPart An eye, eyebrow, mouth, half of the mustache or mole on the texture that lies over the face.
+note cfl::WrappedPack Encrypted Miis for sending to other consoles, 0x70 bytes each behind the head.
+note cfl::UnwrapWork Miis received from other consoles, decrypted: 0x60 bytes each, behind a head of 0x18 bytes for each pack.
+note 0010EA7C Order 0 gives the newest first, 1 the oldest. Returns how many there are.
+note cfl::VertexAttribute With the offset -1, all vertices have the same value.
+note cfl::Shape A part of a Mii's head: beard, cap, face, forehead, glasses, hair, mask, line of the nose, nose.
+note 0010CB08 Frees what cfl::initCharModel made.
+note 0010CD48 The Mii that stands for the console's owner.
+note 0010CDA0 One pack for each of the other consoles.
+note 0010CF10 The axis is a letter: 'x', 'y' or 'z'. The angle is in radians.
+note 0010D298 The resource must already be in memory; waits for the console's database.
+note 0010DA50 Miis are 256 times as large as the units they are shown in.
+note 0010DD00 Encrypts a Mii for sending; its favorite flag stays here.
+note 0010E2B4 Special Miis (gold trousers) can only be copied with the right password.
+note 0010F41C Takes the copy that was made before the last changes.
+note 0010F9EC Miis from blocked users and special ones from other regions look like a default Mii instead.
+note 0010FD0C Miis that are new to this console also go into its hidden database.
+note 0010E9B8 Made from the Wii's data for the same six Miis.
+note 001119EC The usage says which of the 16 x 16 fields of the mask texture have something on them.
+note cfl::TextureHead What a texture of the resource file starts with; its image follows.
+note cfl::Shader Where the game's shader for Miis expects its input.
+note MiiIcon A Mii for a picture on the screen.
+note MiiIconDefault One of the six Miis that every console has.
+note cfl::Coordinate Which way the axes of the Miis' vertices point.
+note sead::DateTime A date and time as seconds since the beginning of 1970.
+note CourseId Which course: its world and its place in the world, both counted from 0.
+note MysteryBoxData A mystery box of the course select: its stage, who sent it by StreetPass and what became of it.
+note 0014E804 An empty box is filled again 20 hours after it was emptied.
+note KinopioHousePresentData The present that waits in a Toad House, brought by a Mii met on StreetPass.
+note 00329944 An empty house can get a new present after 20 hours.
+note MetMiiList The last 128 Miis met on StreetPass, and how often each save file has seen them.
+note 0014E270 Miis met since the last time take the place of those that haven't been met for longest.
+note HiddenMiiReader Reads the hidden Miis (those met on StreetPass) from the console's Mii database.
+note 0016B6C0 Each Mii met and not yet handled brings a present to a Toad House of an open world, at most 3 at a time.
+note 0032600C The place of the owner's Mii in the console's Mii list, or -1.
+note StreetPassLock Locks the StreetPass message box as long as it exists.
+note StreetPassMessageBox The game's StreetPass box; box type 0 holds what came in, 1 what goes out.
+note MysteryBoxStreetPass Sends and receives mystery boxes by StreetPass.
+note 0016B03C Received boxes go to empty places first, then to boxes that came with the game, then to the oldest received one.
+note GameDataCourse What a save file knows about one course.
+note 0025B3FC The next one of a fixed order for each world; stages from 30 on only for a save file with at least two stars.
+note 0023F95C Box type 0 holds what came in, 1 what goes out.
+note 00216F14 The number the player sees: special worlds count from 1 again.
+note CourseSelectCursor Which course of the course select is chosen; moved by the buttons and by touch.
+note CourseSelectPlayer The player on the course select, who runs from course to course.
+note 00188D58 Runs out of this world to the next or the one before.
+note CourseSelectWorld The miniatures of the courses of one world on the course select.
+note DualWipe The same wipe on both screens.
+note 0017D760 The layouts of the upper screen for one eye (main or sub), with the stocked item (3D) between them.
+note al::MiiSystem Starts the Mii library and holds what makes pictures of Miis.
+note TitleLogo The game's title; its part "Title" stays when the menu for the save files comes.
+note TitleSceneNrvTitleEnd The player pressed start: the logo goes, the Miis met on StreetPass are read, then the save files come.
+note FileSelectMenuNrvDecideNewFile An empty file was chosen: goes on if the console has the player's own Mii, else a message comes first.
+note StreetPassBestTimes The best time in each course that came by StreetPass, and whose it is; bit 15 marks a time not yet compared.
+note 0014C104 A time that came by StreetPass counts if it is better than the one there, and not more than 20 below the player's own.
+field cfl::CharInfo 0 s32 mVersion
+field cfl::CharInfo 4 s32 mFaceType
+field cfl::CharInfo 8 s32 mSkinColor
+field cfl::CharInfo C s32 mFaceWrinkle
+field cfl::CharInfo 10 s32 mFaceMakeup
+field cfl::CharInfo 14 s32 mHairType
+field cfl::CharInfo 18 s32 mHairColor
+field cfl::CharInfo 1C s32 mHairFlip
+field cfl::CharInfo 20 s32 mEyeType
+field cfl::CharInfo 24 s32 mEyeColor
+field cfl::CharInfo 28 s32 mEyeScale
+field cfl::CharInfo 2C s32 mEyeAspect
+field cfl::CharInfo 30 s32 mEyeRotate
+field cfl::CharInfo 34 s32 mEyeSpacing
+field cfl::CharInfo 38 s32 mEyeY
+field cfl::CharInfo 3C s32 mEyebrowType
+field cfl::CharInfo 40 s32 mEyebrowColor
+field cfl::CharInfo 44 s32 mEyebrowScale
+field cfl::CharInfo 48 s32 mEyebrowAspect
+field cfl::CharInfo 4C s32 mEyebrowRotate
+field cfl::CharInfo 50 s32 mEyebrowSpacing
+field cfl::CharInfo 54 s32 mEyebrowY
+field cfl::CharInfo 58 s32 mNoseType
+field cfl::CharInfo 5C s32 mNoseScale
+field cfl::CharInfo 60 s32 mNoseY
+field cfl::CharInfo 64 s32 mMouthType
+field cfl::CharInfo 68 s32 mMouthColor
+field cfl::CharInfo 6C s32 mMouthScale
+field cfl::CharInfo 70 s32 mMouthAspect
+field cfl::CharInfo 74 s32 mMouthY
+field cfl::CharInfo 78 s32 mMustacheType
+field cfl::CharInfo 7C s32 mBeardType
+field cfl::CharInfo 80 s32 mBeardColor
+field cfl::CharInfo 84 s32 mMustacheScale
+field cfl::CharInfo 88 s32 mMustacheY
+field cfl::CharInfo 8C s32 mGlassType
+field cfl::CharInfo 90 s32 mGlassColor
+field cfl::CharInfo 94 s32 mGlassScale
+field cfl::CharInfo 98 s32 mGlassY
+field cfl::CharInfo 9C s32 mMoleType
+field cfl::CharInfo A0 s32 mMoleScale
+field cfl::CharInfo A4 s32 mMoleX
+field cfl::CharInfo A8 s32 mMoleY
+field cfl::CharInfo AC s32 mHeight
+field cfl::CharInfo B0 s32 mBuild
+field cfl::CharInfo B4 u16 mName[11]
+field cfl::CharInfo CA u16 mCreatorName[11]
+field cfl::CharInfo E0 s32 mGender
+field cfl::CharInfo E4 s32 mBirthMonth
+field cfl::CharInfo E8 s32 mBirthDay
+field cfl::CharInfo EC s32 mFavoriteColor
+field cfl::CharInfo F0 u8 mIsFavorite
+field cfl::CharInfo F1 u8 mIsCopyable
+field cfl::CharInfo F2 u8 mHasNgWord
+field cfl::CharInfo F3 u8 mIsLocalOnly
+field cfl::CharInfo F4 s32 mRegionMove
+field cfl::CharInfo F8 s32 mFontRegion
+field cfl::CharInfo FC s32 mRoomIndex
+field cfl::CharInfo 100 s32 mPositionInRoom
+field cfl::CharInfo 104 s32 mBirthPlatform
+field cfl::CharInfo 108 cfl::CreateID mCreateID
+field cfl::CharInfo 118 cfl::AuthorID mAuthorID
+field cfl::CreateID 0 u16 mValue[5]
+field cfl::AuthorID 0 u16 mValue[4]
+field cfl::CharInfo 114 s32 mAuthorType
+field cfl::HiddenEntry 0 cfl::CreateID mCreateID
+field cfl::HiddenEntry A u16 mNext
+field cfl::HiddenEntry C u16 mPrev
+field cfl::MiiDataCore 0 u32 mInfo
+field cfl::MiiDataCore 4 cfl::AuthorID mAuthorID
+field cfl::MiiDataCore C cfl::CreateID mCreateID
+field cfl::MiiDataCore 18 u16 mPersonal
+field cfl::MiiDataCore 1A u16 mName[10]
+field cfl::MiiDataCore 2E u8 mHeight
+field cfl::MiiDataCore 2F u8 mBuild
+field cfl::MiiDataCore 30 u16 mFace
+field cfl::MiiDataCore 32 u16 mHair
+field cfl::MiiDataCore 34 u16 mEye
+field cfl::MiiDataCore 36 u16 mEyePosition
+field cfl::MiiDataCore 38 u16 mEyebrow
+field cfl::MiiDataCore 3A u16 mEyebrowPosition
+field cfl::MiiDataCore 3C u16 mNose
+field cfl::MiiDataCore 3E u16 mMouth
+field cfl::MiiDataCore 40 u16 mMouthMustache
+field cfl::MiiDataCore 42 u16 mBeard
+field cfl::MiiDataCore 44 u16 mGlass
+field cfl::MiiDataCore 46 u16 mMole
+field cfl::MiiDataOfficial 48 u16 mCreatorName[10]
+field cfl::HiddenMiiData 48 u32 mTime
+field cfl::StoreData 5E u16 mCrc
+field cfl::AdditionalInfo 0 u16 mName[11]
+field cfl::AdditionalInfo 16 u16 mCreatorName[11]
+field cfl::AdditionalInfo 2C cfl::CreateID mCreateID
+field cfl::AdditionalInfo 36 u16 mRoomAndPosition
+field cfl::AdditionalInfo 38 u32 mPersonal
+field cfl::AdditionalInfo 3C u32 mHeadType
+field cfl::AdditionalInfo 40 s32 mSkinColor
+field cfl::Database 0 u32 mMagic
+field cfl::Database 4 u32 mFlags
+field cfl::Database 8 cfl::MiiDataOfficial mOfficialData[100]
+field cfl::Database 23F8 u32 mHiddenMagic
+field cfl::Database 23FC u16 mHiddenHead
+field cfl::Database 23FE u16 mHiddenTail
+field cfl::Database 2400 cfl::HiddenEntry mHiddenEntries[3000]
+field cfl::Database C81E u16 mCrc
+field cfl::Database C820 u32 mRecentMagic
+field cfl::Database C824 s32 mRecentNum
+field cfl::Database C828 u8 mRecentOrder[100]
+field cfl::Database C88C cfl::MiiDataCore mRecentData[100]
+field cfl::Database E4AC bool mIsRecentChanged
+field cfl::Database E4BE u16 mRecentCrc
+field cfl::ResourcePart 0 u16 mNum
+field cfl::ResourcePart 4 s32 mOffset
+field cfl::ResourceInfo 0 cfl::ResourcePart mParts[20]
+field cfl::ResourceInfo A0 s32 mSize
+field cfl::ResourceInfo A4 s32 mData
+field cfl::ResourceInfo A8 bool mIsOnMemory
+field cfl::ResourceInfo AC u16 mVersion
+field cfl::Manager 4 cfl::ResourceInfo mResource
+field cfl::Manager C0 bool mIsBusy
+field cfl::Manager C1 bool mIsLargeIcon
+field cfl::Manager C4 s32 mSuspendFlags
+field cfl::Manager CC s32 mDetailResult
+field cfl::HiddenDatabase 0 cfl::HiddenMiiData mRegisterData[128]
+field cfl::HiddenDatabase 2A00 u16 mRegisterNum
+field cfl::HiddenDatabase 2A04 cfl::HiddenMiiData* mData
+field cfl::HiddenDatabase 2A08 bool mIsLoaded
+field cfl::FileAccessor 8 s32 mDetailResult
+field cfl::FileAccessor 14 s32 mFileResult
+field cfl::FileAccessor 1C s32 mBufferSize
+field cfl::FileAccessor 20 void* mBuffer
+field cfl::FileAccessor 2C char mPath[268]
+field cfl::Manager C8 CflResult mResult
+field cfl::FileAccessor 4 CflResult mResult
+field cfl::IconDesc 0 u16 mWidth
+field cfl::IconDesc 2 u16 mHeight
+field cfl::IconDesc 4 s32 mFormat
+field cfl::IconDesc 8 s32 mBackgroundType
+field cfl::IconDesc C s32 mBackgroundColor
+field cfl::IconDesc 11 bool mIsOnlyTranslucent
+field cfl::IconDesc 14 s32 mCallback
+field cfl::IconDesc 18 s32 mCallbackArg
+field cfl::CharModel 0 sead::Matrix34f mModelMatrix
+field cfl::CharModel 30 sead::Matrix34f mNormalMatrix
+field cfl::CharModel 60 s32 mExpression
+field cfl::CharModel 68 s32 mTextureFilter
+field cfl::Texture 4 s32 mWidth
+field cfl::Texture 8 s32 mHeight
+field cfl::Texture C s32 mTextureWidth
+field cfl::Texture 10 s32 mTextureHeight
+field cfl::Texture 14 s32 mMipNum
+field cfl::Texture 18 s32 mWrapS
+field cfl::Texture 1C s32 mWrapT
+field cfl::Texture 24 s32 mFormat
+field cfl::Texture 28 s32 mData
+field cfl::Texture 2C s32 mMemoryArea
+field cfl::Texture 30 s32 mOwnsMemory
+field cfl::CharModel 6C cfl::CharModelWork* mWork
+field cfl::CharModel 70 cfl::Texture* mMaskTextures[16]
+field cfl::CharModelWork 0 cfl::Shape mShapes[9]
+field cfl::CharModelWork 414 cfl::Texture mFacelineTexture
+field cfl::CharModelWork 448 cfl::Texture mCapTexture
+field cfl::CharModelWork 47C cfl::Texture mNoselineTexture
+field cfl::CharModelWork 4B0 cfl::Texture mGlassesTexture
+field cfl::CharModelWork 4E4 sead::Vector3f mHairTranslate
+field cfl::CharModelWork 4F0 sead::Vector3f mNoseTranslate
+field cfl::CharModelWork 4FC sead::Vector3f mBeardTranslate
+field cfl::CharModelWork 508 sead::Vector3f mHatTranslate
+field cfl::CharModelWork 514 sead::Vector3f mHeadFrontRotate
+field cfl::CharModelWork 520 sead::Vector3f mHeadFrontTranslate
+field cfl::CharModelWork 52C sead::Vector3f mHeadSideRotate
+field cfl::CharModelWork 538 sead::Vector3f mHeadSideTranslate
+field cfl::CharModelWork 544 sead::Vector3f mHeadTopRotate
+field cfl::CharModelWork 550 sead::Vector3f mHeadTopTranslate
+field cfl::CharModelWork 55C cfl::CharInfo mCharInfo
+field cfl::CharModelWork 67C s32 mMemoryArea
+field cfl::CharModelWork 684 s32 mResolution
+field cfl::CharModelWork 688 s32 mExpressionFlags
+field cfl::CharModelWork 68C s32 mModelFlags
+field cfl::CharModelWork 734 u32* mMaskTextureAddress
+field cfl::MaskPart 0 f32 mX
+field cfl::MaskPart 4 f32 mY
+field cfl::MaskPart 8 f32 mWidth
+field cfl::MaskPart C f32 mHeight
+field cfl::MaskPart 10 f32 mRotation
+field cfl::MaskPart 14 s32 mOrigin
+field cfl::MaskPart 18 cfl::Texture mTexture
+field cfl::WrappedPack 0 u32 mMagic
+field cfl::WrappedPack 4 u32 mValidFlags[4]
+field cfl::WrappedPack 14 u16 mNum
+field cfl::UnwrapWork 0 u8 mNumPerPack
+field cfl::UnwrapWork 1 u8 mPackNum
+field cfl::UnwrapWork 2 u16 mOwnIndex
+field cfl::UnwrapWork 4 u32 mReceivedFlags[4]
+field cfl::UnwrapWork 14 u32 mFinishedFlags[4]
+field cfl::UnwrapWork 24 s32 mBuffer
+field cfl::RflMiiData 0 u16 mPersonal
+field cfl::RflMiiData 2 u16 mName[10]
+field cfl::RflMiiData 16 u8 mHeight
+field cfl::RflMiiData 17 u8 mBuild
+field cfl::RflMiiData 18 u8 mCreateID[8]
+field cfl::RflMiiData 20 u16 mFace
+field cfl::RflMiiData 22 u16 mHair
+field cfl::RflMiiData 24 u32 mEyebrow
+field cfl::RflMiiData 28 u32 mEye
+field cfl::RflMiiData 2C u16 mNose
+field cfl::RflMiiData 2E u16 mMouth
+field cfl::RflMiiData 30 u16 mGlass
+field cfl::RflMiiData 32 u16 mBeard
+field cfl::RflMiiData 34 u16 mMole
+field sead::Matrix44f 0 f32 m[16]
+field cfl::Database E4C4 s32 mSaveCallback
+field cfl::Database E4C8 s32 mLoadCallback
+field cfl::Manager D8 s32 mAsyncCallback
+field cfl::Manager DC s32 mDrawEndCallback
+field cfl::HiddenDatabase 2A0C s32 mCallback
+field cfl::FileAccessor C s32 mStep
+field cfl::FileAccessor 12 bool mIsWrite
+field cfl::FileAccessor 18 s32 mPosition
+field cfl::FileAccessor 28 s32 mCallback
+field cfl::VertexAttribute 0 s32 mSize
+field cfl::VertexAttribute 4 s32 mOffset
+field cfl::VertexAttribute 8 sead::Vector3f mValue
+field cfl::Primitive 0 u16 mMode
+field cfl::Primitive 2 u16 mIndexNum
+field cfl::Primitive 4 u16 mFirstIndex
+field cfl::Shape 0 s32 mVertexType
+field cfl::Shape 4 s32 mVertexBuffer
+field cfl::Shape 8 s32 mVertices
+field cfl::Shape C s32 mVertexMemoryArea
+field cfl::Shape 10 s32 mOwnsVertices
+field cfl::Shape 14 s32 mVertexStride
+field cfl::Shape 18 cfl::VertexAttribute mAttributes[3]
+field cfl::Shape 54 s32 mIndexBuffer
+field cfl::Shape 58 s32 mIndices
+field cfl::Shape 5C s32 mIndexMemoryArea
+field cfl::Shape 60 s32 mOwnsIndices
+field cfl::Shape 64 s32 mIndexType
+field cfl::Shape 68 s32 mPrimitiveNum
+field cfl::Shape 6C cfl::Primitive mPrimitives[1]
+field cfl::TextureHead 0 u16 mWidth
+field cfl::TextureHead 2 u16 mHeight
+field cfl::TextureHead 4 u8 mMipNum
+field cfl::TextureHead 5 u8 mFormat
+field cfl::TextureHead 6 u8 mWrapS
+field cfl::TextureHead 7 u8 mWrapT
+field cfl::Shader 0 s32 mProgram
+field cfl::Shader 4 s32 mProjectionUniform
+field cfl::Shader 8 s32 mPositionUniform
+field cfl::Shader C s32 mNormalUniform
+field cfl::Shader 10 s32 mTextureUniform
+field cfl::Shader 18 s32 mPositionAttribute
+field cfl::Shader 1C s32 mNormalAttribute
+field cfl::Shader 20 s32 mTexCoordAttribute
+field cfl::Shader 24 s32 mTextureUnit
+field cfl::Shader 28 s32 mProjectionRegister
+field cfl::Shader 2C s32 mPositionRegister
+field cfl::Shader 30 s32 mNormalRegister
+field cfl::Shader 34 s32 mTextureRegister
+field cfl::Shader 38 s32 mAttributeNum
+field cfl::Shader 3C s32 mPositionInput
+field cfl::Shader 40 s32 mNormalInput
+field cfl::Shader 44 s32 mTexCoordInput
+field cfl::Shader 50 s32 mCombinerSource
+field MiiIcon 4 bool mIsLoaded
+field MiiIcon 8 cfl::StoreData mStoreData
+field MiiIconDefault 68 s16 mIndex
+field cfl::Coordinate 0 bool mIsFlipY
+field cfl::Coordinate 1 bool mIsFlipZ
+field cfl::Coordinate 2 bool mIsFlipX
+field cfl::Coordinate 3 u8 mIndexY
+field cfl::Coordinate 4 u8 mIndexZ
+field cfl::Coordinate 5 u8 mIndexX
+field cfl::CharModelWork 770 s32 mHairColor
+field cfl::CommandList 0 s32 mCommandList
+field cfl::CommandList 4 s32 mCommands
+field cfl::CharModelWork 694 cfl::CommandList mOpaqueCommands
+field cfl::CharModelWork 6B0 cfl::CommandList mTranslucentCommands
+field sead::DateTime 0 u64 mUnixTime
+field sead::DateSpan 0 s64 mSpan
+field CourseId 0 s32 mWorldIndex
+field CourseId 4 s32 mCourseIndex
+field MysteryBoxData 0 cfl::StoreData mMii
+field MysteryBoxData 60 s8 mStageType
+field MysteryBoxData 61 s8 mStarNum
+field MysteryBoxData 62 bool mIsAssistBlockUnused
+field MysteryBoxData 63 bool mIsEmpty
+field MysteryBoxData 64 bool mIsReceived
+field MysteryBoxData 65 bool mIsOpened
+field MysteryBoxData 68 sead::DateTime mTime
+field KinopioHousePresentData 0 bool mIsEmpty
+field KinopioHousePresentData 8 sead::DateTime mTime
+field KinopioHousePresentData 10 cfl::StoreData* mMii
+field KinopioHousePresentData 14 u8 mMetCount
+field KinopioHousePresentData 15 bool mHasPresent
+field KinopioHousePresentData 16 bool mIsRefilled
+field KinopioHousePresentData 18 s32 mMetMiiIndex
+field KinopioHousePresentData 1C bool mIsTaken
+field MetMiiList 0 sead::DateTime mUpdateTime
+field MetMiiList 8 u8 mMetCounts[384]
+field MetMiiList 188 cfl::CreateID mCreateIDs[128]
+field MetMiiList 688 s32 mNewNum
+field HiddenMiiReader 0 void* mBuffer
+field HiddenMiiReader 8 bool mIsOpen
+field StreetPassLock 0 u8 mResult
+field MysteryBoxStreetPass 0 u8* mBuffer
+field MysteryBoxStreetPass 4 cfl::WrappedPack* mWrappedPack
+field MysteryBoxStreetPass 8 cfl::UnwrapWork* mUnwrapWork
+field GameDataFile 0 CourseList* mCourseList
+field GameDataFile 11 s8 mMysteryBoxOrder
+field GameDataFile 14 s32 mMysteryBoxCoinFlags
+field GameDataFile 18 u16 mMysteryBoxLongCoinFlags
+field GameDataFile 1A u16 unk1A
+field GameDataFile 1C NamedFlags* mFlags
+field GameDataFile 20 cfl::StoreData* mMii
+field GameDataFile 24 u8 unk24[4]
+field GameDataFile 28 sead::DateTime mSaveTime
+field GameDataFile 30 s32 mCourseNum
+field GameDataFile 34 GameDataCourse* mCourses
+field GameDataFile 38 u8 unk38
+field GameDataFile 3A u16 mMysteryBoxLongCoinFlags2
+field GameDataFile 3E s16 unk3E
+field GameDataFile 40 s16 mCollectCoinNum
+field GameDataFile 5C s32 mMetMiiIndex
+field GameDataCourse 0 const char* mStageName
+field GameDataCourse 4 u8 mState
+field GameDataCourse 8 NamedFlags* mFlags
+field GameDataCourse 14 MysteryBoxData* mMysteryBox
+field GameDataCourse 18 KinopioHousePresentData* mKinopioHousePresent
+field GameDataCourse 1C u16 mBestTime
+field GameDataCommon 4 MetMiiList* mMetMiiList
+field GameDataCommon 3B bool mIsStreetPassAllowed
+field CourseSelectCursor 4 CourseId mCourseId
+field CourseSelectCursor C s32 mTargetCourseIndex
+field CourseSelectCursor 10 s32 mTouchedCourseIndex
+field CourseSelectPlayer 8 al::LiveActor* mActor
+field CourseSelectPlayer C sead::Vector3f mTargetTrans
+field CourseSelectPlayer 18 s32 mCourseIndex
+field CourseSelectPlayer 1C sead::Vector3f mStartTrans
+field CourseSelectPlayer 28 s32 mPrevCourseIndex
+field CourseSelectPlayer 2C s32 mCourseInterval
+field CourseSelectPlayer 34 const char* mWaitActionName
+field CourseSelectPlayer 3C bool mIsRunOn
+field CourseSelectWorld 64 s32 mWorldIndex
+field CourseSelectWorld 68 s32 mCourseIndex
+field CourseSelectWorld 6C s32 mCourseNum
+field CourseSelectLayout 180 s32 mSerialIndex
+field DualWipe 0 al::WipeSimple* mUpperWipe
+field DualWipe 4 al::WipeSimple* mLowerWipe
+field CourseSelectScene 38 WipeHolder* mWipeHolder
+field CourseSelectScene 3C CourseSelectCursor* mCursor
+field CourseSelectScene 40 CourseSelectPlayer* mPlayer
+field CourseSelectScene 44 CourseSelectWorld* mWorld
+field CourseSelectScene 48 CourseSelectLayout* mLayout
+field CourseSelectScene 4C CourseSelectStateStart* mStateStart
+field CourseSelectScene 50 CourseSelectStateExit* mStateExit
+field CourseSelectScene 54 C_003C7600* mPauseMenu
+field CourseSelectScene 58 C_003D76F8* mMainCamera
+field CourseSelectScene 5C C_003D76F8* mItemStockCamera
+field CourseSelectScene 60 al::WipeSimple* mCinemaFrame
+field CourseSelectScene 64 DualWipe* mWipeFadeWhite
+field CourseSelectScene 68 MysteryBoxStreetPass* mMysteryBoxStreetPass
+field HiddenMiiReader 4 u32 mBufferSize
+field al::MiiSystem 0 bool mIsInitializing
+field al::MiiSystem 1 bool mIsInitialized
+field al::MiiSystem 3 bool mIsDatabaseRecreated
+field al::MiiSystem C void* mResource
+field al::MiiSystem 10 void* mWorkBuffer
+field al::MiiSystem 1C HiddenMiiReader* mHiddenMiiReader
+field al::SystemKit 14 al::MiiSystem* mMiiSystem
+field TitleScene 3C TitleLogo* mTitleLogo
+field TitleScene 40 TitleMenu* mTitleMenu
+field TitleScene 50 FileSelectMenu* mFileSelectMenu
+field FileSelectMenu 3C s32 mFileIndex
+field FileSelectMenu 80 al::Nerve* mNextNerve
+field FileSelectMenu 88 s32 mWaitStep
+field nn::fnd::DateTimeParameters 0 s32 mYear
+field nn::fnd::DateTimeParameters 4 s8 mMonth
+field nn::fnd::DateTimeParameters 5 s8 mDay
+field nn::fnd::DateTimeParameters 6 s8 mWeekday
+field nn::fnd::DateTimeParameters 7 s8 mHour
+field nn::fnd::DateTimeParameters 8 s8 mMinute
+field nn::fnd::DateTimeParameters 9 s8 mSecond
+field nn::fnd::DateTimeParameters A s16 mMillisecond
+field sead::CalendarTime 10 nn::fnd::TimeOfDay mTimeOfDay
+slot MiiIcon 08 bool load()
+slot MiiIcon 0C void draw(s32 texture, s32 expression, const cfl::IconDesc* desc)
+slot MiiIcon 14 bool isLoaded()
+slot MiiIcon 18 bool isLoadable()
+slot MiiIcon 1C CflDataSource getSource()
+slot al::Scene 14 void init()
+slot al::Scene 20 void drawMain()
+slot al::Scene 24 void drawSub()
+slot al::Scene 28 void drawBottom()
+func 0010CB08 void cfl::deleteCharModel(cfl::CharModel* model)
+func 0010CCF0 CflResult cfl::unloadResource()
+func 0010CD48 s32 cfl::getMyMiiIndex()
+func 0010CDA0 s32 cfl::getUnwrapBufferSize(s32 packNum, s32 numPerPack)
+func 0010CDB8 s32 cfl::getResourceSize()
+func 0010CF10 void cfl::makeRotationMatrix(sead::Matrix34f* out, s32 axis, f32 angle)
+func 0010D008 void cfl::makeScaleMatrix(sead::Matrix34f* out, f32 x, f32 y, f32 z)
+func 0010D044 CflResult cfl::getStoreData(cfl::StoreData* data, CflDataSource source, s32 index)
+func 0010D0F0 void cfl::makeTranslationMatrix(sead::Matrix34f* out, f32 x, f32 y, f32 z)
+func 0010D134 s32 cfl::getWorkSize(bool isLargeIcon)
+func 0010D21C CflResult cfl::initWrappedPack(cfl::WrappedPack* pack, s32 num)
+func 0010D298 CflResult cfl::initialize(void* work, const void* resource, s32 resourceSize, bool isLargeIcon)
+func 0010D358 bool cfl::isOfficialDataAvailable(s32 index)
+func 0010D380 bool cfl::isResourceOnMemory()
+func 0010D3B8 CflResult cfl::loadResource(void* buffer)
+func 0010D52C CflResult cfl::makeIcon(s32 texture, CflDataSource source, const void* data, s32 index, s32 expression, const cfl::IconDesc* desc)
+func 0010D5B4 CflResult cfl::drawIcon(s32 texture, cfl::CharModel* model, s32 expression, const cfl::IconDesc* desc)
+func 0010D960 CflResult cfl::getUnwrappedStoreData(cfl::StoreData* data, const cfl::UnwrapWork* work, s32 packIndex, s32 index)
+func 0010DA50 sead::Matrix34f* cfl::setModelMatrix(cfl::CharModel* model, const sead::Matrix34f* modelMatrix, const sead::Matrix34f* normalMatrix)
+func 0010DB50 s32 cfl::setShader(s32 program, s32 projectionUniform, s32 positionUniform, s32 normalUniform, s32 textureUniform, s32 a5, s32 positionAttribute, s32 normalAttribute, s32 texCoordAttribute, s32 textureUnit)
+func 0010DCE0 CflResult cfl::unwrap(cfl::UnwrapWork* work, const cfl::WrappedPack* pack, s32 packIndex)
+func 0010DD00 CflResult cfl::wrap(cfl::WrappedPack* pack, s32 index, CflDataSource source, const void* data, s32 dataIndex)
+func 0010DE1C void cfl::addRecentMii(const cfl::CharInfo* charInfo)
+func 0010DE48 bool cfl::addRecentMiiData(const cfl::MiiDataCore* data)
+func 0010E200 CflResult cfl::loadDatabaseAsync(s32 callback)
+func 0010E294 void cfl::clearCreatorName(cfl::MiiDataOfficial* data)
+func 0010E2B4 void cfl::setSpecialMiiPassword(s32 password)
+func 0010E2D8 void cfl::finishAsync(CflResult result, s32 detailResult)
+func 0010E320 void cfl::closeDatabase(bool isWithoutSave)
+func 0010E4E8 void cfl::deleteFileAccessor(cfl::FileAccessor* file)
+func 0010E4F4 void cfl::closeResource()
+func 0010E514 CflResult cfl::closeFile(cfl::FileAccessor* file)
+func 0010E54C void cfl::makeAdditionalInfo(cfl::AdditionalInfo* info, const cfl::CharInfo* charInfo, bool isCheckFontRegion)
+func 0010E928 void cfl::unpackTime(const u32* time, s32* year, s32* month, s32* day, s32* hour, s32* minute, s32* second)
+func 0010E9B8 void cfl::makeDefaultMii(cfl::MiiDataOfficial* data, s32 index)
+func 0010EA24 s32 cfl::getFileAccessorTable()
+func 0010EA30 s32 cfl::countBits16(s32 bits)
+func 0010EA64 s32 cfl::getSkinColor(s32 index)
+func 0010EA7C s32 cfl::getHiddenMiiIndices(u16* indices, s32 order)
+func 0010EE24 void cfl::initCharModel(cfl::CharModel* model, const cfl::CharInfo* charInfo, s32 memoryArea, cfl::CharModelWork* work, s32 resolution, s32 expressionFlags, s32 modelFlags)
+func 0010F234 cfl::ResourcePart* cfl::clearResourceInfo()
+func 0010F2DC bool cfl::isOwnAuthorID(const cfl::AuthorID* id)
+func 0010F330 bool cfl::isMadeOnThisPlatform(const cfl::CreateID* id)
+func 0010F354 bool cfl::isDatabaseMounted()
+func 0010F364 bool cfl::isAuthorIDEmpty(const cfl::AuthorID* id)
+func 0010F3A0 bool cfl::isStoreDataValid(const cfl::StoreData* data)
+func 0010F41C CflResult cfl::restoreOldDatabase()
+func 0010F530 CflResult cfl::getHiddenMii(cfl::HiddenMiiData* data, s32 index)
+func 0010F640 s32 cfl::readResourcePart(void* buffer, CflResourceKind kind, s32 index, const cfl::ResourceInfo* resource)
+func 0010F7BC void cfl::renderIcon(s32 texture, const cfl::CharInfo* charInfo, s32 expression, const cfl::IconDesc* desc)
+func 0010F998 CflResult cfl::mountDatabase()
+func 0010F9EC bool cfl::replaceRestrictedMii(cfl::CharInfo* charInfo)
+func 0010FBE0 bool cfl::findHiddenMii(u16* index, const cfl::CreateID* id)
+func 0010FCD8 void cfl::setDrawEndCallback(s32 callback)
+func 0010FCF8 void cfl::setAsyncCallback(s32 callback)
+func 0010FD0C CflResult cfl::unwrapAsync(cfl::UnwrapWork* work, const cfl::WrappedPack* pack, s32 packIndex, bool isRegisterHidden)
+func 001100B8 void cfl::setBusy(bool isBusy)
+func 0011015C void cfl::unmountResource()
+func 00110194 bool cfl::convertRflMii(cfl::CharInfo* charInfo, const cfl::RflMiiData* data, const u16* creatorName)
+func 001119EC void cfl::drawMaskTextures(u8* usage, const cfl::CharInfo* charInfo, cfl::CharModel* model, s32 resolution)
+func 00114134 bool cfl::isLargeIcon()
+func 001141CC void cfl::makeDrawCommands(cfl::CharModel* model)
+func 00115B1C void cfl::initShapes(cfl::CharModelWork* work, const u8* maskUsage)
+func 0010D188 CflResult cfl::initUnwrapWork(cfl::UnwrapWork* work, void* buffer, s32 ownIndex, s32 packNum, s32 numPerPack)
+func 0010E98C void cfl::getDefaultMiiCreateID(cfl::CreateID* id, s32 index, s32 a2, s32 a3)
+func 0010EFD8 void cfl::initDatabase(void** work, s32* workSize)
+func 0010F1F0 cfl::FileAccessor* cfl::createFileAccessor(void** work, s32* workSize, const char* path, const s32* table)
+func 0010F290 void cfl::initResourceFile(void** work, s32* workSize)
+func 0010FC6C void cfl::startFileAccess(cfl::FileAccessor* file, void* buffer, s32 callback)
+func 001100CC void cfl::swapRflMiiEndian(cfl::RflMiiData* out, const cfl::RflMiiData* in, s32 size)
+func 00110658 void cfl::decryptStoreData(cfl::StoreData* data, const void* wrapped)
+func 00110674 void cfl::encryptStoreData(void* wrapped, const cfl::StoreData* data)
+func 001FBAB4 bool nn::ubl::isInBlockList(s32 idLow, s32 idHigh)
+func 0028652C s32 getVertexAttributeRegister(s32 program, s32 location)
+func 00286574 void getUniformRegister(s32 location, s32* shaderType, s32* type, s32* registerIndex, s32* registerNum, s32* mask)
+func 0028819C cfl::Manager* cfl::getManager()
+func 002881C8 bool cfl::isInitialized()
+func 002881AC bool cfl::isBusy()
+func 00285B08 CflResult cfl::getResult()
+func 00287770 CflResult cfl::waitAsync()
+func 00287EA0 bool cfl::isSuspended(s32 kind)
+func 002877EC void cfl::finalize()
+func 0011158C void cfl::finalizeImpl(bool isWithoutSave)
+func 00287804 cfl::MiiDataOfficial* cfl::getOfficialData(s32 index, bool isCheckSpecial)
+func 00287ED0 CflResult cfl::getCharInfo(cfl::CharInfo* charInfo, CflDataSource source, const void* data, s32 index)
+func 00285D7C void cfl::makeStoreData(cfl::StoreData* out, const cfl::MiiDataCore* data, bool isWithBirthday, const u16* creatorName)
+func 00285EA0 void cfl::packCharInfo(cfl::MiiDataCore* data, u16* creatorName, const cfl::CharInfo* charInfo, bool isWithBirthday)
+func 00284C74 void cfl::unpackCharInfo(cfl::CharInfo* charInfo, const cfl::MiiDataCore* data, bool isWithBirthday, const u16* creatorName)
+func 00285BE8 bool cfl::isCreateIDEmpty(const cfl::CreateID* id)
+func 00286768 bool cfl::isCreateIDEqual(const cfl::CreateID* a, const cfl::CreateID* b)
+func 00285D14 bool cfl::isCreateIDValid(const cfl::CreateID* id)
+func 00285D04 bool cfl::isNormalMii(const cfl::CreateID* id)
+func 00284C64 bool cfl::isTemporaryMii(const cfl::CreateID* id)
+func 00285C30 bool cfl::findOfficialMii(u16* index, const cfl::CreateID* id)
+func 00285750 void cfl::copyCreateID(cfl::CreateID* out, const cfl::CreateID* in)
+func 002843C0 void cfl::clearCreateID(cfl::CreateID* id)
+func 00285764 void cfl::copyString(u16* out, const u16* in, s32 num)
+func 00285058 s32 cfl::calcCrc16(s32 crc, const void* data, s32 size)
+func 00285E1C void cfl::setCrc16(s32 crc, void* data, s32 size)
+func 00284928 bool cfl::isCharInfoValid(const cfl::CharInfo* charInfo, bool isCheckName)
+func 00283D14 s32 cfl::readResource(void* buffer, CflResourceKind kind, s32 index)
+func 002848EC void* cfl::allocate(s32 size, s32 alignment)
+func 002847B4 void cfl::deallocate(void* memory)
+func 00285230 void cfl::initTexture(cfl::Texture* texture, s32 width, s32 height, s32 mipNum, s32 wrapS, s32 wrapT, s32 format, void* image, s32 memoryArea, bool isKeepImage)
+func 0028470C void cfl::loadTexture(cfl::Texture* texture, CflResourceKind kind, s32 index, s32 memoryArea)
+func 00280790 void cfl::initShape(cfl::CharModelWork* work, CflResourceKind kind, s32 index, const sead::Vector3f* offset, f32 scaleX, f32 scaleY, bool isFlip, const u8* maskUsage)
+func 0028186C s32 cfl::bindTexture(cfl::CharModel* model, cfl::Texture* texture, s32 commandAddress)
+func 002171DC CflResult cfl::getAdditionalInfo(cfl::AdditionalInfo* info, CflDataSource source, const void* data, s32 index, bool isCheckFontRegion)
+func 001111B8 CflResult cfl::copyFile(const char* to, const char* from, s32 size)
+func 00285A18 bool cfl::isFileExist(const char* path)
+func 00285898 s32 nn::fs::Unmount(const char* archiveName)
+func 00113AC8 s32 cfl::getDayNum(s32 month)
+func 00287DD0 CflResult cfl::mountResource()
+func 00285B80 void cfl::openFile(cfl::FileAccessor* file, s32 callback)
+func 00285118 void* cfl::allocateWork(void** work, s32* workSize, s32 size)
+func 00284678 void cfl::copyAuthorID(cfl::AuthorID* out, const cfl::AuthorID* in)
+func 0010EBAC void cfl::makeIconCamera(sead::Matrix44f* projection, sead::Matrix34f* view, s32 width, s32 height)
+func 00288204 void cfl::deleteTexture(cfl::Texture* texture)
+func 0011596C void cfl::registerHiddenMiis(cfl::HiddenDatabase* database)
+func 0011651C CflResult cfl::decryptPack(cfl::UnwrapWork* work, const cfl::WrappedPack* pack, s32 packIndex)
+func 001140C8 void cfl::getCurrentTime(s32* year, s32* month, s32* day, s32* hour, s32* minute, s32* second)
+func 00283CBC void cfl::initTextureFromData(cfl::Texture* texture, const cfl::TextureHead* data, s32 memoryArea)
+func 00281404 void cfl::drawShape(cfl::Shape* shape, const cfl::Shader* shader)
+func 001CAB6C MiiIconDefault::MiiIconDefault(s32 index)
+func 001E2248 MiiIconStoreData::MiiIconStoreData(const cfl::StoreData* data, S_001CAB88* a2, s32 a3)
+func 0010F220 cfl::Coordinate* cfl::resetCoordinate()
+func 002912F4 s32 sead::DateTime::setNow()
+func 002F25E4 void sead::DateTime::setDateTime(const nn::fnd::DateTime* dateTime)
+func 0026395C static void sead::DateTime::diff(sead::DateSpan* span, const sead::DateTime* time, s32 otherLow, s32 otherHigh)
+func 0028CF04 static void nn::fnd::DateTime::getNow(nn::fnd::DateTime* now)
+func 0028A888 static nn::fnd::DateTime* nn::fnd::DateTime::fromParameters(nn::fnd::DateTime* dateTime, s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second, s32 millisecond)
+func 0027BD88 CourseId::CourseId(s32 serialIndex)
+func 002568C4 CourseType CourseId::getCourseType()
+func 0027652C bool CourseId::isMysteryBox()
+func 0025BD00 bool CourseId::isStage()
+func 00257DF4 bool CourseId::isDokan()
+func 00260750 bool CourseId::isDokanClosed()
+func 0025BB30 bool CourseId::isEmpty()
+func 00274A88 bool CourseId::isChampionship()
+func 0026B024 bool CourseId::isKinopioHousePresent()
+func 00253CC0 bool CourseId::isKoopaCastle()
+func 00253CA8 bool CourseId::isKoopaFortress()
+func 002654D8 bool CourseId::isKinopioHouse()
+func 002657BC s32 CourseId::calcSerialIndex()
+func 0026AD38 bool CourseId::isSpecialWorld()
+func 00258264 bool CourseId::isWorldOpen()
+func 00258288 bool isWorldOpen(s32 worldIndex)
+func 00270B94 bool isLastWorldSecondHalf(s32 worldIndex)
+func 0026AE9C MysteryBoxData::MysteryBoxData()
+func 0014EAC0 void MysteryBoxData::clear()
+func 0025B3A0 void MysteryBoxData::setStageType(s32 stageType)
+func 0014E804 bool MysteryBoxData::tryRefill()
+func 0014E884 bool MysteryBoxData::readMessage(sead::RamReadStream* stream, cfl::WrappedPack* wrappedPack, cfl::UnwrapWork* unwrapWork)
+func 0014E9B8 void MysteryBoxData::read(sead::RamReadStream* stream)
+func 0014EA70 void MysteryBoxData::copy(const MysteryBoxData* other)
+func 0014EB04 void MysteryBoxData::setOpened()
+func 00291298 void MysteryBoxData::setEmpty(s32 worldIndex)
+func 0025B4EC bool MysteryBoxData::isLongStage()
+func 0016D1D4 KinopioHousePresentData::KinopioHousePresentData()
+func 0016D17C void KinopioHousePresentData::clear()
+func 0016CF98 void KinopioHousePresentData::read(sead::RamReadStream* stream)
+func 0016D020 void KinopioHousePresentData::setPresent(const cfl::StoreData* mii, s32 metCount, s32 metMiiIndex)
+func 0016D12C void KinopioHousePresentData::setEmpty()
+func 0016D1C8 void KinopioHousePresentData::setTaken()
+func 0027837C bool KinopioHousePresentData::hasPresent()
+func 00329944 bool KinopioHousePresentData::isRefillable()
+func 0014E7A8 MetMiiList::MetMiiList()
+func 0014E654 void MetMiiList::read(sead::RamReadStream* stream)
+func 0014E270 s32 MetMiiList::update(HiddenMiiReader* reader)
+func 0014E694 s32 MetMiiList::getNum()
+func 0014E77C s32 MetMiiList::getMetCount(s32 index)
+func 0014E710 void MetMiiList::addMetCount(s32 index)
+func 00327E08 cfl::CreateID* MetMiiList::getCreateID(s32 index)
+func 00327E58 bool MetMiiList::isNew(s32 index)
+func 0014E224 void MetMiiList::clearFile(s32 fileIndex)
+func 0014E1CC void MetMiiList::copyFile(s32 fromFileIndex, s32 toFileIndex)
+func 00264934 MetMiiList* getMetMiiList()
+func 001BE3F4 bool HiddenMiiReader::findMii(cfl::StoreData* mii, const cfl::CreateID* id)
+func 001BE29C s32 HiddenMiiReader::getNewMiis(cfl::HiddenMiiData* miis, s32 num, const sead::DateTime* time, s32 isIgnoreFuture)
+func 0016B6C0 void HiddenMiiReader::placeKinopioHousePresents()
+func 0025055C CflResult cfl::openHiddenDatabase(void* buffer)
+func 002504EC bool cfl::closeHiddenDatabase()
+func 00250550 u32 cfl::getHiddenDatabaseBufferSize()
+func 00325E9C void getHiddenMiiTime(sead::DateTime* time, const cfl::HiddenMiiData* mii)
+func 00325F04 bool isEqualCreateID(const cfl::CreateID* a, const cfl::CreateID* b)
+func 00325FF8 bool isValidCreateID(const cfl::CreateID* id)
+func 00326058 bool getMiiAdditionalInfo(cfl::AdditionalInfo* info, cfl::HiddenMiiData* mii)
+func 00325F18 bool isMiiCreateID(const cfl::StoreData* mii, const cfl::CreateID* id)
+func 00325F6C bool isEqualMii(const cfl::StoreData* a, const cfl::StoreData* b)
+func 00325FEC void makeStoreData(cfl::StoreData* storeData, cfl::HiddenMiiData* mii)
+func 0032600C s32 tryGetMyMiiIndex()
+func 002DC5C0 sead::RamReadStream::RamReadStream(void* buffer, u32 size, s32 mode)
+func 002F081C void sead::Stream::setMode(s32 mode)
+func 0026B1D8 void sead::Stream::readMemBlock(void* buffer, u32 size)
+func 0026B1FC void sead::Stream::readU8(u8* value)
+func 0026B228 void sead::Stream::readS8(s8* value)
+func 0026B144 void sead::Stream::readU64(u64* value)
+func 0025189C void sead::Stream::writeMemBlock(const void* buffer, u32 size)
+func 0025163C void sead::Stream::writeS8(s8 value)
+func 002F07F8 void sead::Stream::skip(u32 size)
+func 002641D8 void sead::Stream::flush()
+func 00327E18 void MetMiiList::write(sead::Stream* stream)
+func 001DCEE4 StreetPassLock::StreetPassLock()
+func 001DCF04 StreetPassLock::~StreetPassLock()
+func 00335288 bool StreetPassLock::isFailed()
+func 001DA410 s32 al::StreetPassSystem::readMessage(void* buffer, s32 size, s32 index, s32 boxType)
+func 0023F944 s32 getStreetPassMessageNum()
+func 001E8C2C s32 popStreetPassMessage(void* buffer, s32 size)
+func 00257EC8 MysteryBoxStreetPass::MysteryBoxStreetPass()
+func 0016B03C void MysteryBoxStreetPass::receiveAll()
+func 0018A27C bool MysteryBoxStreetPass::receive(MysteryBoxData* box)
+func 001B9BB0 bool MysteryBoxStreetPass::readMessage(MysteryBoxData* box)
+func 0018A240 void MysteryBoxStreetPass::send(s32 stageType)
+func 001B9C3C bool MysteryBoxStreetPass::writeMessage(const MysteryBoxData* box)
+func 0026394C s32 getMiiPackSize(s32 num)
+func 0013E728 GameDataCourse::GameDataCourse()
+func 0025BA90 bool GameDataFile::isFlagOn(const char* name)
+func 0025BA74 bool isGameDataFlagOn(const char* name)
+func 0025B934 MysteryBoxData* GameDataFile::getMysteryBox(s32 courseIndex)
+func 0025B96C KinopioHousePresentData* GameDataFile::getKinopioHousePresent(s32 courseIndex)
+func 00264D18 bool GameDataFile::isEmpty()
+func 0025BAB0 GameDataFile* GameDataHolder::getFile(s32 index)
+func 0027BB08 s32 GameDataFile::calcStarNum()
+func 0027BAC8 bool GameDataFile::isAssistBlockUnused()
+func 0027BAF4 s32 calcStarNum()
+func 0027BAB4 bool isAssistBlockUnused()
+func 0025BADC s32 GameDataFile::getBestTime(s32 courseIndex)
+func 0025B71C bool GameDataFile::isOpenableByCollectCoin(s32 courseIndex)
+func 0025B700 bool isOpenableByCollectCoin(s32 courseIndex)
+func 00326E50 bool isCourseClosed(s32 courseIndex)
+func 00265448 cfl::StoreData* getCurrentFileMii()
+func 0025B1A0 s32 GameDataFile::getMetMiiIndex()
+func 00138F34 void GameDataFile::addMetMiiIndex()
+func 0025B3FC s32 GameDataFile::decideMysteryBoxStageType(s32 worldIndex)
+func 0025B3E0 s32 decideMysteryBoxStageType(s32 worldIndex)
+func 0026B008 s32 getMysteryBoxStageType(s32 worldIndex, s32 order)
+func 0016ADCC bool getLatestSaveTime(sead::DateTime* time, s32 isIgnoreFuture)
+func 0026398C s32 getCurrentFileIndex()
+func 0025AE18 const char* getMysteryBoxStageName(s32 stageType)
+func 0026AFF8 s32 modi(s32 a, s32 b)
+func 0025B470 s32 getRandom(s32 max)
+func 001DE864 void initRandomSeed()
+func 00243B4C s32 al::StreetPassSystem::lock()
+func 00244890 void al::StreetPassSystem::unlock()
+func 0023F95C s32 al::StreetPassSystem::getMessageNum(s32 boxType)
+func 001DA570 s32 al::StreetPassSystem::deleteMessage(s32 index, s32 boxType)
+func 00244544 s32 al::StreetPassSystem::writeMessage(const void* message, s32 size, s32 isReplace)
+func 001E579C s32 sendStreetPassMessage(const void* message, s32 size)
+func 002527F0 s32 CourseList::getScenario(s32 worldIndex, s32 courseIndex)
+func 00216EF8 CourseType CourseList::getCourseType(s32 worldIndex, s32 courseIndex)
+func 00216F14 s32 CourseId::getWorldNumber()
+func 0017BF98 void CourseSelectCursor::setTouchedCourse(s32 courseIndex)
+func 0017BBC4 bool CourseSelectCursor::updateCourse(CourseSelectPlayer* player)
+func 0017BE38 bool CourseSelectCursor::updateWorld(CourseSelectPlayer* player, CourseSelectLayout* layout)
+func 0017BA98 bool CourseSelectCursor::isDecided(CourseSelectPlayer* player)
+func 0026560C s32 CourseSelectCursor::calcSerialIndex()
+func 00188F18 CourseSelectPlayer::CourseSelectPlayer(const char* name, s32 courseIndex, s32 courseInterval)
+func 00188DA8 void CourseSelectPlayer::init(const al::ActorInitInfo* info)
+func 0032BD5C const sead::Vector3f& CourseSelectPlayer::getTrans()
+func 00188BB4 bool CourseSelectPlayer::tryRun(s32 courseIndex, s32 isRunOn)
+func 00188D58 bool CourseSelectPlayer::tryRunToWorld(s32 courseIndex)
+func 00188F08 void CourseSelectPlayer::update()
+func 002583BC bool CourseSelectPlayer::isWait()
+func 0032BBE4 bool CourseSelectPlayer::isRunnable()
+func 002657D4 void CourseSelectPlayer::calcNearestCourse(s32* courseIndex, f32* rate)
+func 0017D998 void CourseSelectWorld::updateIcons(CourseSelectPlayer* player)
+func 0018897C void CourseSelectLayout::drawFrame(const sead::Matrix34f* projection)
+func 00149BF8 void CourseSelectLayout::update(CourseSelectPlayer* player)
+func 00188838 void CourseSelectLayout::updateFrame(CourseSelectPlayer* player, s32 worldIndex)
+func 00328850 bool CourseSelectLayout::isTouched()
+func 0032886C s32 CourseSelectLayout::getTouchedCourse()
+func 0032BBC0 s32 CourseSelectLayout::getTouchedWorld()
+func 00273614 DualWipe::DualWipe(const char* name, const char* upperLayoutName, const char* lowerLayoutName, const al::LayoutInitInfo& info, s32 unk)
+func 00257030 bool DualWipe::isActive()
+func 00257E48 bool WipeHolder::isAnyActive()
+func 0017D39C void CourseSelectScene::exeWait()
+func 00258108 void CourseSelectScene::updateActors(s32 isFollowPlayer)
+func 0015277C const char** getCourseSelectAnimationNames()
+func 00257F6C sead::Heap* al::getCourseSelectResourceHeap()
+func 00257F80 void requestLoadStageArchive(const sead::SafeString& path, sead::Heap* heap)
+func 00268FE0 void setSceneCamera(S_00268FE0* camera, S_00136360* projection, s32 unk)
+func 001BE4D4 HiddenMiiReader::HiddenMiiReader()
+func 001BE27C void HiddenMiiReader::open()
+func 001EBF28 void al::MiiSystem::initialize()
+func 001EBFEC void al::MiiSystem::createParts()
+func 0027BAA4 al::MiiSystem* getMiiSystem()
+func 00326458 al::MiiSystem* al::getMiiSystem()
+func 003250D8 void TitleLogo::appearLogo(s32 isHideTitle)
+func 0032511C bool TitleLogo::isEndLogo()
+func 003251BC void TitleLogo::endLogo()
+func 00126EAC void TitleMenu::end()
+func 00264E24 void FileSelectMenu::setActive(bool isActive, bool isBackActive)
+func 00281AA4 static void nn::fnd::DateTime::getParameters(nn::fnd::DateTimeParameters* parameters, const nn::fnd::DateTime* dateTime)
+func 0028B654 bool nn::fnd::isLeapYear(s32 year)
+func 002DA42C sead::CalendarTime::CalendarTime(const nn::fnd::DateTimeParameters* parameters)
+func 003295D0 s32 getStageCourseNum()
+func 00138E74 void getStageBestTimes(u16* bestTimes)
+func 0014C0E0 void updateCourseRecords(const u16* bestTimes, const cfl::StoreData* mii)
+func 0026B48C bool isMiiFilled(const cfl::StoreData* mii)
+func 0025BB14 bool GameDataFile::isCourseFlagOn(s32 courseIndex, const char* name)
+func 00260778 bool isNextRoadOpen(s32 courseIndex)
+func 002607EC bool isPrevRoadOpen(s32 courseIndex)
+func 0026551C bool isCourseReachable(s32 courseIndex)
+func 00257E0C bool CourseSelectPlayer::isRunToWorld()
+func 001B8948 void CourseSelectStateExit::setEnterCourse()
+func 001B8954 void CourseSelectStateExit::setEnterMysteryBox()
+func 001B8960 void CourseSelectStateExit::setEnterDokan()
+func 001B8930 void CourseSelectStateExit::setChangeWorld()
+func 001B896C void CourseSelectStateExit::setRunToWorld()
+func 0014C104 s32 GameDataCommon::updateCourseRecords(const u16* bestTimes, const cfl::StoreData* mii, s32 a3)
+var 003EF178 cfl::Manager* sCflManager
+var 003EF060 cfl::Database* sCflDatabase
+var 003EF05C cfl::HiddenDatabase* sCflHiddenDatabase
+var 003EF058 cfl::FileAccessor* sCflDatabaseFile
+var 003EF164 cfl::FileAccessor* sCflResourceFile
+var 003EF055 bool sIsCflDatabaseMounted
+var 003EF054 bool sIsSpecialMiiAllowed
+var 00424280 cfl::MiiDataOfficial sDefaultMiis[6]
+var 0042427C s32 sDefaultMiiNum
+var 004245DC cfl::AuthorID sCflAuthorID
+var 003EF16C CflResult sCflLastResult
+var 003EF170 s32 sCflLastDetailResult
+var 003EF174 s32 sCflLastSuspendFlags
+var 003EF15C bool sIsCflResourceMounted
+var 004244A8 cfl::Shader sCflShader
+var 003EF07C cfl::Coordinate sCflCoordinate
+var 003A7D38 s32 sCflHairColors[8]
+var 003A7D58 s32 sCflGlassColors[6]
+var 003A822C s32 sCflSkinColors[6]
+var 003A8284 s32 sCflFavoriteColors[12]
+var 003EF06C s32 sCflReplacementColor
+local 0010CB08 texture=60,1.0.r6
+local 0010D3B8 result=0,0.1.r5 path=b240 pathLength=1f,1.0.r2 size=34,0.0.r9 readSize=3e,0.1.F0
+local 0010D52C result=0,0.6.r9 isReplaced=10,0.2.r5
+local 0010D5B4 address=25,0.3.r0 prevExpression=4f,0.13.r5 maskTexture=4f,0.14.r0 work=62,0.0.r7 prevMaskTexture=cd,0.2.r0
+local 0010D960 result=c,0.3.r6 slot=17,0.6.r0 packAddress=22,0.1.r0 storeData=22,0.4.r4
+local 0010DD00 result=0,0.4.r8 flagWord=f,0.4.r7 flag=f,0.8.r11
+local 0010EBAC aspect=0,0.7.s17 halfHeight=0,0.8.s0 scale=e,0.24.s1 eye=b20 up=b2c target=b38 directionX=e,0.70.s0 directionY=e,0.72.s1 directionZ=e,0.76.s2 directionScale=e,0.82.s3 rightX=e,0.87.s3 rightY=e,0.89.s4 rightZ=e,0.91.s5 rightScale=e,0.96.s9 upX=e,0.107.s9 upY=e,0.108.s10 upZ=e,0.110.s11
+local 0010EE24 textureMemory=0,0.29.r1 textureSize=34,1.0.r11 isExpressionFound=40,0.0.r10 expression=40,0.1.r4
+local 0010F7BC targetTexture=0,0.0.r7 resolution=16,1.0.r5 textureNum=32,0.1.r0 workBuffer=32,0.9.r0
+local 0010F9EC isSpecial=a,1.0.r5 isBlocked=1f,1.0.r0 defaultIndex=41,0.16.r1 name=5c,1.0.r0
+local 0010DE48 isFailed=0,0.1.r6 isReady=a,0.0.r4 isDefaultMii=29,0.1.r6 dataIndex=65,0.0.r5 orderIndex=86,0.7.r0 moveNum=ae,0.1.r3
+local 001FBAB4 entry=a,0.1.r5
+local 00286574 program=0,0.10.r0 uniformIndex=15,0.4.r2 info=15,0.8.k-28
+local 0010CDB8 size=0,0.0.r4 path=b240 cachedSize=6,0.1.r0 pathLength=b,0.20.r2
+local 0010CF10 cosAngle=0,0.4.s16 sinAngle=0,0.6.s0
+local 0010E514 fileResult=0,0.2.r0 result=a,1.0.r0
+local 002F25E4 calendarTime=b30 month=0,0.14.r0 dayOfYear=0,0.19.r4 year=18,0.0.r0 dayNum=18,0.5.r6 isLeap=20,0.1.r0 secondOfDay=28,0.9.r3
+local 0010EFD8 file=9,0.2.r0 database=9,0.12.r0 hiddenEntry=32,0.3.r4 hiddenDatabase=43,0.10.r0
+local 001100CC src=0,0.2.r3
+local 0026AE10 firstIndex=0,0.0.r12 world=0,0.3.r0 worldNum=6,1.0.r5 courseNum=b,1.2.r6
+local 0026AF2C serialIndex=0,0.3.r3 world=0,0.4.r0
+local 0025B3FC starNum=0,0.3.r6 stageType=0,0.7.r5 nextOrder=0,0.12.r1
+local 0014E694 createID=b14
+local 0014E804 minutesHigh=0,0.14.r1 minutes=0,0.17.F0 isRefilled=13,1.0.r0
+local 00329944 result=18,1.0.r0 minutesHigh=8,0.13.r1 minutes=8,0.16.F0
+local 0014E884 mii=b80 starNum=b20 result=0,0.28.r0 isValid=48,1.0.r0
+local 0016B03C courseId=b30 courseId2=b1088 emptyBoxes=b88 ownBoxes=b5c oldestBox=15,0.14.r7 box=6f,0.0.r1 worldIndex=b3,0.0.r7
+local 0016B6C0 waitingPresents=be0 emptyPresents=b110 freePresents=b140 metNum=f,0.4.r8 metMiiIndex=f,0.8.r7 courseId=ba0 courseId2=b30 present=8d,0.0.r11
+local 0017CB14 courseId=b158 stageName=b184 stagePath=b1158 courseId2=b38 courseId3=b50 worldIndex=27,0.15.k-396 worldIndex2=1d8,0.17.k-396
+local 0017D998 nearestCourse=b20 rate=b1c icon=15,0.1.r0
+local 001B9BB0 stream=b30 messageSize=0,0.8.r5 result=f,1.0.r0
+local 001BE3F4 index=b24 isOpenedHere=1c,0.4.r0
+local 001E8C2C index=0,0.6.r6 result=0,0.14.r0
+local 0014E270 now=b2bc8 sinceTime=b2bd0 links=b2bc0 newNum=37,0.10.r5 oldIndex=72,0.4.r0 lastIndex=7c,0.4.r0 place=c5,0.0.r1 rank=c6,0.0.r0
+local 0016ADCC now=b20 saveTime=1b,0.4.r0 isFound=0,0.8.r6 latestLow=0,0.11.k-40 latestHigh=0,0.12.k-36
+local 001BE29C now=b30 metTime=b38 indices=16,0.2.r6 maxNum=0,0.0.r8 hiddenNum=16,0.5.r0
+local 0010F640 size=0,0.6.r10 offsetTable=17,0.3.r9 offset=17,0.13.r4 endOffset=2a,0.8.r0
+local 0010FD0C cflResult=13,0.0.r0 flag=41,0.10.k-40 slot=65,0.6.r0 packAddress=70,0.2.r5 hiddenMii=b80 yearOffset=a7,0.19.r0
+local 0010FBE0 isFound=0,0.3.r10 foundIndex=15,1.0.r8
+local 0032600C index=0,0.0.r0 result=6,1.0.r0
+local 0010D044 result=0,0.3.r4
+local 0010EA7C isReady=13,1.0.r4 index=1a,1.0.r4
+local 0010E54C isFontSame=65,0.0.r0 isBirthdayValid=7d,0.5.r7
+local 0010CD48 isReady=d,1.0.r5

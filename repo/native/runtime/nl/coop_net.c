@@ -220,7 +220,8 @@ static const char *svc_why(const char *why) {
 static void room_info(char *b64) {   /* what a guest can check before it joins */
     uint8_t d[36] = { 0 };
     const uint32_t proto = NET_PROTO;
-    memcpy(d, &proto, 4); memcpy(d + 4, &g_code_hash, 8); snprintf((char *)d + 12, 24, "%s", nl_version());
+    const uint64_t code = g_code_hash ^ rt_decomp_hash();   /* (the decompiled functions in it too: step mode counts instructions) */
+    memcpy(d, &proto, 4); memcpy(d + 4, &code, 8); snprintf((char *)d + 12, 24, "%s", nl_version());
     b64_enc(d, sizeof d, b64);
 }
 static void signal_out(int desc, const char *text) {   /* this connection's own description or candidate, to the other side */

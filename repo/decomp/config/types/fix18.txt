@@ -1,0 +1,107 @@
+func 001A6668 void al::CameraVelocityOffsetter::updateAxisTwo(sead::Vector3f* position, sead::Vector3f* lookAt, const sead::Vector3f& sideDir)
+func 001EB9B8 void al::HitSensor::setFollowMtxPtr(sead::Matrix34f* mtx)
+func 001EBF18 void al::LiveActor::initActorMaterialCtrl(al::ActorMaterialCtrl* materialCtrl)
+func 001EE9A8 u32* nn::gr::makeOutputStateResetCommand(u32* command, bool flushesFrameBuffer)
+func 001F3554 void nn::fnd::List::append(void* object)
+func 001F35BC void nn::fnd::List::remove(void* object)
+func 001F655C s32 nn::snd::VoiceManager::getDspCycles()
+func 001FAE3C void nn::snd::VoiceImpl::setFilterFlags(u8 filterFlags)
+func 0026B424 void PlaySession::onFlag(const char* flagName)
+func 002C0384 void nw::snd::internal::SoundArchiveLoader::setSoundArchive(nw::snd::SoundArchive* soundArchive)
+func 002DCB50 bool sead::ControllerBase::isIdle()
+func 002E03F8 void sead::ProcessMeterBarBase::setProcessMeter(sead::ProcessMeter* processMeter)
+func 00333D3C void al::ScreenCapture::drawUpperMain(sead::Viewport* viewport)
+func 00341EDC void nw::gfx::copyResultToVector(void* operation, f32* target, void* result, s32 componentNum)
+func 001BD110 void al::AudioSystemBase::stopAll(s32 fadeFrames)
+func 001BD18C void al::AudioSystemBase::finalize()
+func 0017E02C void DemoPoleGoal::setBaseMtx(sead::Matrix34f* mtx)
+slot IUseEnemyCounter 4 bool isEnemyDead()
+slot PlayerFireBall_60 4 bool isDead()
+parent 003D1184 al::MessageTagReplacerNoIcon
+parent 003D14F4 ProductStageStartParam
+slot al::MessageTagReplacerNoIcon 0 s32 replacePlayerIcon(char16* out, al::MessageTag* tag, const s32* args)
+slot al::MessageTagReplacerNoIcon 4 s32 replaceNumber(char16* out, al::MessageTag* tag, const s32* args)
+slot al::MessageTagReplacerNoIcon 8 s32 replaceString(char16* out, al::MessageTag* tag, const s32* args)
+slot al::MessageTagReplacerNoIcon C s32 replaceTagLabel(char16* out, al::MessageTag* tag)
+slot nw::gfx::BlendOperationBool 0C bool normalize(nw::gfx::AnimResultBool* result, void* work)
+slot nw::gfx::BlendOperationFloat 0C bool normalize(nw::gfx::AnimResultFloat* result, void* work)
+slot nw::gfx::BlendOperationRgbaColor 0C bool normalize(nw::gfx::AnimResultRgbaColor* result, void* work)
+slot nw::gfx::BlendOperationTexture 08 bool blend(nw::gfx::AnimResultTexture* result, void* work, nw::gfx::AnimResultTexture* source, f32* weight)
+slot nw::gfx::BlendOperationTexture 0C bool normalize(nw::gfx::AnimResultTexture* result, void* work)
+slot nw::gfx::BlendOperationVector2 0C bool normalize(nw::gfx::AnimResultVector2* result, void* work)
+slot nw::gfx::BlendOperationVector3 0C bool normalize(nw::gfx::AnimResultVector3* result, void* work)
+inside al::ActorPoseKeeperTRSV sead::Vector3f* getFrontPtr() { return NULL; }
+inside al::ActorPoseKeeperTRSV sead::Quatf* getQuatPtr() { return NULL; }
+inside nw::gfx::BlendOperationBool bool normalize(nw::gfx::AnimResultBool* result, void* work) { return true; }
+inside nw::gfx::BlendOperationFloat bool normalize(nw::gfx::AnimResultFloat* result, void* work) { return true; }
+inside nw::gfx::BlendOperationRgbaColor bool normalize(nw::gfx::AnimResultRgbaColor* result, void* work) { return true; }
+inside nw::gfx::BlendOperationTexture bool blend(nw::gfx::AnimResultTexture* result, void* work, nw::gfx::AnimResultTexture* source, f32* weight) { return true; }
+inside nw::gfx::BlendOperationTexture bool normalize(nw::gfx::AnimResultTexture* result, void* work) { return true; }
+inside nw::gfx::BlendOperationVector2 bool normalize(nw::gfx::AnimResultVector2* result, void* work) { return true; }
+inside nw::gfx::BlendOperationVector3 bool normalize(nw::gfx::AnimResultVector3* result, void* work) { return true; }
+inside sead::NullStreamSrc bool flush() { return true; }
+inside nw::gfx::TransformBlendOperationStandard void copyResultToTarget(nw::gfx::CalculatedTransform* target, nw::gfx::AnimResultTransform* result) { *target = result->mTransform; }
+inside nw::gfx::TransformBlendOperationStandard void copyTargetToResult(nw::gfx::AnimResultTransform* result, nw::gfx::CalculatedTransform* target) { result->mTransform = *target; }
+inside nw::gfx::TransformBlendOperationAccurateScale void copyResultToTarget(nw::gfx::CalculatedTransform* target, nw::gfx::AnimResultTransform* result) { *target = result->mTransform; }
+inside nw::gfx::TransformBlendOperationAccurateScale void copyTargetToResult(nw::gfx::AnimResultTransform* result, nw::gfx::CalculatedTransform* target) { result->mTransform = *target; }
+inside nw::gfx::TransformBlendOperationSlerp void copyResultToTarget(nw::gfx::CalculatedTransform* target, nw::gfx::AnimResultTransform* result) { *target = result->mTransform; }
+inside nw::gfx::TransformBlendOperationSlerp void copyTargetToResult(nw::gfx::AnimResultTransform* result, nw::gfx::CalculatedTransform* target) { result->mTransform = *target; }
+inside nw::gfx::TransformBlendOperationAccurateScaleSlerp void copyResultToTarget(nw::gfx::CalculatedTransform* target, nw::gfx::AnimResultTransform* result) { *target = result->mTransform; }
+inside nw::gfx::TransformBlendOperationAccurateScaleSlerp void copyTargetToResult(nw::gfx::AnimResultTransform* result, nw::gfx::CalculatedTransform* target) { result->mTransform = *target; }
+func 002C11B4 u32* nw::snd::internal::DriverCommandManager::tryAllocMemory(u32 wordCount)
+func 0025ED40 void ButtonSelectable::trySelect(bool isKeepAnim, bool isSe)
+slot C_003D595C 04 f32 getUpSpeed()
+func 001FBB28 void al::MiiSystem::destroy()
+func 0010A7F4 void nn::fnd::DateTime::setDate(s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second, s32 millisecond)
+func 00338D58 const sead::Matrix34f* nw::gfx::TransformNode::getWorldMtx()
+field PlayerAnimFrameCtrl 0 sead::FixedSafeString<128> mAnimName
+parent 003D9608 sead::Camera
+func 0024C12C u32 MiiIconDrawer::draw(MiiIcon* icon, MiiTexture* texture)
+slot C_003CE948 10 void move()
+slot C_003CE948 14 void setup()
+parent C_003D8064 C_003D85F0
+parent C_003D80A0 C_003D85F0
+parent C_003D8118 C_003D85F0
+parent C_003D8224 C_003D85F0
+func 00337610 bool al::RailRider::isReachedGoal()
+field al::CommandListPatcher 15 bool mIsPatchingNext
+func 0026F7AC bool al::rotateVecToVec(sead::Vector3f* out, const sead::Vector3f* from, const sead::Vector3f* to, f32 degree)
+func 00256334 void CourseSelectPlayer::setTargetCourse(s32 courseIndex, bool isRunOn)
+func 001D30BC void al::ActorActionKeeper::startAction(const char* actionName)
+func 00109264 sead::ArchiveRes* al::FileLoader::loadArchive(const sead::SafeString& path, sead::FileDevice* device)
+func 0028C29C sead::ArchiveRes* al::loadArchive(const sead::SafeString& path)
+func 00289E0C sead::ArchiveRes* al::ArchiveEntry::getResource()
+func 002A7B90 void nw::gfx::TransformAnimInterpolator::~TransformAnimInterpolator()
+func 002E38AC void sead::MemorySoundArchive::~MemorySoundArchive()
+func 0022CC0C void nw::lyt::Drawer::flush()
+slot nw::snd::internal::SoundArchiveLoader 0C const void* getFileAddressFromTable(u32 fileId)
+slot nw::snd::internal::SoundArchiveLoader 10 const void* getFileAddress(u32 fileId)
+func 0039AA38 void sead::RomSoundArchive::~RomSoundArchive()
+func 002E2718 void sead::RomSoundArchiveImpl::~RomSoundArchiveImpl()
+parent ItemDirector al::ISceneObj
+parent CameraShaker al::ISceneObj
+parent PlayerHolder al::ISceneObj
+parent GororiHolder al::ISceneObj
+parent al::CameraDirector al::ISceneObj
+parent CounterHolder al::ISceneObj
+parent GyroInput al::ISceneObj
+parent WaterFlowHolder al::ISceneObj
+parent BlockRailHolder al::ISceneObj
+parent StageInfo al::ISceneObj
+parent 003CE760 al::ISceneObj
+parent CommonLayoutHolder al::ISceneObj
+parent CourseSelectWorldIndex al::ISceneObj
+parent GameCountUpCoin GameCountUp
+parent GameCountUpTime GameCountUp
+parent C_003DAD44 PhotoFileReader
+func 001CE180 bool al::AnimPlayerSimple::updatePlaying()
+slot al::SoundPlayerCtrl 08 void updateVolume()
+slot al::SoundPlayerCtrl 10 const al::SoundControlParam* getParamConst()
+slot al::SoundPlayerCtrl 14 void setChanged()
+slot IThrowObj 00 bool isEnableThrow()
+slot PlayerWallTouchInfo_4 00 void reset()
+func 002DE230 sead::SZSDecompressor::~SZSDecompressor()
+func 002C1F1C void nw::snd::internal::driver::SoundThreadPlayerCallback::onBeginFrame()
+func 00100078 s32 _printf_percent_rest(PrintfState* state, s32 conversion, void** args)
+func 001000E8 s32 _printf_s(PrintfState* state, s32 conversion, void** args)
+func 00100100 s32 _printf_percent_end()

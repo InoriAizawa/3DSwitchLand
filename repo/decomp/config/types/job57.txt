@@ -1,0 +1,768 @@
+struct al::StageSeFxSend 8
+file F_0038282C System/StaticInitializersPackunFire
+file F_00384564 System/StaticInitializersNeedlePlant
+file F_00385CD4 System/StaticInitializersItemStateOnGround
+file F_00386DB4 System/StaticInitializersCecBox
+file F_00387FBC System/StaticInitializersTaskThread
+file F_00389AC8 System/StaticInitializersCounterMii
+file F_0038ACFC System/StaticInitializersCounterCoinController
+file F_0038C148 System/StaticInitializersStaffRollLayoutHolder
+file F_0038D7D4 System/StaticInitializersPoo
+note 00383E38 The priorities of the threads that load and save, counted from the main thread's: every file that includes them has its own copy.
+note 00386B94 A copy of the priorities of the threads that load and save (see initializeStaticThreadPriorities); the fifth is the second loading thread's.
+note 00385DB4 Named by what uses its vectors: Koopa::shootBeam, Koopa::hitCollisionPartsAround and rp::createKoopaParts.
+note 00383868 The unit vectors, identity matrices and grid positions of sead's headers, and what nw::eft and other files have at the top.
+note 0038B928 Which figure the player has after damage, and after getting an item (by the item's figure and the player's).
+note 0038E3FC Splits the bound command list so that the draw commands so far are flushed, whatever the list is set to.
+note 0038E4CC Writes the registers of everything that changed since the last draw.
+note 0038E55C Draws without a vertex buffer: every vertex goes attribute by attribute into the registers for immediate vertices, as numbers of 24 bits.
+note 0038F390 Without an array buffer the vertices go through drawVertices. The mode 0x6010 is one of the geometry shader's.
+note 0038595C Named by its place: nw::snd's BankFile stands there among files whose names have 12 letters.
+note 0038A3FC Named by its place: nw::snd's WaveSoundFile stands there, right after SequenceSound.
+note 00384DCC The list of all heaps of nw::ut (HeapBase).
+note 003834C0 The identity matrices of sead and the constants of its headers.
+note 00385400 Which folder holds the photos of which archive.
+note 0038CFA4 Fills in the numbers of the two lists of commands that prepare a screen for layouts: the viewport, the scissor box and the depth range, for the upper and the lower screen's size.
+note 0038B1BC The tag processors that text writers use until they get one of their own.
+note 00387E74 How far sounds are heard, squared, and how much of their priority they lose with the distance.
+note 0038C268 The nerves of WalkerStateFind and what it uses when nobody gives it a WalkerStateFindParam.
+note 00357628 The execute of the nerve sBunbunStateBattleNrvKouraAttack: the attack with the shell goes on until its state ends.
+note 0035E5D0 The execute of the nerve sBunbunStateBattleVs2NrvKouraAttack: the attack with the shell goes on until its state ends.
+note 00384D14 The type information of a class without a parent; 003862E0 and 00389168 set those of two of its children. No function asks for any of them.
+note 003858AC The type information of a class without a parent, among those of nw::gfx. Nothing asks for it.
+note 0038A2D4 The type information of an interface of nw::gfx (its file has 13 letters and stands between FragmentLight and ParticleModel); 0038AB2C and 0038B334 set those of two of its children. Nothing asks for any of them.
+note 0038AC00 Three classes of one file: the children of the interface of 0038A2D4, of CameraProjectionUpdater and of CameraViewUpdater. Nothing asks for them.
+note 0038344C An object with an empty table and two words that nothing uses.
+note 00384DA4 Nothing uses the word that it clears.
+note 003858F0 An object whose function ends the process; nothing uses it.
+note 00386EF0 The numbers 76.8 and 46.08; nothing uses them.
+note 00387E18 The size 192 x 320 and twice a half; nothing uses them.
+note 00387ED4 Nothing uses the number that it sets.
+note 00387F18 Nothing uses the word that it clears.
+note 00389298 An empty string with room for 256 characters; nothing uses it.
+note 0038A318 The vector (0, 0, 0, 1); nothing uses it.
+note 0038ABE8 Two numbers, 6 and 8, that nothing uses.
+note 0038D56C Nothing uses the number that it sets.
+note 0038D470 Sound replacers for the player's figures and four structs of 48 bytes; nothing uses them.
+note 0038D7D4 Unit vectors and points that nothing uses.
+field al::StageSeFxSend 0 s32 mAreaArg
+field al::StageSeFxSend 4 f32 mFxSend
+field nngx::ContextState 10 s32 mDrawMode
+field nngx::ContextState 14 s32 mLastDrawMode
+field nngx::ContextState 724 u32 mUsedAttributeNum
+field nngx::ContextState 728 s32 mUsedAttributes[12]
+field nngx::ProgramState 1770 s32 mLastFragmentOperationMode
+field WalkerStateWanderParam 40 sead::FixedSafeString<32> mWaitActionName
+field PlayerBindEndParam 4 const char* mFallAnimName
+func 0038282C void initPackunFireStatics()
+func 003828B8 void initPaneMovementShakeStatics()
+func 003828D0 void initPaneMovementSquashStatics()
+func 003828E8 void initPataKuriboStatics()
+func 00382940 void initPatanBoardStatics()
+func 00382998 void initPhotoAlbumStatics()
+func 00382A00 void initPlayerUtilStatics()
+func 00382A40 void initPresentBoxStatics()
+func 00382A8C void initRailDotEndStatics()
+func 00382AA4 void initRailDrawerStatics()
+func 00382ABC void initRestartObjStatics()
+func 00382B34 void initSpikeStickStatics()
+func 00382C0C void initStageSceneStatics()
+func 00382E00 void initSwingSpikeStatics()
+func 00382E38 void initTeresaRailStatics()
+func 00382EA0 void initTimerClockStatics()
+func 00382EB8 void initTitleSceneStatics()
+func 00382F80 void initTitleMenuStatics()
+func 00383008 void initTrampolineStatics()
+func 00383040 void initUpperBlockStatics()
+func 00383068 void initWanwanRootStatics()
+func 00383090 void initWarpPorterStatics()
+func 0038315C void initWindowSaveStatics()
+func 00383194 void initWooGanSandStatics()
+func 0038326C void initColliderStatics()
+func 00383290 void initDirectoryEntriesStatics()
+func 003832CC void initAppletStatics()
+func 003833F4 void initAptSessionStatics()
+func 00383408 void initCecSystemSessionStatics()
+func 0038341C void initCameraTypeInfo()
+func 00383434 void initWindowTypeInfo()
+func 0038347C void initEndianStatics()
+func 003834C0 void initMatrixStatics()
+func 00383868 void initVectorStatics()
+func 00383DF8 void initDspInterfaceStatics()
+func 00383E78 void initBombHeiTailStatics()
+func 00383F30 void initCandlestandStatics()
+func 00383F90 void initCoinChargerStatics()
+func 00383FD8 void initCoinCollectStatics()
+func 00384040 void initCountUpCoinStatics()
+func 00384078 void initGameCountUpStatics()
+func 00384090 void initCounterCoinStatics()
+func 00384100 void initDemoStarterStatics()
+func 00384160 void initGhostPlayerStatics()
+func 003841B8 void initGuideView3DStatics()
+func 00384210 void initKinokoOneUpStatics()
+func 00384298 void initKinokoSuperStatics()
+func 00384320 void initBarrelStatics()
+func 003843B8 void initKoopaPillarStatics()
+func 003843F0 void initKoopaSwitchStatics()
+func 00384448 void initKuriboTowerStatics()
+func 0038447C void initMarinePlantStatics()
+func 003844C4 void initNeedleBlockStatics()
+func 003844FC void initNeedleFloorStatics()
+func 00384564 void initNeedlePlantStatics()
+func 003845AC void initPhotoLayoutStatics()
+func 00384614 void initPlayerActorStatics()
+func 003848E8 void initPlayerConstStatics()
+func 0038492C void initTeresaGroupStatics()
+func 00384944 void initAreaLightStatics()
+func 00384CB4 void initCecDaemonStatics()
+func 00384D00 void initCfgSessionStatics()
+func 00384D28 void initPictureTypeInfo()
+func 00384D40 void initTextBoxTypeInfo()
+func 00384D58 void initHeapMgrStatics()
+func 00384DB8 void initSrvSessionStatics()
+func 00384DCC void initHeapBaseStatics()
+func 00384DFC void initBalanceTruckStatics()
+func 00384E34 void initBunbunStateBattleStatics()
+func 00384F44 void initCounterWorldStatics()
+func 00384F6C void initEnemyCounterStatics()
+func 00384F84 void initFallMapPartsStatics()
+func 00384FDC void initFileInfoStatics()
+func 00385034 void initGamaguchiKunStatics()
+func 00385288 void initGameOverMenuStatics()
+func 003852D0 void initGeneratorBoxStatics()
+func 00385318 void initGyroLauncherStatics()
+func 00385400 void initPhotoDirectoriesStatics()
+func 00385478 void initKillerMagnumStatics()
+func 003854D8 void initKinokoPoisonStatics()
+func 00385530 void initLavaConveyerStatics()
+func 003855A4 void initNeedleRollerStatics()
+func 003855DC void initPackunFlowerStatics()
+func 00385664 void initPatapataWingStatics()
+func 003856CC void initPauseMenuMapStatics()
+func 00385714 void initSoundEmitObjStatics()
+func 0038572C void initStaffRollFinStatics()
+func 00385778 void initStaffRollJobStatics()
+func 003857C4 void initWoodBoxTraceStatics()
+func 003857DC void initBreakModelStatics()
+func 00385804 void initMainStringStatics()
+func 0038583C void initWipeSimpleStatics()
+func 00385874 void initSystemTimeOffsetStatics()
+func 003858C0 void initMaterialTypeInfo()
+func 003858D8 void initSkeletonTypeInfo()
+func 00385928 void initBoundingTypeInfo()
+func 00385940 void initTickFrequencyStatics()
+func 0038595C void initBankFileStatics()
+func 00385980 void initReverbFilterSizeStatics()
+func 003859A4 void initBlockQuestionStatics()
+func 003859BC void initBlockRouletteStatics()
+func 003859E4 void initBoomerangBrosStatics()
+func 00385A9C void initBrosStateMoveStatics()
+func 00385AD4 void initClockMapPartsStatics()
+func 00385B48 void initCoinGeneratorStatics()
+func 00385B70 void initDemoDefaultStatics()
+func 00385BC8 void initDemoEndRollFlyControllerStatics()
+func 00385C10 void initInkOnScreenStatics()
+func 00385C9C void initItemGatheringStatics()
+func 00385CD4 void initItemStateOnGroundStatics()
+func 00385D1C void initItemStateFallLeafStatics()
+func 00385D44 void initJumpFlipBoardStatics()
+func 00385D6C void initKoopaDoorLastStatics()
+func 00385DB4 void initKoopaPartsStatics()
+func 00385E50 void initNeedleBarCoreStatics()
+func 00385E78 void initPeachForTitleStatics()
+func 00385ED0 void initRailDotDrawerStatics()
+func 00385EE8 void initSlideMapPartsStatics()
+func 00385F5C void initStaffRollNameStatics()
+func 00385FA8 void initStreetPassObjStatics()
+func 00385FFC void initSwingMapPartsStatics()
+func 00386024 void initTrampleSwitchStatics()
+func 0038605C void initWarpAreaPointStatics()
+func 00386110 void initWaterFlowCubeStatics()
+func 00386128 void initWheelMapPartsStatics()
+func 00386154 void initWindowConfirmStatics()
+func 0038619C void initWindowMessageStatics()
+func 00386204 void initFogDirectorStatics()
+func 00386258 void initLayoutAppearWaitStatics()
+func 003862A0 void initCameraSessionStatics()
+func 003862B4 void initSceneNodeTypeInfo()
+func 003862CC void initHidSessionStatics()
+func 003862F8 void initMicSessionStatics()
+func 0038630C void initNdmSessionStatics()
+func 00386320 void initWaveSoundTypeInfo()
+func 00386338 void initBlockBrickItemStatics()
+func 00386350 void initBlockStateItemStatics()
+func 003863A8 void initBlockNoteSuperStatics()
+func 0038644C void initBlockStateNoteStatics()
+func 00386494 void initCoinRedStarterStatics()
+func 003864EC void initCourseSelectBGStatics()
+func 00386534 void initDemoActorStatics()
+func 0038654C void initDokanWorldWarpStatics()
+func 00386594 void initFileSelectMenuStatics()
+func 003866FC void initGeneratorEnemyStatics()
+func 00386744 void initKoopaStateDashStatics()
+func 0038675C void initKoopaStateFallStatics()
+func 00386784 void initKoopaStateFireStatics()
+func 003867AC void initKoopaStateJumpStatics()
+func 003867E4 void initKoopaStateTurnJumpStatics()
+func 003867FC void initLiftGeyserStepStatics()
+func 003868A0 void initPhotoAlbumMenuStatics()
+func 003868F8 void initPlayerFireBallStatics()
+func 0038698C void initPlayerModelStatics()
+func 003869D0 void initPropellerBlockStatics()
+func 00386A54 void initRotateMapPartsStatics()
+func 00386A98 void initSeesawMapPartsStatics()
+func 00386AC4 void initSnowCoverStatics()
+func 00386AFC void initSnowCoverGrassStatics()
+func 00386B34 void initStartEventBattleShipStatics()
+func 00386B94 void initTitleSecondLoaderStatics()
+func 00386BD4 void initTrickHintPanelStatics()
+func 00386C1C void initWindowIntervalStatics()
+func 00386C54 void initWobbleMapPartsStatics()
+func 00386C6C void initSeUpdaterStatics()
+func 00386CE4 void initSleepHandlerStatics()
+func 00386DB4 void initCecBoxStatics()
+func 00386E34 void initAnimObjectTypeInfo()
+func 00386E48 void initWarningStatics()
+func 00386E84 void initSafeStringStatics()
+func 00386F38 void initBasicSoundTypeInfo()
+func 00386F4C void initBeatBlockHolderStatics()
+func 00386F84 void initBlockDragonBodyStatics()
+func 00386FBC void initBlockDragonHeadStatics()
+func 00387014 void initBlockDragonTailStatics()
+func 0038706C void initBoomerangFlowerStatics()
+func 003870D4 void initBrosStateAppearStatics()
+func 003870FC void initBunbunStateBattleVs2Statics()
+func 003871B4 void initButtonItemStockStatics()
+func 0038723C void initCandlestandFireStatics()
+func 00387254 void initCourseSelectMapStatics()
+func 0038728C void initDemoSwitchStatics()
+func 003872E4 void initEffectObjSensorStatics()
+func 0038730C void initEffectObjStreamStatics()
+func 00387324 void initEffectObjSwitchStatics()
+func 0038734C void initFloaterMapPartsStatics()
+func 003873A8 void initFrameOutCheckerStatics()
+func 003873E0 void initPlayerSoundReplacerStatics()
+func 00387424 void initGeneratorBoxHopStatics()
+func 0038747C void initGororiGeneratorStatics()
+func 003874E4 void initGuideMiiPresentStatics()
+func 00387520 void initItemStateAppearOnSpotStatics()
+func 00387538 void initKeyMoveMapPartsStatics()
+func 003875F4 void initKillerGeneratorStatics()
+func 0038761C void initKoopaStatePunchStatics()
+func 00387644 void initKoopaStateThrowGororiStatics()
+func 0038770C void initButtonGroupStatics()
+func 00387734 void initPackunInkBulletStatics()
+func 0038777C void initPhotoAlbumSceneStatics()
+func 003877E4 void initPlayerBoomerangStatics()
+func 003878AC void initPlayerFireBallAttackInfoStatics()
+func 003878C0 void initProductSequenceStatics()
+func 003879BC void initPunpunStateBattleVs1Statics()
+func 00387AA4 void initPunpunStateBattleVs2Statics()
+func 00387B9C void initPunpunStateBattleVs4Statics()
+func 00387C84 void initPunpunBoomerangStatics()
+func 00387CEC void initPunpunStateMoveStatics()
+func 00387D44 void initStartEventDoorStatics()
+func 00387D6C void initChainStatics()
+func 00387D94 void initTentenGeneratorStatics()
+func 00387DBC void initWalkerStateFallStatics()
+func 00387DE4 void initSphereMoveTriangleFilterStatics()
+func 00387E4C void initSoundArchiveAccessorStatics()
+func 00387E74 void initSoundEmitter3DStatics()
+func 00387EAC void initSwingMovementStatics()
+func 00387EE8 void initAnimBlenderTypeInfo()
+func 00387F00 void initParticleSetTypeInfo()
+func 00387F2C void initSceneObjectTypeInfo()
+func 00387F40 void initVertexLightTypeInfo()
+func 00387F58 void initNdmLockStatics()
+func 00387FE4 void initStreamSoundTypeInfo()
+func 00387FFC void initBlockTransparentStatics()
+func 00388024 void initBombHeiGeneratorStatics()
+func 0038803C void initBunbunMysteryBoxStatics()
+func 003880A4 void initCollapseMapPartsStatics()
+func 00388130 void initCounterMarioInfoStatics()
+func 00388188 void initCourseRoadStatics()
+func 003881C0 void initDemoEndRollStatics()
+func 00388278 void initDemoOpeningStatics()
+func 003882F0 void initGoAndReturnPartsStatics()
+func 00388394 void initHammerBrosHammerStatics()
+func 003883DC void initPhotoAllocatorsStatics()
+func 00388420 void initItemStateMoveStatics()
+func 00388458 void initItemStateAppearTakeOutStatics()
+func 00388470 void initKinopioTelescopeStatics()
+func 00388568 void initKoopaPillarBreakModelStatics()
+func 00388590 void initKoopaSequenceLv1Statics()
+func 00388618 void initKoopaSequenceLv2Statics()
+func 003886B0 void initKoopaSequenceLv3Statics()
+func 00388758 void initKoopaStateTailAttackStatics()
+func 00388780 void initKoopaStateThrowBarrelStatics()
+func 00388808 void initKuriboTailSearchStatics()
+func 003888E0 void initKuriboTowerChildStatics()
+func 00388B00 void initNoteObjGeneratorStatics()
+func 00388B74 void initPatapataWingWarperStatics()
+func 00388BCC void initPukupukuLoopRailStatics()
+func 00388C54 void initRailMoveMapPartsStatics()
+func 00388CB0 void initCounterTimeLimitStatics()
+func 00388CF8 void initSuperLeafSpecialStatics()
+func 00388D60 void initTreeAPlayerBinderStatics()
+func 00388F20 void initWalkerStateChaseStatics()
+func 00388FF0 void initKCHitInfoBufferStatics()
+func 00389014 void initShadowVolumeColorStatics()
+func 00389038 void initAmbientLightTypeInfo()
+func 00389050 void initGxlowStatics()
+func 00389180 void initAssertEventStatics()
+func 003891BC void initCalendarTimeStatics()
+func 00389330 void initVoiceManagerStatics()
+func 003893DC void initHeadphoneFilterStatics()
+func 00389404 void initBlockStateCoin10Statics()
+func 0038943C void initBlockQuestionLongStatics()
+func 003894A4 void initBoneRollerCoasterStatics()
+func 003894FC void initBunbunDamageTrackStatics()
+func 00389514 void initCoinRailGeneratorStatics()
+func 0038954C void initCourseSelectFrameStatics()
+func 003895A4 void initButtonLuigiStatics()
+func 003895EC void initCourseSelectMarioStatics()
+func 00389634 void initCourseSelectSceneStatics()
+func 003896CC void initCourseSelectWorldStatics()
+func 00389704 void initDemoPoleGoalStatics()
+func 0038971C void initEntranceCameraObjStatics()
+func 00389744 void initGeneratorBoxChildStatics()
+func 0038979C void initItemScaleParamStatics()
+func 003897EC void initKinopioHouseSceneStatics()
+func 003898C4 void initKoopaCollapseStepStatics()
+func 00389968 void initKoopaSequenceLastStatics()
+func 00389A90 void initKoopaStateHipDropStatics()
+func 00389AC8 void initCounterMiiStatics()
+func 00389AE0 void initMysteryBoxRuleObjStatics()
+func 00389B48 void initPackunTraceStatics()
+func 00389B60 void initPatanBoardStarterStatics()
+func 00389BA8 void initProductStateStageStatics()
+func 00389CB0 void initProductStateTitleStatics()
+func 00389DC8 void initPukupukuGeneratorStatics()
+func 00389E00 void initPunpunStateAttackStatics()
+func 00389E78 void initEnemyStateDownActionStatics()
+func 00389E90 void initStaffRollNintendoStatics()
+func 00389EC8 void initStartEventHurryUpStatics()
+func 00389F10 void initSwingNeedleRollerStatics()
+func 00389F38 void initItemCountUpTimerStatics()
+func 00389F50 void initWalkerStateAttackStatics()
+func 00389FFC void initWalkerStateWanderStatics()
+func 0038A0BC void initWipeCurtainStatics()
+func 0038A124 void initActorPoseKeeperStatics()
+func 0038A148 void initShadowVolumeQuadStatics()
+func 0038A188 void initFsServerStatics()
+func 0038A2A4 void initAnimEvaluatorTypeInfo()
+func 0038A2BC void initFragmentLightTypeInfo()
+func 0038A2E8 void initParticleModelTypeInfo()
+func 0038A300 void initParticleShapeTypeInfo()
+func 0038A344 void initSkeletalModelTypeInfo()
+func 0038A35C void initTransformNodeTypeInfo()
+func 0038A374 void initAudio3DMgrStatics()
+func 0038A3B0 void initMasterSettingsStatics()
+func 0038A3E4 void initSequenceSoundTypeInfo()
+func 0038A3FC void initWaveSoundFileStatics()
+func 0038A420 void initKickStoneStateHoleStatics()
+func 0038A438 void initAquariumSwimDebrisStatics()
+func 0038A450 void initBlockStateRouletteStatics()
+func 0038A478 void initCounterCollectCoinStatics()
+func 0038A4C0 void initCourseSelectCourseStatics()
+func 0038A55C void initCourseSelectLayoutStatics()
+func 0038A574 void initCourseSelectPlayerStatics()
+func 0038A60C void initEnemyStateBlowDownStatics()
+func 0038A6B8 void initKoopaFireGeneratorStatics()
+func 0038A6F0 void initKoopaStateDemoBlowDamageStatics()
+func 0038A758 void initKoopaStateDemoBattleEndStatics()
+func 0038A7F0 void initKoopaStateEndDemoStatics()
+func 0038A848 void initKoopaStateFireLongStatics()
+func 0038A8A8 void initButtonCursorStatics()
+func 0038A8F0 void initItemStockDirectorStatics()
+func 0038A9CC void initProductStateEndingStatics()
+func 0038AA80 void initEnemyStateJumpOutStatics()
+func 0038AAB8 void initRailMoveMovementStatics()
+func 0038AAD0 void initLookupTablesStatics()
+func 0038AB44 void initAudioPlayerStatics()
+func 0038AB80 void initAudioSystemStatics()
+func 0038AC38 void initBoundRenderBufferStatics()
+func 0038AC6C void initBlockQuestionFlyingStatics()
+func 0038ACD4 void initCandlestandObserverStatics()
+func 0038ACFC void initCounterCoinControllerStatics()
+func 0038AD54 void initStageClearInfoStatics()
+func 0038ADAC void initDemoLastLetterStatics()
+func 0038ADE4 void initFugumannenGeneratorStatics()
+func 0038AE1C void initItemStateAppearPopUpAboveStatics()
+func 0038AE44 void initItemStateAppearPopUpForwardStatics()
+func 0038AE6C void initKeyMoveAndFallPartsStatics()
+func 0038AF58 void initKoopaStateJumpSuperStatics()
+func 0038AF90 void initProductStateOpeningStatics()
+func 0038B014 void initPunpunStateDownStatics()
+func 0038B04C void initSwitchSlideMapPartsStatics()
+func 0038B0D8 void initWindowConfirmSingleStatics()
+func 0038B110 void initBgmLineDirectorStatics()
+func 0038B128 void initBgmDirectorStatics()
+func 0038B1A4 void initHomeNixSignStatics()
+func 0038B1BC void initTagProcessorStatics()
+func 0038B270 void initCommandHeadersStatics()
+func 0038B31C void initHemiSphereLightTypeInfo()
+func 0038B34C void initParticleEmitterTypeInfo()
+func 0038B364 void initGyroscopeStatics()
+func 0038B4C0 void initParticleVertexStartsStatics()
+func 0038B514 void initHardwareManagerStatics()
+func 0038B600 void initAttackRevolvingPanelStatics()
+func 0038B628 void initBlockDragonStatics()
+func 0038B690 void initBombHeiTailGeneratorStatics()
+func 0038B6B8 void initCameraDashAngleTunerStatics()
+func 0038B700 void initPropellerCameraStatics()
+func 0038B788 void initDemoLuigiLetterStatics()
+func 0038B7C0 void initDemoLuigiRescueStatics()
+func 0038B7D8 void initEffectObjWaterColumnStatics()
+func 0038B7F0 void initGeneratorBoxHopChildStatics()
+func 0038B828 void initKoopaStateDashAttackStatics()
+func 0038B850 void initKoopaStateDemoBattleMiddleStatics()
+func 0038B868 void initButtonHoldStatics()
+func 0038B8B0 void initButtonDecideStatics()
+func 0038B928 void initFigureAfterDamageStatics()
+func 0038BA60 void initPlayerBoomerangAttackInfoStatics()
+func 0038BA74 void initEnemyStateAirDamageStatics()
+func 0038BACC void initPunpunStateShellAttackStatics()
+func 0038BB74 void initRollingShakeMapPartsStatics()
+func 0038BB9C void initStartEventFirstStageStatics()
+func 0038BBD4 void initSwitchRotateMapPartsStatics()
+func 0038BBFC void initAnimInterpolatorTypeInfo()
+func 0038BC14 void initBasicSkeletonTypeInfo()
+func 0038BC2C void initTextWorkBufferStatics()
+func 0038BCB0 void initBunbunAndPunpunTagObjStatics()
+func 0038BD08 void initBunbunStateSpinAttackStatics()
+func 0038BD50 void initCoinRailMoveGeneratorStatics()
+func 0038BD78 void initCollapseBreakMapPartsStatics()
+func 0038BDEC void initCourseMiniatureStatics()
+func 0038BE34 void initEffectObjBreathBubbleStatics()
+func 0038BE7C void initEnemyStatePressDownStatics()
+func 0038BED4 void initGroundRiserAttachmentStatics()
+func 0038BF4C void initHammerBrosStateAttackStatics()
+func 0038BFB4 void initPhotoListUpdaterStatics()
+func 0038C068 void initKoopaStateDemoBattleStartStatics()
+func 0038C0A0 void initPukupukuFromGeneratorStatics()
+func 0038C108 void initPunpunStageDamageFireStatics()
+func 0038C120 void initPunpunStateDemoAppearStatics()
+func 0038C148 void initStaffRollLayoutHolderStatics()
+func 0038C1B8 void initStartEventLuigiPrisonStatics()
+func 0038C220 void initVisibleSwitchMapPartsStatics()
+func 0038C268 void initWalkerStateFindStatics()
+func 0038C320 void initItemStateScaleStatics()
+func 0038C3C0 void initBaseAnimEvaluatorTypeInfo()
+func 0038C3D8 void initCameraViewUpdaterStatics()
+func 0038C444 void initMaterialActivatorTypeInfo()
+func 0038C45C void initRotateViewUpdaterTypeInfo()
+func 0038C474 void initSoundHeapStatics()
+func 0038C4B0 void initDspMasterSettingsStatics()
+func 0038C4E4 void initBoomerangBrosBoomerangStatics()
+func 0038C558 void initBunbunStateKouraAttackStatics()
+func 0038C5D0 void initCameraVerticalAbsorberStatics()
+func 0038C618 void initCourseSelectWorldButtonStatics()
+func 0038C650 void initDemoWorldIntervalStatics()
+func 0038C6A8 void initSoundListenerTargetsStatics()
+func 0038C6FC void initKoopaStateReappearStatics()
+func 0038C754 void initKoopaStateFirePlayerStatics()
+func 0038C7CC void initKoopaStateJumpHorizontalStatics()
+func 0038C804 void initKoopaStateJumpVerticalStatics()
+func 0038C83C void initProductStateMysteryBoxStatics()
+func 0038C924 void initRollingReflectMapPartsStatics()
+func 0038C94C void initSaveDataAccessSequenceStatics()
+func 0038C9D4 void initTitleSceneStateStreetPassStatics()
+func 0038CAEC void initIMaterialActivatorTypeInfo()
+func 0038CB00 void initParticleCollectionTypeInfo()
+func 0038CB18 void initPointViewportStatics()
+func 0038CB4C void initBlockStateCoinRandom10Statics()
+func 0038CB84 void initFugumannenFromGeneratorStatics()
+func 0038CBF4 void initStageSceneStateGameOverStatics()
+func 0038CC5C void initActorStateParabolicMoveStatics()
+func 0038CC74 void initBlockDragonQuestionBlockStatics()
+func 0038CCCC void initBoomerangBrosStateAttackStatics()
+func 0038CD44 void initProductStateCourseSelectStatics()
+func 0038CE5C void initProductStateKinopioGameOverStatics()
+func 0038CECC void initProductStateKinopioHouseStatics()
+func 0038CFA4 void initExecutorListLayoutDrawStatics()
+func 0038D2E4 void initSimpleLayoutAppearWaitStatics()
+func 0038D30C void initAimTargetViewUpdaterTypeInfo()
+func 0038D324 void initBridgePukupukuBreakBridgeStatics()
+func 0038D34C void initStageSeStatics()
+func 0038D378 void initCoinPopUpGatheringObserverStatics()
+func 0038D3B0 void initCourseSelectStateExitStatics()
+func 0038D428 void initKinopioHousePresentMessageStatics()
+func 0038D514 void initSoundReplacerStatics()
+func 0038D53C void initOrthoProjectionUpdaterTypeInfo()
+func 0038D554 void initTransformAnimEvaluatorTypeInfo()
+func 0038D584 void initCourseSelectStateStartStatics()
+func 0038D69C void initSimpleLayoutAppearWaitEndStatics()
+func 0038D6D4 void initCameraProjectionUpdaterStatics()
+func 0038D700 void initLookAtTargetViewUpdaterTypeInfo()
+func 0038D718 void initSceneEnvironmentSettingTypeInfo()
+func 0038D730 void initSimpleMaterialActivatorTypeInfo()
+func 0038D748 void initCollectCoinBoardStatics()
+func 0038D7A4 void initPunpunStageDamageLineStatics()
+func 0038D7BC void initFrustumProjectionUpdaterTypeInfo()
+func 0038D840 void initParticleMaterialActivatorTypeInfo()
+func 0038D858 void initTransformAnimInterpolatorTypeInfo()
+func 0038D870 void initPerspectiveProjectionUpdaterTypeInfo()
+func 0038D888 void initDriverCommandLockStatics()
+func 0038D8D0 void initBugStatics()
+func 0038D978 void initPooStatics()
+func 0038DAA8 void initBirdStatics()
+func 0038DAF0 void initCoinStatics()
+func 0038DB38 void initIndyStatics()
+func 0038DBF0 void initPoleStatics()
+func 0038DCCC void initRopeStatics()
+func 0038DEE0 void initDokanStatics()
+func 0038DFA0 void initGessoStatics()
+func 0038E050 void initGrassStatics()
+func 0038E0A8 void initKaronStatics()
+func 0038E25C void initLuigiStatics()
+func 0038E2E4 void initPeachStatics()
+func 0038E34C void initPlantStatics()
+func 0038E3A4 void initTreeAStatics()
+func 0036BC3C void rp::calcFigureAfterGetItem(PlayerFigure* outFigure, s32 self, const PlayerFigure& itemFigure, const PlayerFigure& figure)
+func 0038E3FC void nngx::flushDrawCmdlist()
+func 0038E4CC void nngx::updateDirtyStates()
+func 0038E55C u32* nngx::drawVertices(s32 num, s32 indexSize, s32 first, bool isUseIndex)
+func 0038EE68 static void glCompressedTexImage2D(s32 target, s32 level, s32 internalFormat, s32 width, s32 height, s32 border, s32 imageSize, const void* data)
+func 0038F020 static void glDeleteBuffers(s32 num, const s32* buffers)
+func 0038F390 static void glDrawArrays(s32 mode, s32 first, s32 count)
+func 00384D14 void initTypeInfo_00384D14()
+func 003858AC void initTypeInfo_003858AC()
+func 003862E0 void initTypeInfo_003862E0()
+func 00389168 void initTypeInfo_00389168()
+func 0038A2D4 void initTypeInfo_0038A2D4()
+func 0038AB2C void initTypeInfo_0038AB2C()
+func 0038B334 void initTypeInfo_0038B334()
+func 0038AC00 void initTypeInfos_0038AC00()
+var 0042FED8 alNerveFunction::NerveActionCollector sSpikeStickNerveActionCollector
+var 004304AC alNerveFunction::NerveActionCollector sBarrelNerveActionCollector
+var 0042FD58 alNerveFunction::NerveActionCollector sLavaConveyerNerveActionCollector
+var 0042FC7C alNerveFunction::NerveActionCollector sClockMapPartsNerveActionCollector
+var 004303EC alNerveFunction::NerveActionCollector sInkOnScreenNerveActionCollector
+var 0042FECC alNerveFunction::NerveActionCollector sSlideMapPartsNerveActionCollector
+var 0042FFA4 alNerveFunction::NerveActionCollector sWheelMapPartsNerveActionCollector
+var 0042FD64 alNerveFunction::NerveActionCollector sLiftGeyserStepNerveActionCollector
+var 00424AFC alNerveFunction::NerveActionCollector sPlayerFireBallNerveActionCollector
+var 0042FEB4 alNerveFunction::NerveActionCollector sRotateMapPartsNerveActionCollector
+var 0042FEC0 alNerveFunction::NerveActionCollector sSeesawMapPartsNerveActionCollector
+var 0042FCD4 alNerveFunction::NerveActionCollector sFloaterMapPartsNerveActionCollector
+var 0042FD28 alNerveFunction::NerveActionCollector sKeyMoveMapPartsNerveActionCollector
+var 0042FCAC alNerveFunction::NerveActionCollector sCollapseMapPartsNerveActionCollector
+var 0042FCE0 alNerveFunction::NerveActionCollector sGoAndReturnPartsNerveActionCollector
+var 0042FD7C alNerveFunction::NerveActionCollector sNoteObjGeneratorNerveActionCollector
+var 0042FDC8 alNerveFunction::NerveActionCollector sRailMoveMapPartsNerveActionCollector
+var 0042FD4C alNerveFunction::NerveActionCollector sKoopaCollapseStepNerveActionCollector
+var 0042FD1C alNerveFunction::NerveActionCollector sKeyMoveAndFallPartsNerveActionCollector
+var 0042FF2C alNerveFunction::NerveActionCollector sSwitchSlideMapPartsNerveActionCollector
+var 0042FCA0 alNerveFunction::NerveActionCollector sCollapseBreakMapPartsNerveActionCollector
+var 003F0720 nw::ut::internal::RuntimeTypeInfo sCameraTypeInfo
+var 003F093C nw::ut::internal::RuntimeTypeInfo sWindowTypeInfo
+var 003F0930 nw::ut::internal::RuntimeTypeInfo sPictureTypeInfo
+var 003F092C nw::ut::internal::RuntimeTypeInfo sPaneTypeInfo
+var 003F14EC nw::ut::internal::RuntimeTypeInfo sMaterialTypeInfo
+var 003F1518 nw::ut::internal::RuntimeTypeInfo sSkeletonTypeInfo
+var 003F077C nw::ut::internal::RuntimeTypeInfo sBoundingTypeInfo
+var 003F0730 nw::ut::internal::RuntimeTypeInfo sSceneNodeTypeInfo
+var 003F1530 nw::ut::internal::RuntimeTypeInfo sWaveSoundTypeInfo
+var 003F1A84 nw::ut::internal::RuntimeTypeInfo sAnimObjectTypeInfo
+var 003F097C nw::ut::internal::RuntimeTypeInfo sBasicSoundTypeInfo
+var 003F145C nw::ut::internal::RuntimeTypeInfo sAnimBlenderTypeInfo
+var 003F1A94 nw::ut::internal::RuntimeTypeInfo sParticleSetTypeInfo
+var 003F1510 nw::ut::internal::RuntimeTypeInfo sSceneObjectTypeInfo
+var 003F0694 nw::ut::internal::RuntimeTypeInfo sAnimEvaluatorTypeInfo
+var 003F1500 nw::ut::internal::RuntimeTypeInfo sParticleModelTypeInfo
+var 003F0738 nw::ut::internal::RuntimeTypeInfo sTransformNodeTypeInfo
+var 003F1A8C nw::ut::internal::RuntimeTypeInfo sLightTypeInfo
+var 003F0724 nw::ut::internal::RuntimeTypeInfo sModelTypeInfo
+var 003F14F8 nw::ut::internal::RuntimeTypeInfo sParticleEmitterTypeInfo
+var 003F1460 nw::ut::internal::RuntimeTypeInfo sAnimInterpolatorTypeInfo
+var 003F0734 nw::ut::internal::RuntimeTypeInfo sBasicSkeletonTypeInfo
+var 003F1464 nw::ut::internal::RuntimeTypeInfo sBaseAnimEvaluatorTypeInfo
+var 003EF6C4 nw::ut::internal::RuntimeTypeInfo sCameraViewUpdaterTypeInfo
+var 003F14F0 nw::ut::internal::RuntimeTypeInfo sMaterialActivatorTypeInfo
+var 003F1508 nw::ut::internal::RuntimeTypeInfo sRotateViewUpdaterTypeInfo
+var 003F1A88 nw::ut::internal::RuntimeTypeInfo sIMaterialActivatorTypeInfo
+var 003F1D40 nw::ut::internal::RuntimeTypeInfo sParticleCollectionTypeInfo
+var 003F14F4 nw::ut::internal::RuntimeTypeInfo sOrthoProjectionUpdaterTypeInfo
+var 003EF6B8 nw::ut::internal::RuntimeTypeInfo sCameraProjectionUpdaterTypeInfo
+var 003F14E8 nw::ut::internal::RuntimeTypeInfo sLookAtTargetViewUpdaterTypeInfo
+var 003F1514 nw::ut::internal::RuntimeTypeInfo sSimpleMaterialActivatorTypeInfo
+var 003F1470 nw::ut::internal::RuntimeTypeInfo sFrustumProjectionUpdaterTypeInfo
+var 003F14FC nw::ut::internal::RuntimeTypeInfo sParticleMaterialActivatorTypeInfo
+var 003F1520 nw::ut::internal::RuntimeTypeInfo sTransformAnimInterpolatorTypeInfo
+var 003F1504 nw::ut::internal::RuntimeTypeInfo sPerspectiveProjectionUpdaterTypeInfo
+var 003EFA20 al::StageSeFxSend sStageSeFxSends[4]
+var 0041E334 sead::Vector3f sShadowSizeRateOnGround
+var 0041E340 sead::Vector3f sShadowSizeRateInAir
+var 0042FDA4 sead::Vector3f sPresentBoxMiiIconOffset
+var 0042FEE4 sead::Vector3f sSpikeStickBodyEndOffset
+var 0042FEF0 sead::Vector3f sSpikeStickStopEffectOffset
+var 0042AC18 sead::Color4f sStageSceneMissColor
+var 0042F9FC sead::Vector3f sTeresaRailCoinOffset
+var 0042FF88 PlayerBindEndParam sWarpPorterBindEndParam
+var 004264C0 sead::Vector3f sDefaultGroundNormal
+var 0042F4D4 sead::Vector3f sBombHeiTailCoinOffset
+var 004304B8 sead::Vector3f sBarrelHoldRotateDegree
+var 0042494C sead::Vector3f sWearBoxTailOffset
+var 0042AC28 al::LightParam sDefaultPlayerLightParam
+var 0042AC88 al::LightParam sDefaultCharaLightParam
+var 0042ACE8 al::LightParam sDefaultObjLightParam
+var 0042AD48 al::LightParam sDefaultMapLightParam
+var 003F73C4 sead::Arena sDefaultArena
+var 0042F510 sead::Vector3f sGamaguchiKunCoinOffset
+var 0042F51C sead::Vector3f sGamaguchiKunItemOffset
+var 0042F528 sead::Vector3f sGamaguchiKunItemDir
+var 0042F534 WalkerStateParam sGamaguchiKunWalkerStateParam
+var 0042F554 WalkerStateWanderParam sGamaguchiKunWalkerStateWanderParam
+var 0042F5C0 EnemyStateBlowDownParam sGamaguchiKunBlowDownParam
+var 0042FCF8 sead::Vector3f sGyroLauncherLaunchOffset
+var 003F138C const char16* sPhotoDirectoryPaths[4]
+var 0042F7B4 EnemyStatePressDownParam sKillerMagnumHipDropDownParam
+var 003E263C sead::SafeString sMainString
+var 0042FFC8 sead::Vector3f sKoopaBeamOffset
+var 0042FFEC sead::Vector3f sKoopaHitCheckOffset
+var 0042FEFC sead::Vector3f sStreetPassCoinPositions[4]
+var 0042FF44 PlayerBindEndParam sWarpAreaPointBindEndParam
+var 00426ADC al::FogParam sDefaultFogParam
+var 0042FC3C PlayerBindEndParam sBlockNoteSuperBindEndParam
+var 00424B08 sead::Vector3f sFireBallBoundUpDir
+var 004303D4 sead::Vector3f sGuideMiiPresentBackOffset
+var 003F1A78 f32 sMaxEmitDistanceSq
+var 003F1A7C f32 sEmitPriorityRate
+var 003F2E20 al::SwingMovementNrvMove sSwingMovementNrvMove
+var 003F2E24 al::SwingMovementNrvStop sSwingMovementNrvStop
+var 003F3624 sead::WSafeString sEmptyWideString
+var 004264DC al::KCHitInfo sKCHitInfos[128]
+var 00424F38 sead::Vector3f sDefaultShadowVolumeColor
+var 003EF1B8 s32 sMonths[12]
+var 003EF1E8 s32 sDefaultYear
+var 003EF1EC s32 sDefaultMonth
+var 003EF1F0 s32 sDefaultDay
+var 003EF1F4 s32 sDefaultHour
+var 003EF1F8 s32 sDefaultMinute
+var 003EF1FC s32 sDefaultSecond
+var 003EF200 HeadphoneBiquadFilterCallback sHeadphoneBiquadFilterCallback
+var 0042FC58 sead::Vector3f sBlockQuestionLongCoinOffsets[2]
+var 0042F290 sead::Vector3f sItemCoinOffset
+var 00424F2C sead::Vector3f sDefaultGravity
+var 003EF88C sead::SafeString sAudio3DMgrName
+var 003EF894 sead::SafeString sAudioPlayerName
+var 003EF89C sead::SafeString sAudioSystemName
+var 003F0990 sead::SafeString sSoundHeapName
+var 003F1534 nw::snd::internal::AdshrCurve sWaveSoundDefaultAdshrCurve
+var 0042F26C sead::Vector3f sCourseMiniatureOffset
+var 0042F278 sead::Vector3f sSignboardMiniatureOffset
+var 0042F284 sead::Vector3f sCourseMiiIconOffset
+var 00430040 EnemyStateBlowDownParam sEnemyStateBlowDownParamDefault
+var 0043005C EnemyStateBlowDownParam sEnemyStateBlowDownParamStrong
+var 00430078 EnemyStatePressDownParam sEnemyStatePressDownParamDefault
+var 004302DC WalkerStateFindParam sWalkerStateFindParamDefault
+var 004303E0 sead::Vector3f sKoopaTrueFormOffset
+var 00430428 sead::Vector3f sKoopaBarrelOffsetStart
+var 00430434 sead::Vector3f sKoopaBarrelOffsetEnd
+var 0043044C sead::Vector3f sFireLongMouthOffset
+var 00430458 sead::Vector3f sFireLongPlayerOffset
+var 00430464 sead::Vector3f sFirePlayerMouthOffset
+var 00430470 sead::Vector3f sFirePlayerPlayerOffset
+var 00426478 sead::Vector3f sItemStockTransEnd
+var 00426484 sead::Vector3f sItemStockTransMiddle
+var 0042A4DC nw::snd::Sound3DEngine sDefaultSound3DEngine
+var 003F360C s32 sTagProcessorGuard
+var 003F3614 s32 sWideTagProcessorGuard
+var 003F3618 nw::font::WideTagProcessorBase sWideTagProcessor
+var 003EF850 nw::snd::internal::BiquadFilterLpf sBiquadFilterLpf
+var 003EF854 nw::snd::internal::BiquadFilterHpf sBiquadFilterHpf
+var 003EF858 nw::snd::internal::BiquadFilterBpf512 sBiquadFilterBpf512
+var 003EF85C nw::snd::internal::BiquadFilterBpf1024 sBiquadFilterBpf1024
+var 003EF860 nw::snd::internal::BiquadFilterBpf2048 sBiquadFilterBpf2048
+var 00424A1C PlayerFigure sFigureAfterDamage[7]
+var 00424A38 PlayerFigure sFigureAfterGetItem[49]
+var 0042AC0C sead::Vector3f sBreathBubbleTopOffset
+var 003F154C SoundListenerTargetPlayer sSoundListenerTargetPlayer
+var 003F1214 u16 sLayoutDrawScreenWidth
+var 003F1216 u16 sLayoutDrawScreenHeight
+var 0042FFB0 sead::Vector3f sCollectCoinBoardOffset
+var 0042F9A8 sead::Vector3f sPooThrowOffset
+var 0042F9B4 sead::Vector3f sPooSpannerThrowVelocity
+var 0042F9CC sead::Vector3f sPooCoinThrowVelocity
+var 0042F9E4 sead::Vector3f sPooBombHeiThrowVelocity
+var 0042FD88 PlayerBindEndParam sPoleBindEndParam
+var 0043001C sead::Vector3f sBlockDragonCoinOffset
+var 004300D0 WalkerStateParam sKuriboTowerChildWalkerStateParam
+var 004300F0 WalkerStateFindParam sKuriboTowerChildWalkerStateFindParam
+var 00430128 WalkerStateChaseParam sKuriboTowerChildWalkerStateChaseParam
+var 00430198 WalkerStateWanderParam sKuriboTowerChildWalkerStateWanderParam
+var 00430204 WalkerStateAttackParam sKuriboTowerChildWalkerStateAttackParam
+var 00430380 PlayerBindEndParam sTreeAJumpBindEndParam
+var 0043039C PlayerBindEndParam sTreeAHandStandJumpBindEndParam
+var 004303B8 PlayerBindEndParam sTreeALandBindEndParam
+var 0042600C sead::AssertEvent sAssertEvent
+var 003E261C s32 sMainThreadPriority
+var 003E23CC s32 sFrameworkThreadPriority
+var 003EF564 s32 sProductSequenceThreadPriorities[7]
+var 003EFF8C s32 sTitleSecondLoaderThreadPriorities[7]
+var 003F0020 s32 sProductStateEndingThreadPriorities[7]
+var 003F00F8 s32 sProductStateOpeningThreadPriorities[7]
+var 003F00CC s32 sProductStateMysteryBoxThreadPriorities[7]
+var 003EFFE8 s32 sProductStateCourseSelectThreadPriorities[7]
+var 003F0048 s32 sProductStateKinopioGameOverThreadPriorities[7]
+var 003F0088 s32 sProductStateKinopioHouseThreadPriorities[7]
+var 00430750 sead::Vector4f sUnitX
+var 00430760 sead::Vector4f sUnitY
+var 00430770 sead::Vector4f sUnitZ
+var 003F0144 s32 sProductStateStageThreadPriorities[5]
+var 003F0194 s32 sProductStateTitleThreadPriorities[5]
+var 0042AF68 s32 sPhotoListEnterFuncs[8]
+var 0042AF88 s32 sPhotoListExitFuncs[8]
+var 0042AFA8 s32 sPhotoListUpdateFuncs[8]
+var 003F121A u16 sLayoutDrawBottomScreenWidth
+var 003F121C u16 sLayoutDrawBottomScreenHeight
+var 003F136C const char* sPhotoPrivateDirectories[2]
+var 003F1218 bool sLayoutDrawUsesDepth24
+var 003F121E bool sLayoutDrawBottomUsesDepth24
+var 003F2E48 BunbunStateBattleNrvKouraAttack sBunbunStateBattleNrvKouraAttack
+var 003F2E74 BunbunStateBattleVs2NrvKouraAttack sBunbunStateBattleVs2NrvKouraAttack
+var 003F2818 GroundRiserAttachmentNrvAppear sGroundRiserAttachmentNrvAppear
+var 003F1AC0 nw::ut::internal::RuntimeTypeInfo sTypeInfo_003F1AC0
+var 003F1A90 nw::ut::internal::RuntimeTypeInfo sTypeInfo_003F1A90
+var 003F1ABC nw::ut::internal::RuntimeTypeInfo sTypeInfo_003F1ABC
+var 003F1AC4 nw::ut::internal::RuntimeTypeInfo sTypeInfo_003F1AC4
+var 003EF6C8 nw::ut::internal::RuntimeTypeInfo sTypeInfo_003EF6C8
+var 003F072C nw::ut::internal::RuntimeTypeInfo sTypeInfo_003F072C
+var 003F0728 nw::ut::internal::RuntimeTypeInfo sTypeInfo_003F0728
+var 003EF194 nw::ut::internal::RuntimeTypeInfo sTypeInfo_003EF194
+var 003EF198 nw::ut::internal::RuntimeTypeInfo sTypeInfo_003EF198
+var 003EF19C nw::ut::internal::RuntimeTypeInfo sTypeInfo_003EF19C
+local 0038E3FC commandList=0,0.1.r0
+local 0038E438 commandList=0,0.4.r4 request=0,0.8.r12
+local 0038E4CC state=0,0.1.r4
+local 0038E55C state=0,0.6.r1 command=0,0.11.r1 beginCommand=1f,0.3.r1 endCommand=10e,0.2.r0 attribute=35,0.1.r2 array=35,0.3.r2 index=68,1.2.r5 drawnAttribute=77,0.1.r0 attributeState=77,0.3.r0 drawnArray=77,0.4.r1 source=80,1.2.r0 types=b98 componentNums=b68 type=8b,0.1.r1 componentNum=ce,0.1.r12 values=bbc packedValues=bac registerValues=bd8 sourceBuffer=bcc valuePtr=dd,0.0.r2 packedPtr=dd,0.1.r1 valueBits=df,0.0.s0 exponent=df,0.3.r3 isNext=109,1.0.r0 lastValue=96,0.6.s0
+local 0038EA58 state=0,0.6.r2 command=0,0.5.r3 commandEnd=0,0.7.r4 dirtyFlags=ac,0.2.r0 stencilTestRegister=b5,0.2.r0 nextStencilTestRegister=b8,1.0.r0 isCullFront=db,1.0.r0 isFrontCounterClockwise=df,1.0.r4 depthTestRegister=1f,0.2.r0 nextDepthTestRegister=22,1.0.r0
+local 0038EE68 state=0,0.7.r4 format=b28 isNative=b2c memoryFlags=0,0.13.r3 texture=58,0.1.r6 dirtyBit=45,0.2.r0
+local 0038F020 nodeId=15,0.0.r2 id=b,0.0.r0 state=0,0.4.r7 bufferState=e,0.0.r1 prev=e,0.2.r12 node=e,0.4.r4 arrayIndex=36,0.0.r0 arrayState=37,0.2.r2 arrayBufferId=3e,0.2.F1 freeId=46,0.0.r0 storageDeallocator=73,0.2.r12 dataDeallocator=5b,0.0.r12 deallocator=7d,0.0.r12
+local 0038F230 state=0,0.1.r3 depthTest=7,0.6.r1 gasDepthFunc=1a,0.1.r1 command=39,0.2.r1
+local 0038F390 state=5,0.2.r4 triangleMode=0,0.2.F1 enabledTextures=51,0.1.r7 command=27,0.0.r0 drawCommand=7d,0.0.r0 indexCommand=68,0.6.r0 endCommand=de,0.0.r0 geometryEndCommand=eb,0.0.r0 commandEnd=27,0.1.r2 indexCommandEnd=68,0.3.r2
+local 0038F7C4 state=0,0.1.r1 cullMode=1e,1.0.r0 commandEnd=7,0.5.r12 command=7,0.6.r2 isCullFront=17,1.0.r1 isFrontCounterClockwise=1b,1.0.r0
+local 0038F888 buffer=a,1.0.r0 nodeIndex=18,0.1.r1 node=18,0.2.r11 nodeId=23,0.1.F0 id=23,0.1.F1 isUsed=30,0.2.r12 nextNodeId=35,0.1.F0 wantedId=35,0.1.F1 allocator=7,0.1.r12 nextId=11,0.8.r3 bufferState=11,0.9.r10
+local 0038CFA4 scaleXBits=0,0.16.r0 scaleX=0,0.17.r2 exponentX=17,0.0.r0 biasedExponentX=17,0.3.r3 height=23,0.8.r1 scaleYBits=23,0.12.r0 scaleY=23,0.13.r2 biasedExponentY=33,0.0.r12 exponentY=33,0.2.r0 width=40,0.3.r0 bottomScaleXBits=61,0.19.r0 bottomScaleX=77,1.0.r1 bottomBiasedExponentX=78,0.0.r3 bottomExponentX=78,0.2.r0 bottomHeight=85,0.8.r1 bottomScaleYBits=85,0.12.r0 bottomScaleY=85,0.13.r2 bottomBiasedExponentY=95,0.0.r12 bottomExponentY=95,0.2.r0 bottomWidth=a2,0.3.r0
+local 00384CB4 oldValue=6,0.0.r2 isFailed=6,0.1.r3
+local 00386CE4 oldValue=6,0.0.r2 isFailed=6,0.1.r3
+local 00386DB4 oldBoxValue=6,0.0.r2 isBoxFailed=6,0.1.r3 oldBufferValue=12,0.0.r2 isBufferFailed=12,0.1.r3
+local 00387F58 oldValue=6,0.0.r2 isFailed=6,0.1.r3
+local 00389050 oldValue=6,0.0.r2 isFailed=6,0.1.r3 oldValue2=12,0.0.r2 isFailed2=12,0.1.r3
+local 0038A188 oldValue=e,0.0.r2 isFailed=e,0.1.r3
+local 0038D888 oldValue=5,0.0.r2 isFailed=5,0.1.r4
+local 00389330 voiceSlot=10,0.1.r7 newVoice=b,1.0.r0 newVoiceImpl=15,1.0.r0
+local 00387E74 maxDistance=0,0.2.s0
+local 0038B1BC wideGuard=11,0.1.r0
+local 00383E38 mainPriority=0,0.1.r1
+local 00386B94 mainPriority=0,0.1.r1
+local 003878C0 mainPriority=0,0.1.r1
+local 00389BA8 mainPriority=0,0.1.r1
+local 00389CB0 mainPriority=0,0.1.r1
+local 0038A9CC mainPriority=0,0.1.r1
+local 0038AF90 mainPriority=0,0.1.r1
+local 0038C83C mainPriority=0,0.1.r1
+local 0038CD44 mainPriority=0,0.1.r1
+local 0038CE5C mainPriority=0,0.1.r1
+local 0038CECC mainPriority=0,0.1.r1

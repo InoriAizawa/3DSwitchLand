@@ -30,6 +30,7 @@ import analyze  # noqa: E402
 import emit_arm  # noqa: E402
 import emit_thumb  # noqa: E402
 from emit_arm import Unsupported  # noqa: E402
+import decomp_code  # noqa: E402
 
 
 class Region:
@@ -40,6 +41,9 @@ class Region:
         self.gotos = set()
         self.interpret = {}   # address -> reason
         self.name = 'R_%08X_%d' % (entry, thumb)
+        # A decompiled function's (decomp_code.py): the analyzer its code is in, the game's functions it stands for
+        # (address, thumb), the first one's address and the recompiled regions it takes the place of
+        self.an, self.aliases, self.game, self.old = None, [], None, []
 
 
 class Flow:
@@ -61,6 +65,9 @@ class Flow:
 
     def dispatch(self):
         return 'goto dispatch;'
+
+    def literal(self, address):
+        return self.region.an.literal(address) if self.region.an else None
 
 
 def build_region(an, entry, thumb):
@@ -94,6 +101,7 @@ def build_region(an, entry, thumb):
 
 
 def instruction_body(an, region, a):
+    an = region.an or an
     rec = region.insns[a]
     flow = Flow(region, a)
     raw = an.word(a) if not region.thumb else struct.unpack_from('<H', an.code, a - an.base)[0]
@@ -218,7 +226,8 @@ def leaving(an, region, a, rec, body):
             m = STATIC_CALL.match(line)
             target = int(m.group(2), 16) if m else 0
             if m and an.base <= target < an.text_end and not target & 3:
-                out.append('%sNL_CALL(0x%08Xu, 0x%Xu, 0x%08Xu);' % (m.group(1), target, (target - an.base) >> 2, back))
+                # (the table starts at the game's first address, for the decompiled functions' calls of one another too)
+                out.append('%sNL_CALL(0x%08Xu, 0x%Xu, 0x%08Xu);' % (m.group(1), target, (target - getattr(an, 'table', an.base)) >> 2, back))
             elif line.strip() == 'return;' and 'c.r[15] = 0x' not in line:
                 out.append(line.replace('return;', 'NL_CALL_AT(0x%08Xu);' % back))
             else:
@@ -240,6 +249,7 @@ def written(text, regs, flags):
 
 
 def render_region(an, region):
+    an = region.an or an
     order = sorted(region.insns)
     bodies = {a: instruction_body(an, region, a) for a in order}
     compare_flags(order, bodies, region.resume | region.gotos)
@@ -290,13 +300,15 @@ def render_region(an, region):
                      ['fp%d = F(c, %d);' % (n, n) for n in floats] + ['tk = c.ticks;'])
     # (back in the caller: straight on, unless the program has a hook there: NlAot::Goes)
     call = lambda head, handler, back: ('%s%s if (const Handler h = %s) { h(c); if (__builtin_expect(c.r[15] == 0x%su && Goes(c, 0x%su, 0x%Xu), 1)) { %s goto L_%s; } } return;'
-                                        % (head, stores, handler, back, back, (int(back, 16) - an.base) // 4, loads, back))
+                                        % (head, stores, handler, back, back, (int(back, 16) - getattr(an, 'table', an.base)) // 4, loads, back))
     body = [re.sub(r'NL_CALL_AT\(0x(\w+)u\);', lambda m: call('', 'NlNext(c, tk)', m.group(1)), line) for line in body]
     body = [re.sub(r'NL_CALL\((0x\w+u), (0x\w+u), 0x(\w+)u\);', lambda m: call('c.r[15] = %s; c.thumb = 0; ' % m.group(1),
                    'MayCall(c, tk) ? c.chain[%s] : nullptr' % m.group(2), m.group(3)), line) for line in body]
     if region.entry in region.insns:   # nearly always there
         out.append('    if (__builtin_expect(c.r[15] == 0x%08Xu, 1)) goto L_%08X;' % (region.entry, region.entry))
     out += ['dispatch:', '    switch (c.r[15]) {']
+    for pc, thumb in region.aliases:   # called at its address in the game (Thumb code there is ARM code here)
+        out.append('    case 0x%08Xu: %sgoto L_%08X;' % (pc, 'c.thumb = 0; ' if thumb else '', region.entry))
     for pc in sorted(region.resume):
         if pc in region.insns:
             out.append('    case 0x%08Xu: goto L_%08X;' % (pc, pc))
@@ -373,7 +385,7 @@ def write_if_changed(path, text):
         path.write_text(text)
 
 
-def chain_lines(an):
+def chain_lines(an, end):
     """How a function finds the next one: in the program's table of functions (Ctx::chain, dispatch.cpp), instead of back
     in the dispatcher's loop, which was a fifth of the game thread's time in the opening (2026-12-28). Back to the loop
     for a system call or an instruction to interpret, the end of the time slice, Thumb code, and where the table has
@@ -382,7 +394,7 @@ def chain_lines(an):
     return ['namespace {',
             'NL_AOT_INLINE NlAot::Handler NlNext(const NlAot::Ctx& c, NlAot::u64 ticks) {',
             '    const NlAot::u32 at = c.r[15] - 0x%08Xu;' % an.base,
-            '    return at < 0x%Xu && !(c.thumb | (at & 3)) && NlAot::MayCall(c, ticks) ? c.chain[at >> 2] : nullptr;' % (an.text_end - an.base),
+            '    return at < 0x%Xu && !(c.thumb | (at & 3)) && NlAot::MayCall(c, ticks) ? c.chain[at >> 2] : nullptr;' % (end - an.base),
             '}', '}',
             '#if defined(__has_cpp_attribute)',
             '#if __has_cpp_attribute(clang::musttail)',
@@ -398,16 +410,28 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
     owner = {}
     for region in regions:
         owner.setdefault((region.entry, region.thumb), region)
+    for region in regions:
+        if region.an:
+            region.an.table = an.base
+    end = max([an.text_end] + [region.an.text_end for region in regions if region.an])
     rendered = [(region, render_region(an, region)) for region in regions]
     for region, _ in rendered:
         for pc in sorted(region.resume):
             if pc in region.insns:
                 owner.setdefault((pc, region.thumb), region)
+        for pc, thumb in region.aliases:
+            owner[(pc, bool(thumb))] = region
     shards, current, size = [], [], 0
     if shard_span:
         buckets = collections.defaultdict(list)
+        after = (an.text_end - an.base) // shard_span + 1
         for item in rendered:
-            buckets[(item[0].entry - an.base) // shard_span].append(item)
+            region = item[0]
+            if region.an is None or region.game is not None:   # (a decompiled function: where the game's is)
+                key = ((region.entry if region.an is None else region.game) - an.base) // shard_span
+            else:
+                key = after + (region.entry - region.an.base) // shard_span % 16
+            buckets[key].append(item)
         shards = [buckets[k] for k in range(max(buckets) + 1)]
     else:
         for item in rendered:
@@ -424,14 +448,14 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
             old.unlink()
     for index, shard in enumerate(shards):
         lines = ['// Generated by tools/nl/recomp/generate.py from Samus Returns code.bin. Do not edit.',
-                 '#include "aot_runtime.h"', ''] + chain_lines(an) + ['namespace {', 'using namespace NlAot;', '']
+                 '#include "aot_runtime.h"', ''] + chain_lines(an, end) + ['namespace {', 'using namespace NlAot;', '']
         entries = []
         for region, text in shard:
             lines += text
             lines.append('')
-            for pc in sorted(region.resume):
-                if owner.get((pc, region.thumb)) is region:
-                    entries.append('    {0x%08Xu, %du, %s},' % (pc, region.thumb, region.name))
+            for pc, thumb in [(pc, region.thumb) for pc in sorted(region.resume)] + region.aliases:
+                if owner.get((pc, bool(thumb))) is region:
+                    entries.append('    {0x%08Xu, %du, %s},' % (pc, thumb, region.name))
         lines += ['} // namespace', '',
                   'extern const NlAot::Entry nl_aot_shard_%d[] = {' % index] + (entries or ['    {0u, 0u, nullptr},']) + \
                  ['};', 'extern const NlAot::u32 nl_aot_shard_%d_size = %du;' % (index, len(entries)), '']
@@ -457,8 +481,9 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
     # Each function's code by its entry, as runs of nearby instructions (a function may jump to code far
     # away, a shared tail, so one range would take in much of the game): 3dnewland interprets the
     # functions a game mod's code patch changes (native/runtime/dispatch.cpp).
+    # A decompiled function has the runs of the game's own code that it stands for, and the texts it has copies of.
     spans = []
-    for region in regions:
+    for region in [r for q in regions for r in (q.old if q.an else [q])]:
         lo = hi = None
         for a in sorted(region.insns):
             end = a + region.insns[a]['size']
@@ -470,10 +495,15 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
             lo, hi = a, end
         if lo is not None:
             spans.append('    {0x%08Xu, %du, 0x%08Xu, 0x%08Xu},' % (region.entry, region.thumb, lo, hi))
+    for region in regions:
+        if region.an and region.aliases:
+            spans += ['    {0x%08Xu, %du, 0x%08Xu, 0x%08Xu},' % (*region.aliases[0], lo, hi)
+                      for lo, hi in decomp_code.text_spans(an, region)]
     registry += ['const RegionSpan kRegionSpans[] = {'] + (spans or ['    {0u, 0u, 0u, 0u},']) + ['};']
     registry.append('const u32 kRegionSpanCount = %du;' % len(spans))
     registry.append('} // namespace NlAot')
     write_if_changed(out_dir / 'aot_registry.cpp', '\n'.join(registry) + '\n')
+    write_if_changed(out_dir / 'aot_decomp.cpp', decompiled(regions))
 
     reasons = collections.Counter()
     for region in regions:
@@ -486,9 +516,32 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
         'resume_points': sum(1 for r in owner.values()),
         'interpreted_instructions': sum(len(r.interpret) for r in regions),
         'interpreted_by_reason': reasons.most_common(),
+        'decompiled': sum(len(r.aliases) for r in regions if r.an),
+        'recompiled': sum(1 for r in regions if not r.an),
     }
     (out_dir / 'stats.json').write_text(json.dumps(stats, indent=1))
     return stats
+
+
+def decompiled(regions):
+    """aot_decomp.cpp: what the decompiled functions need besides their code (aot_generated.h, Decomp)."""
+    code = next((r.an for r in regions if r.an), None)
+    out = ['// Generated by tools/nl/recomp/generate.py. Do not edit.', '#include "aot_generated.h"', '', 'namespace NlAot {']
+    if code is None:
+        return '\n'.join(out + ['const Decomp kDecomp = {};', '} // namespace NlAot', ''])
+    words, runs = [], []
+    for address, size in code.constants:
+        size = size + 3 & ~3
+        runs.append('    {0x%08Xu, %du},' % (address, size // 4))
+        words += struct.unpack_from('<%dI' % (size // 4), code.code + bytes(4), address - code.base)
+    pieces = decomp_code.functions(code, regions)
+    out += ['static const u32 words[] = {'] + ['    ' + ', '.join('0x%Xu' % w for w in words[i:i + 16]) + ','
+                                                for i in range(0, len(words), 16)] + ['    0u};']
+    out += ['static const DecompRun runs[] = {'] + runs + ['    {0u, 0u}};']
+    out += ['static const DecompPiece pieces[] = {'] + ['    {0x%08Xu, %du, 0x%08Xu},' % p for p in pieces] + ['    {0u, 0u, 0u}};']
+    out.append('const Decomp kDecomp = {0x%08Xu, 0x%Xu, words, runs, %du, pieces, %du, %du};' % (
+        code.base, code.text_end - code.base, len(runs), len(pieces), sum(len(r.aliases) for r in regions if r.an)))
+    return '\n'.join(out + ['} // namespace NlAot', ''])
 
 
 def patchable_instructions(an):

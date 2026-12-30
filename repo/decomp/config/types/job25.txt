@@ -1,0 +1,697 @@
+class S_C_003CF634_18 BunbunSpinAttackParam
+class 003C0464 BunbunStateSpinAttackNrvAttackSign
+class 003C0474 BunbunStateSpinAttackNrvAttackStart
+class 003C0484 BunbunStateSpinAttackNrvAttack
+class 003C0494 BunbunStateSpinAttackNrvAttackEnd
+class 003CF65C al::DemoTargetCamera
+class 003CF684 al::FixAllSpotCamera
+class 003CF6AC al::FixPosSpotCamera
+class 003BD5FC CoinRailMoveGeneratorNrvDelay
+class 003BD60C CoinRailMoveGeneratorNrvMove
+class 003CF78C CollapseBreakMapParts
+class 003BD7C4 CollapseBreakMapPartsNrvWait
+class 003BD7D8 CollapseBreakMapPartsNrvSign
+class 003BD7EC CollapseBreakMapPartsNrvFall
+class 003D3D28 CoinRing
+class 003BD728 CoinRingNrvAppear
+class 003BD738 CoinRingNrvWait
+class 003BD748 CoinRingNrvWaitTimer
+class 003BD758 CoinRingNrvGot
+class 003BD768 CoinRingNrvChargeCoin
+class 003BD778 CoinRingNrvTimeUp
+class 003BA4C8 CourseMiniatureNrvReaction
+class 003B1470 EffectObjBreathBubbleNrvBubble
+class 003B1480 EffectObjBreathBubbleNrvRipple
+class 003CF954 EffectObjFollowCamera
+class 003C081C EnemyStatePressDownNrvPressDown
+class 003CFA28 GroundRiserAttachment
+class 003BDFC4 GroundRiserAttachmentNrvWaitBlock
+class 003BDFE4 GroundRiserAttachmentNrvWait
+class 003BDFF4 GroundRiserAttachmentNrvRise
+class 003BE004 GroundRiserAttachmentNrvRiseEnd
+class 003BE014 GroundRiserAttachmentNrvTop
+class 003BE024 GroundRiserAttachmentNrvFall
+class 003C08F8 HammerBrosStateAttackNrvAttack2nd
+class 003C0908 HammerBrosStateAttackNrvAttackEnd
+class 003C0918 HammerBrosStateAttackNrvAttack2ndEnd
+class 003C0928 HammerBrosStateAttackNrvInterval
+class 003C0938 HammerBrosStateAttackNrvAfterAttack
+class 003CFB10 ButtonAppear
+class 003B98D8 ButtonAppearNrvAppear
+class C_003CFBC4 PlayerActionDead
+class C_003D0E90 PlayerActionBindDead
+class C_003CFBE8 PlayerActionJumpBack
+class C_003CFC20 PlayerActionWallHitLand
+class C_003CFC64 PlayerActionSquat
+class S_C_003CFC64_18 PlayerSquatState
+class C_003CFC98 PlayerActionSwimStand
+class 003D553C SuperStar
+class 003B74B0 SuperStarNrvWait
+class 003B74C0 SuperStarNrvAppearOnSpot
+class 003B74D0 SuperStarNrvAppearPopUpAbove
+class 003B74E0 SuperStarNrvAppearPopUpForward
+class C_003CFCEC PlayerSuperStar
+class 003CFCF8 PlayerRestrictedPlane
+class C_003CFD10 PlayerCameraPosition
+class 003CFDB4 PunpunStageDamageFire
+class 003BA454 PunpunStageDamageFireNrvWait
+class 003C0504 PunpunStateDemoAppearNrvWaitPuppet
+class 003C0514 PunpunStateDemoAppearNrvDemo
+class 003B8CE0 DemoEndRollNrvFin
+class 003B8CF0 DemoEndRollNrvFadeOut
+class 003B9188 StartEventLuigiPrisonNrvWaitPuppet
+class 003B9198 StartEventLuigiPrisonNrvDemo
+class 003B91A8 StartEventLuigiPrisonNrvDemoEnd
+class 003B91B8 StartEventLuigiPrisonNrvHurryUpAppear
+class 003B91C8 StartEventLuigiPrisonNrvHurryUpWait
+class 003B91D8 StartEventLuigiPrisonNrvHurryUpEnd
+class 003D0184 AudioVolumeSettingArea
+class S_C_003D0268_1C BunbunKouraAttackParam
+class 003C17D0 BunbunStateKouraAttackNrvChangeShell
+class 003C17E0 BunbunStateKouraAttackNrvSpinSign
+class 003C17F0 BunbunStateKouraAttackNrvSpinStart
+class 003C1800 BunbunStateKouraAttackNrvSpin
+class 003C1810 BunbunStateKouraAttackNrvSpinBrake
+class 003C1820 BunbunStateKouraAttackNrvRecoverShellStart
+class 003C1830 BunbunStateKouraAttackNrvRecoverShell
+class 003D0290 al::ProgramableCamera
+class 003D02B8 al::TowerTargetCamera
+class C_003D5908 PlayerModelHideSwitch
+class C_003D02F4 CourseSelectWorldButton
+class 003B7E7C CourseSelectWorldButtonNrvAppear
+class 003B7E8C CourseSelectWorldButtonNrvWait
+class 003D035C DemoWorldInterval
+class 003B8EDC DemoWorldIntervalNrvDemo
+class 003B8EEC DemoWorldIntervalNrvPhoto
+class 003B8EFC DemoWorldIntervalNrvPhotoEnd
+class 003B8F0C DemoWorldIntervalNrvDemo2nd
+class 003B8F1C DemoWorldIntervalNrvEnd
+class 003D03E4 KoopaStateFirePlayer
+class 003C26B8 KoopaStateFirePlayerNrvWait
+class 003C26C8 KoopaStateFirePlayerNrvStart
+class 003C26D8 KoopaStateFirePlayerNrvFire
+class 003D040C KoopaStateJumpHorizontal
+class 003C274C KoopaStateJumpHorizontalNrvStart
+class 003C275C KoopaStateJumpHorizontalNrvJump
+class 003C276C KoopaStateJumpHorizontalNrvLand
+class 003D0434 KoopaStateJumpVertical
+class 003C27FC KoopaStateJumpVerticalNrvStart
+class 003C280C KoopaStateJumpVerticalNrvJump
+class 003C281C KoopaStateJumpVerticalNrvLand
+class S_0029F3AC nw::gfx::RenderContextDescription
+class S_002A28A4 nw::gfx::SceneEnvironment
+class S_002A2940 nw::gfx::SceneEnvironmentDescription
+class S_0029EF80 nw::gfx::MaterialHashCache
+class C_003D04A8 PlayerActionPush
+class C_003D04D8 PlayerThrowObjPool
+class C_003D04E8 PlayerUpperPunchChecker
+class C_003D04F4 PlayerDecorationCtrlHolder
+class C_003D0504 PlayerStatueModel
+class 003AE51C ProductStateMysteryBoxNrvLoad
+class 003D0644 RollingReflectMapParts
+class 003BF14C RollingReflectMapPartsNrvWait
+class 003BF15C RollingReflectMapPartsNrvReflect
+class C_003D04CC PlayerRollingCheckerHolder
+same S_0019A1A4 BunbunStateSpinAttack
+same S_00128E30 CourseMiniature
+same S_0019DF54 PlayerSquatState
+same S_0019EFAC PlayerAttack
+same S_0019F844 PlayerSuperStar
+same S_001BA860 C_003D13F4
+same S_001A1578 WalkerStateChaseParam
+same S_001A203C BunbunStateKouraAttack
+same S_001A2A08 CourseSelectWorldButton
+same S_001A3074 KoopaStateFirePlayer
+same S_001A3864 MasterVolume
+same S_001A4954 PlayerRollingAttackChecker
+same S_001A49D0 PlayerFireBallCreator
+same S_001A4A38 C_003D04E8
+same S_001A50C4 ProductStateMysteryBox
+same S_001A5224 ProductStateMysteryBox
+size PlayerActionSquat 34
+size PlayerActionSwimStand 34
+size PlayerModelHideSwitch 10
+size PlayerUpperPunchChecker 8
+file F_00199E04 Boss/BunbunAndPunpunTagObjDemo
+file C_003CF634 Boss/BunbunStateSpinAttack
+file F_0019A1A4 Boss/BunbunStateSpinAttackAttack
+file C_003CF65C Library/Camera/DemoTargetCamera
+file C_003CF684 Library/Camera/FixAllSpotCamera
+file C_003CF6AC Library/Camera/FixPosSpotCamera
+file C_003CF6D4 Item/CoinRailMoveGenerator
+file F_0019B15C Item/CoinRailMoveGeneratorMove
+file C_003CF78C MapObj/CollapseBreakMapParts
+file C_003D3D28 Item/CoinRing
+file F_0019BA6C Scene/CourseMiniatureReaction
+file C_003CF824 Scene/CourseMiniature
+file C_003D4944 Scene/DemoScene
+file C_003CF8BC Effect/EffectObjBreathBubble
+file F_0019C1B4 Effect/EffectObjBreathBubbleBubble
+file F_0019C38C Effect/EffectObjBreathBubbleRipple
+file C_003CF954 Effect/EffectObjFollowCamera
+file C_003CF9EC Enemy/EnemyStatePressDown
+file F_0019C87C Layout/CommonLayoutHolderUpdate
+file C_003CFA28 MapObj/GroundRiserAttachment
+file C_003CFAC0 Enemy/HammerBrosStateAttack
+file C_003CFB10 Layout/ButtonAppear
+file PlayerActionCondition Player/PlayerActionCondition
+file C_003CFBC4 Player/PlayerActionDead
+file C_003D0E90 Player/PlayerActionBindDead
+file C_003CFBE8 Player/PlayerActionJumpBack
+file C_003CFC20 Player/PlayerActionWallHitLand
+file C_003CFC64 Player/PlayerActionSquat
+file C_003CFC98 Player/PlayerActionSwimStand
+file C_003CFCE0 Player/PlayerFireBallCreator
+file C_003D553C Item/SuperStar
+file C_003CFCEC Player/PlayerSuperStar
+file C_003CFCF8 Area/PlayerRestrictedPlane
+file C_003D5908 Player/PlayerModelHideRequest
+file C_003CFD10 Player/PlayerCameraPosition
+file C_003CFDB4 MapObj/PunpunStageDamageFire
+file C_003CFEA4 Boss/PunpunStateDemoAppear
+file F_001A059C Layout/StaffRollLine
+file C_003D0018 Demo/StartEventLuigiPrison
+file C_003CE40C Library/Area/SwitchKeepOnAreaGroup
+file C_003D00C4 MapObj/VisibleSwitchMapParts
+file F_001A1578 Enemy/WalkerStateChaseParam
+file C_003D015C Enemy/WalkerStateFind
+file C_003D0184 Area/AudioVolumeSettingArea
+file F_001A1E5C Boss/BunbunStateKouraAttackMsg
+file C_003D0268 Boss/BunbunStateKouraAttack
+file F_001A203C Boss/BunbunStateKouraAttackMove
+file C_003D0290 Library/Camera/ProgramableCamera
+file C_003D02B8 Library/Camera/TowerTargetCamera
+file F_001A2788 Library/Camera/CameraVerticalAbsorberUpdate
+file F_001A2A08 Layout/CourseSelectWorldButtonIsDecided
+file C_003D02F4 Layout/CourseSelectWorldButton
+file C_003D035C Demo/DemoWorldInterval
+file C_003D0394 Demo/DemoStageStartParam
+file C_003D03E4 Boss/KoopaStateFirePlayer
+file F_001A3074 Boss/KoopaStateFirePlayerExeFire
+file C_003D040C Boss/KoopaStateJumpHorizontal
+file C_003D0434 Boss/KoopaStateJumpVertical
+file al::Sequence Library/Sequence/Sequence
+file C_003D04A8 Player/PlayerActionPush
+file F_001A35C8 Sound/MasterVolumeReset
+file C_003D04CC Player/PlayerRollingCheckerHolder
+file C_003D04D8 Player/PlayerThrowObjPool
+file F_001A4A38 Player/PlayerUpperPunchCheckerUpdate
+file C_003D04F4 Player/PlayerDecorationCtrlHolder
+file C_003D0504 Player/PlayerStatueModel
+file F_001A4F2C Sequence/ProductStateMysteryBoxPlay
+file C_003D05C4 Sequence/ProductStateMysteryBox
+file F_001A50C4 Sequence/ProductStateMysteryBoxLoad
+file F_001A535C Message/WorldText
+file F_001A547C Message/WorldCourseText
+file C_003D0644 MapObj/RollingReflectMapParts
+file F_001A5760 Save/SaveDataAccess
+file F_001A5810 Save/SaveDataAccessSequenceLoad
+file F_001A5934 Save/SaveDataAccessSequenceSave
+file C_003D06DC Save/SaveDataAccessSequence
+file F_001A5DE4 Demo/StartEventFactory
+note BunbunStateSpinAttack Boom Boom spins with his arms stretched out and comes after the player; with a group of fire he leaves a burning trail.
+note al::DemoTargetCamera Looks at a point between the player and a target from an angle, both seen from a little to the side.
+note al::FixAllSpotCamera Stays exactly as the camera before it was when it took over.
+note al::FixPosSpotCamera Stays where the camera before it was and only turns to the player.
+note CoinRailMoveGenerator A row of coins that moves along a rail.
+note 0019AB6C The first coin in the direction of travel that nobody has taken yet.
+note CollapseBreakMapParts Ground that falls after the player has stepped on it; a model of its own shows how it breaks apart.
+note CoinRing A ring that gives five coins to a player who jumps through it; with a switch it appears for a while only.
+note 0019C024 The mystery box or present is used up: its model disappears and the empty place takes over.
+note DemoScene Plays the stage of an opening or ending demo, with the player as an actor and a frame for the cinema format.
+note 0019C0AC The function that creates the demo of this stage; stages without one get a function that creates nothing.
+note EffectObjBreathBubble A bubble of the player's breath: rises to the surface and leaves a ripple there.
+note EffectObjFollowCamera An effect that goes with the camera, such as falling snow.
+note EnemyStatePressDown An enemy pressed down by the player's ground pound: stays below the player until both reach the ground.
+note 0019CA88 Takes the spotlight, the cannon's scope and the white fades away when the course starts again after a miss.
+note GroundRiserAttachment A propeller on a lift: each stroke of the player's tail turns it and lifts the ground it is fixed to. It can be hidden in a brick block.
+note 00212818 Moves the ground and keeps it between its two heights; false when it has come down.
+note HammerBrosStateAttack Two throws of a Hammer Bro, one from each hand, with a pause between them.
+note ButtonAppear A button that comes in with an animation of its own before it can be pushed.
+note PlayerActionCondition When a player action goes over to the next one. By itself it is met when a condition that was checked earlier in the frame was.
+note 0036CCF0 The nerve in which the propeller comes out of its block. Its object is at 003F2818.
+note PlayerActionDead The player has died: hangs still in front of the camera and plays the animation, in the water one of its own.
+note PlayerActionBindDead The player dies while an object holds it: gets away from that first.
+note PlayerActionJumpBack The backward somersault out of a squat; a charged squat makes it higher.
+note PlayerActionWallHitLand Landing after the player has run into a wall in a jump; stays small if there is no room above.
+note PlayerActionSquat Squatting: waiting, walking and turning around, and charging the backward somersault while the button is held.
+note PlayerSquatState 0 is the start, 1 waiting, 2 waiting with full charge, 3 walking, 4 turning around.
+note PlayerActionSwimStand Swimming upright: treading water, a stroke upward for each push of the jump button, walking on the ground.
+note SuperStar The star that makes the player invincible for a while.
+note PlayerRestrictedPlane An area that keeps the player on a plane.
+note PlayerModelHideRequest One of those who can ask for the player's model to be hidden.
+note PunpunStageDamageFire The fire around the arena of Pom Pom's stage: one effect and four lines that hurt the player.
+note 001BA860 Sets the start and the end of the line from the actor's position and front.
+note PunpunStateDemoAppear Pom Pom's entrance: comes out of the boomerang's demo while the player stands as a puppet.
+note StartEventLuigiPrison The start of the course in which Luigi is freed: shows him in his cage and then the short time left.
+note VisibleSwitchMapParts Map parts that switch A shows and switch B hides, or the other way around.
+note AudioVolumeSettingArea Lowers sounds as one of the presets says while the player is inside.
+note BunbunStateKouraAttack Boom Boom spins in his shell and bounces off the walls; nothing hurts him then.
+note al::ProgramableCamera Does nothing by itself: whoever starts it sets the position and the point it looks at.
+note al::TowerTargetCamera Circles around a target, such as a boss, so that the player always stands between the two.
+note PlayerModelHideSwitch The functions of a PlayerModelHideRequest, by which one of its owners has the player's model hidden.
+note CourseSelectWorldButton The buttons on the lower screen that jump to another world. The special worlds have a layout of their own.
+note DemoWorldInterval The demo between two worlds. Some have a photo that stays until the player goes on.
+note KoopaStateFirePlayer Bowser turns to the player and shoots a single fire.
+note KoopaStateJumpHorizontal Bowser jumps to a move point near the player, or far back if the player is in another area.
+note KoopaStateJumpVertical Bowser jumps up to the next place; landing there turns on the switch of the move point.
+note al::Sequence Goes from one scene to the next, and answers the HOME menu, the power button and sleep.
+note 001A3864 Sets the target of a fader and drops its steps, so that it holds at once.
+note 001A6D38 Turns the volume off and holds the lock of the sound task thread until the system is awake again.
+note 001A6EC0 Called every frame; true as soon as nothing can be heard. The sound comes back by itself.
+note 0029F3AC Creates the shader context, the material activator if there is none, and the arrays that the description gives the sizes of.
+note 002A2940 Takes over the arrays of the description and clears them.
+note nw::gfx::MaterialHashCache The hashes of the material that is set, one for each part; what has not changed need not be sent again.
+note PlayerActionPush Pushing against a wall: the player faces it and presses on with a small speed.
+note 00318A44 Draws the main pass of the scene.
+note 00318A60 Draws the second pass of the scene, for the other eye.
+note 00318A28 Draws the lower screen of the scene.
+note 00375A5C Whether the HOME button is refused: then a sign is shown instead of the HOME menu.
+note 00375A44 Whether the system must not go to sleep now.
+note C_003D04CC Made with the player's message senders; has no function of its own and nobody reads it.
+note PlayerThrowObjPool A number of things that the player can throw, such as the two fire balls; the first that is free is thrown.
+note PlayerDecorationCtrlHolder The controllers of a decoration, such as those of a hand's shape and color.
+note PlayerStatueModel The statue's model, which follows the player.
+note ProductStateMysteryBox A mystery box: loads its little course while the box is closed on the screen, plays it and saves how it went.
+note 001A535C The word for a world in the system messages, short or in full; special worlds have one of their own.
+note 001A547C The world's number and that of the course, or an icon for castles, airships, Toad houses and so on.
+note RollingReflectMapParts A thing that wobbles when a rolling player bounces off it.
+note 001A5B14 A soft reset takes all windows of the save away.
+note 001A6DFC Gives the lock of the sound task thread back and fades the sound in.
+field BunbunSpinAttackParam 0 const s32* mAttackTime
+field BunbunSpinAttackParam 4 const al::ActorParamMove* mSignMove
+field BunbunSpinAttackParam 8 const al::ActorParamMove* mNearMove
+field BunbunSpinAttackParam C const al::ActorParamMove* mFarMove
+field BunbunSpinAttackParam 10 const al::ActorParamMove* mStopMove
+field BunbunStateSpinAttack 14 al::LiveActorGroup* mDamageTracks
+field BunbunStateSpinAttack 18 BunbunSpinAttackParam* mParam
+field BunbunStateSpinAttack 1C sead::Matrix34f* mWallHitMtx
+field BunbunStateSpinAttack 20 sead::Matrix34f* mSideWallHitMtx
+field al::DemoTargetCamera 4C f32 mDistance
+field al::DemoTargetCamera 50 f32 mAngleV
+field al::DemoTargetCamera 54 f32 mAngleH
+field al::DemoTargetCamera 58 f32 mUpOffset
+field al::DemoTargetCamera 5C f32 mSideOffset
+field al::DemoTargetCamera 60 f32 mSideDegree
+field al::DemoTargetCamera 64 f32 mCameraOffset
+field al::DemoTargetCamera 68 f32 mTargetLookRate
+field al::DemoTargetCamera 6C const sead::Vector3f* mTargetPos
+field al::FixPosSpotCamera 4C f32 mUpOffset
+field CoinRailMoveGenerator 64 ItemGathering* mGathering
+field CoinRailMoveGenerator 68 al::LiveActorGroup* mCoinGroup
+field CoinRailMoveGenerator 6C s32* mRailPointNos
+field CoinRailMoveGenerator 70 s32 mCoinNum
+field CoinRailMoveGenerator 74 f32 mInterval
+field CoinRailMoveGenerator 78 f32 mMoveSpeed
+field CoinRailMoveGenerator 7C al::LiveActor* mTopCoin
+field CoinRailMoveGenerator 80 RailDrawer* mRailDrawer
+field CoinRailMoveGenerator 84 bool mIsDrawRail
+field CoinRailMoveGenerator 88 sead::Vector3f mClippingTrans
+field CoinRailMoveGenerator 94 s32 mDelay
+field CollapseBreakMapParts 60 al::LiveActor* mBreakModel
+field CollapseBreakMapParts 64 s32 mFallTime
+field CollapseBreakMapParts 68 s32 mSignTime
+field CollapseBreakMapParts 6C f32 unk6C
+field CollapseBreakMapParts 70 bool mIsFallByMsg53
+field CollapseBreakMapParts 71 bool mIsFallByTouch
+field CollapseBreakMapParts 74 sead::Vector3f mClippingCenter
+field CoinRing 64 ItemGathering* mGathering
+field CoinRing 68 CoinCharger* mCoinCharger
+field CoinRing 6C LifeTimer* mLifeTimer
+field CoinRing 70 sead::Matrix34f mShadowMtx
+field CoinRing A0 sead::Vector3f mClippingTrans
+field CoinRing AC bool mIsFixedCoinCounter
+field EffectObjBreathBubble 6C sead::Vector3f mEffectPos
+field EffectObjBreathBubble 78 al::AreaObj* mWaterArea
+field EffectObjFollowCamera 60 sead::Matrix34f mCameraMtx
+field EnemyStatePressDownParam 4 f32 mVelocityScale
+field EnemyStatePressDownParam 8 f32 mGravityAccel
+field CommonLayoutHolder 2C C_003D35B8* mGuide3D
+field CommonLayoutHolder 39 bool mIsUseGuide3D
+field GroundRiserAttachment 60 sead::Vector3f mOffset
+field GroundRiserAttachment 6C f32 mInitPosY
+field GroundRiserAttachment 70 f32 mRiseHeight
+field GroundRiserAttachment 74 f32 mRiseSpeed
+field GroundRiserAttachment 78 f32 mRotateSpeed
+field GroundRiserAttachment 88 s32 mHitFrame
+field GroundRiserAttachment 8C sead::Matrix34f mCollisionMtx
+field GroundRiserAttachment BC al::LiveActor* mGround
+field GroundRiserAttachment C0 BlockBrick* mBlock
+field GroundRiserAttachment C4 bool mIsDotCoin
+field GroundRiserAttachment C5 bool mIsFirstLift
+field PlayerActionDead 4 IUsePlayerAnimator* mAnimator
+field PlayerActionDead 8 PlayerProperty* mProperty
+field PlayerActionDead C PlayerInput* mInput
+field PlayerActionDead 10 PlayerCollision* mCollision
+field PlayerActionDead 14 C_003CFD10* mCameraPosition
+field PlayerActionDead 18 PlayerAreaChecker* mAreaChecker
+field PlayerActionDead 1C PlayerWearBox* mWearBox
+field PlayerActionDead 20 PlayerAttack* mAttack
+field PlayerActionBindDead 24 IUsePlayerBind* mBindable
+field PlayerActionJumpBack 58 PlayerTrigger* mTrigger
+field PlayerActionJumpBack 5C C_003CE96C* mCollisionSizeChanger
+field PlayerActionJumpBack 60 PlayerActionSquat_4* mJumpCharge
+field PlayerActionWallHitLand 14 C_003CE96C* mCollisionSizeChanger
+field PlayerActionWallHitLand 18 PlayerStandUpChecker* mStandUpChecker
+field PlayerSquatState 0 s32 mState
+field PlayerSquatState 4 bool mIsChanged
+field PlayerActionSquat 8 PlayerActionParts* mParts
+field PlayerActionSquat C C_003CE96C* mCollisionSizeChanger
+field PlayerActionSquat 10 PlayerStandUpChecker* mStandUpChecker
+field PlayerActionSquat 14 f32 mJumpCharge
+field PlayerActionSquat 18 PlayerSquatState* mState
+field PlayerActionSquat 1C bool mIsCharged
+field PlayerActionSquat 20 u32 mTurnFrame
+field PlayerActionSquat 24 sead::Vector3f mTurnDir
+field PlayerActionSquat 30 f32 mTurnAngle
+field PlayerActionSwimStand 4 PlayerActionParts* mParts
+field PlayerActionSwimStand 8 PlayerAttack* mAttack
+field PlayerActionSwimStand C PlayerTrigger* mTrigger
+field PlayerActionSwimStand 10 C_003CF34C* mWaterFlow
+field PlayerActionSwimStand 14 PlayerBodyTilt* mBodyTilt
+field PlayerActionSwimStand 18 s32 mStrokeFrame
+field PlayerActionSwimStand 20 bool mIsOnGround
+field PlayerActionSwimStand 24 s32 mMoveAnimFrame
+field PlayerActionSwimStand 28 const char* mStartAnimName
+field PlayerActionSwimStand 2C C_003D1254* mUpperPunchFlag
+field PlayerActionSwimStand 30 s32 mUpperPunchFrame
+field SuperStar 64 ItemMoveParam* mMoveParam
+field SuperStar 68 al::NerveStateBase* mScaleState
+field PunpunStageDamageFire 60 sead::PtrArray<C_003D13F4> mDamageLines
+field PunpunStageDamageFire 7C sead::Matrix34f mSeMtx
+field PunpunStateDemoAppear C al::LiveActor* mPunpun
+field PunpunStateDemoAppear 10 PlayerPuppet* mPlayerPuppet
+field PunpunStateDemoAppear 14 al::CameraTicket* mCamera
+field PunpunStateDemoAppear 18 al::LiveActor* mBoomerang
+field PunpunStateDemoAppear 1C bool mIsPutPlayerOnGround
+field StartEventLuigiPrison 60 DemoSceneObjHolder* mSceneObjHolder
+field StartEventLuigiPrison 64 al::WipeSimple* mFadeUpper
+field StartEventLuigiPrison 68 al::WipeSimple* mFadeLower
+field StartEventLuigiPrison 6C al::LayoutActor* mTimer
+field StartEventLuigiPrison 70 SoundListenerChanger* mSoundListenerChanger
+field AudioVolumeSettingArea 4C const char* mPresetName
+field AudioVolumeSettingArea 50 s32 mStartFrames
+field AudioVolumeSettingArea 54 s32 mEndFrames
+field BunbunKouraAttackParam 0 const s32* mAttackTime
+field BunbunKouraAttackParam 4 const s32* mBrakeTime
+field BunbunKouraAttackParam 8 const al::ActorParamMove* mSignMove
+field BunbunKouraAttackParam C const al::ActorParamMove* mAttackMove
+field BunbunKouraAttackParam 10 const al::ActorParamMove* mBrakeMove
+field BunbunKouraAttackParam 14 const al::ActorParamMove* mStopMove
+field BunbunStateKouraAttack 10 al::LiveActor* mShell
+field BunbunStateKouraAttack 14 f32 mColliderRadius
+field BunbunStateKouraAttack 18 f32 mColliderOffsetY
+field BunbunStateKouraAttack 1C BunbunKouraAttackParam* mParam
+field BunbunStateKouraAttack 28 al::LiveActorGroup* mDamageTracks
+field al::TowerTargetCamera 4C al::CameraVerticalAbsorber* mVerticalAbsorber
+field al::TowerTargetCamera 50 f32 mDistance
+field al::TowerTargetCamera 54 f32 mUpOffset
+field al::TowerTargetCamera 58 f32 mAngleV
+field al::TowerTargetCamera 5C f32 mTargetRadius
+field al::TowerTargetCamera 60 const sead::Vector3f* mTargetPos
+field PlayerModelHideSwitch 4 bool mIsHide
+field al::SwitchKeepOnAreaGroup 4 al::IUseStageSwitch** mOnAreas
+field al::SwitchKeepOnAreaGroup 8 s32 mMaxOnAreaNum
+field al::SwitchKeepOnAreaGroup C s32 mOnAreaNum
+field CourseSelectWorldButton 30 ButtonGroup* mButtonGroup
+field CourseSelectWorldButton 34 s32 mWorldIndex
+field CourseSelectWorldButton 38 s32 mDecidedWorld
+field DemoWorldInterval 14 al::SimpleLayoutAppearWaitEnd* mGuideButton
+field DemoWorldInterval 18 DualWipe* mBlackFade
+field DemoWorldInterval 1C DualWipe* mWhiteFade
+field DemoWorldInterval 20 bool mIsRestoreBgmLate
+field DemoWorldInterval 21 bool mIsSpecial
+field KoopaStateFirePlayer C Koopa* mKoopa
+field KoopaStateFirePlayer 10 s32 mFireCount
+field KoopaStateFirePlayer 14 bool mIsWaitFirst
+field KoopaStateJumpHorizontal C Koopa* mKoopa
+field KoopaStateJumpHorizontal 10 s32 mJumpStep
+field KoopaStateJumpHorizontal 14 f32 mJumpHeight
+field KoopaStateJumpHorizontal 18 sead::Vector3f mPlayerTrans
+field KoopaStateJumpHorizontal 24 f32 mTurnDegree
+field KoopaStateJumpHorizontal 28 bool mIsJumpBack
+field KoopaStateJumpVertical C Koopa* mKoopa
+field al::Sequence 8 sead::FixedSafeString<64> mName
+field al::Sequence 58 sead::GraphicsContext mGraphicsContext
+field al::Sequence 144 al::ModelRenderer* mModelRenderer
+field nw::gfx::RenderContextDescription 10 nw::gfx::MaterialActivator* mMaterialActivator
+field PlayerActionPush 4 PlayerActionParts* mParts
+field C_003D04CC 4 PlayerRollingAttackChecker* mRollingChecker
+field PlayerThrowObjPool 4 s32 mObjNum
+field PlayerThrowObjPool 8 PlayerFireBall_60** mObjs
+field PlayerUpperPunchChecker 4 bool mIsUpperPunch
+field PlayerDecorationCtrlHolder 4 sead::PtrArrayImpl* mCtrls
+field PlayerStatueModel 60 al::LiveActor* mPlayer
+field ProductStateMysteryBox 14 StageScene* mScene
+field ProductStateMysteryBox 18 al::InitializeThread* mInitThread
+field ProductStateMysteryBox 1C const s32* mResult
+field ProductStateMysteryBox 20 al::AudioKeeper* mAudioKeeper
+slot CoinRailMoveGenerator 68 void setGathering(ItemGathering* gathering)
+slot CoinRing 60 void setGathering(ItemGathering* gathering)
+slot PlayerActionDead 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionDead 0C void moveCollision()
+slot PlayerActionDead 10 void move()
+slot PlayerActionDead 14 void setup()
+slot PlayerActionDead 18 void end()
+slot PlayerActionBindDead 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionBindDead 14 void setup()
+slot PlayerActionSquat 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionSquat 0C void moveCollision()
+slot PlayerActionSquat 10 void move()
+slot PlayerActionSquat 14 void setup()
+slot PlayerActionSquat 18 void end()
+slot PlayerActionSquat_4 0 f32 getJumpCharge()
+slot PlayerActionSwimStand 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionSwimStand 0C void moveCollision()
+slot PlayerActionSwimStand 10 void move()
+slot PlayerActionSwimStand 14 void setup()
+slot PlayerActionSwimStand 18 void end()
+slot PlayerCameraPosition 00 const sead::Vector3f& getPosition()
+slot PlayerModelHideSwitch 00 void show()
+slot PlayerModelHideSwitch 04 void hide()
+slot PlayerModelHideSwitch 08 bool isHide()
+slot al::Sequence 20 bool isDisposable()
+slot PlayerActionPush 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionPush 0C void moveCollision()
+slot PlayerActionPush 10 void move()
+slot PlayerActionPush 14 void setup()
+slot PlayerActionPush 18 void end()
+slot PlayerThrowObjPool 00 bool isEnableThrow()
+slot PlayerThrowObjPool 04 void throwObj()
+slot PlayerUpperPunchChecker 00 bool isUpperPunch()
+slot PlayerDecorationCtrlHolder 00 void init()
+slot PlayerDecorationCtrlHolder 04 void update()
+func 00199E04 void C_003CF59C::exeDemoAppear()
+func 0026C778 BunbunStateSpinAttack::BunbunStateSpinAttack(al::LiveActor* bunbun, al::LiveActorGroup* damageTracks, sead::Matrix34f* wallHitMtx, sead::Matrix34f* sideWallHitMtx, const char* paramSuffix)
+func 0019A1A4 void BunbunStateSpinAttack::exeAttack()
+func 0019A678 al::DemoTargetCamera::DemoTargetCamera(const char* name)
+func 0019A750 al::FixAllSpotCamera::FixAllSpotCamera(const char* name)
+func 0019A8E4 al::FixPosSpotCamera::FixPosSpotCamera(const char* name)
+func 0019B4AC CoinRailMoveGenerator::CoinRailMoveGenerator(const sead::SafeString& name)
+func 0019AB6C al::LiveActor* CoinRailMoveGenerator::findTopCoin()
+func 0019B15C void CoinRailMoveGenerator::exeMove()
+func 0019B9F4 CollapseBreakMapParts::CollapseBreakMapParts(const sead::SafeString& name)
+func 0019B97C void CollapseBreakMapParts::startBreak()
+func 0019B8F0 void CollapseBreakMapParts::startFall()
+func 00314D4C CoinRing::CoinRing(const sead::SafeString& name)
+func 0019BA6C void CourseMiniature::exeReaction()
+func 0019BE3C void CourseMiniature::startOpen()
+func 0032DB7C bool CourseMiniature::isWait() const
+func 0019C058 CourseMiniature::CourseMiniature(const sead::SafeString& name)
+func 0019C01C void CourseSelectCourse::startEmpty()
+func 0019C024 void CourseMiniature::startEmpty()
+func 0019C0AC void* rp::findDemoCreator(const char* stageName)
+func 0031B360 DemoScene::~DemoScene()
+func 0019C4B4 EffectObjBreathBubble::EffectObjBreathBubble(const sead::SafeString& name)
+func 0019C1B4 void EffectObjBreathBubble::exeBubble()
+func 0019C38C void EffectObjBreathBubble::exeRipple()
+func 0019C658 EffectObjFollowCamera::EffectObjFollowCamera(const sead::SafeString& name)
+func 0019CA88 void CommonLayoutHolder::killLayouts()
+func 0019D1FC GroundRiserAttachment::GroundRiserAttachment(const sead::SafeString& name)
+func 00212818 bool GroundRiserAttachment::updateGround()
+func 0019D568 HammerBrosStateAttack::HammerBrosStateAttack(al::LiveActor* actor, BrosWeaponHolder* hammerHolder)
+func 0019D314 void HammerBrosStateAttack::exeWait()
+func 0019D728 ButtonAppear::ButtonAppear(ButtonTouch* touch, ButtonPaneAnim* anim, const char* waitAnimName)
+func 0019D948 PlayerActionDead::PlayerActionDead(IUsePlayerAnimator* animator, PlayerProperty* property, PlayerInput* input, PlayerCollision* collision, C_003CFD10* cameraPosition, PlayerAreaChecker* areaChecker, PlayerWearBox* wearBox, PlayerAttack* attack)
+func 001B71F8 PlayerActionBindDead::PlayerActionBindDead(IUsePlayerAnimator* animator, PlayerProperty* property, PlayerInput* input, PlayerCollision* collision, C_003CFD10* cameraPosition, PlayerAreaChecker* areaChecker, IUsePlayerBind* bindable, PlayerWearBox* wearBox, PlayerAttack* attack)
+func 0019DD68 PlayerActionWallHitLand::PlayerActionWallHitLand(PlayerActionParts* parts, C_003CE96C* collisionSizeChanger, PlayerStandUpChecker* standUpChecker)
+func 0019E5CC PlayerActionSquat::PlayerActionSquat(PlayerActionParts* parts, PlayerStandUpChecker* standUpChecker, C_003CE96C* collisionSizeChanger)
+func 0019DDA4 void PlayerActionSquat::updateTurn()
+func 0019DF54 void PlayerActionSquat::updateState()
+func 0019E2B0 void PlayerActionSquat::updateChargeEffect()
+func 00252FAC bool PlayerActionSquat::tryStartTurn()
+func 0025312C void PlayerActionSquat::updateCharge()
+func 002531A0 void PlayerActionSquat::updateMove()
+func 00252F48 void rp::movePlayerCollision(PlayerCollision* collision, const PlayerProperty* property)
+func 0019EFAC PlayerActionSwimStand::PlayerActionSwimStand(PlayerActionParts* parts, PlayerAttack* attack, PlayerTrigger* trigger, C_003CF34C* waterFlow, PlayerBodyTilt* bodyTilt, C_003D1254* upperPunchFlag)
+func 0019E638 void PlayerActionSwimStand::updateAnim()
+func 0019EBA4 void PlayerActionSwimStand::updateVelocity()
+func 00323BC8 SuperStar::SuperStar(const sead::SafeString& name)
+func 0019F844 void PlayerSuperStar::start()
+func 0025FB74 void rp::startLineStarBgm(const char* name)
+func 002CF81C void rp::startPlayerSuperStar(al::HitSensor* playerSensor)
+func 0019FB08 PlayerRestrictedPlane::PlayerRestrictedPlane(const char* name)
+func 001A01D4 PunpunStageDamageFire::PunpunStageDamageFire(const sead::SafeString& name)
+func 001BA860 void C_003D13F4::updateLine()
+func 001A043C PunpunStateDemoAppear::PunpunStateDemoAppear(Punpun* punpun, const al::ActorInitInfo* info, al::CameraTicket* camera, al::LiveActor* boomerang, bool isPutPlayerOnGround)
+func 001A021C bool PunpunStateDemoAppear::tryPutPlayerOnGround()
+func 001A059C StaffRollShownLine::StaffRollShownLine()
+func 001A05AC StaffRollLineInfo::StaffRollLineInfo()
+func 001A0ECC void StaffRollLayoutHolder::startFin()
+func 001A1314 StartEventLuigiPrison::StartEventLuigiPrison(const sead::SafeString& name)
+func 001A154C VisibleSwitchMapParts::VisibleSwitchMapParts(const sead::SafeString& name)
+func 001E332C bool al::listenStageSwitchOnOffB(al::IUseStageSwitch* user, const al::FunctorBase& onSwitchOn, const al::FunctorBase& onSwitchOff)
+func 001A1578 WalkerStateChaseParam::WalkerStateChaseParam(bool isEndless, bool isEndByStatue, const char* chaseActionName, f32 chaseAccel, f32 chaseTimeOutOfSight, f32 chaseTimeMax, f32 turnSpeedDegree, f32 endTime, const char* endActionName)
+func 001A15F0 WalkerStateChaseParam::~WalkerStateChaseParam()
+func 001A16E8 AudioVolumeSettingArea::AudioVolumeSettingArea(const char* name)
+func 001A22DC BunbunStateKouraAttack::BunbunStateKouraAttack(al::LiveActor* bunbun, al::LiveActorGroup* damageTracks)
+func 001A203C void BunbunStateKouraAttack::exeChangeShell()
+func 001A2120 bool BunbunStateKouraAttack::tryReboundWall()
+func 001A2494 al::ProgramableCamera::ProgramableCamera(const char* name)
+func 001A271C al::TowerTargetCamera::TowerTargetCamera(const char* name)
+func 001A2A08 bool CourseSelectWorldButton::isDecided() const
+func 001A2A90 CourseSelectWorldButton::CourseSelectWorldButton(const al::LayoutInitInfo& info, bool isSpecial)
+func 001A2E30 DemoWorldInterval::DemoWorldInterval(const char* stageName)
+func 001A31E0 KoopaStateFirePlayer::KoopaStateFirePlayer(Koopa* koopa)
+func 001A3074 void KoopaStateFirePlayer::exeFire()
+func 001A34A8 KoopaStateJumpHorizontal::KoopaStateJumpHorizontal(Koopa* koopa)
+func 001A3248 void KoopaStateJumpHorizontal::decideTarget()
+func 001A3540 KoopaStateJumpVertical::KoopaStateJumpVertical(Koopa* koopa)
+func 00318A7C al::Sequence::Sequence(const char* name)
+func 001A3864 void MasterVolume::setVolume(s32 index, f32 volume)
+func 0032DE5C bool MasterVolume::isFadeEnd(s32 index)
+func 001A6D38 void rp::pauseSoundSystemForSleep()
+func 001A6DFC void rp::resumeSoundSystemFromSleep()
+func 001A6EC0 bool rp::fadeOutSoundForHomeButton()
+func 001A6F10 bool rp::fadeOutSoundForPowerButton()
+func 001EC4AC bool al::SystemKit::isInitializingMiiSystem() const
+func 002963A8 void nn::applet::processHomeButtonAndWait()
+func 00296384 void nn::applet::finishHomeButton()
+func 002964B4 void nn::applet::processPowerButtonAndWait()
+func 002965F0 bool nn::applet::isExpectedToReplySleepQuery()
+func 00296CC4 bool nn::applet::tryLockTransition(s32 transition)
+func 0029F3AC nw::gfx::RenderContext* nw::gfx::createRenderContext(nw::gfx::RenderContextDescription* description, nw::os::IAllocator* allocator)
+func 002A7B54 nw::gfx::MaterialActivator* nw::gfx::createMaterialActivator(nw::os::IAllocator* allocator)
+func 002A2940 nw::gfx::SceneEnvironment::SceneEnvironment(nw::gfx::SceneEnvironmentDescription* description)
+func 0029EF80 void nw::gfx::MaterialHashCache::invalidate(u32 flags)
+func 002ADFA0 s32 nw::gfx::setupShader(nw::gfx::ResShader** shader, nw::os::IAllocator* allocator)
+func 001A4940 PlayerActionPush::PlayerActionPush(PlayerActionParts* parts)
+func 001A4954 C_003D04CC::C_003D04CC(PlayerRollingAttackChecker* rollingChecker)
+func 001A49D0 PlayerThrowObjPool::PlayerThrowObjPool(s32 objNum, PlayerFireBallCreator* creator)
+func 001A4A38 void PlayerUpperPunchChecker::update(PlayerAction* action)
+func 001A4D14 PlayerDecorationCtrlHolder::PlayerDecorationCtrlHolder(s32 maxCtrlNum)
+func 001A4E70 PlayerStatueModel::PlayerStatueModel(al::LiveActor* player, const al::ActorInitInfo& info, const char* archiveName)
+func 001A4F2C void ProductStateMysteryBox::exePlay()
+func 001A50C4 void ProductStateMysteryBox::exeLoad()
+func 001A5224 void ProductStateMysteryBox::destroyScene()
+func 001A52CC void ProductStateMysteryBox::forceKill()
+func 001A535C const char16* rp::getWorldText(const CourseId& courseId, bool isLong)
+func 001A5734 RollingReflectMapParts::RollingReflectMapParts(const sead::SafeString& name)
+func 001A5B14 void rp::cancelSaveDataAccess()
+func 001A547C const char16* rp::makeWorldCourseText(const CourseId& courseId, bool isLong, bool isUseSpace)
+func 00377B18 void SuperStar::appearOnSpot(const sead::Vector3f& trans, const sead::Quatf& quat)
+var 003EF04D bool sIsSoundTaskThreadLocked
+local 0026C778 param=0,0.21.r0
+local 0019A1A4 isPlayerNear=c,0.3.r0 step=37,0.1.r0 trackNum=37,0.7.r1
+local 0019A344 sideX=0,0.9.s17 sideZ=0,0.10.s0 sideDir=b58 lookOffset=b40 cameraOffset=b34 cameraPos=b80 target=b4c playerRate=0,0.67.s17 playerTarget=b70 toTarget=b64 lookAtX=0,0.133.r0 lookAtY=0,0.133.r1 lookAtZ=0,0.133.r2
+local 0019A7E0 playerTrans=0,0.3.r1 offset=b30 lookDir=b24 upX=28,0.1.r1 upY=28,0.1.r3 frontZ=20,0.3.s2 frontY=20,0.4.s1
+local 0019AB6C isReachedEdge=0,0.2.r0 isLoop=31,0.0.r0 isLoop2=8,0.0.r0
+local 0019ADF4 coord=7b,0.9.s0 coordSum=7b,0.6.s1 intervalNum=7b,0.11.r0 pairNum=8c,0.0.r0
+local 0019B4AC clippingX=0,0.29.r2 clippingY=0,0.29.r3 clippingZ=0,0.29.r12
+local 0019B15C coinIndex=ae,0.1.r7 pointNo=87,0.6.r0 isTopReachedEdge=27,0.0.r0 isLoop=54,0.0.r0 isLoop2=2b,0.0.r0 isReachedEdge=b3,0.1.r0 nextTopCoin=6d,0.5.r6
+local 0036C6F4 transY=c,0.2.r0
+local 00314A88 bodyRadius=1d,0.3.s16 velocity=1d,0.6.r0 velocityX=1d,0.7.s0 velocityY=1d,0.9.s2 velocityZ=1d,0.9.s3 invMtx=b58 localPos=b28 posX=36,0.10.r1 posY=36,0.10.r2 distance=36,0.19.s0
+local 00314C28 isFixedCoinCounter=b10 isRingShadow=e,0.5.r0 isWaitAppear=27,0.2.r0
+local 00314D4C clippingY=0,0.26.r2 clippingZ=0,0.26.r3
+local 0034CA2C isFirst=0,0.2.r0 isAnimEnd=1b,0.1.r0
+local 0034CB10 isFirst=0,0.2.r0 playerPos=7,0.3.r1 offset=b30 startPos=b24
+local 0034CC28 isFirst=0,0.2.r0 isTimer=9,0.2.r0
+local 0034CCBC isFirst=0,0.2.r0 isTimer=9,0.2.r0
+local 0019BA6C scale=24,0.6.s16
+local 0019C0AC entry=4,0.1.r5
+local 0031AFC8 creator=69,0.41.r5 demo=9e,0.2.r0
+local 0019C4B4 effectX=0,0.15.r2 effectY=0,0.15.r3 effectZ=0,0.15.r12
+local 0019C1B4 velocity=17,0.13.r0 velocityY=36,0.2.r6 curVelocity=36,0.4.r0 velocityX=36,0.13.r0 velocityZ=36,0.20.r0 trans=17,0.6.r0 effectX=17,0.7.r1 effectY=17,0.7.r2
+local 0019C38C checkStart=b3c checkEnd=b30 checkOffset=b48 surfacePos=b24
+local 0019C500 objectName=b1c archivePath=ba8
+local 0019C6B8 isFirst=0,0.2.r0 playerTrans=c,0.0.r0 playerX=c,0.3.s17 playerZ=c,0.4.s18 targetY=c,0.7.s16 trans=c,0.8.r0 velocity=b28 velocityPtr=1a,0.15.r5
+local 0027AF20 name=0,0.2.r5 dirY=f,0.0.r2 dirZ=f,0.0.r3
+local 0019CB60 riseSpeed=25,0.4.s0
+local 0019CC98 objectName=0,0.17.r5 actorFactory=b28 isFirst=0,0.32.r0 isDotCoin=25,0.3.r0 block=37,0.1.r0
+local 0019CFC8 isWaitBlock=a,0.2.r0 isTop=16,0.2.r0 isFall=25,0.2.r0 rotateY=31,0.3.r0
+local 0019D14C trans=7,0.4.r5 attachPos=b28 attachY=7,0.11.s1 attachZ=7,0.11.s2 colTrans=7,0.16.r0 colX=1d,0.3.s16 colY=1d,0.4.s17 colZ=1d,0.5.s18 jointMtx=1d,0.2.r0
+local 0019D1FC offsetY=0,0.13.r2 offsetZ=0,0.13.r3
+local 0036CB44 riseSpeed=0,0.4.s0
+local 0036CD44 trans=7,0.6.r5 attachPos=b18 attachY=7,0.13.s1 attachZ=7,0.13.s2
+local 0019D568 param=0,0.16.r0
+local 0019D314 isFirst=0,0.1.r0 playerPos=8,0.0.r0
+local 0019D404 isFirstHammer=0,0.2.r0 isFirst=13,0.5.r0 playerPos=22,0.0.r0 targetPos=32,0.1.r1 targetX=32,0.3.r2 targetY=32,0.3.r3 frontDir=b18 hammer=a,1.1.r5 nextNerve=4d,1.0.r1
+local 0019D7E0 isInWater=0,0.25.F0
+local 0019D96C backY=2f,0.8.s0 backZ=2f,0.9.s1 backDir=b34 backVelocity=b50 addVelocity=b44 velocity=2f,0.31.r0
+local 0019DDA4 velocityH=b30 velocityV=b24 velocity=0,0.26.r5 rate=0,0.41.s16 rotate=b40 frontVec=34,0.18.r0 dirX=34,0.8.s6 dirY=34,0.10.s4 dirZ=34,0.10.s5 rotateX=34,0.11.s1 rotateY=34,0.11.s2 rotateZ=34,0.11.s3 rotateW=34,0.9.s0 tmpW=34,0.23.s9 tmpX=34,0.24.s7 tmpY=34,0.25.s8 tmpZ=34,0.26.s10 upX=34,0.45.r2 upY=34,0.45.r3
+local 0019DF54 nextState=7c,0.1.r1 waitState=ca,0.0.r2
+local 0019E4C0 isOtherAnim=17,1.0.r0
+local 0019E5CC state=0,0.12.r0
+local 00252FAC isTurn=0,0.5.r0 inputX=38,0.15.s5 inputY=38,0.23.G0 inputDir=b24 frontX=a,0.22.r1 frontY=a,0.22.r2 frontDir=b30 sideDir=b18 turnX=38,0.14.s0 turnY=38,0.16.s2 turnZ=38,0.19.s1 dot=38,0.28.s0 angle=55,0.1.s0
+local 0025312C chargeFrame=b,0.3.r0 jumpCharge=b,0.9.s0
+local 002531A0 velocityH=b44 velocityV=b38 speedV=1a,0.18.s5 inputX=1a,0.5.r1 inputY=1a,0.5.r2 inputDir=b74 sideDir=b68 sideX=33,0.8.s1 sideY=33,0.10.s3 sideZ=33,0.13.s2 inputRate=4e,0.10.s0 inputPart=b50 frontVec=4e,0.19.r6 frontPart=b5c moveDir=b1074 moveX=4e,0.53.r0 moveY=4e,0.53.r1 moveZ=4e,0.53.r2 moveVelocity=b1044
+local 0019E638 isStrokeAnim=24,1.0.r0 animFrame=16,0.6.s16 isStroke=29,0.4.r0 isStrokeAnimPlaying=4b,1.0.r0 isStartAnimPlaying=64,1.0.r0 isLandAnimPlaying=88,1.0.r0 velocity=8d,0.2.r7 relativeVelocity=b38 frontVec=8d,0.14.r0 frontSpeed=8d,0.21.s16 isStartWalk=b5,1.0.r0 walkRate=c2,0.8.s16 fastPart=d4,0.5.s18 slowRate=d4,0.8.s0 isStartWait=143,1.0.r0 isStartMove=11a,1.0.r0
+local 0019EBA4 velocity=0,0.5.r6 speedV=0,0.23.s16 newSpeedV=21,0.3.s16
+local 0019EDC0 isStartWait=11,1.0.r0
+local 0019F5F0 fireBall=0,0.2.r0 throwObj=11,1.0.r0
+local 00323874 appearOnSpotState=16,0.4.r0 popUpAboveState=20,0.6.r0 popUpForwardState=30,0.6.r0
+local 0019FFB8 info=1c,0.2.r4 line=22,1.0.r6 offsetY=27,0.7.s1 offsetZ=27,0.7.s2 offset=b68 trans=27,0.6.r0 lineTrans=b4c rotate=b58
+local 001A0158 line=0,0.5.r4 lineEnd=0,0.6.r7
+local 001BA860 start=0,0.3.r4 trans=0,0.6.r7 front=0,0.8.r0 lineVec=b30 endX=0,0.23.s0 endY=0,0.23.s1 endZ=0,0.23.s2
+local 001A021C isOnGround=6,0.0.r0 playerPos=a,0.1.r5 upOffset=b58 arrowStart=b40 downZ=a,0.24.s3 downY=a,0.25.s2 downDir=b4c arrow=b34 hitPos=b28
+local 001A1120 timer=1d,0.2.r0
+local 003774B8 switchOnAreaGroup=c,0.1.r0
+local 001A146C setOffFunctor=b38 setOnFunctor=b28 setOnFunctorB=b1028 setOffFunctorB=b1038
+local 001E332C listener=1c,1.0.r5
+local 001A1694 presetIndex=b10
+local 001A1E5C velocity=1e,0.1.r0 velocityUp=1e,0.8.r5 trampleVelocity=b38 velocity2=43,0.1.r0 velocityUp2=43,0.8.r5 tailVelocity=b1038 isAccepted=15,0.5.r0
+local 001A22B0 interval=0,0.1.r1
+local 001A22DC param=0,0.21.r0
+local 001A203C front=8,0.2.r0 shellRadius=18,0.12.s0 shellOffsetY=18,0.17.s0
+local 001A2120 isRebound=0,0.2.r0 wallNormal=7,0.4.r0 normalX=7,0.5.r1 normalY=7,0.5.r2 normal=b28 isStraightHit=7,0.15.r0 front=29,0.1.r0 backY=29,0.8.s0 backZ=29,0.9.s1 backDir=b1c front2=19,0.0.r0 velocity=38,0.8.r5 velocityPtr=38,0.14.r0
+local 001A24B4 playerTrans=0,0.2.r1 toPlayerX=0,0.27.s0 toPlayerY=0,0.29.s1 toPlayerZ=0,0.29.s2 cosV=37,0.23.s16 sinV=37,0.27.s17
+local 001A2788 diffV=b30 diffX=0,0.12.s0 diffY=6d,0.7.G0 diffZ=0,0.15.s2 followSpeed=7b,0.3.s17 diffDir=b3c playerVelocity=62,0.0.r0 fallVelocity=6d,0.0.r0 fallRate=6d,0.5.s0 isOnGround=58,0.6.r0 isAbsorb=67,0.2.r0
+local 001A2A90 paneName=35,0.3.r2 medalPaneName=b40
+local 0036FC00 isDecided=9,0.2.r0 courseId=b38 isSpecialWorld=f,0.6.r6
+local 001A2C90 guideButton=0,0.10.r0
+local 0037027C isFirst=0,0.2.r0 playerTrans=9,0.0.r0
+local 003702F4 isPlayerInRange=9,0.1.r0 playerTrans=13,0.0.r0
+local 001A3074 target=b48 mouthPos=b1030 fireDir=b3c fireVelocity=b24 fireCount=44,0.1.r0
+local 001A34A8 playerY=0,0.11.r3 playerZ=0,0.11.r12
+local 00370394 rate=0,0.3.s0 trans=0,0.7.r0
+local 00370410 isFirst=0,0.2.r0 isAnimEnd=f,0.1.r0
+local 00370484 isFirst=0,0.2.r0 isTailAttack=6,0.4.r0 actionName=10,1.0.r1
+local 00370534 playerTrans=0,0.4.r0 rate=0,0.12.s0
+local 001A3590 fader=0,0.2.r0
+local 001A36E8 fader=0,0.3.r0
+local 001A3864 fader=0,0.1.r0
+local 001A6D38 lockValue=1b,0.0.r0 isStoreFailed=1e,0.1.r2
+local 001A6DFC isInitialized=5,0.2.F0 lockCount=e,0.3.r0 lockValue=15,0.0.r0 isStoreFailed=15,0.2.r12
+local 001A6EC0 isInitialized=4,0.2.F0
+local 001A6F10 isSilent=18,0.2.r0
+local 001C7658 cameraDescription=b48 shaderPtr=48,1.0.r0 programTable=55,1.0.r0
+local 002963A8 isSleepEnabled=0,0.3.r4 leaveCallback=20,0.3.r1
+local 002964B4 isSleepEnabled=0,0.2.r4 leaveCallback=19,0.0.r1
+local 00296CC4 transitionArg=b8 isLocked=b10 resultSize=bc
+local 0029F3AC renderContext=0,0.8.r4
+local 002A7B54 activator=0,0.6.r0
+local 002ADFA0 result=0,0.4.r4 shaderType=0,0.5.r2
+local 00318A7C modelRenderer=4f,0.10.r0
+local 0037576C isInvalidHome=7,0.5.r0 isSilent=1d,0.1.r5 isSilentForPower=57,0.1.r5
+local 00375A64 isEnable=0,0.0.r0
+local 001A47CC speedV=0,0.6.s0 wallNormal=b54 velocity=2d,0.3.r5 pushZ=2d,0.7.s2 pushY=2d,0.8.s1 pushDir=b60 pushVelocity=b28 frontX=2d,0.26.s0 frontY=2d,0.27.s2 frontZ=2d,0.28.s1
+local 001A4D14 ctrls=0,0.5.r0
+local 0032DFB4 courseId=b10
+local 001A50C4 scene=7,0.28.r0
+local 001A535C label=d,1.0.r1
+local 003707EC amplitude=a,0.6.s16
+local 001A5810 result=1c,0.0.r0 resultModule=1c,0.3.r1
+local 001A5934 isFirst=0,0.1.r0 savingWindow=f,1.0.r0 audioUser=1c,1.0.r0 isDone=21,0.3.r0 isSuccess=29,0.0.r0 result=4a,0.0.r0
+local 001A5DE4 entry=4,0.1.r5
+local 001A3248 areaOfPlayer=0,0.3.r5 areaOfKoopa=0,0.6.r7 switchDir=b1064 playerTrans=0,0.13.r0 playerX=15,0.35.s5 playerY=7f,0.0.G0 switchOffset=b58 jumpTarget=b34 offset=b1058 jumpTarget2=b1034 moveEnd=15,0.24.r5 moveX=15,0.31.s0 moveY=15,0.31.s1 moveZ=15,0.31.s2 jumpStep=3f,1.1.r0 toPlayer=b40 playerDir=b4c frontDir=b7c dot=7d,1.0.s0 angle=82,0.0.s0
+local 001A547C worldNo=0,0.4.r8 label=d,1.0.r1 worldText=f,0.2.r1 text=b124 isNormal=f,0.16.r0 isKoopaCastle=38,0.0.r0 isKoopaFortress=3d,0.1.r0 isKoopaBattleShip=42,0.1.r0 isChampionship=47,0.1.r0 isPresentHouse=4c,0.1.r0 isAlbumHouse=51,0.1.r0 isMysteryBox=56,0.1.r0 isDokan=5b,0.1.r0 isDokanClosed=60,0.1.r0 icon=65,0.1.r0

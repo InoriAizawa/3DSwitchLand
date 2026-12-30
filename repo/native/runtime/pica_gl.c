@@ -379,7 +379,7 @@ static void surf_free(Surf *s) {
 }
 /* the texture cache (below) */
 typedef struct { uint32_t addr, w, h; int fmt, levels; GLuint tex; uint64_t hash; uint32_t checked_list;
-                 uint64_t rep_key; GLuint rep; int rep_extra, find_pending, glyph_sheet; unsigned glyph_ver, dump_gen; } Tex;   /* rep: a texture pack's */
+                 uint64_t rep_key; GLuint rep; int rep_extra, find_pending, glyph_sheet; unsigned glyph_ver, dump_gen, rep_ver; } Tex;   /* rep: a texture pack's */
 static Tex *texs; static int ntex, cap_tex;
 static void wb_complete(Surf *s);
 static Surf *surf_get(uint32_t addr, uint32_t w, uint32_t h, int fmt, int depth) {
@@ -996,11 +996,16 @@ static GLuint tex_get(int unit, int *flush) {
     if (need) {   /* new bytes: a texture pack may replace them (looked up by their hash, nl/textures.cpp) */
         t->glyph_sheet = nl_glyph_sheet(g_mem + addr, w, h, fmt); t->glyph_ver = nl_glyph_version();
         tex_delete(&t->rep);
-        t->rep_extra = 0; t->find_pending = 0;
+        t->rep_extra = 0; t->find_pending = 0; t->rep_ver = nl_textures_version();
         t->rep_key = nl_textures_active() ? nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending) : 0;
         tex_upload(t);
     } else if (t->find_pending)   /* a pack worker works out its hash: asked again (the game's texture shows meanwhile) */
         t->rep_key = nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending);
+    else if (t->rep_ver != nl_textures_version()) {   /* the HUD's pictures chosen anew: this one may have another replacement */
+        t->rep_ver = nl_textures_version();
+        const uint64_t key = nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending);
+        if (key != t->rep_key || t->find_pending) { tex_delete(&t->rep); t->rep_extra = 0; t->rep_key = key; }
+    }
     if (g_nl_dump_gen && (need || t->dump_gen != g_nl_dump_gen)) {   /* "Dump game textures": offered once (nl/textures.cpp) */
         t->dump_gen = g_nl_dump_gen; nl_texture_dump(g_mem + addr, w, h, fmt, t->hash);
     }

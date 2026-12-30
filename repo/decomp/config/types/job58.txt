@@ -1,0 +1,1477 @@
+class C_003D5A4C BlindCloudFunctor
+class C_003D9388 al::AnimInterpTableDelegate
+class C_003D5A5C LiftGeyserFunctor
+class C_003D5A6C NeedleTrapFunctor
+class C_003D5A7C PatanBoardFunctor
+class C_003D5A8C SpikeStickFunctor
+class C_003D5A9C StageSceneFunctor
+class C_003D5AAC SwingSpikeFunctor
+class C_003D5ABC TitleSceneFunctor
+class C_003D5ACC WooGanSandFunctor
+class C_003D5ADC CoinCollectFunctor
+class C_003D5AEC DemoStarterFunctor
+class C_003D5AFC KinokoOneUpFunctor
+class C_003D5B0C KinokoSuperFunctor
+class C_003D5B1C NeedleFloorFunctor
+class C_003D5B2C CameraShakerFunctor
+class C_003D5B3C KinokoPoisonFunctor
+class C_003D5B4C LavaConveyerFunctor
+class C_003D5B5C SoundEmitObjFunctor
+class C_003D5B6C BoomerangBrosFunctor
+class C_003D5B7C ClockMapPartsFunctor
+class C_003D5B8C SlideMapPartsFunctor
+class C_003D5B9C StreetPassObjFunctor
+class C_003D5BAC SwingMapPartsFunctor
+class C_003D5BBC BlockStateItemFunctor
+class C_003D5BCC LiftGeyserStepFunctor
+class C_003D5BDC RotateMapPartsFunctor
+class C_003D5BEC TitleSecondLoaderFunctor
+class C_003D5BFC EffectObjSwitchFunctor
+class C_003D5C0C FrameOutCheckerFunctor
+class C_003D5C1C GororiGeneratorFunctor
+class C_003D5C2C KeyMoveMapPartsFunctor
+class C_003D5C3C PhotoAlbumSceneFunctor
+class C_003D5C4C ProductSequenceFunctor
+class C_003D5C5C CollapseMapPartsFunctor
+class C_003D5C6C GoAndReturnPartsFunctor
+class C_003D5C7C KuriboTailSearchFunctor
+class C_003D5C8C RailMoveMapPartsFunctor
+class C_003D5C9C BlockQuestionLongFunctor
+class C_003D5CAC CoinRailGeneratorFunctor
+class C_003D5CBC CourseSelectSceneFunctor
+class C_003D5CCC KinopioHouseSceneFunctor
+class C_003D5CDC KoopaCollapseStepFunctor
+class C_003D5CEC PatanBoardStarterFunctor
+class C_003D5CFC PukupukuGeneratorFunctor
+class C_003D5D0C SwingNeedleRollerFunctor
+class C_003D5D1C FugumannenGeneratorFunctor
+class C_003D5D2C GhostPlayerRecorderFunctor
+class C_003D5D3C KeyMoveAndFallPartsFunctor
+class C_003D5D4C ProductStateOpeningFunctor
+class C_003D5D5C SwitchSlideMapPartsFunctor
+class C_003D5D6C BlockDragonFunctor
+class C_003D5D7C BombHeiTailGeneratorFunctor
+class C_003D5D8C SwitchRotateMapPartsFunctor
+class C_003D5D9C CollapseBreakMapPartsFunctor
+class C_003D5DAC VisibleSwitchMapPartsFunctor
+class C_003D5DBC BirdFunctor
+class C_003D5DCC CoinFunctor
+class C_003D5DDC LuigiFunctor
+class C_003D5DEC BurnerFunctor
+class C_003D5DFC UtsuboFunctor
+class C_003D5E0C NutLiftFunctor
+class C_003D5E1C GarigariFunctor
+class C_003D5E2C PatanBoxFunctor
+class C_003D5E3C DemoSceneFunctor
+class C_003D5E4C PackunInkFunctor
+class C_003D5E5C SamboHeadFunctor
+class C_003D5E6C SuperStarFunctor
+class C_003D5E7C SwingLiftFunctor
+class C_003D5E8C al::SaveDataDirectorFunctor
+class C_003D5E9C al::AreaObjFunctor
+class C_003D5EAC al::LiveActorFunctor
+class C_003DA97C sead::FaderTaskDelegate
+class C_003DAB80 sead::FaderTaskCreatedDelegate
+class C_003DAB8C al::FileLoaderThreadDelegate
+class C_003DAB98 al::InitializeThreadDelegate
+class C_003DABA4 al::AsyncFunctorThreadDelegate
+class C_003DABB0 sead::TaskMgrPrepareDelegate
+class C_003DA934 al::MemorySystemAllocFailedDelegate
+class C_003D9394 al::JointScalerDelegate
+class C_003D93A0 al::JointLocalTransControllerDelegate
+class C_003D93AC al::JointLookAtControllerDelegate
+class C_003D93B8 al::JointChainDelegate
+class C_003D93C4 al::JointLocalAxisRotatorDelegate
+class C_003D94B0 al::ResourceMapNode
+class C_003D94C4 al::MessageHolderMapNode
+class C_003D94D8 al::LayoutAnimTransformMapNode
+class C_003D94EC al::AnimInterpFrameMapNode
+class S_00399500 al::ResourceShaderSetter
+class C_003DA480 sead::DirectResourceFactory
+class C_003DA4A0 nw::eft::GraphicsFileResourceFactory
+class C_003F38C8 sead::ArchiveRes
+class C_003F3950 sead::ControllerAddon
+class C_003F3968 sead::AccelerometerAddon
+class C_003F38E0 sead::AudioPlayerBase
+class C_003D9D88 PlayerActionDerive
+class C_003D9D94 PlayerActionFallDerive
+class C_003D9DA0 PlayerActionJumpDerive
+class C_003D9DAC PlayerActionAirDerive
+class C_003D9DB8 PlayerActionBrakeAnimDerive
+class C_003D9DC4 PlayerActionDeadDerive
+class C_003D9DD0 PlayerActionSwimStandDerive
+class C_003D9DDC al::SoundPositionDerive
+class C_003D9DE8 al::SoundPosition3DDerive
+class C_003D9DF4 al::SoundPosition3DMtxDerive
+class C_003D9E00 al::SoundSourceDerive
+class C_003D9E0C sead::ArchiveResDerive
+class C_003D9E18 sead::Audio3DMgrBaseDerive
+class C_003D9E24 sead::TextureCtrDerive
+class C_003D9E30 sead::AudioPlayerBaseDerive
+class C_003D9E3C sead::CalculateTaskDerive
+class C_003D9E48 sead::ControlDeviceDerive
+class C_003D9E54 sead::MethodTreeMgrDerive
+class C_003D9E60 sead::TaskParameterDerive
+class C_003D9E6C sead::DirectResourceDerive
+class C_003D9E78 sead::TaskCtrDerive
+class C_003D9E84 sead::Audio3DMgrRootDerive
+class C_003D9E90 sead::ControllerAddonDerive
+class C_003D9E9C sead::ControllerWrapperDerive
+class C_003D9EA8 sead::AccelerometerAddonDerive
+class C_003D9EB4 sead::MethodTreeMgrCtrDerive
+class C_003D9EC0 sead::SoundArchiveDerive
+class C_003D9ECC sead::TextureDerive
+class C_003D9ED8 sead::ResourceDerive
+class C_003D9EE4 sead::TaskBaseDerive
+class C_003D9EF0 sead::AudioTaskDerive
+class S_00393938 nw::anim::Hermite128Segment
+class S_003937CC nw::anim::StepLinear64Segment
+class S_003936DC nw::anim::StepLinear32Segment
+class S_00393638 nw::anim::IntStep64Segment
+class S_003935B0 nw::anim::IntStep32Segment
+class S_00393528 nw::anim::IntStep16Segment
+class C_003D7F7C nn::srv::EventNotificationHandler
+class C_003D92BC nw::font::TagProcessorBase
+class S_0039AABC sead::Plane3f
+same S_00394060 nw::anim::Hermite128Segment
+same S_003945CC nw::anim::Hermite128Segment
+same S_00393B6C nw::anim::StepLinear64Segment
+same S_003939E0 nw::anim::StepLinear32Segment
+same S_0039086C nw::font::TextWriterResource
+struct nw::anim::ResFloatSegment C
+struct nw::anim::Hermite128Key 10
+struct nw::anim::StepLinear64Key 8
+struct nw::anim::IntStep64Key 8
+struct nw::anim::IntStep32Key 4
+struct nw::anim::IntStep16Key 2
+struct rp::DemoCreatorEntry 8
+struct rp::StartEventCreatorEntry 8
+size BlindCloudFunctor 10
+size al::AnimInterpTableDelegate 10
+size LiftGeyserFunctor 10
+size NeedleTrapFunctor 10
+size PatanBoardFunctor 10
+size SpikeStickFunctor 10
+size StageSceneFunctor 10
+size SwingSpikeFunctor 10
+size TitleSceneFunctor 10
+size WooGanSandFunctor 10
+size CoinCollectFunctor 10
+size DemoStarterFunctor 10
+size KinokoOneUpFunctor 10
+size KinokoSuperFunctor 10
+size NeedleFloorFunctor 10
+size CameraShakerFunctor 10
+size KinokoPoisonFunctor 10
+size LavaConveyerFunctor 10
+size SoundEmitObjFunctor 10
+size BoomerangBrosFunctor 10
+size ClockMapPartsFunctor 10
+size SlideMapPartsFunctor 10
+size StreetPassObjFunctor 10
+size SwingMapPartsFunctor 10
+size BlockStateItemFunctor 10
+size LiftGeyserStepFunctor 10
+size RotateMapPartsFunctor 10
+size TitleSecondLoaderFunctor 10
+size EffectObjSwitchFunctor 10
+size FrameOutCheckerFunctor 10
+size GororiGeneratorFunctor 10
+size KeyMoveMapPartsFunctor 10
+size PhotoAlbumSceneFunctor 10
+size ProductSequenceFunctor 10
+size CollapseMapPartsFunctor 10
+size GoAndReturnPartsFunctor 10
+size KuriboTailSearchFunctor 10
+size RailMoveMapPartsFunctor 10
+size BlockQuestionLongFunctor 10
+size CoinRailGeneratorFunctor 10
+size CourseSelectSceneFunctor 10
+size KinopioHouseSceneFunctor 10
+size KoopaCollapseStepFunctor 10
+size PatanBoardStarterFunctor 10
+size PukupukuGeneratorFunctor 10
+size SwingNeedleRollerFunctor 10
+size FugumannenGeneratorFunctor 10
+size GhostPlayerRecorderFunctor 10
+size KeyMoveAndFallPartsFunctor 10
+size ProductStateOpeningFunctor 10
+size SwitchSlideMapPartsFunctor 10
+size BlockDragonFunctor 10
+size BombHeiTailGeneratorFunctor 10
+size SwitchRotateMapPartsFunctor 10
+size CollapseBreakMapPartsFunctor 10
+size VisibleSwitchMapPartsFunctor 10
+size BirdFunctor 10
+size CoinFunctor 10
+size LuigiFunctor 10
+size BurnerFunctor 10
+size UtsuboFunctor 10
+size NutLiftFunctor 10
+size GarigariFunctor 10
+size PatanBoxFunctor 10
+size DemoSceneFunctor 10
+size PackunInkFunctor 10
+size SamboHeadFunctor 10
+size SuperStarFunctor 10
+size SwingLiftFunctor 10
+size al::SaveDataDirectorFunctor 10
+size al::AreaObjFunctor 10
+size al::LiveActorFunctor 10
+size sead::CalculateTaskDelegate 10
+size sead::TaskCtrDelegate 10
+size sead::TaskCtrStereoDelegate 10
+size sead::FaderTaskDelegate 10
+size sead::FaderTaskCreatedDelegate 10
+size al::FileLoaderThreadDelegate 10
+size al::InitializeThreadDelegate 10
+size al::AsyncFunctorThreadDelegate 10
+size sead::TaskMgrPrepareDelegate 10
+size al::MemorySystemAllocFailedDelegate 10
+size al::JointScalerDelegate 10
+size al::JointLocalTransControllerDelegate 10
+size al::JointLookAtControllerDelegate 10
+size al::JointChainDelegate 10
+size al::JointLocalAxisRotatorDelegate 10
+size al::ResourceMapNode 44
+size al::MessageHolderMapNode 44
+size al::LayoutAnimTransformMapNode 44
+size al::AnimInterpFrameMapNode 44
+size sead::ThreadDelegate 10
+size sead::AssertEvent 10
+size al::FunctorV0M 10
+size nw::anim::Hermite128Segment 18
+size nw::anim::StepLinear64Segment 10
+size nw::anim::StepLinear32Segment 18
+size nw::anim::IntStep64Segment 10
+size nw::anim::IntStep32Segment C
+size nw::anim::IntStep16Segment C
+size nn::srv::EventNotificationHandler 14
+size sead::Plane3f 10
+file F_00395D34 Scene/ActorFactoryCreateShort
+file F_00396A54 Scene/ActorFactoryCreateMiddle
+file F_00397734 Scene/ActorFactoryCreateLong
+file F_00398424 Scene/ActorFactoryCreateArea
+file F_0039902C Library/Camera/CameraFactoryCreate
+file F_0039AEAC Demo/StartEventFactoryCreate
+file C_003D5A4C MapObj/BlindCloudFunctor
+file C_003D9388 Library/Model/AnimInterpTableDelegate
+file C_003D5A5C MapObj/LiftGeyserFunctor
+file C_003D5A6C MapObj/NeedleTrapFunctor
+file C_003D5A7C MapObj/PatanBoardFunctor
+file C_003D5A8C MapObj/SpikeStickFunctor
+file C_003D5A9C Scene/StageSceneFunctor
+file C_003D5AAC MapObj/SwingSpikeFunctor
+file C_003D5ABC Scene/TitleSceneFunctor
+file C_003D5ACC Enemy/WooGanSandFunctor
+file C_003D5ADC Item/CoinCollectFunctor
+file C_003D5AEC Demo/DemoStarterFunctor
+file C_003D5AFC Item/KinokoOneUpFunctor
+file C_003D5B0C Item/KinokoSuperFunctor
+file C_003D5B1C MapObj/NeedleFloorFunctor
+file C_003D5B2C Camera/CameraShakerFunctor
+file C_003D5B3C Item/KinokoPoisonFunctor
+file C_003D5B4C MapObj/LavaConveyerFunctor
+file C_003D5B5C MapObj/SoundEmitObjFunctor
+file C_003D5B6C Enemy/BoomerangBrosFunctor
+file C_003D5B7C MapObj/ClockMapPartsFunctor
+file C_003D5B8C MapObj/SlideMapPartsFunctor
+file C_003D5B9C MapObj/StreetPassObjFunctor
+file C_003D5BAC MapObj/SwingMapPartsFunctor
+file C_003D5BBC MapObj/BlockStateItemFunctor
+file C_003D5BCC MapObj/LiftGeyserStepFunctor
+file C_003D5BDC MapObj/RotateMapPartsFunctor
+file C_003D5BEC Scene/TitleSecondLoaderFunctor
+file C_003D5BFC MapObj/EffectObjSwitchFunctor
+file C_003D5C0C MapObj/FrameOutCheckerFunctor
+file C_003D5C1C Enemy/GororiGeneratorFunctor
+file C_003D5C2C MapObj/KeyMoveMapPartsFunctor
+file C_003D5C3C Scene/PhotoAlbumSceneFunctor
+file C_003D5C4C Sequence/ProductSequenceFunctor
+file C_003D5C5C MapObj/CollapseMapPartsFunctor
+file C_003D5C6C MapObj/GoAndReturnPartsFunctor
+file C_003D5C7C Enemy/KuriboTailSearchFunctor
+file C_003D5C8C MapObj/RailMoveMapPartsFunctor
+file C_003D5C9C MapObj/BlockQuestionLongFunctor
+file C_003D5CAC Item/CoinRailGeneratorFunctor
+file C_003D5CBC Scene/CourseSelectSceneFunctor
+file C_003D5CCC Scene/KinopioHouseSceneFunctor
+file C_003D5CDC MapObj/KoopaCollapseStepFunctor
+file C_003D5CEC MapObj/PatanBoardStarterFunctor
+file C_003D5CFC Enemy/PukupukuGeneratorFunctor
+file C_003D5D0C MapObj/SwingNeedleRollerFunctor
+file C_003D5D1C Enemy/FugumannenGeneratorFunctor
+file C_003D5D2C Enemy/GhostPlayerRecorderFunctor
+file C_003D5D3C MapObj/KeyMoveAndFallPartsFunctor
+file C_003D5D4C Sequence/ProductStateOpeningFunctor
+file C_003D5D5C MapObj/SwitchSlideMapPartsFunctor
+file C_003D5D6C Enemy/BlockDragonFunctor
+file C_003D5D7C Enemy/BombHeiTailGeneratorFunctor
+file C_003D5D8C MapObj/SwitchRotateMapPartsFunctor
+file C_003D5D9C MapObj/CollapseBreakMapPartsFunctor
+file C_003D5DAC MapObj/VisibleSwitchMapPartsFunctor
+file C_003D5DBC MapObj/BirdFunctor
+file C_003D5DCC Item/CoinFunctor
+file C_003D5DDC Npc/LuigiFunctor
+file C_003D5DEC MapObj/BurnerFunctor
+file C_003D5DFC Enemy/UtsuboFunctor
+file C_003D5E0C MapObj/NutLiftFunctor
+file C_003D5E1C Enemy/GarigariFunctor
+file C_003D5E2C MapObj/PatanBoxFunctor
+file C_003D5E3C Scene/DemoSceneFunctor
+file C_003D5E4C Enemy/PackunInkFunctor
+file C_003D5E5C Enemy/SamboHeadFunctor
+file C_003D5E6C Item/SuperStarFunctor
+file C_003D5E7C MapObj/SwingLiftFunctor
+file C_003D5E8C Library/Save/SaveDataDirectorFunctor
+file C_003D5E9C Library/Area/AreaObjFunctor
+file C_003D5EAC Library/LiveActor/LiveActorFunctor
+file al::FunctorV0M Library/Thread/FunctorV0M
+file sead::CalculateTaskDelegate Library/Sead/CalculateTaskDelegate
+file sead::TaskCtrDelegate Library/Sead/TaskCtrDelegate
+file sead::TaskCtrStereoDelegate Library/Sead/TaskCtrStereoDelegate
+file C_003DA97C Library/Sead/FaderTaskDelegate
+file C_003DAB80 Library/Sead/FaderTaskCreatedDelegate
+file C_003DAB8C Library/Resource/FileLoaderThreadDelegate
+file C_003DAB98 Library/Thread/InitializeThreadDelegate
+file C_003DABA4 Library/Thread/AsyncFunctorThreadDelegate
+file C_003DABB0 Library/Sead/TaskMgrPrepareDelegate
+file C_003DA934 Library/Memory/MemorySystemAllocFailedDelegate
+file C_003D9394 Library/Model/JointScalerDelegate
+file C_003D93A0 Library/Joint/JointLocalTransControllerDelegate
+file C_003D93AC Library/Joint/JointLookAtControllerDelegate
+file C_003D93B8 Library/Joint/JointChainDelegate
+file C_003D93C4 Library/Joint/JointLocalAxisRotatorDelegate
+file C_003D94B0 Library/Resource/ResourceMapNode
+file C_003D94C4 Library/Message/MessageHolderMapNode
+file C_003D94D8 Library/Layout/LayoutAnimTransformMapNode
+file C_003D94EC Library/Animation/AnimInterpFrameMapNode
+file sead::TaskDelegateSlot Library/Sead/TaskDelegateSlot
+file sead::AssertEvent Library/Sead/AssertEvent
+file C_003DA3A4 Library/Sead/MultiProcessMeterBar3
+file sead::MethodTreeNodeDelegate Library/Sead/MethodTreeNodeDelegate
+file F_003994FC Library/Resource/ResourceCategoryForEach
+file C_003DA480 Library/Sead/DirectResourceFactory
+file C_003DA4A0 Library/Nw/GraphicsFileResourceFactory
+file C_003D9D88 Player/PlayerActionDerive
+file C_003D9D94 Player/PlayerActionFallDerive
+file C_003D9DA0 Player/PlayerActionJumpDerive
+file C_003D9DAC Player/PlayerActionAirDerive
+file C_003D9DB8 Player/PlayerActionBrakeAnimDerive
+file C_003D9DC4 Player/PlayerActionDeadDerive
+file C_003D9DD0 Player/PlayerActionSwimStandDerive
+file C_003D9DDC Library/Sound/SoundPositionDerive
+file C_003D9DE8 Library/Sound/SoundPosition3DDerive
+file C_003D9DF4 Library/Sound/SoundPosition3DMtxDerive
+file C_003D9E00 Library/Sound/SoundSourceDerive
+file C_003D9E0C Library/Sead/ArchiveResDerive
+file C_003D9E18 Library/Sead/Audio3DMgrBaseDerive
+file C_003D9E24 Library/Sead/TextureCtrDerive
+file C_003D9E30 Library/Sead/AudioPlayerBaseDerive
+file C_003D9E3C Library/Sead/CalculateTaskDerive
+file C_003D9E48 Library/Sead/ControlDeviceDerive
+file C_003D9E54 Library/Sead/MethodTreeMgrDerive
+file C_003D9E60 Library/Sead/TaskParameterDerive
+file C_003D9E6C Library/Sead/DirectResourceDerive
+file C_003D9E78 Library/Sead/TaskCtrDerive
+file C_003D9E84 Library/Sead/Audio3DMgrRootDerive
+file C_003D9E90 Library/Sead/ControllerAddonDerive
+file C_003D9E9C Library/Sead/ControllerWrapperDerive
+file C_003D9EA8 Library/Sead/AccelerometerAddonDerive
+file C_003D9EB4 Library/Sead/MethodTreeMgrCtrDerive
+file C_003D9EC0 Library/Sead/SoundArchiveDerive
+file C_003D9ECC Library/Sead/TextureDerive
+file C_003D9ED8 Library/Sead/ResourceDerive
+file C_003D9EE4 Library/Sead/TaskBaseDerive
+file C_003D9EF0 Library/Sead/AudioTaskDerive
+file F_00393508 Library/Nw/ResFloatCurveSegment
+file F_0038F9E8 Library/Nw/GlTexParameter
+file F_00391028 Library/Nn/NngxFlushCache
+file F_00391068 Library/Nn/NngxTextureUnit
+file F_00392A00 Library/Nw/DriverCommandManagerDtor
+file C_003D7F7C Library/Nn/SrvEventNotificationHandler
+file F_00392A68 Library/Nw/LinkListConstruct
+file F_00394E00 Library/Nw/WideTextWriterCtor
+file C_003D92BC Library/Nw/TagProcessorBase
+file C_003D92D4 Library/Nw/WideTagProcessorBase
+file F_0039A35C Library/Sead/StringUtilParseU64
+file F_0039A764 Library/Sead/TaskCreators
+file F_0039AAA8 Library/Sead/VectorConstruct
+file F_0039AC74 Player/PlayerBindableSensorCompare
+file F_0039B11C Player/PlayerWaterEffectCompare
+file F_0039D06C Library/Sead/SafeStringCompare
+file F_0039E158 Library/Collision/SphereMoveHitInfoSort
+file F_003A0334 Layout/PhotoNumberSort
+file F_003A0AF8 Library/Crt/FloatToUInt
+file F_003A0D90 Library/Crt/CppInitialize
+note 00398EBC Its class has a table of its own but nothing else that differs from al::AreaObj.
+note 00398F8C The camera that the data call "Rail".
+note 0039907C The camera that the data call "RailTower".
+note SwingSpikeFunctor Made by SwingSpike::init.
+note BoomerangBrosFunctor Made by BoomerangBros::init.
+note sead::FaderTaskCreatedDelegate Tells the fader that the task it waits for has been made.
+note al::ResourceMapNode A sead::StrTreeMapNode of the map of a category of al::ResourceSystem. The first two functions, the destructor, are not in the game.
+note al::MessageHolderMapNode A sead::StrTreeMapNode of the map of al::MessageSystem. The first two functions, the destructor, are not in the game.
+note al::LayoutAnimTransformMapNode A sead::StrTreeMapNode of the map of al::LayoutKeeper. The first two functions, the destructor, are not in the game.
+note al::AnimInterpFrameMapNode A sead::StrTreeMapNode of the map of al::AnimInterpTable. The first two functions, the destructor, are not in the game.
+note sead::TaskDelegateSlot What a sead::AssertEvent or a task's constructor tells something to: a delegate, kept in mDelegateBuffer, and its place in the event's list.
+note 003994FC Nothing is left to do for a node: the map gets all of them back at once.
+note al::ResourceShaderSetter Gives the model file of each resource of a category the shaders of "ObjectData/Shader".
+note PlayerActionDerive sead::RuntimeTypeInfo::Derive<PlayerAction>: the type of a class whose parent is PlayerAction.
+note PlayerActionFallDerive sead::RuntimeTypeInfo::Derive<PlayerActionFall>: the type of a class whose parent is PlayerActionFall.
+note PlayerActionJumpDerive sead::RuntimeTypeInfo::Derive<PlayerActionJump>: the type of a class whose parent is PlayerActionJump.
+note PlayerActionAirDerive sead::RuntimeTypeInfo::Derive<PlayerActionAir>: the type of a class whose parent is PlayerActionAir.
+note PlayerActionBrakeAnimDerive sead::RuntimeTypeInfo::Derive<PlayerActionBrakeAnim>: the type of a class whose parent is PlayerActionBrakeAnim.
+note PlayerActionDeadDerive sead::RuntimeTypeInfo::Derive<PlayerActionDead>: the type of a class whose parent is PlayerActionDead.
+note PlayerActionSwimStandDerive sead::RuntimeTypeInfo::Derive<PlayerActionSwimStand>: the type of a class whose parent is PlayerActionSwimStand.
+note al::SoundPositionDerive sead::RuntimeTypeInfo::Derive<al::SoundPosition>: the type of a class whose parent is al::SoundPosition.
+note al::SoundPosition3DDerive sead::RuntimeTypeInfo::Derive<al::SoundPosition3D>: the type of a class whose parent is al::SoundPosition3D.
+note al::SoundPosition3DMtxDerive sead::RuntimeTypeInfo::Derive<al::SoundPosition3DMtx>: the type of a class whose parent is al::SoundPosition3DMtx.
+note al::SoundSourceDerive sead::RuntimeTypeInfo::Derive<al::SoundSource>: the type of a class whose parent is al::SoundSource.
+note sead::ArchiveResDerive sead::RuntimeTypeInfo::Derive<sead::ArchiveRes>: the type of a class whose parent is sead::ArchiveRes.
+note sead::Audio3DMgrBaseDerive sead::RuntimeTypeInfo::Derive<sead::Audio3DMgrBase>: the type of a class whose parent is sead::Audio3DMgrBase (a name of ours).
+note sead::TextureCtrDerive sead::RuntimeTypeInfo::Derive<sead::TextureCtr>: the type of a class whose parent is sead::TextureCtr.
+note sead::AudioPlayerBaseDerive sead::RuntimeTypeInfo::Derive<sead::AudioPlayerBase>: the type of a class whose parent is sead::AudioPlayerBase.
+note sead::CalculateTaskDerive sead::RuntimeTypeInfo::Derive<sead::CalculateTask>: the type of a class whose parent is sead::CalculateTask.
+note sead::ControlDeviceDerive sead::RuntimeTypeInfo::Derive<sead::ControlDevice>: the type of a class whose parent is sead::ControlDevice.
+note sead::MethodTreeMgrDerive sead::RuntimeTypeInfo::Derive<sead::MethodTreeMgr>: the type of a class whose parent is sead::MethodTreeMgr.
+note sead::TaskParameterDerive sead::RuntimeTypeInfo::Derive<sead::TaskParameter>: the type of a class whose parent is sead::TaskParameter.
+note sead::DirectResourceDerive sead::RuntimeTypeInfo::Derive<sead::DirectResource>: the type of a class whose parent is sead::DirectResource.
+note sead::TaskCtrDerive sead::RuntimeTypeInfo::Derive<sead::TaskCtr>: the type of a class whose parent is sead::TaskCtr.
+note sead::Audio3DMgrRootDerive sead::RuntimeTypeInfo::Derive<sead::Audio3DMgrRoot>: the type of a class whose parent is sead::Audio3DMgrRoot (a name of ours).
+note sead::ControllerAddonDerive sead::RuntimeTypeInfo::Derive<sead::ControllerAddon>: the type of a class whose parent is sead::ControllerAddon.
+note sead::ControllerWrapperDerive sead::RuntimeTypeInfo::Derive<sead::ControllerWrapper>: the type of a class whose parent is sead::ControllerWrapper.
+note sead::AccelerometerAddonDerive sead::RuntimeTypeInfo::Derive<sead::AccelerometerAddon>: the type of a class whose parent is sead::AccelerometerAddon.
+note sead::MethodTreeMgrCtrDerive sead::RuntimeTypeInfo::Derive<sead::MethodTreeMgrCtr>: the type of a class whose parent is sead::MethodTreeMgrCtr.
+note sead::SoundArchiveDerive sead::RuntimeTypeInfo::Derive<sead::SoundArchive>: the type of a class whose parent is sead::SoundArchive.
+note sead::TextureDerive sead::RuntimeTypeInfo::Derive<sead::Texture>: the type of a class whose parent is sead::Texture.
+note sead::ResourceDerive sead::RuntimeTypeInfo::Derive<sead::Resource>: the type of a class whose parent is sead::Resource.
+note sead::TaskBaseDerive sead::RuntimeTypeInfo::Derive<sead::TaskBase>: the type of a class whose parent is sead::TaskBase.
+note sead::AudioTaskDerive sead::RuntimeTypeInfo::Derive<sead::AudioTask>: the type of a class whose parent is sead::AudioTask.
+note nw::anim::ResFloatSegment A piece of a curve. mFlags: 1 when the value stays the same (it follows), then three bits each for how to go from key to key and for how the keys are stored.
+note nw::anim::StepLinear32Segment A key has its frame in the low 12 bits and its value in the high 20.
+note 00394864 The width of the first line, measured with a copy of the writer.
+note 0039086C All letters lie at the same depth, so it is one value for the whole second vertex attribute.
+note 00392114 Asks the game's allocator for the memory that the flags of glBufferData chose: main memory, one of the two video memories, or both.
+note 003923F4 The thread's parameter is one word, a pointer.
+note nn::srv::EventNotificationHandler A nn::srv::NotificationHandler that signals an event, here the one for the SD card.
+note 00392A68 The constructors here are plain functions for arrays: the same code, once for every kind of list.
+note nw::font::TagProcessorBase The same for texts of single bytes; nothing uses it.
+note 0039A58C Reads digits, letters too, up to the first character that isn't one; false for no digit or a number too large.
+note 0039AC78 The sensors that the player is deepest in come last.
+note 0039B11C The dead ones come last, where they are taken out.
+note 0039B16C The dead ones come last, where they are taken out.
+note 0039D06C -1, 0 or 1, like strcmp.
+note 003A0D90 The end of _ll_ufrom_f for numbers that don't fit: all bits set, or 0 for a negative one.
+note 003A0D9C Runs the functions that construct the static objects: a table of offsets, each from its own place, from 003A0DDC to 003A177C.
+note F_00395D34 One function for each kind of actor, camera, area, demo and start event: the tables of names point to them.
+field BlindCloudFunctor 4 BlindCloud* mObject
+field BlindCloudFunctor 8 s32 mFunction
+field BlindCloudFunctor C s32 mFunctionAdjustment
+field al::FunctorBase 4 void* mObject
+field al::FunctorBase 8 s32 mFunction
+field al::FunctorBase C s32 mFunctionAdjustment
+field al::AnimInterpTableDelegate 4 al::AnimInterpTable* mObject
+field al::AnimInterpTableDelegate 8 s32 mFunction
+field al::AnimInterpTableDelegate C s32 mFunctionAdjustment
+field LiftGeyserFunctor 4 LiftGeyser* mObject
+field LiftGeyserFunctor 8 s32 mFunction
+field LiftGeyserFunctor C s32 mFunctionAdjustment
+field NeedleTrapFunctor 4 NeedleTrap* mObject
+field NeedleTrapFunctor 8 s32 mFunction
+field NeedleTrapFunctor C s32 mFunctionAdjustment
+field PatanBoardFunctor 4 PatanBoard* mObject
+field PatanBoardFunctor 8 s32 mFunction
+field PatanBoardFunctor C s32 mFunctionAdjustment
+field SpikeStickFunctor 4 SpikeStick* mObject
+field SpikeStickFunctor 8 s32 mFunction
+field SpikeStickFunctor C s32 mFunctionAdjustment
+field StageSceneFunctor 4 StageScene* mObject
+field StageSceneFunctor 8 s32 mFunction
+field StageSceneFunctor C s32 mFunctionAdjustment
+field SwingSpikeFunctor 4 SwingSpike* mObject
+field SwingSpikeFunctor 8 s32 mFunction
+field SwingSpikeFunctor C s32 mFunctionAdjustment
+field TitleSceneFunctor 4 TitleScene* mObject
+field TitleSceneFunctor 8 s32 mFunction
+field TitleSceneFunctor C s32 mFunctionAdjustment
+field WooGanSandFunctor 4 WooGanSand* mObject
+field WooGanSandFunctor 8 s32 mFunction
+field WooGanSandFunctor C s32 mFunctionAdjustment
+field CoinCollectFunctor 4 CoinCollect* mObject
+field CoinCollectFunctor 8 s32 mFunction
+field CoinCollectFunctor C s32 mFunctionAdjustment
+field DemoStarterFunctor 4 DemoStarter* mObject
+field DemoStarterFunctor 8 s32 mFunction
+field DemoStarterFunctor C s32 mFunctionAdjustment
+field KinokoOneUpFunctor 4 KinokoOneUp* mObject
+field KinokoOneUpFunctor 8 s32 mFunction
+field KinokoOneUpFunctor C s32 mFunctionAdjustment
+field KinokoSuperFunctor 4 KinokoSuper* mObject
+field KinokoSuperFunctor 8 s32 mFunction
+field KinokoSuperFunctor C s32 mFunctionAdjustment
+field NeedleFloorFunctor 4 NeedleFloor* mObject
+field NeedleFloorFunctor 8 s32 mFunction
+field NeedleFloorFunctor C s32 mFunctionAdjustment
+field CameraShakerFunctor 4 CameraShaker* mObject
+field CameraShakerFunctor 8 s32 mFunction
+field CameraShakerFunctor C s32 mFunctionAdjustment
+field KinokoPoisonFunctor 4 KinokoPoison* mObject
+field KinokoPoisonFunctor 8 s32 mFunction
+field KinokoPoisonFunctor C s32 mFunctionAdjustment
+field LavaConveyerFunctor 4 LavaConveyer* mObject
+field LavaConveyerFunctor 8 s32 mFunction
+field LavaConveyerFunctor C s32 mFunctionAdjustment
+field SoundEmitObjFunctor 4 SoundEmitObj* mObject
+field SoundEmitObjFunctor 8 s32 mFunction
+field SoundEmitObjFunctor C s32 mFunctionAdjustment
+field BoomerangBrosFunctor 4 BoomerangBros* mObject
+field BoomerangBrosFunctor 8 s32 mFunction
+field BoomerangBrosFunctor C s32 mFunctionAdjustment
+field ClockMapPartsFunctor 4 ClockMapParts* mObject
+field ClockMapPartsFunctor 8 s32 mFunction
+field ClockMapPartsFunctor C s32 mFunctionAdjustment
+field SlideMapPartsFunctor 4 SlideMapParts* mObject
+field SlideMapPartsFunctor 8 s32 mFunction
+field SlideMapPartsFunctor C s32 mFunctionAdjustment
+field StreetPassObjFunctor 4 StreetPassObj* mObject
+field StreetPassObjFunctor 8 s32 mFunction
+field StreetPassObjFunctor C s32 mFunctionAdjustment
+field SwingMapPartsFunctor 4 SwingMapParts* mObject
+field SwingMapPartsFunctor 8 s32 mFunction
+field SwingMapPartsFunctor C s32 mFunctionAdjustment
+field BlockStateItemFunctor 4 BlockStateItem* mObject
+field BlockStateItemFunctor 8 s32 mFunction
+field BlockStateItemFunctor C s32 mFunctionAdjustment
+field LiftGeyserStepFunctor 4 LiftGeyserStep* mObject
+field LiftGeyserStepFunctor 8 s32 mFunction
+field LiftGeyserStepFunctor C s32 mFunctionAdjustment
+field RotateMapPartsFunctor 4 RotateMapParts* mObject
+field RotateMapPartsFunctor 8 s32 mFunction
+field RotateMapPartsFunctor C s32 mFunctionAdjustment
+field TitleSecondLoaderFunctor 4 TitleSecondLoader* mObject
+field TitleSecondLoaderFunctor 8 s32 mFunction
+field TitleSecondLoaderFunctor C s32 mFunctionAdjustment
+field EffectObjSwitchFunctor 4 EffectObjSwitch* mObject
+field EffectObjSwitchFunctor 8 s32 mFunction
+field EffectObjSwitchFunctor C s32 mFunctionAdjustment
+field FrameOutCheckerFunctor 4 FrameOutChecker* mObject
+field FrameOutCheckerFunctor 8 s32 mFunction
+field FrameOutCheckerFunctor C s32 mFunctionAdjustment
+field GororiGeneratorFunctor 4 GororiGenerator* mObject
+field GororiGeneratorFunctor 8 s32 mFunction
+field GororiGeneratorFunctor C s32 mFunctionAdjustment
+field KeyMoveMapPartsFunctor 4 KeyMoveMapParts* mObject
+field KeyMoveMapPartsFunctor 8 s32 mFunction
+field KeyMoveMapPartsFunctor C s32 mFunctionAdjustment
+field PhotoAlbumSceneFunctor 4 PhotoAlbumScene* mObject
+field PhotoAlbumSceneFunctor 8 s32 mFunction
+field PhotoAlbumSceneFunctor C s32 mFunctionAdjustment
+field ProductSequenceFunctor 4 ProductSequence* mObject
+field ProductSequenceFunctor 8 s32 mFunction
+field ProductSequenceFunctor C s32 mFunctionAdjustment
+field CollapseMapPartsFunctor 4 CollapseMapParts* mObject
+field CollapseMapPartsFunctor 8 s32 mFunction
+field CollapseMapPartsFunctor C s32 mFunctionAdjustment
+field GoAndReturnPartsFunctor 4 GoAndReturnParts* mObject
+field GoAndReturnPartsFunctor 8 s32 mFunction
+field GoAndReturnPartsFunctor C s32 mFunctionAdjustment
+field KuriboTailSearchFunctor 4 KuriboTailSearch* mObject
+field KuriboTailSearchFunctor 8 s32 mFunction
+field KuriboTailSearchFunctor C s32 mFunctionAdjustment
+field RailMoveMapPartsFunctor 4 RailMoveMapParts* mObject
+field RailMoveMapPartsFunctor 8 s32 mFunction
+field RailMoveMapPartsFunctor C s32 mFunctionAdjustment
+field BlockQuestionLongFunctor 4 BlockQuestionLong* mObject
+field BlockQuestionLongFunctor 8 s32 mFunction
+field BlockQuestionLongFunctor C s32 mFunctionAdjustment
+field CoinRailGeneratorFunctor 4 CoinRailGenerator* mObject
+field CoinRailGeneratorFunctor 8 s32 mFunction
+field CoinRailGeneratorFunctor C s32 mFunctionAdjustment
+field CourseSelectSceneFunctor 4 CourseSelectScene* mObject
+field CourseSelectSceneFunctor 8 s32 mFunction
+field CourseSelectSceneFunctor C s32 mFunctionAdjustment
+field KinopioHouseSceneFunctor 4 KinopioHouseScene* mObject
+field KinopioHouseSceneFunctor 8 s32 mFunction
+field KinopioHouseSceneFunctor C s32 mFunctionAdjustment
+field KoopaCollapseStepFunctor 4 KoopaCollapseStep* mObject
+field KoopaCollapseStepFunctor 8 s32 mFunction
+field KoopaCollapseStepFunctor C s32 mFunctionAdjustment
+field PatanBoardStarterFunctor 4 PatanBoardStarter* mObject
+field PatanBoardStarterFunctor 8 s32 mFunction
+field PatanBoardStarterFunctor C s32 mFunctionAdjustment
+field PukupukuGeneratorFunctor 4 PukupukuGenerator* mObject
+field PukupukuGeneratorFunctor 8 s32 mFunction
+field PukupukuGeneratorFunctor C s32 mFunctionAdjustment
+field SwingNeedleRollerFunctor 4 SwingNeedleRoller* mObject
+field SwingNeedleRollerFunctor 8 s32 mFunction
+field SwingNeedleRollerFunctor C s32 mFunctionAdjustment
+field FugumannenGeneratorFunctor 4 FugumannenGenerator* mObject
+field FugumannenGeneratorFunctor 8 s32 mFunction
+field FugumannenGeneratorFunctor C s32 mFunctionAdjustment
+field GhostPlayerRecorderFunctor 4 GhostPlayerRecorder* mObject
+field GhostPlayerRecorderFunctor 8 s32 mFunction
+field GhostPlayerRecorderFunctor C s32 mFunctionAdjustment
+field KeyMoveAndFallPartsFunctor 4 KeyMoveAndFallParts* mObject
+field KeyMoveAndFallPartsFunctor 8 s32 mFunction
+field KeyMoveAndFallPartsFunctor C s32 mFunctionAdjustment
+field ProductStateOpeningFunctor 4 ProductStateOpening* mObject
+field ProductStateOpeningFunctor 8 s32 mFunction
+field ProductStateOpeningFunctor C s32 mFunctionAdjustment
+field SwitchSlideMapPartsFunctor 4 SwitchSlideMapParts* mObject
+field SwitchSlideMapPartsFunctor 8 s32 mFunction
+field SwitchSlideMapPartsFunctor C s32 mFunctionAdjustment
+field BlockDragonFunctor 4 BlockDragon* mObject
+field BlockDragonFunctor 8 s32 mFunction
+field BlockDragonFunctor C s32 mFunctionAdjustment
+field BombHeiTailGeneratorFunctor 4 BombHeiTailGenerator* mObject
+field BombHeiTailGeneratorFunctor 8 s32 mFunction
+field BombHeiTailGeneratorFunctor C s32 mFunctionAdjustment
+field SwitchRotateMapPartsFunctor 4 SwitchRotateMapParts* mObject
+field SwitchRotateMapPartsFunctor 8 s32 mFunction
+field SwitchRotateMapPartsFunctor C s32 mFunctionAdjustment
+field CollapseBreakMapPartsFunctor 4 CollapseBreakMapParts* mObject
+field CollapseBreakMapPartsFunctor 8 s32 mFunction
+field CollapseBreakMapPartsFunctor C s32 mFunctionAdjustment
+field VisibleSwitchMapPartsFunctor 4 VisibleSwitchMapParts* mObject
+field VisibleSwitchMapPartsFunctor 8 s32 mFunction
+field VisibleSwitchMapPartsFunctor C s32 mFunctionAdjustment
+field BirdFunctor 4 Bird* mObject
+field BirdFunctor 8 s32 mFunction
+field BirdFunctor C s32 mFunctionAdjustment
+field CoinFunctor 4 Coin* mObject
+field CoinFunctor 8 s32 mFunction
+field CoinFunctor C s32 mFunctionAdjustment
+field LuigiFunctor 4 Luigi* mObject
+field LuigiFunctor 8 s32 mFunction
+field LuigiFunctor C s32 mFunctionAdjustment
+field BurnerFunctor 4 Burner* mObject
+field BurnerFunctor 8 s32 mFunction
+field BurnerFunctor C s32 mFunctionAdjustment
+field UtsuboFunctor 4 Utsubo* mObject
+field UtsuboFunctor 8 s32 mFunction
+field UtsuboFunctor C s32 mFunctionAdjustment
+field NutLiftFunctor 4 NutLift* mObject
+field NutLiftFunctor 8 s32 mFunction
+field NutLiftFunctor C s32 mFunctionAdjustment
+field GarigariFunctor 4 Garigari* mObject
+field GarigariFunctor 8 s32 mFunction
+field GarigariFunctor C s32 mFunctionAdjustment
+field PatanBoxFunctor 4 PatanBox* mObject
+field PatanBoxFunctor 8 s32 mFunction
+field PatanBoxFunctor C s32 mFunctionAdjustment
+field DemoSceneFunctor 4 DemoScene* mObject
+field DemoSceneFunctor 8 s32 mFunction
+field DemoSceneFunctor C s32 mFunctionAdjustment
+field PackunInkFunctor 4 PackunInk* mObject
+field PackunInkFunctor 8 s32 mFunction
+field PackunInkFunctor C s32 mFunctionAdjustment
+field SamboHeadFunctor 4 SamboHead* mObject
+field SamboHeadFunctor 8 s32 mFunction
+field SamboHeadFunctor C s32 mFunctionAdjustment
+field SuperStarFunctor 4 SuperStar* mObject
+field SuperStarFunctor 8 s32 mFunction
+field SuperStarFunctor C s32 mFunctionAdjustment
+field SwingLiftFunctor 4 SwingLift* mObject
+field SwingLiftFunctor 8 s32 mFunction
+field SwingLiftFunctor C s32 mFunctionAdjustment
+field al::SaveDataDirectorFunctor 4 al::SaveDataDirector* mObject
+field al::SaveDataDirectorFunctor 8 s32 mFunction
+field al::SaveDataDirectorFunctor C s32 mFunctionAdjustment
+field al::AreaObjFunctor 4 al::AreaObj* mObject
+field al::AreaObjFunctor 8 s32 mFunction
+field al::AreaObjFunctor C s32 mFunctionAdjustment
+field al::LiveActorFunctor 4 al::LiveActor* mObject
+field al::LiveActorFunctor 8 s32 mFunction
+field al::LiveActorFunctor C s32 mFunctionAdjustment
+field sead::CalculateTaskDelegate 4 sead::CalculateTask* mObject
+field sead::CalculateTaskDelegate 8 s32 mFunction
+field sead::CalculateTaskDelegate C s32 mFunctionAdjustment
+field sead::TaskCtrDelegate 4 sead::TaskCtr* mObject
+field sead::TaskCtrDelegate 8 s32 mFunction
+field sead::TaskCtrDelegate C s32 mFunctionAdjustment
+field sead::TaskCtrStereoDelegate 4 sead::TaskCtrStereo* mObject
+field sead::TaskCtrStereoDelegate 8 s32 mFunction
+field sead::TaskCtrStereoDelegate C s32 mFunctionAdjustment
+field sead::FaderTaskDelegate 4 sead::FaderTaskBase* mObject
+field sead::FaderTaskDelegate 8 s32 mFunction
+field sead::FaderTaskDelegate C s32 mFunctionAdjustment
+field sead::FaderTaskCreatedDelegate 4 sead::FaderTaskBase* mObject
+field sead::FaderTaskCreatedDelegate 8 s32 mFunction
+field sead::FaderTaskCreatedDelegate C s32 mFunctionAdjustment
+field al::FileLoaderThreadDelegate 4 al::FileLoaderThread* mObject
+field al::FileLoaderThreadDelegate 8 s32 mFunction
+field al::FileLoaderThreadDelegate C s32 mFunctionAdjustment
+field al::InitializeThreadDelegate 4 al::InitializeThread* mObject
+field al::InitializeThreadDelegate 8 s32 mFunction
+field al::InitializeThreadDelegate C s32 mFunctionAdjustment
+field al::AsyncFunctorThreadDelegate 4 al::AsyncFunctorThread* mObject
+field al::AsyncFunctorThreadDelegate 8 s32 mFunction
+field al::AsyncFunctorThreadDelegate C s32 mFunctionAdjustment
+field sead::TaskMgrPrepareDelegate 4 sead::TaskMgr* mObject
+field sead::TaskMgrPrepareDelegate 8 s32 mFunction
+field sead::TaskMgrPrepareDelegate C s32 mFunctionAdjustment
+field al::MemorySystemAllocFailedDelegate 4 al::MemorySystem* mObject
+field al::MemorySystemAllocFailedDelegate 8 s32 mFunction
+field al::MemorySystemAllocFailedDelegate C s32 mFunctionAdjustment
+field al::JointScalerDelegate 4 al::JointScaler* mObject
+field al::JointScalerDelegate 8 s32 mFunction
+field al::JointScalerDelegate C s32 mFunctionAdjustment
+field al::JointLocalTransControllerDelegate 4 al::JointLocalTransController* mObject
+field al::JointLocalTransControllerDelegate 8 s32 mFunction
+field al::JointLocalTransControllerDelegate C s32 mFunctionAdjustment
+field al::JointLookAtControllerDelegate 4 al::JointLookAtController* mObject
+field al::JointLookAtControllerDelegate 8 s32 mFunction
+field al::JointLookAtControllerDelegate C s32 mFunctionAdjustment
+field al::JointChainDelegate 4 al::JointChain* mObject
+field al::JointChainDelegate 8 s32 mFunction
+field al::JointChainDelegate C s32 mFunctionAdjustment
+field al::JointLocalAxisRotatorDelegate 4 al::JointLocalAxisRotator* mObject
+field al::JointLocalAxisRotatorDelegate 8 s32 mFunction
+field al::JointLocalAxisRotatorDelegate C s32 mFunctionAdjustment
+field al::ResourceMapNode 4 sead::StrTreeMapNode* mLeft
+field al::ResourceMapNode 8 sead::StrTreeMapNode* mRight
+field al::ResourceMapNode C bool mIsRed
+field al::ResourceMapNode 10 sead::SafeString mKey
+field al::ResourceMapNode 18 al::Resource* mValue
+field al::ResourceMapNode 1C sead::StrTreeMap* mMap
+field al::ResourceMapNode 20 char mKeyBuffer[36]
+field al::MessageHolderMapNode 4 sead::StrTreeMapNode* mLeft
+field al::MessageHolderMapNode 8 sead::StrTreeMapNode* mRight
+field al::MessageHolderMapNode C bool mIsRed
+field al::MessageHolderMapNode 10 sead::SafeString mKey
+field al::MessageHolderMapNode 18 al::MessageHolder* mValue
+field al::MessageHolderMapNode 1C sead::StrTreeMap* mMap
+field al::MessageHolderMapNode 20 char mKeyBuffer[36]
+field al::LayoutAnimTransformMapNode 4 sead::StrTreeMapNode* mLeft
+field al::LayoutAnimTransformMapNode 8 sead::StrTreeMapNode* mRight
+field al::LayoutAnimTransformMapNode C bool mIsRed
+field al::LayoutAnimTransformMapNode 10 sead::SafeString mKey
+field al::LayoutAnimTransformMapNode 18 nw::lyt::AnimTransform* mValue
+field al::LayoutAnimTransformMapNode 1C sead::StrTreeMap* mMap
+field al::LayoutAnimTransformMapNode 20 char mKeyBuffer[36]
+field al::AnimInterpFrameMapNode 4 sead::StrTreeMapNode* mLeft
+field al::AnimInterpFrameMapNode 8 sead::StrTreeMapNode* mRight
+field al::AnimInterpFrameMapNode C bool mIsRed
+field al::AnimInterpFrameMapNode 10 sead::SafeString mKey
+field al::AnimInterpFrameMapNode 18 void* mValue
+field al::AnimInterpFrameMapNode 1C sead::StrTreeMap* mMap
+field al::AnimInterpFrameMapNode 20 char mKeyBuffer[36]
+field sead::ThreadDelegate 4 void* mObject
+field sead::ThreadDelegate 8 s32 mFunction
+field sead::ThreadDelegate C s32 mFunctionAdjustment
+field sead::TaskDelegateSlot 20 void* mDelegate
+field sead::TaskDelegateSlot 24 s32 mDelegateBuffer[5]
+field sead::AssertEvent 4 sead::ListImpl mSlots
+field al::MemorySystem 30 al::MemorySystemAllocFailedDelegate mAllocFailedDelegate
+field al::ResourceShaderSetter 0 nw::gfx::ResGraphicsFile** mShaderFile
+field al::FunctorV0M 4 void* mObject
+field al::FunctorV0M 8 s32 mFunction
+field al::FunctorV0M C s32 mFunctionAdjustment
+field nw::anim::ResFloatSegment 0 f32 mStartFrame
+field nw::anim::ResFloatSegment 4 f32 mEndFrame
+field nw::anim::ResFloatSegment 8 u32 mFlags
+field nw::anim::Hermite128Key 0 f32 mFrame
+field nw::anim::Hermite128Key 4 f32 mValue
+field nw::anim::Hermite128Key 8 f32 mInSlope
+field nw::anim::Hermite128Key C f32 mOutSlope
+field nw::anim::StepLinear64Key 0 f32 mFrame
+field nw::anim::StepLinear64Key 4 f32 mValue
+field nw::anim::IntStep64Key 0 f32 mFrame
+field nw::anim::IntStep64Key 4 s32 mValue
+field nw::anim::IntStep32Key 0 u16 mFrame
+field nw::anim::IntStep32Key 2 s16 mValue
+field nw::anim::IntStep16Key 0 u8 mFrame
+field nw::anim::IntStep16Key 1 s8 mValue
+field nw::anim::Hermite128Segment 0 u16 mKeyNum
+field nw::anim::Hermite128Segment 4 f32 mInverseDuration
+field nw::anim::Hermite128Segment 8 nw::anim::Hermite128Key mKeys[1]
+field nw::anim::StepLinear64Segment 0 u16 mKeyNum
+field nw::anim::StepLinear64Segment 4 f32 mInverseDuration
+field nw::anim::StepLinear64Segment 8 nw::anim::StepLinear64Key mKeys[1]
+field nw::anim::StepLinear32Segment 0 u16 mKeyNum
+field nw::anim::StepLinear32Segment 4 f32 mInverseDuration
+field nw::anim::StepLinear32Segment 8 f32 mValueScale
+field nw::anim::StepLinear32Segment C f32 mValueOffset
+field nw::anim::StepLinear32Segment 10 f32 mFrameScale
+field nw::anim::StepLinear32Segment 14 u32 mKeys[1]
+field nw::anim::IntStep64Segment 0 u16 mKeyNum
+field nw::anim::IntStep64Segment 4 f32 mInverseDuration
+field nw::anim::IntStep64Segment 8 nw::anim::IntStep64Key mKeys[1]
+field nw::anim::IntStep32Segment 0 u16 mKeyNum
+field nw::anim::IntStep32Segment 4 f32 mInverseDuration
+field nw::anim::IntStep32Segment 8 nw::anim::IntStep32Key mKeys[1]
+field nw::anim::IntStep16Segment 0 u16 mKeyNum
+field nw::anim::IntStep16Segment 4 f32 mInverseDuration
+field nw::anim::IntStep16Segment 8 nw::anim::IntStep16Key mKeys[1]
+field nw::font::TextWriterResource DC const void* mLoadedSheet
+field nw::font::TextWriterResource E0 f32 mPositionZ
+field nn::srv::EventNotificationHandler 4 nn::srv::NotificationHandlerLink mLink
+field nn::srv::EventNotificationHandler C u32 mNotificationId
+field nn::srv::EventNotificationHandler 10 nn::os::LightEvent* mEvent
+field sead::Plane3f 0 sead::Vector3f mNormal
+field sead::Plane3f C f32 mDistance
+field al::ClippingJudge 4 sead::Plane3f* mPlanes
+field rp::DemoCreatorEntry 0 const char* mStageName
+field rp::DemoCreatorEntry 4 void* mCreator
+field rp::StartEventCreatorEntry 0 const char* mObjectName
+field rp::StartEventCreatorEntry 4 void* mCreator
+slot BlindCloudFunctor 00 void call()
+slot BlindCloudFunctor 04 al::FunctorBase* clone()
+slot al::AnimInterpTableDelegate 00 bool invoke(sead::Matrix34f* transform, s32 jointIndex)
+slot LiftGeyserFunctor 00 void call()
+slot LiftGeyserFunctor 04 al::FunctorBase* clone()
+slot NeedleTrapFunctor 00 void call()
+slot NeedleTrapFunctor 04 al::FunctorBase* clone()
+slot PatanBoardFunctor 00 void call()
+slot PatanBoardFunctor 04 al::FunctorBase* clone()
+slot SpikeStickFunctor 00 void call()
+slot SpikeStickFunctor 04 al::FunctorBase* clone()
+slot StageSceneFunctor 00 void call()
+slot StageSceneFunctor 04 al::FunctorBase* clone()
+slot SwingSpikeFunctor 00 void call()
+slot SwingSpikeFunctor 04 al::FunctorBase* clone()
+slot TitleSceneFunctor 00 void call()
+slot TitleSceneFunctor 04 al::FunctorBase* clone()
+slot WooGanSandFunctor 00 void call()
+slot WooGanSandFunctor 04 al::FunctorBase* clone()
+slot CoinCollectFunctor 00 void call()
+slot CoinCollectFunctor 04 al::FunctorBase* clone()
+slot DemoStarterFunctor 00 void call()
+slot DemoStarterFunctor 04 al::FunctorBase* clone()
+slot KinokoOneUpFunctor 00 void call()
+slot KinokoOneUpFunctor 04 al::FunctorBase* clone()
+slot KinokoSuperFunctor 00 void call()
+slot KinokoSuperFunctor 04 al::FunctorBase* clone()
+slot NeedleFloorFunctor 00 void call()
+slot NeedleFloorFunctor 04 al::FunctorBase* clone()
+slot CameraShakerFunctor 00 void call()
+slot CameraShakerFunctor 04 al::FunctorBase* clone()
+slot KinokoPoisonFunctor 00 void call()
+slot KinokoPoisonFunctor 04 al::FunctorBase* clone()
+slot LavaConveyerFunctor 00 void call()
+slot LavaConveyerFunctor 04 al::FunctorBase* clone()
+slot SoundEmitObjFunctor 00 void call()
+slot SoundEmitObjFunctor 04 al::FunctorBase* clone()
+slot BoomerangBrosFunctor 00 void call()
+slot BoomerangBrosFunctor 04 al::FunctorBase* clone()
+slot ClockMapPartsFunctor 00 void call()
+slot ClockMapPartsFunctor 04 al::FunctorBase* clone()
+slot SlideMapPartsFunctor 00 void call()
+slot SlideMapPartsFunctor 04 al::FunctorBase* clone()
+slot StreetPassObjFunctor 00 void call()
+slot StreetPassObjFunctor 04 al::FunctorBase* clone()
+slot SwingMapPartsFunctor 00 void call()
+slot SwingMapPartsFunctor 04 al::FunctorBase* clone()
+slot BlockStateItemFunctor 00 void call()
+slot BlockStateItemFunctor 04 al::FunctorBase* clone()
+slot LiftGeyserStepFunctor 00 void call()
+slot LiftGeyserStepFunctor 04 al::FunctorBase* clone()
+slot RotateMapPartsFunctor 00 void call()
+slot RotateMapPartsFunctor 04 al::FunctorBase* clone()
+slot TitleSecondLoaderFunctor 00 void call()
+slot TitleSecondLoaderFunctor 04 al::FunctorBase* clone()
+slot EffectObjSwitchFunctor 00 void call()
+slot EffectObjSwitchFunctor 04 al::FunctorBase* clone()
+slot FrameOutCheckerFunctor 00 void call()
+slot FrameOutCheckerFunctor 04 al::FunctorBase* clone()
+slot GororiGeneratorFunctor 00 void call()
+slot GororiGeneratorFunctor 04 al::FunctorBase* clone()
+slot KeyMoveMapPartsFunctor 00 void call()
+slot KeyMoveMapPartsFunctor 04 al::FunctorBase* clone()
+slot PhotoAlbumSceneFunctor 00 void call()
+slot PhotoAlbumSceneFunctor 04 al::FunctorBase* clone()
+slot ProductSequenceFunctor 00 void call()
+slot ProductSequenceFunctor 04 al::FunctorBase* clone()
+slot CollapseMapPartsFunctor 00 void call()
+slot CollapseMapPartsFunctor 04 al::FunctorBase* clone()
+slot GoAndReturnPartsFunctor 00 void call()
+slot GoAndReturnPartsFunctor 04 al::FunctorBase* clone()
+slot KuriboTailSearchFunctor 00 void call()
+slot KuriboTailSearchFunctor 04 al::FunctorBase* clone()
+slot RailMoveMapPartsFunctor 00 void call()
+slot RailMoveMapPartsFunctor 04 al::FunctorBase* clone()
+slot BlockQuestionLongFunctor 00 void call()
+slot BlockQuestionLongFunctor 04 al::FunctorBase* clone()
+slot CoinRailGeneratorFunctor 00 void call()
+slot CoinRailGeneratorFunctor 04 al::FunctorBase* clone()
+slot CourseSelectSceneFunctor 00 void call()
+slot CourseSelectSceneFunctor 04 al::FunctorBase* clone()
+slot KinopioHouseSceneFunctor 00 void call()
+slot KinopioHouseSceneFunctor 04 al::FunctorBase* clone()
+slot KoopaCollapseStepFunctor 00 void call()
+slot KoopaCollapseStepFunctor 04 al::FunctorBase* clone()
+slot PatanBoardStarterFunctor 00 void call()
+slot PatanBoardStarterFunctor 04 al::FunctorBase* clone()
+slot PukupukuGeneratorFunctor 00 void call()
+slot PukupukuGeneratorFunctor 04 al::FunctorBase* clone()
+slot SwingNeedleRollerFunctor 00 void call()
+slot SwingNeedleRollerFunctor 04 al::FunctorBase* clone()
+slot FugumannenGeneratorFunctor 00 void call()
+slot FugumannenGeneratorFunctor 04 al::FunctorBase* clone()
+slot GhostPlayerRecorderFunctor 00 void call()
+slot GhostPlayerRecorderFunctor 04 al::FunctorBase* clone()
+slot KeyMoveAndFallPartsFunctor 00 void call()
+slot KeyMoveAndFallPartsFunctor 04 al::FunctorBase* clone()
+slot ProductStateOpeningFunctor 00 void call()
+slot ProductStateOpeningFunctor 04 al::FunctorBase* clone()
+slot SwitchSlideMapPartsFunctor 00 void call()
+slot SwitchSlideMapPartsFunctor 04 al::FunctorBase* clone()
+slot BlockDragonFunctor 00 void call()
+slot BlockDragonFunctor 04 al::FunctorBase* clone()
+slot BombHeiTailGeneratorFunctor 00 void call()
+slot BombHeiTailGeneratorFunctor 04 al::FunctorBase* clone()
+slot SwitchRotateMapPartsFunctor 00 void call()
+slot SwitchRotateMapPartsFunctor 04 al::FunctorBase* clone()
+slot CollapseBreakMapPartsFunctor 00 void call()
+slot CollapseBreakMapPartsFunctor 04 al::FunctorBase* clone()
+slot VisibleSwitchMapPartsFunctor 00 void call()
+slot VisibleSwitchMapPartsFunctor 04 al::FunctorBase* clone()
+slot BirdFunctor 00 void call()
+slot BirdFunctor 04 al::FunctorBase* clone()
+slot CoinFunctor 00 void call()
+slot CoinFunctor 04 al::FunctorBase* clone()
+slot LuigiFunctor 00 void call()
+slot LuigiFunctor 04 al::FunctorBase* clone()
+slot BurnerFunctor 00 void call()
+slot BurnerFunctor 04 al::FunctorBase* clone()
+slot UtsuboFunctor 00 void call()
+slot UtsuboFunctor 04 al::FunctorBase* clone()
+slot NutLiftFunctor 00 void call()
+slot NutLiftFunctor 04 al::FunctorBase* clone()
+slot GarigariFunctor 00 void call()
+slot GarigariFunctor 04 al::FunctorBase* clone()
+slot PatanBoxFunctor 00 void call()
+slot PatanBoxFunctor 04 al::FunctorBase* clone()
+slot DemoSceneFunctor 00 void call()
+slot DemoSceneFunctor 04 al::FunctorBase* clone()
+slot PackunInkFunctor 00 void call()
+slot PackunInkFunctor 04 al::FunctorBase* clone()
+slot SamboHeadFunctor 00 void call()
+slot SamboHeadFunctor 04 al::FunctorBase* clone()
+slot SuperStarFunctor 00 void call()
+slot SuperStarFunctor 04 al::FunctorBase* clone()
+slot SwingLiftFunctor 00 void call()
+slot SwingLiftFunctor 04 al::FunctorBase* clone()
+slot al::SaveDataDirectorFunctor 00 void call()
+slot al::SaveDataDirectorFunctor 04 al::FunctorBase* clone()
+slot al::AreaObjFunctor 00 void call()
+slot al::AreaObjFunctor 04 al::FunctorBase* clone()
+slot al::LiveActorFunctor 00 void call()
+slot al::LiveActorFunctor 04 al::FunctorBase* clone()
+slot sead::CalculateTaskDelegate 00 void invoke()
+slot sead::TaskCtrDelegate 00 void invoke()
+slot sead::TaskCtrStereoDelegate 00 void invoke()
+slot sead::FaderTaskDelegate 00 void invoke()
+slot sead::FaderTaskCreatedDelegate 00 void invoke(sead::TaskBase* task)
+slot al::FileLoaderThreadDelegate 00 void invoke(sead::Thread* thread, s32 message)
+slot al::InitializeThreadDelegate 00 void invoke(sead::Thread* thread, s32 message)
+slot al::AsyncFunctorThreadDelegate 00 void invoke(sead::Thread* thread, s32 message)
+slot sead::TaskMgrPrepareDelegate 00 void invoke(sead::Thread* thread, s32 message)
+slot al::MemorySystemAllocFailedDelegate 00 void invoke(const sead::AllocFailedCallbackArg* arg)
+slot al::JointScalerDelegate 00 bool invoke(nw::gfx::CalculatedTransform* transform, s32 jointIndex)
+slot al::JointLocalTransControllerDelegate 00 bool invoke(sead::Matrix34f* mtx, s32 jointIndex)
+slot al::JointLookAtControllerDelegate 00 bool invoke(sead::Matrix34f* mtx, s32 jointIndex)
+slot al::JointChainDelegate 00 bool invoke(sead::Matrix34f* mtx, s32 jointIndex)
+slot al::JointLocalAxisRotatorDelegate 00 bool invoke(sead::Matrix34f* mtx, s32 jointIndex)
+slot al::ResourceMapNode 08 void erase_()
+slot al::MessageHolderMapNode 08 void erase_()
+slot al::LayoutAnimTransformMapNode 08 void erase_()
+slot al::AnimInterpFrameMapNode 08 void erase_()
+slot C_003DA480 14 sead::DirectResource* newResource(sead::Heap* heap, s32 alignment)
+slot C_003DA4A0 14 sead::DirectResource* newResource(sead::Heap* heap, s32 alignment)
+slot al::FunctorV0M 00 void call()
+slot al::FunctorV0M 04 al::FunctorBase* clone()
+slot PlayerActionDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot PlayerActionFallDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot PlayerActionJumpDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot PlayerActionAirDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot PlayerActionBrakeAnimDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot PlayerActionDeadDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot PlayerActionSwimStandDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot al::SoundPositionDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot al::SoundPosition3DDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot al::SoundPosition3DMtxDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot al::SoundSourceDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::ArchiveResDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::Audio3DMgrBaseDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::TextureCtrDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::AudioPlayerBaseDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::CalculateTaskDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::ControlDeviceDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::MethodTreeMgrDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::TaskParameterDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::DirectResourceDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::TaskCtrDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::Audio3DMgrRootDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::ControllerAddonDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::ControllerWrapperDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::AccelerometerAddonDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::MethodTreeMgrCtrDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::SoundArchiveDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::TextureDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::ResourceDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::TaskBaseDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot sead::AudioTaskDerive 00 bool isDerived(const sead::RuntimeTypeInfo::Interface* typeInfo)
+slot nn::srv::EventNotificationHandler 00 void handleNotification()
+func 00395D34 al::LiveActor* rp::createAppearStep(const char* name)
+func 00395D6C al::LiveActor* rp::createBlindCloud(const char* name)
+func 00395DA4 al::LiveActor* rp::createBlockBrick(const char* name)
+func 00395DDC al::LiveActor* rp::createBlockEmpty(const char* name)
+func 00395E14 al::LiveActor* rp::createDossunTail(const char* name)
+func 00395E4C al::LiveActor* rp::createFireFlower(const char* name)
+func 00395E84 al::LiveActor* rp::createFugumannen(const char* name)
+func 00395EBC al::LiveActor* rp::createHammerBros(const char* name)
+func 00395EF4 al::LiveActor* rp::createKuriboTail(const char* name)
+func 00395F2C al::LiveActor* rp::createLavaGeyser(const char* name)
+func 00395F64 al::LiveActor* rp::createLiftGeyser(const char* name)
+func 00395F9C al::LiveActor* rp::createNeedleTrap(const char* name)
+func 00395FD4 al::LiveActor* rp::createPackunFire(const char* name)
+func 0039600C al::LiveActor* rp::createPataKuribo(const char* name)
+func 00396044 al::LiveActor* rp::createPatanBoard(const char* name)
+func 0039607C al::LiveActor* rp::createPhotoAlbum(const char* name)
+func 003960B4 al::LiveActor* rp::createPresentBox(const char* name)
+func 003960EC al::LiveActor* rp::createRestartObj(const char* name)
+func 00396124 al::LiveActor* rp::createSpikeStick(const char* name)
+func 0039615C al::LiveActor* rp::createSwingSpike(const char* name)
+func 00396194 al::LiveActor* rp::createTeresaRail(const char* name)
+func 003961CC al::LiveActor* rp::createTimerClock(const char* name)
+func 00396204 al::LiveActor* rp::createTrampoline(const char* name)
+func 0039623C al::LiveActor* rp::createUpperBlock(const char* name)
+func 00396274 al::LiveActor* rp::createWarpPorter(const char* name)
+func 003962AC al::LiveActor* rp::createWooGanSand(const char* name)
+func 003962E4 al::LiveActor* rp::createBombHeiTail(const char* name)
+func 0039631C al::LiveActor* rp::createCandlestand(const char* name)
+func 00396354 al::LiveActor* rp::createCoinCollect(const char* name)
+func 0039638C al::LiveActor* rp::createDemoStarter(const char* name)
+func 003963C4 al::LiveActor* rp::createFireBarCore(const char* name)
+func 003963FC al::LiveActor* rp::createFixMapParts(const char* name)
+func 00396434 al::LiveActor* rp::createGhostPlayer(const char* name)
+func 0039646C al::LiveActor* rp::createKinokoOneUp(const char* name)
+func 003964A4 al::LiveActor* rp::createKinokoSuper(const char* name)
+func 003964DC al::LiveActor* rp::createKoopaPillar(const char* name)
+func 00396514 al::LiveActor* rp::createKoopaSwitch(const char* name)
+func 0039654C al::LiveActor* rp::createKuriboTower(const char* name)
+func 00396584 al::LiveActor* rp::createMarinePlant(const char* name)
+func 003965BC al::LiveActor* rp::createNeedleBlock(const char* name)
+func 003965F4 al::LiveActor* rp::createNeedleFloor(const char* name)
+func 0039662C al::LiveActor* rp::createNeedlePlant(const char* name)
+func 00396664 al::LiveActor* rp::createStickNeedle(const char* name)
+func 0039669C al::LiveActor* rp::createTeresaGroup(const char* name)
+func 003966D4 al::LiveActor* rp::createBalanceTruck(const char* name)
+func 0039670C al::LiveActor* rp::createEnemyCounter(const char* name)
+func 00396744 al::LiveActor* al::createFallMapParts(const char* name)
+func 0039677C al::LiveActor* rp::createGamaguchiKun(const char* name)
+func 003967B4 al::LiveActor* rp::createGeneratorBox(const char* name)
+func 003967EC al::LiveActor* rp::createGyroLauncher(const char* name)
+func 00396824 al::LiveActor* rp::createKillerMagnum(const char* name)
+func 0039685C al::LiveActor* rp::createKinokoPoison(const char* name)
+func 00396894 al::LiveActor* rp::createLavaConveyer(const char* name)
+func 003968CC al::LiveActor* rp::createNeedleRoller(const char* name)
+func 00396904 al::LiveActor* rp::createPackunFlower(const char* name)
+func 0039693C al::LiveActor* rp::createPatapataWing(const char* name)
+func 00396974 al::LiveActor* rp::createSoundEmitObj(const char* name)
+func 003969AC al::LiveActor* rp::createBlockQuestion(const char* name)
+func 003969E4 al::LiveActor* rp::createBlockRoulette(const char* name)
+func 00396A1C al::LiveActor* rp::createBoomerangBros(const char* name)
+func 00396A54 al::LiveActor* rp::createClockMapParts(const char* name)
+func 00396A8C al::LiveActor* rp::createCoinGathering(const char* name)
+func 00396AB4 al::LiveActor* rp::createCoinGenerator(const char* name)
+func 00396AEC al::LiveActor* rp::createJumpFlipBoard(const char* name)
+func 00396B24 al::LiveActor* rp::createKoopaDoorLast(const char* name)
+func 00396B5C al::LiveActor* rp::createNeedleBarCore(const char* name)
+func 00396B94 al::LiveActor* rp::createPeachForTitle(const char* name)
+func 00396BCC al::LiveActor* rp::createRailDotDrawer(const char* name)
+func 00396C04 al::LiveActor* rp::createSlideMapParts(const char* name)
+func 00396C3C al::LiveActor* rp::createStreetPassObj(const char* name)
+func 00396C74 al::LiveActor* rp::createSwingMapParts(const char* name)
+func 00396CAC al::LiveActor* rp::createTrampleSwitch(const char* name)
+func 00396CE4 al::LiveActor* rp::createWarpAreaPoint(const char* name)
+func 00396D1C al::LiveActor* rp::createWaterFlowCube(const char* name)
+func 00396D54 al::LiveActor* rp::createWheelMapParts(const char* name)
+func 00396D8C al::LiveActor* rp::createBlockBrickItem(const char* name)
+func 00396DC4 al::LiveActor* rp::createBlockNoteSuper(const char* name)
+func 00396DFC al::LiveActor* rp::createBlockRailCurve(const char* name)
+func 00396E24 al::LiveActor* rp::createCoinRedStarter(const char* name)
+func 00396E5C al::LiveActor* rp::createGeneratorEnemy(const char* name)
+func 00396E94 al::LiveActor* rp::createLiftGeyserStep(const char* name)
+func 00396ECC al::LiveActor* rp::createPropellerBlock(const char* name)
+func 00396F04 al::LiveActor* rp::createRotateMapParts(const char* name)
+func 00396F3C al::LiveActor* rp::createSeesawMapParts(const char* name)
+func 00396F74 al::LiveActor* rp::createTrickHintPanel(const char* name)
+func 00396FAC al::LiveActor* rp::createWobbleMapParts(const char* name)
+func 00396FE4 al::LiveActor* rp::createBeatBlockHolder(const char* name)
+func 0039701C al::LiveActor* rp::createBoomerangFlower(const char* name)
+func 00397054 al::LiveActor* rp::createCandlestandFire(const char* name)
+func 0039708C al::LiveActor* rp::createCourseSelectObj(const char* name)
+func 003970C4 al::LiveActor* rp::createEffectObjReEmit(const char* name)
+func 003970FC al::LiveActor* rp::createEffectObjSensor(const char* name)
+func 00397134 al::LiveActor* rp::createEffectObjStream(const char* name)
+func 0039716C al::LiveActor* rp::createEffectObjSwitch(const char* name)
+func 003971A4 al::LiveActor* rp::createFloaterMapParts(const char* name)
+func 003971DC al::LiveActor* rp::createFrameOutChecker(const char* name)
+func 00397214 al::LiveActor* rp::createGeneratorBoxHop(const char* name)
+func 0039724C al::LiveActor* rp::createGororiGenerator(const char* name)
+func 00397284 al::LiveActor* rp::createKeyMoveMapParts(const char* name)
+func 003972BC al::LiveActor* rp::createKickStoneStrong(const char* name)
+func 003972E4 al::LiveActor* rp::createKillerGenerator(const char* name)
+func 0039731C al::LiveActor* rp::createKinokoOneUpFast(const char* name)
+func 00397354 al::LiveActor* rp::createKinokoSuperFast(const char* name)
+func 0039738C al::LiveActor* rp::createTelescopeTarget(const char* name)
+func 003973C4 al::LiveActor* rp::createTentenGenerator(const char* name)
+func 003973FC al::LiveActor* rp::createTransparentWall(const char* name)
+func 00397434 al::LiveActor* rp::createBlockTransparent(const char* name)
+func 0039746C al::LiveActor* rp::createBombHeiGenerator(const char* name)
+func 003974A4 al::LiveActor* rp::createBunbunMysteryBox(const char* name)
+func 003974DC al::LiveActor* rp::createCollapseMapParts(const char* name)
+func 00397514 al::LiveActor* rp::createGoAndReturnParts(const char* name)
+func 0039754C al::LiveActor* rp::createKinokoPoisonFast(const char* name)
+func 00397584 al::LiveActor* rp::createKuriboTailSearch(const char* name)
+func 003975BC al::LiveActor* rp::createNoteObjGenerator(const char* name)
+func 003975F4 al::LiveActor* rp::createPukupukuLoopRail(const char* name)
+func 0039762C al::LiveActor* rp::createRailMoveMapParts(const char* name)
+func 00397664 al::LiveActor* rp::createSuperLeafSpecial(const char* name)
+func 0039769C al::LiveActor* rp::createBlockQuestionLong(const char* name)
+func 003976D4 al::LiveActor* rp::createBlockRailStraight(const char* name)
+func 003976FC al::LiveActor* rp::createBoneRollerCoaster(const char* name)
+func 00397734 al::LiveActor* rp::createChorobonGenerator(const char* name)
+func 0039776C al::LiveActor* rp::createCoinRailGenerator(const char* name)
+func 003977A4 al::LiveActor* rp::createEntranceCameraObj(const char* name)
+func 003977DC al::LiveActor* rp::createKoopaCollapseStep(const char* name)
+func 00397814 al::LiveActor* rp::createPatanBoardStarter(const char* name)
+func 0039784C al::LiveActor* rp::createPukupukuGenerator(const char* name)
+func 00397884 al::LiveActor* rp::createSwingNeedleRoller(const char* name)
+func 003978BC al::LiveActor* rp::createAquariumSwimDebris(const char* name)
+func 003978F4 al::LiveActor* rp::createEffectObjLiftLiner(const char* name)
+func 0039792C al::LiveActor* rp::createKoopaFireGenerator(const char* name)
+func 00397964 al::LiveActor* rp::createBlockQuestionFlying(const char* name)
+func 0039799C al::LiveActor* rp::createBlockRailTerminater(const char* name)
+func 003979C4 al::LiveActor* rp::createCandlestandObserver(const char* name)
+func 003979FC al::LiveActor* rp::createFugumannenGenerator(const char* name)
+func 00397A34 al::LiveActor* rp::createKeyMoveAndFallParts(const char* name)
+func 00397A6C al::LiveActor* rp::createSwitchSlideMapParts(const char* name)
+func 00397AA4 al::LiveActor* rp::createAttackRevolvingPanel(const char* name)
+func 00397ADC al::LiveActor* rp::createBlockDragon(const char* name)
+func 00397B14 al::LiveActor* rp::createBombHeiTailGenerator(const char* name)
+func 00397B4C al::LiveActor* rp::createGeneratorBoxHopChild(const char* name)
+func 00397B84 al::LiveActor* rp::createRollingShakeMapParts(const char* name)
+func 00397BBC al::LiveActor* rp::createSwitchRotateMapParts(const char* name)
+func 00397BF4 al::LiveActor* rp::createBunbunAndPunpunTagObj(const char* name)
+func 00397C2C al::LiveActor* rp::createCoinRailMoveGenerator(const char* name)
+func 00397C64 al::LiveActor* rp::createCollapseBreakMapParts(const char* name)
+func 00397C9C al::LiveActor* rp::createEffectObjFollowCamera(const char* name)
+func 00397CD4 al::LiveActor* rp::createGroundRiserAttachment(const char* name)
+func 00397D0C al::LiveActor* rp::createPunpunStageDamageFire(const char* name)
+func 00397D44 al::LiveActor* rp::createVisibleSwitchMapParts(const char* name)
+func 00397D7C al::LiveActor* rp::createRollingReflectMapParts(const char* name)
+func 00397DB4 al::LiveActor* rp::createBridgePukupukuBreakBridge(const char* name)
+func 00397DEC al::LiveActor* rp::createBug(const char* name)
+func 00397E24 al::LiveActor* rp::createPoo(const char* name)
+func 00397E5C al::LiveActor* al::createSky(const char* name)
+func 00397E84 al::LiveActor* rp::createBird(const char* name)
+func 00397EBC al::LiveActor* rp::createCoin(const char* name)
+func 00397EE4 al::LiveActor* rp::createIndy(const char* name)
+func 00397F1C al::LiveActor* rp::createPole(const char* name)
+func 00397F54 al::LiveActor* rp::createRope(const char* name)
+func 00397F8C al::LiveActor* rp::createDokan(const char* name)
+func 00397FC4 al::LiveActor* rp::createGesso(const char* name)
+func 00397FFC al::LiveActor* rp::createGrass(const char* name)
+func 00398034 al::LiveActor* rp::createKaron(const char* name)
+func 0039806C al::LiveActor* rp::createKoopa(const char* name)
+func 003980A4 al::LiveActor* rp::createLuigi(const char* name)
+func 003980DC al::LiveActor* rp::createPeach(const char* name)
+func 00398114 al::LiveActor* rp::createPlant(const char* name)
+func 0039814C al::LiveActor* rp::createTreeA(const char* name)
+func 00398184 al::LiveActor* rp::createBubble(const char* name)
+func 003981BC al::LiveActor* rp::createBunbun(const char* name)
+func 003981F4 al::LiveActor* rp::createBurner(const char* name)
+func 0039822C al::LiveActor* rp::createDossun(const char* name)
+func 00398264 al::LiveActor* rp::createGorori(const char* name)
+func 0039829C al::LiveActor* rp::createHoppun(const char* name)
+func 003982D4 al::LiveActor* rp::createKameck(const char* name)
+func 0039830C al::LiveActor* rp::createKiller(const char* name)
+func 00398344 al::LiveActor* rp::createKuribo(const char* name)
+func 0039837C al::LiveActor* rp::createPicket(const char* name)
+func 003983B4 al::LiveActor* rp::createPunpun(const char* name)
+func 00398424 al::LiveActor* rp::createTogezo(const char* name)
+func 0039845C al::LiveActor* rp::createUtsubo(const char* name)
+func 00398494 al::LiveActor* rp::createWanwan(const char* name)
+func 003984CC al::LiveActor* rp::createWooGan(const char* name)
+func 00398504 al::LiveActor* rp::createBombHei(const char* name)
+func 0039853C al::LiveActor* rp::createChoropu(const char* name)
+func 00398574 al::LiveActor* rp::createCoinBox(const char* name)
+func 003985AC al::LiveActor* rp::createKabehei(const char* name)
+func 003985E4 al::LiveActor* rp::createKinopio(const char* name)
+func 0039861C al::LiveActor* rp::createMeragon(const char* name)
+func 00398654 al::LiveActor* rp::createNoteObj(const char* name)
+func 0039867C al::LiveActor* rp::createNutLift(const char* name)
+func 003986B4 al::LiveActor* rp::createPeraObj(const char* name)
+func 003986EC al::LiveActor* rp::createSeagull(const char* name)
+func 00398724 al::LiveActor* rp::createSokuten(const char* name)
+func 0039875C al::LiveActor* rp::createTrilift(const char* name)
+func 00398794 al::LiveActor* rp::createWoodBox(const char* name)
+func 003987CC al::LiveActor* rp::createChorobon(const char* name)
+func 00398804 al::LiveActor* rp::createCoinRing(const char* name)
+func 0039883C al::LiveActor* rp::createGarigari(const char* name)
+func 00398874 al::LiveActor* rp::createNokonoko(const char* name)
+func 003988AC al::LiveActor* rp::createPatanBox(const char* name)
+func 003988E4 al::LiveActor* rp::createPukupuku(const char* name)
+func 0039891C al::LiveActor* rp::createWarpCube(const char* name)
+func 00398954 al::LiveActor* rp::createWarpDoor(const char* name)
+func 0039898C al::LiveActor* rp::createWarpLift(const char* name)
+func 003989C4 al::LiveActor* rp::createBeatBlock(const char* name)
+func 003989FC al::LiveActor* rp::createBlockHelp(const char* name)
+func 00398A34 al::LiveActor* rp::createBlockNote(const char* name)
+func 00398A6C al::LiveActor* al::createEffectObj(const char* name)
+func 00398AA4 al::LiveActor* rp::createFallStone(const char* name)
+func 00398ADC al::LiveActor* rp::createGrassMike(const char* name)
+func 00398B14 al::LiveActor* rp::createKickKoura(const char* name)
+func 00398B4C al::LiveActor* rp::createKickStone(const char* name)
+func 00398B74 al::LiveActor* rp::createKoopaDoor(const char* name)
+func 00398BAC al::LiveActor* rp::createNeedleBarParts(const char* name)
+func 00398BE4 al::LiveActor* rp::createPackunInk(const char* name)
+func 00398C1C al::LiveActor* rp::createSamboBody(const char* name)
+func 00398C54 al::LiveActor* rp::createSamboHead(const char* name)
+func 00398C8C al::LiveActor* rp::createSuperLeaf(const char* name)
+func 00398CC4 al::LiveActor* rp::createSuperStar(const char* name)
+func 00398CFC al::LiveActor* rp::createSwingLift(const char* name)
+func 00398D34 al::LiveActor* rp::createTelescope(const char* name)
+func 00398D6C al::LiveActor* rp::createTogeMetbo(const char* name)
+func 00398DA4 al::LiveActor* rp::createShadowObj(const char* name)
+func 00398DCC al::AreaObj* rp::createCameraArea(const char* name)
+func 00398DF4 al::AreaObj* rp::createMessageArea(const char* name)
+func 00398E1C al::AreaObj* rp::createSoundEmitArea(const char* name)
+func 00398E44 al::AreaObj* rp::createSpotLightArea(const char* name)
+func 00398E6C al::AreaObj* rp::createChangeCoverArea(const char* name)
+func 00398E94 al::AreaObj* rp::createSwitchOnArea(const char* name)
+func 00398EBC al::AreaObj* rp::createObjectChildArea(const char* name)
+func 00398EEC al::AreaObj* rp::createPlayerRestrictedPlane(const char* name)
+func 00398F14 al::AreaObj* rp::createAudioVolumeSettingArea(const char* name)
+func 00398F3C al::AreaObj* al::createAreaObj(const char* name)
+func 00398F64 al::Camera* al::createAnimCamera(const char* name)
+func 00398FB4 al::Camera* al::createCameraTower(const char* name)
+func 00398FDC al::Camera* al::createFixAllCamera(const char* name)
+func 00399004 al::Camera* al::createFixPosCamera(const char* name)
+func 0039902C al::Camera* al::createFollowCamera(const char* name)
+func 00399054 al::Camera* al::createParallelCamera(const char* name)
+func 003990A4 al::Camera* al::createDemoTargetCamera(const char* name)
+func 003990CC al::Camera* al::createFixAllSpotCamera(const char* name)
+func 003990F4 al::Camera* al::createFixPosSpotCamera(const char* name)
+func 0039911C al::Camera* al::createProgramableCamera(const char* name)
+func 00399144 al::Camera* al::createTowerTargetCamera(const char* name)
+func 003991BC DemoBase* rp::createDemoDefault(const char* stageName)
+func 003991E4 DemoBase* rp::createDemoEndRoll(const char* stageName)
+func 0039920C DemoBase* rp::createDemoOpening(const char* stageName)
+func 00399234 DemoBase* rp::createDemoLastLetter(const char* stageName)
+func 0039925C DemoBase* rp::createDemoLuigiLetter(const char* stageName)
+func 00399284 DemoBase* rp::createDemoLuigiRescue(const char* stageName)
+func 003992AC DemoBase* rp::createDemoWorldInterval(const char* stageName)
+func 0039AEAC StartEvent* rp::createStartEventBattleShip(const char* name)
+func 0039AEE4 StartEvent* rp::createStartEventDoor(const char* name)
+func 0039AF1C StartEvent* rp::createStartEventHurryUp(const char* name)
+func 0039AF54 StartEvent* rp::createStartEventFirstStage(const char* name)
+func 0039AF8C StartEvent* rp::createStartEventLuigiPrison(const char* name)
+func 0014097C CoinGathering::CoinGathering(const char* name)
+func 0031EA8C KickStone::KickStone(const char* name)
+func 0015E7D4 KickStoneStrong::KickStoneStrong(const char* name)
+func 003994FC void sead::StrTreeMap::eraseNodeForClear_(sead::StrTreeMapNode* node)
+func 00399500 void al::ResourceShaderSetter::setup(sead::StrTreeMapNode* node)
+func 00315590 void Garigari::startByStageSwitch()
+func 00393938 f32 nw::anim::Hermite128Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00394060 f32 nw::anim::Hermite128Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003945CC f32 nw::anim::Hermite128Segment::calcHermite(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003937CC f32 nw::anim::StepLinear64Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393B6C f32 nw::anim::StepLinear64Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003936DC f32 nw::anim::StepLinear32Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003939E0 f32 nw::anim::StepLinear32Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 0039390C f32 nw::anim::Hermite64Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393F88 f32 nw::anim::Hermite64Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003944DC f32 nw::anim::Hermite64Segment::calcHermite(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003938DC f32 nw::anim::Hermite48Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393EA0 f32 nw::anim::Hermite48Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003943C4 f32 nw::anim::Hermite48Segment::calcHermite(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003938CC f32 nw::anim::UnifiedHermite96Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393E28 f32 nw::anim::UnifiedHermite96Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00394358 f32 nw::anim::UnifiedHermite96Segment::calcHermite(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 003938A4 f32 nw::anim::UnifiedHermite48Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393D48 f32 nw::anim::UnifiedHermite48Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00394264 f32 nw::anim::UnifiedHermite48Segment::calcHermite(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393870 f32 nw::anim::UnifiedHermite32Segment::calcStep(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393C58 f32 nw::anim::UnifiedHermite32Segment::calcLinear(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00394150 f32 nw::anim::UnifiedHermite32Segment::calcHermite(const nw::anim::ResFloatSegment* segment, f32 frame)
+func 00393638 s32 nw::anim::IntStep64Segment::calcStep(f32 frame)
+func 003935B0 s32 nw::anim::IntStep32Segment::calcStep(f32 frame)
+func 00393528 s32 nw::anim::IntStep16Segment::calcStep(f32 frame)
+func 003901FC static void glTexParameterfv(s32 target, s32 name, const f32* values)
+func 00390534 static void glTexParameteriv(s32 target, s32 name, const s32* values)
+func 0039086C void nw::font::TextWriterResource::setPositionZ(f32 z)
+func 003922B0 static void glVertexAttrib4fv(s32 index, const f32* values)
+func 00390B78 static void nngxAdd3DCommandNoCacheFlush(const void* buffer, s32 size)
+func 00392114 bool nngx::allocBufferStorage(nngx::Buffer* buffer)
+func 003923F4 static void nn::snd::copyThreadParameter(void** parameter, void** copy)
+func 00392A00 nw::snd::internal::DriverCommandManager* nw::snd::internal::DriverCommandManager::~DriverCommandManager()
+func 00392A30 void nn::os::BlockingQueue::finalizeLock()
+func 00392A68 static void nw::snd::internal::driver::constructEffectList(nw::ut::internal::LinkListImpl* list)
+func 00392A80 static void nw::snd::constructPriorityList(nw::ut::internal::LinkListImpl* list)
+func 00392A98 static void nw::snd::constructStreamPriorityList(nw::ut::internal::LinkListImpl* list)
+func 00392AB0 static void nw::snd::constructSequencePriorityList(nw::ut::internal::LinkListImpl* list)
+func 00392AC8 static void nw::snd::internal::constructTaskList(nw::ut::internal::LinkListImpl* list)
+func 00392AE0 static void nw::snd::constructWavePriorityList(nw::ut::internal::LinkListImpl* list)
+func 00394864 f32 nw::font::WideTextWriter::calcLineWidth(const u16* string, s32 length, const u16* a3)
+func 00394E44 nw::font::TagProcessorBase::~TagProcessorBase()
+func 00395108 nw::font::WideTagProcessorBase::~WideTagProcessorBase()
+func 0039A58C static bool sead::StringUtil::tryParseDigits(u64* value, sead::SafeStringIterator* iterator, s32 base)
+func 0039AAA8 static void constructQuatf(sead::Quatf* quat)
+func 0039AABC sead::Plane3f::Plane3f()
+func 0039AC74 static void constructMatrix34f(sead::Matrix34f* mtx)
+func 0039AC78 s32 rp::comparePlayerBindableSensor(const PlayerBindableSensor* a, const PlayerBindableSensor* b)
+func 0039B11C s32 rp::compareWaterColumn(const EffectObjWaterColumn* a, const EffectObjWaterColumn* b)
+func 0039B16C s32 rp::compareBreathBubble(const EffectObjBreathBubble* a, const EffectObjBreathBubble* b)
+func 0039D06C static s32 compareString(const sead::SafeString& string, const sead::SafeString& other)
+func 003A0AF8 u32 __aeabi_f2uiz(s32 bits)
+func 003A0D9C void __cpp_initialize__aeabi_()
+func 001A5DE4 void* rp::findStartEventCreator(const char* objectName)
+var 003B6B68 rp::DemoCreatorEntry sDemoCreators[14]
+var 003B78F4 rp::StartEventCreatorEntry sStartEventCreators[15]
+local 0038F9E8 value=66,0.0.r0 lastValue=78,0.6.r0 state=0,0.6.r2
+local 003901FC state=0,0.5.r3 texture=0,0.6.r0 borderAlpha=0,0.4.s0 generateMipmap=73,0.0.r1 red=49,0.0.s1 green=51,0.1.s1 blue=5a,0.1.s1 alpha=b5,0.1.s1 red2=9b,0.0.s1 green2=a3,0.1.s1 blue2=ac,0.1.s1 dirtyBit=77,0.2.r1
+local 00390534 state=0,0.5.r3 texture=0,0.6.r0 borderAlpha=0,0.4.s0 red=47,0.0.r1 green=4f,0.1.r1 blue=58,0.1.r1 alpha=9c,0.1.r1 red2=82,0.0.r1 green2=8a,0.1.r1 blue2=93,0.1.r1 dirtyBit=aa,0.2.r1
+local 00390818 values=b10
+local 00390848 values=bc
+local 0039086C position=b14
+local 003908B0 state=0,0.8.r6 inverseSizes=b3c halfWidthBits=0,0.10.r0 halfWidthPacked=0,0.11.r1 halfWidthExponent=10,0.1.F0 halfWidthFloat24=15,1.0.r1 halfHeightBits=1f,0.3.r0 halfHeightPacked=1f,0.4.r1 halfHeightExponent=28,0.1.F0 halfHeightFloat24=2d,1.0.r1 size=42,0.0.r1 knownInverse=66,0.0.r1 inverseBits=69,0.3.r1 inverseExponent=69,0.4.r4 inverseFloat31=75,1.0.r1 commandEnd=13,0.1.r12 commandEnd2=2b,0.1.r12 widthCommand=17,0.0.r0 heightCommand=2f,0.0.r0 inverseCommand=7b,0.0.r1 offsetCommand=8a,0.0.r0
+local 00390B78 commandList=0,0.4.r4 usedSize=0,0.7.r0 request=11,0.4.r0
+local 00391068 resultCheck=0,0.5.r0 inputCheck=a,0.2.r0
+local 003910B8 state=0,0.1.r3 unitState=0,0.5.r3 isEnabled=0,0.7.r12 error=a,1.0.r2 unitRegister=10,1.1.r0 result=1e,0.0.r0 borderColor=24,0.31.r12 size0=7e,0.9.r1 fixedLodBias0=9c,0.1.s1 typeParam0=d9,1.1.r12 registers0=d9,1.2.r1 wrapS0=e1,0.3.r1 wrapSParam0=ee,0.3.r12 wrapSRegisters0=ee,0.1.r1 wrapT0=f3,0.2.r1 wrapTParam0=ff,0.3.r12 wrapTRegisters0=ff,0.1.r1 address0=1d6,0.1.r0 fixedLodBias1=1f8,0.1.s1 lodBiasBits1=1f6,1.0.r1 param1=20a,0.8.r1 wrapS1=22a,0.2.r14 wrapT1=23b,0.2.r1 wrapTParam1=247,0.3.r14 wrapTRegisters1=247,0.1.r1 size1=2f6,0.7.r0 address1=2f6,0.17.r0 fixedLodBias2=54,0.1.s1 lodBiasBits2=52,1.0.r1 param2=66,0.8.r1 wrapS2=321,0.2.r14 wrapT2=332,0.2.r1 wrapTParam2=33e,0.3.r14 wrapTRegisters2=33e,0.1.r1 size2=3ec,0.8.r0 address2=3ec,0.18.r0 registerNum=3ec,0.33.r1 firstRegister=3ec,0.34.r0 registers=3ec,0.20.r2
+local 00392114 isSuccess=0,0.1.r6 allocator=0,0.7.r12 area=48,1.0.r0 memory=4c,1.0.r0 mainMemory=57,1.0.r0 videoArea=12,1.0.r0 videoMemory=19,1.0.r0 mainAllocator=1f,0.1.r12 mainCopy=22,1.0.r0 deallocator=31,1.0.r12 mainDeallocator=3a,1.0.r12
+local 003922B0 state=0,0.2.r3 attributeBase=0,0.3.r2 registerBase=0,0.7.r0 xBits=0,0.14.r2 yBits=0,0.15.s0 zBits=1c,0.1.s0 wBits=29,0.1.s0 xExponent=0,0.16.r12 xFloat24=19,1.1.r4 yExponent=1c,0.2.r12 yFloat24=26,1.1.r12 zExponent=29,0.2.r5 zFloat24=34,1.1.r2 wExponent=37,0.0.r5
+local 00393528 key=0,0.2.r1 lastKeyBase=6,0.1.r1 guess=b,0.8.r0 nextFrame=1c,0.0.r0 prevFrame=18,0.0.r0
+local 003935B0 key=0,0.2.r1 lastKeyBase=6,0.1.r1 guess=b,0.8.r0 nextFrame=1c,0.0.r0 prevFrame=18,0.0.r0
+local 00393638 key=0,0.1.r1 guess=c,0.9.r0
+local 003936DC key=0,0.9.r0 keyFrame=0,0.12.r1 lastKeyBase=11,0.1.r0 guess=18,0.8.r0 nextKey=2c,0.0.r2 prevKey=26,0.0.r2
+local 003937CC key=0,0.1.r1 guess=c,0.9.r0
+local 00393870 key=0,0.1.r0
+local 003938A4 key=0,0.1.r0
+local 003938CC key=0,0.0.r0
+local 003938DC key=0,0.1.r0
+local 0039390C key=0,0.1.r0
+local 00393938 key=0,0.1.r1 guess=d,0.9.r0
+local 003939E0 scaledFrame=0,0.6.s0 key=0,0.9.r0 searchFrame=0,0.13.r1 lastKeyBase=0,0.14.r3 guess=19,0.9.r0 nextKey=2e,0.0.r2 prevKey=28,0.0.r2 keyData=34,0.1.r1 nextKeyData=47,0.0.r0 keyFrame=47,0.14.s4 rate=47,0.11.s1
+local 00393B6C key=0,0.4.r1 lastKey=0,0.5.r2 guess=d,0.9.r0 keyFrame=28,0.0.s1 rate=2f,0.4.s1
+local 00393C58 key=0,0.2.r0 lastKey=0,0.8.r1 keyFrame=1c,0.17.s4 rate=1c,0.12.s1
+local 00393D48 key=0,0.2.r0 keyFrame=1c,0.14.s4 rate=1c,0.10.s1
+local 00393E28 key=0,0.2.r0 keyFrame=0,0.3.s0 rate=11,0.3.s1
+local 00393EA0 key=0,0.2.r0 keyFrame=1c,0.16.s4 rate=1c,0.11.s1
+local 00393F88 key=0,0.2.r0 lastKey=0,0.6.r2 keyFrame=1b,0.14.s4 nextFrameAndValue=1b,0.0.r0 rate=1b,0.11.s1
+local 00394060 key=0,0.4.r1 keyEnd=0,0.5.r2 guess=d,0.9.r0
+local 00394150 key=0,0.2.r0 lastKey=0,0.8.r1 keyFrame=1c,0.2.s4 nextValueHighSlopeLow=1c,0.17.r3
+local 00394264 key=0,0.2.r0 keyFrame=1c,0.1.s4
+local 00394358 key=0,0.2.r0 keyFrame=0,0.3.s0
+local 003943C4 key=0,0.2.r0 keyFrame=1c,0.2.s4
+local 003944DC key=0,0.2.r0 lastKey=0,0.10.r1 keyFrame=1b,0.1.s4 nextFrameAndValue=1b,0.0.r3
+local 003945CC key=0,0.4.r1 keyEnd=0,0.5.r2 guess=e,0.9.r0 keyFrame=29,0.1.s1
+local 003946B4 width=0,0.5.s16 height=0,0.7.s17 originAndAlign=0,0.9.r0 horizontalOrigin=20,0.2.r0 left=25,0.3.s0 halfWidth=25,0.1.s0 verticalOrigin=2f,0.1.r0 top=33,0.3.s0 halfHeight=33,0.1.s0 textAlign=3d,0.1.r0 lineWidth=53,0.3.s0 centeredLineWidth=41,0.4.s17 halfWidth2=41,0.7.s19 halfLineWidth=41,0.9.s0 cursorX=51,1.0.s0 cursorY=5e,1.0.s0 fontAscent=60,0.1.s0
+local 00394864 writer=b90 stringPos=b10
+local 00394E48 tabSize=24,0.5.s0
+local 00394F28 tabSize=48,0.5.s0 bottom=56,0.8.s3 minX=65,1.0.s4 minY=6d,1.0.s0 bottom2=16,0.13.s3 minX2=2c,1.0.s4 minY2=34,1.0.s0 fontHeight=56,0.5.s0
+local 003972BC memory=0,0.2.r0
+local 00397E5C memory=0,0.2.r0
+local 00398DA4 memory=0,0.2.r0
+local 00398DCC memory=0,0.2.r0
+local 00398EBC area=0,0.2.r0
+local 00398EEC memory=0,0.2.r0
+local 00398F64 memory=0,0.2.r0
+local 00398F8C memory=0,0.2.r0
+local 00398FDC memory=0,0.2.r0
+local 003990A4 memory=0,0.2.r0
+local 0039911C memory=0,0.2.r0
+local 0039A35C iterator=b74 sign=b80 parsed=b88 detectedBase=b28 result=f,0.3.r0 usedBase=15,0.0.r2 valueLow=76,0.7.r6 valueHigh=76,0.8.r7 isParsed=76,0.3.k-56 isSuccess=85,0.0.r10 length=49,0.1.r1 character=52,0.0.r1 chars=3b,0.5.r1 productLow=5f,0.2.r2 productHigh=5f,0.6.r3 signedDigit=76,0.4.r1 signValue=1e,0.0.r0 parsedLow=1e,0.1.r1
+local 0039A58C valueLow=0,0.3.r8 valueHigh=0,0.7.r9 isParsed=0,0.11.k-56 character=24,0.2.r0 digit=28,1.0.r2 limitHigh=31,0.0.r0 limitLow=31,0.1.F0 productLow=35,0.0.r3 productHigh=35,0.4.r12 restHigh=35,0.6.r1 result=3f,0.0.r0 chars=f,0.5.r3 length=f,0.6.r2
+local 0039A764 task=0,0.6.r0
+local 0039A7AC memory=0,0.6.r0 task=a,0.1.r0
+local 0039A7E4 node=0,0.4.r5 slot=7,0.0.r4 list=c,0.0.r7
+local 0039A968 resource=0,0.1.r0
+local 0039A99C resource=0,0.1.r0
+local 0039AC78 depthA=0,0.3.G2 depthB=0,0.3.G3
+local 0039B11C result=a,1.0.r0
+local 0039B16C result=a,1.0.r0
+local 0039B1BC usedSize=0,0.4.r2
+local 0039B258 usedSize=0,0.4.r2
+local 0039B2F4 functor=0,0.2.r0
+local 0039B35C functor=0,0.2.r0
+local 0039B3C4 functor=0,0.2.r0
+local 0039B42C functor=0,0.2.r0
+local 0039B494 functor=0,0.2.r0
+local 0039B4FC functor=0,0.2.r0
+local 0039B564 functor=0,0.2.r0
+local 0039B5CC functor=0,0.2.r0
+local 0039B634 functor=0,0.2.r0
+local 0039B69C functor=0,0.2.r0
+local 0039B704 functor=0,0.2.r0
+local 0039B76C functor=0,0.2.r0
+local 0039B7D4 functor=0,0.2.r0
+local 0039B83C functor=0,0.2.r0
+local 0039B8A4 functor=0,0.2.r0
+local 0039B90C functor=0,0.2.r0
+local 0039B974 functor=0,0.2.r0
+local 0039B9DC functor=0,0.2.r0
+local 0039BA44 functor=0,0.2.r0
+local 0039BAAC functor=0,0.2.r0
+local 0039BB14 functor=0,0.2.r0
+local 0039BB7C functor=0,0.2.r0
+local 0039BBE4 functor=0,0.2.r0
+local 0039BC4C functor=0,0.2.r0
+local 0039BCB4 functor=0,0.2.r0
+local 0039BD1C functor=0,0.2.r0
+local 0039BD84 functor=0,0.2.r0
+local 0039BDEC functor=0,0.2.r0
+local 0039BE54 functor=0,0.2.r0
+local 0039BEBC functor=0,0.2.r0
+local 0039BF24 functor=0,0.2.r0
+local 0039BF8C functor=0,0.2.r0
+local 0039BFF4 functor=0,0.2.r0
+local 0039C05C functor=0,0.2.r0
+local 0039C0C4 functor=0,0.2.r0
+local 0039C12C functor=0,0.2.r0
+local 0039C194 functor=0,0.2.r0
+local 0039C1FC functor=0,0.2.r0
+local 0039C264 functor=0,0.2.r0
+local 0039C2CC functor=0,0.2.r0
+local 0039C334 functor=0,0.2.r0
+local 0039C39C functor=0,0.2.r0
+local 0039C404 functor=0,0.2.r0
+local 0039C46C functor=0,0.2.r0
+local 0039C4D4 functor=0,0.2.r0
+local 0039C53C functor=0,0.2.r0
+local 0039C5A4 functor=0,0.2.r0
+local 0039C60C functor=0,0.2.r0
+local 0039C674 functor=0,0.2.r0
+local 0039C6DC functor=0,0.2.r0
+local 0039C744 functor=0,0.2.r0
+local 0039C7AC functor=0,0.2.r0
+local 0039C814 functor=0,0.2.r0
+local 0039C87C functor=0,0.2.r0
+local 0039C8E4 functor=0,0.2.r0
+local 0039C94C functor=0,0.2.r0
+local 0039C9B4 functor=0,0.2.r0
+local 0039CA1C functor=0,0.2.r0
+local 0039CA84 functor=0,0.2.r0
+local 0039CAEC functor=0,0.2.r0
+local 0039CB54 functor=0,0.2.r0
+local 0039CBBC functor=0,0.2.r0
+local 0039CC24 functor=0,0.2.r0
+local 0039CC8C functor=0,0.2.r0
+local 0039CCF4 functor=0,0.2.r0
+local 0039CD5C functor=0,0.2.r0
+local 0039CDC4 functor=0,0.2.r0
+local 0039CE2C functor=0,0.2.r0
+local 0039CE94 functor=0,0.2.r0
+local 0039CEFC functor=0,0.2.r0
+local 0039CF64 functor=0,0.2.r0
+local 0039CFCC functor=0,0.2.r0
+local 0039D06C chars=0,0.12.r7 otherChars=0,0.16.r2 character=1b,0.0.r1 otherCharacter=22,0.0.r7
+local 0039D134 rest=b30 length=0,0.8.r5 tokenLength=15,0.5.r9 chars=0,0.6.r0 tokenChars=15,0.4.r0 lastIndex=25,0.0.r11 compareLength=2a,0.6.r6 restChars=2a,0.14.r8 restToken=2a,0.18.r3 character=47,0.0.r1 tokenCharacter=4e,0.0.r2 isEqual=56,0.0.r0
+local 0039E178 valueAndBegin=b138 value=bc4 next=6,0.2.k-84 hole=a,0.4.r5 prev=a7,0.5.r4 offset=17,0.2.r2 dest=17,0.5.r12 first=6a,0.0.r2 following=106,0.1.r0
+local 003A0334 depthLeft=0,0.4.r5 num=8a,0.2.r2 middle=8a,0.8.r3 firstNumber=8a,0.9.r14 lastNumber=8a,0.15.r8 middleNumber=8a,0.16.r7 left=8a,0.11.r12 right=8a,0.12.r0 pivotPos=8a,0.13.r2 pivot=a8,0.2.r2 leftValue=ab,0.0.r14 rightValue=b1,0.0.r3 swapPos=b7,1.1.r3 heapSize=a,0.0.r7 root=e,0.3.r5 hole=12,0.0.r2 rootValue=12,0.1.r6 child=12,0.2.r0 isLeftLarger=1e,1.0.r3 childPos=17,0.0.r3 holePos=22,0.0.r3 lastHolePos=2b,0.0.r3 childValue=22,0.1.r8 parentValue=3d,0.0.r3 lastValue=4c,0.3.r7 restNum=4c,0.4.r8 hole2=6c,0.3.r3 top=4c,0.8.r5 isLeftLarger2=5f,1.0.r14 parent=71,0.4.r0 childPos2=57,0.0.r14 holePos2=63,0.0.r14 lastHolePos2=6c,0.0.r14 childValue2=63,0.1.r9 parentValue2=7e,0.0.r14
+local 003A0658 depthLeft=0,0.4.r5 firstNumber=79,0.1.r7 lastNumber=79,0.3.r8 num=79,0.2.r2 left=79,0.5.r12 right=79,0.7.r0 middle=79,0.8.r3 pivotPos=79,0.9.r2 middleNumber=79,0.10.r14 pivot=91,0.0.r2 leftValue=92,0.0.r14 rightValue=96,0.0.r3 swapPos=99,0.1.r7 heapSize=a,0.0.r6 root=e,0.3.r5 hole=12,0.0.r2 rootValue=12,0.1.r14 child=12,0.2.r0 isLeftLarger=1b,1.0.r7 parentValue=37,0.0.r7 lastValue=44,0.3.r14 restNum=44,0.4.r8 hole2=68,0.1.r3 top=44,0.8.r6 isLeftLarger2=53,1.0.r7 parent=64,0.2.r0 parentValue2=6f,0.0.r7
+local 003A0D90 half=0,0.0.r0

@@ -1,0 +1,541 @@
+class 003DADC0 PhotoArchiveInternal
+class 003DAE00 PhotoHeaderReader
+class S_002FC034 PhotoFileFinder
+class S_002FFC1C PhotoFileProperty
+class 003D27E4 Bubble
+class 003D2914 Burner
+class 003D29AC Dossun
+class S_C_003D287C_78 BunbunParam
+class 003BA9C4 BubbleNrvBlowDown
+class 003BA9A4 BubbleNrvWaitUnderLava
+class 003BA984 BubbleNrvStandBy
+class 003BA9D4 BubbleNrvStop
+class 003BA9B4 BubbleNrvJump
+class 003BA994 BubbleNrvDelay
+class 003BA1E4 BunbunNrvBattle1st
+class 003BA1F4 BunbunNrvBattle2nd
+class 003BA1B4 BunbunNrvWaitPuppet
+class 003BA214 BunbunNrvDiePressDown
+class 003BA224 BunbunNrvAfterDie
+class 003BA204 BunbunNrvDie
+class 003BA1C4 BunbunNrvDemoAppear
+class 003BA1D4 BunbunNrvDemo
+class 003BD2D8 BurnerNrvStandBy
+class 003BD318 BurnerNrvLoop
+class 003BD2E8 BurnerNrvDelay
+class 003BD328 BurnerNrvEnd
+class 003BD308 BurnerNrvStart
+class 003BD2F8 BurnerNrvWait
+class 003BAC64 DossunNrvBreak
+class 003BAC14 DossunNrvWait
+class 003BAC24 DossunNrvFallSign
+class 003BAC44 DossunNrvLand
+class 003BAC54 DossunNrvRecover
+class 003BAC34 DossunNrvFall
+same S_C_003D287C_78_4 al::ActorParamMove
+same S_002FAA88 PhotoIndexCache
+same S_002FAC6C PhotoInfoCache
+same S_002FF9AC PhotoStates
+same S_002FF344 PhotoArchiveCache
+same S_002FF254 PhotoArchiveCache
+same S_002FBEB4 PhotoDatabase
+same S_00373CD0_ PhotoDatabase
+same S_00301130 DcfNumber
+same S_00374CB4 DcfNumber
+same S_00301540 DcfNumber
+same S_0030172C DcfNumber
+same S_002FC034_ PhotoAllocator
+same S_002FC0D4 PhotoFileFinder
+same S_002FC3CC PhotoFileFinder
+same S_002FC3FC PhotoFileFinder
+same S_002FC0D4_0 PhotoAllocator
+same S_002FC3FC_0 PhotoAllocator
+same S_0030284C PhotoDirectoryReader
+same S_0030284C_ PhotoAllocator
+same S_00301C7C PhotoInfo
+same S_00301ED8 PhotoInfo
+same S_002FC68C PhotoListUpdater
+same S_002FC69C PhotoListUpdater
+same S_002FC8D8 PhotoListUpdater
+same S_002FC930 PhotoListUpdater
+same S_002FC998 PhotoListUpdater
+same S_002FC9F0 PhotoListUpdater
+same S_00374740 PhotoFileListEntry
+same S_002FA1B0 PhotoJpegReader
+same S_002FF8C8 PhotoIndexCacheHeader
+same S_00374640 PhotoIndexCacheHeader
+same S_00374674 PhotoInfoCacheHeader
+same S_002FF254_0 PhotoAllocator
+same S_003F3690 PhotoAllocator
+same S_003F3698 PhotoAllocator
+same S_003F36A0 PhotoAllocator
+same S_003F36A8 PhotoAllocator
+same S_00374688 PhotoArchiveInternal
+same S_002FF784 PhotoMpoEncoder
+same S_002FF7F4 PhotoEncoder
+same S_00302C90 PhotoMpoEncoder
+same S_00302B88 PhotoMpoReader
+same S_00302A34_ PhotoMpoReader
+same S_00374FB8 Dossun
+same S_00374D10 Dossun
+same S_003750A8 al::HitSensor
+enum System/PhotoFindResult s32 { cPhotoFindResult_End = 0, cPhotoFindResult_Found = 1, cPhotoFindResult_Skipped = 2 }
+size PhotoFileProperty 20
+file F_002FAA24 System/PhotoDatabaseLoad
+file PhotoDatabase System/PhotoDatabaseCreate
+file F_002FC034 System/PhotoFileFinder
+file F_002FC684 System/PhotoListUpdater
+file F_002FE324 System/PhotoTimeNow
+file C_003DAD34 System/PhotoWriteParamBase
+file F_002FE548 System/PhotoArchiveCache
+file C_003DAD58 System/PhotoRef
+file F_002FF3D4 System/PhotoLibrary
+file F_002FF6B0 System/PhotoEncoderSet
+file C_003DADC0 System/PhotoArchiveInternal
+file F_002FFA6C System/PhotoHeaderReaderRead
+file C_003DAE00 System/PhotoHeaderReader
+file F_002FFB58 System/PhotoHeaderReaderSize
+file F_002FFC1C System/PhotoFileProperty
+file F_00300624 System/PhotoNumberArray
+file F_00301DA0 System/PhotoDirectoryName
+file F_00302084 System/PhotoWriteParamSave
+file C_003DAE68 System/PhotoWriteParam
+file F_00302838 System/PhotoDirectoryReader
+file C_003D27E4 Enemy/Bubble
+file F_00303598 Boss/BunbunPartner
+file C_003D287C Boss/Bunbun
+file C_003D2914 MapObj/Burner
+file C_003D29AC Enemy/Dossun
+file F_003058A4 Enemy/GororiMove
+file F_0030691C Enemy/HoppunDie
+file F_003072AC Enemy/KameckAttack
+file F_003086F0 MapObj/PicketItem
+file Togezo Enemy/Togezo
+file F_0030CDC4 Enemy/WanwanHitReaction
+note PhotoDatabase The table of PhotoDatabase.
+note 003A0334 Sorts by the number, down to runs of 16 that the caller puts in order itself.
+note 003A0658 Sorts down to runs of 16 that the caller puts in order itself.
+note 003037E0 Does what endKouraAttackCamera does.
+note 002FAA98 What goes wrong is written to the two errors as a PhotoError; false if one of them is set.
+note 002FAC08 An empty cache counts as valid here, unlike in PhotoIndexCache.
+note 002FACA8 Sets the five bits above the category in the maker note; their meaning is not known.
+note 002FADD4 Reads both caches and lists the photos by day. Returns a PhotoError, or -1 when the caches have to be made anew from the files.
+note 002FAFE0 Returns a PhotoError, or -1 while the archive's caches are broken. With a number, the photo gets that one instead of the next free one.
+note 002FB280 Forgets all photos and saves empty caches; the files stay.
+note 002FB2EC Makes the caches that cannot be read anew from the files. Returns a PhotoError.
+note 002FB514 Returns a PhotoError, or -1 while the archive's caches are broken.
+note 002FB64C Returns a PhotoError: 3 if the table is full, 4 if no number is left.
+note 002FB864 Takes over what Nintendo DSi software has changed in pit.bin: deletes the photos that are missing there and copies the new ones.
+note PhotoFileFinder Goes through the photo directories of an archive and the photos in them, one step at a time.
+note 002FC0D4 Skips files without a photo's name; the photo found is in mPhotoInfo.
+note 002FC24C Goes on to the next directory with a photo directory's name and opens it.
+note 00374098 Whether the console itself has named the directory: NIN and two digits.
+note PhotoFileListEntry The low three bits of mFlags: 0 empty, 1 listed, 2 new, 3 removed, 4 only the JPG is left, 5 an MPO has come to the JPG, 6 its size has changed; bit 3 is set in the console's own directories.
+note 002FC6A8 Checks one listed photo a call: whether its file is still there and as large as before.
+note 002FCA58 Looks for new photos in the directories that the console has named.
+note 002FCCE0 Looks for new photos in the directories that something else has named.
+note 002FCF68 Makes the DSi's or the console's file where only one of the two is there, and looks for the longest run of free directory numbers for the next photo.
+note 002FD1B8 Returns 0, or 11 when it was canceled.
+note 002FD23C Makes phtcache.bin anew from the photo files.
+note 002FD544 Makes pit.bin anew from the DSi's photo files.
+note 002FD6D0 Reads the headers of all photos for their time, type and faces.
+note 002FD8AC Lists the DSi's photo files of one directory. In the console's own memory, a file for which there is no room in the table is deleted.
+note 002FDBF0 Lists one photo file. In the console's own memory, a file for which there is no room in the table is deleted.
+note 002FDEC4 Copies a photo of Nintendo DSi software to the console's own photos.
+note 002FE008 Makes the smaller JPG for Nintendo DSi software from a photo for both eyes.
+note 002FE14C Makes the smaller JPG for Nintendo DSi software.
+note 002FE370 The time as in Exif data: YYYY:MM:DD hh:mm:ss.
+note 002FE664 Returns the entry's index in the table, or -1.
+note 002FE9C8 Returns the entry's index in the table, or -1.
+note 002FF6C0 Halves the size until it fits; returns how often.
+note 002FF814 Five hexadecimal digits.
+note PhotoArchiveInternal The photos in the console's own memory.
+note PhotoHeaderReader Reads only the beginning of a photo's file, where its header is.
+note PhotoFileProperty What the header of a photo's file says; it is valid only for pictures as the console makes them.
+note 0030010C Deletes the smaller JPG for Nintendo DSi software, too.
+note 003002A0 The JPG goes next to the MPO on the SD card; in the console's own memory it is made smaller for Nintendo DSi software.
+note 00301044 Leaves 3654 blocks of the console's own memory free.
+note 00301130 HNI_ and four digits.
+note 00301540 Three digits and NIN03, or NIN02 for Nintendo DSi software.
+note 003015FC The four digits at the end, or -1.
+note 00301DA8 The three digits at the beginning, or -1.
+note 003023D4 Encodes the pictures of both eyes and saves them on the SD card. Returns a PhotoError.
+note 003029D4 100 photos go into a directory.
+note 00302A34 Copies the picture without the segment that lists the file's pictures.
+note 00302B88 The larger one of the two pictures, without the segment that lists them.
+note Bubble A Podoboo: a fireball that jumps straight up out of the lava and falls back. Switch A starts it, switch B stops it.
+note Burner A burner that shoots a flame again and again while switch A is on. Without a wait time the flame stays.
+note Dossun A Thwomp: falls when the player comes near below it and goes up again slowly.
+note 00374FB8 Whether the sensor is under the Thwomp while it falls and is about to land.
+note Bunbun Boom Boom: the demo of its appearance, two rounds of battle and its death.
+note C_003BA1D4 BunbunAndPunpunTagObj plays the demo meanwhile.
+note Togezo A Spiny: wanders about and runs after the player.
+field PhotoDatabase 4 bool mIsInitialized
+field PhotoDatabase 5 bool mIsCanceled
+field PhotoIndexCacheHeader A u8 mArchiveType
+field PhotoInfo 40 u32 mFileSize
+field PhotoAttribute 24 PhotoFace mFaces[4]
+field PhotoFileFinder 0 PhotoAllocator* mAllocator
+field PhotoFileFinder 4 u8 mArchiveType
+field PhotoFileFinder 8 PhotoDirectoryReader* mRootReader
+field PhotoFileFinder C PhotoDirectoryReader* mDirectoryReader
+field PhotoFileFinder 10 PhotoInfo mPhotoInfo
+field PhotoFileProperty 0 bool mIsValid
+field PhotoFileProperty 8 PhotoTime mTakenTime
+field PhotoFileProperty 10 s64 mFileSize
+field PhotoFileProperty 18 bool mHasThumbnail
+field PhotoListUpdater 0 PhotoAllocator* mAllocator
+field PhotoListUpdater 4 u8 mArchiveType
+field PhotoListUpdater 1C PhotoFileFinder* mFinder
+field PhotoListUpdater 20 bool mIsInDirectory
+field PhotoFileListEntry 0 PhotoTime mTakenTime
+field PhotoFileListEntry 1C u32 mFlags
+field PhotoFileListEntry 20 u32 mFileSize
+field PhotoArchiveInternal 8 bool mIsMounted
+field PhotoHeaderReader 4 PhotoAllocator* mAllocator
+field PhotoHeaderReader 8 void* mGivenBuffer
+field PhotoHeaderReader C u32 mMaxSize
+field PhotoHeaderReader 10 bool mIsTruncateEnabled
+field PhotoHeaderReader 14 void* mData
+field PhotoHeaderReader 18 u32 mSize
+field PhotoHeaderReader 20 s64 mFileSize
+field PhotoHeaderReader 28 PhotoError mError
+field PhotoHeaderReader 2C s32 mResult
+field PhotoHeaderReader 30 u32 mFileSizeLimit
+field PhotoHeaderReader 34 u8 mArchiveType
+field PhotoHeaderReader 38 const PhotoInfo* mPhotoInfo
+field PhotoHeaderReader 3C bool mIsTwl
+field PhotoPictureReader 30 u32 mFileSizeLimit
+field PhotoWriteParamBase 10 bool mIsUniqueIdSet
+field PhotoEncoder 78 bool mIsUniqueIdSet
+field PhotoJpegEncoder 78 bool mIsUniqueIdSet
+field PhotoMpoEncoder 78 bool mIsUniqueIdSet
+field Bubble 60 s32 mDelayStep
+field Bubble 64 s32 mWaitStep
+field Bubble 68 s32 mJumpStep
+field Bubble 6C f32 mJumpHeight
+field Bubble 70 f32 mGravity
+field Bubble 74 sead::Vector3f mInitTrans
+field Bubble 80 sead::Quatf mInitQuat
+field Bubble 90 EnemyStateBlowDown* mStateBlowDown
+field Bunbun 60 PlayerPuppet* mPlayerPuppet
+field Bunbun 78 BunbunParam* mParam
+field Bunbun E2 bool mIsShortDemo
+field BunbunParam 0 const s32* mAfterDieTime
+field BunbunParam 4 const al::ActorParamMove* mStopMove
+field Burner 60 s32 mDelayStep
+field Burner 64 s32 mWaitStep
+field Burner 68 s32 mFireStep
+field Burner 6C sead::Vector3f mFireScale
+field Burner 78 sead::Vector3f mClippingTrans
+field Dossun 60 sead::Vector3f mLandTrans
+field Dossun 6C sead::Vector3f mClippingTrans
+field Dossun 78 f32 mHeight
+field Dossun 7C sead::Vector3f mSideDir
+field Dossun 88 sead::Vector3f mUpDir
+field Dossun 98 al::BreakModel* mBreakModel
+field Togezo 60 WalkerStateWander* mStateWander
+field Togezo 64 WalkerStateChase* mStateChase
+field Togezo 68 EnemyStateBlowDown* mStateBlowDown
+field GororiGenerator 7C f32 mShadowDistance
+slot PhotoArchiveInternal 08 bool mount()
+slot PhotoArchiveInternal 0C void unmount()
+slot PhotoArchiveInternal 10 bool isMounted()
+func 002FAA24 bool PhotoIndexCache::setData(void* data, u32 size)
+func 0037397C bool PhotoIndexCache::isValid() const
+func 002FAA88 PhotoIndexCache::PhotoIndexCache()
+func 002FAA98 bool rp::initPhotoDatabase(nn::fnd::IAllocator* allocator, nn::fnd::IAllocator* fileAllocator, bool isUseTwl, bool isUseSdmc, u32 maxFileSize, u8* outTwlError, u8* outSdmcError)
+func 002FA088 void rp::initPhotoDatabaseSdmc(nn::fnd::IAllocator* allocator)
+func 002FA048 void rp::finalizePhotoDatabase()
+func 002FAC08 bool PhotoInfoCache::setData(void* data, u32 size)
+func 00373B4C bool PhotoInfoCache::isValid() const
+func 002FAC6C PhotoInfoCache::PhotoInfoCache()
+func 002FAC7C void rp::setPhotoAllocators(nn::fnd::IAllocator* allocator, nn::fnd::IAllocator* fileAllocator)
+func 002FACCC void PhotoDatabase::init(bool isUseTwl, bool isUseSdmc)
+func 002FAD80 s32 PhotoDatabase::addPhotoMpo(s32 archiveType, const void* data, u32 dataSize, const PhotoAttribute* attribute, PhotoKey* outKey)
+func 002FADD4 s32 PhotoDatabase::load(s32 archiveType)
+func 002FAFE0 s32 PhotoDatabase::addPhoto(s32 archiveType, s32 fileType, const void* data, u32 dataSize, const void* jpegData, u32 jpegSize, const PhotoAttribute* attribute, const DcfNumber* number, PhotoKey* outKey)
+func 002FB280 s32 PhotoDatabase::reset(s32 archiveType)
+func 002FB2EC s32 PhotoDatabase::rebuild(s32 archiveType)
+func 002FB514 s32 PhotoDatabase::deletePhoto(const PhotoKey* key)
+func 002FB64C s32 PhotoDatabase::addEntry(PhotoKey* outKey, s32 archiveType, const PhotoTime* noteTime, s32 fileType, const PhotoAttribute* attribute, u32 fileSize)
+func 002FB754 s32 PhotoDatabase::removeEntry(s32 archiveType, s32 index, PhotoRef* ref)
+func 002FB864 s32 PhotoDatabase::syncWithIndexCache(s32 archiveType)
+func 00373CD0 PhotoRef* PhotoDatabase::findRef(const PhotoKey* key)
+func 00373D30 s32 PhotoDatabase::calcFreeEntryNum(s32 archiveType)
+func 002FBD80 void PhotoRef::setAttribute(const PhotoAttribute* attribute, s32 fileType)
+func 002FBEB4 void PhotoDatabase::finalize()
+func 002FC034 void PhotoFileFinder::open(PhotoAllocator* allocator, s32 archiveType)
+func 002FC0D4 PhotoFindResult PhotoFileFinder::findNextFile()
+func 002FC24C PhotoFindResult PhotoFileFinder::findNextDirectory()
+func 002FC3CC PhotoFileFinder::PhotoFileFinder()
+func 002FC3FC PhotoFileFinder::~PhotoFileFinder()
+func 00374098 bool PhotoFileFinder::isOwnDirectory(s32* outNumber) const
+func 002FC684 void PhotoListUpdater::exitWait()
+func 002FC688 void PhotoListUpdater::enterWait()
+func 002FC698 void PhotoListUpdater::updateWait()
+func 002FC68C void PhotoListUpdater::exitCheck()
+func 002FC69C void PhotoListUpdater::enterCheck()
+func 002FC6A8 void PhotoListUpdater::updateCheck()
+func 002FC8D8 void PhotoListUpdater::exitSearchOwn()
+func 002FC930 void PhotoListUpdater::enterSearchOwn()
+func 002FCA58 void PhotoListUpdater::updateSearchOwn()
+func 002FC998 void PhotoListUpdater::exitSearchOther()
+func 002FC9F0 void PhotoListUpdater::enterSearchOther()
+func 002FCCE0 void PhotoListUpdater::updateSearchOther()
+func 00374134 s32 PhotoListUpdater::findPhoto(const PhotoInfo* photoInfo) const
+func 00374740 s32 PhotoFileListEntry::makePath(char16* outPath, s32 maxLength, s32 archiveType, bool isTwl) const
+func 00374888 s32 PhotoFileListEntry::makePathForType(char16* outPath, s32 maxLength, s32 archiveType, s32 fileType, bool isTwl) const
+func 002FCF68 void rp::syncPhotoCaches(s32 archiveType, PhotoArchiveCache* cache)
+func 002FD1B8 s32 rp::rebuildPhotoCaches(s32 archiveType, bool isIndexCacheLoaded, bool isInfoCacheLoaded, PhotoArchiveCache* cache)
+func 002FD23C void rp::rebuildPhotoInfoCache(s32 archiveType, PhotoArchiveCache* cache)
+func 002FD544 void rp::rebuildPhotoIndexCache(s32 archiveType, PhotoArchiveCache* cache)
+func 002FD6D0 void rp::readPhotoInfos(s32 archiveType, PhotoArchiveCache* cache)
+func 002FD8AC void rp::addPhotoIndexEntries(s32 archiveType, PhotoArchiveCache* cache, const DcfNumber* directoryNumber)
+func 002FDBF0 void rp::addPhotoInfo(s32 archiveType, PhotoArchiveCache* cache, const DcfNumber* number, s32 fileType)
+func 002FDEC4 void rp::copyPhotoFromTwl(s32 archiveType, PhotoRef* ref)
+func 002FE008 void rp::copyPhotoMpoToTwl(s32 archiveType, PhotoRef* ref)
+func 002FE14C void rp::copyPhotoJpgToTwl(s32 archiveType, PhotoRef* ref)
+func 002FE370 bool PhotoTime::setByString(const char* string)
+func 002FE494 void PhotoWriteParamBase::setUniqueId(u32 uniqueId)
+func 003005F0 u32 rp::getPhotoTransferableId()
+func 002FE548 static void PhotoPictureReader::setMaxFileSize(u32 size)
+func 002FFB58 static void PhotoHeaderReader::setMaxFileSize(u32 size)
+func 002FE664 s32 PhotoArchiveCache::addEntry(s32 archiveType, s32 fileType)
+func 002FE9C8 s32 PhotoArchiveCache::addEntryWithNumber(s32 archiveType, s32 fileType, const DcfNumber* number)
+func 002FEC20 s32 PhotoArchiveCache::loadIndexCache(s32 archiveType, const char16* path)
+func 002FEF18 void PhotoArchiveCache::setNextNumber(const DcfNumber* number)
+func 002FEF5C s32 PhotoArchiveCache::loadInfoCache(s32 archiveType, const char16* path)
+func 002FF254 void PhotoArchiveCache::finalize()
+func 002FF344 PhotoArchiveCache::PhotoArchiveCache()
+func 002FF3A8 PhotoArchiveCache::~PhotoArchiveCache()
+func 00374488 s32 PhotoArchiveCache::calcFreeEntryNum() const
+func 00374640 s32 PhotoIndexCacheHeader::getArchiveType() const
+func 00374674 s32 PhotoInfoCacheHeader::getArchiveType() const
+func 002FF8C8 void PhotoIndexCacheHeader::setArchiveType(s32 archiveType)
+func 002FF3D4 void rp::initPhotoLibrary(nn::fnd::IAllocator* allocator, nn::fnd::IAllocator* fileAllocator, bool isUseTwl, bool isUseSdmc, u32 maxFileSize)
+func 002FF6B0 PhotoKey::PhotoKey()
+func 002FF6C0 s32 rp::calcPhotoShrinkShift(s32* width, s32* height, s32 maxWidth, s32 maxHeight)
+func 002FF720 bool PhotoJpegEncoder::setMakerNote(const void* makerNote)
+func 002FF784 bool PhotoMpoEncoder::setMakerNote(const void* makerNote)
+func 002FF7E8 void PhotoEncoder::setFirstUserData(const void* data, u32 dataSize)
+func 002FF7F4 void PhotoEncoder::setParam(s32 index, s32 param)
+func 002FF814 void rp::formatPhotoUniqueId(char* outString, s32 maxLength, u32 uniqueId)
+func 002FF8A8 void PhotoEncoder::setMakerNoteTime(const PhotoTime* time)
+func 002FF8B8 void PhotoEncoder::setUniqueId(u32 uniqueId)
+func 002FF9AC PhotoStates::PhotoStates()
+func 002FBF3C PhotoDatabase::PhotoDatabase()
+func 002FBF98 PhotoDatabase::~PhotoDatabase()
+func 00374534 const PhotoInfo* PhotoRef::getConstInfo() const
+func 002FF3BC PhotoInfo* PhotoRef::getInfo()
+func 00374558 const u8* PhotoRef::getConstState() const
+func 002FF3C8 u8* PhotoRef::getState()
+func 002FFA3C PhotoArchiveInternal::PhotoArchiveInternal()
+func 00374688 bool PhotoArchiveInternal::getSize(s64* outTotalBlockNum, s64* outFreeBlockNum, s32* outBlockSize)
+func 002FFA6C PhotoError PhotoHeaderReader::readHeader()
+func 002FFAD8 PhotoHeaderReader::PhotoHeaderReader(PhotoAllocator* allocator, s32 archiveType, const PhotoInfo* photoInfo, bool isTwl)
+func 002FFFDC bool PhotoFileProperty::readFile(s32 archiveType, const PhotoInfo* photoInfo, bool isTwl)
+func 003000E0 PhotoFileProperty::PhotoFileProperty()
+func 0037396C s64 PhotoFileReader::getFileSize() const
+func 0030010C PhotoError rp::deletePhotoWithTwl(s32 archiveType, const PhotoInfo* photoInfo, bool isDeleteEmptyDirectory)
+func 003002A0 PhotoError rp::writePhotoMpo(s32 archiveType, const PhotoInfo* photoInfo, const void* data, u32 dataSize, const void* jpegData, u32 jpegSize)
+func 00300624 void PhotoFileNumberArray::collectByTypes(s32 archiveType, const char16* path, s32 fileTypeBits)
+func 00300B08 void PhotoFileNumberArray::collectByType(s32 archiveType, const char16* path, s32 fileType, bool isTwl)
+func 00300B2C PhotoError rp::writePhotoJpg(s32 archiveType, const PhotoInfo* photoInfo, const void* data, u32 dataSize)
+func 00300C90 void PhotoDirectoryNumberArray::collect(s32 archiveType, const char16* path, bool isTwl)
+func 00301044 s64 rp::getPhotoFreeSize(s32 archiveType, bool isTwl)
+func 00301130 void rp::formatPhotoFileName(char16* outName, s32 maxLength, const DcfNumber* number)
+func 00301378 bool rp::isFreePhotoNumber(s32 archiveType, const DcfNumber* number, bool isTwl)
+func 003014FC bool rp::createPhotoTwlNow(void** outData, u32* outSize, const void* data, u32 dataSize)
+func 00301540 void rp::formatPhotoDirectoryName(char16* outName, s32 maxLength, const DcfNumber* number, bool isTwl)
+func 0030157C s32 rp::makePhotoDirectoryPath(char16* outPath, s32 maxLength, s32 archiveType, const PhotoInfo* photoInfo, bool isTwl)
+func 003015C4 s32 rp::calcPhotoNumLeft(s32 archiveType, u32 photoSize, bool isTwl)
+func 003015FC s32 rp::parsePhotoFileName(const char* name)
+func 00301694 s32 rp::parsePhotoFileName(const char16* name)
+func 0030172C bool rp::isFreePhotoFile(s32 archiveType, const DcfNumber* number, bool isTwl)
+func 003018B4 bool rp::isExistPhotoRootDirectory(s32 archiveType)
+func 00301AB0 bool PhotoInfoEntry::setByFile(s32 archiveType, const PhotoInfo* photoInfo, bool isTwl)
+func 00301C10 void rp::copyPhotoParentPath(char16* outPath, s32 maxLength, const char16* path)
+func 00301C7C bool PhotoInfo::isValidFileName() const
+func 00301DA0 s32 PhotoInfo::getDirectoryNumber() const
+func 00301DA8 s32 rp::parsePhotoDirectoryName(const char* name)
+func 00301ED8 bool PhotoInfo::isValidDirectoryName() const
+func 00302084 bool rp::parsePhotoDirectoryNumber(const char16* name, s32* outNumber)
+func 00302224 bool rp::parseDecimal(s32* outNumber, const char16* string, s32 length)
+func 00302290 PhotoError rp::writePhoto(s32 archiveType, const PhotoInfo* photoInfo, const void* data, u32 dataSize, const void* jpegData, u32 jpegSize)
+func 00302320 void rp::destroyPhotoKeyList()
+func 003023D4 s32 rp::savePhotoMpo(PhotoWriteParam* param)
+func 00302724 void PhotoWriteParam::setImages(const void* imageLeft, const void* imageRight, s32 width, s32 height, JpegPixelFormat pixelFormat)
+func 00374998 s32 PhotoWriteParam::check() const
+func 0030284C void PhotoDirectoryReader::openDirectory(PhotoAllocator* allocator, s32 archiveType, const char16* path, s32 maxReadNum)
+func 003028D0 PhotoDirectoryReader::PhotoDirectoryReader()
+func 00302944 s32 rp::getPhotoFileType(const char16* extension)
+func 0030299C void PhotoInfo::setDirectoryName(const char16* name)
+func 003029AC bool rp::isValidPhotoFileIndex(s32 index)
+func 003029C4 bool rp::isValidPhotoDirectoryIndex(s32 index)
+func 003029D4 void DcfNumber::next()
+func 00302A10 void DcfNumber::nextDirectory()
+func 00302A34 bool PhotoMpoReader::copyPicture(s32 index, void* outData, u32 maxSize, s32* outSize) const
+func 00302B18 bool PhotoMpoReader::copyFirstPicture(void* outData, u32 maxSize, s32* outSize) const
+func 00302B88 s32 PhotoMpoReader::calcPictureSizeMax() const
+func 00302C90 bool PhotoMpoEncoder::encode()
+func 00374CB4 bool DcfNumber::isNotEqual(const DcfNumber* number) const
+func 00374CE0 s32 PhotoMpoReader::getOriginalWidth() const
+func 00374CE8 s32 PhotoMpoReader::getOriginalHeight() const
+func 0037440C void PhotoTime::format(char* outString) const
+func 002FA1B0 bool PhotoJpegReader::readHeader()
+func 00303504 Bubble::Bubble(const sead::SafeString& name)
+func 0030376C void Bunbun::startBattle()
+func 00303778 void Bunbun::appearForDemo()
+func 003037E0 void Bunbun::endKouraAttack()
+func 00303C90 void Bunbun::exeDie()
+func 00303E6C Bunbun::Bunbun(const sead::SafeString& name)
+func 00304360 Burner::Burner(const sead::SafeString& name)
+func 00304890 Dossun::Dossun(const sead::SafeString& name)
+func 00374E5C bool Dossun::isSensorBesideBody(const al::HitSensor* sensor) const
+func 003750A8 bool Dossun::isSensorUnderBody(const al::HitSensor* sensor) const
+func 00374FB8 bool Dossun::isSensorPressed(const al::HitSensor* sensor) const
+func 00374D10 bool Dossun::isPlayerNear() const
+func 0030B858 Togezo::Togezo(const sead::SafeString& name)
+func 0030C1EC void Utsubo::startAttackSign()
+func 00398184 al::LiveActor* rp::createBubble(const sead::SafeString& name)
+func 003981BC al::LiveActor* rp::createBunbun(const sead::SafeString& name)
+func 003981F4 al::LiveActor* rp::createBurner(const sead::SafeString& name)
+func 0039822C al::LiveActor* rp::createDossun(const sead::SafeString& name)
+func 00398424 al::LiveActor* rp::createTogezo(const sead::SafeString& name)
+func 0037429C void PhotoTime::get(s32* outYear, s32* outMonth, s32* outDay, s32* outHour, s32* outMinute, s32* outSecond) const
+func 00338758 u32 PhotoJpegReader::getUserDataSize() const
+func 003387B0 const void* PhotoJpegReader::getUserData() const
+func 00338808 JpegError nn::jpeg::JpegMpoEncoder::getError() const
+func 0039B1BC void PhotoFileNumberArray::shrink()
+func 0039B258 void PhotoDirectoryNumberArray::shrink()
+func 003A0334 void rp::introSortPhotoFileNumbers(u32* begin, u32* end, s32 depth)
+func 003A0658 void rp::introSortPhotoDirectoryNumbers(s32* begin, s32* end, s32 depth)
+var 003F0390 const char* sPhotoInternalMountName
+var 003F13D4 bool sIsPhotoFileMaxSizeSet
+var 003F13D5 bool sIsPhotoHeaderFileMaxSizeSet
+var 003F13DC u32 sPhotoHeaderFileMaxSize
+var 003F13E0 bool sIsPhotoRebuildCanceled
+var 003F03C1 bool sIsPhotoDatabaseInitialized
+var 003F03CC bool sIsPhotoIndexDirectoryPathMade
+var 003F03CE bool sIsPhotoTransferableIdKnown
+var 003F03DC u32 sPhotoTransferableId
+var 003F139C const char16* sPhotoIndexDirectory
+var 003F13A8 const char* sPhotoDirectoryMaker
+var 003F13BC const char16* sPhotoFileNamePrefix
+var 004299A2 char16 sPhotoIndexDirectoryPathTwl[40]
+var 004299F2 char16 sPhotoIndexDirectoryPathSdmc[40]
+var 003F369C PhotoArchiveInternal* sPhotoArchiveInternal
+var 003F3690 PhotoAllocator* sPhotoDatabaseAllocator
+var 003F3698 PhotoAllocator* sPhotoArchiveSdmcAllocator
+var 003F36A0 PhotoAllocator* sPhotoArchiveInternalAllocator
+var 003F36A8 PhotoAllocator* sPhotoArchiveTwlAllocator
+var 0042F4E0 sead::Vector3f sBubbleCoinOffset
+var 0042FC70 sead::Vector3f sBurnerCoinOffset
+var 0042F4F8 sead::Vector3f sDossunCoinOffset
+var 003F13E4 s32 sPhotoKeyList
+var 0042F604 sead::Vector3f sHoppunCoinOffset
+var 0042F62C sead::Vector3f sKameckTargetOffset
+var 0042F638 sead::Vector3f sKameckMagicBallOffset
+local 002FAA38 crc16=b18 newCrc=0,0.10.r5
+local 002FAA98 outErrors=b2c archiveType=1b,0.0.r6 outError=1b,0.1.r7 result=1b,0.4.r0 error=1b,0.5.r4 twlError=51,0.1.F0
+local 002FAC1C crc16=b18 newCrc=0,0.10.r5
+local 002FADD4 cacheBase=0,0.5.r4 error=17,0.10.r6 indexError=28,0.6.r0 syncError=3f,0.2.r0 photoNum=49,0.0.r6 isRootExist=34,0.2.F0
+local 002FAFE0 cacheBase=0,0.11.r5 addResult=11,0.0.r0 index=2b,0.4.r0 error=6d,0.7.r5
+local 002FB280 error=0,0.4.r6 saveError=13,0.2.r0
+local 002FB2EC cacheBase=0,0.3.r4 error=0,0.4.r5 indexError=18,0.0.r9 infoError=18,0.9.r6 indexSaveError=2d,0.4.r0 infoSaveError=36,0.4.r0 result=87,0.0.r0 photoNum=4a,0.0.r6
+local 002FB514 keyArchiveType=1c,0.2.r8 error=10,0.0.r0 index=3f,0.2.r6
+local 002FB64C cacheBase=0,0.6.r4 index=0,0.12.r0 error=12,1.0.r0
+local 002FB754 nextKey=13,0.0.r12 removedKey=13,0.2.r6 from=13,0.3.r1 to=1a,0.1.r2
+local 002FB864 cacheBase=0,0.5.r0 photoNum=b,0.0.r7 isSwapped=b,0.2.k-52 otherIndex=21,0.2.r4 otherRef=25,0.2.r0 otherEntry=25,0.5.r6 otherInfo=25,0.7.r0 error=6b,0.1.r0 isTimeDifferent=c0,1.0.r0 readError=115,0.13.r0 pictureSize=129,0.1.r5 picture=129,0.3.r9
+local 002FBD80 paramIndex=1d,0.0.r8
+local 002FBEB4 keysSize=6,0.5.r0
+local 002FC034 rootPath=b40
+local 002FC0D4 name=b24 nameLength=11,0.3.r0
+local 002FC24C path=b50 result=0,0.2.r0 rootLength=2d,0.10.r0
+local 002FC6A8 isOtherExist=bd0 otherPath=bcc fileExtension=b80 isExist=b74 path=b70 index=0,0.4.r0 currentSize=e,0.13.r0 currentSizeHigh=e,0.13.r1 jpgSize=70,0.12.r0 mpoSize=3e,0.12.r0
+local 002FCA58 result=1b,0.0.r0 entry=79,0.2.r5 index=2e,0.2.r0 freeIndex=72,0.3.r0 listExtension=3b,0.0.r3 letter=50,1.0.r1 directoryResult=8,0.0.r0
+local 002FCCE0 result=1b,0.0.r0 entry=79,0.2.r5 index=2e,0.2.r0 freeIndex=72,0.3.r0 listExtension=3b,0.0.r3 letter=50,1.0.r1 directoryResult=8,0.0.r0
+local 002FCF68 directoryIndex=48,0.2.r0 bestStart=83,1.0.r8 bestLength=83,1.1.r9 start=85,0.0.r4 end=73,0.0.r10 length=81,0.0.r0
+local 002FD23C directoryPath=bc0 fileNumber=b88 fileNumbers=b84 directoryNumber=b6c directoryNumbers=b68 rootPath=b50
+local 002FD544 directoryNumber=b60 directoryNumbers=b5c rootPath=b44
+local 002FD6D0 jpegReader=b1120 mpoReader=b124 pictureReader=bb8 path=b78 type=1b,0.3.r7
+local 002FD8AC filePath=ba4 directoryPath=b84 entryNumber=b50 number=b4c fileNumbers=b48 index=70,1.0.r9 freeIndex=41,0.13.r6
+local 002FDBF0 index=0,0.3.r8 freeIndex=0,0.8.r6
+local 002FDEC4 pictureReader=b10a8 pictureWriter=bcc pictureSize=38,0.1.r7 picture=38,0.3.r5
+local 002FE008 twlInfo=b10a8 pictureWriter=bcc number=b14 sourceInfo=0,0.4.r4
+local 002FE14C twlInfo=b10a8 pictureWriter=bcc number=b14 sourceInfo=0,0.4.r4
+local 002FE324 dateTime=b10
+local 002FE370 second=b24 minute=b20 hour=b1c day=b18 month=b14 year=b10
+local 002FE4A8 category=0,0.20.r1 flags=0,0.26.r1 transferableId=0,0.31.r0
+local 002FE560 stateTableSize=b,0.0.r0
+local 002FE664 entryDirectoryName=b50 directoryName=b3c nextNumber=b2c firstNumber=b28 isUseInfo=0,0.5.r4 isUseIndex=a,0.0.r6 isFirst=2f,0.1.r6 isFound=3a,0.2.r0 freeNumber=b24
+local 002FE9C8 nextNumber=b28 isUseInfo=0,0.7.r6 isUseIndex=a,0.0.r7
+local 002FEC20 reader=b60 error=0,0.10.r5 isRead=2a,0.9.F0
+local 002FEE04 writer=b28 error=0,0.6.r5 pathSize=15,0.2.r5 directoryPath=15,0.9.r0
+local 002FEF5C reader=b60 error=0,0.10.r5 capacity=16,0.2.r0 isRead=2b,0.9.F0 newCapacity=60,0.2.r0
+local 002FF1CC capacity=b,0.2.r0
+local 002FF3D4 newDatabase=d,0.10.r9 newSdmc=25,0.10.r10 newInternal=3c,0.10.r11 newTwl=53,0.10.r5
+local 002FF720 note=b48
+local 002FF784 note=b48
+local 002FF9BC result=5,0.2.r0 isSuccess=5,0.4.r1
+local 002FFA04 result=5,0.2.r0
+local 002FFA6C path=b64 fileSize=0,0.12.r0 fileSizeHigh=0,0.12.r1 limit=0,0.15.F0
+local 002FFC1C fileSizeHigh=in.0.k4 dateTime=b90 reader=b88 hasThumbnail=0,0.9.r0 pictureWidth=4e,0.2.r8
+local 002FFDFC fileSizeHigh=in.0.k4 dateTime=b88 reader=b80 hasThumbnail=0,0.9.r0 pictureWidth=4e,0.2.r8
+local 002FFFDC reader=b58 error=0,0.14.r0 type=18,0.2.r4 data=18,0.4.r7 dataSize=18,0.6.r8 isValid=26,0.5.r0
+local 0030010C twlInfo=b1068 mpoTwlInfo=b68 error=0,0.3.r4 twlError=19,0.15.r0
+local 003002A0 deletedInfo=b4084 jpgWriter=b30a8 jpgInfo=b3084 twlWriter=b20b0 deletedNumber=b2088 twlInfo=b2084 now=b1098 twlNumber=b1090 twlSize=b108c twlData=b1088 mpoWriter=b1058 mpoReader=ba0 isJpegMade=0,0.2.r6 error=0,0.7.r4 jpeg=0,0.5.r7 maxSize=e,0.6.r6 newJpeg=e,0.13.r0
+local 00300624 reader=b48 nameLength=32,0.3.r0 digit=42,0.0.r0 number=42,0.2.r5 fileType=5b,0.1.r6 element=81,0.4.r5
+local 00300B2C now=b2028 twlWriter=b94 writer=b3c error=0,0.16.r4
+local 00300C90 reader=b40 suffix=2a,0.2.r9 digit=37,0.2.r4 nameLength=37,0.3.r0 number=46,0.1.r5
+local 00301044 blockSize=b1c freeBlockNum=b18 totalBlockNum=b10
+local 0030115C reader=b48 isFound=0,0.4.r8 pathSize=0,0.7.r4 parentPath=0,0.15.r9 slashIndex=0,0.18.r4 name=29,0.3.r4 entry=3d,0.2.r5 entryPos=45,0.0.r2 namePos=45,0.1.r3
+local 00301378 directoryNumber=b6c reader=b68 rootPath=b44 isFree=10,0.0.r5
+local 003014FC now=b20
+local 0030157C rootLength=0,0.3.r0
+local 003015C4 freeSize=0,0.4.r0 freeSizeHigh=0,0.4.r1
+local 003015FC number=20,1.2.r0
+local 00301694 number=20,1.2.r0
+local 0030172C path=b78 directoryLength=0,0.13.r0 extensionStart=0,0.28.r9 fileType=21,0.0.r0 openResult=23,0.21.r0 isExist=47,0.1.r10
+local 003018B4 rootPath=b3c isTwlExist=15,0.8.r5 isExist=4,0.9.r6
+local 00301978 isMounted=6,0.4.r0 twlRootLength=1c,0.3.r0 sdmcRootLength=30,0.3.r0
+local 00301AB0 jpegReader=b10c0 mpoReader=bc4 headerReader=b58
+local 00301C10 slashIndex=0,0.4.r4
+local 00301DA8 number=10,1.2.r0
+local 00301E00 reservedSize=b,1.0.r5 photoSizeMax=d,0.0.r4 freeEntryNum=d,0.2.r8 photoNum=18,0.4.r6
+local 00302084 number=0,0.0.r2
+local 00302290 error=20,0.0.r4 writeError=f,0.4.r0
+local 003023D4 now=b28 dateTime=bd8 encoder=bd0 uniqueIdText=b30 error=0,0.8.r0 isEncoded=d,0.37.r0 result=64,0.3.r4 paramIndex=8d,0.1.r1 isSet=8d,0.2.r0
+local 0030274C path=0,0.26.r0
+local 0030284C entries=0,0.13.r0 openResult=15,0.3.r0 isOpened=15,0.5.r1
+local 00302944 fileType=4,0.0.r5
+local 003029D4 fileIndex=0,0.2.r1 directoryIndex=6,0.4.r1
+local 00302A10 directoryIndex=0,0.4.r1
+local 00302A34 mpfPlace=b6c entry=b5c offset=18,0.0.r1 size=18,0.1.r3 pictureSize=25,0.2.r0
+local 00302B88 entry=b74 secondPlace=b60 firstPlace=b50 maxSize=38,0.3.r0 secondSize=38,0.5.r1
+local 00302C90 dateTime=b138 quality=e,0.13.k-40 isRetry=1c,0.1.k-44 workSize=1c,0.5.r4 workBuffer=1c,0.12.r0 blockWidth=68,1.0.r7 blockHeight=71,1.0.r8 restWidth=77,0.2.r1 restHeight=88,0.2.r1 pictureSize=a2,0.22.r0 nextQuality=cc,1.0.r0 qualityStep=d0,0.1.r1
+local 00303128 isReceived=a,0.2.r0
+local 003033B8 jumpVelocity=8,0.11.s16
+local 0034712C coinTrans=b20
+local 00303620 isReceived=24,0.1.r0
+local 0030381C param=0,0.7.r0 scaleParam=37,0.15.r0 shellTracks=91,0.1.r0 track=a8,1.0.r7 battle2nd=7b,0.2.r0
+local 00303EF4 coinTrans=b30 isReceived=a,0.1.r0
+local 00303F94 frontDir=b34 fireEnd=b40 fireStart=b4c fireOffset=b64
+local 00304130 startFunctor=b48 stopFunctor=b70 frontDir=b2c fireOffset=b38 clippingTrans=b3038 fireRadius=17,0.17.s0
+local 003045A8 clippingRadius=42,0.41.s16 traceModel=16,0.1.r0 breakModel=87,0.9.r0
+local 0034776C coinTrans=b20
+local 00347828 recoverVelocity=b28 topTrans=b34 heightOffset=b44
+local 00374D10 isInvincible=0,0.1.r0 playerOffset=b30 sideDistance=21,0.16.s0 frontDistance=38,0.11.s0 isNear=49,1.0.r0
+local 00374E5C offset=b38 downDir=b2c downDistance=0,0.22.s0 sideDistance=21,0.20.s0 frontDistance=3b,0.11.s0 isBeside=4c,1.0.r0
+local 00374FB8 playerHeadPos=b18 isPressed=0,0.1.r0
+local 003750A8 offset=b38 downDir=b2c downDistance=0,0.22.s0 sideDistance=21,0.20.s0 frontDistance=3b,0.11.s0 isUnder=4c,1.0.r0
+local 003058A4 startVelocity=b50 fallVelocity=b40 isOnGround=5a,0.2.r0 playerDistanceSquared=3a,0.16.s16 shadowDistance=4c,1.0.s0 landVolume=6f,0.18.s0 isBig=ae,0.3.r0
+local 003072AC ballPos=b1020 wandDir=b50 targetDir=b44 shootDir=b2c magicBallNum=26,1.1.F0 magicBall=32,0.1.r5
+local 003086F0 upDir=b18
+local 0030AE44 chaseVelocity=b2c heightVelocity=b44
+local 0030B2F4 wanderVelocity=b30
+local 0030B47C isReceived=0,0.5.r0
+local 0030B604 stateWander=0,0.24.r0 stateChase=27,0.2.r0
+local 0030B7CC fullRate=b18 flatRate=b1018
+local 0030CDC4 rootOffset=b2c horizontalOffset=b38 newTrans=b102c rootDistance=3f,0.15.s1

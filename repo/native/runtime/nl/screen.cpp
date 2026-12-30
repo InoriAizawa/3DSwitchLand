@@ -266,6 +266,7 @@ extern "C" void nl_ui_edges(float* ex, float* ey) {
 
 // The HUD tab's places (#19): where a piece of a course's HUD goes (P::HudPiece; a P::HudPlace, -1 left out) and how many
 // pieces are in the same place nearer its edge (pica.c hud_replay: the touch screen's; pica_sw.c: the coins and the time).
+extern "C" float nl_hud_size(void) { return std::clamp(P::hud_size.load(std::memory_order_relaxed), .5f, 1.5f); }   // (#54)
 extern "C" int nl_hud_place(int piece, int* stack) {
     *stack = 0;
     if (piece < 0 || piece >= P::HudPieces || !P::show_hud.load(std::memory_order_relaxed)) return P::HudHidden;
@@ -303,11 +304,21 @@ constexpr uint32_t kMenuTextures[] = {
 };
 // The title's controls guide (its circle pad, B and L buttons, the wireless icon): as the curtain opens, the touch screen
 // draws the file select's buttons, unseen, under it for three frames, and they were taken for the file select (the
-// guide dimmed over the title for a tenth of a second, 2026-12-05). A frame with two of them is not a menu.
+// guide dimmed over the title for a tenth of a second, 2026-12-05). A frame with two of them is not a menu, unless a
+// dialog window lies over it: that window alone is shown then (the first start's questions about StreetPass were not, and
+// the title stood still with nothing to see, waiting for A: #77).
 constexpr uint32_t kTitleGuide[] = {0xffb245fa, 0xaf0b94e4, 0xebe9c903, 0xdeba7f8d};
-// A dialog window over that guide is one, though: the first start's notices ("Welcome to SUPER MARIO 3D LAND.") wait for A
-// over the title, and were never shown (2026-12-28, the European game: the logo alone, for good).
-constexpr uint32_t kDialogWindows[] = {0xca1f3915, 0xafe5f24b, 0x6eda0dd8};
+constexpr uint32_t kWindow[] = {0xca1f3915, 0xafe5f24b};   // (a window's own)
+bool WindowTexture(uint32_t key) { return key == kWindow[0] || key == kWindow[1]; }
+int TitleFrame() {   // 0: not the title's; 1: its guide; 2: with a window over it (keys_lock held)
+    int guide = 0, window = 0;
+    for (int i = 0; i < frame_key_count; i++) {
+        for (uint32_t k : kTitleGuide) guide += frame_keys[i] == k;
+        window |= WindowTexture(frame_keys[i]);
+    }
+    return guide < 2 ? 0 : window ? 2 : 1;
+}
+int TitleShown() { std::lock_guard<std::mutex> g(keys_lock); return TitleFrame(); }
 bool MenuTexture(uint32_t key) {
     for (uint32_t k : kMenuTextures) if (k == key) return true;
     return false;
@@ -327,12 +338,7 @@ extern "C" int nl_overlay_wanted(void) {
     if (P::original.load(std::memory_order_relaxed)) return 0;   // (3DS mode: the touch screen is shown)
     if (MapPanelShown()) return 1;
     std::lock_guard<std::mutex> g(keys_lock);
-    int guide = 0;
-    for (int i = 0; i < frame_key_count; i++)
-        for (uint32_t k : kTitleGuide) guide += frame_keys[i] == k;
-    for (int i = 0; i < frame_key_count; i++)
-        for (uint32_t k : kDialogWindows) if (frame_keys[i] == k) return 1;
-    if (guide >= 2) return 0;
+    if (const int title = TitleFrame()) return title == 2;
     for (int i = 0; i < frame_key_count; i++)
         for (uint32_t k : kMenuTextures) if (frame_keys[i] == k) return 1;
     return 0;
@@ -379,7 +385,7 @@ bool MapPanelShown() { return map_panel.load(std::memory_order_relaxed) && MapFr
 // (nl_scene): a save state loads none.
 extern "C" int nl_course_shown(void) { return CourseFrame() ? 1 : 0; }
 extern "C" int nl_map_shown(void) { return MapFrame() ? 1 : 0; }   // (a world map: its touch screen's frame)
-extern "C" int nl_overlay_menu_texture(uint32_t key) { return MenuTexture(key) ? 1 : 0; }
+extern "C" int nl_overlay_menu_texture(uint32_t key) { return (TitleShown() ? WindowTexture(key) : MenuTexture(key)) ? 1 : 0; }
 namespace {
 bool NotebookFocused();                        // (below: the file select's selection on a notebook)
 constexpr uint32_t kCornerMarksKey = 0x0a82e8f0;   // the game's selection marks (corners) on the file select
@@ -403,6 +409,7 @@ extern "C" int nl_overlay_hidden_texture(uint32_t key, float x0, float x1, float
     }
     if (testing) return std::find(test.begin(), test.end(), key) != test.end();
     if (key == kCornerMarksKey && NotebookFocused()) return 1;   // (the file's marks: round its notebook instead, pica.c)
+    if (TitleShown()) return !after_menu;   // (its guide and prompt, under the window)
     const bool map = MapFrame();
     if (!map && !CourseFrame()) return 0;   // (the file select, the title's menus, dialogs elsewhere: whole)
     const bool menu = MenuTexture(key);
@@ -425,6 +432,26 @@ extern "C" int nl_overlay_place(float place[4], float* dim) {
     place[1] = (400.f - 320.f * place[3]) * .5f;
     *dim = std::clamp(P::menu_backdrop.load(std::memory_order_relaxed), 0.f, 1.f);
     return 1;
+}
+
+// ---- the title's "Press A to Start!" ----
+// The touch screen's, in the game's letters: at the top screen's bottom left, smaller, clear of the logo and of the
+// copyright line (#56). Told from the controls guide round it by its letters' height, the same in every language.
+// (along: the ends of what it drew last, clip units, so that it starts at the left edge however long it is.)
+extern "C" int nl_title_prompt(void) {
+    static const int off = [] { const char* e = std::getenv("PWR_NL_OVERLAY"); return e != nullptr; }();   // (the tests of the menus)
+    return !off && !P::original.load(std::memory_order_relaxed) && TitleShown() == 1 ? 1 : 0;
+}
+extern "C" int nl_title_prompt_draw(float x0, float x1) { return x1 - x0 > .24f && x1 - x0 < .34f && std::fabs(x0 + x1) < .5f ? 1 : 0; }   // (it bounces)
+extern "C" void nl_title_prompt_place(float along, float place[4]) {
+    float sx = 1.f, sy = 1.f, ex = 1.f, ey = 1.f;
+    nl_ui_scale(&sx, &sy);
+    nl_ui_edges(&ex, &ey);
+    constexpr float k = .55f;
+    place[2] = k * sx;
+    place[3] = k * sy;
+    place[0] = 120.f - 120.f * ex + (24.f * sx) - 121.f * place[2];              // its middle, 24 above the bottom
+    place[1] = 200.f + 200.f * ey - 16.f * sy - (along + 1.f) * 160.f * place[3];   // its left end, 16 from the left
 }
 
 // ---- the course's touch-screen controls on buttons ----
@@ -947,7 +974,19 @@ void QueueNoted(uint32_t owner, uint32_t node) {
     *e = ok ? QueueEntry{owner, node, rd32(node + 0x14)} : QueueEntry{};
 }
 }  // namespace
+// The first start (no file yet) asks about StreetPass, which there is none of here: four windows and a choice before the
+// file select. Its state's first step goes past them when it is told it isn't the first time, as with a file.
+namespace {
+GameAddrOnce StreetPassStart{0x1a5f84};   // (r1: its nerve keeper, whose first word is the state)
+constexpr uint32_t StreetPassChosen = 0x44, StreetPassFirst = 0x45;   // (asked for in the files' menu; the first time)
+}  // namespace
 extern "C" void nl_sm3dl_fixes_install(void) {
+    if (StreetPassStart)
+        rt_add_call_hook(StreetPassStart, [](CPU* c) {
+            const auto valid = [](uint32_t a) { return a >= 0x00100000u && a < 0x20000000u; };
+            const uint32_t state = valid(c->r[1]) ? rd32(c->r[1]) : 0;
+            if (valid(state) && !g_mem[state + StreetPassChosen] && !P::original.load(std::memory_order_relaxed)) g_mem[state + StreetPassFirst] = 0;
+        });
     // (a test) PWR_NL_TEST_LUIGI=1: the world map's touch screen has Luigi's button, as once he is rescued (the five reads
     // of that, 0x326F2C, answer yes; the save is left as it is until the button is used)
     if (std::getenv("PWR_NL_TEST_LUIGI"))

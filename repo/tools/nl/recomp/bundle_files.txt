@@ -1,9 +1,11 @@
 # Files the packages ship in recomp/ (same layout as here), so the launcher can build the
 # game's code from the player's own dump: CMakeLists.txt (bundle target) and
-# tools/nl/linux/build_appimage.sh read this list. No game code.
+# tools/nl/linux/build_appimage.sh read this list. decomp.bin is decomp/ compiled (tools/nl/decomp.py makes it).
 tools/nl/recomp/analyze.py
 tools/nl/recomp/build_module.py
 tools/nl/recomp/ctr.py
+tools/nl/recomp/decomp.bin
+tools/nl/recomp/decomp_code.py
 tools/nl/recomp/emit_arm.py
 tools/nl/recomp/emit_thumb.py
 tools/nl/recomp/extra_entries.txt

@@ -10,7 +10,7 @@
 //     launcher hides until it ends and starts it again when its menu's Restart asks (exit code 75);
 //   - updates: a newer release on GitHub, offered when the launcher starts and put in place of this installation's own
 //     files (the updates section below);
-//   - the direct start: once the native code is built, 3dnewland-direct.exe beside the program (3dnewland-direct.sh
+//   - the direct start: 3dnewland-direct.exe beside the program, from the release's zip (3dnewland-direct.sh
 //     beside the AppImage, 3dnewland-direct.app beside 3dnewland.app) starts the game without the launcher (the
 //     direct start section below); Skip the launcher (under Play) plays so when the program itself is started, and the
 //     game's menu has Quit to the launcher there (PlayWithoutLauncher; --launcher opens the launcher all the same);
@@ -80,7 +80,10 @@
 #include "ini.h"
 #include "mods.h"
 #include "nl.h"
+#include "world_files.h"
+#include "world_hud.h"
 #include "nl/overlay.h"
+#include "nl/presentation.h"
 #include "recomp_saves/recomp_saves_c.h"
 
 #ifndef NL_NATIVE_VERSION
@@ -665,6 +668,12 @@ struct State {
     fs::path saves_from;          // the saves found, waiting for the player's confirmation
     std::string saves_detail, saves_note;
     std::thread saves_worker;     // the search
+    // Super Mario 3D World's HUD (its section below)
+    bool world_working = false, world_bad = false;
+    std::string world_note;
+    std::atomic<bool> world_cancel{false};
+    std::thread world_worker;     // the import
+    Child world_tool;             // what unpacks an archive: stopped when canceled or the launcher closes
     // the folder the saves are kept in (the saves folder section below)
     fs::path keep_to;             // chosen, with saves in it already: waiting for the player's word
     std::string keep_detail, keep_note;
@@ -858,7 +867,18 @@ bool CodeReadable(std::string& note) {
 #endif
 
 // The native code's state, from module.json beside it
+/// Which versions of Super Mario 3D World the HUD's pictures were added from (its section below): the card, the HUD tab
+void LookForWorlds() {
+    int have = 0;
+    for (int v : {NlWorld::Switch, NlWorld::WiiU}) if (NlWorld::Have(S.user / "nl", v)) have |= 1 << v;
+    if (NL::Presentation::hud_worlds.exchange(have) == have) return;
+    NlHud::LoadMenuLetters(S.user / "nl");   // (the menu's words too)
+    std::scoped_lock lock{S.lock};
+    S.dirty = true;
+}
+
 void CheckCode() {
+    LookForWorlds();
     std::error_code e;
     Code code = Code::Missing;
     std::string note;
@@ -871,6 +891,18 @@ void CheckCode() {
         const std::string json = ReadText(S.user / "nl" / CodeFolder / "module.json");
         const std::string runtime = JsonValue(json, "runtime_sha256"), built = JsonValue(json, "built");
         code = runtime == NL_AOT_RUNTIME_SHA256 ? Code::Ready : Code::Outdated;
+        // The USA release's functions come from the decompiled source (recomp/tools/nl/recomp/decomp.bin, beside
+        // build_module.py): code built without them, or with another version's, is built again. A phone has no recompiler
+        // beside it: its code is the PC's
+        if (code == Code::Ready && g_release == NL_USA) {
+            static const std::string shipped = [] {
+                const fs::path script = Scripts();
+                std::error_code e;
+                const fs::path file = script.parent_path() / "decomp.bin";
+                return !script.empty() && fs::is_regular_file(file, e) ? Sha256(file).substr(0, 16) : std::string{};
+            }();
+            if (!shipped.empty() && JsonValue(json, "decomp") != shipped) code = Code::Outdated;
+        }
         if (!built.empty()) note = "Built " + built + (code == Code::Ready ? "." : " for another version of 3dnewland.");
         // made from the game file's release (dump.h): another's code does not fit it (the game refuses it,
         // dispatch.cpp). Built before 3dnewland knew more than one: the USA release's
@@ -1478,7 +1510,7 @@ void StartBuild(bool android) {
                 S.code_note.clear();
                 S.android_note = error.empty()
                     ? "Built in " + took + ": copy the folder user/nl/recomp-android and your game file to the phone " +
-                          "(over USB, into its Download folder for example), then choose both on the app's Game tab."
+                          "(over USB, into its Download folder for example), then choose both in the app (Game files)."
                     : "The Android build failed: " + error;
             } else {
                 S.code = error.empty() ? Code::Ready : Code::Failed;
@@ -1520,9 +1552,14 @@ HWND DialogOwner() {   // the launcher's window, so the dialog stays in front of
 
 // the file dialog's title: the releases 3dnewland runs
 #define DUMP_TITLE "Super Mario 3D Land, decrypted"
-constexpr const char* DumpTitle = DUMP_TITLE;
+struct Choosable {
+    const char* title;
+    std::vector<std::pair<const char*, std::vector<const char*>>> kinds;   // a name, the files' extensions
+};
+const Choosable GameDump{DUMP_TITLE, {{"3DS game dumps", {"3ds", "cci", "cxi", "zcci", "zcxi"}}}};
 
-std::string Browse(const std::string& current) {
+std::string Browse(const Choosable& what, const std::string& current) {
+    if (const char* test = std::getenv("PWR_TEST_FILE")) return test;   // (a test: the file chosen, without the dialog)
 #ifdef _WIN32
     wchar_t file[4096] = L"";
     const std::wstring start = Wide(current);
@@ -1530,10 +1567,17 @@ std::string Browse(const std::string& current) {
     OPENFILENAMEW of{};
     of.lStructSize = sizeof of;
     of.hwndOwner = DialogOwner();
-    of.lpstrFilter = L"3DS game dumps (*.3ds, *.cci, *.cxi, *.zcci, *.zcxi)\0*.3ds;*.cci;*.cxi;*.zcci;*.zcxi\0All files\0*.*\0";
+    std::wstring filter;
+    for (const auto& [name, extensions] : what.kinds) {
+        std::string shown, all;
+        for (const char* x : extensions) { shown += (shown.empty() ? "*." : ", *.") + std::string(x); all += (all.empty() ? "*." : ";*.") + std::string(x); }
+        filter += Wide(std::string(name) + " (" + shown + ")") + L'\0' + Wide(all) + L'\0';
+    }
+    filter += std::wstring(L"All files\0*.*\0", 14);
+    of.lpstrFilter = filter.c_str();
     of.lpstrFile = file;
     of.nMaxFile = 4096;
-    const std::wstring title = Wide(DumpTitle);
+    const std::wstring title = Wide(what.title);
     of.lpstrTitle = title.c_str();
     of.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
     return GetOpenFileNameW(&of) ? Narrow(file) : std::string{};
@@ -1544,8 +1588,9 @@ std::string Browse(const std::string& current) {
         for (char c : text) q += c == '"' || c == '\\' ? std::string("\\") + c : std::string(1, c);
         return q + "\"";
     };
-    std::string script = "POSIX path of (choose file with prompt " + quote(DumpTitle) +
-                         " of type {\"3ds\", \"cci\", \"cxi\", \"zcci\", \"zcxi\"}";
+    std::string types;
+    for (const auto& kind : what.kinds) for (const char* x : kind.second) types += (types.empty() ? "" : ", ") + quote(x);
+    std::string script = "POSIX path of (choose file with prompt " + quote(what.title) + " of type {" + types + "}";
     std::error_code e;
     const fs::path folder = FromUtf8(current).parent_path();
     if (!current.empty() && fs::is_directory(folder, e)) script += " default location (POSIX file " + quote(Utf8(folder)) + ")";
@@ -1558,15 +1603,21 @@ std::string Browse(const std::string& current) {
     Close(c);
     return code == 0 ? Trim(out) : std::string{};
 #elif defined(__SWITCH__)
-    (void)current;
+    (void)what; (void)current;
     return {};   // no file dialog on the Switch: the game file is found in the user folder (FindGame)
 #else
     (void)current;
-    const char* cmd = std::system("command -v zenity >/dev/null 2>&1") == 0
-        ? "env -u LD_LIBRARY_PATH zenity --file-selection --title='" DUMP_TITLE "' "
-          "--file-filter='3DS game dumps | *.3ds *.cci *.cxi *.zcci *.zcxi' --file-filter='All files | *' 2>/dev/null"
-        : "env -u LD_LIBRARY_PATH kdialog --getopenfilename . '*.3ds *.cci *.cxi *.zcci *.zcxi' 2>/dev/null";
-    FILE* p = popen(cmd, "r");
+    std::string filters, all;
+    for (const auto& [name, extensions] : what.kinds) {
+        std::string these;
+        for (const char* x : extensions) these += " *." + std::string(x);
+        filters += " --file-filter='" + std::string(name) + " |" + these + "'";
+        all += these;
+    }
+    const std::string cmd = std::system("command -v zenity >/dev/null 2>&1") == 0
+        ? "env -u LD_LIBRARY_PATH zenity --file-selection --title='" + std::string(what.title) + "'" + filters + " --file-filter='All files | *' 2>/dev/null"
+        : "env -u LD_LIBRARY_PATH kdialog --getopenfilename . '" + Trim(all) + "' 2>/dev/null";
+    FILE* p = popen(cmd.c_str(), "r");
     if (!p) return {};
     char buf[4096];
     std::string out;
@@ -1634,6 +1685,100 @@ std::string BrowseFolder(const char* title) {
     return Trim(out);
 #endif
 }
+
+// ---- the HUD's pictures from the player's Super Mario 3D World (world_files.h) ----
+// Only a few small files are copied (its fonts and the counters' layouts, a few MB), on a worker thread. An archive's are
+// unpacked by the system's tar (Windows' and macOS' reads .7z and .zip) or, on Linux, whichever tool is there, into a folder
+// that is removed afterwards.
+void RemoveWorld(int version) {
+    {
+        std::scoped_lock lock{S.lock};
+        if (S.world_working) return;
+        S.world_note.clear();
+        S.dirty = true;
+    }
+    NlWorld::Remove(S.user / "nl", version);
+    std::fprintf(stderr, "launcher: 3D World: the %s version's files removed\n", version == NlWorld::WiiU ? "Wii U" : "Switch");
+    LookForWorlds();
+}
+
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
+void WorldStatus(const std::string& note, bool working, bool bad) {
+    std::scoped_lock lock{S.lock};
+    S.world_note = note;
+    S.world_working = working;
+    S.world_bad = bad;
+    S.dirty = true;
+}
+
+bool UnpackWorld(const fs::path& archive, const fs::path& to) {
+    WorldStatus("Unpacking. A Wii U game takes a minute or so, and 2 GB of free space meanwhile.", true, false);
+    // only what is asked for: a .wua, or the few files of an extracted game
+    const std::vector<std::string> wanted{"*.wua", "*CounterCoinParts.szs", "*CounterTimerParts.szs", "*CounterGreenStarParts.szs", "*FontData.szs"};
+    const auto run = [&](const std::string& tool, bool tar) {
+        if (tool.empty() || S.world_cancel) return false;
+        std::vector<std::string> args = tar ? std::vector<std::string>{tool, "-xf", Utf8(archive), "-C", Utf8(to)}
+                                            : std::vector<std::string>{tool, "x", "-y", "-r", "-o" + Utf8(to), Utf8(archive)};
+        for (const auto& w : wanted) {
+            if (tar) args.push_back("--include=" + w);
+            else args.push_back(w);
+        }
+        Child c;
+        if (!Spawn(args, {}, false, S.user / "nl" / "3d-world" / "unpack.log", true, c)) return false;
+        {
+            std::scoped_lock lock{S.lock};
+            S.world_tool = c;
+        }
+        int code;
+        while ((code = Poll(c, false)) == -1) std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        {
+            std::scoped_lock lock{S.lock};
+            S.world_tool = Child{};
+        }
+        Close(c);
+        std::fprintf(stderr, "launcher: 3D World: %s ended with %d\n", tool.c_str(), code);
+        return code == 0;
+    };
+    bool ok = run(SystemTool("tar"), true);   // (GNU tar takes no --include: it ends at once, and the next one is tried)
+#ifndef _WIN32
+    if (!ok) ok = run("bsdtar", true);
+    for (const char* tool : {"7z", "7zz", "7za"}) if (!ok) ok = run(tool, false);
+#endif
+    if (!S.world_cancel) WorldStatus("Reading the game", true, false);
+    return ok;
+}
+
+void AddWorld(bool folder) {
+    {
+        std::scoped_lock lock{S.lock};
+        if (S.playing || S.world_working) return;
+    }
+    static const Choosable game{"Super Mario 3D World, decrypted", {{"Super Mario 3D World", {"wua", "7z", "zip"}}}};
+    const std::string chosen = folder ? BrowseFolder("Select the folder with the extracted files of Super Mario 3D World") : Browse(game, {});
+    if (chosen.empty()) return;
+    std::fprintf(stderr, "launcher: 3D World: looking in %s\n", chosen.c_str());
+    if (S.world_worker.joinable()) S.world_worker.join();
+    S.world_cancel = false;
+    WorldStatus("Looking for Super Mario 3D World's files", true, false);
+    S.world_worker = std::thread([chosen] {
+        const NlWorld::Result r = NlWorld::Import(FromUtf8(chosen), S.user / "nl", UnpackWorld, S.world_cancel);
+        if (r.source || r.error.empty()) {   // (what the unpacking program said is only of use when it failed)
+            std::error_code e;
+            fs::remove(S.user / "nl" / "3d-world" / "unpack.log", e);
+            fs::remove(S.user / "nl" / "3d-world", e);   // (only when empty)
+        }
+        LookForWorlds();
+        std::fprintf(stderr, "launcher: 3D World: %s\n", r.source ? "added" : r.error.empty() ? "canceled" : r.error.c_str());
+        WorldStatus(r.source ? "Done: the HUD has them from the game's next start. Settings, HUD chooses for each part." + std::string(r.source == NlWorld::Switch ? " The settings are in its lettering now." : "") : r.error, false, r.source == NlWorld::Land);
+    });
+}
+
+void CancelWorld() {
+    S.world_cancel = true;
+    std::scoped_lock lock{S.lock};
+    Kill(S.world_tool);
+}
+#endif
 
 void OpenFolder(const fs::path& dir) {
     std::error_code e;
@@ -3273,15 +3418,14 @@ void CancelReport() {
 }
 
 // ---- the direct start: the game without the launcher ----
-// Once the native code is built (CheckCode finds it ready), the launcher writes a program beside itself that starts the
-// game directly: 3dnewland-direct.exe on Windows (runtime/win/direct.c, inside this program as resource 200),
-// 3dnewland-direct.sh beside the AppImage on Linux, or 3dnewland-direct.app beside 3dnewland.app on macOS (an app
+// 3dnewland-direct.exe on Windows (runtime/win/direct.c) comes with the release's zip, and an update brings its own.
+// Elsewhere, once the native code is built (CheckCode finds it ready), the launcher writes a program beside itself that
+// starts the game directly: 3dnewland-direct.sh beside the AppImage on Linux, or 3dnewland-direct.app beside 3dnewland.app on macOS (an app
 // whose program is a shell script; DirectPath is that script). Each runs this program with --direct (nl_launcher_direct): Play
 // without the launcher's window, Restart included (PlayWithoutLauncher, as Skip the launcher plays it); while the game
 // cannot start (no game file, the native code missing or built by another version) or a newer release waits, the
 // launcher opens instead. A shortcut, Steam or a frontend can start it. Written
-// again when this version's differs (after an update; the old one, perhaps running, renamed aside as an update's old
-// files are), and left out when the program's folder cannot be written to.
+// again when this version's differs (after an update), and left out when the program's folder cannot be written to.
 #ifdef __APPLE__
 constexpr const char* DirectApp = "3dnewland-direct.app";
 #endif
@@ -3297,13 +3441,17 @@ fs::path DirectPath() {
 #endif
 }
 
-std::string DirectContent() {
 #ifdef _WIN32
-    HRSRC found = FindResourceW(nullptr, MAKEINTRESOURCEW(200), MAKEINTRESOURCEW(10));   // RT_RCDATA
-    HGLOBAL loaded = found ? LoadResource(nullptr, found) : nullptr;
-    const void* bytes = loaded ? LockResource(loaded) : nullptr;
-    return bytes ? std::string(static_cast<const char*>(bytes), SizeofResource(nullptr, found)) : std::string{};
-#elif defined(__APPLE__)
+void WriteDirect() {   // (nothing to write: only its name, for the launcher's note on it)
+    std::error_code e;
+    if (!fs::is_regular_file(DirectPath(), e)) return;
+    std::scoped_lock lock{S.lock};
+    S.direct = Utf8(DirectPath().filename());
+    S.dirty = true;
+}
+#else
+std::string DirectContent() {
+#ifdef __APPLE__
     // 3dnewland.app by its name, from the direct app's own folder (both can move together)
     const fs::path bundle = AppBundle();
     if (bundle.empty()) return {};
@@ -3366,21 +3514,11 @@ void WriteDirect() {
             std::fprintf(stderr, "launcher: could not write %s\n", Utf8(path).c_str());
             return;
         }
-        fs::path old;
-#ifdef _WIN32
-        if (fs::exists(path, e)) {   // it may be running: renamed aside (CleanUpdate deletes it)
-            old = OldName(path);
-            fs::rename(path, old, e);
-            if (e) old.clear();
-        }
-#else
         chmod(temp.c_str(), 0755);
-#endif
         fs::rename(temp, path, e);
         if (e) {
             std::error_code ignored;
             fs::remove(temp, ignored);
-            if (!old.empty()) fs::rename(old, path, ignored);
             std::fprintf(stderr, "launcher: could not write %s (%s)\n", Utf8(path).c_str(), e.message().c_str());
             return;
         }
@@ -3394,6 +3532,7 @@ void WriteDirect() {
 #endif
     S.dirty = true;
 }
+#endif   // (_WIN32)
 
 // ---- Save sync (save_sync.cpp): the menus' Save sync row, and the hand-over to the game around Play ----
 // The launcher asks the server when it opens (Launcher) and again when the game ends back in it (resume); the game's
@@ -3522,6 +3661,10 @@ void Publish() {
         s.can_play = !S.game.empty() && S.game_note.empty() && S.code == Code::Ready && !S.building &&
                      S.update != Snapshot::Update::Working && !KeptLost();
         s.folder = Utf8(S.user);
+        s.worlds = NL::Presentation::hud_worlds;
+        s.world_working = S.world_working;
+        s.world_note = S.world_note;
+        s.world_bad = S.world_bad;
         s.update = S.update;
         s.update_version = S.update_version;
         s.update_note = S.update_note;
@@ -3713,7 +3856,7 @@ extern "C" void nl_launcher_action(int kind, const char* text) {
             std::scoped_lock lock{S.lock};
             current = S.game;
         }
-        const std::string chosen = Browse(current);
+        const std::string chosen = Browse(GameDump, current);
         if (!chosen.empty()) SetGame(chosen);
         break;
     }
@@ -3724,6 +3867,12 @@ extern "C" void nl_launcher_action(int kind, const char* text) {
     case Kind::LauncherImportConfirm: ConfirmSaves(); break;
     case Kind::LauncherImportCancel: CancelSaves(); break;
     case Kind::LauncherSavesFolder: OpenFolder(SaveFolder()); break;
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
+    case Kind::LauncherWorldFile: AddWorld(false); break;
+    case Kind::LauncherWorldFolder: AddWorld(true); break;
+    case Kind::LauncherWorldCancel: CancelWorld(); break;
+#endif
+    case Kind::LauncherWorldRemove: RemoveWorld(text && std::string(text) == "wiiu" ? NlWorld::WiiU : NlWorld::Switch); break;
 #ifndef __ANDROID__
     case Kind::LauncherKeepSaves: ChooseSaveFolder(); break;
     case Kind::LauncherKeepConfirm: ConfirmSaveFolder(); break;
@@ -3947,7 +4096,7 @@ void ReadGame() {
     S.game = game;
     S.game_note = CheckGame(S.game);
 #ifdef __ANDROID__
-    if (S.game.empty()) S.game_note = "Choose your game file with Browse...: a decrypted .3ds, .cci, .cxi or .zcci on this phone.";
+    if (S.game.empty()) S.game_note = "Choose your game file: a decrypted .3ds, .cci, .cxi or .zcci on this phone.";
 #elif defined(__SWITCH__)
     if (S.game.empty()) S.game_note = "Copy your game file, a decrypted .3ds, .cci, .cxi or .zcci, to the SD card's switch/3dnewland/user folder, then start 3DNewLand again.";
 #endif
@@ -4004,6 +4153,19 @@ int Launcher() {
         S.update_checker = std::thread([] { CleanUpdate(); CheckForUpdate(); });
 #else
     auto code_checked = std::chrono::steady_clock::now();   // (the native code's last look, below)
+#endif
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
+    {   // after an update whose native code differs: built again from the game file that is there, without being asked
+        bool outdated;
+        {
+            std::scoped_lock lock{S.lock};
+            outdated = S.code == Code::Outdated;
+        }
+        if (outdated) {
+            std::fprintf(stderr, "launcher: the native code is another version's: building it again\n");
+            StartBuild(false);
+        }
+    }
 #endif
     for (;;) {
         bool playing;
@@ -4082,6 +4244,12 @@ int Launcher() {
     CancelBuild();
     if (S.worker.joinable()) S.worker.join();
     if (S.saves_worker.joinable()) S.saves_worker.join();   // a search for saves (20000 folders at most)
+    {   // Super Mario 3D World's files being added: stopped
+        S.world_cancel = true;
+        std::scoped_lock lock{S.lock};
+        Kill(S.world_tool);
+    }
+    if (S.world_worker.joinable()) S.world_worker.join();
     {   // a check or download still running: stopped (an update being put in place finishes first)
         std::scoped_lock lock{S.lock};
         Kill(S.update_tool);

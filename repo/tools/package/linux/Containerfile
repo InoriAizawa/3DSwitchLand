@@ -1,0 +1,20 @@
+# Build environment for the Linux AppImage (tools/package/appimage.sh): Ubuntu 22.04, so what it builds runs on glibc
+# 2.35 or newer (Ubuntu 22.04, Linux Mint 21, Debian 12, SteamOS 3, Fedora 36, ...; #65).
+#   podman build -t 3dnewland-build -f tools/package/linux/Containerfile tools/package/linux
+FROM docker.io/library/ubuntu:22.04
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates curl git file xz-utils bzip2 patchelf make cmake ninja-build pkg-config python3 g++-12 gcc-12 \
+        # SDL2's video, audio and controllers (it loads them at run time; the headers decide what it can use)
+        libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev libxtst-dev libxinerama-dev \
+        libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev libgles-dev libdrm-dev libgbm-dev \
+        libpulse-dev libasound2-dev libpipewire-0.3-dev libdbus-1-dev libudev-dev libibus-1.0-dev \
+        # the program's own
+        libvulkan-dev glslang-tools libpng-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    # 22.04's Vulkan headers (1.3.204) lack what video.c names; its loader is fine to link against
+    && curl -fsSL --proto '=https' -o /tmp/vh.tar.gz https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.3.275.0.tar.gz \
+    && echo "fcd2136a9feb0402820b334d8242773462cc47ed397aa20c8f4d04f7ea18d810  /tmp/vh.tar.gz" | sha256sum -c --quiet \
+    && rm -rf /usr/include/vulkan /usr/include/vk_video \
+    && tar -xf /tmp/vh.tar.gz -C /usr --strip-components 1 --wildcards '*/include/*' && rm /tmp/vh.tar.gz \
+    && ln -sf gcc-12 /usr/bin/gcc && ln -sf g++-12 /usr/bin/g++ && ln -sf gcc-12 /usr/bin/cc && ln -sf g++-12 /usr/bin/c++

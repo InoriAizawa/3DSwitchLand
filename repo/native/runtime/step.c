@@ -7,7 +7,7 @@
  *                            compared
  *   PWR_STEP_DUMP=<n>+<n>...:<file> at those VBlanks the hash of each 4 KB page of it in <file>.<start>.<n>, for finding what differs
  *   PWR_STEP_RAW=<lo>-<hi>+...  with PWR_STEP_DUMP: those address spans (hex) as they are, in <file>.raw.<start>.<n> (address,
- *                            length, bytes), for seeing the values that differ */
+ *                            length, bytes), for seeing the values that differ, and each thread's sp in <file>.sp.<start>.<n> */
 #include "step.h"
 #include "cpu.h"
 #include "nl/coop_net.h"
@@ -113,10 +113,16 @@ static void tests(uint32_t n) {
         for (char *end; r; raw = end + 1) {
             const uint32_t lo = (uint32_t)strtoul(raw, &end, 16);
             const uint32_t hi = *end == '-' ? (uint32_t)strtoul(end + 1, &end, 16) : lo;
-            if (hi > lo && hi <= 0x20000000u) { const uint32_t len = hi - lo; fwrite(&lo, 4, 1, r); fwrite(&len, 4, 1, r); fwrite(g_mem + lo, 1, len, r); }
+            for (int i = 0; i < k; i++) {   /* (what of it is there) */
+                const uint32_t from = lo > addr[i] ? lo : addr[i], to = hi < addr[i] + size[i] ? hi : addr[i] + size[i], len = to - from;
+                if (from < to) { fwrite(&from, 4, 1, r); fwrite(&len, 4, 1, r); fwrite(g_mem + from, 1, len, r); }
+            }
             if (*end != '+') break;
         }
         if (r) fclose(r);
+        snprintf(name, sizeof name, "%s.sp.%u.%u", dump_to, starts, n);
+        uint32_t sp[64]; const int count = k_threads_sp(sp, 64);
+        if ((r = fopen(name, "w"))) { for (int i = 0; i < count; i++) fprintf(r, "%08x\n", sp[i]); fclose(r); }
     }
     if (hash) fprintf(stderr, "[step] vblank %u: %016llx (%.1f MB)\n", n, (unsigned long long)all, bytes / 1048576.0);
 }

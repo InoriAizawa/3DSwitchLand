@@ -1,0 +1,319 @@
+class S_003E2664 nngx::Context
+class C_003DA09C sead::SoundHeap
+class C_003D90EC nw::snd::SoundHeap
+class C_003DA1A4 sead::LogicalFrameBuffer
+same S_002B4FB0 nw::lyt::TextureInfo
+same S_002911CC al::GfxVramPosition
+same S_002960A0 nn::gxlow::InterruptReceiver
+same S_00298378 nw::ut::internal::LinkListImpl
+same S_00298394 nw::ut::internal::LinkListImpl
+same S_002983B0 nw::ut::internal::LinkListImpl
+same S_002983CC nw::ut::internal::LinkListImpl
+same S_002983E8 nw::ut::internal::LinkListImpl
+same S_00298404 nw::ut::internal::LinkListImpl
+same S_00298420 nw::ut::internal::LinkListImpl
+same S_0029843C nw::ut::internal::LinkListImpl
+same S_00299CD8 nw::gfx::VertexLight
+same S_00299CD8_ nw::os::IAllocator
+same S_00299CD8_8 nw::gfx::ResVertexLight
+same S_00299CD8_148 nw::gfx::ResVertexLight
+same S_0029A640 nw::gfx::AmbientLight
+same S_0029A640_ nw::os::IAllocator
+same S_0029A640_8 nw::gfx::ResAmbientLight
+same S_0029A640_148 nw::gfx::ResAmbientLight
+same S_0029F3AC_ nw::os::IAllocator
+same S_0024D320_4 nw::os::IAllocator
+same S_0033A670 nw::gfx::FrameBufferObject
+struct nw::gfx::ResVertexLight 100 nw::gfx::ResTransformNode
+struct nw::gfx::ResAmbientLight D0 nw::gfx::ResTransformNode
+size nngx::DisplayBuffer 1C
+size nngx::Context 2FDC
+size C_003D8064 188
+size C_003D80A0 17C
+size C_003D7FF8 2C
+size C_003D90EC 20
+size nw::gfx::FrameBufferObject 20
+file F_0028EC00 Library/Sead/GraphicsCtrDrawContext
+file F_0028F008 Library/Nn/GrRenderBuffer
+file C_003D8738 Library/Nw/ResourceAccessor
+file F_0028F10C Library/Sead/FrameBufferBind
+file C_003D9B6C Library/Sead/FrameBufferCtr
+file F_0028F230 Library/Resource/ByamlIter
+file F_00291278 Save/GameDataHolderGet
+file F_00291488 Library/Nn/AppletSleepReply
+file F_002915CC Library/Nn/AppletSession
+file F_00292338 Library/Sead/HeapCurrent
+file F_002933C8 Library/Nn/JpegDecodeWriteMcu
+file F_00296044 Library/Nn/GxlowFlushDataCache
+file F_002960A0 Library/Nn/GxlowCommands
+file F_00296278 Library/Nn/GxlowDisplayCapture
+file F_0029694C Library/Nn/AppletScreenCapture
+file F_00296CF8 Library/Nn/AppletCommands
+file F_00297CD0 Library/Nn/AppletErrEula
+file F_00298158 Library/Nw/BinaryFileFormat
+file C_003DA09C Library/Sead/SoundHeap
+file F_0029833C Library/Nw/FrameHeapFinalize
+file F_002984CC Library/Nw/FrameHeap
+file C_003D7FF8 Library/Nw/AnimBinding
+file C_003D8008 Library/Nw/AnimBlender
+file C_003D8034 Library/Nw/ParticleSet
+file C_003D8064 Library/Nw/VertexLight
+file C_003D80A0 Library/Nw/AmbientLight
+file F_0029BC40 Library/Nw/SceneBuilderCreate
+file C_003D8188 Library/Nw/ParticleShape
+file F_0029F06C Library/Nw/RenderContextTarget
+note al::GfxVramPosition Where the video memory's heap stood, to go back to.
+note nw::gfx::AnimBinding The animation groups of a scene node and what plays on each: every group has room for the same number of animation objects.
+note nw::gfx::AnimBlender Mixes the results of several animation objects.
+note 0033A670 Tells the graphics chip where the color and depth buffers are, their size and format.
+note 00292E24 sead::ExpHeap::create.
+note 00297CD0 Clears the parameters of the error and license agreement applet.
+field nngx::DisplayBuffer 0 s32 mId
+field nngx::DisplayBuffer 14 s32 mArea
+field nngx::DisplayBuffer 18 nngx::DisplayBuffer* mNext
+field nngx::Context 0 nngx::ContextState mContextState
+field nngx::Context 758 nngx::FrameBufferState mFrameBufferState
+field nngx::Context 768 nngx::BufferState mBufferState
+field nngx::Context FAC nngx::ProgramState mProgramState
+field nngx::Context 2720 nngx::TextureState mTextureState
+field nngx::Context 2FCC nngx::DirtyFlags mDirtyFlags
+field C_003D8064 17C sead::Vector3f mOriginalDirection
+field C_003D7FF8 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ResVertexLight B4 bool mIsLightEnabled
+field nw::gfx::ResVertexLight B8 s32 mLightKind
+field nw::gfx::ResVertexLight BC f32 mAmbientColor[4]
+field nw::gfx::ResVertexLight CC f32 mDiffuseColor[4]
+field nw::gfx::ResVertexLight DC sead::Vector3f mDirection
+field nw::gfx::ResVertexLight E8 f32 mAttenuationConstant
+field nw::gfx::ResVertexLight EC f32 mAttenuationLinear
+field nw::gfx::ResVertexLight F0 f32 mAttenuationQuadratic
+field nw::gfx::ResVertexLight F8 f32 mSpotExponent
+field nw::gfx::ResVertexLight FC f32 mSpotCutoffAngle
+field nw::gfx::ResAmbientLight B4 bool mIsLightEnabled
+field nw::gfx::ResAmbientLight B8 f32 mColor[4]
+field nw::gfx::ResAmbientLight C8 u32 unkC8
+field nw::gfx::AnimBinding 8 nw::os::IAllocator* mAnimGroupAllocator
+field nw::gfx::AnimBinding C nw::gfx::AnimGroup** mAnimGroupsBegin
+field nw::gfx::AnimBinding 10 nw::gfx::AnimGroup** mAnimGroupsEnd
+field nw::gfx::AnimBinding 14 u32 mAnimGroupCapacity
+field nw::gfx::AnimBinding 18 nw::os::IAllocator* mAnimObjectAllocator
+field nw::gfx::AnimBinding 1C void** mAnimObjectsBegin
+field nw::gfx::AnimBinding 20 void** mAnimObjectsEnd
+field nw::gfx::AnimBinding 24 u32 mAnimObjectCapacity
+field nw::gfx::AnimBinding 28 s32 mMaxAnimObjectNumPerGroup
+field C_003D90EC 4 nn::os::CriticalSection mLock
+field C_003D90EC 10 nw::snd::internal::FrameHeap mFrameHeap
+field C_003DA09C 20 void* mBuffer
+field al::LightDirector 46C nw::gfx::AmbientLight* mAmbientLight
+field nw::gfx::FrameBufferObject 4 s32 mHeight
+field nw::gfx::FrameBufferObject 8 s32 mWidth
+field nw::gfx::FrameBufferObject C s32 mColorFormat
+field nw::gfx::FrameBufferObject 10 s32 mDepthFormat
+field nw::gfx::FrameBufferObject 1C bool mIsBlock32
+field al::ByamlData 4 u8 mType
+field nw::gfx::AnimBlender 4 nw::os::IAllocator* mAllocator
+slot nw::gfx::AnimBlender 0C s32 tryBind(nw::gfx::AnimGroup* animGroup)
+slot nw::gfx::AnimBlender 10 void release()
+slot nw::gfx::AnimBlender 14 void updateFrame()
+slot nw::gfx::AnimBlender 20 void updateCache()
+slot nw::gfx::ParticleShape 08 nw::ut::internal::RuntimeTypeInfo* getRuntimeTypeInfo()
+func 002911CC al::GfxVramPosition::GfxVramPosition()
+func 002911E0 void al::createHeap(sead::Heap** out, u32 size, const char* name, sead::Heap* parent, bool isLockEnabled, s32 direction)
+func 00296190 s32 nn::gxlow::ipcFlushDataCache(s32* session, s32 process, const void* address, s32 size)
+func 002961F0 s32 nn::gxlow::ipcSetLcdForceBlack(s32* session, bool isForceBlack)
+func 002960A0 nn::gxlow::InterruptReceiver::~InterruptReceiver()
+func 002970BC s32 nn::applet::ipcWrap(void* out, const void* in, s32 outSize, s32 inSize, s32 nonceOffset, s32 nonceSize)
+func 00297120 s32 nn::applet::ipcUnwrap(void* out, const void* in, s32 outSize, s32 inSize, s32 nonceOffset, s32 nonceSize)
+func 00296D84 s32 nn::applet::wrap(void* out, const void* in, s32 inSize, s32 nonceOffset, s32 nonceSize)
+func 00297184 s32 nn::applet::unwrap(void* out, const void* in, s32 inSize, s32 nonceOffset, s32 nonceSize)
+func 00293550 s32 _printf_int_dec(PrintfState* state, s32 conversion, void* args)
+func 00298158 nw::ut::BinaryBlockHeader* nw::ut::getNextBinaryBlock(nw::ut::BinaryFileHeader* file, nw::ut::BinaryBlockHeader* block)
+func 002C8AA0 bool nw::snd::internal::FrameHeap::create(void* start, u32 size)
+func 002C8B30 void nw::snd::internal::FrameHeap::destroy()
+func 00298378 nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 00298394 nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 002983B0 nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 002983CC nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 002983E8 nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 00298404 nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 00298420 nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 0029843C nw::ut::internal::LinkListImpl::~LinkListImpl()
+func 002C9234 bool C_003D90EC::create(void* start, u32 size)
+func 002C9274 void C_003D90EC::destroy()
+func 00299CD8 s32 nw::gfx::VertexLight::createOriginalValue(nw::os::IAllocator* allocator)
+func 0029A640 s32 nw::gfx::AmbientLight::createOriginalValue(nw::os::IAllocator* allocator)
+func 0029A4D4 static nw::gfx::AmbientLight* nw::gfx::AmbientLight::createDynamic(const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 0029A734 nw::gfx::ResAmbientLight* nw::gfx::createResAmbientLight(nw::os::IAllocator* allocator, const char* name)
+func 002997C0 nw::gfx::ParticleSet::ParticleSet(nw::os::IAllocator* allocator, nw::gfx::ResParticleSet* resource, nw::gfx::ParticleSetDescription* description)
+func 0028F134 sead::FrameBufferCtr::FrameBufferCtr(nn::gr::RenderBuffer* renderBuffer, const sead::Vector2f* virtualSize, void* a3, f32 x, f32 y, f32 width, f32 height)
+func 002DF468 sead::SoundHeap::SoundHeap(s32 size, sead::Heap* heap)
+func 0033A670 void nw::gfx::sendFrameBufferObject(nw::gfx::FrameBufferObject* frameBufferObject)
+func 00292BFC al::CommandListCache::CommandListCache(s32 bufferSize, s32 requestNum, bool isCopyCommand, bool isUseBuffer)
+func 0028EC84 s32 nn::dbg::Break(s32 reason)
+func 0028EC88 s64 nn::svc::Break(s32 reason)
+func 002905E8 al::ByamlIter::ByamlIter(const u8* data)
+func 00290EA8 void al::makeLocalizedArchivePath(sead::BufferedSafeString* out, const sead::SafeString& archiveName)
+func 00290F58 bool al::ByamlIter::tryGetBoolByKey(bool* out, const char* key)
+func 00291968 s32 nn::svc::CreateEvent(nn::Handle* event, s32 resetType)
+func 00292114 s32 nn::srv::GetServiceHandle(nn::Handle* session, const char* name, s32 nameLength, u32 flags)
+func 00292E24 sead::Heap* create(u32 size, const sead::SafeString& name, sead::Heap* parent, s32 direction, bool isLockEnabled)
+func 0029304C s32 nn::svc::ControlMemory(u32* outAddress, u32 address, u32 sourceAddress, u32 size, u32 operation, u32 permission)
+var 0041D0C8 nngx::DisplayBuffer* sBoundDisplayBuffers[2]
+var 0041D0C4 s32 sActiveDisplay
+var 0041D044 nngx::DisplayBuffer* sDisplayBuffers[32]
+var 003E2660 s32 sNextDisplayBufferId
+var 0041CFA0 s32 sDisplayWidths[2]
+var 0041CFA8 s32 sDisplayHeights[2]
+var 003E2664 nngx::Context* sNngxContext
+var 0041E228 nn::gr::RenderBuffer sBoundRenderBuffer
+var 003F73B8 nn::os::CriticalSection sNdmLock
+var 003F73C0 s32 sNdmLockCount
+var 003E23A0 s32 sNdmInitializeCount
+var 003FA700 nn::os::CriticalSection sSrvLock
+var 003FA708 s32 sSrvLockCount
+var 003E248C s32* sCloseHandle
+var 003A48F0 s32 cFlushProcessHandle
+var 003B2BA0 u8 sBlock8Abgr8888ByteOffsets[64]
+var 003B2B20 u8 sBlock8Rgb565PixelOffsets[64]
+var 003F1524 nw::ut::internal::RuntimeTypeInfo sVertexLightTypeInfo
+var 003F1458 nw::ut::internal::RuntimeTypeInfo sAmbientLightTypeInfo
+var 003F14C0 s32 sDepthFormat
+var 003F14C8 f32 sViewportNear
+var 003F14CC f32 sViewportFar
+var 003F1488 s32 sDepthScaleCommand
+var 003F1480 s32 sRenderTargetWidth
+var 003F1484 s32 sRenderTargetHeight
+var 003E2420 const char* sAptServiceName
+var 003E241C const char* sDefaultAptServiceName
+local 0028ECF8 result=15,0.0.r0 commandList=0,0.2.r2
+local 0028ECA4 lockCount=0,0.6.r0
+local 0028EECC newLockCount=c,1.0.r0 thread=0,0.6.r5
+local 0028F008 clearColorPos=0,0.9.r1
+local 0028F098 restSize=0,0.0.r2
+local 002B5B88 size=b10 resource=0,0.9.r5 font=d,0.2.r0
+local 0036E2F8 commandPointer=b10 commandBegin=2f,0.3.r1 commandEnd=2f,0.8.r0
+local 0028F230 result=b,1.0.r0 displayBuffer=0,0.3.r2
+local 0028F288 pixelSize=11,1.0.r5 displayBuffer=0,0.10.r4 oldAddress=21,0.1.r3 deallocator=24,1.0.r12 allocator=2b,0.0.r12
+local 0028F370 newDisplayBuffer=14,1.0.r0 bucket=0,0.3.r6 displayBuffer=0,0.4.r0 allocator=11,0.1.r12 previous=1b,0.15.r3 next=2c,0.0.r1
+local 0028F478 index=4,1.0.r0
+local 0028F4A8 allocator=8,0.0.r12 displayBuffer=a,1.0.r0 id=11,0.14.r3 bucket=1a,0.1.r1 previous=1a,0.2.r12 previousId=25,0.1.F0 next=32,0.0.r1 isUsed=32,0.2.r10 nextId=37,0.1.F0
+local 0028F610 commandList=0,0.3.r4 deallocator=b,1.0.r12 allocator=12,0.8.r12 oldBuffer=7,0.0.r3 newBuffer=12,0.9.r0
+local 0028F6E8 bucket=0,0.3.r6 commandList=0,0.4.r0 newCommandList=16,1.0.r0 allocator=13,0.1.r12 previous=1d,0.26.r3 next=31,0.0.r1 buffer=4c,1.0.r1 oldCommandList=41,0.0.r1
+local 0028F85C allocator=8,0.0.r12 commandList=11,0.24.r0 id=11,0.27.r3 bucket=1e,0.1.r1 previous=1e,0.2.r12 previousId=29,0.1.F0 next=36,0.0.r1 isUsed=36,0.2.r10 nextId=3b,0.1.F0
+local 0028F9D4 commandListId=b28 value=b2c mask=b30 context=f,0.21.r0 commandList=49,0.3.r5 oldBuffer=52,0.0.r3 newBuffer=66,1.0.r0 bufferBegin=6d,0.6.r0 dirtyFlagsResult=82,0.1.r0 isFirst=87,0.2.r5 transferBuffer=240,1.0.r0 transferFlags=250,0.0.r1
+local 00290638 fileName=b98
+local 00290690 bufferIndex=b,1.0.r0 nameString=12,0.10.r8 keyString=12,0.14.r1 nameLetter=25,0.0.r2 keyLetter=2c,0.0.r12 value=36,1.0.r0
+local 002907D8 archivePath=b118
+local 00290858 memory=15,0.3.r8 category=1a,1.0.r5 categoryName=30,0.1.r8 nameBuffer=33,0.4.r11 oldName=33,0.8.r1 newName=50,0.5.r0 oldLength=50,0.0.k-60 bufferSize=61,0.0.r0 length=68,0.10.r0 resourceMap=75,0.5.r6 nodes=7d,0.2.r0 nodeOffset=89,1.0.r1 restNum=89,1.1.r3 bufferIndex=99,0.3.r0 categoryIndex=44,0.3.r0 heapValue=10,1.0.r0 previousHeap=15,0.0.k-64
+local 00290B10 resource=11,1.0.r10 newNode=79,0.1.r2 existingNode=86,0.2.r0 root=7c,0.5.r0 previousHeap=d6,0.0.r1 bufferSize=60,0.0.r0 length=67,0.12.r0
+local 00290EF8 isFound=0,0.3.r0
+local 0029111C bufferIndex=d,1.0.r0 category=e,0.1.r7 nameString=e,0.6.r9
+local 002911E0 heapName=b18
+local 002912F4 now=b50 dateTime=b40 second=b28 minute=b2c hour=b30 day=b34 month=b44 year=b38
+local 002910F0 nodeType=3,0.0.r1 size=6,1.1.r0
+local 00291014 isFound=0,0.3.r0
+local 00291488 replyState=a,0.0.r2
+local 002915DC receivedHandle=b48 receivedSize=b44 receivedCommand=b40 receivedSenderId=b3c wakeupState=0,0.2.r4 lastSenderId=0,0.5.r10 transitionState=0,0.8.k-56 isFinished=1e,0.6.r6 isAccepted=1e,0.11.r11 result=1e,0.15.r0 restoreResult=6f,0.2.r0 command=77,0.0.F0 lockFlags=a8,0.0.r5 appletType=a8,0.1.r0 receiveCallback=33,1.1.r12
+local 00291968 result=0,0.1.r0 newHandle=0,0.1.r1
+local 00291980 level=0,0.2.r0 returnAddress=in.0.r14
+local 002919CC index=bc result=0,0.10.r0
+local 00291A18 closeResult=4,1.0.r0 result=b,0.2.r4 session=0,0.1.r0
+local 00291A68 openResult=e,0.6.r0 result=15,0.2.r4 serviceName=b,0.0.r4 defaultServiceName=0,0.2.r0
+local 00291AE8 result=5,0.1.r0
+local 00291B38 returnAddress=in.0.r14
+local 00291B68 startTickLow=0,0.3.r0 startTickHigh=0,0.3.r1 result=9,0.2.r4 releaseResult=9,0.6.r0 tickLow=25,0.0.r0 tickHigh=25,0.0.r1 elapsedHigh=25,0.3.r12
+local 00291CC0 isRegistered=b18 outIsStarted=0,0.1.r4 result=36,0.6.r6 wakeupState=3f,0.8.r0
+local 00291DFC level=0,0.3.r1 returnAddress=in.0.r14
+local 00291E90 argumentCopy=0,0.8.r7 startInfo=0,0.16.r0 threadPriority=1c,1.0.r2 result=27,0.6.r0
+local 00291F78 isLocked=0,0.3.r3 lockValue=9,0.0.r0 isStoreFailed=c,0.1.r2 result=21,0.7.r0
+local 00292150 word=9,0.0.r1 zeroBytes=9,0.4.r1 letter=2,0.0.r1 length=e,0.2.r0
+local 002921E4 exceptionBuffer=0,0.14.r0
+local 0029223C slot=0,0.1.r0
+local 00292260 lockValue=13,0.0.r12 isStoreFailed=13,0.1.r4
+local 0029234C alignedDst=79,1.4.r0 restSrc=7f,0.1.r1 restSize=7f,0.2.r2
+local 002926D4 dstEnd=15,0.2.r0 srcEnd=66,1.1.r1 alignedDst=66,1.26.r0 restDst=83,0.1.r0 restSrc=83,0.2.r1 restSize=83,0.3.r2
+local 00292AAC buffer=6,0.4.r9 oldExtension=6,0.8.r0 newExtension=1a,0.4.r0 length=31,0.9.r0 oldList=40,0.1.r6
+local 00292BFC prevCommandList=b20 work=0,0.40.r0 section=2f,0.1.r0 buffer=34,0.2.r0
+local 00292E24 parentHeap=0,0.0.r5 heapSize=0,0.2.r4 alignedSize=16,0.1.r4 memory=1b,0.6.r3 newHeap=27,1.0.r4
+local 00292EFC lock=b18 isLocked=0,0.5.r3 lockValue=a,0.0.r0 isStoreFailed=d,0.1.r1 result=2a,0.2.r0 level=2f,1.0.r2 initializeCount=1a,0.4.r0
+local 0029304C result=0,0.3.r0 newAddress=0,0.3.r1
+local 00293080 thread=0,0.3.r0
+local 002932E4 thread=0,0.4.r0 previousHeap=0,0.5.r1
+local 0029316C closeHandle=b18 prepareResult=8,0.9.r0 result=14,0.8.r0
+local 00293410 link=0,0.2.r1 first=4,0.0.r2 newLink=8,1.0.r1
+local 0029349C argument=0,0.3.r2 value=0,0.4.r0 valueHigh=0,0.4.r12 restHigh=10,0.0.r1 prefixLength=0,0.1.r6 prefix=0,0.6.r5 buffer=10,0.2.r8 digit=1c,0.0.r2 digitNum=10,0.1.r4
+local 00293550 prefixLength=0,0.1.r6 argument=0,0.4.r0 value=b,1.0.r0 prefix=0,0.5.r5 digit=1c,0.0.r1 digitNum=19,0.1.r4
+local 00293614 blockOffset=11,0.7.r1 out=11,0.10.r9 row=64,0.0.r11 blockX=22,0.3.k-60 outIndex=2b,0.6.r1 lumaIndex=2b,0.8.r12 column=2b,0.9.r2 chroma=3a,0.3.r5 cb=3a,0.5.r4 cr=3a,0.10.r5 byteOffset=3a,0.37.r4
+local 002937E0 blockOffset=0,0.21.r1 out=0,0.23.r9 blockY=1e,0.3.k-60 row=71,0.3.k-92 block=22,0.3.k-64 blockX=22,0.6.k-68 outIndex=2f,0.10.r1 lumaIndex=2f,0.14.r12 column=2f,0.15.r2 chromaRow=2f,0.16.k-72 chroma=45,0.6.r5 cb=45,0.8.r4 cr=45,0.11.r5 byteOffset=45,0.39.r4 nextRow=71,0.1.r1
+local 002939F8 row=0,0.9.k-52 out=0,0.11.r3 rowOffset=12,0.1.r2 index=12,0.2.r12 columnOffset=1f,0.34.r4 nextRow=48,0.2.F0
+local 00293B48 out=0,0.10.r3 row=b,0.1.k-68 blockY=b,0.4.k-52 outRow=b,0.6.k-56 rowOffset=18,0.6.r2 lumaIndex=18,0.8.r12 chromaRow=18,0.12.k-60 chroma=2e,0.5.r5 cb=2e,0.7.r4 cr=2e,0.9.r5 columnOffset=2e,0.39.r4 nextRow=5c,0.2.F0
+local 00293CF4 out=0,0.10.r3 blockX=b,0.3.k-52 rowOffset=14,0.2.r2 lumaIndex=14,0.6.r12 chroma=23,0.4.r5 cb=23,0.6.r4 cr=23,0.8.r5 columnOffset=23,0.40.r4
+local 00293E70 out=0,0.11.r3 nextBlockRow=0,0.2.r1 blockRow=0,0.9.k-80 blockY=c,0.3.k-52 outRow=c,0.6.k-56 row=6b,0.3.k-76 block=13,0.4.k-60 blockX=13,0.7.k-64 lumaIndex=21,0.9.r12 rowOffset=21,0.10.r2 chromaRow=21,0.15.r11 chroma=3a,0.6.r5 cb=3a,0.8.r4 cr=3a,0.10.r5 columnOffset=3a,0.42.r4 nextRow=6b,0.2.F0
+local 0029406C out=11,0.11.r11 row=11,0.12.k-72 outIndex=29,0.6.r2 index=29,0.8.r4 column=29,0.9.r3 byteOffset=37,0.36.r5 nextRow=60,0.1.r2
+local 0029421C out=11,0.9.r1 row=6e,0.3.k-88 blockY=72,1.0.r1 savedBlockY=26,0.4.k-64 lumaRow=30,0.2.r2 lumaIndex=30,0.4.r12 column=30,0.7.r2 outIndex=30,0.8.r1 chromaRow=30,0.10.r14 chroma=40,0.4.r5 cb=40,0.6.r4 cr=40,0.8.r5 byteOffset=40,0.41.r4 nextRow=6e,0.1.r1
+local 0029441C out=11,0.11.r1 row=6d,0.0.r11 blockX=26,0.3.k-64 outIndex=2f,0.6.r1 lumaIndex=2f,0.8.r12 column=2f,0.9.r2 chroma=3e,0.5.r5 cb=3e,0.7.r4 cr=3e,0.9.r5 byteOffset=3e,0.42.r4
+local 0029460C out=0,0.22.r1 blockY=21,0.3.k-64 row=79,0.3.k-100 block=25,0.3.k-68 blockX=25,0.6.k-72 outIndex=32,0.10.r1 lumaIndex=32,0.14.r12 column=32,0.15.r2 chromaRow=32,0.16.k-76 chroma=48,0.7.r5 cb=48,0.9.r4 cr=48,0.11.r5 byteOffset=48,0.44.r4 nextRow=79,0.1.r1
+local 00294844 out=0,0.9.r10 rowOffset=f,0.0.r9 index=f,0.1.r12 columnOffset=16,0.29.r4
+local 00294954 out=0,0.8.r10 row=a,0.1.k-60 blockY=a,0.4.k-52 outRow=a,0.6.k-56 rowOffset=17,0.7.r8 lumaIndex=17,0.8.r12 chromaRow=17,0.10.r9 chroma=26,0.2.r5 cb=26,0.4.r4 cr=26,0.5.r5 columnOffset=26,0.33.r4 nextRow=4e,0.2.F0
+local 00294AC8 out=0,0.9.r10 blockX=9,0.2.r9 lumaIndex=11,0.3.r3 rowOffset=11,0.5.r8 chroma=1b,0.3.r4 cb=1b,0.5.r12 cr=1b,0.6.r4 columnOffset=1b,0.34.r12
+local 00294C0C out=0,0.11.k-64 blockY=c,0.3.k-52 outRow=c,0.5.k-56 row=12,0.1.k-68 block=12,0.3.k-60 blockX=12,0.5.r10 chromaRow=1e,0.10.r8 lumaIndex=1e,0.11.r3 rowOffset=1e,0.13.r7 chroma=30,0.4.r4 cb=30,0.6.r12 cr=30,0.7.r4 columnOffset=30,0.36.r12 nextRow=5b,0.2.F0
+local 00294DC0 row=11,0.6.r10 out=11,0.9.r9 index=22,0.2.r4 outIndex=22,0.5.r12 column=22,0.6.r2 pixelOffset=2d,0.32.r5
+local 00294F30 out=f,0.10.k-72 row=1c,0.1.k-76 blockY=1c,0.3.r2 savedBlockY=1c,0.4.k-52 lumaRow=26,0.3.r2 lumaIndex=26,0.6.r4 column=26,0.7.r2 outIndex=26,0.8.r12 chromaRow=26,0.10.r10 chroma=35,0.2.r6 cb=35,0.4.r5 cr=35,0.5.r6 pixelOffset=35,0.35.r5 nextRow=5e,0.1.r2
+local 002950F0 out=11,0.10.k-68 row=1e,0.1.r8 blockX=1e,0.2.r10 outIndex=26,0.6.r3 lumaIndex=26,0.8.r12 column=26,0.9.r1 chroma=34,0.3.r5 cb=34,0.5.r4 cr=34,0.6.r5 pixelOffset=34,0.36.r4
+local 002952A4 out=0,0.22.k-80 blockY=1b,0.3.k-52 row=6c,0.3.k-84 block=1f,0.3.k-56 blockX=1f,0.6.k-60 outIndex=2c,0.9.r3 chromaRow=2c,0.13.r10 lumaIndex=2c,0.14.r12 column=2c,0.15.r1 chroma=41,0.4.r5 cb=41,0.6.r4 cr=41,0.7.r5 pixelOffset=41,0.37.r4 nextRow=6c,0.1.r1
+local 00296044 process=0,0.3.r5
+local 00296190 result=0,0.10.r0
+local 002961C8 result=0,0.5.r0
+local 002961F0 result=0,0.8.r0
+local 00296278 result=0,0.6.r0
+local 002962BC requestedId=bc homeMenuId=b10 appletId=10,0.7.r0 leaveCallback=b,0.1.r1
+local 0029694C responseHandle=b5c
+local 00296A70 programIdValue=b28 attributesValue=b38 result=0,0.16.r9 releaseResult=0,0.20.r0 isSuccess=18,0.1.r0
+local 00296B2C pixelOffset=2,0.2.r12 row0=2,0.6.r12 row2=2,0.14.r5
+local 00296BBC pixelOffset=2,0.1.r12 row0=2,0.5.r12 row1=2,0.6.r4 row2=2,0.31.r0 row3=2,0.35.r12
+local 00296D84 index=b24 waitResult=b,0.8.r0 result=16,0.8.r5 releaseResult=25,0.0.r0 mutex=0,0.6.r0
+local 00296E38 result=0,0.11.r0
+local 00296EAC result=0,0.14.r0
+local 00296EFC result=0,0.15.r0
+local 00296F48 result=0,0.15.r0
+local 00296F94 result=0,0.7.r0
+local 00296FCC result=0,0.12.r0
+local 0029701C result=0,0.6.r0
+local 0029704C result=0,0.7.r0
+local 00297084 result=0,0.7.r0
+local 002970BC result=0,0.20.r0
+local 00297120 result=0,0.20.r0
+local 00297184 index=b24 waitResult=b,0.8.r0 result=16,0.8.r5 releaseResult=25,0.0.r0 mutex=0,0.6.r0
+local 00297D38 senderId=b2c readSize=b28 result=c,0.1.r0
+local 00297E04 result=7,0.1.r0
+local 00297EC4 end=0,0.4.r12 readEnd=0,0.5.F1
+local 002BB508 newPosition=11,0.0.r1 base=1,1.0.r2 limit=a,0.0.r2
+local 00298158 nextBlock=b,0.1.r1
+local 002986B8 alignedEnd=0,0.2.r1
+local 002C8AA0 alignedStart=10,0.2.r0
+local 002C9234 lock=b18 isCreated=0,0.11.r4
+local 002C9274 lock=b10 clearLock=b14
+local 002DF468 heapSize=0,0.0.r6 parentHeap=0,0.1.r5 newBuffer=19,0.3.r0
+local 002984CC isRestored=12,0.0.r4 oldHead=14,0.1.r2 oldTail=14,0.2.r4 savedHead=14,0.0.r1
+local 00298570 state=0,0.5.r5 stateEnd=0,0.7.r6 isSaved=13,1.0.r6 oldHead=0,0.2.r1
+local 002985FC block=c,0.4.r5 alignedSize=4,0.1.r6 blockEnd=c,0.6.r6
+local 002987C8 animObject=8,0.1.r0
+local 0029881C animObject=8,0.1.r0
+local 00338878 animObject=9,0.0.r0
+local 002998B8 initializer=0,0.4.r4 updater=16,0.0.r4
+local 00299C80 result=0,0.4.r0
+local 00299CD8 newMemory=0,0.8.r5 newValue=a,1.0.r5
+local 00299DEC nodeDescriptionFlags=b8 animGroups=2c,1.0.r0 animGroupOffset=31,0.0.r1
+local 00299F04 resLight=c,0.0.r5 light=c,0.6.r0 result=23,0.0.r5 isAdded=6e,0.7.r0 newCapacity=42,1.0.r6 newChildrenBegin=50,0.8.r7 childNum=64,0.3.r9 newChild=5c,0.0.r2
+local 0029A118 name=10,0.0.r1
+local 0029A47C result=0,0.4.r0
+local 0029A4D4 resLight=0,0.5.k-40 light=0,0.12.r0 isCreated=0,0.13.r5 zero=0,0.15.r6 ownedResLight=12,0.3.k-32 resLightAllocator=in.0.k-28 unownedResLight=in.0.k-32 result=25,0.1.r4 leftResLight=27,1.0.r0 leftNameOffset=2a,0.1.r2 leftName=2f,0.0.r1 leftResLight2=3c,0.5.r0 name=49,0.0.r2
+local 0029A640 newMemory=0,0.8.r5 newValue=a,1.0.r5
+local 0029A734 clearPos=0,0.9.r0 resource=0,0.10.r5 nameLength=1e,0.1.r0 copyLength=in.0.r9 nameBuffer=1c,1.0.r0 newName=24,0.4.r0
+local 0029A960 nodeDescriptionFlags=b8 animGroups=2c,1.0.r0 animGroupOffset=31,0.0.r1
+local 0029AA78 resLight=c,0.0.r8 light=c,0.6.r0 result=1f,0.0.r5 isAdded=6a,0.7.r0 newCapacity=3e,1.0.r6 newChildrenBegin=4c,0.8.r7 childNum=4c,0.9.r9 newChild=58,0.0.r2
+local 0029AC7C name=10,0.0.r1
+local 00290FA8 node=d,1.1.r1
+local 00291074 node=d,1.1.r1
+local 00290F58 isFound=0,0.2.r0 value=0,0.2.r1
+local 0029F06C commands=b38 left=7,0.29.r14 top=7,0.31.r6 halfWidthBits=7,0.47.r1 halfWidthCommand=32,1.0.r0 halfWidthExponent=33,0.2.r1 inverseHalfWidthBits=40,0.7.r0 inverseHalfWidthCommand=40,0.8.r1 inverseHalfWidthExponent=4a,0.2.r0 halfHeightBits=57,0.6.r0 halfHeightCommand=6a,1.2.r1 halfHeightExponent=65,1.0.r0 inverseHalfHeightBits=6e,0.5.r0 inverseHalfHeightCommand=6e,0.6.r1 inverseHalfHeightExponent=77,0.2.r0 depthScaleBits=a4,0.3.r1 depthScaleCommand=a4,0.4.r0 depthScaleExponent=ab,0.2.r1 heightDescription=7,0.12.r0 depthDescription=b8,0.5.r0

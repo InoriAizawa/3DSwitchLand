@@ -1,0 +1,453 @@
+class S_00338A74 nw::gfx::AnimResult
+class S_C_003D80DC_60 nw::gfx::AnimSharedCache
+class S_0029C064 nw::anim::ResAnimPtr
+class S_00342364 nw::anim::ResMemberAnimPtr
+class S_00342364_0 nw::anim::ResMemberAnim
+class S_0036110C al::SphereMoveTriangleFilter
+class C_003D1A44 SoundListenerTargetCamera
+class C_003D1A2C PlayerActionConditionTrample
+class C_003D4B74 FootPrintModel
+class C_003D47CC ChildStep
+class C_003C1034 ChildStepNrvWait
+class 003C127C ChainNrvBreak
+same S_00261CA8 nw::os::IAllocator
+same S_0029BC80 nw::anim::ResAnim
+same S_00342454 nw::anim::ResMemberAnimPtr
+same S_003424C0 nw::anim::ResMemberAnimPtr
+same S_00342454_0 nw::anim::ResMemberAnim
+same S_003424C0_0 nw::anim::ResMemberAnim
+same S_002691E8 al::LayoutAppearWait
+same S_00265B70 BottomScreenStereoCamera
+same S_00327460 PauseMenuMap
+same S_0036DE80 sead::Matrix34f
+same S_00222DCC sead::DirectProjection
+same S_0012295C_ sead::DirectCamera
+same S_00331724 al::ActionAnimCtrl
+same S_00331A6C al::ActionAnimCtrl
+same S_0032FFD8 al::AudioKeeper
+same S_00298158 nw::ut::BinaryBlockHeader
+enum Library/Nw/AnimPrimitiveType s32 { cAnimPrimitiveType_Float = 0, cAnimPrimitiveType_Int = 1, cAnimPrimitiveType_Bool = 2, cAnimPrimitiveType_Vector2 = 3, cAnimPrimitiveType_Vector3 = 4, cAnimPrimitiveType_Transform = 5, cAnimPrimitiveType_RgbaColor = 6, cAnimPrimitiveType_Texture = 7 }
+struct al::CameraCreatorEntry 8
+struct sead::RamWriteStream 20 sead::Stream
+size nw::anim::ResMemberAnim 34
+size al::SphereMoveTriangleFilter 418
+size ChildStep 70
+file C_003D80DC Library/Nw/AnimEvaluator
+file F_00261D88 Library/Nerve/NerveJumpRate
+file F_00261FF4 MapObj/BeatBlockAppear
+file F_00262524 Library/Model/AnimPlayerSimpleFrame
+file F_00262540 Library/Model/AnimPlayerSklFrame
+file F_00262588 Library/Model/AnimPlayerSklName
+file F_0026271C Library/Camera/SceneCameraUp
+file C_003CB30C Demo/StartEvent
+file F_00262764 Sound/SoundListenerChangerStart
+file F_00262808 Library/Sound/SeHoldWithParam
+file F_00262980 Library/LiveActor/ActorTurnVec
+file F_00262A38 Player/PlayerSensorState
+file F_00262AD4 Player/PlayerSensorModel
+file F_00262B7C Player/PlayerSensorMini
+file F_00262DA8 Library/Collision/CollidedCeiling
+file F_00263584 Library/Camera/CameraLookDir
+file F_00263840 Library/Controller/PadTriggerDirection
+file F_0026399C Boss/KoopaFunction
+file F_0026415C System/PhotoWriterAccess
+file F_002641D8 Save/GameDataFileRead
+file F_002645F8 Layout/SystemMessagePane
+file F_0026468C Library/Layout/LayoutKeeperCalcAnim
+file F_00264928 Layout/FileSelectFileUpdate
+file F_00265170 Library/Placement/PlacementStringArg
+file F_00265448 Save/CurrentFileMii
+file F_002654D8 Sequence/CourseIdType
+file F_002657BC Item/ItemAppearPopUp
+file sead::PerspectiveProjection Library/Sead/PerspectiveProjection
+file C_003B18B4 Scene/CourseSelectScenePause
+file F_00265B88 Library/Camera/CameraFunction
+file sead::LookAtCamera Library/Sead/LookAtCamera
+file F_00265E04 Library/Camera/CameraCreate
+file F_00265EC4 Library/Collision/CollidedWall
+file F_00266064 Library/Math/QuatAxes
+file F_00266140 Library/Placement/PlacementArg6
+file F_00266254 Item/ItemAppearPopUpAbove
+file al::WipeSimple Library/Layout/WipeSimple
+file F_00266C0C Layout/WipeClose
+file F_00266CC4 Layout/PaneMiiPicture
+file F_002670D0 Library/Placement/PlacementArg
+file C_003D5040 MapObj/NeedleBarParts
+file F_0026739C Boss/KoopaMovePointSearch
+file F_00267E40 Item/ItemMoveVelocity
+file C_003D1A44 Library/Sound/SoundListenerTargetCamera
+file F_002684B0 Library/Camera/SceneCameraFovy
+file F_002684F8 Library/LiveActor/ActorOnGroundStep
+file F_00268BDC MapObj/BlockStateItemReceiveMsg
+file F_00268DC0 Library/Layout/PaneTextBuffer
+file F_002691E8 Library/LiveActor/ActorSight
+file F_0026956C Player/PuppetFunction
+file F_002698D4 Library/Math/QuatRotateX
+file F_00269A58 Library/Collision/SphereMoveCheck
+file F_0026A930 Player/PuppetMoveInAir
+file F_0026AC58 Library/Sead/PtrArrayAllocate
+file F_0026AD7C Sequence/CourseListCollectCoin
+file F_0026B03C Save/NamedFlagsIsOn
+file F_0026B0BC Save/GameDataFileReset
+file F_0026C110 Layout/ButtonGroupValidate
+file F_0026C9C4 Library/LiveActor/JointLookAtAppend
+file F_0026CB64 Library/LiveActor/ActorFaceToTarget
+file F_0026D19C MapObj/BlockRailRiderCalc
+file F_0026D264 Library/Area/SwitchOnAreaGroupUpdate
+file F_0026D608 Library/LiveActor/HitReactionStartOnly
+file C_003D4B74 Player/FootPrintModel
+file F_0026D660 MapObj/BalanceTruckTilt
+file C_003D47CC MapObj/ChildStep
+file F_0026D8F0 Library/LiveActor/ActorMultVecPose
+file F_0026DB44 Util/PadHoldUtil
+file F_0026EA38 Player/PlayerTriggerIsOn
+file C_003D1A2C Player/PlayerActionConditionTrample
+file F_0026ED0C Library/Controller/PadShaken
+file F_0026EDB4 Library/Stage/StageSwitchInitB
+file F_0026EF80 Library/LiveActor/ActorVelocityFast
+file F_0026F768 Library/Math/RotateVec
+file F_0026F98C Item/ItemStockPatapataWing
+file F_0026F9DC MapObj/KoopaSwitchStageSwitch
+file F_0026FA58 Library/Stage/StageSwitchTryOn
+file F_0026FD68 Library/Math/MomentRollBall
+file F_00270250 Item/CoinChargerStart
+file F_0027071C Library/Stage/StageSwitchInitKill
+file F_00270B94 Sequence/LastWorldSecondHalf
+file F_00270E6C Library/LiveActor/ActorAddRotateY
+file F_00270F38 Library/Placement/PlacementArgBool
+file F_002711D8 Library/Resource/ByamlIterExistKey
+file F_002713E0 Enemy/BombHeiTailUpdateVelocity
+file F_002715E0 Library/Effect/EffectDataTable
+file F_0027254C Library/Resource/ResourceGraphicsSetup
+file F_00272A94 Library/LiveActor/ActorShowModel
+file F_00272DF4 Player/PuppetControl
+file F_002732F4 Layout/ButtonGroupAddButton
+file F_00273480 Layout/DualWipe
+file F_00273948 Library/Sound/SeVolume
+file F_00273B14 Library/Sound/SeStop
+file C_003C5CE4 Layout/GameCountUp
+file F_00273E10 Library/LiveActor/ActorTurnToTarget
+file F_00273FA8 Library/Sound/SeStartWithPitch
+file F_0027436C MapObj/ChainBreak
+file F_00273864 Layout/WipeHolderCloseEndSoftReset
+note nw::gfx::AnimResult The value that an animation gives one member at some frame. mFlags has a bit for every component that was set; the value itself follows, its size depends on its type.
+note nw::gfx::AnimEvaluator Plays one animation of any kind. It can keep the results of all members in a buffer, so that they are only worked out again after the frame has changed.
+note nw::gfx::AnimSharedCache For results that several evaluators keep in one place: at which frame they were worked out last.
+note 0029BFD0 Gives every member its place in the buffer.
+note nw::anim::ResAnimPtr Reads an animation of the file.
+note nw::anim::ResMemberAnimPtr Works out the value of one animated member at a frame.
+note nw::anim::ResMemberAnim What an animation does with one member. mFlags says of every component whether it is left out, constant (its value is in mValues) or has a curve (mValues holds the offset to it, counted from there).
+note 00342618 Returns the flags with those of the components that it has set.
+note 00267C54 Turns a direction towards another one, by no more than the angle of cosLimit; true once it is there. If the target is right behind, it goes a bit (sideRate) to the side.
+note 00268DC0 The text of a text box, or of the one inside the pane.
+note 0027264C Gets a file with models or shaders of the resource ready, once. Its textures and vertices go where the resource's settings say, otherwise into the video memory that has room.
+note al::LayoutAppearWait Appears and waits, until it is told to end.
+note 00269A58 Moves a sphere step by step and collects the triangles that it runs into, the nearest one first. Returns their number.
+note al::SphereMoveTriangleFilter Leaves out the triangles that the moving sphere has already hit, and those that the caller's filter doesn't want.
+note SoundListenerTargetCamera For scenes without a player: the camera itself.
+note PlayerActionConditionTrample Is met when the player has just landed on an enemy.
+note FootPrintModel One foot print. On collision that moves it goes along with it.
+note ChildStep A part that players can stand on, linked to a map object: it goes along with that and passes all messages on to it.
+note 0032944C Whether the player's shadow and the player are drawn before the shadows of the other actors, so that those fall on the player, too.
+field nw::gfx::AnimResult 4 u32 mFlags
+field nw::gfx::AnimEvaluator 5A bool mIsUseSharedCache
+field nw::gfx::AnimEvaluator 5C nw::gfx::AnimResult* mCacheBuffer
+field nw::gfx::AnimSharedCache 10 f32 mFrame
+field nw::gfx::AnimSharedCache 14 f32 mStepFrame
+field nw::gfx::AnimSharedCache 18 bool mIsDirty
+field nw::gfx::AnimEvaluator 60 nw::gfx::AnimSharedCache* mSharedCache
+field nw::gfx::AnimEvaluator 68 nw::gfx::AnimResult** mCachesBegin
+field nw::gfx::AnimEvaluator 6C nw::gfx::AnimResult** mCachesEnd
+field nw::anim::ResAnimPtr 0 const nw::anim::ResAnim* mAnim
+field nw::anim::ResMemberAnim 0 u32 mFlags
+field nw::anim::ResMemberAnim 8 AnimPrimitiveType mPrimitiveType
+field nw::anim::ResMemberAnim C f32 mValues[10]
+field nw::anim::ResMemberAnimPtr 0 const nw::anim::ResMemberAnim* mAnim
+field al::SphereMoveTriangleFilter 4 void** mHitPrisms
+field al::SphereMoveTriangleFilter 8 s32 mMaxHitPrismNum
+field al::SphereMoveTriangleFilter C s32 mFirstHitPrismIndex
+field al::SphereMoveTriangleFilter 10 s32 mHitPrismNum
+field al::SphereMoveTriangleFilter 14 void* mHitPrismBuffer[256]
+field al::SphereMoveTriangleFilter 414 const al::TriangleFilterBase* mFilter
+field PlayerBindPuppet 3C PlayerWearBox* mWearBox
+field FootPrintModel 60 al::CollisionParts* mFollowParts
+field FootPrintModel 64 sead::Vector3f mFollowPartsTrans
+field ChildStep 60 al::LiveActor* mParent
+field ChildStep 64 sead::Vector3f mLocalOffset
+field StartEventBattleShip 7C bool mIsDrawPlayerShadowFirst
+field StartEventBattleShipInfo 1C s32 mIsDrawPlayerShadowFirst
+field al::CameraCreatorEntry 0 const char* mClassName
+field al::CameraCreatorEntry 4 void* mCreator
+field PlayerActionConditionTrample 4 PlayerTrigger* mTrigger
+field FileSelectMenu 8D bool mIsActive
+field ButtonInitInfo 11 bool mIsStartAppear
+field al::Resource 8 sead::FixedSafeString<128> mPath
+field al::MessageHolder 4 al::MessageSet* mMessageSet
+slot PlayerBindPuppet 3C void startUpperPunchTimer(s32 frameNum)
+slot PlayerBindPuppet 8C void enableWearBox()
+slot StartEvent 68 bool isUpdateDemoOnly()
+slot StartEvent 6C bool isDrawDemoOnly()
+slot StartEvent 70 bool isDrawPlayerShadowFirst()
+slot sead::LookAtCamera 04 void doUpdateMatrix(sead::Matrix34f* out)
+slot SoundListenerTargetCamera 00 const sead::Vector3f& getCameraPos()
+slot SoundListenerTargetCamera 04 const sead::Matrix34f* getCameraViewMtx()
+slot SoundListenerTargetCamera 08 f32 getCameraFovyDegree()
+slot SoundListenerTargetCamera 0C const sead::Vector3f& getTargetPos()
+func 00261CA8 nw::gfx::AnimEvaluator::AnimEvaluator(nw::os::IAllocator* allocator)
+func 0029BE98 void nw::gfx::AnimEvaluator::updateCacheIfDirty()
+func 0029C064 s32 nw::anim::ResAnimPtr::calcCacheBufferSize()
+func 00342364 u32 nw::anim::ResMemberAnimPtr::evaluateVector3(sead::Vector3f* out, u32 flags, f32 frame)
+func 00342454 s32 nw::anim::ResMemberAnimPtr::getValueSize()
+func 003424C0 void nw::anim::ResMemberAnimPtr::copyResult(void* out, const void* result)
+func 00342618 u32 nw::anim::ResMemberAnimPtr::evaluate(void* out, u32 flags, const nw::math::Transform3* original, f32 frame)
+func 00342884 u32 nw::anim::ResMemberAnimPtr::evaluateRgbaColor(sead::Color4f* out, u32 flags, f32 frame)
+func 003429B4 u32 nw::anim::ResMemberAnimPtr::evaluateTransform(nw::gfx::CalculatedTransform* out, u32 flags, const nw::math::Transform3* original, f32 frame)
+func 002C9564 s32 nw::anim::ResFloatCurve::evaluateInt(f32 frame) const
+func 002C95A4 bool nw::anim::ResFloatCurve::evaluateBool(f32 frame) const
+func 002620AC bool al::isMsgKickKouraReflect(u32 msg)
+func 00273310 bool al::isMsgPlayerFloorTouch(u32 msg)
+func 00263840 bool al::isPadTriggerRight(s32 port)
+func 00263848 bool al::isPadTriggerLeftStickRight(s32 port)
+func 00263850 bool al::isPadTriggerLeft(s32 port)
+func 00263858 bool al::isPadTriggerLeftStickLeft(s32 port)
+func 002638A8 bool al::isPadTriggerB(s32 port)
+func 00270360 bool al::isPadTriggerDown(s32 port)
+func 00270368 bool al::isPadTriggerUp(s32 port)
+func 00270444 bool al::isEqualSubString(const char* str, const char* subStr)
+func 00270620 bool al::isSensorMapObj(const al::HitSensor* sensor)
+func 0026D690 bool al::isNearZero(f32 value, f32 tolerance)
+func 0026D660 void al::validateClipping(al::LiveActor* actor)
+func 0026D608 void al::startHitReactionStart(const al::LiveActor* actor)
+func 00269788 void al::lerpVec(sead::Vector3f* out, const sead::Vector3f& start, const sead::Vector3f& end, f32 rate)
+func 00269354 const sead::Vector3f& al::getNextKeyTrans(const al::KeyPoseKeeper* keyPoseKeeper)
+func 002677EC void al::calcJointPos(sead::Vector3f* outPos, const al::LiveActor* actor, const char* jointName)
+func 00265170 bool al::tryGetStringArg(const char** arg, const al::ActorInitInfo& info, const char* key)
+func 0026AC98 void al::ActorInitInfo::initViewIdHost(const al::ByamlIter* placementInfo, const al::ActorInitInfo& hostInfo)
+func 00262DDC bool al::sendMsgPlayerFireBallAttack(al::HitSensor* receiver, al::HitSensor* sender)
+func 0027262C const char* al::getBaseName(const char* path)
+func 00266064 void al::calcQuatAxes(const sead::Quatf& quat, sead::Vector3f* outSide, sead::Vector3f* outUp, sead::Vector3f* outFront)
+func 0026415C PhotoWriter* getPhotoWriter()
+func 002644C0 void MetMiiList::clear()
+func 0026B74C void al::walkAndTurnToDirection(al::LiveActor* actor, const sead::Vector3f& direction, bool isAlongGround, f32 moveAccel, f32 gravity, f32 moveFriction, f32 turnSpeedDegree)
+func 00266B88 void al::BgmPlayerBase::resumeLinePlayer(s32 fadeFrames)
+func 00267C54 bool al::turnVecToVecCos(sead::Vector3f* out, const sead::Vector3f& vec, const sead::Vector3f& target, const sead::Vector3f& up, f32 cosLimit, f32 sideRate)
+func 00268DC0 const char16* al::getPaneStringBuffer(const al::LayoutActor* layout, const sead::SafeString& paneName)
+func 00268DF0 void al::startSeByAction(const al::IUseAudioKeeper* user, const sead::SafeString& actionName)
+func 00270250 bool al::isValidStageSwitchAppear(const al::IUseStageSwitch* user)
+func 002703C0 void rp::appearPopCoins(al::LiveActor* actor, const sead::Vector3f& trans, s32 num, const sead::Quatf* quat, f32 speedUp)
+func 00272568 nw::gfx::Skeleton* al::getModelSkeleton(nw::gfx::Model* model)
+func 002725B0 bool al::isExistModelSkeleton(nw::gfx::Model* model)
+func 002738A0 bool WipeHolder::isCloseEndSoftReset()
+func 00269A58 s32 al::checkStrikeSphereMove(al::SphereMoveHitInfo* hitInfos, s32 maxHitInfoNum, const sead::Vector3f& position, const sead::Vector3f& moveVec, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter, f32 radius)
+func 0036110C bool al::SphereMoveTriangleFilter::isInvalidTriangle(const al::Triangle& triangle)
+func 00265B70 void BottomScreenStereoCamera::updateStereoMatrices()
+func 00327460 bool PauseMenuMap::isEnd()
+func 00327490 bool PauseMenuMap::isSaveEnd()
+func 002CF704 void rp::startPlayerUpperPunchTimer(al::HitSensor* playerSensor, s32 frameNum)
+func 0026AA74 void rp::startPuppetUpperPunchTimer(PlayerBindPuppet* puppet, s32 frameNum)
+func 00269598 void rp::enablePuppetWearBox(PlayerBindPuppet* puppet)
+func 0031B7F4 FootPrintModel::FootPrintModel(const al::ActorInitInfo& info, const char* archiveName, const sead::SafeString& name)
+func 00262738 StartEvent::StartEvent(const sead::SafeString& name)
+func 00267308 NeedleBarParts::NeedleBarParts(const sead::SafeString& name)
+func 00273B3C GameCountUp::GameCountUp(const al::LayoutInitInfo& info)
+func 00266BA4 al::WipeSimple::WipeSimple(const char* name, const char* archiveName, const al::LayoutInitInfo& info, const char* suffix)
+func 002674A4 KoopaFire* KoopaFires::shoot(const sead::Vector3f& trans, const sead::Vector3f& velocity, s32 lifeTime, const char* effectName)
+func 0026446C sead::RamWriteStream::RamWriteStream(void* buffer, u32 size, s32 mode)
+func 0027264C bool al::setupResourceGraphicsFile(al::Resource* resource, const sead::SafeString& fileName, nw::gfx::ResGraphicsFile* shaderFile, bool isFixedModel)
+var 00424B14 al::SphereMoveTriangleFilter sSphereMoveTriangleFilter
+var 003F0FAC al::Nerve sCourseSelectSceneNrvEndToTitle
+var 003F1550 SoundListenerTargetCamera sSoundListenerTargetCamera
+var 003A8944 al::CameraCreatorEntry sCameraCreators[15]
+var 003F1944 const char* sFileButtonPaneNames[3]
+var 003F195C const char* sStarEffectNames[5]
+var 0042F3A8 sead::Vector3f sPopCoinOffset
+var 0042F3B4 sead::Vector3f sCountUpCoinOffset
+var 003A2DCC const char sEmptyArg[1]
+var 003A2E2C const char sHyphenArg[2]
+local 0029BC80 playPolicy=10,1.0.r0 cache=3a,0.5.r3 bindResult=16,0.11.r0 result=16,0.13.r10 newCaches=3a,0.6.r7 oldCache=3a,0.7.r0 cacheNum=3a,0.8.r5 newCache=45,0.0.r5 newCachePtr=46,0.0.F0 oldCachesBegin=51,0.0.r0 oldCachesAllocator=54,0.0.r2 bufferAllocator=72,0.0.r5
+local 0029BE98 memberNumOwn=a,0.2.r8 sharedResult=34,0.1.r1 sharedIndex=34,0.4.r2 result=f,0.1.r1 memberIndex=f,0.4.r2
+local 0029BFD0 memberIndex=0,0.6.r4 members=f,1.0.r0 memberEntry=13,0.0.r0 memberOffset=13,0.1.r1 result=0,0.3.r5
+local 0029C064 bufferSize=0,0.1.r5 zero=0,0.3.r9 memberIndex=0,0.6.r4 members=d,1.0.r0 memberEntry=11,0.0.r0 memberOffset=11,0.1.r1
+local 002C9564 wrappedFrame=0,0.1.s0
+local 002C95A4 wrappedFrameTmp=0,0.1.s0 wrappedFrame=0,0.3.s1 isOn=11,0.7.r0 evaluated=1a,0.6.r0 framePos=b,0.2.s0
+local 00338A48 animIndex=0,0.2.r0 notFoundIndex=0,0.3.r2
+local 00338A74 result=0,0.8.r0 memberAnim=b,0.1.r12 groupMembers=10,1.0.r0 groupMemberEntry=14,0.0.r0 groupMemberOffset=14,0.1.r2 blendOperation=19,0.3.r2 animIndex=19,0.6.r0 animsOffset=3c,0.1.r7 anims=3f,1.0.r3 animEntry=44,0.0.r0 animOffset=44,0.1.r3 originalValuesSize=48,0.4.r1 originalValue=48,0.5.r3 cachedAnim=28,0.0.r1 cachedAnimsOffset=28,0.1.r2 cachedAnims=2b,1.0.r1 cachedAnimEntry=30,0.0.r1 cachedAnimOffset=30,0.1.r2 cachedAnimPtr=b1018
+local 00342364 valueX=d,1.0.s0 valueY=1e,1.0.s0 valueZ=2f,1.0.s0 setFlags=0,0.0.r4 animFlags=0,0.6.r6 curveOffsetX=f,0.1.r0 animY=1a,0.0.r0 curveOffsetY=20,0.1.r0 animZ=2b,0.0.r0 curveOffsetZ=31,0.0.r1
+local 003424C0 value=12,0.0.r0 vector2Flags=18,0.0.r0 vector3Flags=21,0.0.r0 colorFlags=39,0.0.r0 textureOffset=48,0.0.r0 texture=4b,1.0.r0
+local 00342618 resultFlags=0,0.2.r0 floatFlags=13,0.0.r4 singleFlags=23,0.0.r4 partFlags=77,0.0.r4 floatValue=16,1.0.s0 floatCurveOffset=18,0.1.r1 intValue=26,1.0.r0 intCurveOffset=28,0.1.r1 boolAnimFlags=31,0.1.r0 boolValue=34,1.1.r0 boolCurveOffset=37,0.1.r1 vector2AnimFlags=42,0.1.r8 valueX=49,1.0.s0 curveOffsetX=4b,0.1.r1 animY=56,0.0.r0 valueY=5a,1.0.s0 curveOffsetY=5c,0.0.r1 indexValue=7a,1.0.s0 indexCurveOffset=7c,0.1.r1 textureIndex=83,0.1.r0 textureAnim=86,1.0.r1 texturesOffset=8a,0.0.r2 textureEntry=8f,0.0.r0 textureOffset=8f,0.1.r1 texture=92,1.0.r0
+local 00342884 valueR=d,1.0.s0 valueG=1e,1.0.s0 valueB=2f,1.0.s0 valueA=3f,1.0.s0 setFlags=0,0.0.r4 animFlags=0,0.6.r6 curveOffsetR=f,0.1.r0 animG=1a,0.0.r0 curveOffsetG=20,0.1.r0 animB=2b,0.0.r0 curveOffsetB=31,0.0.r1 animA=3b,0.0.r0 curveOffsetA=41,0.0.r1
+local 003429B4 scaleX=c,1.0.s0 outScaleX=18,0.1.k-72 scaleY=1a,1.0.s0 outScaleY=28,0.1.k-68 scaleZ=2a,1.0.s0 outScaleZ=38,0.1.k-64 rotateX=3a,1.0.s0 angleX=48,0.1.k-60 rotateY=4a,1.0.s0 angleY=58,0.1.k-56 rotateZ=66,0.0.s0 angleZ=68,0.1.k-52 translateX=6a,1.0.s0 outTranslateX=78,0.1.k-48 translateY=7a,1.0.s0 outTranslateY=88,0.1.k-44 translateZ=8a,1.0.s0 outTranslateZ=98,0.2.k-40 animFlags=0,0.7.r8 scaleOffsetX=12,0.0.r1 scaleAnimY=1c,0.0.r0 scaleOffsetY=22,0.0.r1 scaleAnimZ=2c,0.0.r0 scaleOffsetZ=32,0.0.r1 rotateAnimX=3c,0.0.r0 rotateOffsetX=42,0.0.r1 rotateAnimY=4c,0.0.r0 rotateOffsetY=52,0.0.r1 rotateAnimZ=5c,0.0.r0 rotateOffsetZ=62,0.0.r1 translateAnimX=6c,0.0.r0 translateOffsetX=72,0.0.r1 translateAnimY=7c,0.0.r0 translateOffsetY=82,0.0.r1 translateAnimZ=8c,0.0.r0 translateOffsetZ=92,0.0.r1 tableAngleX=cc,0.9.s0 tableAngleZ=cc,0.10.s2 tableAngleY=cc,0.11.s1 absAngleX=cc,0.15.s0 absAngleY=de,0.2.s1 absAngleZ=e4,0.1.s2 isNegativeX=dc,1.0.r2 isNegativeY=e2,1.0.r3 isNegativeZ=12c,0.0.F0 sampleX=fd,0.18.r0 sampleY=fd,0.28.r0 sampleZ=fd,0.35.r0 fractionX=fd,0.21.s0 fractionZ=fd,0.22.s6 fractionY=fd,0.25.s4 cosX=fd,0.29.s2 sinX=fd,0.30.s3 sinY=fd,0.36.s0 cosY=fd,0.37.s1 cosZStart=fd,0.40.s4 cosZDelta=fd,0.41.s8 sinZ=fd,0.42.s5 cosZ=129,0.1.s4 sinXCosY=12c,0.2.s10 outFlags=130,0.33.r0 uniformFlags=160,0.0.r0 uniformScale=155,0.2.s0
+local 00261D98 restRate=0,0.3.s0
+local 00261FF4 countUpTransTmp=b1c countUpTrans=b28 popTransTmp=b101c popTrans=b1028
+local 002620BC isReflected=0,0.2.r0 diff=b2c dir=b50 velocity=8,0.14.r0 isDiffZero=24,0.1.r0 fireBallVelocity=29,0.1.r0 velocityX=29,0.2.r1 velocityY=29,0.2.r2 isVelocityZero=29,0.8.r0 dirX=36,0.0.s1 absY=36,0.1.s0 dirY=36,0.3.s2 absX=3c,1.1.s4 dirZ=42,0.2.s0 absZ=65,1.0.s1 absDirY=5e,0.3.s4 signZ=5e,0.4.G0 oldDirZ=46,0.0.s4 absDirX=46,0.3.s2 signDirZ=46,0.4.G0 normal=b1050 offsetTmp=b102c offset=b38 hitPosTmp=b202c hitPos=b44
+local 00262588 nameOffset=0,0.2.r1
+local 00262600 range=0,0.5.s6
+local 0026287C isEdge=a,1.0.r0
+local 00262980 toTargetTmp=b24 toTarget=b30 cosLimit=0,0.17.s16
+local 002629FC modelHolder=0,0.1.r0
+local 00262AD4 modelHolder=0,0.1.r0
+local 00262AF0 modelHolder=0,0.1.r0
+local 00262B7C figure=0,0.3.r0
+local 002635AC viewMtx=0,0.5.r0 dirY=0,0.10.s0 dirZ=0,0.6.s2 liveActorKit=0,0.2.r0
+local 0026399C toTargetTmp=b5c toTarget=b50 front=b38 cosLimit=13,0.8.s16 gravity=13,0.17.r0 upY=13,0.24.s0 upZ=13,0.25.s1 up=b44 quat=b28
+local 00263ABC koopaSwitch=0,0.3.r0 koopaTrans=19,0.1.r0 fromPlayerTmp=b2c fromPlayer=b20 switchTrans=8,0.1.r6 toSwitchTmp=b102c toSwitch=b1020
+local 00263C10 quat=0,0.9.r0 quatY=0,0.10.s6 quatX=0,0.16.s9 quatZ=0,0.15.s5 quatW=0,0.20.s4 productX=0,0.27.s0 productW=0,0.28.s3 productY=0,0.29.s1 productZ=0,0.30.s2 rotatedOffset=b28
+local 00263CFC switchTrans=0,0.5.r0 switchX=0,0.6.r1 switchY=0,0.6.r2 start=b44 endTrans=0,0.12.r0 endX=0,0.13.r1 endY=0,0.13.r2 end=b38 endToStartTmp=b2c endToStart=b54 dir=b20 stopOffsetTmp=b102c stopOffset=b60 stopTransTmp=b202c stopTrans=b1054
+local 00263DD4 playerTransRef=0,0.1.r0 playerX=0,0.2.r1 playerY=17,0.4.G0 playerTrans=b30 fromPlayerTmp=b18 fromPlayer=b24 pathRate=17,0.2.s0 isInRange=20,1.0.r0
+local 00263E70 playerRate=0,0.5.s16 koopaRate=0,0.10.s0
+local 00263F0C switchTrans=0,0.3.r0 switchX=0,0.4.r1 switchY=0,0.4.r2 start=b44 endTrans=0,0.10.r0 endX=0,0.11.r1 endY=0,0.11.r2 end=b5c endToStartTmp=b2c endToStartX=0,0.20.r0 endToStartY=0,0.20.r1 endToStartZ=0,0.20.r2 endToStart=b38 playerOffsetTmp=b102c playerOffset=b50 playerOffsetH=b14 pathDir=b20 sideOffset=b68 sideX=0,0.44.s0 sideY=0,0.47.s1 sideZ=0,0.47.s2
+local 00264004 front=b18
+local 00264040 trans=0,0.2.r0 diffX=0,0.7.s0 diffZ=0,0.10.s3 diffY=0,0.11.s2
+local 00264204 luigiByte=b30 saveTime=b28 isLuigi=0,0.25.r0
+local 0026450C bestFileIndex=0,0.4.r7 bestTimeOfAll=0,0.5.r6 result=1f,1.0.r0
+local 002645F8 label=b70 labelText=0,0.13.r5
+local 0026468C ptrsEnd=5,0.7.r7 function=5,0.10.r6 adjust=5,0.12.r5 paneGroup=12,0.2.r1 drawLayout=1e,0.2.r0
+local 00264954 text=bb0 isEnableStarEffect=87,1.0.r0 seName=1c,0.10.r1 seUser=1c,0.8.r0 animName=0,0.9.r5 newState=5e,0.2.r0 worldPaneName=64,0.18.r0 starNum=77,0.6.r0 courseId=b20
+local 00264BDC shadowPaneName=b1030 paneName=b30 firstByte=a,1.0.r1 byteIndex=a,1.1.r0 drawMiiSystem=f,0.0.r0 defaultMiiSystem=1a,0.0.r0
+local 00264D2C effectName=b40 isTurnOn=0,0.1.F0 off=0,0.1.F1 oldNameTmp=26,0.13.r0 oldName=26,0.15.r1 starEffectIndex=c,0.3.r0 newNameTmp=c,0.17.r0 newEffectUser=c,0.18.r0 newName=c,0.19.r1 oldEffectUser=26,0.14.r0
+local 00264E74 floorHitInfo=5,0.2.r4 wallHitInfo=15,0.2.r4 ceilingHitInfo=27,0.2.r4
+local 00264F54 floorHitInfo=5,0.2.r4 wallHitInfo=15,0.2.r4 ceilingHitInfo=27,0.2.r4
+local 00265044 defaultDir=b28 viewMtx=0,0.12.r0 dirX=0,0.13.s2 dirY=0,0.15.s0 dirZ=0,0.15.s1 lookDir=b1028 toCamera=b1c toCameraZ=1d,0.4.s2 toCameraY=1d,0.5.s1 liveActorKit=0,0.8.r0
+local 00265170 value=b10
+local 002651CC texture=16,1.0.r7 miiCopy=1e,0.1.r0 entry=1e,0.7.r0 entryList=30,0.0.r6 drawerMiiSystem=4d,0.0.r0
+local 002657D4 nearRate=1c,0.5.s0 trans=0,0.4.r0 startX=0,0.5.s17 currentX=0,0.7.s19 moveX=0,0.9.s16 moveRate=16,0.2.s0
+local 002659E8 normalFront=b30 sideTmp=b18 side=b24 newUp=b1018 frontX=0,0.2.r0 frontY=0,0.2.r2 upX=0,0.23.s0 upY=0,0.23.s1 upZ=0,0.23.s2
+local 0036E7C8 height=0,0.9.s0 width=0,0.10.s3 centerX=0,0.11.s2 halfWidth=0,0.8.s4 centerY=0,0.15.s3 halfHeight=0,0.16.s0 invWidth=0,0.19.s7 invHeight=0,0.30.s5 invDepth=0,0.7.s9 nearDistance=0,0.42.s2
+local 00327460 isEnded=7,1.0.r0
+local 00327490 isEnded=0,0.2.r0
+local 00365534 pauseMenu=6,0.5.r0
+local 00265BC0 halfFovy=0,0.9.s17
+local 00265C48 work=b60 newUp=1e,0.1.r2 front=1e,0.2.r1 mtx=1e,0.6.r0 isParallel=0,0.16.r0 backY=1e,0.8.s0 backZ=1e,0.9.s1
+local 0036DE80 back=b48 side=b2c upDir=b38 posX=f,0.23.s0 posY=f,0.28.s2 posZ=f,0.28.s3 sideX=f,0.24.s5 sideTrans=f,0.33.s4 upTrans=f,0.37.s1 backX=f,0.38.s6 backY=f,0.38.s7 backZ=f,0.38.s8
+local 00265E04 creatorName=0,0.2.r4 creator=0,0.5.r1
+local 00265E78 camera=0,0.3.r0 director=0,0.1.r0 cameraDirector=7,0.1.r0
+local 00266064 mtx=b40
+local 002660D4 stateInfo=0,0.1.r0
+local 00262A38 stateInfo=0,0.1.r0
+local 00266140 value=b18 isExist=10,1.0.r0 argValue=e,1.0.r1
+local 002670D0 value=b18 isExist=10,1.0.r0 argValue=e,1.0.r1
+local 0026712C value=b18 isExist=10,1.0.r0 argValue=e,1.0.r1
+local 002671CC value=b18 isExist=10,1.0.r0 argValue=e,1.0.r1
+local 00266254 isExist=29,0.2.r0
+local 00266318 itemQuat=b30 popTrans=4c,0.11.r1 popGravity=4c,0.7.r8 pop3Trans=60,0.11.r1 pop3Gravity=60,0.7.r8 pop5Trans=74,0.11.r1 pop5Gravity=74,0.7.r8 pop5HighTrans=88,0.11.r1 pop5HighGravity=88,0.7.r8 pop10Trans=9c,0.11.r1 pop10Gravity=9c,0.7.r8 randomGravity=b0,0.1.r0 popDir=b102c popDirY=b0,0.6.s0 popDirZ=b0,0.7.s2 coinDirector=26,0.1.r0 coin10Director=2e,0.1.r0 coinInfinityDirector=36,0.1.r0 oneUpDirector=c6,0.2.r0 superLeafDirector=14e,0.0.r0 superLeafForceDirector=165,0.2.r0 quatY=cc,0.0.r1 quatZ=cc,0.0.r2 quatW=cc,0.0.r3 leftOneUp=cc,0.13.r0 rightOneUp=da,0.13.r0
+local 00266CC4 texture=15,0.3.r4 holderMiiSystem=13,0.0.r0
+local 00266DD4 text=0,0.2.r0
+local 00267184 axisDir=b20
+local 0031FEC4 isReceived=14,1.0.r0
+local 002673FC front=b40 cosLimit=0,0.10.s16 gravity=0,0.19.r0 up=b34 upY=0,0.26.s0 upZ=0,0.27.s1 quat=b28
+local 002674A4 firePtr=f,0.1.r0 fire=11,0.1.r5 fireVelocityTmp=b28 fireVelocity=b34 nextFireIndex=24,0.3.r1 fireCapacity=24,0.4.F1 capacity=2d,0.0.r1 lastFireIndex=30,0.3.r0
+local 00267594 hostQuat=0,0.5.r0 hostTrans=0,0.16.r0 pointQuat=1f,0.0.r0 pointsForTrans=1f,0.9.r0 pointTrans=2f,0.0.r0
+local 00267690 point=a,1.0.r0
+local 00267704 playerTrans=0,0.3.r1
+local 00267730 axis=b28 angleWork=b1c isValid=0,0.8.r0 angle=e,0.0.s3 rate=e,0.3.s1
+local 00267820 isFound=38,1.0.r0 nearestDistance=0,0.6.s16 nearestIndex=1d,0.1.s2 pointNum=31,0.2.F0 index=31,0.2.F1 point=b,1.1.r0 pointTrans=1d,0.0.r0 diffX=1d,0.5.s2 diffY=1d,0.8.s4 diffZ=1d,0.9.s0 distance=1d,0.12.s2
+local 0026792C playingName=b,0.1.r0
+local 002679AC dirH=b30 velocityHTmp=b24 velocityH=b40 velocityVTmp=b1024 velocityV=b4c velocityTmp=b2024
+local 00267A60 isInArea=a,1.0.r0 playerTrans=0,0.3.r1
+local 00267A90 switchTrans=0,0.4.r0 switchX=0,0.5.r1 switchY=0,0.5.r2 start=b5c endTrans=0,0.11.r0 endX=0,0.12.r1 endY=0,0.12.r2 end=b50 endToStartTmp=b44 endToStart=b38 dir=b28 stopOffsetTmp=b1044 stopOffset=b68 stopTransTmp=b2044 stopTrans=b1038 closestPos=b1c
+local 00267B64 targetX=0,0.2.r0 targetY=0,0.2.r2 toTargetH=b30 frontH=b24
+local 00267C14 value=b10 arg=a,1.0.r0
+local 00267C54 work=b50 vecZ=0,0.3.s1 vecX=0,0.6.s2 vecY=0,0.6.s3 targetX=10,0.0.s6 targetY=10,0.3.s4 targetZ=10,0.3.s5 sideX=2e,0.7.s0 sideY=2e,0.9.s1 sideZ=2e,0.9.s2
+local 00267E48 dir=b40 velocity=c,0.2.r5 accelVecTmp=b28 accelVec=b34
+local 002684F8 trans=f,0.0.r0
+local 0026855C isEnded=a,1.0.r0
+local 00268598 screenPos=b28 isInScreen=26,1.0.r0 screenX=0,0.16.s0 screenY=1d,0.0.s0
+local 00268BDC isReceived=29,0.5.r0 actionName=38,1.0.r1 snowCoverCoin10=3e,0.0.r0 snowCoverCoinRandom=47,0.0.r0 isHipDrop=29,0.2.r5 switchUser=5a,0.3.r0 snowCoverItem=60,0.8.r0
+local 00268DC0 stringBuffer=a,0.0.r0 textBox=6,0.1.r1
+local 002691E8 layout=0,0.4.r0
+local 00269288 trans=0,0.6.r0 diffX=0,0.11.s1 diffY=0,0.13.s0 diffZ=0,0.15.s2 gravity=1a,0.2.r7 toTargetTmp=b34 toTarget=b40 isInSight=2d,1.0.r0
+local 00269600 isReverse=1e,1.1.r7 startRate=2b,1.0.s17 endRate=0,0.3.s16 dot=0,0.16.s0 angle=21,0.0.s0 sinAngle=21,0.2.s0 absSinAngle=21,0.5.s1 invSin=2d,0.1.s16 endX=35,0.2.s1 outX=35,0.3.s0
+local 00269788 startX=0,0.1.s1 startY=0,0.6.s1 startZ=0,0.11.s1
+local 002697C8 localOffset=b10
+local 00269830 isExist=0,0.1.r0 counter=5,0.2.r4 isStop=9,0.2.r0
+local 002698D4 rotation=b28 halfRadian=0,0.5.s0 halfCos=0,0.10.s16
+local 00269A58 work=b1c4 stepLength=0,0.26.s17 backScale=36,0.2.s31 checkScale=3a,0.1.s17 checkRadius=3a,0.13.s16 strikeNum=3a,0.26.r0 strikeActorKit=5b,0.0.r0 backRate=190,0.1.s17 isHitFace=7e,0.1.r0 normalSpeed=83,0.10.s0 faceBackRate=91,0.0.s18 backMoveY=91,0.3.s1 backMoveZ=91,0.3.s2 facePosX=91,0.16.s0 facePosY=91,0.16.s1 facePosZ=91,0.16.s2 vertex0=91,0.23.r0 fromVertex0X=91,0.29.s24 fromVertex0Y=91,0.29.s25 fromVertex0Z=91,0.29.s26 vertex1=91,0.33.r0 fromVertex1X=91,0.38.s23 fromVertex1Y=91,0.39.s22 fromVertex1Z=91,0.40.s21 vertex2=91,0.45.r0 fromVertex2X=91,0.50.s20 fromVertex2Y=91,0.51.s19 fromVertex2Z=91,0.52.s16 edgeNormal0=91,0.55.r0 edgeNormal1=d4,0.2.r0 edgeNormal2=e0,0.2.r0 isOutsideEdge01=e0,0.9.r1 isOutsideEdge2=ee,1.0.r0 faceHitInfo=270,0.5.r0 hitPrismRing=197,0.74.r1 facePrismNum=270,0.75.r2 hitPrismCapacity=197,0.76.r3 hitPrism=197,0.77.r12 hitPrismIndex=1e6,0.3.r0 hitDiffX=f2,0.5.r0 hitDiffY=f2,0.5.r1 hitDiffZ=f2,0.5.r3 firstEdgeNormal=f2,0.12.r0 secondEdgeNormal=114,0.4.r0 vertexIndex=126,0.3.r0 edgeVertexIndex=126,0.24.r0 edgeIndex=143,1.0.r0 edgeNum=143,1.1.r1 hitEdgeNormal=147,0.3.r0 hitEdgeNormalX=147,0.4.s1 hitEdgeNormalY=147,0.7.s0 hitEdgeNormalZ=147,0.12.s2 edgeRadius=147,0.37.s16 edgeMoveX=147,0.40.s6 edgeMoveY=147,0.45.s1 edgeMoveZ=147,0.48.s5 edgeDiffX=147,0.41.s4 edgeDiffY=147,0.42.s3 edgeDiffZ=147,0.47.s2 edgeQuadA=147,0.53.s0 edgeQuadB=147,0.57.s1 edgeQuadC=147,0.58.s4 edgeDiscriminant=147,0.60.s2 edgeHitInfo=197,0.5.r0 edgePrismNum=197,0.75.r2 vertexRadius=1ed,0.4.s16 vertexHitInfo=1ed,0.5.r9 moveX=1ed,0.9.s1 moveY=1ed,0.14.s5 moveZ=1ed,0.14.s6 diffX=1ed,0.10.s4 diffY=1ed,0.16.s3 diffZ=1ed,0.17.s2 quadA=1ed,0.22.s0 quadB=1ed,0.26.s1 quadC=1ed,0.27.s4 discriminant=1ed,0.29.s2 vertexBackRate=216,0.1.s1 otherPrismRing=71,0.0.r0 otherPrism=71,0.1.r12 vertexPrismNum=21e,0.71.r2 vertexPrismCapacity=21e,0.72.r3 otherPrismIndex=77,0.3.r1 missPrismCapacity=71,0.2.r2 missPrismNum=71,0.3.r3 hitInfosEnd=2d4,0.4.r5 insertPtr=2e8,0.3.r0 insertPos=2f0,0.0.r5 prevHitInfo=2f0,0.5.r4 isLess=2f0,0.8.r0 isLessNext=2fb,0.70.r0 insertEnd=344,0.16.F1 faceOffset=270,0.1.r0 edgeOffset=197,0.1.r0 vertexOffset=1ed,0.0.r0 hitInfosEndOffset=2d4,0.0.r0 zero=187,0.1.s3 scaledSize=2db,0.3.r0
+local 0026A7E0 up=b50 targetUp=b30 axis=b24 angle=b44 rotation=b40
+local 0026A950 bX=0,0.0.s7 bY=0,0.0.s8 bZ=0,0.0.s9 aW=0,0.1.s2 bW=0,0.2.s6 aZ=0,0.3.s10 aX=0,0.8.s4 aY=0,0.8.s5
+local 0026A9CC isActive=4,1.0.r0
+local 0026AA80 up=b28 front=b1c
+local 0026AAF0 isExist=0,0.1.r0 counter=5,0.2.r4 isStop=9,0.2.r0
+local 0026AB50 isZero=0,0.1.r0
+local 0026AC58 buffer=2,0.6.r0
+local 0026AD7C firstIndex=0,0.2.r2 worldIndex=0,0.3.r0 worldNum=6,1.0.r4 courseNum=b,1.2.r12
+local 0026B044 compared=0,0.4.F0 index=0,0.4.F1 flag=13,0.2.r0
+local 0026B0BC firstIndex=0,0.2.r2 worldIndex=0,0.3.r0 worldNum=6,1.0.r4 courseNum=b,1.2.r12
+local 0026B144 low=0,0.7.r0 high=0,0.7.r1
+local 0026B254 worldIndex=b28 courseIndexInWorld=b24 courseType=23,0.3.r7 isSpecialWorld=44,0.2.r0
+local 0026B48C firstByte=0,0.0.r0 byteIndex=0,0.1.r1
+local 0026B4C4 sourceAlign=0,0.0.r3 destinationAlign=0,0.1.r12 blockNum=1d,0.0.r2 value0=1f,0.0.s3 value1=1f,0.4.s2 value2=1f,0.6.s0 value3=1f,0.8.s1 unalignedByte=68,0.0.r3 byteSource=70,0.1.r1 byteDestination=70,0.2.r3 oddByte=74,0.0.r0 bytePairNum=76,0.0.r0 secondByte=78,0.4.r2 alignNum=c,0.1.r3 carry=c,0.1.F1 alignRest=c,0.2.F0 alignByte=f,0.0.r12 negativeSize=2b,0.2.r5 wordNum=2b,0.4.r4 wordSource=32,0.2.r3 wordDestination=32,0.3.r12 oddWord=36,0.0.r5 wordPairNum=38,0.0.r4 firstWord=3a,0.0.s0 roundedSize=42,0.1.r3 word=17,0.0.r3 lastByte=4e,0.0.r3 restSource=56,0.1.r1 restDestination=56,0.2.r3 restOddByte=5a,0.0.r0 restPairNum=5c,0.0.r0 restSecondByte=5e,0.4.r2
+local 0026B6C4 centerX=0,0.1.r2 centerY=0,0.1.r3
+local 0026B6DC playerTrans=0,0.4.r4 trans=0,0.6.r0 diffX=0,0.11.s0 diffZ=0,0.14.s3 diffY=0,0.15.s2
+local 0026B798 turnCos=0,0.10.s19 gravityDir=27,0.1.r0 gravityX=27,0.2.r1 gravityY=27,0.2.r2 negativeNormal=b34 down=b40 frontPtr=2d,0.1.r0 moveDir=b1040 moveVelocity=38,0.6.r0 gravityPoseKeeper=49,0.0.r0 fallVelocity=49,0.4.r5 frictionPoseKeeper=55,0.0.r0 velocity=55,0.3.r0
+local 0026C110 entryPtr=a,0.1.r0 entriesEnd=a,0.2.r2 validateEntryPtr=0,0.3.r5
+local 0026C9C4 jointIndex=0,0.11.r5
+local 0026CB64 playerTrans=0,0.7.r6 toPlayerTmp=b50 toPlayer=b38
+local 0026CBF0 targetX=0,0.2.r2 targetY=0,0.2.r3
+local 0026CC10 toTargetTmp=b2c toTarget=b38 gravity=19,0.1.r0 upY=19,0.8.s0 upZ=19,0.9.s1 up=b102c quat=b20
+local 0026D19C rate=f,1.0.s16 railLength=8,0.2.s0 posRail=13,0.0.r0 dirRail=13,0.6.r0 dirY=22,0.4.s2 dirZ=8,0.3.s17
+local 0026D264 isInArea=0,0.6.r0
+local 0026D2F4 soundParam=0,0.5.r0
+local 0031B778 followTrans=b30 trans=6,0.8.r5 moveTmp=b18 move=b24
+local 0026D6B8 newTiltFrame=18,0.1.r0 newBoardAngle=45,0.1.s1 tiltSpeed=0,0.2.s2 levelAngle=68,0.0.s0 raisedTilt=5c,0.0.s1 loweredTilt=3f,0.0.s1 raisedBoardAngle=3f,0.4.s2 backTilt=20,0.0.s0 frontTilt=a,0.0.s1
+local 0026D8D0 trans=0,0.2.r0
+local 0031A884 trans=0,0.11.r0
+local 0026D8F0 poseMtx=b40
+local 0026DB44 controllerMgr=5,0.1.r0 controller=a,0.1.r0
+local 0026DB90 isHold=5,0.1.r0
+local 0026DBBC isTrigger=5,0.1.r0
+local 0026DBE8 isHold=5,0.1.r0
+local 0026DC14 isHold=5,0.1.r0
+local 0026EA38 flag=0,0.2.r0
+local 0026ED0C acceleration=0,0.1.r0 accelX=0,0.2.s0 accelY=0,0.2.s1 accelZ=0,0.2.s2 difference=0,0.8.s1
+local 0026EE50 value=b18 isExist=10,1.0.r0 argValue=e,1.0.r1
+local 0026EF80 velocity=0,0.4.r0 velocityX=0,0.5.s0 velocityZ=0,0.6.s2 velocityY=0,0.9.s0
+local 0026F768 velocity=0,0.6.r5
+local 0026F7AC rotation=b20 isReached=0,0.6.r4
+local 0026F7F0 square=2e,0.2.s3 baseHigh=2e,0.11.s4 xBits=0,0.0.r4 baseLow=2e,0.4.s2 root=1a,0.8.s0
+local 0026FD68 sinX=0,0.5.s16 sinY=0,0.8.s17 sinZ=0,0.11.s18 cosX=0,0.14.s20 cosY=0,0.17.s19 cosZ=0,0.19.s0
+local 0026FE3C isRebound=11,0.20.r0 normalSpeed=0,0.10.s0 normalVelocityTmp=b2c normalVelocity=b38 hitVelocityTmp=b20 hitVelocity=b102c reboundTmp=b1020 rebound=b1038
+local 0026FF2C currentVelocity=0,0.6.r0 velocityX=0,0.7.r1 velocityY=0,0.7.r2 newVelocity=b20 velocityPoseKeeper=0,0.16.r0
+local 0026FF98 dot=0,0.8.s0
+local 0026FFC0 normalX=0,0.5.r0 normalY=9,1.0.r1 normalZ=9,1.0.r2
+local 0026FFF0 angleWork=b14 axis=b20 rotation=b30
+local 0027003C upDir=b24 moment=b30
+local 002702A0 front=0,0.6.r6
+local 002702E4 mtx=b1040 initialMtx=b40
+local 002703C0 gravity=0,0.6.r8
+local 00270418 isInArea=0,0.6.r0
+local 00270444 isFound=0,0.0.r0
+local 00270458 currentAddedNum=10,0.1.r0 currentCoinNum=10,0.4.F1 oldCoinNum=a,0.3.F1 newCoinNum=1d,0.7.r1
+local 00270E94 rotate=0,0.2.r0
+local 00271208 keyIndex=9,0.7.r0 isExist=17,0.4.r0
+local 002713E0 friction=12,1.0.s16 gravityAccel=19,1.0.s17
+local 0027254C liveActorKit=0,0.1.r0
+local 00272568 typeInfo=b,0.0.r0 skeletalModel=0,0.0.r4
+local 002725B0 typeInfo=10,0.0.r0 isExist=c,0.0.r0
+local 0027262C separator=0,0.2.r0
+local 0027264C memoryName=b48 allocator=b40 isSetup=79,0.0.r0 prevHeap=10,1.0.r7 blockIndex=3b,0.1.r4 block=3b,0.3.r0 needSize=50,0.0.r4 file=7,0.6.r4 imageSize=7,0.7.r8 graphicsFile=16,0.1.r0 memoryArea=1b,0.2.r9 baseName=5e,0.10.r0 heapToRestore=5e,0.20.r1
+local 00272A94 isOnGround=e,1.0.r0 stateInfo=0,0.1.r0 isStatue=0,0.4.r0 statuePlayer=8,0.0.r0 statueStateInfo=8,0.1.r0
+local 00272DF4 work=b30
+local 00272EF4 isExist=0,0.1.r0 counter=5,0.2.r4 isStop=9,0.2.r0 counterLayout=11,0.1.r0
+local 00272F58 normalUp=b38 sideTmp=b20 side=b2c newFront=b1020 frontX=0,0.23.s0 frontY=0,0.23.s1 frontZ=0,0.23.s2
+local 00273000 bindPuppet=4,0.0.r0 endedPuppet=8,0.0.r0
+local 00273064 scale=0,0.8.s0
+local 002730C4 isTrigger=5,0.1.r0
+local 002730F0 value=b18 isExist=10,1.0.r0 argValue=e,1.0.r1
+local 002732F4 stateInfo=0,0.1.r0
+local 00273340 entry=f,0.0.r0 entryBuffer=f,0.1.r7 idSet=12,0.1.r0
+local 00273534 firstProgramOffset=24,1.0.r0 programOffset=26,0.0.r1
+local 00273614 upperNameBuffer=0,0.10.r0 upperName=11,1.0.r8 lowerName=1d,0.5.r0 upperWipe=30,0.5.r0 upperWipeBuffer=30,0.6.r6 lowerWipe=45,0.2.r0 lowerWipeBuffer=45,0.3.r6
+local 00273864 isStarted=d,0.0.r0
+local 002738A8 isEnded=b,0.0.r0
+local 0027396C type=6,0.1.r0
+local 00273AB4 audioKeeper=0,0.5.r0
+local 00273E20 isTurned=0,0.4.r5
+local 00273E54 toTarget=b28
+local 00273EA4 diff=b18 quat=0,0.10.r0 quatZ=0,0.11.s7 diffY=0,0.12.s8 quatX=0,0.13.s5 diffX=0,0.14.s10 quatY=0,0.16.s4 diffZ=0,0.17.s6 quatW=0,0.21.s9 productX=0,0.26.s0 productW=0,0.27.s3 productZ=0,0.28.s2 productY=0,0.29.s1
+local 002715E0 tableIter=b58 currentObjectNum=1a6,0.0.r0 objectIter=b1060 objectInfo=20,0.7.r0 effectListIter=b1050 effectNum=2c,0.14.r0 effectInfos=2c,0.20.r0 effectIter=b1080 effectInfo=54,0.9.r4 resourceListIter=b1038 resourceNum=54,0.20.r0 resourceInfos=73,0.5.r0 resourceInfo=7c,0.1.r6 resourceIter=b1068 drawGroupName=b8c drawGroup=a5,1.0.r0 posOffset=b48 posOffsetZ=ee,0.6.s0 actionListIter=b1030 actionNum=169,0.1.r0 actionInfos=169,0.6.r0 actionIter=b1098 actionInfo=17d,0.9.r6 otherIndex=1a6,0.1.r4 objectInfoA=1aa,0.1.r5 objectInfoB=1aa,0.2.r6 objectIterInit=b60 effectListIterInit=b50 effectIterInit=b80 resourceListIterInit=b38 resourceIterInit=b68 actionListIterInit=b30 actionIterInit=b98
+local 0026271C liveActorKit=0,0.1.r0
+local 00263860 button=0,0.2.r0 releasedButton=a,0.2.r0
+local 002684B0 liveActorKit=0,0.1.r0
+local 0026FA74 accesser=6,1.0.r4 foundAccesser=8,0.1.r0
+local 00270250 accesser=7,1.0.r4 foundAccesser=9,0.1.r0 validAccesser=e,0.0.r0
+local 002734EC button=0,0.2.r0 decidedButton=a,0.2.r0

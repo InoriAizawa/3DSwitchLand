@@ -1,0 +1,34 @@
+# Functions that stay recompiled (decomp.py) because the port looks into them: any address in one, then why.
+# A hook inside a function, a caller that a hook knows by its return address, or one whose registers a hook reads.
+0013C4F8  # kernel.c: the frame timer, whose reading of the clock is known by its return address
+00158C3C  # camera_fov.cpp: reads the field of view back; the hook is behind that call
+00324324  # camera_fov.cpp: the same
+002CDD34  # camera_fov.cpp: the same
+002745BC  # camera_fov.cpp: the camera update, known by its return address when it sets the perspective
+001C595C  # camera_fov.cpp: the map objects' view, known by its return address
+001233E0  # coop.cpp: the course's registering of its player, known by its return address
+0024F33C  # coop.cpp: makes the heap for a course's files, known by its return address
+00176A98  # screen.cpp: takes time off the timer; a hook inside it
+001FB0C8  # screen.cpp: queues a job request; two hooks inside it, which read r4 and r5
+0025BECC  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+0025C038  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+0025C03C  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+002529B4  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00252AAC  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+002CFBB4  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+0036F9A0  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+0036FA2C  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+0036FAB8  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+0036FB10  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263ABC  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263B68  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263B8C  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263BB0  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263C04  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263C10  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263CE0  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263CFC  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263DD4  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263E70  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00263F0C  # coop.cpp: the camera's code, which asks where the player is and is known by its return address
+00264004  # coop.cpp: the camera's code, which asks where the player is and is known by its return address

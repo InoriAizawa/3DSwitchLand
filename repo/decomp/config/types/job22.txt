@@ -1,0 +1,716 @@
+class C_003CCED0 BunbunDamageTrack
+class 003C0400 BunbunDamageTrackNrvBurn
+class C_003CCF68 al::FixAllCamera
+class C_003CCF90 al::FixPosCamera
+class C_003CCFB8 al::FollowCamera
+class C_003D02E0 al::CameraVerticalAbsorber
+class C_003CD078 CoinRailGenerator
+class 003BD5CC CoinRailGeneratorNrvGenerate
+class 003BD5DC CoinRailGeneratorNrvDisappear
+class 003BD5EC CoinRailGeneratorNrvEnd
+class C_003CD128 CourseSelectFrame
+class 003B7D1C CourseSelectFrameNrvAppear
+class 003B7D2C CourseSelectFrameNrvAppearCourseFrame
+class 003B7D3C CourseSelectFrameNrvWait
+class 003B7D4C CourseSelectFrameNrvEnd
+class 003B7D5C CourseSelectFrameNrvEndCourseFrame
+class C_003CD17C ButtonLuigi
+class 003B7D78 ButtonLuigiNrvAppear
+class 003B7D88 ButtonLuigiNrvWait
+class 003B7D98 ButtonLuigiNrvEnd
+class 003B7DA8 ButtonLuigiNrvDecide
+class C_003CD1CC CourseSelectMario
+class 003B7E08 CourseSelectMarioNrvAppear
+class 003B7E18 CourseSelectMarioNrvWait
+class 003B7E28 CourseSelectMarioNrvRunIn
+class 003B7E38 CourseSelectMarioNrvEnd
+class 003B18A4 CourseSelectSceneNrvWait
+class 003B18B4 CourseSelectSceneNrvPause
+class 003B18D4 CourseSelectSceneNrvStretchPath
+class 003B18E4 CourseSelectSceneNrvOpenCourse
+class 003B18F4 CourseSelectSceneNrvDemoEnd
+class 003B1904 CourseSelectSceneNrvChangePlayer
+class 003B1914 CourseSelectSceneNrvExit
+class C_003D11EC CourseSelectStateStart
+class 003B770C CourseSelectStateStartNrvOpening
+class 003B77CC CourseSelectStateStartNrvEnd
+class C_003CD330 DemoPoleGoal
+class 003B8B9C DemoPoleGoalNrvWait
+class C_003CD3F0 EntranceCameraObj
+class 003BA464 EntranceCameraObjNrvEndByPlayerMove
+class 003BA474 EntranceCameraObjNrvEndByPlayerLand
+class C_003CD520 KinopioHouseScene
+class 003B1B0C KinopioHouseSceneNrvGameOverStart
+class 003B1B1C KinopioHouseSceneNrvGameOverHint
+class 003B1B2C KinopioHouseSceneNrvFirstPresentMessage
+class 003B1B3C KinopioHouseSceneNrvFirstAlbumMessage
+class 003B1B4C KinopioHouseSceneNrvWait
+class 003B1B5C KinopioHouseSceneNrvStopPlay
+class 003B1B6C KinopioHouseSceneNrvPlayerDemo
+class 003B1B7C KinopioHouseSceneNrvPuppet
+class 003B1B8C KinopioHouseSceneNrvPause
+class 003B1B9C KinopioHouseSceneNrvExit
+class 003B1BCC KinopioHouseSceneNrvPhotoAlbum
+class C_003CD588 KoopaCollapseStep
+class 003BE49C KoopaCollapseStepNrvWait
+class 003BE4B0 KoopaCollapseStepNrvSignWait
+class 003BE4C4 KoopaCollapseStepNrvSign
+class 003BE4D8 KoopaCollapseStepNrvFallWait
+class 003BE4EC KoopaCollapseStepNrvFall
+class 003BE500 KoopaCollapseStepNrvSink
+class C_003D4D3C KickStone
+class 003BE408 KickStoneNrvBury
+class 003BE41C KickStoneNrvKick
+class 003BE430 KickStoneNrvWait
+class 003BE444 KickStoneNrvHole
+class 003BE458 KickStoneNrvSink
+class C_003CD8C8 PlayerActionFallDown
+class C_003CD8EC PlayerActionBrake
+class S_0018143C PlayerDeadStarter
+class C_003CD920 PlayerActionTurn
+class C_003CD954 PlayerActionSquatSlide
+class C_003CD978 PlayerAreaChecker
+class C_003CD98C PlayerBodyTilt
+class C_003CD9A8 PlayerDamageKeeper
+class C_003CDA20 PlayerMiniEndTrigger
+class C_003D582C PlayerConstHolderDisposer
+class C_003CDE1C WipeCurtain
+class 003AE6A4 ProductStateStageNrvLoad
+class 003AE6C4 ProductStateStageNrvPlay
+class 003AE54C ProductStateMysteryBoxNrvDestroy
+class 003AE7DC ProductStateTitleNrvLoadFirst
+class 003AE7EC ProductStateTitleNrvLoad
+class 003B2934 WipeCurtainNrvClose
+class 003B2944 WipeCurtainNrvCloseWait
+class 003B2954 WipeCurtainNrvOpen
+class 003B2964 WipeCurtainNrvCloseResult
+class 003B2974 WipeCurtainNrvResultWait
+class 003B2984 WipeCurtainNrvOpenResult
+class C_003CE674 StageClearInfo
+class 003B22FC StageClearInfoNrvEnd
+class C_003CFD1C PukupukuFromGenerator
+class C_003CDA7C PukupukuGenerator
+class C_003D4200 Pukupuku
+class 003C0CD8 PukupukuFromGeneratorNrvAppear
+class 003C0CE8 PukupukuFromGeneratorNrvMove
+class 003C0CF8 PukupukuFromGeneratorNrvDisappear
+class 003C0D08 PukupukuFromGeneratorNrvPressDown
+class 003C0D18 PukupukuFromGeneratorNrvHipDropDown
+class 003C0D28 PukupukuFromGeneratorNrvBlowDown
+class 003BC2D8 PukupukuGeneratorNrvStandBy
+class 003BC2E8 PukupukuGeneratorNrvWait
+class 003BC2F8 PukupukuGeneratorNrvGenerate
+class 003BC268 PukupukuNrvStandBy
+class 003BC278 PukupukuNrvMove
+class 003BC288 PukupukuNrvTurn
+class 003BC298 PukupukuNrvSwimReaction
+class 003BC2A8 PukupukuNrvPressDown
+class 003BC2B8 PukupukuNrvBlowDown
+class S_C_003CDB14_10 PunpunStateAttackParam
+class 003C2960 PunpunStateAttackNrvThrowSign
+class 003C2970 PunpunStateAttackNrvThrow
+class 003C2980 PunpunStateAttackNrvThrowNext
+class 003C2990 PunpunStateAttackNrvThrowEnd
+class 003C29A0 PunpunStateAttackNrvCatch
+class 003C29B0 PunpunStateAttackNrvInterval
+class 003C29C0 PunpunStateAttackNrvThrowWait
+class C_003CDB68 StaffRollNintendo
+class 003C1704 StaffRollNintendoNrvAppear
+class 003C1714 StaffRollNintendoNrvWait
+class 003B9100 StartEventHurryUpNrvStandBy
+class 003B9110 StartEventHurryUpNrvAppear
+class 003B9120 StartEventHurryUpNrvWait
+class 003B9130 StartEventHurryUpNrvEnd
+class C_003CDD10 SwitchOnArea
+class C_003CDD28 ItemCountUpTimer
+class 003B7500 ItemCountUpTimerNrvAppear
+class 003C0FCC BlockStateRouletteNrvEnd
+class 003B7AE4 CounterCollectCoinNrvAppear
+class 003B7AF4 CounterCollectCoinNrvWait
+class 003B7B14 CounterCollectCoinNrvStandBy
+class 003D1184 MessageTagReplacer
+class 003AE7FC ProductStateTitleNrvWipeOpen
+class 003AE80C ProductStateTitleNrvWipeOpenFirst
+class 003AE81C ProductStateTitleNrvRemoveAllConfirmFirst
+class 003AE82C ProductStateTitleNrvRemoveAllConfirmSecond
+class 003AE83C ProductStateTitleNrvRemoveAllFormat
+class 003AE84C ProductStateTitleNrvRemoveAllWait
+class 003AE85C ProductStateTitleNrvRemoveAllResult
+class 003AE87C ProductStateTitleNrvReload
+class 003AE89C ProductStateTitleNrvEnd
+class 003AE6B4 ProductStateStageNrvLoadKoopaLastDoor
+class 003AE6E4 ProductStateStageNrvLoadRetry
+class C_003D3F10 GoalDoor
+same S_00179B38 BunbunDamageTrack
+same S_0025BDA8 al::CameraVerticalAbsorber
+same S_C_003CCFE0_60 al::LiveActorGroup
+same S_C_003CCFE0_70 al::LiveActor
+same S_0017B378 CourseSelectFrame
+same S_0017B758 CourseSelectFrame
+same S_0017B6F4 CourseSelectFrame
+same S_0017B5DC CourseSelectFrame
+same S_00149BF8_194 ButtonLuigi
+same S_0017C414 CourseSelectMario
+same S_0017ECFC KinopioHouseScene
+same S_0017F6CC KinopioHouseScene
+same S_0031D6F0 al::HitSensor
+same S_0031DC84 al::HitSensor
+same S_0022593C al::HitSensor
+same S_00181418 PlayerProperty
+same S_001814A4_44 PlayerDeadStarter
+same S_00273054 PlayerProperty
+same S_0018206C PlayerBodyTilt
+same S_00182EBC ProductStateStage
+same S_00183654 ProductStateStage
+same S_0018391C ProductStateTitle
+same S_00183AB0 ProductStateTitle
+same S_00183A64 ProductStateTitle
+same S_00257074 WipeHolder
+same S_00184374 PukupukuGenerator
+same S_00326670_ StageScene
+same S_00333BB4 al::LayoutAnimator
+same S_002443A0 MessageTagReplacer
+same S_002256E0 MessageTagReplacer
+same S_002CD3FC PauseMenu
+same S_002529B4 al::CameraVerticalAbsorber
+enum Enemy/ChorobonItemType s32 { cChorobonItemType_None = -1, cChorobonItemType_KinokoSuper = 0, cChorobonItemType_FireFlower = 1, cChorobonItemType_SuperLeaf = 2, cChorobonItemType_BlockEmpty = 3, cChorobonItemType_Coin = 4, cChorobonItemType_SuperLeafSpecial = 5 }
+file C_003CCED0 Boss/BunbunDamageTrack
+file C_003CCF68 Library/Camera/FixAllCamera
+file C_003CCF90 Library/Camera/FixPosCamera
+file C_003CCFB8 Library/Camera/FollowCamera
+file F_0017A3D4 Library/Camera/CameraParamVision
+file C_003CCFE0 Enemy/ChorobonGenerator
+file C_003CD078 Item/CoinRailGenerator
+file C_003CD128 Layout/CourseSelectFrame
+file F_0017B378 Layout/CourseSelectFrameCourse
+file F_0017B730 Layout/CourseSelectFrameOtherCourse
+file C_003CDFB8 Layout/CourseSelectLayout
+file C_003CD17C Layout/ButtonLuigi
+file F_0017C094 Layout/CourseSelectLayoutButtonLuigi
+file C_003CD1CC Layout/CourseSelectMario
+file F_0017C414 Layout/CourseSelectMarioUpdate
+file F_0017BA98 Scene/CourseSelectCursorUpdate
+file F_0017C9F4 Scene/CourseSelectScenePreLoad
+file F_0017D39C Scene/CourseSelectSceneExeWait
+file F_0017D958 Scene/CourseSelectWorldDemo
+file C_003CD330 Demo/DemoPoleGoal
+file C_003CD3D8 Demo/DemoPoleGoalSceneObj
+file C_003CD3F0 MapObj/EntranceCameraObj
+file C_003CD488 MapObj/GeneratorBoxChild
+file C_003CD520 Scene/KinopioHouseScene
+file F_0017F6CC Scene/KinopioHouseSceneWait
+file C_003CD588 MapObj/KoopaCollapseStep
+file C_003D4D3C MapObj/KickStone
+file C_003CDE6C MapObj/KickStoneStateHole
+file F_0017E484 Item/ItemMoveUtil
+file C_003CD8C8 Player/PlayerActionFallDown
+file C_003CD8EC Player/PlayerActionBrake
+file F_0018143C Player/PlayerDeadStarter
+file C_003CD920 Player/PlayerActionTurn
+file C_003CD954 Player/PlayerActionSquatSlide
+file C_003CD978 Player/PlayerAreaChecker
+file C_003CD98C Player/PlayerBodyTilt
+file C_003CD9A8 Player/PlayerDamageKeeper
+file C_003CDA20 Player/PlayerMiniEndTrigger
+file C_003D582C Player/PlayerConstHolderDisposer
+file C_003CD690 Layout/CounterMii
+file C_003CD830 MapObj/PatanBoardStarter
+file C_003CDA2C Sequence/ProductStateStage
+file F_00182EBC Sequence/ProductStateStageLoad
+file F_00183654 Sequence/ProductStateStageDestroy
+file F_0018391C Sequence/ProductStateTitleLoad
+file F_00183AB0 Sequence/ProductStateTitleLoadFirst
+file F_00183E00 Sequence/ProductStateTitleSoftReset
+file ProductStateTitle Sequence/ProductStateTitle
+file F_00183F08 System/WipeHolderCloseBox
+file F_00183F7C System/WipeHolderCloseKinopio
+file C_003CDE1C Layout/WipeCurtain
+file F_001865A0 Layout/WipeCurtainText
+file C_003CFD1C Enemy/PukupukuFromGenerator
+file C_003CDA7C Enemy/PukupukuGenerator
+file C_003D4200 Enemy/Pukupuku
+file F_001843B4 Enemy/PukupukuGeneratorCoin
+file C_003CDB14 Boss/PunpunStateAttack
+file C_003D112C Player/PlayerSphereChecker
+file C_003CDB68 Layout/StaffRollNintendo
+file C_003CDBB8 Stage/StageInfo
+file C_003CDBCC MapObj/StartEventHurryUp
+file F_00185CC4 MapObj/SwingNeedleRollerSwing
+file C_003CDD10 Area/SwitchOnArea
+file C_003CDD28 Item/ItemCountUpTimer
+file C_003CDDC0 Enemy/WalkerStateAttack
+file C_003CDDE8 Enemy/WalkerStateWander
+file F_00186274 Enemy/WalkerStateWanderExeWalk
+file F_0018731C MapObj/BlockStateRouletteExeRoulette
+file F_00187A24 Library/Util/MtxConnectorInit
+file C_003CDF54 Layout/CounterCollectCoin
+file F_00179744 MapObj/BoneRollerCoasterFall
+file AquariumSwimDebris MapObj/AquariumSwimDebris
+file F_0017FECC Sequence/KoopaSequenceLastDecide
+file F_00179B38 Boss/BunbunDamageTrackAppear
+note BunbunDamageTrack The burning trail that Boom Boom leaves on the ground while he spins.
+note al::FixAllCamera Stands still and looks at a point that stays the same, too.
+note al::FixPosCamera Stands still and turns to the player.
+note al::FollowCamera Keeps its distance and its angle to the player within limits and stays inside a box.
+note al::CameraVerticalAbsorber Holds back the camera's vertical movement while the player jumps.
+note ChorobonGenerator A row of Fuzzies that moves along a rail; items or blocks can take the place of some of them.
+note CoinRailGenerator Moves along a rail and leaves coins behind it, which disappear after a while.
+note CourseSelectFrame The upper frame of the course select: name of the course, star coins, best time and the item in stock.
+note ButtonLuigi The course select's button that changes between Mario and Luigi.
+note CourseSelectMario The little Mario on the lower screen's map, who runs along with the player in the course select.
+note DemoPoleGoal The goal pole in the scenes with Mario, Peach and Bowser; its flag shows how the last course was finished.
+note EntranceCameraObj Shows the place where the player starts until the player moves or lands.
+note KinopioHouseScene Toad's house: gives a present, holds the photo album or helps after the last life was lost.
+note KoopaCollapseStep A step that shakes, falls and sinks when Bowser's castle breaks down behind the player.
+note KickStone A stone that rolls away when the player kicks it and breaks after some kicks.
+note PlayerActionFallDown The player drops out of the course.
+note PlayerDeadStarter Makes the player die at once, as when the time is up or the player was left behind by the picture.
+note PlayerActionTurn The player turns around on the spot, sliding a little.
+note PlayerActionSquatSlide The player ducks while running and slides on until the friction has used up the speed.
+note PlayerAreaChecker Tells in which kinds of areas a position is: death, water and waterfall.
+note PlayerBodyTilt Leans the swimming player's model forward, the more the faster the player is.
+note PlayerDamageKeeper Takes a figure from the player when hurt and remembers whether that was the last one.
+note PlayerMiniEndTrigger Tells for one frame that the player is no longer small.
+note WipeCurtain The curtain that closes before a course with its name, the star coins, the lives and the best time, and after it with the time it took.
+note PukupukuGenerator Sends Cheep Cheeps along a rail one after another while its switch is on; only three of them leave a coin.
+note PukupukuFromGenerator A Cheep Cheep of a generator, which swims to the end of its rail.
+note Pukupuku A Cheep Cheep, which swims to and fro on its rail.
+note PunpunStateAttack Pom Pom throws the boomerangs one after another and catches them again.
+note StaffRollNintendo The Nintendo logo at the end of the staff roll.
+note StartEventHurryUp The start of a course with little time: shows the timer before the player may move.
+note SwitchOnArea Turns a stage switch on while the player is in it; with the first argument only when the player stands on the ground.
+note ItemCountUpTimer The small clock that comes out of something and adds ten seconds.
+note CounterCollectCoin Shows which of the three star coins of the course were collected.
+note 0027C148 Really tells whether the rider moves towards the end of its rail.
+note ProductStateTitle The title screen with the choice of the file; A, B and Y held on the first start ask whether to erase all files.
+note ProductStateStage Plays a course: closes the curtain, creates the scene in a thread of its own, plays it and destroys it.
+field BunbunDamageTrack 60 sead::Matrix34f mEffectMtx
+field al::FixAllCamera 4C sead::Vector3f mCameraPos
+field al::FixAllCamera 58 sead::Vector3f mLookAtPos
+field al::FixPosCamera 4C sead::Vector3f mCameraPos
+field al::FixPosCamera 58 f32 mUpOffset
+field al::FollowCamera 4C al::CameraVerticalAbsorber* mVerticalAbsorber
+field al::FollowCamera 50 f32 mPushDistance
+field al::FollowCamera 54 f32 mPullDistance
+field al::FollowCamera 58 f32 mLowAngle
+field al::FollowCamera 5C f32 mHighAngle
+field al::FollowCamera 60 f32 mUpOffset
+field al::FollowCamera 64 sead::Vector3f mLimitBoxMin
+field al::FollowCamera 70 sead::Vector3f mLimitBoxMax
+field al::CameraVerticalAbsorber 8 bool mIsInvalid
+field ChorobonGenerator 60 al::LiveActorGroup* mChorobonGroup
+field ChorobonGenerator 64 s32 mChorobonNum
+field ChorobonGenerator 68 f32 mInterval
+field ChorobonGenerator 6C f32 mMoveSpeed
+field ChorobonGenerator 70 al::LiveActor* mHeadActor
+field ChorobonGenerator 74 RailDrawer* mRailDrawer
+field ChorobonGenerator 78 bool mIsDrawRail
+field ChorobonGenerator 7C ChorobonItemType mItemType
+field ChorobonGenerator 80 s32 mItemStartIndex
+field ChorobonGenerator 84 s32 mItemEndIndex
+field ChorobonGenerator 88 sead::Vector3f mClippingCenter
+field ChorobonGenerator 94 f32 mShadowLength
+field CoinRailGenerator 64 al::LiveActorGroup* mCoinGroup
+field CoinRailGenerator 68 f32 mMoveSpeed
+field CoinRailGenerator 6C f32 mInterval
+field CoinRailGenerator 70 s32 mGeneratedNum
+field CoinRailGenerator 74 s32 mLifeTime
+field CoinRailGenerator 78 sead::Quatf mStartQuat
+field CourseSelectFrame 30 al::LiveActor* mStockItem
+field CourseSelectFrame 34 bool mIsCourseClosed
+field CourseSelectFrame 38 s32 mStarNum
+field CourseSelectLayout C CourseSelectFrame* mFrame
+field ButtonLuigi 30 ButtonGroup* mButtonGroup
+field ButtonLuigi 34 s32 mButtonId
+field ButtonLuigi 38 bool mIsActive
+field CourseSelectMario 30 s32 mDirection
+field CourseSelectMario 34 f32* mPointTransX
+field DemoPoleGoal 9C bool mIsSuper
+field EntranceCameraObj 60 al::CameraTicket* mCameraTicket
+field EntranceCameraObj 64 sead::Vector3f mPlayerStartPos
+field KinopioHouseScene 38 PlayerActor* mPlayerActor
+field KinopioHouseScene 3C BottomScreenCamera* mBottomScreenCamera
+field KinopioHouseScene 40 PlayerHolder* mPlayerHolder
+field KinopioHouseScene 44 PauseMenu* mPauseMenu
+field KinopioHouseScene 48 ItemStockDirector* mItemStockDirector
+field KinopioHouseScene 50 s32 mPlayStopFrame
+field KinopioHouseScene 54 s32 mPlayStopDelay
+field KinopioHouseScene 58 bool mIsRequestedPlayStop
+field KinopioHouseScene 5C C_003D721C* mGuidePlay
+field KinopioHouseScene 60 KinopioHousePresentMessage* mPresentMessage
+field KinopioHouseScene 64 PhotoAlbum* mPhotoAlbum
+field KickStone 64 s32 mKickNum
+field KickStone 68 s32 mKickInterval
+field KickStone 6C al::BreakModel* mBreakModel
+field KickStone 70 al::LiveActor* mTrace
+field KickStone 74 KickStoneStateHole* mStateHole
+field KickStone 78 sead::Vector3f mAngularVelocity
+field KickStone 84 sead::Vector3f mGroundPos
+field KickStone 90 bool mIsBuried
+field KickStone 91 bool mIsPushed
+field KickStone 92 bool mIsKicked
+field KickStoneStateHole C KickStone* mKickStone
+field PlayerActionFallDown 4 PlayerActionParts* mParts
+field PlayerActionFallDown 8 PlayerWearBox* mWearBox
+field PlayerActionBrake 8 s32 mFrame
+field PlayerActionBrake C IUsePlayerAnimator* mAnimator
+field PlayerActionBrake 10 PlayerProperty* mProperty
+field PlayerActionBrake 14 PlayerCollision* mCollision
+field PlayerDeadStarter 0 PlayerActionGraph* mActionGraph
+field PlayerDeadStarter 4 PlayerActionNode* mDeadNode
+field PlayerParts 44 PlayerDeadStarter* mDeadStarter
+field PlayerActionGraphBuilder 4 PlayerActionNode* mDeadNode
+field PlayerActionTurn 8 PlayerActionParts* mParts
+field PlayerActionTurn C C_003D13E4* mGroundSpeedAverage
+field PlayerActionTurn 10 s32 mFrame
+field PlayerActionTurn 14 sead::Vector3f mTargetFront
+field PlayerActionSquatSlide 4 PlayerActionParts* mParts
+field PlayerActionSquatSlide 8 C_003CE96C* mCollisionSizeChanger
+field PlayerActionSquatSlide C s32 mBrakeInvalidFrame
+field PlayerBodyTilt 4 PlayerProperty* mProperty
+field PlayerBodyTilt 8 C_003CF34C* mWaterFlow
+field PlayerBodyTilt C PlayerFigureStatus* mFigureStatus
+field PlayerBodyTilt 10 f32 mAngle
+field PlayerBodyTilt 14 bool mIsActive
+field PlayerBodyTilt 15 bool mIsRequested
+field PlayerBodyTilt 16 bool mIsReset
+field PlayerBodyTilt 17 bool mIsUpright
+field PlayerDamageKeeper 4 PlayerFigureStatus* mFigureStatus
+field PlayerDamageKeeper 8 C_003D0940* mDamageInvalidTimer
+field PlayerDamageKeeper C PlayerSound* mSound
+field PlayerDamageKeeper 10 bool mIsLastDamage
+field PlayerProperty 30 sead::Matrix34f mModelLocalMtx
+field ProductStateStage 1C al::InitializeThread* mInitializeThread
+field ProductStateStage 20 WipeCurtain* mWipeCurtain
+field ProductStateStage 24 al::WipeSimple* mWipeCurtainLower
+field ProductStateStage 28 C_003CB9EC* mRetryInfo
+field ProductStateStage 38 al::AudioKeeper* mAudioKeeper
+field ProductStateTitle 14 WindowConfirm* mWindowConfirm
+field ProductStateTitle 18 WindowConfirmSingle* mWindowConfirmSingle
+field ProductStateTitle 20 al::InitializeThread* mInitializeThread
+field ProductStateTitle 24 bool mIsFirst
+field WipeCurtain 30 s32 mTime
+field WipeCurtain 34 bool mIsClearTimeNew
+field PukupukuFromGenerator 60 f32 mMoveSpeed
+field PukupukuFromGenerator 64 EnemyStateBlowDown* mStateBlowDown
+field PukupukuFromGenerator 68 EnemyStatePressDown* mStatePressDown
+field PukupukuFromGenerator 6C PukupukuGenerator* mGenerator
+field PukupukuGenerator 60 al::LiveActorGroup* mPukupukuGroup
+field PukupukuGenerator 64 s32 mInterval
+field PukupukuGenerator 68 f32 mMoveSpeed
+field PukupukuGenerator 6C s32 mCoinNum
+field PukupukuGenerator 70 bool mIsStartAppear
+field Pukupuku 60 f32 mMoveSpeed
+field Pukupuku 64 EnemyStateBlowDown* mStateBlowDown
+field PunpunStateAttackParam 0 const f32* mBoomerangSpeed
+field PunpunStateAttackParam 4 const s32* mBoomerangInterval
+field PunpunStateAttackParam 8 const f32* mTurnDegree
+field PunpunStateAttackParam C const f32* mThrowOffsetFront
+field PunpunStateAttackParam 10 const f32* mThrowOffsetUp
+field PunpunStateAttackParam 14 const f32* mThrowOffsetSide
+field PunpunStateAttack 10 PunpunStateAttackParam* mParam
+field PunpunStateAttack 1C s32 mBoomerangNum
+field PunpunStateAttack 20 s32 mThrowNum
+field StartEventHurryUp 60 DualWipe* mFade
+field StartEventHurryUp 64 al::LayoutActor* mTimer
+field ItemCountUpTimer 60 GameCountUp* mCountUp
+field ItemCountUpTimer 64 sead::Quatf mStartQuat
+field ItemCountUpTimer 74 sead::Vector3f mStartTrans
+field CounterCollectCoin 30 bool* mIsGot
+field GameDataCommon 3A bool mIsInTitle
+field KickStone 60 ItemType mItemType
+field KickStone 94 s32 mPushInvalidTimer
+field KoopaCollapseStep 60 s32 mDelayFrame
+field KoopaCollapseStep 64 s32 mFallFrame
+field KoopaCollapseStep 68 s32 mSinkFrame
+field PatanBoardStarter 60 s32 mTimer
+field KinopioHouseScene 4C ScreenColorFade* mScreenFade
+field KinopioHouseScene 68 IUseGoal* mGoalDoor
+field StageInfo 8 al::ByamlIter** mIterHolder
+field ProductStateTitle 25 bool mIsRemoveAllFile
+field al::CameraVerticalAbsorber C f32 mAbsorbHeight
+field al::CameraVerticalAbsorber 14 f32 mPlayerHeight
+field al::CameraVerticalAbsorber 18 sead::Vector3f mPrevLookAt
+field al::CameraVerticalAbsorber 24 s32 mPlayerAirFrame
+slot KickStone 60 const char* getArchiveName()
+slot KickStone 64 const char* getBreakModelName()
+slot KickStone 68 s32 getKickNumMax()
+slot PlayerActionFallDown 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionFallDown 0C void moveCollision()
+slot PlayerActionFallDown 10 void move()
+slot PlayerActionFallDown 14 void setup()
+slot PlayerActionFallDown 18 void end()
+slot PlayerActionBrake 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionBrake 0C void moveCollision()
+slot PlayerActionBrake 10 void move()
+slot PlayerActionBrake 14 void setup()
+slot PlayerActionTurn 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionTurn 0C void moveCollision()
+slot PlayerActionTurn 10 void move()
+slot PlayerActionTurn 14 void setup()
+slot PlayerActionTurn 18 void end()
+slot PlayerActionSquatSlide 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionSquatSlide 0C void moveCollision()
+slot PlayerActionSquatSlide 10 void move()
+slot PlayerActionSquatSlide 14 void setup()
+slot PlayerActionSquatSlide 18 void end()
+slot PlayerBodyTilt 00 void end()
+slot PlayerBodyTilt 04 void start()
+slot PlayerBodyTilt 08 void reset()
+slot PlayerBodyTilt 0C void keepUpright()
+slot PlayerBodyTilt 10 bool isTilted()
+slot PlayerMiniEndTrigger 00 bool isMiniEnd()
+slot StartEvent 60 s32 getWipeOpenStep()
+slot CourseSelectFrame 28 void init(const al::ActorInitInfo& info, const al::LayoutInitInfo& layoutInfo)
+slot al::Camera 00 void load(const al::ByamlIter* iter)
+slot PlayerConst 2F4 s32 getTurnFrame()
+slot PlayerConst 110 f32 getSquatSlideStartSpeedRate()
+slot PlayerConst 114 s32 getSquatSlideBrakeInvalidFrame()
+slot PlayerConst 118 f32 getSquatSlideBrakeRate()
+slot PlayerConst 11C f32 getSquatSlideSideAccel()
+slot PlayerConst 120 f32 getSquatSlideSideBrakeRate()
+slot PlayerConst 124 f32 getSquatSlideSideSpeedRate()
+slot PlayerConst 334 f32 getBodyTiltAngleMax()
+slot PlayerConst 338 f32 getBodyTiltLerpRate()
+slot C_003CE96C 08 void startSquat()
+slot C_003CE96C 0C void endSquat()
+slot C_003D13E4 00 void reset()
+slot C_003D13E4 04 f32 getAverage()
+slot PlayerConst 2C0 s32 getBrakeStopFrame()
+func 00179B38 void BunbunDamageTrack::appearAt(const sead::Matrix34f& mtx)
+func 00179CE0 BunbunDamageTrack::BunbunDamageTrack(const sead::SafeString& name)
+func 00179D68 al::FixAllCamera::FixAllCamera(const char* name)
+func 00179E8C al::FixPosCamera::FixPosCamera(const char* name)
+func 0017A334 al::FollowCamera::FollowCamera(const char* name)
+func 0025BE0C bool al::tryGetByamlV3f(sead::Vector3f* out, const al::ByamlIter& iter, const char* key)
+func 0025BDA8 void al::CameraVerticalAbsorber::load(const al::ByamlIter& iter)
+func 00258494 void al::clampVec3f(sead::Vector3f* vec, const sead::Vector3f& min, const sead::Vector3f& max)
+func 0017ADF4 ChorobonGenerator::ChorobonGenerator(const sead::SafeString& name)
+func 0017AE88 void CoinRailGenerator::generateCoin()
+func 0017B378 void CourseSelectFrame::setStageCourse(const CourseId& courseId, s32 serialIndex)
+func 0017B758 void CourseSelectFrame::setOtherCourse(const CourseId& courseId)
+func 0017B568 void CourseSelectFrame::skipAnim()
+func 0017B5DC void CourseSelectFrame::startCollectCoinScale(bool isCourseClosed)
+func 0017B6F4 void CourseSelectFrame::setCollectCoinScale(bool isCourseClosed)
+func 00256820 void CourseSelectFrame::hide(bool isKeepCollectCoin)
+func 0017B658 void CourseSelectLayout::resetFrame()
+func 0017BFF0 bool CourseSelectLayout::isChangePlayer()
+func 0017C094 bool CourseSelectLayout::isButtonLuigiDecided()
+func 0017C50C void CourseSelectLayout::startMarioRunIn()
+func 0017C520 void CourseSelectLayout::showMario(bool isShow)
+func 00256818 void CourseSelectLayout::hideFrame(bool isKeepCollectCoin)
+func 0017C09C bool ButtonLuigi::isDecided()
+func 0017C414 void CourseSelectMario::update(CourseSelectPlayer* player)
+func 0025819C void CourseSelectMario::setCoursePos(f32 pos)
+func 0032BD38 f32 CourseSelectPlayer::calcCoursePos()
+func 0032BC20 s32 CourseSelectPlayer::getRunDirection()
+func 0025818C void CourseSelectPlayer::startDemo(const char* actionName)
+func 0017C9F4 void CourseSelectScene::requestPreLoadStage()
+func 001B893C void CourseSelectStateExit::setChangePlayer()
+func 0025BA18 void openCourse(s32 serialIndex)
+func 0017D958 void CourseSelectWorld::startStretchPath()
+func 0017D98C void CourseSelectWorld::startOpenCourse()
+func 0017E160 DemoPoleGoal::DemoPoleGoal(const sead::SafeString& name)
+func 002CD3DC al::CameraTicket* rp::initEntranceCamera(s32 id, const sead::Vector3f& trans)
+func 0017E684 void KinokoPoison::turnToPlayer(f32 degree)
+func 0017EB4C void KinopioHouseScene::initGoal(al::Resource* resource, const al::ActorInitInfo& info)
+func 0017ECFC void KinopioHouseScene::exeFirstMessage()
+func 0017F6CC void KinopioHouseScene::exeWait()
+func 0017FB24 void KoopaCollapseStep::startFallBySwitch()
+func 0017FB68 void KoopaCollapseStep::startSignBySwitch()
+func 0031D6F0 bool KickStone::tryKick(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 0031DC84 void KickStone::kick(al::HitSensor* other, al::HitSensor* self, bool isWeak)
+func 0031D948 void KickStone::breakStone()
+func 001869F8 bool KickStoneStateHole::tryStart(al::HitSensor* self, al::HitSensor* other)
+func 00181284 PlayerActionFallDown::PlayerActionFallDown(PlayerActionParts* parts, PlayerWearBox* wearBox)
+func 00181418 PlayerActionBrake::PlayerActionBrake(IUsePlayerAnimator* animator, PlayerProperty* property, PlayerCollision* collision)
+func 0018143C void PlayerDeadStarter::start()
+func 001818F4 PlayerActionTurn::PlayerActionTurn(PlayerActionParts* parts, C_003D13E4* groundSpeedAverage)
+func 0025211C PlayerActionSquatSlide::PlayerActionSquatSlide(PlayerActionParts* parts, C_003CE96C* collisionSizeChanger)
+func 00182274 void PlayerBodyTilt::update()
+func 0018206C void PlayerBodyTilt::updateTilt()
+func 001822E8 PlayerBodyTilt::PlayerBodyTilt(PlayerProperty* property, C_003CF34C* waterFlow, PlayerFigureStatus* figureStatus)
+func 00182488 PlayerDamageKeeper::PlayerDamageKeeper(PlayerFigureStatus* figureStatus, C_003D0940* damageInvalidTimer, PlayerSound* sound)
+func 00182E98 PlayerMiniEndTrigger::PlayerMiniEndTrigger(PlayerFigureStatus* figureStatus)
+func 00182EBC void ProductStateStage::exeLoad()
+func 00183654 void ProductStateStage::destroyScene()
+func 0018391C void ProductStateTitle::exeLoad()
+func 00183AB0 void ProductStateTitle::exeLoadFirst()
+func 00183A64 void ProductStateTitle::destroyScene()
+func 00183E00 void ProductStateTitle::killForSoftReset()
+func 00183F30 void WipeHolder::killSoftReset()
+func 00183F38 void WipeHolder::tryStartCloseBox()
+func 00183F7C void WipeHolder::tryStartCloseKinopio()
+func 00183FF4 void WipeHolder::closeEndBox()
+func 00257074 bool WipeHolder::isCloseEnd()
+func 0025DDD8 void WipeHolder::closeEndFadeBlack()
+func 001863D0 void WipeCurtain::setBestTime(s32 time)
+func 001864A4 void WipeCurtain::setClearTime(s32 time, bool isNew)
+func 00186484 void WipeCurtain::appearResult()
+func 001865A0 void WipeCurtain::setPlayerLeftNum(s32 num)
+func 00186628 void WipeCurtain::startClose()
+func 00186594 void WipeCurtain::startOpen()
+func 00186648 void WipeCurtain::startOpenResult()
+func 00186654 WipeCurtain::WipeCurtain(const char* name, const al::LayoutInitInfo& info)
+func 0018C9D8 void StageClearInfo::end()
+func 0019FDB4 void PukupukuFromGenerator::start(bool isUseAppearAnim)
+func 00184374 void PukupukuGenerator::appearCoinByBlowDown(const al::LiveActor* actor, const EnemyStateBlowDown* state)
+func 001843B4 void PukupukuGenerator::appearCoin(const al::LiveActor* actor)
+func 001843EC void PukupukuGenerator::stopBySwitch()
+func 00184698 void PukupukuGenerator::startBySwitch()
+func 0025D360 PunpunStateAttack::PunpunStateAttack(Punpun* punpun, sead::PtrArrayImpl* boomerangs)
+func 00262944 void rp::turnToPlayer(al::LiveActor* actor, f32 degree)
+func 00328764 bool rp::isAnyBoomerangAlive(const sead::PtrArrayImpl* boomerangs)
+func 00184DA0 StaffRollNintendo::StaffRollNintendo(const al::LayoutInitInfo& info)
+func 00185EA8 SwitchOnArea::SwitchOnArea(const char* name)
+func 0021757C bool rp::isPlayerOnGround(const al::LiveActor* actor)
+func 00186164 ItemCountUpTimer::ItemCountUpTimer(const sead::SafeString& name)
+func 002D16C4 void CounterCollectCoin::updatePane(const char* paneName)
+func 002256E0 void rp::setPaneStringWithTagProcessor(al::LayoutActor* layout, const char* paneName, const char16* text, MessageTagReplacer* replacer)
+func 001E8A18 s32 rp::getStringLengthWithTag(const char16* text)
+func 001E5D44 void rp::setTextBoxStringRecursive(nw::lyt::Pane* pane, const char16* text, MessageTagReplacer* replacer)
+func 00256384 void C_003D02F4::setWorld(s32 worldIndex)
+func 0017E5FC void rp::turnToCamera(al::LiveActor* actor)
+func 00257A34 void al::startSeVolume(const char* presetName, s32 frames)
+func 0021761C bool rp::tryBoundFireBall(al::HitSensor* other, al::HitSensor* self)
+func 002583C8 void al::freezePaneGroupAnimEnd(al::LayoutActor* layout, const char* groupName, const char* animName, s32 animIndex)
+func 00326F2C bool rp::isLuigiUnlocked()
+func 00326670 s32 StageScene::getWipeOpenStep()
+func 002775D0 void KinopioHouseScene::updatePlay()
+func 0025719C void rp::setInTitle(bool isInTitle)
+func 00333BB4 f32 al::LayoutAnimator::getAnimFrameMax(const sead::SafeString& animName)
+func 0032B2EC bool CourseSelectCursor::isDecidedChangePlayer(CourseSelectPlayer* player, CourseSelectLayout* layout)
+func 002D0E9C void rp::setPaneCollectCoin(al::LayoutActor* layout, const char* paneName, s32 serialIndex)
+func 002CED24 void rp::killCounterCollectCoin()
+func 002CE930 void rp::killCounterCoin()
+func 002CCC68 void rp::killCounterWorld()
+func 002CEBD8 void rp::registerItemBoomerangFlower(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 002CD364 void rp::registerItemKinokoSuper(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 002CD0A4 void rp::registerItemFireFlower(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 002CCB40 void rp::registerItemSuperLeaf(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info)
+func 002CE89C void rp::useGuideView3D()
+func 0026C24C s32 rp::getTotalCollectCoinNum()
+func 0025B6CC s32 GameDataFile::getGoalHeightRate(s32 courseIndex) const
+func 0025B6A4 s32 rp::getLastCourseGoalHeightRate()
+func 0025AF54 const char* rp::getLastCourseGoalFlagAnimName()
+func 002571B4 al::InitializeThread* rp::startSceneInitializeThread(sead::Heap* heap, s32 priority, const al::FunctorBase& functor)
+func 00257234 void rp::createSceneHeap(const char* stageName)
+func 001E3150 void rp::createSceneResourceHeap(const char* stageName)
+func 00256FD8 void WipeHolder::startOpenTitleLogo(s32 step)
+func 00256BB8 f32 al::calcNerveEaseValue(const al::IUseNerve* user, s32 stepMax, f32 start, f32 end)
+func 00242E08 const sead::Vector3f& al::getCollidedCeilingNormal(const al::LiveActor* actor)
+func 00242E14 const sead::Vector3f& al::Triangle::getFaceNormal() const
+func 00217790 void rp::startItemAppearSe(ItemType itemType, const al::LiveActor* actor)
+func 001EC4F0 f32 al::getRandom(f32 max)
+func 001DE7B8 const sead::Vector3f& al::getCollidedFloorPos(const al::LiveActor* actor)
+func 001C8230 bool al::sendMsg36(al::HitSensor* receiver, al::HitSensor* sender)
+func 001A29D8 void C_003D02F4::validateButtons(bool isValid)
+func 00176C80 void rp::beginDemoStage(const char* stageName)
+func 0032742C bool GeneratorBox::isInHurry() const
+func 003265A0 bool PhotoAlbum::isOpenEnd() const
+func 00277630 void CounterHolder::update()
+func 002757F8 void ItemDirector::initCoinCharger(const al::LayoutInitInfo& info)
+func 002746F4 bool rp::isPlayerBlinkFigure()
+func 0026C110 void ButtonGroup::validateButtons()
+func 00261DC8 const char* rp::getStockItemModelName(StockItem item)
+func 0025CAD8 void al::moveToNearestRail(al::LiveActor* actor, const sead::Vector3f& position)
+func 0025B9D0 bool rp::isClearLuigi(s32 courseIndex)
+func 0025B988 bool rp::isClearMario(s32 courseIndex)
+func 00257D50 s32 rp::getCameraIdArg(const al::ActorInitInfo& info)
+func 00257B00 bool al::turnQuatVecToVec(sead::Quatf* out, const sead::Quatf& quat, const sead::Vector3f& from, const sead::Vector3f& to, f32 radian)
+func 00250E18 bool al::tryGetArgBool(bool* out, const al::ByamlIter& iter, const char* key)
+func 00250D20 bool al::tryGetQuat(sead::Quatf* out, const al::ActorInitInfo& info)
+func 002443A0 s32 MessageTagReplacer::replace(char16* out, const char16* text)
+func 00243B24 void al::setRotateY(al::LiveActor* actor, f32 rotateY)
+func 00183738 void ProductStateStage::killForSoftReset()
+func 00212DDC void ProductStateTitle::exeRemoveAllFile()
+func 00212FAC void WipeHolder::startOpenAll()
+func 00257004 void DualWipe::tryStartOpen(s32 step)
+func 0017B870 void CourseSelectFrame::init(const al::ActorInitInfo& info, const al::LayoutInitInfo& layoutInfo)
+func 0017BA64 CourseSelectFrame::CourseSelectFrame(const char* name)
+func 00179BE4 void BunbunDamageTrack::init(const al::ActorInitInfo& info)
+func 0017A518 void ChorobonGenerator::init(const al::ActorInitInfo& info)
+func 0017AFDC void CoinRailGenerator::init(const al::ActorInitInfo& info)
+func 0017B30C CoinRailGenerator::CoinRailGenerator(const sead::SafeString& name)
+func 0017DE70 void DemoPoleGoal::init(const al::ActorInitInfo& info)
+func 0017E1CC void EntranceCameraObj::init(const al::ActorInitInfo& info)
+func 0017E288 EntranceCameraObj::EntranceCameraObj(const sead::SafeString& name)
+func 0017FA1C void KoopaCollapseStep::init(const al::ActorInitInfo& info)
+func 0017FBAC KoopaCollapseStep::KoopaCollapseStep(const sead::SafeString& name)
+func 0031D9E0 void KickStone::init(const al::ActorInitInfo& info)
+func 00180F98 void PatanBoardStarter::init(const al::ActorInitInfo& info)
+func 00181064 PatanBoardStarter::PatanBoardStarter(const sead::SafeString& name)
+func 0019FE0C void PukupukuFromGenerator::init(const al::ActorInitInfo& info)
+func 0019FF6C PukupukuFromGenerator::PukupukuFromGenerator(const sead::SafeString& name)
+func 003183B4 void Pukupuku::init(const al::ActorInitInfo& info)
+func 003184EC Pukupuku::Pukupuku(const sead::SafeString& name)
+func 0018441C void PukupukuGenerator::init(const al::ActorInitInfo& info)
+func 001846CC PukupukuGenerator::PukupukuGenerator(const sead::SafeString& name)
+func 001851FC void StartEventHurryUp::init(const al::ActorInitInfo& info)
+func 0018533C StartEventHurryUp::StartEventHurryUp(const sead::SafeString& name)
+func 00185ED8 void ItemCountUpTimer::init(const al::ActorInitInfo& info)
+func 00186CC0 void AquariumSwimDebris::init(const al::ActorInitInfo& info)
+func 00179D1C void al::FixAllCamera::load(const al::ByamlIter* iter)
+func 00179E40 void al::FixPosCamera::load(const al::ByamlIter* iter)
+func 0017A248 void al::FollowCamera::load(const al::ByamlIter* iter)
+func 00187CD4 CounterCollectCoin::CounterCollectCoin(const al::LayoutInitInfo& info)
+func 0025BECC void al::CameraVerticalAbsorber::update(sead::Vector3f* lookAt, sead::Vector3f* position)
+func 002529B4 bool al::CameraVerticalAbsorber::isNeedFollow() const
+func 001A2788 void al::CameraVerticalAbsorber::updateAbsorbHeight(const sead::Vector3f& lookAt)
+func 0017C180 ButtonLuigi::ButtonLuigi(const al::LayoutInitInfo& info)
+func 0017C624 CourseSelectMario::CourseSelectMario(const al::LayoutInitInfo& info)
+func 0031EA8C KickStone::KickStone(const sead::SafeString& name)
+func 002CD3FC void PauseMenu::setKinopioHouse()
+func 00253A44 void al::setVisAnimFrame(al::LiveActor* actor, f32 frame)
+func 00253A34 void al::setVisAnimFrameRate(al::LiveActor* actor, f32 frameRate)
+func 00273054 void PlayerProperty::removeVerticalVelocity()
+func 0025AE3C void rp::beginPlaySession(const char* stageName, s32 serialIndex)
+func 00257498 void rp::endDrawCapturedScreen(ProductSequence* sequence)
+var 003F1F34 f32 sChorobonItemOffsetY[6]
+var 003F1F4C f32 sChorobonItemInterval[6]
+var 003E29C8 const char* sStockItemModelNames[6]
+var 003F183C const char* sButtonLuigiPaneNames[2]
+var 003F0FCC const char* sFirstPresentFlagName
+var 003F0FD0 const char* sFirstAlbumFlagName
+var 003EFF48 PlayerConstHolderDisposer* sPlayerConstHolderDisposer
+var 0042FD34 sead::Vector3f sKickStoneUpDir
+var 00430238 WalkerStateAttackParam sWalkerStateAttackParamDefault
+var 00430314 WalkerStateWanderParam sWalkerStateWanderParamDefault
+var 003F0158 s32 sStageSceneInitPriority
+var 003F01A8 s32 sTitleSceneInitPriority
+local 0017A518 railDrawer=44,0.1.r0 objectName=b60 group=6c,0.1.r0 actor=7d,0.1.r5 chorobon=10b,0.1.r0 item=92,0.1.r0 blockEmpty=b9,0.2.r2 coin=c7,0.1.r0 quat=b40 front=b1030 shadowSize=b105c railActor=15f,0.3.r6 railCoord=15f,0.7.s0 index=15f,0.9.r0 nextIndex=175,0.0.r2 interval=180,0.1.s1 gravity=116,0.16.r0 itemOffset=b205c itemTrans=b1044 trans=197,0.2.r1 offsetY=197,0.6.r0
+local 0031E348 speed=3a,0.9.s4 speedRate=47,0.0.s1 floorPos=60,0.2.r0 crackFrame=90,0.2.s0 upSpeed=9a,0.16.s17 boundSpeed=9a,0.38.s17 boundVolume=d1,0.0.s0 boundPitch=e1,0.1.s1 wallNormal=141,0.2.r6 wallSpeed=141,0.16.s16 ceilingNormal=16c,0.2.r6 ceilingSpeed=16c,0.16.s16 rotateSpeed=192,0.7.s3 rotateVolume=192,0.9.s2 rotatePitch=1af,0.3.s1
+local 00179EF4 playerTrans=0,0.2.r1 distance=0,0.38.s17 dot=32,0.7.s16 angle=32,0.18.s16 length=50,0.9.s1 rate=6a,0.32.s16 prevRate=94,0.2.s17
+local 0031DC84 upSpeed=e,1.0.s17 diff=b60 kickDir=b8c otherVelocity=b80 otherSpeed=2b,0.21.s21 kickVelocity=b54 addVelocity=b6c rotateAxis=b44 rotateY=b9,0.7.s0
+local 0017AFDC railLength=27,0.11.s16 isExistArg3=3e,0.3.F0 coinNum=47,0.4.k-56 shadowLength=b34 shadowSize=b1030 group=68,0.4.r0 coin=75,1.0.r6
+local 0017EE18 stageName=0,0.8.r5 camera=0,0.33.r0 counterHolder=6e,0.7.r0 checkpointIndex=104,0.1.r7 startNum=104,0.4.r6 startInfoIter=b30 playerStartIter=b60 marioNo=bc0 layoutHolder=a4,0.1.r0 pauseMenu=b8,0.8.r0 guidePlay=d9,0.1.r0 player=14c,0.7.r0
+local 00182EBC isKoopaStage=4d,1.0.r6 loadFrame=9f,0.0.r5 leftNum=6,0.6.r0 bestTime=6,0.13.r0 serialIndex=6,0.24.r5 isLoadDone=63,0.1.r0
+local 0017AE88 coin=0,0.4.r5 hitPos=b30 trans=b44 arrow=b24 shadowSize=b1050
+local 0017AC58 chorobon=b,0.3.r6 startIndex=17,0.1.F0 offsetY=1e,0.5.r0 offset=b34 itemTrans=b40 isReachedEdge=42,0.1.r0 isToRailEnd=47,0.1.r0
+local 00181648 rate=0,0.12.s16 dot=46,0.11.s17 angle=46,0.21.s17
+local 001869F8 radius=a,0.15.s17 height=a,0.40.s16
+local 00184838 boomerang=f,1.1.r5 throwDir=b50 upDir=b38 sideDir=b2c throwPos=b9c velocity=b44
+local 0031E058 spin=b28 length=48,0.7.s4 invLength=54,0.1.s0
+local 0018206C swimVelocity=bdc speedRate=0,0.32.s18 lerpRate=2e,0.2.s0 offsetMtx=ba0 rotateMtx=b1060 tiltMtx=bd0 axis=b70 offsetY=42,0.9.s0
+local 00181AE4 splitVelocity=b68 sideSpeedMax=28,0.11.s17 sideBrakeRate=28,0.16.s16 sideAccel=28,0.19.s0 isTailAttackAnim=58,0.8.r0
+local 0018194C isStartWait=28,1.0.r0
+local 001812F4 rate=d,0.11.s16 speedRate=d,0.27.s0 upVelocity=b30 groundVelocity=b48 gravity=b3c
+local 0017E684 toPlayer=b2c toPlayerH=b38 velocityH=b20 turnQuat=b48
+local 0017E5FC toCamera=b2c up=b38 quat=b20
+local 0017E484 moveParam=0,0.0.r4 prevVelocity=b30 velocity=b18 moveDir=b24
+local 0017FECC prevPointIndex=6,0.2.r5 isPointSelected=12,0.1.r0
+local 0017BBC4 lastIndex=29,0.4.r6 lastIndex2=66,0.4.r6 serialIndex=89,0.1.r0 isStarted=97,1.0.r0
+local 0018441C railLength=39,0.10.s0 actorNum=39,0.18.r5 group=39,0.20.r0 pukupuku=64,0.6.r7
+local 0021761C dir=b58 hitPos=b38
+local 0017C7F0 demoName=28,1.0.r1 serialIndex=0,0.4.r6 isKoopa=c,0.22.r5 openFrame=36,1.0.r1
+local 0034D9A4 moveDir=b20 frontDir=b14
+local 0017C9F4 stageName=0,0.5.r6 scenario=0,0.10.r5 archivePath=bd4 listName=b100 listFileName=b48
+local 00185FE0 height=0,0.7.s16 degree=0,0.13.s17 trans=b48 countUpPos=b3c
+local 0017C2C8 step=0,0.4.r0 trans=b38
+local 0017E02C animName=f,0.1.r6 heightRate=2b,0.0.r0 offsetMax=17,0.9.s2 offsetMin=34,1.1.s1 isSuper=2b,0.4.F0 flagModel=0,0.9.r0
+local 0031E210 velocityH=b30 sinkVelocity=b40
+local 0017E810 stageName=8,0.37.r8 prefix=b94 suffix=be0 hintName=b48
+local 0017EB4C objectName=b28 goalInfoIter=b38 goalDoor=4b,0.1.r0 photoAlbum=33,0.1.r0
+local 003674C8 actionName=0,0.2.r1 boomerang=10,1.1.r5
+local 0031D9E0 stateHole=0,0.7.r0 isBury=b34 radius=2b,0.6.s0 breakModel=48,0.5.r0
+local 00194BF8 courseId=b10

@@ -1,0 +1,16 @@
+#pragma once
+
+
+class KoopaStateDemoBattleEndNrvBreakPillar;
+class KoopaStateDemoBattleEndNrvDown;
+class KoopaStateDemoBattleEndNrvDownStart;
+class KoopaStateDemoBattleEndNrvFlinch;
+class KoopaStateDemoBattleEndNrvRun;
+class KoopaStateDemoBattleEndNrvTrueForm;
+
+extern KoopaStateDemoBattleEndNrvRun sKoopaStateDemoBattleEndNrvRun;
+extern KoopaStateDemoBattleEndNrvFlinch sKoopaStateDemoBattleEndNrvFlinch;
+extern KoopaStateDemoBattleEndNrvBreakPillar sKoopaStateDemoBattleEndNrvBreakPillar;
+extern KoopaStateDemoBattleEndNrvDownStart sKoopaStateDemoBattleEndNrvDownStart;
+extern KoopaStateDemoBattleEndNrvDown sKoopaStateDemoBattleEndNrvDown;
+extern KoopaStateDemoBattleEndNrvTrueForm sKoopaStateDemoBattleEndNrvTrueForm;

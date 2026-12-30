@@ -1,0 +1,374 @@
+class C_003DA800 nw::eft::EditorModel
+class C_003DA924 sead::HeapMgrDisposer
+class C_003DA950 sead::AudioMgrDisposer
+class S_002F40A4 nw::gfx::ResMaterialColor
+class S_002F4F38 nw::gfx::ResFragmentLighting
+class C_003D226C Dokan
+class C_003BD90C DokanNrvWait
+class C_003BD91C DokanNrvReady
+class C_003BD92C DokanNrvIn
+class C_003BD93C DokanNrvMoveToExit
+class C_003BD94C DokanNrvOut
+class C_003BD95C DokanNrvAppear
+class C_003BD96C DokanNrvDisappear
+class C_003BB7DC KaronNrvWander
+class C_003BB7EC KaronNrvWait
+class C_003BB7FC KaronNrvTurn
+class C_003BB80C KaronNrvSearch
+class C_003BB81C KaronNrvChase
+class C_003BB82C KaronNrvAttackHit
+class C_003BB83C KaronNrvReaction
+class C_003BB84C KaronNrvBreak
+class C_003BB85C KaronNrvLava
+class C_003BB86C KaronNrvRecovery
+class C_003BB87C KaronNrvDown
+class C_003BB88C KaronNrvJumpOut
+class C_003BFFC0 LuigiNrvWait
+class C_003BFFE0 LuigiNrvJoy
+class C_003C0000 LuigiNrvTurn
+class C_003C0010 LuigiNrvTrampled
+class C_003C0020 LuigiNrvReaction
+class C_003C0030 LuigiNrvSpin
+class C_003D261C Peach
+class C_003B949C PeachNrvCaptivityReaction
+class C_003B94AC PeachNrvCaptivityJump
+class C_003B94BC PeachNrvCaptivityWalk
+class C_003B7384 PoleGoalNrvPose
+enum Library/Nw/TextureMatrixMode s32 { cTextureMatrixMode_Maya = 0, cTextureMatrixMode_Softimage = 1, cTextureMatrixMode_3dsMax = 2 }
+enum MapObj/DokanSwitchBType s32 { cDokanSwitchBType_On = 0, cDokanSwitchBType_OnUntilOut = 1, cDokanSwitchBType_Off = 2, cDokanSwitchBType_OffUntilOut = 3 }
+struct sead::AllocFailedCallbackArg 14
+struct nw::gfx::ResTextureCombiner 1C
+size nw::gfx::ResMaterialColor DC
+size sead::AudioMgr 3C
+file F_002E73FC Library/Eft/ParticleFunctions
+file F_002E9D7C Library/Eft/PtclInstance
+file C_003DA800 Library/Eft/EditorModel
+file C_003DA810 Library/Eft/Resource
+file C_003DA820 Library/Eft/EmitterSimpleCalc
+file F_002EC5D0 Library/Eft/PtclStripe
+file F_002F0108 Library/Eft/CompactRenderer
+file F_002F07F8 Library/Sead/StreamSkip
+file F_002F0B98 Library/Memory/MemorySystemAllocFailed
+file C_003DA924 Library/Sead/HeapMgrDisposer
+file F_002F1ABC Library/Sead/TaskMgr
+file C_003DA950 Library/Sead/AudioMgrDisposer
+file sead::AudioMgr Library/Sead/AudioMgr
+file F_002F25C8 Library/Sead/Color4u8
+file F_002F2944 Library/Sead/ResourcePostCreate
+file sead::Resource Library/Sead/Resource
+file F_002F2D10 Library/Sead/AudioTaskInstance
+file F_002F348C Library/Save/SaveDataHeader
+file C_003DAC6C Library/Sead/ThreadMgrDisposer
+file F_002F3694 Library/Sead/TickSpan
+file F_002F041C Library/Sead/ArenaConstruct
+file C_003DA864 Library/Sead/Stream
+file sead::HeapMgr Library/Sead/HeapMgrDestroy
+file F_002F2B0C Library/Sead/TreeNodeClear
+file C_003DABBC Library/Sead/FrameHeapAlloc
+file F_002F3824 Library/Nw/MaterialShaderParameter
+file F_002F49F4 Library/Nw/MaterialTextureCoordinator
+file C_003D226C MapObj/Dokan
+file F_002F5F14 MapObj/DokanExeReady
+file F_002F6154 MapObj/DokanExeMoveToExit
+file C_003D2304 Enemy/Gesso
+file F_002F639C Enemy/GessoExeRecover
+file F_002F6B84 Enemy/GessoExeWait
+file F_002F6DC4 Enemy/GessoExeChase
+file F_002F7084 Enemy/GessoExeAttack
+file F_002F74D4 MapObj/GrassExeFireReaction
+file C_003D2434 Enemy/Karon
+file Luigi Npc/Luigi
+file C_003D261C Npc/Peach
+file F_002F96DC MapObj/TreeAExeRollingAttackCoin
+file F_002F995C MapObj/TreeACatchPose
+file F_002FA048 System/PhotoDatabaseInit
+file C_003DACC4 System/PhotoJpegEncoder
+note 002E7460 Spaces the particles evenly along the emitter's Z axis; a single one goes into the middle.
+note 002E7554 Spaces the particles evenly on the circle, mSweepAngle apart.
+note 002E7670 One particle for each direction of a table that divides the sphere evenly.
+note 002E94F8 The particles start at random places on the box's sides and fly away from its center.
+note 002E9714 The particles start at random places on a line along the emitter's Z axis.
+note 002E7B80 Writes the vertex attributes with the columns of the particle's rotation, and its color in the fourth numbers.
+note 002E7EBC Moves the particle, which stays in the emitter's space, and returns how many more vectors it wrote into the command list.
+note 002E80C8 Like moveSimpleFollowAll, but the particle keeps the matrices that the emitter had when it was born.
+note 002E8358 Like moveSimpleFollowNone, but the particle's matrices follow the emitter's position.
+note 002E8620 Like moveSimpleFollowAll, with fluctuation, fields and the game's callback.
+note 002E8930 Like moveSimpleFollowNone, with fluctuation, fields and the game's callback.
+note 002E8CAC Like moveSimpleFollowPosition, with fluctuation, fields and the game's callback.
+note nw::eft::EditorModel One of the five models that the effect editor on the PC can show together with an effect.
+note sead::AllocFailedCallbackArg What a heap tells the callback about memory it could not give.
+note 002F0B98 The heap manager's callback: the game stops here when a heap is full.
+note 002F25C8 Opaque black.
+note sead::FrameHeap A heap that only gives memory from its two ends and takes everything back at once; its own 0x78 bytes lie at the start or the end of its memory.
+note sead::HeapMgr The virtual functions of sead::HeapMgr.
+note sead::AudioMgr The virtual functions of sead::AudioMgr, which owns the sound system, its player and the modules that are updated with them.
+note sead::Resource The virtual functions of sead::Resource.
+note 002F3824 The matrix as the modeling program that the material comes from calculates it.
+note 002F3ABC The material's own values, then the program's defaults for the symbols that the material says nothing about.
+note nw::gfx::ResMaterialColor The colors of a material, as numbers and packed for the GPU.
+note nw::gfx::ResTextureCombiner One of the six stages that mix textures and colors, as GPU commands. mConstantType: 0 to 5 a constant color, 6 emission, 7 ambient, 8 diffuse, 9 and 10 specular.
+note 002F40A4 With isUseLightColor the stages with the sixth constant color are left out, for a light gives that one.
+note 002F49F4 The textures' matrices and mapping, as uniforms of the vertex shader.
+note nw::gfx::ResFragmentLighting The part of nw::gfx::ResFragmentShader from 0x10 on: which parts of the lighting are on.
+note 002F4F38 The tables of the lighting's parts that are on: reflectance, distribution and fresnel.
+note Dokan A pipe that takes the player to the next one of its links; arg 6 is what it does with switch B, with arg 7 it shows the hint to press crouch.
+note Gesso A blooper: swims in strokes, chases the player inside its area and darts at them.
+note Karon A dry bones: walks around, turns to a player it sees and chases them; what breaks it only breaks it for a while.
+note 002F8790 Turns back while nobody sees it.
+note Peach Peach tied up behind the last goal: the player's touch frees her, and she walks to Mario's side for the pose.
+note 002FA5A0 A file that does not fit is encoded again with a quality 10 lower.
+note 002FA0B8 Reads the size and how often it must be halved to fit the largest one wanted.
+note Luigi Luigi, once he is saved: looks at the player and minds being jumped on.
+note 002F5410 The third of the handlers after nn::dbg's panic handler; it asks for the process and forgets the answer.
+field nw::eft::EmitterData 32 u8 mSphereDivideType
+field nw::eft::EmitterData 2C bool mSendsParticleMatrix
+field nw::eft::EditorModel 4 sead::Heap* mHeap
+field nw::eft::EditorModel 8 nw::eft::EditorEmitterSetList* mEmitterSetList
+field nw::eft::EditorModel 134 sead::FixedSafeString<128> mEditorText
+field nw::eft::EditorModel 115C s32 mIndex
+field nw::eft::EditorModel 1160 nw::eft::EditorPreview* mPreview
+field nw::eft::EditorModel 1168 nw::eft::EditorSettings* mSettings
+field nw::eft::EditorModel 1194 sead::Vector3f mScale
+field S_002F0344 0 sead::Heap* mHeap
+field S_002F0344 60 nw::eft::EditorSettings* mSettings
+field sead::AllocFailedCallbackArg 0 sead::Heap* mHeap
+field sead::AllocFailedCallbackArg 4 u32 mRequestSize
+field sead::AllocFailedCallbackArg 8 s32 mRequestAlignment
+field sead::AllocFailedCallbackArg C u32 mAllocSize
+field sead::AllocFailedCallbackArg 10 s32 mAllocAlignment
+field sead::FrameHeap 70 u8* mHeadPtr
+field sead::FrameHeap 74 u8* mTailPtr
+field nw::gfx::ResMaterialColor 0 sead::Color4f mEmission
+field nw::gfx::ResMaterialColor 10 sead::Color4f mAmbient
+field nw::gfx::ResMaterialColor 20 sead::Color4f mDiffuse
+field nw::gfx::ResMaterialColor 30 sead::Color4f mSpecular0
+field nw::gfx::ResMaterialColor 40 sead::Color4f mSpecular1
+field nw::gfx::ResMaterialColor 50 sead::Color4f mConstants[6]
+field nw::gfx::ResMaterialColor B0 u32 mPackedEmission
+field nw::gfx::ResMaterialColor B4 u32 mPackedAmbient
+field nw::gfx::ResMaterialColor B8 u32 mPackedDiffuse
+field nw::gfx::ResMaterialColor BC u32 mPackedSpecular0
+field nw::gfx::ResMaterialColor C0 u32 mPackedSpecular1
+field nw::gfx::ResMaterialColor C4 u32 mPackedConstants[6]
+field nw::gfx::ResMaterialData 24 nw::gfx::ResMaterialColor mColor
+field nw::gfx::ResTextureCombiner 0 s32 mConstantType
+field nw::gfx::ResTextureCombiner 4 u32 mCommands[4]
+field nw::gfx::ResTextureCombiner 14 u32 mConstantColor
+field nw::gfx::ResFragmentShader 1C s32 mBumpTexture
+field nw::gfx::ResFragmentShader 20 s32 mBumpMode
+field nw::gfx::ResFragmentShader 24 s32 mIsBumpRenormalize
+field nw::gfx::ResFragmentShader 2C nw::gfx::ResTextureCombiner mTextureCombiners[6]
+field nw::gfx::ResFragmentShader D4 u32 mAlphaTestCommands[2]
+field nw::gfx::ResFragmentShader DC u32 mCombinerBufferCommands[6]
+field nw::gfx::ResFragmentLighting 0 u32 mFlags
+field nw::gfx::ResFragmentLighting 4 s32 mLayerConfig
+field nw::gfx::ResFragmentLighting 8 s32 mFresnelConfig
+field nw::gfx::ResFragmentLighting C s32 mBumpTexture
+field nw::gfx::ResFragmentLighting 10 s32 mBumpMode
+field nw::gfx::ResFragmentLighting 14 s32 mIsBumpRenormalize
+field nw::gfx::ResLightingLookupTable 0 s32 mInput
+field nw::gfx::ResLightingLookupTable 4 s32 mScale
+field nw::gfx::ResImageLookupTable 8 bool mIsAbs
+field Dokan 60 PlayerBindPuppet* mPuppet
+field Dokan 64 Dokan* mExitDokan
+field Dokan 68 al::CameraTicket* mExitCamera
+field Dokan 6C DokanGuide* mDokanGuide
+field Dokan 70 sead::Quatf mStartQuat
+field Dokan 80 sead::Quatf mEndQuat
+field Dokan 90 sead::Vector3f mStartTrans
+field Dokan 9C sead::Vector3f mEndTrans
+field Dokan A8 sead::Vector3f mDokanTrans
+field Dokan B4 s32 mTouchTimer
+field Dokan B8 bool mIsSide
+field Dokan B9 bool mIsOutOnly
+field Dokan BA bool mIsPlayerComingOut
+field Dokan BB bool mIsInWater
+field Dokan BC s32 mGuideTimer
+field Dokan C0 DokanSwitchBType mSwitchBType
+field Gesso 98 sead::Vector3f mAreaNearestPos
+field Karon 64 WalkerStateChase* mChaseState
+field Karon 68 EnemyStateJumpOut* mJumpOutState
+field Karon 6C WalkerStateWander* mWanderState
+field Karon 70 al::AreaObjGroup* mAreaObjGroup
+field Karon 74 al::AreaObj* mAreaObj
+field Karon 78 sead::Vector3f unk78
+field Karon 84 sead::Vector3f mAreaNearestPos
+field Peach 60 PeachRope* mRope
+field Peach 64 al::JointLookAtController* mJointLookAtController
+field PoleGoal D0 Peach* mPeach
+field Luigi 60 sead::Quatf mInitQuat
+field Luigi 70 s32 mTurnStep
+field Luigi 74 s32 unk74
+field Luigi 78 s32 mActionType
+field Peach 68 bool mIsRescueEnabled
+field Gesso 8C sead::Vector3f mAreaTrans
+slot sead::Resource 0C void doPostCreate_()
+func 002E7460 void nw::eft::emitLineSameDivide(nw::eft::EmitterInstance* emitter)
+func 002E7554 void nw::eft::emitCircleSameDivide(nw::eft::EmitterInstance* emitter)
+func 002E7670 void nw::eft::emitSphereSameDivide(nw::eft::EmitterInstance* emitter)
+func 002E94F8 void nw::eft::emitBox(nw::eft::EmitterInstance* emitter)
+func 002E9714 void nw::eft::emitLine(nw::eft::EmitterInstance* emitter)
+func 002E7B80 u32* nw::eft::writeRotateNone(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7D00 u32* nw::eft::writeRotateX(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7D94 u32* nw::eft::writeRotateY(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7E28 u32* nw::eft::writeRotateZ(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7BC0 u32* nw::eft::writeRotateXYZ(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7764 u32* nw::eft::writeRotateNoneColor(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7944 u32* nw::eft::writeRotateXColor(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7A04 u32* nw::eft::writeRotateYColor(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E7AC4 u32* nw::eft::writeRotateZColor(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E77CC u32* nw::eft::writeRotateXYZColor(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E9060 u32* nw::eft::writeRotateNoneColorAnim(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E9260 u32* nw::eft::writeRotateXColorAnim(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E9340 u32* nw::eft::writeRotateYColorAnim(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E941C u32* nw::eft::writeRotateZColorAnim(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E90D8 u32* nw::eft::writeRotateXYZColorAnim(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E73FC u32* nw::eft::writeChildRotateNone(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* child)
+func 002E7EBC s32 nw::eft::moveSimpleFollowAll(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E80C8 s32 nw::eft::moveSimpleFollowNone(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E8358 s32 nw::eft::moveSimpleFollowPosition(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E8620 s32 nw::eft::moveComplexFollowAll(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E8930 s32 nw::eft::moveComplexFollowNone(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E8CAC s32 nw::eft::moveComplexFollowPosition(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002E9D7C nw::eft::PtclInstance::PtclInstance()
+func 002E9EA8 nw::eft::EditorModel::EditorModel(sead::Heap* heap, nw::eft::EditorSettings* settings, s32 index, nw::eft::EditorPreview* preview, nw::eft::EditorEmitterSetList* emitterSetList)
+func 002E9DB0 void nw::eft::EditorModel::reset()
+func 002F0344 S_002F0344* func_002F0344(S_002F0344* a0, sead::Heap* heap, nw::eft::EditorSettings* settings)
+func 002EB55C nn::gr::Texture* nw::eft::createTexture(sead::Heap* heap, void* image, const nw::eft::ResTexture* info)
+func 002EB798 nw::eft::Resource::Resource(sead::Heap* heap, nw::eft::ResHeader* header, s32 resourceId, nw::eft::System* system, s32 vramArea)
+func 002EC5D0 nw::eft::StripeHistory::StripeHistory()
+func 002F0B98 void al::MemorySystem::onAllocFailed(const sead::AllocFailedCallbackArg* arg)
+func 002F25C8 sead::Color4u8::Color4u8()
+func 002F2294 void sead::AudioMgr::finalize()
+func 002F3824 void nw::gfx::calcTextureMatrix(sead::Matrix44f* out, TextureMatrixMode mode, f32 scaleS, f32 scaleT, f32 rotate, f32 translateS, f32 translateT)
+func 002F3ABC void nw::gfx::sendMaterialShaderParameters(nw::gfx::ShaderContext* shaderContext, nw::gfx::ResShaderProgram* shaderProgram, nw::gfx::ResMaterialData* material)
+func 002F40A4 void nw::gfx::sendTextureCombiners(nw::gfx::ResFragmentShader* fragmentShader, nw::gfx::ResMaterialColor* color, bool isUseLightColor)
+func 002F49F4 void nw::gfx::sendTextureCoordinators(nw::gfx::Camera* camera, nw::gfx::ShaderContext* shaderContext, nw::gfx::ResMaterialData* material)
+func 002F4F38 void nw::gfx::sendLightingLookupTables(nw::gfx::ResFragmentLighting* lighting, nw::gfx::ResFragmentLightingTable* tables)
+func 002F5468 void nn::dbg::defaultResultPanicHandler()
+func 002F62F8 Dokan::Dokan(const sead::SafeString& name)
+func 002F5F14 void Dokan::exeReady()
+func 002F6154 void Dokan::exeMoveToExit()
+func 002F639C void Gesso::exeRecover()
+func 002F6B84 void Gesso::exeWait()
+func 002F6DC4 void Gesso::exeChase()
+func 002F7084 void Gesso::exeAttack()
+func 002F71F8 Gesso::Gesso(const sead::SafeString& name)
+func 002F81B0 Karon::Karon(const sead::SafeString& name)
+func 002F8080 void Karon::initNerveStates()
+func 002F7E9C bool Karon::isFaceToPlayer()
+func 002F8D24 Peach::Peach(const sead::SafeString& name)
+func 002F8BA8 void Peach::startGoalPoseWait()
+func 002F8B30 void Peach::startGoalPoseLast(bool isPlayerMini)
+func 002F995C void TreeA::calcCatchPose(const sead::Vector3f& trans, f32* height, f32* degree) const
+func 002FA0B8 bool PhotoJpegReader::readHeader(bool isThumbnail)
+func 002FA28C bool PhotoJpegReader::decode(JpegPixelFormat pixelFormat)
+func 002FA5A0 bool PhotoJpegEncoder::encode(bool isTwl)
+func 002FA934 PhotoJpegEncoder::PhotoJpegEncoder(const void* image, JpegPixelFormat pixelFormat, s32 width, s32 height)
+var 003F0EB8 sead::Vector3f* sSphereDivideDirections[8]
+var 0042643C f32 sParticleVertexStarts[8]
+var 0042645C f32 sBillboardVertexStarts[4]
+var 003E23C0 sead::HeapMgrDisposer* sHeapMgrDisposer
+var 003EF184 sead::AudioMgrDisposer* sAudioMgrDisposer
+var 003F14B4 u32 sLookupTableAbsRegister
+var 003F14B8 u32 sLookupTableInputRegister
+var 003F14BC u32 sLookupTableScaleRegister
+var 0042F684 WalkerStateParam sKaronWalkerParam
+var 0042F710 WalkerStateChaseParam sKaronChaseParam
+var 0042F6A4 WalkerStateWanderParam sKaronWanderParam
+var 0042F678 sead::Vector3f sKaronCoinOffset
+var 003AEBB0 u32 sTextureCoordinateConfigs[6]
+var 0042F5DC EnemyStateBlowDownParam sGessoBlowDownParam
+var 0042FCB8 PlayerBindEndParam sDokanBindEndParam
+local 002E7460 emissionNum=0,0.6.r1 outwardSpeed=b,0.5.s18 length=b,0.6.s19 rate=b,0.7.s16 rateStep=16,0.5.s17 z=24,0.0.s0 particle=1f,0.2.r1
+local 002E7554 emissionNum=0,0.7.r7 outwardSpeed=c,0.6.s16 radiusX=c,0.7.s17 radiusZ=c,0.8.s18 angle=c,0.11.r5 particle=1d,0.2.r1 sample=22,0.5.r0 angleFraction=22,0.7.s2 sampleRate=22,0.16.s2 angleSin=22,0.17.s0 angleCos=22,0.18.s1
+local 002E7670 emissionNum=0,0.7.r7 outwardSpeed=c,0.8.s16 radiusX=c,0.9.s17 radiusY=c,0.6.s3 radiusZ=c,0.3.s4 direction=c,0.15.r5 particle=1f,0.2.r1 directionX=24,0.2.s0 directionY=24,0.3.s2 directionZ=24,0.4.s1
+local 002E77CC angleZ=0,0.9.r8 angleY=0,0.10.r7 angleX=0,0.11.r9 sampleX=0,0.23.r1 sampleZ=0,0.24.r3 sampleY=0,0.46.r1 rateZ=0,0.30.s6 rateX=0,0.31.s0 rateY=0,0.42.s1 sinZ=0,0.40.s7 cosX=0,0.41.s9 sinX=0,0.51.s2 cosZ=0,0.52.s5 sinY=0,0.53.s3 cosY=0,0.59.s4
+local 002E7944 angleX=0,0.3.r3 sample=0,0.13.r1 rate=0,0.20.s2 sinX=0,0.24.s1 cosX=0,0.26.s0 green=0,0.30.s3 blue=0,0.31.s2
+local 002E7A04 angleY=0,0.3.r3 sample=0,0.13.r1 rate=0,0.20.s2 sinY=0,0.24.s1 cosY=0,0.27.s0 green=0,0.30.s2 blue=0,0.31.s3
+local 002E7AC4 angleZ=0,0.3.r3 sample=0,0.13.r1 rate=0,0.20.s2 sinZ=0,0.24.s1 cosZ=0,0.26.s0 green=0,0.30.s3 blue=0,0.31.s2
+local 002E7BC0 angleX=0,0.5.r3 angleZ=0,0.7.r7 angleY=0,0.12.r6 sampleX=0,0.22.r12 sampleZ=0,0.23.r3 sampleY=0,0.40.r2 rateX=0,0.25.s1 rateZ=0,0.27.s0 rateY=0,0.30.s7 sinZ=0,0.38.s3 cosX=0,0.39.s9 cosZ=0,0.41.s4 sinX=0,0.44.s2 sinY=0,0.47.s5 cosY=0,0.49.s6
+local 002E7D00 angleX=0,0.3.r1 sample=0,0.10.r1 rate=0,0.15.s2 sinX=0,0.25.s1 cosX=0,0.26.s0
+local 002E7D94 angleY=0,0.3.r1 sample=0,0.10.r1 rate=0,0.15.s2 sinY=0,0.20.s1 cosY=0,0.21.s0
+local 002E7E28 angleZ=0,0.3.r1 sample=0,0.10.r1 rate=0,0.15.s2 sinZ=0,0.21.s1 cosZ=0,0.22.s0
+local 002E7EBC direction=b38 alphaVelocity=19,1.0.s0 newX=0,0.16.s2 newY=0,0.19.s3 newZ=0,0.20.s4 scaleX=0,0.21.s17 scaleY=0,0.21.s18 gravityX=20,0.2.s1 gravityY=20,0.1.s0 gravityZ=20,0.3.s8 velocityX=26,0.22.s1 velocityY=26,0.23.s0 velocityZ=26,0.24.s2 hasTextureAnim=43,0.1.F0 scaleAge=4d,0.4.r0 directionX=66,0.16.s0
+local 002E80C8 direction=b38 alphaVelocity=1a,1.0.s0 newX=0,0.14.s6 newY=0,0.12.s7 newZ=0,0.13.s8 scaleX=0,0.21.s17 scaleY=0,0.21.s18 gravityX=21,0.3.s2 gravityY=21,0.2.s1 gravityZ=21,0.4.s0 velocityX=28,0.22.s2 velocityY=28,0.23.s1 velocityZ=28,0.24.s0 hasTextureAnim=45,0.1.F0 sendsParticleMatrix=63,0.3.F0 scaleAge=4f,0.4.r0 directionX=88,0.15.s0
+local 002E8358 direction=b38 alphaVelocity=18,1.0.s3 newX=0,0.15.s6 newY=0,0.6.s4 newZ=0,0.5.s5 scaleX=0,0.14.s17 scaleY=0,0.14.s18 gravityX=2e,0.1.s5 gravityY=2e,0.13.s3 gravityZ=2e,0.13.s4 velocityX=2e,0.27.s3 velocityY=2e,0.28.s0 velocityZ=2e,0.29.s1 hasTextureAnim=53,0.1.F0 sendsParticleMatrix=71,0.3.F0 scaleAge=5d,0.4.r0 directionX=96,0.15.s0
+local 002E8620 direction=b50 sentVectorNum=ad,1.0.r0 alphaVelocity=18,1.0.s5 oldX=0,0.18.s2 oldY=0,0.12.s23 oldZ=0,0.12.s24 scaleX=0,0.15.s3 scaleY=0,0.14.s18 gravityX=1f,0.2.s7 gravityY=1f,0.1.s5 gravityZ=1f,0.3.s6 velocityX=25,0.22.s19 velocityY=25,0.23.s20 velocityZ=25,0.24.s21 fieldData=69,0.3.r2 scaleAge=81,0.4.r0 moveX=9f,0.3.s2 moveY=9f,0.4.s1 moveZ=9f,0.5.s0
+local 002E8930 direction=b50 sentVectorNum=af,0.21.r0 alphaVelocity=18,1.0.s5 oldX=0,0.18.s2 oldY=0,0.12.s23 oldZ=0,0.12.s24 scaleX=0,0.15.s3 scaleY=0,0.14.s18 gravityX=1f,0.2.s7 gravityY=1f,0.1.s5 gravityZ=1f,0.3.s6 velocityX=25,0.22.s19 velocityY=25,0.23.s20 velocityZ=25,0.24.s21 fieldData=69,0.3.r2 scaleAge=81,0.4.r0 moveX=9f,0.3.s2 moveY=9f,0.4.s1 moveZ=9f,0.5.s0
+local 002E8CAC direction=b50 sentVectorNum=bd,0.22.r0 alphaVelocity=18,1.0.s6 oldX=0,0.18.s2 oldY=0,0.12.s23 oldZ=0,0.12.s24 scaleX=0,0.15.s3 scaleY=0,0.14.s18 gravityX=2e,0.9.s6 gravityY=2e,0.9.s7 gravityZ=2e,0.9.s8 velocityX=2e,0.25.s19 velocityY=2e,0.26.s20 velocityZ=2e,0.27.s21 fieldData=65,0.2.r2 scaleAge=8f,0.4.r0 moveX=ad,0.3.s2 moveY=ad,0.4.s1 moveZ=ad,0.5.s0
+local 002E9060 red=0,0.7.s5
+local 002E90D8 angleX=0,0.11.r9 angleZ=0,0.12.r8 angleY=0,0.15.r12 sampleX=0,0.24.r2 sampleZ=0,0.30.r1 sampleY=0,0.38.r2 rateX=0,0.32.s0 rateZ=0,0.33.s1 rateY=0,0.35.s2 cosX=0,0.44.s22 sinZ=0,0.45.s19 sinX=0,0.46.s17 cosZ=0,0.47.s21 sinY=0,0.48.s18 cosY=0,0.79.s9 blue=0,0.66.s6 green=0,0.70.s5
+local 002E9260 angleX=0,0.5.r0 sample=0,0.13.r0 rate=0,0.19.s0 sinX=0,0.22.s17 cosX=0,0.23.s16 green=0,0.34.s2 blue=0,0.35.s1
+local 002E9340 angleY=0,0.5.r0 sample=0,0.13.r0 rate=0,0.19.s0 sinY=0,0.22.s17 cosY=0,0.23.s16 green=0,0.34.s2 blue=0,0.35.s0
+local 002E941C angleZ=0,0.5.r0 sample=0,0.13.r0 rate=0,0.19.s0 sinZ=0,0.22.s17 cosZ=0,0.23.s16 green=0,0.34.s1 blue=0,0.35.s0
+local 002E94F8 emissionNum=0,0.8.r6 outwardSpeed=c,0.8.s16 sizeX=c,0.9.s17 sizeY=c,0.10.s18 sizeZ=c,0.11.s19 randomState=c,0.14.r5 particle=24,0.3.r1 axisRandom=2a,0.3.r2 sideRandom=2a,0.8.r0 randomIndex=2a,0.13.r3 randomVector=2a,0.19.r12 directionY=c,0.2.s5 directionZ=c,0.0.s6 directionX=c,0.1.s7 posX=5b,0.0.s5 posY=5b,0.1.s4 posZ=5b,0.2.s6 length=5b,0.6.s4 inverseLength=65,0.0.s0
+local 002E9714 emissionNum=0,0.7.r5 outwardSpeed=c,0.5.s16 length=c,0.6.s17 particle=19,0.2.r1
+local 002E9EA8 memory=0,0.78.r0
+local 002EB55C memory=0,0.5.r0 texture=9,0.12.r4 format=9,0.7.r5 wrapS=1c,1.0.r0 wrapT=24,1.0.r1 magFilter=2c,1.0.r2 minFilter=2c,1.1.r3 maxLod=3e,0.1.r0
+local 002EB680 oldDatas=b40 emitterSet=0,0.7.r1 count=d,0.0.r0 index=d,0.2.r2
+local 002EB798 allocFunc=b40 freeFunc=b3c area=70,0.3.r0 textureTable=0,0.28.r5 textureData=7a,0.5.r4 vramData=7a,0.4.r0 emitterSet=3a,0.5.r6 setHeader=3a,0.6.r0 setName=3a,0.10.r1 setData=3a,0.12.r0 emitter=56,0.1.r4 emitterData=5c,0.6.r0 loadedData=5c,0.15.r0
+local 002EBA58 freeFunc=b20 allocFunc=b1c vramArea=36,1.0.r5 emitterSet=a,0.3.r6 emitter=12,0.1.r5 emitterData=12,0.5.r0
+local 002EBC98 billboardValue=0,0.18.s0 red=0,0.20.s1 green=0,0.23.s2 blue=0,0.24.s3 centerX=3e,0.5.s4 centerY=3e,0.5.s5 stateCommand=df,0.0.r0 textureCommand=83,0.6.r0 combinerCommand=af,0.3.r0 fogCommand=b8,0.23.r0 constantColor=89,0.3.r4 fogMode=0,0.27.r2 alphaTestType=90,0.4.r6 colorReadType=90,0.8.r1 depthReadType=90,0.16.r6 depthWriteType=90,0.20.r7 lastDepthTestType=90,0.26.r1 alphaTest=90,0.9.r7 depthBufferRead=90,0.21.r6 combinerCommands=b8,0.3.r1 combinerWord=b8,0.10.r14 lastCombinerType=b8,0.2.r12
+local 002EC0B0 isEmitting=11,1.0.r1 frame=24,0.3.r0 emissionPointNum=39,0.3.F0 pointIndex=48,0.0.r1 oldParticles=40,0.1.r5 newParticle=40,0.5.r0 firstParticle=7d,0.3.F0 particle=83,0.8.r6 headParticle=96,0.0.r0 stateEnd=83,0.7.r0 vertexCommand=83,0.9.r5 lastCommand=12f,0.17.r2 batchNum=83,0.12.r9 particleNum=83,0.13.k-56 directionNum=ae,0.12.r0 attributeEnd=c8,0.34.r0 newFade=1d,0.0.s0 scaleX=ae,0.22.s0 scaleY=ae,0.23.s1 alpha=ae,0.24.s2 system=0,0.9.r2 vertexStart=f4,0.5.r0 directionVertexStart=c8,0.4.r0
+local 002F1800 heapMgr=8,0.2.r0
+local 002F1ABC node=a,0.1.r6 task=a,0.0.r4 destroyableNode=26,0.0.r0 destroyableTask=31,0.0.r4
+local 002F21B4 audioMgr=8,0.2.r0
+local 002F2944 resourceMgr=0,0.6.r4
+local 002F2994 resourceMgr=0,0.4.r0
+local 002F2B0C node=5,0.0.r4
+local 002F2F94 parentHeap=0,0.2.F0 newSize=16,0.5.r6 result=4,1.0.r0 isLockEnabled=a,1.0.r1 tailParent=33,0.6.r0 headParent=16,0.6.r0
+local 002F3104 isLockEnabled=0,0.4.r1
+local 002F3194 arg=b30 address=64,0.2.r8 allocSize=10,0.1.r7 absAlignment=10,0.2.r0 alignmentError=14,0.1.F0 isLockEnabled=21,0.3.r1 allocAlignment=2a,0.2.r0 heapMgr=0,0.4.r0 newHead=31,0.5.r0
+local 0036F30C absAlignment=2,1.0.r6 alignmentError=4,0.1.F0 isLockEnabled=c,1.0.r1 alignedHead=11,0.3.r0
+local 0036F394 dataStart=4,1.0.r3
+local 002F348C byteNum=0,0.2.r1 tableValue=c,0.0.r2 halfValue=f,1.0.r3 crc=1c,0.2.r2 bytes=20,0.1.r0 firstByte=23,0.0.r12 pairNum=28,0.0.r1 tableIndex=2a,0.4.r4 secondByte=2a,0.5.r12 firstCrc=2a,0.8.r2
+local 002F3584 threadMgr=8,0.2.r0
+local 002F3824 angleIndex=0,0.8.s0 sinOut=b30 cosOut=b2c sinOut2=b1030 cosOut2=b102c sinOut3=b2030 cosOut3=b202c mayaCos=5d,0.10.s5 mayaSin=5d,0.12.s6 softimageCos=3d,0.3.s0 softimageSin=3d,0.8.s1 maxSin=5d,0.4.s0 maxCos=5d,0.4.s1 shiftS=5d,0.9.s2 shiftT=5d,0.14.s1
+local 002F3ABC isParameterSet=b70 symbols=19,1.0.r8 parameters=1b,0.1.r0 parametersEnd=20,0.1.r7 item=66,0.12.r0 parameterEntry=b7,0.0.r4 symbolIndex=2c,0.0.r5 symbolEntry=30,0.0.r0 registerIndex=38,0.0.r1 vertexParameter=91,1.0.r0 vertexType=93,0.1.r1 geometryParameter=40,1.0.r1 geometryType=42,0.1.r0 nextCommand=66,0.11.r1 defaultSymbolEntry=e7,0.0.r0 defaultRegister=ef,0.0.r2 isGeometry=f2,0.1.F0 defaultType=f2,0.2.r1
+local 002F40A4 constantColor=24,0.0.r1 combiner=b,0.3.r0
+local 002F4F38 noDistribution0=0,0.7.F0 noDistribution1=a,0.2.F0 noReflectance=e,0.2.F0 isReflectance=10,1.0.r5 fresnelConfig=12,0.0.r0 isFresnel=14,0.0.k-40 reflectanceR=19,1.0.r1 reflectanceG=41,1.0.r1 reflectanceB=6a,1.0.r1 distribution0=93,1.0.r1 distribution1=ba,1.0.r1 fresnel=e2,1.0.r1 reflectanceRTable=115,1.0.r0 reflectanceGTable=11a,1.0.r0 reflectanceBTable=72,1.0.r0 distribution0Table=9b,1.0.r0 distribution1Table=c2,1.0.r0 fresnelTable=eb,1.0.r0 reflectanceRType=23,0.0.r2 reflectanceGType=4b,0.0.r2 reflectanceBType=74,0.0.r2 distribution0Type=9d,0.0.r2 distribution1Type=c4,0.0.r2 fresnelType=ed,0.0.r2
+local 002F5478 soundInfo=b38 isLoaded=23,0.1.r5
+local 002F5668 playerFront=b28 front=b3c result=6d,0.1.r0
+local 002F49F4 textureMatrix=b138 projectionOffsets=bf8 calculatedMatrix=be8 sourceCoordinates=ba8 coordinateConfigs=b98 projectionMatrix=b80 nextCommand=116,0.6.r0 configCommand=0,0.25.r1 boolConstants=0,0.34.r0 boolConstants2=27,0.1.r0 index=132,0.0.r5 isProjected=8a,0.10.k-76 coordinator=38,0.4.r4 mappingMethod=69,0.1.r0 offsetIndex=81,0.1.F0 nearDistance=33,0.4.s16 farDistance=33,0.1.s17 farDistance2=99,0.13.s21 projectionType=99,0.22.r0 scale=b6,0.3.s20 depthScale=d3,0.1.s0 registerCommand=104,0.1.r2 rowNum=104,0.5.r4
+local 002F2294 module=1d,0.1.r4
+local 002F5930 isGuide=b34 isSideName=0,0.4.r0 isOutOnlyName=11,0.2.r0 archiveName=22,1.0.r0 trans=24,0.9.r0 lastDokan=8c,0.7.r7 linkNum=4e,0.7.r0 newDokan=69,0.7.r0 isSynced=b7,0.1.r0
+local 002F5C9C actionName=b68 front=b3c upVelocity=b28 frontVelocity=b1028 velocitySum=b2028 velocity=b48 frontSpeed=36,1.0.s0 upSpeed=36,1.1.s1 isEnd=17,0.1.r0 isFirst=0,0.2.r0
+local 00345448 isFirst=0,0.2.r0 isEnd=14,0.1.r0
+local 002F5F14 actionName=b50 up=b44 front=b1044 back=b38 puppetQuat=b28 puppetTrans=b18 trans=b,0.7.r0 isFirst=0,0.1.r0 isOver=63,0.22.r0
+local 002F6154 actionName=b30 exitQuat=b28 dokanQuat=10,0.1.r0 exitTrans=b18 isFirst=0,0.1.r0
+local 002F69CC trans=0,0.18.r0 blowDownState=2a,0.1.r0
+local 003456A4 trans=9,0.3.r0
+local 002F639C floorPos=b7c down=b54 floorArrow=b64 arrowStart=b70 upOffset=b88 trans=10,0.27.r5 isFloor=10,0.52.r5 step=10,0.54.r0 homeDir=b3098 gravity=58,0.18.r0 gravityUp=b48 homeX=58,0.32.s0 homeY=58,0.34.s1 homeZ=58,0.34.s2 upVelocity=b3c homeVelocity=b1030 heightDistance=ac,0.6.s0
+local 002F6B84 floorPos=b5c down=b38 floorArrow=b44 arrowStart=b50 upOffset=b68 trans=f,0.23.r5 isFloor=f,0.48.r5 step=f,0.50.r0 upVelocity=b302c
+local 002F6DC4 step=10,0.3.r0 strokeStep=10,0.11.r0 playerTrans=1f,0.0.r0 targetPos=b24 targetDir=b3c velocity=b30 trans=47,0.1.r0 isOutOfArea=53,0.3.r0 attackTrans=68,0.1.r0 attackPlayerTrans=68,0.3.r0 gravity=73,0.1.r0 up=b1058
+local 002F7084 playerTrans=7,0.6.r5 playerDir=b48 velocity=b20 trans=2b,0.3.r0
+local 002F7B04 result=7e,0.5.r0
+local 002F7E9C isPlayerStatue=0,0.1.r0 playerTrans=6,0.1.r5 playerDir=b28 front=15,0.1.r0 cosine=15,0.11.s0
+local 002F8080 chaseMemory=0,0.5.r0 chaseState=0,0.6.r5 wanderMemory=21,0.2.r0 wanderState=21,0.3.r5
+local 00345A78 coinPos=b20
+local 00345B18 isFirst=0,0.2.r0 playerTrans=b,0.1.r5 playerDir=b24 friction=1c,1.0.s16 speedScale=1e,0.4.s2 accel=23,1.0.s1 isOver=37,0.2.r0
+local 00345C8C trans=9,0.3.r0
+local 00345DB0 trans=10,0.1.r0 isOutOfArea=18,0.3.r0
+local 00345FAC isInLava=c,0.1.r0 front=26,0.1.r0 isInSight=26,0.11.r0
+local 003460E8 front=2f,0.1.r0 isInSight=2f,0.11.r0
+local 00346250 isEnd=a,0.3.r0 front=21,0.1.r0 isInSight=21,0.11.r0
+local 002F84F4 isRollingAttack=54,0.1.r0 playerPos=59,0.0.r0 playerY=59,0.7.G0 trans=59,0.3.r0
+local 002F86EC isBody=e,0.2.r0 playerPos=14,0.0.r0 playerY=14,0.7.G0 trans=14,0.3.r0
+local 002F87D0 actionType=b44 actionType2=0,0.27.r0 onSwitchOn=b28 onSwitchOff=b40 quat=0,0.14.r0
+local 003463DC isFirst=0,0.2.r0 playerTrans=a,0.1.r5 front=b28 isFacing=17,0.4.r0 targetTrans=1f,0.1.r5 playerDir=b1028
+local 003465A0 isFirst=0,0.2.r0 playerTrans=c,0.1.r5 front=b28 isFacing=19,0.4.r0 targetTrans=2b,0.1.r5 playerDir=b1028 waitStep=21,0.1.r0
+local 003466B4 isFirst=0,0.2.r0 playerTrans=c,0.1.r5 front=b20 seenStep=24,0.1.r0
+local 002F89D8 result=18,0.0.r0
+local 002F8BC0 rope=0,0.15.r0 down=b30
+local 00346958 frameMax=8,0.3.s16 side=b20
+local 00346A00 side=b18
+local 002F8B30 quat=0,0.3.r6
+local 003176D0 quat=9,0.1.r0 type=9,0.6.r0 isMini=3a,0.10.r5
+local 002F96DC degree=1b,0.5.s0 degreeStep=1b,0.2.r0 radian=24,0.0.s18 offsetX=24,0.3.s16 offsetY=24,0.7.s17 offsetZ=24,0.10.s2 coinPos=b40
+local 002F995C up=b40 difference=b28 toTrans=b34 horizontalDir=b4c front=b60 cosine=2a,0.19.s16 cross=b1028 angle=2a,0.30.s0
+local 002FA088 twlError=b8 sdmcError=bc
+local 002FA0B8 isRead=12,0.5.r0 isShrink=1d,1.0.r0 width=21,0.2.r5 fullWidth=2b,0.0.r3 fullHeight=2b,0.1.r12 shift=2b,0.2.r1
+local 002FA1B0 isRead=11,0.5.r0 width=1e,0.2.r4 fullWidth=1e,0.5.r3 fullHeight=1e,0.6.r12 shift=1e,0.7.r1
+local 002FA28C decodedSize=8e,0.11.r0 isRead=15,0.8.r0 width=21,0.2.r8 pictureHeight=21,0.6.r9 shrunkHeight=21,0.7.r5 pictureWidth=21,0.9.k-52 isShrink=2d,1.0.r0 shrunkWidth=2f,0.0.r6 fullWidth=37,0.0.r2 fullHeight=37,0.1.r3 shift=37,0.2.r1 roundUp=4a,0.1.r0 minWidth=52,1.0.r0 widthLimit=57,1.0.r0 minHeight=5c,1.0.r0 heightLimit=61,1.0.r0 shiftLimit=66,1.0.r0 neededHeight=6b,0.2.r1 neededWidth=6b,0.4.r0 neededSize=7d,0.0.r0 isFitting=81,1.0.r0
+local 002FA5A0 dateTimeText=b15c dateTime=b148 dsiData=b140 encoder=b134 blockWidth=73,1.0.r7 blockHeight=7c,1.0.r8 isRetry=ca,1.0.r10 workBufferSize=20,0.4.r4 workBuffer=20,0.11.r0 widthRest=82,0.2.r1 heightRest=93,0.2.r1 hasThumbnail=ae,1.0.r3 encodedSize=b0,0.11.r0 error=be,0.1.r0

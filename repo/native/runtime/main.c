@@ -16,7 +16,7 @@
  *   --module      the recompiled code (default user/nl/recomp/nl_aot.dll, libnl_aot.so on Linux)
  *   --input=none  never open real input devices (headless runs)    --mute  no audio output
  *   --scale=N     initial window scale (default 2); display options as in video.c (--layout=..., --filter=...)
- *   --fps=N       30, 60, 90, 120 or 144 frames per second (default: the settings' frame rate)
+ *   --fps=N       30, 60, 90, 120, 144, 165 or 240 frames per second, 1000 the display's (default: the settings' frame rate)
  *   --preload-shaders=off   do not build the shaders of earlier sessions at start-up (pwr_shaders.bin)
  *   --settings    the player's settings (default user/nl/settings.ini, or ../nl/settings.ini from user/native)
  *   --texture-pack <folder>   a texture pack to use (repeatable, highest priority first; the launcher passes the enabled ones)
@@ -222,7 +222,7 @@ bad:
 
 static int exists(const char *p) { struct stat st; return stat(p, &st) == 0; }
 
-/* 30 (the game's own), 60, 90, 120 or 144 FPS. Super Mario 3D Land advances by a fixed step a frame and draws 30 frames
+/* 30 (the game's own), 60, 90, 120, 144, 165 or 240 FPS, or the display's rate. Super Mario 3D Land advances by a fixed step a frame and draws 30 frames
    a second, two of the 3DS's 60 Hz VBlanks each, in play and in its cutscenes alike (measured 2026-12-05: 30 touch-screen
    and 60 top-screen transfers a second, two eyes; until then this said 60 in play). The VBlank stays at 60 Hz (main()'s
    loop: Samus Returns' 30 FPS mode, a VBlank every other tick, had run it at half speed); at 30 each frame shows as it is,
@@ -265,11 +265,13 @@ static int display_timing(double *period, double *vblank) { (void)period; (void)
    judder that came and went, #49), and when DWM's clock is the window's display's: DWM times the desktop's composition,
    which with several monitors (or VRR) need not be the one the game is on (its refresh from SDL, video.c). */
 double video_display_hz(void);
+static void rate_follow(void);
 static double next_tick(double next, int fps) {
     double step = fps > 60 ? 1.0 / fps : 1.0 / 60.0;
     static int off = -1; if (off < 0) off = getenv("PWR_NO_DISPLAY_SYNC") != NULL;
     static double period, vblank, checked; static int ok, logged;
     double t = now_s();
+    static double followed; if (t - followed > 0.5) { followed = t; rate_follow(); }
     if (!off && t - checked > 0.5) {
         checked = t; ok = display_timing(&period, &vblank);
         const double hz = video_display_hz();
@@ -288,11 +290,26 @@ static double next_tick(double next, int fps) {
 
 /* the settings overlay: the frame rate while playing, Restart (NL_EXIT_RESTART: the launcher starts it again) and Quit */
 static volatile int g_fps = 60, g_exit = -1;
-static int fps_choice(int fps) { return fps >= 144 ? 144 : fps >= 120 ? 120 : fps >= 90 ? 90 : fps >= 60 ? 60 : 30; }   /* (30: the game's own) */
+#define FPS_DISPLAY 1000   /* the refresh rate of the display the window is on (nl/frame_rate.h Display, #40): 60 while it isn't known */
+static int fps_asked = 60;    /* the rate chosen */
+static int fps_choice(int fps) {
+    static const int rates[] = { 240, 165, 144, 120, 90, 60 };
+    fps_asked = fps;
+    if (fps == FPS_DISPLAY) {
+        const double hz = video_display_hz();
+        return hz < 60 ? 60 : hz > 500 ? 500 : (int)(hz + 0.5);
+    }
+    extern int video_rate_cap(int fps);
+    for (int i = 0; i < 6; i++) if (fps >= rates[i]) { const int cap = video_rate_cap(rates[i]); return cap ? cap : rates[i]; }
+    return 30;   /* (the game's own) */
+}
 void main_set_frame_rate(int fps) {
     fps = fps_choice(fps);
     g_fps = set_frame_rate(fps);
     video_set_fps(g_fps);
+}
+static void rate_follow(void) {   /* the window came up or went to another display, the display's rate or V-Sync changed */
+    if (fps_choice(fps_asked) != g_fps) main_set_frame_rate(fps_asked);
 }
 /* Power-saving waits: the GX worker (gsp.c) and every precise sleep (kernel.c k_sleep_ns) wait without spinning, and the
    frame limit leaves a millisecond more before the VBlank (set_frame_rate). By default with 4 processor threads or fewer. */
@@ -1079,6 +1096,7 @@ int main(int argc, char **argv) {
     { extern void nl_sm3dl_rumble_install(void); nl_sm3dl_rumble_install(); }   /* vibration at Mario's death (#17) */
     { extern void nl_sm3dl_fixes_install(void); nl_sm3dl_fixes_install(); }   /* a job request queued twice mended (nl/screen.cpp) */
     nl_coop_install();   /* two players (nl/coop.cpp) */
+    { extern void nl_camera_lock_install(void); nl_camera_lock_install(); }   /* (nl/camera_lock.cpp) */
     { extern void nl_vsync_test_install(void); nl_vsync_test_install(); }   /* PWR_NL_VSYNC (nl/gx_trace.cpp) */   /* command lists copied as the game queues them (gsp.c) */
     k_init();
     dsp_set_volume(g_mute ? 0.f : (float)volume / 100.f);
@@ -1115,7 +1133,7 @@ int main(int argc, char **argv) {
         fprintf(stderr, "native: the main thread at the game's threads' priority (nice -8)%s\n", r == 0 ? "" : ": not allowed, left at SDL's -4");
     }
 #endif
-    double next = now_s(), last_stat = next; unsigned frames = 0;
+    double next = now_s(), last_stat = next, vb_acc = 0; unsigned frames = 0;
     while (!*done && g_exit < 0) {
         {   /* PWR_HITCH (gsp.c): the longest pass of this loop between two game frames */
             extern double g_main_iter_max_ms; static double prev; double t = now_s();
@@ -1142,7 +1160,7 @@ int main(int argc, char **argv) {
             static int off = -1, keeping_up = 1, good, told; static unsigned tick, window, swaps;
             if (off < 0) off = getenv("PWR_VBLANK60") != NULL;
             int deliver = 1;
-            static double vb_acc;   /* above 60 FPS the loop ticks faster than 60 Hz: the game's VBlank at 60 Hz still */
+            /* above 60 FPS the loop ticks faster than 60 Hz: the game's VBlank at 60 Hz still */
             if (fast_forward) vb_acc = 0;   /* (fast-forward: a VBlank every tick, the ticks 3 times as often: below) */
             else if (fps > 60) { vb_acc += 60.0 / fps; deliver = vb_acc >= 1.0; if (deliver) vb_acc -= 1.0; }
             else vb_acc = 0;
@@ -1232,6 +1250,12 @@ int main(int argc, char **argv) {
                             : next_tick(next, fps);   /* VBlank at the frame rate above 60 (the game waits for it); the display's when that is the rate */
         stage_set(STAGE_MAIN, NULL);
         double t = now_s();
+        if (fps > 60 && !fast_forward && (t - next) * fps > 2) {   /* the pictures between take longer than their ticks: those left
+                out, the game's VBlanks kept (one a tick below): it had slowed down with the pictures (2026-12-29) */
+            const double n = floor((t - next) * fps);
+            next += n / fps; vb_acc += n * 60.0 / fps;
+            if (vb_acc > 3) vb_acc = 3;   /* (a stall isn't caught up with) */
+        }
         if (next > t) k_sleep_ns((int64_t)((next - t) * 1e9));   /* to the microsecond: the game's frame limiter wakes just before it */
         else if (t - next > 0.25) next = t;          /* fell behind: don't try to catch up */
         if (t - last_stat >= 2.0) {
@@ -1271,6 +1295,7 @@ int main(int argc, char **argv) {
             fi_stats(fi_asked, fi_missed, fi_missed_begun, fi_missed_behind); fi_asked = fi_missed = fi_missed_begun = fi_missed_behind = 0;
             missed_line();
             if (!video_gl()) gx_line(g_gsp_top_swaps - block_swaps);
+            { extern void pica_vk_pipes_line(void); if (!video_gl()) pica_vk_pipes_line(); }
             {   /* the main thread's waits in presenting, per presented frame (video.c) */
                 extern double g_vid_wait_fence, g_vid_wait_acquire, g_vid_wait_present, g_vid_wait_queue_gx, g_vid_gap_min, g_vid_gap_max; extern unsigned g_vid_gx_kept;
                 static unsigned last_presented, last_kept;

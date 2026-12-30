@@ -1,0 +1,28 @@
+#pragma once
+
+
+class Koopa;
+class KoopaSequenceLv3NrvDemoBattleEnd;
+class KoopaSequenceLv3NrvDemoBattleMiddle;
+class KoopaSequenceLv3NrvDemoBattleStart;
+class KoopaSequenceLv3NrvFireLong;
+class KoopaSequenceLv3NrvFireNear;
+class KoopaSequenceLv3NrvHipDrop;
+class KoopaSequenceLv3NrvJump;
+class KoopaSequenceLv3NrvTailAttack;
+class KoopaSequenceLv3NrvTurn;
+class KoopaSequenceLv3NrvWait;
+namespace al { class NerveStateBase; }
+
+namespace rp { al::NerveStateBase* createKoopaStateHipDrop(Koopa* koopa); } // 001425F8
+
+extern KoopaSequenceLv3NrvWait sKoopaSequenceLv3NrvWait;
+extern KoopaSequenceLv3NrvDemoBattleStart sKoopaSequenceLv3NrvDemoBattleStart;
+extern KoopaSequenceLv3NrvDemoBattleMiddle sKoopaSequenceLv3NrvDemoBattleMiddle;
+extern KoopaSequenceLv3NrvDemoBattleEnd sKoopaSequenceLv3NrvDemoBattleEnd;
+extern KoopaSequenceLv3NrvTailAttack sKoopaSequenceLv3NrvTailAttack;
+extern KoopaSequenceLv3NrvHipDrop sKoopaSequenceLv3NrvHipDrop;
+extern KoopaSequenceLv3NrvFireNear sKoopaSequenceLv3NrvFireNear;
+extern KoopaSequenceLv3NrvFireLong sKoopaSequenceLv3NrvFireLong;
+extern KoopaSequenceLv3NrvJump sKoopaSequenceLv3NrvJump;
+extern KoopaSequenceLv3NrvTurn sKoopaSequenceLv3NrvTurn;

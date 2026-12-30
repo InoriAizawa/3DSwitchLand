@@ -17,11 +17,32 @@ uint8_t *g_mem;
 #ifdef _WIN32
 /* Windows: the 4 GiB are only reserved; a page is committed (zero-filled) the first time anything touches it, as Linux's
    MAP_NORESERVE does, so the commit charge stays near what the game uses */
+static int stray_log;
+static int first_log;
 static LONG CALLBACK commit_on_touch(EXCEPTION_POINTERS *e) {
     EXCEPTION_RECORD *r = e->ExceptionRecord;
     if (r->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || r->NumberParameters < 2) return EXCEPTION_CONTINUE_SEARCH;
     uint8_t *a = (uint8_t *)r->ExceptionInformation[1];
-    if (a < g_mem || a >= g_mem + ((size_t)1 << 32)) return EXCEPTION_CONTINUE_SEARCH;
+    if (a < g_mem || a >= g_mem + ((size_t)1 << 32)) {
+        if (first_log) {   /* PWR_FAULT_LOG=1 (a test): every fault elsewhere as it happens, also one whose crash report never comes (a stack Windows can't walk) */
+            HMODULE m = NULL; char path[MAX_PATH] = "?"; ULONG_PTR lo, hi; GetCurrentThreadStackLimits(&lo, &hi);
+            if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)r->ExceptionAddress, &m)) GetModuleFileNameA(m, path, sizeof path);
+            char line[600]; const int n = snprintf(line, sizeof line, "fault: %s %p at %p (%s+0x%llx), thread %lu, rsp %llx of %llx-%llx\n", r->ExceptionInformation[0] ? "write/run" : "read", (void *)a, r->ExceptionAddress,
+                path, (unsigned long long)((uintptr_t)r->ExceptionAddress - (uintptr_t)m), GetCurrentThreadId(), (unsigned long long)e->ContextRecord->Rsp, (unsigned long long)lo, (unsigned long long)hi);
+            DWORD out; WriteFile(GetStdHandle(STD_ERROR_HANDLE), line, (DWORD)n, &out, NULL);
+            const HANDLE f = CreateFileA("fault.txt", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_ALWAYS, 0, NULL); WriteFile(f, line, (DWORD)n, &out, NULL);
+            const uint64_t *sp = (const uint64_t *)e->ContextRecord->Rsp;
+            for (int i = 0; i < 400 && (uintptr_t)(sp + i) + 8 <= hi && (uintptr_t)sp >= lo; i++) {   /* what looks like a return address, by module */
+                HMODULE w = NULL; if (sp[i] < 0x10000 || !GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)sp[i], &w)) continue;
+                GetModuleFileNameA(w, path, sizeof path); const char *b = strrchr(path, '\\');
+                const int k = snprintf(line, sizeof line, "   +%x %s+0x%llx\n", i * 8, b ? b + 1 : path, (unsigned long long)(sp[i] - (uintptr_t)w)); WriteFile(f, line, (DWORD)k, &out, NULL);
+            }
+            CloseHandle(f);
+        }
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+    if (a - g_mem >= 0x20000000 && stray_log)   /* PWR_STRAY=1: memory no game was given, zeros here and a crash on the Switch (#50) */
+        fprintf(stderr, "stray: %s %08llx from %p\n", r->ExceptionInformation[0] ? "write" : "read", (unsigned long long)(a - g_mem), r->ExceptionAddress);
     uint8_t *chunk = g_mem + (((size_t)(a - g_mem)) & ~(size_t)0xffff);
     return VirtualAlloc(chunk, 0x10000, MEM_COMMIT, PAGE_READWRITE) ? EXCEPTION_CONTINUE_EXECUTION : EXCEPTION_CONTINUE_SEARCH;
 }
@@ -29,8 +50,11 @@ static LONG CALLBACK commit_on_touch(EXCEPTION_POINTERS *e) {
 
 int rt_mem_init(void) {
 #ifdef _WIN32
-    g_mem = VirtualAlloc(NULL, (SIZE_T)1 << 32, MEM_RESERVE, PAGE_READWRITE);
+    /* (PWR_SHADOW, a test: with a list of the written pages, shadow_check.h) */
+    g_mem = VirtualAlloc(NULL, (SIZE_T)1 << 32, MEM_RESERVE | (getenv("PWR_SHADOW") ? MEM_WRITE_WATCH : 0), PAGE_READWRITE);
     if (!g_mem) return -1;
+    stray_log = getenv("PWR_STRAY") != NULL;
+    first_log = getenv("PWR_FAULT_LOG") != NULL;
     AddVectoredExceptionHandler(1, commit_on_touch);
     return 0;
 #elif defined(__SWITCH__)

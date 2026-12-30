@@ -1,0 +1,522 @@
+class C_003D83A8 nw::gfx::AimTargetViewUpdater
+class C_003D8450 nw::gfx::LookAtTargetViewUpdater
+class C_003D8360 nw::gfx::RotateViewUpdater
+class C_003D852C nw::gfx::PerspectiveProjectionUpdater
+class C_003D83F0 nw::gfx::OrthoProjectionUpdater
+class C_003D84A0 nw::gfx::FrustumProjectionUpdater
+class C_003D82D0 nw::gfx::BasicSkeleton
+class C_003D8294 nw::gfx::SkeletonUpdater
+class C_003EF6C8 nw::gfx::ShapeSetupTable
+class C_003F1A8C nw::gfx::TextureMapperSetupTable
+class S_002A5A00 nw::gfx::ResAimTargetViewUpdater
+class S_002A6AF8 nw::gfx::ResLookAtTargetViewUpdater
+class S_002A3BE8 nw::gfx::ResRotateViewUpdater
+class S_002A5D78 nw::gfx::ResOrthoProjectionUpdater
+class S_002A7824 nw::gfx::ResFrustumProjectionUpdater
+class S_002A7C40 nw::gfx::ResPerspectiveProjectionUpdater
+class S_002A2C94_ nw::gfx::ResSkeleton
+class S_002A5674 nw::gfx::ResBone
+class S_002A9E6C_0 nw::gfx::ResPrimitive
+class S_002AAC64_0 nw::gfx::ResPrimitiveSet
+class S_002B3938_ nw::gfx::ResIndexStream
+class S_002A9348 nw::gfx::ResReferenceShader
+class S_002AC600 nw::gfx::ResTextureCoordinator
+same S_00338D78_8 nw::gfx::ResSkeleton
+same S_002A9DBC_0 nw::gfx::ResPrimitive
+same S_002B3494 nw::gfx::BasicSkeleton
+same S_002A2C94 nw::gfx::TransformPose
+same S_002A5674_ nw::gfx::CalculatedTransform
+same S_002A3C3C sead::Matrix34f
+same S_002A5A54 sead::Matrix34f
+same S_002A6C2C sead::Matrix34f
+same S_002A5DF0_ sead::Matrix34f
+same S_002A789C_ sead::Matrix34f
+same S_002A7DC4_ sead::Matrix34f
+same S_002A3C3C_ sead::Vector3f
+same S_002A5A54_ sead::Vector3f
+same S_002A6C2C_ sead::Vector3f
+same S_002CC57C sead::Vector3f
+same S_002A5DF0 sead::Matrix44f
+same S_002A789C sead::Matrix44f
+same S_002A7DC4 sead::Matrix44f
+same S_002A5A08 nw::gfx::AimTargetViewUpdater
+same S_002A6BE0 nw::gfx::LookAtTargetViewUpdater
+same S_002A3BF0 nw::gfx::RotateViewUpdater
+same S_002A5D80 nw::gfx::OrthoProjectionUpdater
+same S_002A782C nw::gfx::FrustumProjectionUpdater
+same S_002A7D54 nw::gfx::PerspectiveProjectionUpdater
+same S_002A506C nw::gfx::WorldMatrixUpdater
+same S_002A27C0 nw::gfx::SkeletonUpdater
+same S_002A92D0_0 nw::gfx::ResTexture
+same S_002ACB7C nw::gfx::ResSeparateDataShape
+same S_002AB448_0 nw::gfx::ResVertexStream
+same S_002ABE20_0 nw::gfx::ResFragmentLightingTable
+same S_002AC224__0 nw::gfx::ResFragmentLightingTable
+same S_002A1548_ nw::os::IAllocator
+same S_002AD134 nw::os::IAllocator
+same S_002AD244_ nw::os::IAllocator
+same S_002AD3C4 nw::os::IAllocator
+same S_002AAD9C_0 nw::gfx::ResTextureMapper
+same S_002AC600_ nw::gfx::ResTextureCoordinator
+same S_002A1548 nw::gfx::HemiSphereLight
+same S_002A1548_8 nw::gfx::ResHemiSphereLight
+same S_002A1548_148 nw::gfx::ResHemiSphereLight
+same S_0022E734_ nw::gfx::ResPixelBasedTexture
+same S_002AA13C_ nw::gfx::ResReferenceTexture
+same S_002AA13C nw::os::IAllocator
+same S_002B3938 nw::gfx::CommandBuffer
+enum Library/Nw/TextureMappingMethod s32 { cTextureMappingMethod_Uv = 0, cTextureMappingMethod_CameraCube = 1, cTextureMappingMethod_CameraSphere = 2, cTextureMappingMethod_Projection = 3, cTextureMappingMethod_Shadow = 4, cTextureMappingMethod_ShadowCube = 5 }
+enum Library/Nw/SkeletonScalingRule s32 { cSkeletonScalingRule_Standard = 0, cSkeletonScalingRule_Maya = 1, cSkeletonScalingRule_Softimage = 2 }
+enum Library/Nw/ViewUpdaterKind s32 { cViewUpdaterKind_AimTarget = 0, cViewUpdaterKind_LookAtTarget = 1, cViewUpdaterKind_Rotate = 2 }
+enum Library/Nw/ProjectionUpdaterKind s32 { cProjectionUpdaterKind_Perspective = 0, cProjectionUpdaterKind_Ortho = 1, cProjectionUpdaterKind_Frustum = 2 }
+struct nw::gfx::ResSkeletalModel E4 nw::gfx::ResModel
+struct nw::gfx::ResHemiSphereLight E8 nw::gfx::ResTransformNode
+struct nw::gfx::ResSceneEnvironmentSetting 30
+struct nw::gfx::RenderTargetDescription 20
+size S_002AC600 58
+size C_003D8224 17C
+size C_003D83A8 10
+size C_003D8450 10
+size C_003D8360 10
+size C_003D852C 20
+size C_003D83F0 20
+size C_003D84A0 20
+size C_003D82D0 60
+size C_003D8294 8
+size C_003D8398 8
+size C_003D8474 3C
+size C_003D8260 188
+size C_003D81BC 234
+size S_002A5A00 18
+size S_002A6AF8 20
+size S_002A3BE8 14
+size S_002A5D78 1C
+size S_002A7824 1C
+size S_002A7C40 14
+size S_002A9348 20
+size S_002B3938_ 28
+size S_002A9E6C_0 18
+file C_003D81BC Library/Nw/SkeletalModel
+file C_003D8224 Library/Nw/HemiSphereLight
+file F_002A1CBC Library/Nw/ParticleEmitterCreate
+file C_003D8260 Library/Nw/ParticleEmitter
+file C_003D8294 Library/Nw/SkeletonUpdater
+file C_003D82A4 Library/Nw/AnimInterpolator
+file F_002A28A4 Library/Nw/SceneEnvironment
+file C_003D82D0 Library/Nw/BasicSkeleton
+file C_003D830C Library/Nw/BaseAnimEvaluator
+file C_003D9F60 Library/Nw/RenderTarget
+file C_003D8360 Library/Nw/RotateViewUpdater
+file C_003D8384 Library/Nw/ParticleCollection
+file F_002A506C Library/Nw/WorldMatrixUpdaterCreate
+file C_003D8398 Library/Nw/WorldMatrixUpdater
+file F_002A50A8 Library/Nw/TransformAnimValue
+file F_002A5950 Library/Nw/CalculatedTransform
+file C_003D83A8 Library/Nw/AimTargetViewUpdater
+file C_003D83F0 Library/Nw/OrthoProjectionUpdater
+file C_003D8450 Library/Nw/LookAtTargetViewUpdater
+file F_002A6E4C Library/Nw/SceneEnvironmentSettingCreate
+file C_003D8474 Library/Nw/SceneEnvironmentSetting
+file C_003D8488 Library/Nw/UnbufferedMaterialActivator
+file C_003D84A0 Library/Nw/FrustumProjectionUpdater
+file C_003D84C4 Library/Nw/TransformBlendOperationSlerp
+file C_003D852C Library/Nw/PerspectiveProjectionUpdater
+file C_003D8550 Library/Nw/TransformBlendOperationAccurateScale
+file C_003D8574 Library/Nw/TransformBlendOperationStandard
+file C_003D8598 Library/Nw/TransformBlendOperationAccurateScaleSlerp
+file F_002A92D0 Library/Nw/MaterialSetup
+file F_002A9C94 Library/Nw/MaterialCleanup
+file C_003EF6C8 Library/Nw/ShapeSetup
+file C_003F1A8C Library/Nw/TextureMapperSetup
+file F_002AA234 Library/Nw/GraphicsFileSetup
+file F_002AAD9C Library/Nw/TextureMapperTexture
+file F_002AAEE8 Library/Nw/FragmentShaderSetup
+file F_002AB6B4 Library/Nw/LookupTableReference
+file F_002ABB4C Library/Nw/CubeTextureCleanup
+file F_002ABBEC Library/Nw/ImageTexture
+file F_002ABCF0 Library/Nw/ShaderReference
+file F_002AC3FC Library/Nw/ShadowTexture
+file F_002ACB78 Library/Nw/ProceduralTextureSetup
+file F_002AD424 Library/Nw/FogSetup
+note nw::gfx::AimTargetViewUpdater Makes the view matrix of a camera that looks at a point and can roll. mFlags of the resource: 1 the target turns with the parent, 2 it is seen from the camera's position.
+note nw::gfx::LookAtTargetViewUpdater Makes the view matrix of a camera with a target and an upward vector. mFlags of the resource: 1 the upward vector turns with the parent, 2 the target does, 4 the target is seen from the camera's position.
+note nw::gfx::RotateViewUpdater Makes the view matrix of a camera that is turned by angles. mFlags of the resource: 1 the angles are seen from the parent.
+note nw::gfx::PerspectiveProjectionUpdater Makes a camera's projection matrix, and the one that projects textures from it. mScreenPivot: how far the picture is turned for the screen (0 and 4 not at all).
+note nw::gfx::BasicSkeleton A skeleton with poses of its own; the original pose is the resource.
+note nw::gfx::SkeletonUpdater Works out the world transforms of a skeleton's joints from their local ones, the way the skeleton's scaling rule wants it.
+note nw::gfx::ShapeSetupTable No class: a table of the functions that set up and clean up the shapes of a graphics file.
+note nw::gfx::TextureMapperSetupTable No class: a table of the functions that set up, clean up, copy and free the texture mappers of a graphics file.
+note nw::gfx::SceneEnvironmentSetting What a graphics file says about a scene: its cameras, sets of lights and fogs.
+note nw::gfx::ResSkeleton mFlags: 1 the skeleton doesn't move with the model.
+note nw::gfx::ResBone mFlags: 1 the transform is the identity, 2 no translation, 4 no rotation, 8 the scale is one, 16 the scale is the same on all axes, 32 the parent's scale is taken out (Maya).
+note nw::gfx::ResTextureMapper Only a mapper for a texture made of pixels has mCommands, which are sent as they are.
+note nw::gfx::ResPrimitive mFlags: 1 the commands are written.
+note nw::gfx::ResReferenceShader A shader by its name; mTargetOffset leads to it once it was found.
+field nw::gfx::AimTargetViewUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::AimTargetViewUpdater 8 bool mIsResourceOwner
+field nw::gfx::AimTargetViewUpdater C const nw::gfx::ResAimTargetViewUpdater* mResource
+field nw::gfx::LookAtTargetViewUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::LookAtTargetViewUpdater 8 bool mIsResourceOwner
+field nw::gfx::LookAtTargetViewUpdater C const nw::gfx::ResLookAtTargetViewUpdater* mResource
+field nw::gfx::RotateViewUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::RotateViewUpdater 8 bool mIsResourceOwner
+field nw::gfx::RotateViewUpdater C const nw::gfx::ResRotateViewUpdater* mResource
+field nw::gfx::PerspectiveProjectionUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::PerspectiveProjectionUpdater 8 u8 mScreenPivot
+field nw::gfx::PerspectiveProjectionUpdater 9 bool mIsResourceOwner
+field nw::gfx::PerspectiveProjectionUpdater C f32 mTextureScaleS
+field nw::gfx::PerspectiveProjectionUpdater 10 f32 mTextureScaleT
+field nw::gfx::PerspectiveProjectionUpdater 14 f32 mTextureTranslateS
+field nw::gfx::PerspectiveProjectionUpdater 18 f32 mTextureTranslateT
+field nw::gfx::PerspectiveProjectionUpdater 1C const nw::gfx::ResPerspectiveProjectionUpdater* mResource
+field nw::gfx::OrthoProjectionUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::OrthoProjectionUpdater 8 u8 mScreenPivot
+field nw::gfx::OrthoProjectionUpdater 9 bool mIsResourceOwner
+field nw::gfx::OrthoProjectionUpdater C f32 mTextureScaleS
+field nw::gfx::OrthoProjectionUpdater 10 f32 mTextureScaleT
+field nw::gfx::OrthoProjectionUpdater 14 f32 mTextureTranslateS
+field nw::gfx::OrthoProjectionUpdater 18 f32 mTextureTranslateT
+field nw::gfx::OrthoProjectionUpdater 1C const nw::gfx::ResOrthoProjectionUpdater* mResource
+field nw::gfx::FrustumProjectionUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::FrustumProjectionUpdater 8 u8 mScreenPivot
+field nw::gfx::FrustumProjectionUpdater 9 bool mIsResourceOwner
+field nw::gfx::FrustumProjectionUpdater C f32 mTextureScaleS
+field nw::gfx::FrustumProjectionUpdater 10 f32 mTextureScaleT
+field nw::gfx::FrustumProjectionUpdater 14 f32 mTextureTranslateS
+field nw::gfx::FrustumProjectionUpdater 18 f32 mTextureTranslateT
+field nw::gfx::FrustumProjectionUpdater 1C const nw::gfx::ResFrustumProjectionUpdater* mResource
+field nw::gfx::ResAimTargetViewUpdater 0 u32 mTypeInfo
+field nw::gfx::ResAimTargetViewUpdater 4 u32 mFlags
+field nw::gfx::ResAimTargetViewUpdater 8 sead::Vector3f mTargetPosition
+field nw::gfx::ResAimTargetViewUpdater 14 f32 mTwist
+field nw::gfx::ResLookAtTargetViewUpdater 0 u32 mTypeInfo
+field nw::gfx::ResLookAtTargetViewUpdater 4 u32 mFlags
+field nw::gfx::ResLookAtTargetViewUpdater 8 sead::Vector3f mTargetPosition
+field nw::gfx::ResLookAtTargetViewUpdater 14 sead::Vector3f mUpwardVector
+field nw::gfx::ResRotateViewUpdater 0 u32 mTypeInfo
+field nw::gfx::ResRotateViewUpdater 4 u32 mFlags
+field nw::gfx::ResRotateViewUpdater 8 sead::Vector3f mViewRotate
+field nw::gfx::ResPerspectiveProjectionUpdater 0 u32 mTypeInfo
+field nw::gfx::ResPerspectiveProjectionUpdater 4 f32 mNear
+field nw::gfx::ResPerspectiveProjectionUpdater 8 f32 mFar
+field nw::gfx::ResPerspectiveProjectionUpdater C f32 mAspectRatio
+field nw::gfx::ResPerspectiveProjectionUpdater 10 f32 mFovy
+field nw::gfx::ResOrthoProjectionUpdater 0 u32 mTypeInfo
+field nw::gfx::ResOrthoProjectionUpdater 4 f32 mNear
+field nw::gfx::ResOrthoProjectionUpdater 8 f32 mFar
+field nw::gfx::ResOrthoProjectionUpdater C f32 mAspectRatio
+field nw::gfx::ResOrthoProjectionUpdater 10 f32 mHeight
+field nw::gfx::ResOrthoProjectionUpdater 14 f32 mCenterX
+field nw::gfx::ResOrthoProjectionUpdater 18 f32 mCenterY
+field nw::gfx::ResFrustumProjectionUpdater 0 u32 mTypeInfo
+field nw::gfx::ResFrustumProjectionUpdater 4 f32 mNear
+field nw::gfx::ResFrustumProjectionUpdater 8 f32 mFar
+field nw::gfx::ResFrustumProjectionUpdater C f32 mAspectRatio
+field nw::gfx::ResFrustumProjectionUpdater 10 f32 mHeight
+field nw::gfx::ResFrustumProjectionUpdater 14 f32 mCenterX
+field nw::gfx::ResFrustumProjectionUpdater 18 f32 mCenterY
+field nw::gfx::BasicSkeleton 1C nw::gfx::TransformPose mLocalTransformPose
+field nw::gfx::BasicSkeleton 2C nw::gfx::TransformPose mWorldTransformPose
+field nw::gfx::BasicSkeleton 3C nw::gfx::MatrixPose mWorldMatrixPose
+field nw::gfx::BasicSkeleton 4C nw::gfx::MatrixPose mSkinningMatrixPose
+field nw::gfx::BasicSkeleton 5C const nw::gfx::ResSkeleton* mOriginalPose
+field nw::gfx::ResSkeleton 18 s32 mBoneNum
+field nw::gfx::ResSkeleton 1C s32 mBonesOffset
+field nw::gfx::ResSkeleton 24 SkeletonScalingRule mScalingRule
+field nw::gfx::ResSkeleton 28 u32 mFlags
+field nw::gfx::ResBone 0 s32 mNameOffset
+field nw::gfx::ResBone 4 u32 mFlags
+field nw::gfx::ResBone 8 s32 mJointIndex
+field nw::gfx::ResBone C s32 mParentJointIndex
+field nw::gfx::ResBone 20 sead::Vector3f mScale
+field nw::gfx::ResBone 2C sead::Vector3f mRotate
+field nw::gfx::ResBone 38 sead::Vector3f mTranslate
+field nw::gfx::SkeletalModel 224 bool mIsSkeletonOwner
+field nw::gfx::SkeletalModel 22C s32 mSkeletalAnimGroupIndex
+field nw::gfx::SkeletalModel 230 bool mIsSkeletonShared
+field nw::gfx::SkeletalModel 231 bool mIsAnimTargetWorldMatrix
+field nw::gfx::ResSkeletalModel E0 s32 mSkeletonOffset
+field nw::gfx::ResHemiSphereLight B4 bool mIsLightEnabled
+field nw::gfx::ResHemiSphereLight B8 f32 mGroundColor[4]
+field nw::gfx::ResHemiSphereLight C8 f32 mSkyColor[4]
+field nw::gfx::ResHemiSphereLight D8 sead::Vector3f mDirection
+field nw::gfx::ResHemiSphereLight E4 f32 mLerpFactor
+field nw::gfx::ParticleEmitter 160 nw::gfx::AnimFrameController mAnimFrameController
+field nw::gfx::SkeletonUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::WorldMatrixUpdater 4 nw::os::IAllocator* mAllocator
+field nw::gfx::UnbufferedMaterialActivator 4 nw::os::IAllocator* mAllocator
+field nw::gfx::SceneEnvironmentSetting 4 nw::os::IAllocator* mAllocator
+field nw::gfx::SceneEnvironmentSetting 8 const nw::gfx::ResSceneEnvironmentSetting* mResource
+field nw::gfx::SceneEnvironmentSetting C nw::os::IAllocator* mLightSetAllocator
+field nw::gfx::SceneEnvironmentSetting 10 void* mLightSetsBegin
+field nw::gfx::SceneEnvironmentSetting 14 void* mLightSetsEnd
+field nw::gfx::SceneEnvironmentSetting 18 u32 mLightSetCapacity
+field nw::gfx::SceneEnvironmentSetting 1C nw::os::IAllocator* mCameraAllocator
+field nw::gfx::SceneEnvironmentSetting 20 void* mCamerasBegin
+field nw::gfx::SceneEnvironmentSetting 24 void* mCamerasEnd
+field nw::gfx::SceneEnvironmentSetting 28 u32 mCameraCapacity
+field nw::gfx::SceneEnvironmentSetting 2C nw::os::IAllocator* mFogAllocator
+field nw::gfx::SceneEnvironmentSetting 30 void* mFogsBegin
+field nw::gfx::SceneEnvironmentSetting 34 void* mFogsEnd
+field nw::gfx::SceneEnvironmentSetting 38 u32 mFogCapacity
+field nw::gfx::ResSceneEnvironmentSetting 0 u32 mTypeInfo
+field nw::gfx::ResSceneEnvironmentSetting 18 s32 mCameraNum
+field nw::gfx::ResSceneEnvironmentSetting 1C s32 mCamerasOffset
+field nw::gfx::ResSceneEnvironmentSetting 20 s32 mLightSetNum
+field nw::gfx::ResSceneEnvironmentSetting 24 s32 mLightSetsOffset
+field nw::gfx::ResSceneEnvironmentSetting 28 s32 mFogNum
+field nw::gfx::ResSceneEnvironmentSetting 2C s32 mFogsOffset
+field nw::gfx::RenderTargetDescription 0 s32 mWidth
+field nw::gfx::RenderTargetDescription 4 s32 mHeight
+field nw::gfx::RenderTargetDescription 8 u16 mColorFormat
+field nw::gfx::RenderTargetDescription A u16 mDepthFormat
+field nw::gfx::RenderTargetDescription C s32 mColorMemoryArea
+field nw::gfx::RenderTargetDescription 10 s32 mDepthMemoryArea
+field nw::gfx::RenderTarget 8 nw::gfx::RenderTargetDescription mDescription
+field nw::gfx::RenderTarget 28 nw::gfx::FrameBufferObject mFrameBufferObject
+field nw::gfx::ResTextureCoordinator 0 s32 mSourceCoordinate
+field nw::gfx::ResTextureCoordinator 4 TextureMappingMethod mMappingMethod
+field nw::gfx::ResTextureCoordinator C s32 mMatrixMode
+field nw::gfx::ResTextureCoordinator 10 f32 mScaleS
+field nw::gfx::ResTextureCoordinator 14 f32 mScaleT
+field nw::gfx::ResTextureCoordinator 18 f32 mRotate
+field nw::gfx::ResTextureCoordinator 1C f32 mTranslateS
+field nw::gfx::ResTextureCoordinator 20 f32 mTranslateT
+field nw::gfx::ResTextureCoordinator 24 bool mIsMatrixDirty
+field nw::gfx::ResTextureCoordinator 25 bool mIsEnabled
+field nw::gfx::ResTextureCoordinator 28 sead::Matrix34f mMatrix
+field nw::gfx::ResMaterialData 1C s32 mTextureCoordinateConfig
+field nw::gfx::ResMaterialData 16C nw::gfx::ResTextureCoordinator mTextureCoordinators[3]
+field nw::gfx::ResReferenceShader 0 u32 mTypeInfo
+field nw::gfx::ResReferenceShader 18 s32 mNameOffset
+field nw::gfx::ResReferenceShader 1C s32 mTargetOffset
+field nw::gfx::ResPrimitive 0 s32 mIndexStreamNum
+field nw::gfx::ResPrimitive 4 s32 mIndexStreamsOffset
+field nw::gfx::ResPrimitive 8 s32 mBufferObjectNum
+field nw::gfx::ResPrimitive C s32 mBufferObjectsOffset
+field nw::gfx::ResPrimitive 10 u32 mFlags
+field nw::gfx::ResPrimitive 14 nw::os::IAllocator* mCommandAllocator
+field nw::gfx::ResPrimitiveSet C s32 mPrimitiveNum
+field nw::gfx::ResPrimitiveSet 10 s32 mPrimitivesOffset
+field nw::gfx::ResIndexStream 0 s32 mFormat
+field nw::gfx::ResIndexStream 4 u8 mPrimitiveMode
+field nw::gfx::ResIndexStream 8 s32 mStreamSize
+field nw::gfx::ResIndexStream C s32 mStreamOffset
+field nw::gfx::ResIndexStream 14 s32 mRequestedMemoryArea
+field nw::gfx::ResIndexStream 18 u32* mCommandCache
+field nw::gfx::ResIndexStream 1C s32 mCommandCacheSize
+field nw::gfx::ResIndexStream 20 s32 mAddress
+field nw::gfx::ResIndexStream 24 s32 mMemoryArea
+field nw::gfx::ResSeparateDataShape 2C s32 mPrimitiveSetNum
+field nw::gfx::ResSeparateDataShape 30 s32 mPrimitiveSetsOffset
+field nw::gfx::ResTextureMapper 10 u32 mCommands[14]
+field nw::gfx::ResTextureMapper 48 s32 mCommandsSize
+field nw::gfx::ResPixelBasedTexture 18 s32 mHeight
+field nw::gfx::ResPixelBasedTexture 1C s32 mWidth
+field nw::gfx::ResPixelBasedTexture 28 s32 mMipmapLevelNum
+field nw::gfx::ResPixelBasedTexture 34 s32 mHwFormat
+field nw::gfx::ResShadowTexture 3C bool mIsPerspective
+field nw::gfx::ResShadowTexture 40 f32 mBias
+field nw::gfx::ResFragmentShader 10 u32 mFlags
+field nw::gfx::ResFragmentShader 14 s32 mLayerConfig
+field nw::gfx::ResFragmentShader 18 s32 mFresnelConfig
+field nw::gfx::RenderTarget 4 nw::os::IAllocator* mAllocator
+field nw::gfx::ResParticleEmitter 0 u32 mTypeInfo
+field nw::gfx::ResParticleEmitter 28 s32 mAnimGroupNum
+field al::ModelCtr 18 nw::gfx::WorldMatrixUpdater* mWorldMatrixUpdater
+field al::ModelCtr 1C nw::gfx::SkeletonUpdater* mSkeletonUpdater
+slot nw::gfx::AimTargetViewUpdater 0C void update(sead::Matrix34f* viewMatrix, const sead::Matrix34f* parentMatrix, const sead::Vector3f* position)
+slot nw::gfx::AimTargetViewUpdater 10 const nw::gfx::ResAimTargetViewUpdater* getResource()
+slot nw::gfx::AimTargetViewUpdater 14 const nw::gfx::ResAimTargetViewUpdater* getConstResource()
+slot nw::gfx::AimTargetViewUpdater 18 ViewUpdaterKind getKind()
+slot nw::gfx::LookAtTargetViewUpdater 0C void update(sead::Matrix34f* viewMatrix, const sead::Matrix34f* parentMatrix, const sead::Vector3f* position)
+slot nw::gfx::LookAtTargetViewUpdater 10 const nw::gfx::ResLookAtTargetViewUpdater* getResource()
+slot nw::gfx::LookAtTargetViewUpdater 14 const nw::gfx::ResLookAtTargetViewUpdater* getConstResource()
+slot nw::gfx::LookAtTargetViewUpdater 18 ViewUpdaterKind getKind()
+slot nw::gfx::RotateViewUpdater 0C void update(sead::Matrix34f* viewMatrix, const sead::Matrix34f* parentMatrix, const sead::Vector3f* position)
+slot nw::gfx::RotateViewUpdater 10 const nw::gfx::ResRotateViewUpdater* getResource()
+slot nw::gfx::RotateViewUpdater 14 const nw::gfx::ResRotateViewUpdater* getConstResource()
+slot nw::gfx::RotateViewUpdater 18 ViewUpdaterKind getKind()
+slot nw::gfx::PerspectiveProjectionUpdater 0C void update(sead::Matrix44f* projectionMatrix, sead::Matrix34f* textureProjectionMatrix)
+slot nw::gfx::PerspectiveProjectionUpdater 10 const nw::gfx::ResPerspectiveProjectionUpdater* getResource()
+slot nw::gfx::PerspectiveProjectionUpdater 14 const nw::gfx::ResPerspectiveProjectionUpdater* getConstResource()
+slot nw::gfx::PerspectiveProjectionUpdater 18 ProjectionUpdaterKind getKind()
+slot nw::gfx::OrthoProjectionUpdater 0C void update(sead::Matrix44f* projectionMatrix, sead::Matrix34f* textureProjectionMatrix)
+slot nw::gfx::OrthoProjectionUpdater 10 const nw::gfx::ResOrthoProjectionUpdater* getResource()
+slot nw::gfx::OrthoProjectionUpdater 14 const nw::gfx::ResOrthoProjectionUpdater* getConstResource()
+slot nw::gfx::OrthoProjectionUpdater 18 ProjectionUpdaterKind getKind()
+slot nw::gfx::FrustumProjectionUpdater 0C void update(sead::Matrix44f* projectionMatrix, sead::Matrix34f* textureProjectionMatrix)
+slot nw::gfx::FrustumProjectionUpdater 10 const nw::gfx::ResFrustumProjectionUpdater* getResource()
+slot nw::gfx::FrustumProjectionUpdater 14 const nw::gfx::ResFrustumProjectionUpdater* getConstResource()
+slot nw::gfx::FrustumProjectionUpdater 18 ProjectionUpdaterKind getKind()
+slot nw::gfx::RenderTarget 0C const nw::gfx::RenderTargetDescription* getDescription()
+slot nw::gfx::RenderTarget 10 nw::gfx::FrameBufferObject* getFrameBufferObject()
+slot nw::gfx::SceneEnvironmentSetting 08 nw::ut::internal::RuntimeTypeInfo* getRuntimeTypeInfo()
+slot nw::gfx::TransformBlendOperationSlerp 14 void copyResultToTarget(nw::gfx::CalculatedTransform* target, const nw::gfx::AnimResultTransform* result)
+slot nw::gfx::TransformBlendOperationSlerp 18 void copyTargetToResult(nw::gfx::AnimResultTransform* result, const nw::gfx::CalculatedTransform* target)
+slot nw::gfx::TransformBlendOperationAccurateScale 14 void copyResultToTarget(nw::gfx::CalculatedTransform* target, const nw::gfx::AnimResultTransform* result)
+slot nw::gfx::TransformBlendOperationAccurateScale 18 void copyTargetToResult(nw::gfx::AnimResultTransform* result, const nw::gfx::CalculatedTransform* target)
+slot nw::gfx::TransformBlendOperationStandard 14 void copyResultToTarget(nw::gfx::CalculatedTransform* target, const nw::gfx::AnimResultTransform* result)
+slot nw::gfx::TransformBlendOperationStandard 18 void copyTargetToResult(nw::gfx::AnimResultTransform* result, const nw::gfx::CalculatedTransform* target)
+slot nw::gfx::TransformBlendOperationAccurateScaleSlerp 14 void copyResultToTarget(nw::gfx::CalculatedTransform* target, const nw::gfx::AnimResultTransform* result)
+slot nw::gfx::TransformBlendOperationAccurateScaleSlerp 18 void copyTargetToResult(nw::gfx::AnimResultTransform* result, const nw::gfx::CalculatedTransform* target)
+func 002A5A08 static nw::gfx::AimTargetViewUpdater* nw::gfx::AimTargetViewUpdater::create(nw::os::IAllocator* allocator, const nw::gfx::ResAimTargetViewUpdater* resource)
+func 002A6BE0 static nw::gfx::LookAtTargetViewUpdater* nw::gfx::LookAtTargetViewUpdater::create(nw::os::IAllocator* allocator, const nw::gfx::ResLookAtTargetViewUpdater* resource)
+func 002A3BF0 static nw::gfx::RotateViewUpdater* nw::gfx::RotateViewUpdater::create(nw::os::IAllocator* allocator, const nw::gfx::ResRotateViewUpdater* resource)
+func 002A5D80 static nw::gfx::OrthoProjectionUpdater* nw::gfx::OrthoProjectionUpdater::create(nw::os::IAllocator* allocator, const nw::gfx::ResOrthoProjectionUpdater* resource)
+func 002A782C static nw::gfx::FrustumProjectionUpdater* nw::gfx::FrustumProjectionUpdater::create(nw::os::IAllocator* allocator, const nw::gfx::ResFrustumProjectionUpdater* resource)
+func 002A7D54 static nw::gfx::PerspectiveProjectionUpdater* nw::gfx::PerspectiveProjectionUpdater::create(nw::os::IAllocator* allocator, const nw::gfx::ResPerspectiveProjectionUpdater* resource)
+func 002A6B00 static nw::gfx::LookAtTargetViewUpdater* nw::gfx::LookAtTargetViewUpdater::createDynamic(nw::os::IAllocator* allocator)
+func 002A7C48 static nw::gfx::PerspectiveProjectionUpdater* nw::gfx::PerspectiveProjectionUpdater::createDynamic(nw::os::IAllocator* allocator)
+func 002CC57C sead::Matrix34f* nw::math::MTX34LookAt(sead::Matrix34f* out, const sead::Vector3f* cameraPosition, const sead::Vector3f* target, f32 twist)
+func 002A2C94 static nw::gfx::BasicSkeleton* nw::gfx::BasicSkeleton::create(const nw::gfx::ResSkeleton* resource, s32 maxCallbackNum, bool isFixedSizeMemory, nw::gfx::TransformPose* localTransformPose, nw::os::IAllocator* allocator)
+func 002A5674 void nw::gfx::setTransformFromBone(nw::gfx::CalculatedTransform* transform, const nw::gfx::ResBone* bone)
+func 002A5950 nw::gfx::CalculatedTransform::CalculatedTransform()
+func 0029FC48 s32 nw::gfx::SkeletalModel::createSkeletalAnimGroup(nw::os::IAllocator* allocator)
+func 00338C10 void nw::gfx::SkeletalModel::bindSkeletalAnimTargets(nw::gfx::AnimGroup* animGroup, bool isTargetWorldMatrix)
+func 002A1548 s32 nw::gfx::HemiSphereLight::createOriginalValue(nw::os::IAllocator* allocator)
+func 002A27C0 static nw::gfx::SkeletonUpdater* nw::gfx::SkeletonUpdater::create(s32 unused, nw::os::IAllocator* allocator)
+func 002A506C static nw::gfx::WorldMatrixUpdater* nw::gfx::WorldMatrixUpdater::create(s32 unused, nw::os::IAllocator* allocator)
+func 00338D78 void nw::gfx::SkeletonUpdater::updateSkeleton(nw::gfx::Skeleton* skeleton, nw::gfx::WorldMatrixUpdater* worldMatrixUpdater)
+func 002A28A4 void nw::gfx::SceneEnvironment::reset()
+func 002A6E4C static void nw::gfx::SceneEnvironmentSetting::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResSceneEnvironmentSetting* resource)
+func 002A75EC static nw::gfx::SceneEnvironmentSetting* nw::gfx::SceneEnvironmentSetting::create(const nw::gfx::ResSceneEnvironmentSetting* resource, s32 unused, nw::os::IAllocator* allocator)
+func 002A6F90 void nw::gfx::SceneEnvironmentSetting::initialize(nw::os::IAllocator* allocator, const nw::gfx::ResSceneEnvironmentSetting* resource)
+func 002DE414 nw::gfx::RenderTarget::RenderTarget(nw::os::IAllocator* allocator, nn::gr::RenderBuffer* renderBuffer, s32 height, s32 width)
+func 002A92D0 s32 nw::gfx::setupTexture(nw::gfx::ResTexture** texture)
+func 002A9810 void nw::gfx::bindMaterialShaderParameters(nw::gfx::ResMaterial* material, const s32* symbolsBegin, const s32* symbolsEnd)
+func 002A9DBC void nw::gfx::writePrimitiveCommands(nw::gfx::ResPrimitive** primitive, bool isGeometryPrimitive)
+func 002A9E6C void nw::gfx::setupPrimitive(nw::gfx::ResPrimitive** primitive, nw::os::IAllocator* allocator)
+func 002AAC64 void nw::gfx::cleanupPrimitiveSet(nw::gfx::ResPrimitiveSet** primitiveSet)
+func 002AB3B8 void nw::gfx::setupVertexStream(nw::gfx::ResVertexStream** stream)
+func 002AB448 void nw::gfx::cleanupVertexStream(nw::gfx::ResVertexStream** stream)
+func 002B3938 s32 nw::gfx::writeIndexStreamCommands(nw::gfx::CommandBuffer* commandBuffer, nw::gfx::ResIndexStream* stream, bool isGeometryPrimitive)
+func 002ACB7C void nw::gfx::setupSeparateDataShape(nw::os::IAllocator* allocator, nw::gfx::ResSeparateDataShape* shape)
+func 002ACF80 void nw::gfx::cleanupSeparateDataShape(nw::gfx::ResSeparateDataShape* shape)
+func 002ABBE8 void nw::gfx::setupParticleShape()
+func 002AC398 void nw::gfx::cleanupParticleShape()
+func 002AD02C s32 nw::gfx::setupPixelBasedTextureMapper(nw::gfx::ResTextureMapper* mapper, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002AA054 s32 nw::gfx::setupProceduralTextureMapper(nw::gfx::ResTextureMapper* mapper, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002AD10C void nw::gfx::cleanupProceduralTextureMapper(nw::gfx::ResTextureMapper* mapper)
+func 002AD134 nw::gfx::ResTextureMapper* nw::gfx::clonePixelBasedTextureMapper(const nw::gfx::ResTextureMapper* mapper, nw::os::IAllocator* allocator)
+func 002AD244 nw::gfx::ResTextureMapper* nw::gfx::cloneProceduralTextureMapper(const nw::gfx::ResTextureMapper* mapper, nw::os::IAllocator* allocator)
+func 002AD324 void nw::gfx::destroyClonedPixelBasedTextureMapper(nw::gfx::ResTextureMapper* mapper, nw::os::IAllocator* allocator)
+func 002AD3C4 void nw::gfx::destroyClonedProceduralTextureMapper(nw::gfx::ResTextureMapper* mapper, nw::os::IAllocator* allocator)
+func 002AC67C void nw::gfx::writeCubeTextureCommands(nw::gfx::ResTextureMapper* mapper, const nw::gfx::ResCubeTexture* texture)
+func 002AC850 void nw::gfx::writeImageTextureCommands(nw::gfx::ResTextureMapper* mapper, const nw::gfx::ResImageTexture* texture)
+func 002AC99C void nw::gfx::writeShadowTextureCommands(nw::gfx::ResTextureMapper* mapper, const nw::gfx::ResShadowTexture* texture)
+func 002AA06C s32 nw::gfx::resolveAndSetupTexture(nw::os::IAllocator* allocator, nw::gfx::ResTexture* texture, nw::gfx::ResGraphicsFileData* file)
+func 002AA13C nw::gfx::ResReferenceTexture* nw::gfx::createTextureReference(nw::os::IAllocator* allocator, nw::gfx::ResTexture* texture)
+func 002AAD9C void nw::gfx::setTextureMapperTexture(nw::gfx::ResTextureMapper** mapper, nw::gfx::ResTexture* texture)
+func 002AA234 s32 nw::gfx::ResGraphicsFile::setup(nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002AAF64 bool nw::gfx::disableLayersWithoutTables(nw::gfx::ResFragmentShader** fragmentShader)
+func 002ABCF0 void nw::gfx::resolveShaderReferenceInFile(nw::gfx::ResolveReferenceResult* result, nw::gfx::ResReferenceShader* reference, nw::gfx::ResGraphicsFileData* file)
+func 002ABE20 s32 nw::gfx::setupFragmentLightingTable(nw::gfx::ResFragmentLightingTable** table, nw::os::IAllocator* allocator, nw::gfx::ResGraphicsFileData* file)
+func 002AC224 void nw::gfx::cleanupFragmentLightingTable(nw::gfx::ResFragmentLightingTable** table)
+func 002AC600 nw::gfx::ResTextureCoordinator::ResTextureCoordinator(const nw::gfx::ResTextureCoordinator& other)
+func 002A27F8 void nw::gfx::SkeletonUpdater::~SkeletonUpdater()
+func 002A50A4 void nw::gfx::WorldMatrixUpdater::~WorldMatrixUpdater()
+func 002DE534 void nw::gfx::RenderTarget::~RenderTarget()
+func 002A7820 void nw::gfx::UnbufferedMaterialActivator::~UnbufferedMaterialActivator()
+func 002A7B50 void nw::gfx::TransformBlendOperationSlerp::~TransformBlendOperationSlerp()
+func 002A8018 void nw::gfx::TransformBlendOperationAccurateScale::~TransformBlendOperationAccurateScale()
+func 002A801C void nw::gfx::TransformBlendOperationStandard::~TransformBlendOperationStandard()
+func 002A8020 void nw::gfx::TransformBlendOperationAccurateScaleSlerp::~TransformBlendOperationAccurateScaleSlerp()
+func 0033AA8C static void nw::gfx::calcWorldTransformMaya(nw::gfx::WorldMatrixUpdater* updater, nw::gfx::CalculatedTransform* world, sead::Vector3f* worldScale, const nw::gfx::CalculatedTransform* local, const nw::gfx::CalculatedTransform* parentWorld, const nw::gfx::CalculatedTransform* parentLocal)
+func 0033A904 static void nw::gfx::calcWorldTransformSoftimage(nw::gfx::WorldMatrixUpdater* updater, nw::gfx::CalculatedTransform* world, sead::Vector3f* worldScale, const nw::gfx::CalculatedTransform* local, const nw::gfx::CalculatedTransform* parentWorld)
+func 002AD0E0 void nw::gfx::cleanupPixelBasedTextureMapper(nw::gfx::ResTextureMapper* mapper, s32 unused1, s32 unused2, s32 unused3)
+func 0029FFF4 static nw::gfx::SkeletalModel* nw::gfx::SkeletalModel::create(const nw::gfx::SkeletalModelDescription& description, C_003D81F0* parent, const nw::gfx::ResSkeletalModel* resource, nw::os::IAllocator* allocator)
+func 002A1754 static nw::gfx::HemiSphereLight* nw::gfx::HemiSphereLight::create(C_003D81F0* parent, const nw::gfx::ResHemiSphereLight* resource, const nw::gfx::SceneNodeDescription& description, nw::os::IAllocator* allocator)
+func 002A163C static void nw::gfx::HemiSphereLight::getMemorySize(nw::os::MemorySizeCalculator* calculator, const nw::gfx::ResHemiSphereLight* resource, s32 flags, s32 maxCallbackNum, s32 maxChildNum, s32 maxAnimObjectNumPerGroup)
+var 003F14E4 nw::ut::internal::RuntimeTypeInfo sHemiSphereLightTypeInfo
+var 003F150C nw::ut::internal::RuntimeTypeInfo sSceneEnvironmentSettingTypeInfo
+var 00425084 sead::Vector3f sDefaultLookAtTarget
+var 00425090 sead::Vector3f sDefaultLookAtUpward
+var 003A99E4 f32 sDefaultNear
+var 003A99E8 f32 sDefaultFar
+var 003A99EC f32 sDefaultFovy
+var 003A99F0 f32 sDefaultAspectRatio
+var 00430CF0 nw::gfx::CalculatedTransform sIdentityTransform
+var 003F38A8 s32 sIdentityTransformGuard
+var 003DAF00 u8 sLayerConfigReflectanceTables[8]
+local 0029FBF4 result=0,0.4.r0 modelResult=0,0.7.r4
+local 0029FC48 result=0,0.5.r0 skeletonOffset=b,0.2.r0 animGroupDictionary=22,1.0.r0 groupResource=24,0.0.r1 groupType=2c,0.1.r12 animGroupNode=26,0.0.r0 animGroupOffset=26,0.2.r0 initializeResult=3e,0.6.r0 memberDictionary=64,1.0.r0 member=66,1.0.r7 memberNode=68,0.0.r0 memberOffset=68,0.1.r1 nameOffset=6d,0.1.r1 boneName=6d,0.2.r11 resSkeleton=71,0.0.r0 bonesOffset=71,0.1.r1 boneDictionary=74,1.0.r0 searchedName=76,0.0.F0 bone=85,1.0.r0 boneOffset=83,0.0.r1 boneIndex=89,0.1.r0 originalSkeleton=89,0.4.r1 originalBonesOffset=89,0.5.r2 originalBoneDictionary=90,1.0.r1 originalBone=93,1.0.r0 originalBoneNode=95,0.0.r0 originalBoneOffset=95,0.1.r1 targetTransform=9f,1.0.r0 targetNameOffset=a1,0.0.r1 targetBoneName=a5,1.0.r11 targetSkeletonOffset=ae,0.1.r1 targetSkeleton=b1,1.0.r0 targetBonesOffset=b3,0.0.r1 targetBoneDictionary=b5,1.0.r0 searchedTargetName=b7,0.0.F0 targetBone=c6,1.0.r0 targetBoneOffset=c4,0.0.r1 targetBoneIndex=ca,0.0.r7 newAnimGroup=3e,0.4.r5 memberIndex=d1,0.2.r4 animGroupIndex=11,0.11.r6 localTransformPose=ca,0.4.r0 boneNode=7a,0.5.r0 targetBoneNode=bb,0.5.r0
+local 0029FFF4 isShared=0,0.5.r5 heldSkeleton=b38 newSkeleton=b5c resSkeleton=2e,1.0.r0 boneNum=30,0.1.r5 ownResSkeleton=3c,0.0.r1 bonesOffset=3c,0.5.r2 transformsEnd=3c,0.7.r4 boneDictionary=45,1.0.r0 boneNode=47,0.0.r5 boneNodesEnd=49,0.1.r7 isEmpty=4c,1.0.r0 boneOffset=51,0.0.r1 isEnd=5c,1.0.r0 transformsBegin=60,0.0.r0 transformCapacity=60,0.4.r0 isNewOwned=74,0.0.r1 previousSkeleton=74,0.1.r2 isPreviousOwned=74,0.4.r2 droppedSkeleton=7b,0.0.r0 skeletonAllocator=81,0.4.r0 transformsSize=8a,0.3.r2 replacedSkeleton=15,0.2.r3 freeingAllocator=ad,0.2.r0 freeFunc=ad,0.3.r2 freedSkeleton=ad,0.1.r1 boneTransform=56,0.0.r0 memory=b2,0.5.r0 model=b9,1.0.r4 isAttached=16f,0.3.r0 newCapacity=178,1.0.r5 newMemory=186,0.5.r0 newChildren=186,0.8.r7 childNum=186,0.9.r8 newChild=192,0.0.r2 newChildSlot=193,0.0.F0 child=186,0.5.r12 childSlot=1ae,0.0.r1 remainingSkeleton=1b7,0.0.r0 remainingAllocator=1bd,0.4.r0
+local 002A073C ownedSkeleton=13,0.2.F0
+local 002A5674 indexX=0,0.12.s2 indexY=0,0.13.s0 indexZ=0,0.15.s3 positiveIndexX=69,0.13.s4 positiveIndexY=35,0.17.s5 positiveIndexZ=35,0.22.s6 isNegativeX=14,1.0.r3 isNegativeY=1a,1.0.r12 isNegativeZ=64,0.0.F0 sampleX=35,0.19.r2 sampleY=35,0.29.r2 sampleZ=35,0.35.r2 fractionX=35,0.20.s2 fractionY=35,0.24.s0 cosX=35,0.26.s4 fractionZ=35,0.27.s1 sinX=35,0.30.s5 sinY=35,0.36.s2 cosY=35,0.37.s3 sinZ=68,1.0.s0 cosZ=61,0.0.s6 sinXCosY=64,0.2.s9 isNoTranslate=0,0.2.r5 isNoRotate=0,0.4.r6 newFlags=69,0.33.r2 translateY=69,0.26.s1 translateZ=69,0.27.s2 indexZ=0,0.14.s1 positiveIndexX=0,0.19.s2 positiveIndexY=16,0.2.s0 positiveIndexZ=1c,0.1.s1
+local 002A50A8 indexX=0,0.9.s0 indexY=0,0.10.s1 indexZ=0,0.12.s3 positiveIndexX=0,0.16.s0 positiveIndexY=32,0.18.s5 positiveIndexZ=19,0.1.s2 isNegativeX=11,1.0.r2 isNegativeY=17,1.0.r3 isNegativeZ=1c,1.0.r12 sampleX=32,0.17.r4 sampleY=32,0.29.r4 sampleZ=32,0.36.r4 fractionX=32,0.21.s0 fractionY=32,0.23.s4 fractionZ=32,0.26.s6 sinX=32,0.30.s3 cosX=62,0.1.s11 sinY=32,0.37.s0 cosY=32,0.38.s1 sinZ=65,1.0.s4 cosZ=5f,0.1.s5 sinXCosY=62,0.2.s10 translateY=66,0.26.s1 translateZ=66,0.27.s2 indexZ=0,0.11.s2 positiveIndexY=13,0.2.s1 cosX=32,0.31.s2
+local 00338C10 memberIndex=0,0.3.r4 member=d,1.0.r0 memberNode=11,0.0.r0 memberOffset=11,0.1.r1 nameOffset=16,0.2.r1 boneName=16,0.4.r7 boneDictionary=1e,1.0.r0 searchedName=20,0.0.F0 dictionaryHandle=b28 bone=2f,1.0.r0 boneOffset=2d,0.0.r1 boneIndex=33,0.1.r7 boneNode=24,0.5.r0
+local 002A14F0 result=0,0.4.r0 nodeResult=0,0.7.r4
+local 002A1548 memory=0,0.8.r5 originalValue=a,1.0.r5
+local 002A1754 checkedResource=0,0.1.r0 memory=c,0.6.r0 light=1f,0.0.r5 isAttached=6a,0.7.r0 newCapacity=3e,1.0.r6 newMemory=4c,0.5.r0 newChildren=4c,0.8.r7 childNum=4c,0.9.r9 newChild=58,0.0.r2 newChildSlot=59,0.0.F0 child=4c,0.5.r12 childSlot=74,0.0.r1
+local 002A1958 name=10,0.0.r1
+local 002A2014 checkedResource=b,0.0.r8 firstCopy=c,0.0.r7 firstMemory=10,0.5.r0 secondCopy=1c,0.2.r6 second=20,1.0.r10 secondMemory=6d,0.6.r0 secondTypeInfo=26,0.0.r0 secondSize=6d,0.1.r11 secondOffset=1c,0.0.r1 emitter=80,0.5.r0 freedMemory=91,0.1.r1 freeFunc=91,0.2.r2 freeingAllocator=91,0.3.r0 initializeResult=96,0.36.r0 isAttached=d7,0.3.r0 newCapacity=e0,1.0.r6 newMemory=ee,0.6.r7 childNum=ee,0.8.r5 newChild=f9,0.0.r5 newChildSlot=fa,0.0.F0 child=ee,0.5.r3 childSlot=116,0.0.r1
+local 002A24B8 firstCopy=0,0.3.r1 secondCopy=c,0.0.r1
+local 0033957C weight=b9c memberValue=b88 work=b98 result=c1,0.0.r0 member=a,1.0.r1 memberNode=d,0.0.r1 memberOffset=d,0.1.r2 blendOperation=12,0.2.r6 animObjectsSize=12,0.6.r0 weightScale=71,0.0.s16 animIndex=c3,0.2.r7 firstAnimObject=c7,0.1.r0 weightSum=e0,0.2.s0 weightsSize=e0,0.4.r2 weightEntry=e7,0.0.r1 normalizeScale=ed,0.0.s1 normalizedWeightEntry=fd,0.3.r1 ownWeight=fd,0.4.s0 oldFlags=10c,0.2.r0 blendIndex=114,0.7.r5 normalizedWeight=122,0.2.s0 isZeroWeight=129,1.0.r0 valueFlags=12d,0.0.r0 blendedAnimObject=131,0.2.r0 blendedValue=136,0.4.r0 isContinued=146,0.8.r0 activeWeightSum=34,0.0.s19 onlyAnimObject=34,0.1.r10 activeNum=34,0.3.r8 objectIndex=34,0.4.r7 checkedAnimObject=3a,0.1.r0 activeWeight=3e,0.2.s18 isZeroActiveWeight=44,1.0.r1 oldOutFlags=72,0.2.r0 isBlended=72,0.10.r8 activeIndex=80,0.2.r5 scaledWeight=88,0.3.s0 isZeroScaledWeight=90,1.0.r0 activeValueFlags=94,0.0.r0 activeAnimObject=99,0.2.r0 activeValue=99,0.6.r0 isActiveContinued=a2,0.9.r0 overrideIndex=1c,0.1.r5 overrideAnimObject=1f,0.1.r0 isNestedBlend=112,1.0.r7 isNestedActiveBlend=7e,1.0.r7 blendObjectsSize=114,0.6.r1
+local 002A2C94 worldTransforms=11,1.0.k-148 worldTransformsEnd=6a,0.13.r6 worldMatrices=24,1.0.k-160 worldMatricesEnd=a2,0.7.r5 skinningMatrices=38,1.0.k-172 skinningMatricesEnd=cd,0.6.r4 worldTransform=6a,0.11.r9 worldMatrix=a2,0.3.r0 skinningMatrix=cd,0.3.r0 transformMatrix=bf0 identityMatrix=b120 scale=bc0 transformFlags=6a,0.11.k-180 poseAllocator=e0,0.4.k-88 localTransforms=e0,0.6.k-84 localTransformsEnd=e0,0.8.k-80 localTransformCapacity=e0,0.10.k-76 ownWorldTransformsEnd=e0,0.22.k-96 ownWorldTransforms=e0,0.25.r1 ownWorldMatricesEnd=e0,0.32.k-112 ownWorldMatrices=e0,0.35.r1 ownSkinningMatricesEnd=e0,0.42.k-128 ownSkinningMatrices=e0,0.45.k-132 boneIndex=d4,0.1.r7 newSkeleton=0,0.11.k-140
+local 002B3494 growingPreCallbacks=6b,0.3.r0 growingPostCallbacks=78,0.6.r0 postCallbacks=81,0.0.r1 postArray=81,0.2.r0 postCapacity=81,0.6.r2 fixedPreCallbacks=2a,0.1.r8 preElements=30,0.5.r0 fixedPostCallbacks=48,0.7.r8 postElements=51,0.5.r0 emptyPreCallbacks=e,0.0.r0 emptyPostCallbacks=18,0.6.r0
+local 002A36E0 newFrame=5,0.7.s0
+local 002A3740 animIndexNum=f,0.1.r7 newAnimIndices=1c,0.5.r10 oldAnimIndexNum=1c,0.7.r5 animIndex=1c,0.4.r3 newAnimIndicesEnd=d,0.0.r0 memberIndexNum=4e,0.1.r5 newMemberIndices=5d,0.6.r7 oldMemberIndexNum=71,0.3.r11 oldMemberIndex=6b,1.0.r12 newMemberIndicesEnd=83,0.1.r0 boundNum=85,0.1.r7 resetIndex=8a,0.0.r0 animMemberIndex=90,0.1.r5 animMember=96,1.0.r0 animMemberNode=9a,0.0.r0 animMemberOffset=9a,0.1.r1 nameOffset=9f,0.0.r1 memberDictionary=a6,1.0.r0 dictionaryHandle=b28 memberIndex=b5,0.3.r0 memberNode=ac,0.5.r0 member=c8,1.0.r1 foundNode=cc,0.0.r0 foundOffset=cc,0.1.r1 target=d1,0.0.r0
+local 002DE414 colorFormatValue=0,0.4.r6 depthFormatValue=0,0.11.r7
+local 002A3BF0 updater=0,0.7.r0
+local 002A5A08 updater=0,0.7.r0
+local 002A5D80 updater=0,0.7.r0
+local 002A6BE0 updater=0,0.7.r0
+local 002A782C updater=0,0.7.r0
+local 002A7D54 updater=0,0.7.r0
+local 002A506C updater=0,0.6.r0
+local 002A3C3C work=b118 indexY=8f,0.5.s17 indexZ=8f,0.9.s16 sinX=8f,0.19.s10 sinY=8f,0.20.s4 cosY=8f,0.21.s2 sinZ=8f,0.22.s0 cosZ=8f,0.25.s1 cosX=8f,0.26.s3 firstRowX=8f,0.32.s5 firstRowZ=8f,0.33.s7 secondRowX=8f,0.35.s8 secondRowZ=8f,0.40.s1 targetX=e,0.58.s0 targetY=e,0.62.s1 targetZ=e,0.66.s2 positionX=e,0.68.s6 positionY=e,0.69.s7 positionZ=e,0.70.s8 upwardY=e,0.74.s9 upwardZ=e,0.75.s4 upwardX=e,0.76.s5 inverseBackLength=e,0.81.s3 backZ=e,0.82.s2 backX=e,0.83.s0 backY=e,0.84.s1 rightX=e,0.86.s3 rightY=e,0.88.s4 rightZ=e,0.90.s5 inverseRightLength=e,0.95.s9 upX=e,0.106.s9 upY=e,0.107.s10 upZ=e,0.109.s11
+local 002A5A54 target=b74 upward=b68 targetPosition=0,0.5.r2 cosValue=b5c sinValue=b58 parentRotation=b54 offsetX=c,0.3.s20 offsetY=c,0.6.s17 offsetZ=c,0.9.s16 inverseLength=24,0.10.s1 inverseSideLength=24,0.18.s1 sideY=24,0.20.s5 sideZ=24,0.21.s17 twistCos=24,0.33.s0 twistSin=24,0.34.s1 positionX=72,0.0.s6 positionY=c,0.10.G0 positionZ=72,0.5.s8 backX=72,0.4.s0 backY=72,0.6.s1 backZ=72,0.10.s2 upwardX=72,0.11.s5 upwardY=72,0.8.s9 upwardZ=72,0.9.s4 inverseBackLength=72,0.16.s3 rightX=72,0.21.s3 rightY=72,0.23.s4 rightZ=72,0.25.s5 inverseRightLength=72,0.30.s9 upX=72,0.41.s9 upY=72,0.42.s10 upZ=72,0.44.s11
+local 002CC57C cosValue=b34 sinValue=b30 offsetX=0,0.8.s6 offsetY=0,0.11.s2 offsetZ=0,0.13.s3 inverseLength=36,0.7.s5 inverseSideLength=36,0.15.s2 sideY=36,0.17.s1 sideZ=36,0.18.s21 upY=36,0.22.s22 upZ=36,0.23.s23 upX=36,0.24.s20 twistSin=36,0.26.s0 twistCos=36,0.27.s1 rightX=36,0.33.s2 rightZ=36,0.8.s17 secondRowX=36,0.36.s5 secondRowZ=36,0.40.s1 rightZ=36,0.34.s4
+local 002A5DF0 halfWidth=0,0.8.s4 halfHeight=0,0.9.s1 depth=0,0.18.s0 rangeX=19,0.0.s6 rangeY=19,0.2.s7 inverseDepth=19,0.5.s4 negativeSumX=19,0.10.s8 negativeSumY=19,0.12.s9 inverseRangeX=19,0.20.s1 inverseRangeY=19,0.29.s3 pivot=0,0.19.F0 comparedPivot=0,0.19.F1 textureInverseX=76,0.0.s2 textureOffsetS=76,0.9.s3 textureInverseY=19,0.11.s17 textureInverseY=76,0.10.s0
+local 002A6B00 updater=0,0.7.r6 clearedByte=0,0.15.r0 resource=0,0.16.r8
+local 002A7C48 updater=0,0.7.r6 clearedByte=0,0.15.r0 resource=0,0.16.r8
+local 002A6C2C parentRotation=b54 target=b20 upward=b2c positionX=37,0.47.s13 positionY=37,0.2.s7 positionZ=37,0.5.s8 backX=37,0.4.s0 backY=37,0.6.s1 backZ=37,0.10.s2 upwardY=37,0.9.s9 upwardZ=37,0.11.s4 upwardX=37,0.12.s5 inverseBackLength=37,0.17.s3 rightX=37,0.22.s3 rightY=37,0.24.s4 rightZ=37,0.26.s5 inverseRightLength=37,0.31.s9 upX=37,0.42.s9 upY=37,0.43.s10 upZ=37,0.45.s11 positionX=37,0.0.s6
+local 002A6E4C lightSetEntry=1e,1.0.r2 lightSetOffsets=0,0.20.r2 lightSetsEnd=1a,0.0.r5 isEmpty=21,1.0.r3 lightSetOffset=25,0.0.r3 lightSet=in.0.r4 isEnd=3b,1.0.r3
+local 002A6F90 newArray=b34 newLightSet=b44 newMemory=9,0.6.r0 newLightSetsBegin=1d,0.1.r0 newLightSetsEnd=1d,0.2.r2 newLightSetCapacity=1d,0.5.r3 oldLightSetsBegin=2a,0.0.r10 oldLightSetsEnd=2a,0.1.r9 oldEntry=2a,0.2.r4 oldLightSet=2f,0.0.r6 oldLightSetAllocator=35,0.4.r0 grownLightSets=88,0.7.r9 grownEntry=94,0.0.r2 entryNum=b7,0.5.r0 addedEntry=c2,0.3.r1 droppedIndex=70,0.2.r9 droppedEntry=5f,0.2.r0 droppedLightSet=5f,0.3.r10 droppedAllocator=67,0.4.r0 lightSetIndex=ca,0.2.r6 lightSetOffsets=ca,0.6.r0 lightSetOffsetsEnd=d5,0.0.r11 lightSetOffset=d5,0.3.r9 isEmpty=db,1.0.r0 isEnd=11c,1.0.r0 lightSetHolder=df,0.4.r4 createdLightSet=f1,0.1.r1 isCreatedOwned=f1,0.2.r0 previousLightSet=f9,0.0.r0 previousAllocator=ff,0.4.r0 cameraMemory=124,0.5.r0 newCamerasBegin=137,0.1.r0 newCamerasEnd=137,0.2.r2 newCameraCapacity=137,0.5.r3 fogMemory=15e,0.5.r0 newFogsBegin=171,0.0.r2 newFogsEnd=171,0.0.r3
+local 002A75EC checkedResource=6,1.0.r4 memory=9,0.5.r0 setting=10,1.0.r5
+local 002A76A4 entry=2d,0.3.r4 lightSet=33,0.0.r5 lightSetHolder=33,0.1.r0 entryAllocator=39,0.4.r0
+local 002A789C halfHeight=0,0.7.s4 halfWidth=0,0.10.s2 rangeY=16,0.3.s7 rangeX=16,0.4.s6 inverseDepth=16,0.5.s5 sumX=16,0.7.s9 doubleNear=16,0.8.s8 inverseRangeX=16,0.16.s10 sumY=16,0.19.s10 inverseRangeY=16,0.24.s13 pivot=0,0.16.F0 comparedPivot=0,0.16.F1 textureInverseX=16,0.13.s17 textureOffsetS=16,0.14.s18 textureInverseY=16,0.15.s19 textureInverseX=7a,0.0.s2 textureOffsetS=7a,0.8.s3 textureInverseY=7a,0.9.s0
+local 002A7DC4 cosValue=b44 sinValue=b40 halfFovyIndex=0,0.14.s0 cotangent=36,0.1.s5 pivot=0,0.24.F0 comparedPivot=0,0.24.F1 inverseDepth=1d,0.0.s2 textureCotangent=62,0.7.s0 cotangent=0,0.21.s1
+local 0033C818 isScaleValid=0,0.2.r4
+local 0033C8E8 isScaleValid=0,0.2.r4
+local 002A9348 shaderHandle=b24 resolvedShader=b30 shaderResource=0,0.6.r0 result=0,0.7.r4 target=15,1.0.r0 isShaderReady=36,1.0.r0 programs=45,1.0.r0 programOffset=47,0.0.r1 program=49,1.0.r2 symbolsBegin=4b,0.1.r1 symbolsOffset=4b,0.2.F0 symbolNum=4f,0.0.r0 foundResult=b38 heldResult=b40
+local 002A94A4 coordinatorIndex=10,0.0.r2 coordinateConfig=0,0.7.r1 proceduralMapper=c,1.0.r0 hasProceduralMapper=e,0.0.r12 coordinatorMapperOffset=11,0.3.r5 hasMapper=18,1.0.r5 isEnabled=1e,0.1.r0 thirdMapper=46,1.0.r14 hasThirdMapper=39,1.0.r14 mapperIndex=bd,0.0.r5 result=73,0.7.r7 mapperOffset=65,0.1.r1 mapper=68,1.0.r0 mapperHandle=b3c textureOffset=6d,0.0.r1 texture=6f,1.0.r0 mapperResult=73,0.3.r0 mapperResource=73,0.4.r3 mapperStatus=73,0.5.r2 command=73,0.10.r1 methodCommand=8b,0.0.r1 cubeTextureOffset=9a,0.0.r1 cubeTexture=9d,1.0.r0 cubeTargetOffset=a2,0.0.r1 hashedTextureOffset=a9,0.0.r1 hashedTexture=ac,1.0.r0 hashedTargetOffset=b1,0.0.r1 setUpProceduralMapper=c4,1.0.r0 proceduralMapperHandle=b103c finalResult=d1,0.0.r0
+local 002A9810 parameterIndex=0,0.3.r7 parameters=d,1.0.r0 parameterOffset=f,0.0.r1 parameter=11,1.0.r11 isExist=13,0.0.r1 nameOffset=17,0.0.r1 parameterName=1a,1.0.r10 symbolIndex=1e,0.1.r4 symbolEntry=23,0.0.r0 symbolOffset=23,0.1.r1 symbol=26,1.0.r0 symbolName=28,0.0.r1 difference=2b,0.1.r0
+local 002A98FC hash=6f,0.2.r4 fragmentShader=6,1.0.r0 lightingTableOffset=8,0.0.r1 lightingTable=in.0.r6 distribution0Offset=d,0.0.r1 distribution0=11,1.0.r0 distribution0Sampler=17,1.0.r0 distribution0TableOffset=19,0.0.r1 distribution0Table=1b,1.0.r0 distribution0Handle=b18 distribution1Offset=27,0.0.r1 distribution1=2a,1.0.r0 distribution1Sampler=30,1.0.r0 distribution1TableOffset=32,0.0.r1 distribution1Table=34,1.0.r0 distribution1Handle=b1018 reflectanceROffset=40,0.0.r1 reflectanceR=43,1.0.r1 reflectanceRSamplerOffset=47,0.0.r1 reflectanceRSampler=49,1.0.r0 reflectanceRTableOffset=4b,0.0.r1 reflectanceRTable=4d,1.0.r0 reflectanceRHandle=b2018 reflectanceGOffset=59,0.0.r1 reflectanceG=5c,1.0.r0 reflectanceGSampler=62,1.0.r0 reflectanceGTableOffset=64,0.0.r1 reflectanceGTable=66,1.0.r0 reflectanceGHandle=b3018 reflectanceBOffset=72,0.0.r1 reflectanceB=75,1.0.r0 reflectanceBSampler=7b,1.0.r0 reflectanceBTableOffset=7d,0.0.r1 reflectanceBTable=7f,1.0.r0 reflectanceBHandle=b4018 fresnelOffset=8b,0.0.r1 fresnel=8e,1.0.r0 fresnelSampler=94,1.0.r0 fresnelTableOffset=96,0.0.r1 fresnelTable=98,1.0.r0 fresnelHandle=b5018
+local 002A9C94 fragmentShaderHandle=b18 textureMapperHandle=b1018 proceduralMapperHandle=b2018 newFlags=0,0.5.r0 fragmentShader=d,1.0.r0 referenceShader=1a,1.0.r0 mapperIndex=26,0.2.r4 mapperOffset=2c,0.2.r1 textureMapper=30,1.0.r0 proceduralMapper=3e,1.0.r0
+local 002A9DBC streamEntry=in.0.r4 streamsEnd=c,0.0.r5 isEmpty=e,1.0.r0 streamOffset=12,0.0.r0 isEnd=22,1.0.r0
+local 002A9E6C commandAllocator=0,0.0.r8 streamIndex=0,0.4.r4 bufferObjects=e,1.0.r6 indexStreams=15,1.0.r0 streamOffset=17,0.0.r1 indexStream=19,1.0.r5 memoryArea=2b,0.0.r0 streamSize=2b,0.1.r3 dataOffset=30,0.0.r1 bufferObject=30,0.1.r2 memoryKind=30,0.4.r0 data=6d,0.1.r0 vramData=5a,0.7.k-44 sourceData=65,1.0.r0 vramSourceOffset=5a,0.8.r1 newMemory=3d,0.5.r0 deviceSourceOffset=3d,0.6.r1 deviceData=3d,0.7.r11
+local 002AAC64 primitiveEntry=in.0.r11 primitivesEnd=9,0.0.r0 isEmpty=c,1.0.r0 primitiveOffset=11,0.0.r0 primitive=14,1.0.r6 bufferObjectsOffset=16,0.1.r1 indexStreamNum=16,0.2.r7 bufferObjects=1a,1.0.r9 streamIndex=11,0.1.r4 indexStreamsOffset=1e,0.0.r1 indexStreams=21,1.0.r0 streamOffset=23,0.0.r1 indexStream=25,1.0.r5 commandCache=28,1.0.r1 commandAllocator=2b,0.0.r0 memoryArea=31,0.0.r0 bufferObject=31,0.1.r2 isEnd=47,1.0.r0
+local 002AB4C4 faceIndex=d,0.3.r5 faceMemoryArea=11,0.1.r6 faceEntry=11,0.2.r0 imageOffset=11,0.3.r1 image=16,1.0.r4 imageSize=1e,0.0.r10 memoryKind=1e,0.3.r0 pixelsOffset=6f,0.0.r1 vramMemory=55,0.7.r0 vramSourceOffset=55,0.8.r1 vramPixels=55,0.9.r11 vramSource=61,1.0.r0 newMemory=32,0.6.r0 deviceSourceOffset=32,0.7.r1 devicePixels=32,0.8.r6 deviceSource=3d,1.0.r0
+local 002ACB7C primitiveHandle=b28 vertexStreamHandle=b1028 setIndex=0,0.1.r6 attributeIndex=2e,0.1.r4 primitiveEntry=in.0.r4 primitiveSets=b,1.0.r0 primitiveSetOffset=d,0.0.r1 primitiveSet=f,1.0.r1 primitivesOffset=11,0.1.r2 primitiveNum=15,0.0.r0 primitivesEnd=17,0.0.r5 isEmpty=19,1.0.r0 primitiveOffset=1d,0.0.r0 isEnd=27,1.0.r0 vertexAttributes=35,1.0.r0 attributeOffset=37,0.0.r1
+local 002ACE54 proceduralTexture=7,1.0.r4
+local 002ACF80 vertexStreamHandle=b18 primitiveSetHandle=b1018 attributeIndex=0,0.1.r4 setIndex=17,0.1.r4 attributeEntry=c,0.0.r1 attributeOffset=c,0.1.r0 primitiveSets=1e,1.0.r0 primitiveSetOffset=20,0.0.r1
+local 002AA06C foundResult=b1c heldResult=b24 resolvedTexture=b14 result=0,0.2.r4 target=14,1.0.r1
+local 002AA13C memory=0,0.5.r0 reference=a,0.0.r0 targetSlot=39,0.1.r1 oldTargetOffset=2f,0.1.r3 otherTargetSlot=23,0.1.r1 newTargetOffset=26,0.0.r2
+local 002AC67C sizeCommand=0,0.57.r3 minFilter=47,0.1.r0 faceIndex=70,0.0.r5 faceCommands=69,0.2.r0 faceEntry=53,0.1.r0 imageOffset=53,0.2.r1 image=57,1.0.r1 pixels=59,0.0.r0 pixelsOffset=5c,0.1.r1 physicalAddress=69,0.0.r0 firstPhysicalAddress=63,0.0.r0
+local 002AC850 image=1b,1.0.r3 pixels=1d,0.0.r2 pixelsOffset=20,0.1.r3 sizeCommand=25,0.16.r14 minFilter=41,0.1.r0 physicalAddress=4b,0.1.r0
+local 002AC99C image=1e,1.0.r2 pixels=20,0.0.r1 pixelsOffset=23,0.1.r2 sizeCommand=28,0.15.r2 minFilter=43,0.1.r0 physicalAddress=4d,0.1.r0 orthoCommand=58,0.1.r1 biasValue=64,0.0.r0 scaledBias=66,0.2.s0
+local 002AD02C result=9,0.2.r0 targetOffset=12,0.0.r0 texture=7,1.0.r1 resolvedTexture=15,1.0.r4
+local 002AD0E0 textureHandle=b8
+local 002AD10C textureHandle=b8 texture=3,1.0.r0
+local 002AD134 clone=0,0.7.r0 sampler=25,1.0.r5 samplerClone=2d,0.5.r0 textureReference=19,0.3.r1
+local 002AD244 clone=0,0.7.r0 textureReference=18,0.2.r1 referenceOffset=22,0.0.r1 oldReference=25,1.0.r0
+local 002AD324 sampler=d,1.0.r1 texture=16,1.0.r0
+local 002AD3C4 texture=6,1.0.r2
+local 002AA234 result=0,0.4.r4 lookupTableSetIndex=0,0.6.r6 lookupTableSet=e,1.0.r0 lookupTableSetNode=12,0.0.r0 lookupTableSetOffset=12,0.1.r1 lookupTableSetHandle=b28 lightIndex=20,0.1.r6 light=28,1.0.r0 lightNode=2c,0.0.r0 lightOffset=2c,0.1.r1 lightHandle=b1028 fogIndex=3a,0.1.r6 fog=42,1.0.r0 fogNode=46,0.0.r0 fogOffset=46,0.1.r1 fogHandle=b2028 shaderIndex=65,0.4.r6 shader=64,1.0.r0 shaderNode=60,0.0.r0 shaderOffset=60,0.1.r1 shaderHandle=b3028 textureIndex=6e,0.1.r6 texture=76,1.0.r0 textureNode=7a,0.0.r0 textureOffset=7a,0.1.r1 textureHandle=b4028 skeletalAnimIndex=88,0.1.r6 skeletalAnim=90,1.0.r0 skeletalAnimNode=94,0.0.r0 skeletalAnimOffset=94,0.1.r1 skeletalAnimHandle=b5028 materialAnimIndex=a2,0.1.r6 materialAnim=aa,1.0.r0 materialAnimNode=ae,0.0.r0 materialAnimOffset=ae,0.1.r1 materialAnimHandle=b6028 visibilityAnimIndex=bc,0.1.r6 visibilityAnim=c4,1.0.r0 visibilityAnimNode=c8,0.0.r0 visibilityAnimOffset=c8,0.1.r1 visibilityAnimHandle=b7028 cameraAnimIndex=d6,0.1.r6 cameraAnim=de,1.0.r0 cameraAnimNode=e2,0.0.r0 cameraAnimOffset=e2,0.1.r1 cameraAnimHandle=b8028 lightAnimIndex=f0,0.1.r6 lightAnim=f8,1.0.r0 lightAnimNode=fc,0.0.r0 lightAnimOffset=fc,0.1.r1 lightAnimHandle=b9028 modelIndex=10a,0.1.r6 model=112,1.0.r0 modelNode=116,0.0.r0 modelOffset=116,0.1.r1 modelHandle=ba028
+local 002AAD9C resolvedTexture=e,1.0.r3 targetSlot=8,0.1.r2 targetOffset=c,0.0.r14 commandTargetOffset=1b,0.0.r2
+local 002AAEE8 result=0,0.2.r4
+local 002AAF64 isComplete=0,0.5.r0 lightingTable=0,0.9.r1 reflectanceTables=56,0.4.r5 isReflectanceMissing=6e,0.0.r4 distribution1Flag=25,0.0.r8 reflectanceFlag=53,0.0.r9 distribution0Offset=10,0.0.r5 distribution0=15,0.0.F0 distribution0Sampler=19,1.0.r4 distribution0TableOffset=1b,0.0.r5 distribution1Offset=28,0.0.r5 distribution1=2d,0.0.F0 distribution1Sampler=31,1.0.r4 distribution1TableOffset=33,0.0.r5 fresnelOffset=40,0.0.r5 fresnel=45,0.0.F0 fresnelSampler=49,1.0.r4 fresnelTableOffset=4b,0.0.r5 reflectanceROffset=5e,0.0.r6 reflectanceR=6c,0.0.F0 reflectanceRSamplerOffset=64,0.0.r6 reflectanceRSampler=66,1.0.r6 reflectanceRTableOffset=68,0.0.r10 reflectanceGOffset=71,0.0.r7 reflectanceG=76,0.0.F0 reflectanceGSampler=7a,1.0.r6 reflectanceGTableOffset=7c,0.0.r7 reflectanceBOffset=85,0.0.r6 reflectanceB=88,1.0.r5 reflectanceBSampler=8e,1.0.r1 reflectanceBTableOffset=90,0.0.r5
+local 002AB1E0 lightingTableHandle=b10 result=f,1.0.r4
+local 002AB228 lightingTableHandle=b8 lightingTable=4,1.0.r0
+local 002AB6B4 setName=in.0.r10 tableName=in.0.r4 isResolved=0,0.6.r7 setDictionary=12,1.0.r0 searchedSetName=14,0.0.F0 setDictionaryHandle=b28 tableDictionaryHandle=b1028 tableSet=23,1.0.r0 setOffset=21,0.0.r1 tablesOffset=29,0.0.r1 tableDictionary=2b,1.0.r0 searchedTableName=2d,0.0.F0 table=3c,1.0.r4 tableOffset=3a,0.0.r1 setNode=18,0.5.r0 tableNode=31,0.5.r0
+local 002ABB4C faceIndex=d,0.2.r4 faceEntry=10,0.1.r0 imageOffset=10,0.3.r0 image=15,1.0.r5 memoryArea=17,0.0.r0 checkedTexture=9,0.0.r6
+local 002ABC68 image=f,1.0.r4 memoryArea=11,0.0.r0 checkedTexture=9,0.0.r6
+local 002AC3FC image=f,1.0.r4 memoryArea=11,0.0.r0 checkedTexture=9,0.0.r6
+local 002ABCF0 shaderName=in.0.r7 shaderDictionary=d,1.0.r0 searchedName=f,0.0.F0 isResolved=12,0.0.r5 shader=20,1.0.r0 shaderOffset=1e,0.0.r1 foundResult=b24 heldResult=b2c nextReference=26,0.2.r1 shaderNode=15,0.5.r0
+local 002ABE20 result=0,0.3.r4 distribution0=8,1.0.r0 distribution0Sampler=f,1.0.r0 distribution0ReferenceOffset=11,0.0.r1 distribution0Reference=13,1.0.r0 distribution0Result=19,0.1.r0 foundDistribution0Sampler=23,1.0.r0 distribution0TableOffset=25,0.1.r2 distribution0Handle=b20 distribution1=32,1.0.r0 distribution1Sampler=39,1.0.r0 distribution1ReferenceOffset=3b,0.0.r1 distribution1Reference=3d,1.0.r0 distribution1Result=43,0.1.r0 foundDistribution1Sampler=4d,1.0.r0 distribution1TableOffset=4f,0.1.r2 distribution1Handle=b1020 reflectanceR=5c,1.0.r0 reflectanceRSampler=64,1.0.r0 reflectanceRReferenceOffset=65,0.0.r1 reflectanceRReference=67,1.0.r0 reflectanceRResult=6d,0.1.r0 foundReflectanceRSampler=76,1.0.r0 reflectanceRTableOffset=78,0.1.r2 reflectanceRHandle=b2020 reflectanceG=85,1.0.r0 reflectanceGSampler=8c,1.0.r0 reflectanceGReferenceOffset=8e,0.0.r1 reflectanceGReference=90,1.0.r0 reflectanceGResult=96,0.1.r0 foundReflectanceGSampler=a0,1.0.r0 reflectanceGTableOffset=a2,0.1.r2 reflectanceGHandle=b3020 reflectanceB=af,1.0.r0 reflectanceBSampler=b6,1.0.r0 reflectanceBReferenceOffset=b8,0.0.r1 reflectanceBReference=ba,1.0.r0 reflectanceBResult=c0,0.1.r0 foundReflectanceBSampler=ca,1.0.r0 reflectanceBTableOffset=cc,0.1.r2 reflectanceBHandle=b4020 fresnel=d9,1.0.r0 fresnelSampler=e0,1.0.r0 fresnelReferenceOffset=e2,0.0.r1 fresnelReference=e4,1.0.r0 fresnelResult=ea,0.1.r0 foundFresnelSampler=f4,1.0.r0 fresnelTableOffset=f6,0.1.r2 fresnelHandle=b5020
+local 002AC224 reflectanceRSampler=6,1.0.r0 reflectanceRTableOffset=a,0.0.r1 reflectanceRTable=c,1.0.r0 reflectanceRHandle=b10 reflectanceGSampler=15,1.0.r0 reflectanceGTableOffset=19,0.0.r1 reflectanceGTable=1b,1.0.r0 reflectanceGHandle=b1010 reflectanceBSampler=24,1.0.r0 reflectanceBTableOffset=28,0.0.r1 reflectanceBTable=2a,1.0.r0 reflectanceBHandle=b2010 distribution0Sampler=33,1.0.r0 distribution0TableOffset=37,0.0.r1 distribution0Table=39,1.0.r0 distribution0Handle=b3010 distribution1Sampler=42,1.0.r0 distribution1TableOffset=46,0.0.r1 distribution1Table=48,1.0.r0 distribution1Handle=b4010 fresnelSampler=51,1.0.r0 fresnelTableOffset=55,0.0.r1 fresnelHandle=b5010
+local 002AC478 typeInfo=7,0.0.r2 imageTexture=37,1.0.r0 checkedImageTexture=40,0.0.r12 imageOffset=44,0.1.r2 imageMemoryArea=4a,0.0.r2 shadowTexture=1d,1.0.r0 checkedShadowTexture=26,0.0.r12 shadowImageOffset=2a,0.1.r2 shadowMemoryArea=2a,0.3.r14 image=2f,1.0.r1
+local 002AD424 lookupTableHandle=b18 reference=c,1.0.r0 tableResult=0,0.2.r4 referenceResult=d,0.0.r0
+local 002A1CBC maxCallbackNum=37,0.14.r2 maxChildNum=37,0.14.r3 maxAnimObjectNumPerGroup=37,0.14.r12 animGroupNum=9e,1.0.r1

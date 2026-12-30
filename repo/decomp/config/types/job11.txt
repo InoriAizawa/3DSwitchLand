@@ -1,0 +1,889 @@
+class C_003C4FD0 PresentBox
+class C_003C5100 RailDrawer
+class C_003C5198 RestartObj
+class C_003C5230 SpikeStick
+class C_003C52C8 StageScene
+class C_003C5330 SwingSpike
+class C_003CDC78 SwingNeedleRoller
+class C_003C53C8 TeresaRail
+class C_003C5460 TimerClock
+class C_003C55B0 Trampoline
+class C_003C5648 UpperBlock
+class C_003C56E0 WanwanRoot
+class C_003C5778 WarpPorter
+class C_003C5810 WindowSave
+class C_003D31E0 WooGan
+class C_003D2E38 Punpun
+class C_003C58F8 BombHeiTail
+class C_003C59B8 Candlestand
+class C_003C5A50 GameCannonScope
+class C_003D4298 RailLine
+class C_003C77FC SoundEmitObj
+class C_003CEA08 SwitchSlideMapParts
+class C_003CF504 SwitchRotateMapParts
+class C_003D00C4 VisibleSwitchMapParts
+class C_003CEC48 BombHeiTailGenerator
+class C_003C834C RailDotDrawer
+class C_003CCFE0 ChorobonGenerator
+class C_003CF6D4 CoinRailMoveGenerator
+class C_003D3148 Wanwan
+class C_003C83E4 SlideMapParts
+class 003BEF34 PresentBoxNrvWait
+class 003BEF44 PresentBoxNrvOpen
+class 003C11C8 RailDrawerNrvWait
+class 003BF0CC RestartObjNrvBefore
+class 003BF0EC RestartObjNrvGet
+class 003BF0FC RestartObjNrvAfter
+class 003BF10C RestartObjNrvShake
+class 003BF3C0 SpikeStickNrvWaitOnSwitchA
+class 003BF3D4 SpikeStickNrvWaitBack
+class 003BF3E8 SpikeStickNrvMoveSign
+class 003BF3FC SpikeStickNrvMoveFront
+class 003BF410 SpikeStickNrvWaitFront
+class 003BF424 SpikeStickNrvMoveBack
+class 003BF54C SwingSpikeNrvWaitSwitch
+class 003BF55C SwingSpikeNrvSwing
+class 003BF56C SwingSpikeNrvBreak
+class 003BF4E4 SwingNeedleRollerNrvWaitSwitch
+class 003BF4F4 SwingNeedleRollerNrvSwing
+class 003BC770 TeresaRailNrvMove
+class 003BC780 TeresaRailNrvReaction
+class 003BC790 TeresaRailNrvReactionAppear
+class 003BC7A0 TeresaRailNrvDie
+class 003BF7B0 TimerClockNrvWait
+class 003BF858 TrampolineNrvWait
+class 003BF868 TrampolineNrvReaction
+class 003BF994 UpperBlockNrvWait
+class 003BF9A4 UpperBlockNrvReaction
+class 003C0ED8 WanwanRootNrvWait
+class 003C0EE8 WanwanRootNrvPressDown
+class 003BFCEC WarpPorterNrvWait
+class 003BFCFC WarpPorterNrvIn
+class 003BFD4C WarpPorterNrvOut
+class 003A8DF8 WindowSaveNrvAppear
+class 003A8E08 WindowSaveNrvWait
+class 003A8E18 WindowSaveNrvEnd
+class 003BCBCC WooGanNrvAppear
+class 003BCBDC WooGanNrvMoveSign
+class 003BCBEC WooGanNrvMove
+class 003BCBFC WooGanNrvWait
+class 003BCC0C WooGanNrvDive
+class 003BCC1C WooGanNrvSurfaced
+class 003BCC2C WooGanNrvDie
+class 003BA7D8 BombHeiTailNrvFall
+class 003BA7E8 BombHeiTailNrvLand
+class 003BA7F8 BombHeiTailNrvExplosion
+class 003BA808 BombHeiTailNrvFireBallHit
+class 003BA818 BombHeiTailNrvBlowDown
+class 003BD35C CandlestandNrvOff
+class 003BD36C CandlestandNrvBurn
+class 003B1EC4 StageSceneNrvOpeningDemo
+class 003B1ED4 StageSceneNrvPlay
+class 003B1EE4 StageSceneNrvStop
+class 003B1F04 StageSceneNrvDemo
+class 003B1F14 StageSceneNrvPause
+class 003B1F24 StageSceneNrvItemStock
+class 003B1F34 StageSceneNrvGoal
+class 003B1F54 StageSceneNrvWorldWarp
+class 003B1F64 StageSceneNrvKoopaLastDoor
+class 003B1F74 StageSceneNrvTimeUp
+class 003B1F84 StageSceneNrvMiss
+class 003B1FA4 StageSceneNrvGameOver
+class 003B1FB4 StageSceneNrvGameOverEnd
+class 003C23D8 RailLineNrvWait
+class 003BF0DC RestartObjNrvShakeBefore
+class 003BF11C RestartObjNrvShakeEnd
+class 003BF12C RestartObjNrvShakeInterval
+class 003BF2B4 SeesawMapPartsNrvWait
+class 003BF2E0 SlideMapPartsNrvStandBy
+class 003BF2F4 SlideMapPartsNrvDelay
+class 003BF308 SlideMapPartsNrvWait
+class 003BF31C SlideMapPartsNrvMove
+class 003BF340 SoundEmitObjNrvWait
+class 003B1EF4 StageSceneNrvPlayerDemo
+class 003B1F44 StageSceneNrvClear
+class 003B1F94 StageSceneNrvMissEnd
+class 003B1FC4 StageSceneNrvGoBackCourseSelect
+class 003B1FD4 StageSceneNrvGoBackTitle
+class C_003D520C PauseMenu
+class C_003CDBB8 StageInfo
+class C_003CCB10 CounterTimeLimit
+class C_003C8DBC DokanWorldWarp
+class C_003D4148 PoleGoal
+class C_003D73C8 BottomScreenCamera
+class S_001BEFE0 ScreenColorFade
+class S_0025C1B8 SoundListenerChanger
+class 003B250C CounterTimeLimitNrvTimeUp
+class 003B251C CounterTimeLimitNrvStop
+class S_002DF860 sead::PrimitiveQuadArg
+class C_003D45B4 WipeRing
+class C_003D0A94 StageSceneStateGameOver
+class C_003D63C8 al::SwingMovement
+class C_003C971C SwingSpikeHead
+class C_003CB48C Chain
+class 003C126C ChainNrvWait
+class C_003D67F0 ChildHitActor
+class 003BF58C SwitchRotateMapPartsNrvWait
+class 003BF59C SwitchRotateMapPartsNrvMove
+class 003BF5EC SwitchSlideMapPartsNrvWait
+class 003BF600 SwitchSlideMapPartsNrvMoveSign
+class 003BF614 SwitchSlideMapPartsNrvMove
+class 003BF628 SwitchSlideMapPartsNrvStopSign
+class 003BF63C SwitchSlideMapPartsNrvStop
+class S_00125238 ThrowObjQueue
+class C_003B2074 TitleSceneNrvLoadSaveData
+class C_003B2084 TitleSceneNrvStreetPassCheck
+class C_003B2094 TitleSceneNrvStreetPassConfig
+class C_003B20A4 TitleSceneNrvTitleMenu
+class C_003B20B4 TitleSceneNrvDemoEndClose
+class C_003B20C4 TitleSceneNrvDemoEndOpen
+class C_003B20E4 TitleSceneNrvFileSelect
+class C_003B20F4 TitleSceneNrvTimeOut
+class C_003B2124 TitleSceneNrvEnd
+class S_00154F04 TitleSecondLoader
+class C_003D06F0 TitleSceneStateStreetPass
+class C_003D68B0 al::PadDataPlayer
+class S_C_003D68B0_4 al::PadDataFrame
+class S_002626C0 al::SceneHeapSetter
+class C_003B84D8 TitleMenuNrvWaitLoad
+class C_003B84E8 TitleMenuNrvAppearStart
+class C_003B84F8 TitleMenuNrvWait
+class C_003B8508 TitleMenuNrvDecide
+class C_003B8518 TitleMenuNrvDecideEnd
+class C_003B8528 TitleMenuNrvEnd
+class C_003B8538 TitleMenuNrvStart
+class C_003B8548 TitleMenuNrvBegin
+class C_003BF9E0 VisibleSwitchMapPartsNrvAppear
+class C_003BF9F0 VisibleSwitchMapPartsNrvOn
+class C_003BFA00 VisibleSwitchMapPartsNrvDisappear
+class C_003BFA10 VisibleSwitchMapPartsNrvOff
+class C_003BFD0C WarpPorterNrvWarp
+class C_003BFD1C WarpPorterNrvArrive
+class C_003BFD2C WarpPorterNrvCountDown
+class C_003BFD3C WarpPorterNrvReturn
+class C_003BA3E4 PunpunNrvDemoAppear
+class C_003BA3F4 PunpunNrvDemo
+class C_003BA404 PunpunNrvBattle
+class C_003BA414 PunpunNrvBattleEnd
+class C_003CFEA4 PunpunStateDemoAppear
+class C_003CCA30 PunpunStateBattle
+class C_003CB140 PunpunStateBattleVs1
+class C_003CB188 PunpunStateBattleVs2
+class C_003CB1D0 PunpunStateBattleVs4
+class C_003CE9E0 PunpunStateDown
+class C_003CB218 PunpunBoomerang
+class S_001E69CC al::JointChain
+class S_001E6C18 al::JointChainNode
+class S_0025C03C ItemStateScaleParam
+class S_C_003D2E38_78 PunpunParam
+class C_003BA7B8 BombHeiTailNrvLaunchFall
+class C_003BA7C8 BombHeiTailNrvRailFall
+class C_003BA828 BombHeiTailNrvReaction
+class C_003BA838 BombHeiTailNrvWait
+class C_003BA858 BombHeiTailGeneratorNrvWait
+class C_003BA868 BombHeiTailGeneratorNrvGenerate
+class C_003CB30C StartEvent
+class C_003C965C StartEventBattleShip
+class C_003CB3E0 StartEventDoor
+class C_003CDBCC StartEventHurryUp
+class C_003D0018 StartEventLuigiPrison
+class C_003CF458 StartEventFirstStage
+same S_00123FF4 StageScene
+same S_00122B24 StageScene
+same S_001233E0 StageScene
+same S_001230BC StageScene
+same S_00125770 TitleScene
+same S_00125ACC TitleScene
+same S_0012635C TitleScene
+same S_00126968 TitleMenu
+same S_0012A1D0 BombHeiTail
+same S_003185F4 RailLine
+same S_00184E24 StageInfo
+same S_00214048 ScreenColorFade
+same S_00171898 PatapataWingWarper
+same S_001C4EFC al::FileLoader
+same S_00221B54__ sead::PrimitiveQuadArg
+same S_001A85C0 StageSceneStateGameOver
+same S_00158960 ItemStockDirector
+same S_00199954 SwitchRotateMapParts
+same S_001252D8 ThrowObjQueue
+same S_00125378 ThrowObjQueue
+same S_00154DB0 TitleSecondLoader
+same S_001A5E30 TitleSceneStateStreetPass
+same S_001A5F8C TitleSceneStateStreetPass
+same S_C_003C54F8_44 TitleSceneStateStreetPass
+same S_001D1258 al::PadDataPlayer
+same S_002738A8 DualWipe
+same S_001D1324 al::PadDataFrame
+same S_001EC050 al::MiiSystem
+same S_001FBB28 al::MiiSystem
+same S_00153644 Punpun
+same S_00153860_ Punpun
+same S_C_003D2E38_68 al::JointChain
+same S_00193530 BombHeiTailGenerator
+same S_00193A6C BombHeiTailGenerator
+same S_00122FE4 StartEvent
+same S_00277658 al::LiveActorKit
+same S_003251C8 TitleLogo
+same S_001664F8 PunpunBoomerang
+file C_003C4FD0 MapObj/PresentBox
+file RailDotEnd MapObj/RailDotEnd
+file C_003C5100 MapObj/RailDrawer
+file C_003C5198 MapObj/RestartObj
+file C_003C5230 MapObj/SpikeStick
+file C_003C52C8 Scene/StageScene
+file C_003C5330 MapObj/SwingSpike
+file C_003CDC78 MapObj/SwingNeedleRoller
+file C_003C53C8 Enemy/TeresaRail
+file C_003C5460 Item/TimerClock
+file C_003C54F8 Scene/TitleScene
+file C_003C5560 Layout/TitleMenu
+file C_003C55B0 MapObj/Trampoline
+file C_003C5648 MapObj/UpperBlock
+file C_003C56E0 Enemy/WanwanRoot
+file C_003C5778 MapObj/WarpPorter
+file C_003C5810 Layout/WindowSave
+file C_003D31E0 Enemy/WooGan
+file C_003D2E38 Boss/Punpun
+file C_003C58F8 Enemy/BombHeiTail
+file C_003C59B8 MapObj/Candlestand
+file C_003C5A50 Layout/GameCannonScope
+file C_003D581C System/ApplicationDisposer
+file F_0012266C Scene/StageSceneMissEnd
+file F_00122B24 Scene/StageSceneItemStock
+file F_00123FF4 Scene/StageScenePlay
+file F_001250BC Enemy/TeresaRailMove
+file F_00125238 Boss/ThrowObjQueue
+file F_0012566C Scene/TitleSceneBgm
+file F_00124C1C MapObj/SwingSpikeRest
+file F_0012635C Scene/TitleSceneTitleMenu
+file F_00126D68 Layout/TitleMenuDecide
+file F_0012757C MapObj/TrampolineReaction
+file F_001279DC MapObj/UpperBlockReaction
+file F_00128A64 Enemy/WooGanSandSinkMove
+file F_001297F4 System/CloseApplication
+file F_00129A8C Enemy/BombHeiTailReaction
+file F_0012A1D0 Enemy/BombHeiTailLaunch
+note PresentBox The present in a Toad House; which color it has and what is in it depends on how often the player met the Mii that is waiting there.
+note 0012140C Goes up in rank for each list whose number of meetings is reached, then takes the next set of items of that list.
+note 001211EC The items fly out side by side, 45 degrees apart.
+note 0016AEF4 The sets of items take turns, box by box.
+note 002CC7AC The object's name is the prefix with the item's name behind it.
+note RailDrawer Shows the rail that a generator's actors move on, one RailLine for each of its sections.
+note RailLine A straight line between two points; the joint "Top" is moved to stretch it.
+note RestartObj The checkpoint flag in the middle of a course.
+note RestartObjNrvShakeBefore Something hit the flag that can't take it, for example a stone that was kicked.
+note RestartObjNrvShakeInterval The player still touches the flag; it only shakes again a few frames after that.
+note 00277C90 The flag has one frame each for nobody, Mario and Luigi.
+note 0018B47C From a checkpoint the player gets 300 seconds or what the stage's "StageTimerRestart" says.
+note 00176AF0 Each second on the clock counts 22 steps.
+note SpikeStick A roller with spikes on a pole that slams down, waits and goes back up.
+note 00277258 The world stands still, only the player goes on: for misses and for changes of the player's figure.
+note 001233E0 The start whose MarioNo is the checkpoint's number is taken; number 99 is where the P-Wing takes the player.
+note 00122CBC The scene stops one frame later, and only if no stop is under way.
+note ScreenColorFade Lays a color over the top screen that gets denser frame by frame; off while its frame is -1.
+note SoundListenerChanger During a demo the sounds are heard from the camera instead of from the player.
+note 00185074 With less than 50 seconds from the start the music does not turn to its hurried version.
+note 00176D2C Remembers whether the clock stood already, so that the end of the pause does not start it.
+note TitleScene The title screen with its menu, the choice of the save file and, after a while without input, a demo.
+note SwingSpike A spiked iron ball that swings on a chain; a player who is invincible smashes it.
+note 001C7D78 Below 180 degrees it swings, up to 360 it rests at the top, above that it goes all the way around. Says whether it is at one of the ends.
+note SwingSpikeHead The iron ball; what hits it is the SwingSpike's to answer.
+note ChildHitActor A part whose hits its parent answers.
+note SwingNeedleRoller A roller with spikes that hangs on two chains; where the ground is higher than the lowest point of its swing, it rolls over it.
+note 001250BC The eyes follow the player while the player is not behind and at most 1000 units ahead.
+note TeresaRail A Boo that floats along a rail and never hides from the player's eyes.
+note ThrowObjQueue The things a boss throws take turns: the one that is thrown goes to the end of the line.
+note TimerClock The clock that gives 100 seconds or, as the small one, 10.
+note 0012566C Of the two mixes of the music that play at once, only the one for headphones or the one for speakers can be heard.
+note 00125770 The recorded play behind the title is over: behind a white wipe the player is put at the first start position, and once it opens at the second one, where it can be moved freely.
+note 0012635C After 30 seconds without a button it all starts over.
+note TitleSecondLoader Loads what the title screen itself doesn't need while it is already shown: the Mii library, the archives that always stay loaded, then the pictures of Miis.
+note TitleSceneStateStreetPass Asks on the bottom screen whether StreetPass is to be used, the first time and when its button is chosen.
+note al::PadDataPlayer Plays recorded input: the title screen's demo.
+note TitleMenu The bottom screen of the title: the button for StreetPass and, once the demo is over, a picture of the controls that lights up what is pushed.
+note 0012757C Whoever pushed jump in the last 7 frames, or does a ground pound, is thrown 12 higher.
+note WarpPorter Takes the player to a secret place for ten seconds or so; when the time is up, its sensor is where the player is, which brings the player back.
+note 00128A64 A player who is a statue isn't found: after half a second it goes for a place near it instead.
+note al::JointChain Joints that lag behind like hair on springs; the first of them stands for the tip and has no joint.
+note 00309DBC Whether that was the last one.
+note BombHeiTail A lit bomb with a tail; it blows up when its time is over, and blinks from 90 frames before that.
+note StartEvent What is shown before a course starts; its class depends on the name of the object in "StartEventObjInfo".
+field PresentBox 60 C_003CA638* mMiiIcon
+field PresentBox 64 ItemType* mItemTypes
+field PresentBox 68 s32 mItemNum
+field PresentBox 6C s32 mBoxRank
+field GameDataCommon 40 u32 mPresentBoxOpenNum
+field C_003CA638 40 sead::Vector3f mOffset
+field RailDrawer 60 al::LiveActorGroup* mRailLineGroup
+field RailDrawer 64 s32 mRailLineNum
+field RailLine 60 sead::Vector3f mTopTrans
+field RailLine 6C sead::Vector3f mClippingCenter
+field RailLine 78 sead::Vector3f mStartPos
+field RailLine 84 sead::Vector3f mEndPos
+field SpikeStick 60 al::KeyPoseKeeper* mKeyPoseKeeper
+field SpikeStick 64 s32 mMoveTime
+field SpikeStick 68 f32 mMoveSignDistance
+field SpikeStick 6C f32 mMoveSignRate
+field SpikeStick 70 bool mIsCollideAtStop
+field SpikeStick 74 sead::Vector3f mBodySensorPos
+field SpikeStick 80 bool mIsStopAtPlayer
+field SpikeStick 84 sead::Vector3f mMoveBackStartTrans
+field SpikeStick 90 f32 mMoveBackStartRate
+field SpikeStick 94 sead::Matrix34f mShadowMtx
+field SpikeStick C4 sead::Matrix34f mStopEffectMtx
+field SpikeStick F4 sead::Vector3f mClippingCenter
+field StageScene 38 PlayerActor* mPlayerActor
+field StageScene 40 DokanWorldWarp* mDokanWorldWarp
+field StageScene 44 MysteryBoxRuleObj* mMysteryBoxRuleObj
+field StageScene 48 KoopaDoorLast* mKoopaDoorLast
+field StageScene 4C StartEvent* mStartEvent
+field StageScene 50 CounterTimeLimit* mCounterTimeLimit
+field StageScene 54 BottomScreenCamera* mBottomScreenCamera
+field StageScene 58 PlayerHolder* mPlayerHolder
+field StageScene 5C C_003D6CF0* mMissText
+field StageScene 60 StageSceneStateGameOver* mGameOverState
+field StageScene 68 C_003D6CF0* mTimeUpText
+field StageScene 70 PauseMenu* mPauseMenu
+field StageScene 78 PatapataWingWarper* mPatapataWingWarper
+field StageScene 7C ItemStockDirector* mItemStockDirector
+field StageScene 80 ScreenColorFade* mScreenFade
+field StageScene 84 s32 mPlayFrameNum
+field StageScene 88 s32 mPlayStopFrame
+field StageScene 8C s32 mPlayStopDelay
+field StageScene 90 s32 mPauseInvalidTimer
+field StageScene 94 bool mIsRequestedPlayStop
+field StageScene 98 SoundListenerChanger* mSoundListenerChanger
+field PatapataWingWarper 28 ScreenColorFade* mScreenFade
+field ScreenColorFade 0 s32 mFrame
+field ScreenColorFade 4 s32 mDelayFrameNum
+field ScreenColorFade 8 s32 mFadeFrameNum
+field ScreenColorFade C f32 mAlphaMax
+field ScreenColorFade 10 sead::Color4f mColor
+field SoundListenerChanger 0 const char* mPrevPoserName
+field SoundListenerChanger 4 const char* mPrevEnvironmentName
+field StageInfo 4 al::ByamlIter* mIter
+field CounterTimeLimit 3C bool mIsStoppedBeforePause
+field StageScene 3C IUseGoal* mPoleGoal
+field sead::PrimitiveQuadArg 0 sead::Vector3f mCenter
+field sead::PrimitiveQuadArg C sead::Vector2f mSize
+field sead::PrimitiveQuadArg 14 sead::Color4f mStartColor
+field sead::PrimitiveQuadArg 24 sead::Color4f mEndColor
+field sead::PrimitiveQuadArg 34 bool mIsHorizontal
+field StageScene 74 WipeRing* mWipeRing
+field SwingSpike 60 sead::Quatf mBaseQuat
+field SwingSpike 70 C_003D63C8* mSwingMovement
+field SwingSpike 74 al::LiveActorGroup* mChainGroup
+field SwingSpike 78 C_003C971C* mHead
+field SwingSpike 7C al::BreakModel* mHeadBreakModel
+field SwingSpike 80 al::LiveActor* mChainRootModel
+field SwingSpike 84 f32 mLength
+field SwingSpike 88 f32 mPrevAngle
+field al::SwingMovement 8 s32 mStep
+field al::SwingMovement C s32 mStartStepPercent
+field al::SwingMovement 10 f32 mSwingAngle
+field al::SwingMovement 14 s32 mCycleStep
+field al::SwingMovement 18 f32 mAngle
+field SwingSpikeHead 60 SwingSpike* mParent
+field Chain 60 const char* mArchiveName
+field Chain 64 const char* mSuffix
+field ChildHitActor 60 al::LiveActor* mParentActor
+field ChildHitActor 64 bool mIsValidAttack
+field ChildHitActor 65 bool mIsValidReceive
+field SwitchSlideMapParts 8C bool mIsSwitchOn
+field SwitchRotateMapParts 84 bool mIsSwitchOn
+field SwingNeedleRoller 60 sead::Quatf mBaseQuat
+field SwingNeedleRoller 70 al::SwingMovement* mSwingMovement
+field SwingNeedleRoller 74 ChildHitActor* mRoller
+field SwingNeedleRoller 78 al::LiveActor* mChainRootLeft
+field SwingNeedleRoller 7C al::LiveActor* mChainRootRight
+field SwingNeedleRoller 80 al::LiveActorGroup* mChainGroup
+field SwingNeedleRoller 84 sead::Vector3f mSideDir
+field SwingNeedleRoller 90 sead::Vector3f mFrontDir
+field SwingNeedleRoller 9C f32 mGroundHeight
+field SwingNeedleRoller A0 f32 mLength
+field SwingNeedleRoller A4 f32 mRollerLength
+field SwingNeedleRoller A8 f32 mRollerRotateDegree
+field SwingNeedleRoller AC f32 mRollerRotateSpeed
+field SwingNeedleRoller B0 f32 mChainOffset
+field SwingNeedleRoller B4 bool mIsOnGround
+field SwingNeedleRoller B5 bool mIsSearchGround
+field TeresaRail 60 f32 mMoveSpeed
+field TeresaRail 64 s32 mWaveFrame
+field TeresaRail 68 sead::Vector3f mEyeOffset
+field ThrowObjQueue 0 S_00125238_0* mObjs
+field ThrowObjQueue 4 s32 mCapacity
+field ThrowObjQueue 8 s32 mFirst
+field ThrowObjQueue C s32 mNum
+field TimerClock 60 s32 mTime
+field TimerClock 64 GameCountUp* mCountUp
+field TimerClock 68 sead::Vector3f mClippingCenter
+field StageScene 6C al::SimpleLayoutAppearWaitEnd* mCinemaFrame
+field TitleScene 34 WipeHolder* mWipeHolder
+field TitleScene 38 TitleSecondLoader* mSecondLoader
+field TitleScene 44 TitleSceneStateStreetPass* mStateStreetPass
+field TitleScene 4C DualWipe* mWipe
+field TitleScene 54 PlayerActor* mPlayer
+field TitleScene 58 PlayerPuppet* mPlayerPuppet
+field TitleScene 5C PlayerHolder* mPlayerHolder
+field TitleScene 60 sead::Vector3f mStartTrans[2]
+field TitleScene 78 sead::Vector3f mStartRotate[2]
+field TitleScene 90 s32 mNoInputStep
+field TitleScene 94 al::PadDataPlayer* mPadDataPlayer
+field TitleScene 98 bool mIsDemoEnd
+field TitleScene 99 bool mIsActive3D
+field TitleScene 9A bool mIsRequestChange3D
+field TitleScene 9B bool mIsRequestActive3D
+field TitleScene 9C bool mIsRequestChangePadReplay
+field TitleScene 9D bool mIsAppearedTitleMenu
+field TitleScene 9E bool mIsSecondLoading
+field TitleSecondLoader 0 C_003D6BE0* mThread
+field TitleSecondLoader 4 u8 mStep
+field TitleSecondLoader 5 bool mIsRunning
+field TitleSceneStateStreetPass C TitleScene* mScene
+field TitleSceneStateStreetPass 10 DualWipe* mBackground
+field TitleSceneStateStreetPass 40 const al::Nerve* mNextNerve
+field TitleSceneStateStreetPass 44 bool mIsConfig
+field TitleSceneStateStreetPass 45 bool mIsFirstTime
+field al::PadDataPlayer 4 al::PadDataFrame* mFrames
+field al::PadDataPlayer 8 s32 mIndex
+field al::PadDataPlayer C s32 mFrameNum
+field al::PadDataPlayer 10 bool mIsEnd
+field al::MiiSystem 8 s32 mResourceSize
+field al::SceneHeapSetter 0 sead::Heap* mPrevHeap
+field al::SceneHeapSetter 4 sead::Heap* mHeap
+field TitleMenu 30 ButtonGroup* mButtons
+field TitleMenu 34 s32 mDecidedId
+field TitleMenu 38 s32 mPushedFlags
+field TitleMenu 3C bool mIsAppeared
+field TitleMenu 3D bool mIsActive
+field TitleMenu 3F bool mIsLoadEnd
+field TitleMenu 40 bool mIsDecidedWhileLoading
+field Trampoline 60 al::RailMoveMovement* mRailMoveMovement
+field Trampoline 64 PlayerBindPuppet* mPlayerPuppet
+field Trampoline 68 s32 mFloorTouchTimer
+field Trampoline 6C s32 mJumpPower
+field Trampoline 70 sead::Vector3f mClippingCenter
+field Trampoline 7C s32 mJumpInputTimer
+field Trampoline 80 s32 mRailWaitTimer
+field Trampoline 84 bool mIsBounced
+field Trampoline 85 bool mIsKeepHorizontalSpeed
+field UpperBlock 60 sead::Vector3f mStartTrans
+field UpperBlock 6C s32 mTailAttackTimer
+field UpperBlock 70 SnowCover* mSnowCover
+field UpperBlock 74 sead::Matrix34f mSnowCoverMtx
+field WarpPorter 60 PlayerBindPuppet* mPlayerPuppet
+field WarpPorter 64 sead::Quatf mWarpQuat
+field WarpPorter 74 sead::Vector3f mWarpTrans
+field WarpPorter 80 s32 mTimer
+field WarpPorter 84 sead::Vector3f mBindPos
+field WarpPorter 90 bool mIsKinopioHouse
+field WarpPorter 94 CounterTimeLimitMini* mTimerLayout
+field WindowSave 30 al::SimpleLayoutAppearWaitEnd* mGuideAButton
+field WooGan 60 f32 mMoveSpeed
+field WooGan 64 s32 mWaitTime
+field WooGan 68 bool mIsDiveAtRailGoal
+field WooGan 6C s32 mRailSection
+field WooGan 70 sead::Vector3f mClippingCenter
+field al::JointChainNode 0 s32 mJointIndex
+field al::JointChainNode 4 sead::Vector3f mTrans
+field al::JointChainNode 10 sead::Vector3f mVelocity
+field al::JointChainNode 1C sead::Vector3f mTargetTrans
+field al::JointChainNode 28 sead::Matrix34f* mMtx
+field al::JointChain 0 al::JointChainNode* mNodes
+field al::JointChain 4 s32 mCapacity
+field al::JointChain 8 s32 mHead
+field al::JointChain C s32 mNodeNum
+field al::JointChain 10 f32 mPullRate
+field al::JointChain 14 f32 mBrakeRate
+field al::JointChain 18 f32 mVelocityScale
+field al::JointChain 1C al::ModelKeeper* mModelKeeper
+field al::JointChain 20 bool mIsCalculating
+field PunpunParam 0 f32 mBoomerangDistance
+field Punpun 60 PunpunStateBattle* mStateBattle
+field Punpun 64 PunpunStateDown* mStateDown
+field Punpun 68 al::JointChain* mHair
+field Punpun 6C al::CameraTicket* mDefaultCamera
+field Punpun 70 al::CameraTicket* mShellAttackCamera
+field Punpun 74 sead::PtrArrayImpl* mBoomerangs
+field Punpun 78 PunpunParam* mParam
+field Punpun 7C s32 mLife
+field Punpun 80 bool mIsGenerated
+field Punpun 88 ItemStateScale* mScaleState
+field Punpun 8C ItemStateScaleParam* mScaleParam
+field BombHeiTail 60 EnemyStateBlowDown* mStateBlowDown
+field BombHeiTail 64 s32 mTimer
+field BombHeiTail 68 s32 mLifeTime
+field BombHeiTail 6C f32 mRotateSpeed
+field BombHeiTail 70 f32 mMoveSpeed
+field BombHeiTail 74 sead::Vector3f mClippingCenter
+field BombHeiTail 80 BombHeiTailGenerator* mGenerator
+field BombHeiTail 84 sead::Vector3f mLaunchTarget
+field BombHeiTailGenerator 60 al::LiveActorGroup* mBombs
+field BombHeiTailGenerator 68 s32 mInterval
+field BombHeiTailGenerator 6C f32 mLaunchSpeed
+field BombHeiTailGenerator 70 s32 mBombLifeTime
+field BombHeiTailGenerator 78 s32 mTargetIndex
+field BombHeiTailGenerator 7C s32 mCoinNum
+field PunpunBoomerang 70 sead::PtrArrayImpl* mBoomerangs
+field PlaySession F bool mKeptCollectCoins[3]
+slot al::NerveAction 08 const char* getActionName()
+slot al::Scene 2C void requestStopPlay(s32 frameNum)
+slot al::PadDataPlayer 00 void readNext(al::PadDataFrame* out)
+slot al::PadDataPlayer 04 bool isEnd()
+slot al::PadDataPlayer 0C s32 getRestNum()
+slot al::PadDataPlayer 10 void end()
+slot StartEvent 64 bool isUseCinemaFrame()
+func 001211EC void PresentBox::appearItems()
+func 0012140C void PresentBox::initItems(const al::ActorInitInfo& info)
+func 0014C240 void rp::addPresentBoxOpenNum()
+func 0016AEF4 s32 rp::getPresentBoxItemListIndex(s32 listNum)
+func 0015D8A4 void C_003CA638::setFadeRate(f32 rate)
+func 0015DAEC void C_003CA638::setOffset(const sead::Vector3f& offset)
+func 0016BC0C void rp::takeKinopioHousePresent()
+func 0032AF0C KinopioHousePresentData* rp::getKinopioHousePresent()
+func 002CC7AC ItemType rp::findItemTypeByObjectName(const al::ActorInitInfo& info, const char* prefix)
+func 002CFD60 void rp::appearItem(ItemType itemType, al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 001BCF7C s32 al::getRailSectionNum(const al::LiveActor* actor)
+func 00336E48 void al::calcRailPointPos(sead::Vector3f* pos, const al::LiveActor* actor, s32 pointIndex)
+func 003185F4 void RailLine::setLine(const sead::Vector3f& start, const sead::Vector3f& end)
+func 00277C90 void al::startMtpAnimAndSetFrameAndStop(al::LiveActor* actor, const char* animName, f32 frame)
+func 00277CE4 bool rp::isPlayerLuigi()
+func 00277D14 s32 rp::getCheckpointIndex()
+func 00176B34 void rp::setCheckpointIndex(s32 checkpointIndex)
+func 00277D24 bool al::isMsgKickStoneAttack(u32 msg)
+func 00277D5C bool al::isMsgPlayerKick(u32 msg)
+func 00277D34 void rp::changePlayerFigureByKinokoSuper(al::HitSensor* playerSensor)
+func 002803EC bool rp::isPlayerChangingFigure(const al::HitSensor* playerSensor)
+func 00326E48 bool GameDataFile::isLuigi() const
+func 00185148 void rp::tryGetStageTimerRestart(s32* time)
+func 0018B47C void rp::restartStageTimer()
+func 00176AF0 void rp::setStageTimeLeft(s32 time)
+func 0012244C void SpikeStick::startByStageSwitch()
+func 003265AC s32 SpikeStick::calcMoveTime(const sead::Vector3f& startTrans) const
+func 0013E350 void SoundEmitObj::appearByStageSwitch()
+func 00143C54 void SlideMapParts::startByStageSwitch()
+func 0027A480 void al::calcFrontDirByQuat(sead::Vector3f* frontDir, const sead::Quatf& quat)
+func 002789C0 void al::calcUpDirByQuat(sead::Vector3f* upDir, const sead::Quatf& quat)
+func 0027A71C bool al::isParallelDirection(const sead::Vector3f& dirA, const sead::Vector3f& dirB, f32 tolerance)
+func 002635AC void al::calcCameraLookDir(sead::Vector3f* lookDir)
+func 002796F4 bool al::isHitCylinderSensor(const al::HitSensor* other, const al::HitSensor* self, const sead::Vector3f& axis, f32 radius)
+func 002659E8 void al::makeMtxFrontUp(sead::Matrix34f* mtx, const sead::Vector3f& front, const sead::Vector3f& up)
+func 0027787C void al::makeMtxFrontUpPos(sead::Matrix34f* mtx, const sead::Vector3f& front, const sead::Vector3f& up, const sead::Vector3f& pos)
+func 002779BC f32 al::lerpValue(f32 rate, f32 start, f32 end)
+func 00255C0C f32 al::easeIn(f32 rate)
+func 00255BFC f32 al::calcNerveEaseInRate(const al::IUseNerve* user, s32 stepNum)
+func 00279C84 f32 al::calcNerveRate(const al::IUseNerve* user, s32 startStep, s32 endStep)
+func 00277984 void al::validateHitSensors(al::LiveActor* actor)
+func 00277B78 void al::tryGetArg5(bool* arg, const al::ActorInitInfo& info)
+func 00277B64 bool al::tryGetArg6(bool* arg, const al::ActorInitInfo& info)
+func 00277B50 bool al::tryGetArg7(f32* arg, const al::ActorInitInfo& info)
+func 001EA314 void al::setEffectNamedMtxPtr(al::IUseEffectKeeper* user, const char* effectName, const sead::Matrix34f* mtx)
+func 00277BD8 bool rp::isPlayerBodySensor(const al::HitSensor* sensor)
+func 0027F1C0 bool rp::isMsgPlayerTailAttackBelow(u32 msg, const al::HitSensor* other, const al::HitSensor* self, f32 offsetY)
+func 0012266C void StageScene::exeMissEnd()
+func 00122B24 void StageScene::exeItemStock()
+func 00123FF4 void StageScene::exePlay()
+func 001227B4 void StageScene::updateOpeningDemo()
+func 0027753C void StageScene::updatePlay()
+func 00277258 void StageScene::updatePlayer(bool isUpdateEffect)
+func 001230BC void StageScene::initGoal(const al::Resource* resource, const al::ActorInitInfo& info)
+func 001233E0 void StageScene::initPlayer(const al::Resource* resource, const al::ActorInitInfo& info)
+func 003266B0 bool StageScene::isMissEnd() const
+func 00326640 bool StageScene::isGameOver() const
+func 00326698 bool StageScene::isGameOverEnd() const
+func 0032668C bool StageScene::isGoBackCourseSelect() const
+func 00326664 bool StageScene::isGoBackTitle() const
+func 003266A4 bool StageScene::isClear() const
+func 0032664C bool StageScene::isKoopaLastDoor() const
+func 00326658 bool StageScene::isWorldWarp() const
+func 001BEFF4 ScreenColorFade* ScreenColorFade::ScreenColorFade()
+func 001BEFE0 void ScreenColorFade::update()
+func 001BEFCC void ScreenColorFade::end()
+func 00214048 void ScreenColorFade::start(s32 delayFrameNum, s32 fadeFrameNum, const sead::Color4f& color, f32 alphaMax)
+func 0032FD60 bool ScreenColorFade::draw(const sead::Viewport* viewport) const
+func 00275730 SoundListenerChanger* SoundListenerChanger::SoundListenerChanger()
+func 00262764 void SoundListenerChanger::start(const char* environmentName)
+func 0025C1B8 void SoundListenerChanger::end()
+func 00184E24 void StageInfo::init(const char* stageName, s32 scenarioNo)
+func 0032B894 s32 StageInfo::getPowerUpItemNum() const
+func 00185074 bool rp::isShortStageTimer()
+func 001D5B10 void rp::setHurryUpBgmDisabled(bool isDisabled)
+func 00184FC8 void rp::tryGetStageTimer(s32* time)
+func 0018B248 void al::SceneAudio::initStageSe(const char* stageName)
+func 001DE05C void al::SceneAudio::initWaterSoundModifier()
+func 0013A42C bool rp::tryDeleteSceneObj22()
+func 0016ABDC bool rp::isMissedInCourse()
+func 0025B4D8 bool rp::isMysteryBoxLongStage()
+func 00327E88 bool rp::isMysteryBoxReceived()
+func 0032E4D8 bool StageSceneStateGameOver::isEndGameOver() const
+func 002746D4 void rp::invalidateGuideView3D()
+func 001C4EFC void al::FileLoader::waitLoadDoneAll()
+func 001DD520 void al::waitFileLoadDoneAll()
+func 00171898 void PatapataWingWarper::setGoalPose(const sead::Vector3f& trans, const sead::Vector3f& rotate)
+func 00276AB0 bool al::tryGetRotate(sead::Vector3f* rotate, const al::ByamlIter& iter)
+func 00276E98 void CounterTimeLimit::stop()
+func 00276D3C void CounterTimeLimit::restart()
+func 00176D2C void CounterTimeLimit::startPause()
+func 00176D78 void CounterTimeLimit::endPause()
+func 0032AF24 bool CounterTimeLimit::isTimeUp() const
+func 00138BC8 void rp::addCourseMissCount()
+func 00138C38 void rp::subPlayerLeftNum()
+func 0027676C f32 al::getTopScreenAspect()
+func 003267CC void al::clearTopScreenDepth()
+func 00277BA4 bool rp::isPlayerFigureRaccoonDogWhite()
+func 00327680 bool KoopaDoorLast::isEntered() const
+func 002DF860 void sead::PrimitiveQuadArg::setColorVertical(const sead::Color4f& topColor, const sead::Color4f& bottomColor)
+func 00274210 al::SwingMovement::SwingMovement(const al::ActorInitInfo& info)
+func 001C7D78 bool al::SwingMovement::calcAngle()
+func 002741D0 Chain::Chain(const sead::SafeString& name, const char* archiveName, const char* suffix)
+func 0027436C void Chain::startBreak(const sead::Vector3f& velocity)
+func 001D1170 ChildHitActor::ChildHitActor(const char* name, al::LiveActor* parentActor)
+func 00274000 void SwingSpike::updatePose()
+func 00124C4C void SwingSpike::startByStageSwitch()
+func 00190774 void SwitchSlideMapParts::resetByStageSwitch()
+func 001909A0 void SwitchSlideMapParts::startOnByStageSwitch()
+func 001909C8 void SwitchSlideMapParts::startOffByStageSwitch()
+func 00199924 void SwitchRotateMapParts::startOnByStageSwitch()
+func 00199A28 void SwitchRotateMapParts::startOffByStageSwitch()
+func 00199954 void SwitchRotateMapParts::exeMove()
+func 00185B6C void SwingNeedleRoller::breakAll()
+func 00256C48 void SwingNeedleRoller::updatePose()
+func 00185CC4 void SwingNeedleRoller::exeSwing()
+func 00270ED0 bool al::tryGetArg6(f32* arg, const al::ActorInitInfo& info)
+func 00270E94 void al::addRotateY(al::LiveActor* actor, f32 degree)
+func 001250BC void TeresaRail::exeMove()
+func 00125238 void ThrowObjQueue::throwNext(const sead::Vector3f& trans, const sead::Quatf& quat, const sead::Vector3f& velocity)
+func 001252D8 void ThrowObjQueue::throwNextFromJoint(const sead::Vector3f& velocity)
+func 00125378 void ThrowObjQueue::attachNextToJoint(const sead::Matrix34f* jointMtx, const sead::Vector3f* offset)
+func 0018B3DC void rp::addStageTime(s32 time)
+func 00269830 void rp::restartCounterTimeLimit()
+func 0012566C void TitleScene::updateBgmVolume()
+func 00273A60 void al::setSeVolume(S_00278B90* sound, f32 volume)
+func 0026D2F4 void al::setSePitch(S_00278B90* sound, f32 pitch)
+func 00273FA8 S_00278B90* al::startSeByNameWithPitchAndVolume(const al::IUseAudioKeeper* user, const sead::SafeString& soundName, f32 pitch, f32 volume)
+func 00273AB4 bool al::isPlayingSeByName(const al::IUseAudioKeeper* user, const sead::SafeString& soundName)
+func 00267184 void al::setTransOffsetLocalDir(al::LiveActor* actor, const sead::Quatf& quat, const sead::Vector3f& trans, s32 axis, f32 distance)
+func 00242BB4 void al::calcQuatLocalAxis(sead::Vector3f* dir, const sead::Quatf& quat, s32 axis)
+func 001A5DE4 s32 rp::findStartEventCreator(const char* objectName)
+func 00125954 void TitleScene::initPlayer(const al::Resource* stageResource, const al::ActorInitInfo& info)
+func 00125770 void TitleScene::exeDemoEnd()
+func 00125ACC void TitleScene::exeStreetPass()
+func 0012635C void TitleScene::exeTitleMenu()
+func 002738DC void TitleScene::stopTitleBgm(s32 step)
+func 00154DB0 void TitleSecondLoader::threadFunction()
+func 00154F04 void TitleSecondLoader::update()
+func 00154F4C bool TitleSecondLoader::isEnd() const
+func 00154F60 TitleSecondLoader* TitleSecondLoader::TitleSecondLoader()
+func 0015502C TitleSecondLoader* TitleSecondLoader::~TitleSecondLoader()
+func 001A5F38 bool TitleSceneStateStreetPass::isEnd() const
+func 001A6184 bool TitleSceneStateStreetPass::isCloseBackground() const
+func 001A5E30 void TitleSceneStateStreetPass::killBackground()
+func 001A5F1C void TitleSceneStateStreetPass::requestConfig()
+func 002737AC void TitleSceneStateStreetPass::openBackground()
+func 00273948 void DualWipe::startClose(s32 step)
+func 002737B8 void DualWipe::startOpen(s32 step)
+func 002738A8 bool DualWipe::isCloseEnd() const
+func 0025BC64 void DualWipe::kill()
+func 002556F0 bool al::WipeSimple::isCloseEnd() const
+func 002737F8 void al::requestCameraReset()
+func 001D1258 void al::PadDataPlayer::load(const char* name)
+func 0024EFC4 al::PadReplayWrapper* al::getPadReplayWrapper(s32 port)
+func 001E2810 void al::createPadReplayWrapper(s32 port)
+func 001D2D24 void al::setPadReplay(al::PadDataPlayer* player, s32 port)
+func 001D1478 void al::pausePadReplay(s32 port)
+func 001D1494 void al::startPadReplay(s32 port)
+func 001D15A8 void al::endPadReplay(s32 port)
+func 00333C64 bool al::isPadReplaying(s32 port)
+func 00333CCC s32 al::getPadReplayRestNum(s32 port)
+func 0016BF88 GameDataFile* rp::getLastSavedFile()
+func 00264830 s32 rp::findLastSavedFileIndex()
+func 001A5B94 void rp::startLoadSaveData()
+func 001A57D4 bool rp::updateSaveDataAccess()
+func 001CAFC0 void al::loadResourceCategory(const sead::SafeString& category)
+func 001CAFDC void al::ResourceSystem::loadCategory(const sead::SafeString& category)
+func 001EC050 al::MiiSystem* al::MiiSystem::MiiSystem()
+func 001EC3E4 void al::SystemKit::createMiiSystem()
+func 001EC404 void al::SystemKit::destroyMiiSystem()
+func 001EC44C void al::SystemKit::initMiiSystem()
+func 00262680 bool al::SystemKit::isInitializedMiiSystem() const
+func 001EC428 void al::createMiiParts()
+func 00276850 void rp::createMiiParts()
+func 002626C0 al::SceneHeapSetter* al::SceneHeapSetter::SceneHeapSetter()
+func 001D5B38 void al::startStageBgm(const char* name)
+func 001D5B54 void al::BgmDirector::startStageBgm(const char* name)
+func 001D5AB4 void al::stopAllBgm(s32 step)
+func 001D5B78 void al::changeStageBgmTracks(const al::BgmTrackState& state, s32 step)
+func 00248EC0 void al::BgmLineDirector::changeStageBgmTracks(const al::BgmTrackState& state, s32 step)
+func 00248EC8 void al::BgmLine::changeTracks(const al::BgmTrackState& state, s32 step)
+func 001BAAC4 void al::stopAllSe()
+func 001268F4 void TitleMenu::appearBegin()
+func 00126968 bool TitleMenu::updateInput()
+func 00126D5C void TitleMenu::setLoadEnd()
+func 00126D68 void TitleMenu::setType(s32 type)
+func 00126DFC bool TitleMenu::isStarted() const
+func 00126E4C bool TitleMenu::isDecidedStreetPassConfig() const
+func 00126E7C bool TitleMenu::isDecidedStartBack() const
+func 00126FEC bool TitleMenu::isAppeared() const
+func 0027396C void TitleMenu::setActive(bool isActive)
+func 002734E0 bool TitleMenu::isStartBackButtonDecided() const
+func 0027B8F4 void TitleMenu::setStreetPassConfigValid(bool isValid)
+func 0027B914 void rp::invalidateButton(ButtonGroup* group, s32 id)
+func 00170EA4 void rp::validateButton(ButtonGroup* group, s32 id, bool isKeepInput)
+func 00170E7C void ButtonBase::invalidate()
+func 0027E8B8 void ButtonGroup::invalidateButtons()
+func 002734C0 bool al::isPadHoldA(s32 port)
+func 002734B8 bool al::isPadHoldB(s32 port)
+func 002734B0 bool al::isPadHoldX(s32 port)
+func 002734A8 bool al::isPadHoldY(s32 port)
+func 002734A0 bool al::isPadHoldL(s32 port)
+func 00273498 bool al::isPadHoldR(s32 port)
+func 001DE894 bool al::isPadHoldLeftStickUp(s32 port)
+func 001E2888 bool al::isPadHoldLeftStickDown(s32 port)
+func 00273490 bool al::isPadHoldLeftStickLeft(s32 port)
+func 00273484 bool al::isPadHoldLeftStickRight(s32 port)
+func 0012757C void Trampoline::exeReaction()
+func 001E4A68 al::RailMoveMovement* al::tryCreateRailMoveMovement(al::LiveActor* actor, const al::ActorInitInfo& info, const char* speedKey, const char* moveTypeKey)
+func 002730A4 const sead::Vector3f& rp::getPuppetInputDir(const PlayerBindPuppet* puppet)
+func 002730C4 bool rp::isPadTriggerJump(s32 port)
+func 00276D90 void rp::validateSceneInput()
+func 001279DC void UpperBlock::exeReaction()
+func 00261D88 f32 al::calcNerveJumpRate(const al::IUseNerve* user, s32 step)
+func 00272F58 void al::makeMtxRotateUpFront(sead::Matrix34f* mtx, const sead::Vector3f& up, const sead::Vector3f& front)
+func 001A13A4 void VisibleSwitchMapParts::onSwitchOn()
+func 001A1418 void VisibleSwitchMapParts::onSwitchOff()
+func 002556DC bool rp::isWipeClosed()
+func 001D5984 void al::startMiniGameBgmTrack(s32 step)
+func 00248E40 void al::BgmLineDirector::startMiniGameTrack(s32 step)
+func 001D59CC void al::startSituationBgm(const char* name, s32 step)
+func 002179B8 void rp::hidePuppetModel(PlayerBindPuppet* puppet)
+func 00269578 bool rp::isPuppetOnGround(PlayerBindPuppet* puppet)
+func 0026B940 void al::invalidateDrawClipping(al::LiveActor* actor)
+func 001A4D68 void rp::switchPlayerCharacter()
+func 001A4DB8 bool rp::isPlayerCharacterChanged()
+func 001A4DD0 void rp::createPlayerResource(bool isLuigi)
+func 001A4E0C void rp::removePlayerResource()
+func 0025280C void al::removePlayerResourceCategory(const sead::SafeString& category)
+func 0025DCC0 void rp::setPlayerSound(bool isLuigi)
+func 0025DD64 void rp::removePlayerResourceAndSound()
+func 0027B2A0 void al::createPlayerShaderVariation(const sead::SafeString& category)
+func 001CB268 void al::createCategoryShader(const sead::SafeString& category)
+func 0024F28C void al::MemorySystem::freePlayerHeap()
+func 0025BB70 bool rp::isPadTriggerDecide(s32 port)
+func 001E6C18 al::JointChainNode* al::JointChainNode::JointChainNode()
+func 001E6C58 al::JointChain* al::JointChain::JointChain(al::ModelKeeper* modelKeeper, s32 nodeNumMax)
+func 001E69CC void al::JointChain::addJoint(s32 jointIndex)
+func 001E6A68 bool al::JointChain::calcJointMtx(sead::Matrix34f* mtx, s32 jointIndex)
+func 001E8648 al::JointChain* al::createJointChain(al::LiveActor* actor, s32 jointNum, const char* tipJointName)
+func 001DD0B8 s32 al::ModelKeeper::getParentJointIndex(s32 jointIndex) const
+func 0024EBCC s32 al::ModelKeeper::findJointIndex(const char* jointName) const
+func 0024B9A0 sead::Matrix34f* al::ModelKeeper::getJointMtx(s32 jointIndex) const
+func 0025C0CC ItemStateScaleParam* ItemStateScaleParam::ItemStateScaleParam()
+func 0015354C PunpunStateBattle* Punpun::createStateBattle(const al::ActorInitInfo& info)
+func 00153644 bool Punpun::endBattleCamera()
+func 00153660 sead::PtrArrayImpl* Punpun::createBoomerangs(const al::ActorInitInfo& info, f32 distance)
+func 002628DC PunpunBoomerang* Punpun::createBoomerang(const al::ActorInitInfo& info, const char* name, sead::PtrArrayImpl* boomerangs, f32 distance)
+func 00309A80 void Punpun::startBattle()
+func 00309A8C void Punpun::appearForDemo()
+func 00309AB8 void Punpun::notifyPartnerDead()
+func 00309DBC bool Punpun::loseLife()
+func 00218B10 bool rp::isGeneratedByParent(const al::ActorInitInfo& info)
+func 001297F4 void rp::closeApplication()
+func 00129A8C void BombHeiTail::exeReaction()
+func 00129E20 bool BombHeiTail::receiveMsgKick(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 002713E0 void BombHeiTail::updateVelocity()
+func 00193530 void BombHeiTailGenerator::appearCoin(al::LiveActor* bomb)
+func 00193A28 void BombHeiTailGenerator::onSwitchOff()
+func 00193A34 void BombHeiTailGenerator::onSwitchOn()
+func 00193A6C void BombHeiTailGenerator::exeGenerate()
+func 0012A1D0 bool BombHeiTail::launch(f32 targetX, f32 targetY, f32 targetZ)
+func 00274500 void al::SimpleLayoutAppearWaitEnd::startWait()
+func 00277658 void al::LiveActorKit::execute()
+func 001D58E0 void al::SceneAudio::update()
+func 002775A8 void ItemDirector::update()
+func 003251C8 bool TitleLogo::isAppeared() const
+func 00157C98 sead::PtrArrayImpl* rp::constructBoomerangArray(sead::PtrArrayImpl* array)
+func 002628B8 void rp::addBoomerang(sead::PtrArrayImpl* array, PunpunBoomerang* boomerang)
+func 00163288 void ProductSequence::loadPlayerCharacter()
+func 00277BBC bool rp::isPlayerInvincible()
+func 002D18C8 bool rp::isPlayerDead()
+func 00277B8C void al::calcActorMtx(sead::Matrix34f* mtx, const al::LiveActor* actor)
+func 00277A00 void al::calcLocalOffsetTrans(sead::Vector3f* out, const al::LiveActor* actor, const sead::Vector3f& offset)
+func 00258834 void CounterTimeLimit::updateTimeText()
+func 00277C64 bool al::sendMsg43(al::HitSensor* receiver, al::HitSensor* sender)
+func 00273E10 bool al::isMsg35(u32 msg)
+func 00214268 s32 al::getCurrentKeyArg2(const al::KeyPoseKeeper* keyPoseKeeper)
+func 0025B668 void rp::keepCollectCoins()
+func 0025B678 void PlaySession::keepCollectCoins()
+func 00278318 S_00105274* al::getObjectDataByml(const sead::SafeString& archiveName, const sead::SafeString& bymlName)
+func 001267AC TitleScene::TitleScene(WipeHolder* wipeHolder)
+func 00127008 TitleMenu::TitleMenu(const al::LayoutInitInfo& info)
+func 00127F10 WindowSave::WindowSave(const al::LayoutInitInfo& info)
+func 0012A8B8 GameCannonScope::GameCannonScope(const al::LayoutInitInfo& info)
+var 003F2AF0 const char* sPresentBoxColorNames[6]
+local 001211EC itemQuat=b38 frontDir=b28 itemTrans=b5c
+local 0012140C itemType=7b,0.3.r5 needMetNum=b30 itemListNum=48,0.8.r5 itemName=b20 oneUpNum=87,0.1.r2 tableIter=b50 boxIter=b1038 itemListsIter=b1058 itemListIter=b1028
+local 0014E710 entry=0,0.6.r1 metFlags=0,0.8.r2 metNum=0,0.13.s0
+local 002CC7AC objectName=b20 itemType=0,0.7.r0 prefixLength=c,0.2.r5
+local 002CFD60 item=f0,0.3.r0
+local 003185F4 length=0,0.18.s16
+local 00121DA4 flagFrame=12,1.0.s0
+local 0035308C flagFrame=c,1.0.s0
+local 0018B47C restartTime=b10 isExist=0,0.2.r0
+local 00121F74 isInvincible=33,0.0.r0 isMovingFront=29,0.2.r0 isStar=2f,0.0.r0
+local 0012213C shadowLength=b102c tipShadowLength=b202c
+local 003534EC easeInRate=d,0.2.s0 moveRate=d,0.5.s16 rotateRate=d,0.17.s18
+local 003535E0 waitStep=28,0.1.r0
+local 00143CB0 moveStep=0,0.3.r1 moveStep2=1e,0.8.r1 speed=a,0.0.s1 speed2=29,0.0.s1 rate=16,0.3.s16
+local 0012295C isDrawnFade=0,0.9.r0
+local 001230BC objectName=b40 isExistGoal=0,0.8.r0 goalObj=73,0.1.r0 poleGoal=3f,0.1.r0 goalIter=b1030
+local 001233E0 checkpointIndex=d,0.1.r7 startNum=d,0.4.r5 marioNo=b84 player=44,0.7.r0
+local 001235DC stageName=9,0.6.r9 scenarioNo=9,0.11.r10 isSpecialWorldStage=76,1.0.r7 isMysteryBoxLong=88,1.0.r8 isMysteryBoxShort=96,1.0.r6 powerUpItemNum=99,0.2.r5 pauseMenu=109,0.2.r0 bottomCameraParam=b8c
+local 00184E24 bymlName=b10b8 dataPath=b148 fileName=b68 bymlData=25,0.7.r1 iter=25,0.8.r0
+local 0032FD60 isDrawn=6,1.0.r0 fadeFrame=e,1.0.r0 alpha=f,0.8.s16 camera=b90 projection=b140
+local 001246E4 angle=46,0.9.s0 velocityX=46,0.12.s17 velocityZ=46,0.15.s0
+local 001248F4 chainNum=0,0.15.r6 chain=45,0.1.r0 newHead=5f,0.1.r0
+local 00274000 chainInterval=0,0.72.s16 upDir=b44 downDir=b1044
+local 00124C80 angleDiff=19,0.0.s2 angleDiff2=2c,0.0.s2
+local 001855B8 chainNumHalf=0,0.13.r0 chainNum=12,0.0.r6 chain=32,0.1.r0 newRoller=c6,0.14.r0 objectName=b54 archiveName=b58 rollerIter=b1038
+local 00185B6C angle=10,0.9.s0 velocityX=10,0.12.s17 velocityZ=10,0.15.s0
+local 00256C48 rotateDegree=5b,0.5.s0 rotateSpeed=3e,0.16.s0 chainNumHalf=64,0.22.r6 upDir=b84 downDir=b1084 prevRollerTrans=b2c rollerMove=b209c chainVec=b5c sideOffset=bb4 chainTrans=b50
+local 001250BC targetOffsetZ=1c,0.13.s0 targetOffsetY=1c,0.15.s1 playerLocalPos=b18 depth=1c,0.3.s0 side=1c,0.5.s3
+local 00125238 nextFirst=13,0.3.r1 lastIndex=1f,0.3.r0 obj=b,0.0.r5
+local 001252D8 nextFirst=13,0.3.r1 lastIndex=1f,0.3.r0
+local 00125444 shadowLength=b20 shadowSize=b101c height=32,0.2.r0
+local 00125954 checkpointIndex=d,0.1.r7 startNum=d,0.4.r6 marioNo=b6c startIter=b1058 playerStartIter=b60 player=39,0.7.r0
+local 00126010 bgm=55,0.7.r5 headphoneBgm=55,0.13.r0
+local 00154DB0 oldHeap=0,0.3.r5
+local 00154F04 nextStep=6,0.1.r1
+local 0016BF88 fileIndex=0,0.0.r0
+local 001A5B94 saveAccessor=0,0.2.r4
+local 001D1258 frame=23,0.1.r0 nextButtons=27,0.0.r1
+local 001EBF28 result=9,0.5.r0 isInit=14,0.0.r0
+local 001EC050 resourceSize=14,0.0.r0
+local 0035409C replayName=17,1.0.r1 courseId=b10
+local 0012635C menuType=22,0.1.r1 noInputStep=bd,0.2.r0 isDecidedConfig=69,0.1.r0 isStart=78,0.0.r0 isDecidedStart=a3,0.1.r0 isDecidedBack=7d,0.9.r0 isLogoAppeared=32,0.1.r0 isMenuAppeared=24,0.5.r0
+local 00126968 isDecided=3,0.2.r0 jumpPane=6a,0.1.r1 jumpAnim=73,0.2.r2 dashPane=8a,0.1.r1 dashAnim=93,0.2.r2 crouchPane=aa,0.1.r1 crouchAnim=b3,0.2.r2 slidePadPane=d4,0.1.r1 slidePadAnim=dd,0.2.r2
+local 00127254 isReceived=12,1.0.r0
+local 001274D0 railWaitTimer=a,0.1.r1 inputTimer=1c,1.0.r0
+local 001E4A68 movement=0,0.5.r0 newMovement=13,0.9.r4
+local 0012757C highJumpPower=1e,0.10.s16 jumpPower=2e,0.5.s0 upDir=b40 horizontalVelocity=b34 inputDir=b4c jumpVelocity=b28
+local 001279DC height=21,1.0.s16 offset=23,0.5.s16 upDir=b24 worldUp=b3c
+local 00163288 isChanged=0,0.1.r4
+local 001A4D68 isLuigi=4,1.0.r4
+local 0030DA58 frontDot=1b,0.18.s16 currentSection=53,1.0.r5 moveDir=b20
+local 0034A58C moveDir=b18
+local 0015354C objectName=b10 state=c,0.4.r0
+local 00153660 boomerangNum=33,0.9.r0 boomerangArray=a,0.3.r5 isVs3=c,0.20.r0
+local 001DD0B8 dict=f,1.0.r0 dictEntry=14,0.0.r0 bone=12,1.0.r2
+local 001E6840 nodeIndex=12,0.1.r0 lastIndex=3d,0.2.r0
+local 001E6C58 nodeBuffer=14,0.2.r0
+local 001E8648 jointChain=1e,1.0.r8 jointIndex=30,0.18.r1 callback=24,0.3.r0
+local 00309AC0 isVs2=3b,0.2.r0 stateDown=4b,0.16.r0 scaleParam=64,0.21.r0 isGenerated=19,0.6.r0
+local 00309DBC life=0,0.1.r1
+local 00129C38 moveDir=b44 frontDir=b38
+local 00129E20 isReceived=74,0.3.r0 speed=2f,1.0.s0 rotateSpeed=59,1.0.s0 velocity=b40
+local 0012A230 floorRotate=b18
+local 0012A4E4 timer=1b,0.1.r0 brakeRate=2c,0.3.s1
+local 0012A800 burnType=b10
+local 00355818 targetDir=b30 velocity=b1024

@@ -352,14 +352,6 @@ void nl_nx_clocks_restore(void) {
     if (g_gpu_was) clock_set(PcvModuleId_GPU, PcvModule_GPU, g_gpu_was);
 }
 
-const void *nl_nx_font(size_t *size) {
-    static PlFontData font; static int state;   /* (pl stays open: closing it takes the font's memory away) */
-    if (!state && getenv("PWR_NX_NO_FONT")) state = -1;   /* (a test: an emulator without the console's firmware has none, and stops) */
-    if (!state) state = R_SUCCEEDED(plInitialize(PlServiceType_User)) && R_SUCCEEDED(plGetSharedFontByType(&font, PlSharedFontType_Standard)) && font.size ? 1 : -1;
-    if (size) *size = state > 0 ? font.size : 0;
-    return state > 0 ? font.address : NULL;
-}
-
 void nl_nx_game_end(void) {
     fflush(NULL);
     nl_nx_clocks_restore();
@@ -972,9 +964,12 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
     nl_nx_where((uintptr_t)ctx->lr.x, lr, sizeof lr);
     fprintf(stderr, "native: CRASH: %s (0x%x, ESR 0x%x) at %s, address 0x%llx; lr %s, sp 0x%llx\n", what, ctx->error_desc, ctx->esr,
             pc, (unsigned long long)ctx->far.x, lr, (unsigned long long)ctx->sp.x);
-    const uintptr_t far = (uintptr_t)ctx->far.x;
-    if (g_guest && far >= (uintptr_t)g_guest && far - (uintptr_t)g_guest < (1ull << 32))
-        fprintf(stderr, "native:   the address is the 3DS's %08x\n", (unsigned)(far - (uintptr_t)g_guest));
+    /* inside the 3DS's memory: the game's own address (a PC gives zeros where it was never given any, PWR_STRAY there
+       names such a read; #50) */
+    if (g_guest && ctx->far.x >= (u64)(uintptr_t)g_guest && ctx->far.x - (u64)(uintptr_t)g_guest < (1ull << 32)) {
+        const u32 at = (u32)(ctx->far.x - (u64)(uintptr_t)g_guest);
+        fprintf(stderr, "native:   the 3DS's address %08x (%s)\n", at, nl_nx_guest_present(at) ? "given" : "never given");
+    }
     fprintf(stderr, "native:   called from (frame pointers):\n");
     uintptr_t fp = (uintptr_t)ctx->fp.x;
     for (int i = 0; i < 32 && fp && !(fp & 7); i++) {

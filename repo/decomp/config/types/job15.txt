@@ -1,0 +1,1086 @@
+class 003C71C8 KillerMagnum
+class 003C7264 KinokoPoison
+class 003C734C LavaConveyer
+class 003C747C PackunFlower
+class 003C7538 PatapataWing
+class 003C7600 PauseMenuMap
+class 003CC310 PlayerActionSwimDive
+class 003C7894 StaffRollFin
+class 003CFF7C StaffRollLayoutHolder
+class 003C78E4 StaffRollJob
+class 003C7934 WoodBoxTrace
+class 003C79CC BlockQuestion
+class 003CCD78 BlockRailHolder
+class 003C7B10 BlockRoulette
+class 003C7BA8 BoomerangBros
+class 003C7C80 ClockMapParts
+class 003CE5C8 CandlestandObserver
+class 003C7D18 CoinGathering
+class 003C7DC0 CoinGenerator
+class 003C7E58 DemoDefault
+class 003CBAFC DemoEndRoll
+class 003C7E80 DemoEndRollFlyController
+class 003C7E94 InkOnScreen
+class 003C7F2C ItemGathering
+class 003C7FFC ItemStateFallLeaf
+class 003C8024 JumpFlipBoard
+class 003C80BC KoopaDoorLast
+class 003C81EC KoopaSequence
+class 003CD620 KoopaSequenceLast
+class 003CBF8C KoopaSequenceLv3
+class 003CE150 KoopaStateDemoBlowDamage
+class 003D03BC KoopaStateReappear
+class 003CFAE8 KoopaStateDemoBattleStart
+class 003C9044 KoopaStateFire
+class 003CD650 KoopaStateHipDrop
+class 003C8154 KoopaBeam
+class 003C821C NeedleBarCore
+class 003C82B4 PeachForTitle
+class 003CFECC SoundEmitAreaHolder
+class 003C847C SoundEmitArea
+class 003C84B4 SpotLightArea
+class 003C84CC StaffRollName
+class 003B6A70 KoopaDoorLastNrvWait
+class 003B6A80 KoopaDoorLastNrvOpen
+class 003B6A90 KoopaDoorLastNrvEnter
+class 003B6AA0 KoopaDoorLastNrvEnd
+class 003B6F9C KinokoPoisonNrvWait
+class 003B7184 PatapataWingNrvWait
+class 003B7194 PatapataWingNrvGot
+class 003B71A4 PatapataWingNrvPlaced
+class 003B8248 PauseMenuMapNrvAppear
+class 003B8258 PauseMenuMapNrvWait
+class 003B8268 PauseMenuMapNrvEnd
+class 003B8278 PauseMenuMapNrvSaveEnd
+class 003B8C90 DemoEndRollNrvPrepare
+class 003B8CA0 DemoEndRollNrvDemoA
+class 003B8CB0 DemoEndRollNrvDemoB
+class 003B8CC0 DemoEndRollNrvWaitFlyEnd
+class 003B8CD0 DemoEndRollNrvDemoC
+class 003B8E8C DemoDefaultNrvCut1
+class 003B8E9C DemoDefaultNrvCut2
+class 003B8EAC DemoDefaultNrvCut3
+class 003B8EBC DemoDefaultNrvCut4
+class 003B92AC ItemStateOnGroundNrvLand
+class 003B92BC ItemStateOnGroundNrvWait
+class 003B92CC ItemStateOnGroundNrvLandOnParts
+class 003B92DC ItemStateOnGroundNrvWaitOnParts
+class 003B92F8 ItemStateFallLeafNrvFall
+class 003B9308 ItemStateFallLeafNrvLand
+class 003BA8C8 BoomerangBrosNrvAppear
+class 003BA8D8 BoomerangBrosNrvWait
+class 003BA8E8 BoomerangBrosNrvJump
+class 003BA8F8 BoomerangBrosNrvAttack
+class 003BA908 BoomerangBrosNrvPressDown
+class 003BA918 BoomerangBrosNrvPressDownBlow
+class 003BA928 BoomerangBrosNrvBlowDown
+class 003BA938 BoomerangBrosNrvHipDropDown
+class 003BA948 BoomerangBrosNrvDead
+class 003BA54C DemoEndRollFlyControllerNrvWait
+class 003BA55C DemoEndRollFlyControllerNrvMove
+class 003BA56C DemoEndRollFlyControllerNrvReturn
+class 003BA57C DemoEndRollFlyControllerNrvEnd
+class 003BBA30 KillerMagnumNrvPrepare
+class 003BBA50 KillerMagnumNrvFall
+class 003BBA70 KillerMagnumNrvHipDropDown
+class 003BC010 PackunFlowerNrvSleep
+class 003BC020 PackunFlowerNrvFind
+class 003BC030 PackunFlowerNrvWait
+class 003BC040 PackunFlowerNrvTurn
+class 003BC050 PackunFlowerNrvAttack
+class 003BC060 PackunFlowerNrvAttackEnd
+class 003BC070 PackunFlowerNrvPressDown
+class 003BC080 PackunFlowerNrvBlowDown
+class 003BD0F0 BlockQuestionNrvBlockItem
+class 003BD1AC BlockRouletteNrvRoulette
+class 003BD1BC BlockRouletteNrvEnd
+class 003BD3D0 CandlestandObserverNrvWait
+class 003BD3E0 CandlestandObserverNrvComplete
+class 003BD420 ClockMapPartsNrvStandBy
+class 003BD578 CoinGeneratorNrvWait
+class 003BD588 CoinGeneratorNrvGenerate
+class 003BE174 JumpFlipBoardNrvWait
+class 003BE184 JumpFlipBoardNrvFlip
+class 003BE5FC LavaConveyerNrvStandBy
+class 003BE898 NeedleBarCoreNrvRotate
+class 003BE8A8 NeedleBarCoreNrvBreak
+class 003BF02C RailDotDrawerNrvWait
+class 003C0068 PeachForTitleNrvWaitA
+class 003C0078 PeachForTitleNrvWaitB
+class 003C0088 PeachForTitleNrvTurn
+class 003C0098 PeachForTitleNrvTrampled
+class 003C00A8 PeachForTitleNrvReaction
+class 003C0138 StaffRollLayoutHolderNrvDelay
+class 003C0148 StaffRollLayoutHolderNrvScroll
+class 003C0158 StaffRollLayoutHolderNrvWait
+class 003C0168 StaffRollLayoutHolderNrvFin
+class 003C0178 StaffRollLayoutHolderNrvEnd
+class 003C07BC BrosStateMoveNrvStart
+class 003C07CC BrosStateMoveNrvJump
+class 003C07DC BrosStateMoveNrvEnd
+class 003C1158 ItemGatheringNrvWait
+class 003C1424 WoodBoxTraceNrvWait
+class 003C166C StaffRollFinNrvAppear
+class 003C169C StaffRollJobNrvAppear
+class 003C16CC StaffRollNameNrvAppear
+class 003C1850 KoopaSequenceLastNrvDecide
+class 003C1860 KoopaSequenceLastNrvTurn
+class 003C1870 KoopaSequenceLastNrvJumpVertical
+class 003C1880 KoopaSequenceLastNrvJumpHorizontal
+class 003C1890 KoopaSequenceLastNrvJumpSuper
+class 003C18A0 KoopaSequenceLastNrvFirePlayer
+class 003C18B0 KoopaSequenceLastNrvFireNear
+class 003C18C0 KoopaSequenceLastNrvFireLong
+class 003C18D0 KoopaSequenceLastNrvTailAttack
+class 003C18E0 KoopaSequenceLastNrvPunch
+class 003C18F0 KoopaSequenceLastNrvThrow
+class 003C1900 KoopaSequenceLastNrvThrowBarrel
+class 003C1910 KoopaSequenceLastNrvDash
+class 003C1920 KoopaSequenceLastNrvDashAttack
+class 003C1930 KoopaSequenceLastNrvDemoBlowDamage
+class 003C1940 KoopaSequenceLastNrvReappear
+class 003C1950 KoopaSequenceLastNrvDemoEnd
+class 003C1A94 KoopaSequenceLv3NrvWait
+class 003C1AA4 KoopaSequenceLv3NrvDemoBattleStart
+class 003C1AB4 KoopaSequenceLv3NrvDemoBattleMiddle
+class 003C1AC4 KoopaSequenceLv3NrvDemoBattleEnd
+class 003C1AD4 KoopaSequenceLv3NrvTailAttack
+class 003C1AE4 KoopaSequenceLv3NrvHipDrop
+class 003C1AF4 KoopaSequenceLv3NrvFireNear
+class 003C1B04 KoopaSequenceLv3NrvFireLong
+class 003C1B14 KoopaSequenceLv3NrvJump
+class 003C1B24 KoopaSequenceLv3NrvTurn
+class 003C1C4C KoopaStateDemoBattleStartNrvStart
+class 003C1C5C KoopaStateDemoBattleStartNrvRoar
+class 003C1C6C KoopaStateDemoBattleStartNrvEnd
+class 003C1C90 KoopaStateFireNrvStart
+class 003C1CA0 KoopaStateFireNrvFire
+class 003C1D28 KoopaStateHipDropNrvStart
+class 003C1D38 KoopaStateHipDropNrvDrop
+class 003C1D48 KoopaStateHipDropNrvLand
+class 003C24C8 KoopaStateDemoBlowDamageNrvRun
+class 003C24D8 KoopaStateDemoBlowDamageNrvFlinch
+class 003C2508 KoopaStateDemoBlowDamageNrvBlow
+class 003C2518 KoopaStateDemoBlowDamageNrvEnd
+class 003C25C8 KoopaStateReappearNrvSearch
+class 003C25E8 KoopaStateReappearNrvJump
+class 003C25F8 KoopaStateReappearNrvLand
+class 003C7130 GyroLauncher
+class 003BE0D4 GyroLauncherNrvBindStart
+class 003B6F5C KinokoPoisonNrvAppear
+class 003B6F6C KinokoPoisonNrvPopUpAbove
+class 003B6F7C KinokoPoisonNrvPopUpFront
+class 003B6F8C KinokoPoisonNrvMove
+class 003BE610 LavaConveyerNrvUpMove
+class 003BE624 LavaConveyerNrvMove
+class 003BE638 LavaConveyerNrvDownMove
+class 003B7154 PatapataWingNrvAppear
+class 003B7164 PatapataWingNrvPopUpAbove
+class 003B7174 PatapataWingNrvPopUpFront
+class S_001A05AC StaffRollLineInfo
+class S_001A059C StaffRollShownLine
+class S_C_003CFF7C_60 StaffRollLineInfoBuffer
+class S_C_003CFF7C_78 StaffRollShownLineBuffer
+class S_C_003CFF7C_68 StaffRollJobBuffer
+class S_C_003CFF7C_6C StaffRollNameBuffer
+class C_003C7A64 BlockRail
+class S_C_003C7BA8_64 BoomerangBrosParam
+class 003BA8A8 BoomerangBrosNrvSwitchWait
+class 003BA8B8 BoomerangBrosNrvStatueWait
+class S_C_003C7C58_10 BrosStateMoveParam
+class 003BD434 ClockMapPartsNrvRotateSign
+class 003BD448 ClockMapPartsNrvRotate
+class 003BD45C ClockMapPartsNrvWait
+class C_003CE7C4 KeyMoveAndFallParts
+class 003BE210 KeyMoveAndFallPartsNrvStandBy
+class 003B8ECC DemoDefaultNrvCut5
+class C_003C8D94 DemoBase
+class 003C1168 ItemGatheringNrvComplete
+class 003C1178 ItemGatheringNrvFail
+class C_003C9494 SeesawMapParts
+class S_001C7A58 al::ParabolicPath
+class 003C1840 KoopaSequenceLastNrvFall
+class S_00189224 KoopaBattleVibration
+class 003C24F8 KoopaStateDemoBlowDamageNrvSwitchOn
+class 003C24E8 KoopaStateDemoBlowDamageNrvBreakPillar
+class 003C25D8 KoopaStateReappearNrvWait
+class S_C_003CD650_10 KoopaStateHipDropParam
+class C_003D5040 NeedleBarParts
+class C_003CCA78 RailMoveMapParts
+class C_003D512C PackunInk
+class C_003D8D28 nw::snd::internal::BasicSound
+same S_002BDD5C nw::snd::internal::BasicSound
+class S_00242D54_ nw::snd::SoundHandle
+class C_003D7910 al::BgmLinePlayer
+same S_001D8410_ al::BgmLinePlayer
+class C_003CDFE0 DemoSceneObj
+class C_003CA050 DemoPlayer
+class C_003CA038 DemoCamera
+same S_0021372C LavaConveyer
+same S_0013E03C al::HitSensor
+same S_0013E948 BlockRail
+same S_0013EC24 al::ActorInitInfo
+same S_00335130 al::ClippingActorHolder
+same S_001E0988 C_003D707C
+same S_00140354 al::CameraRotator
+same S_0014054C al::CameraRotator
+same S_00140B64 DemoEndRollFlyController
+same S_00187A1C PeachForEndRoll
+same S_C_003C7FD4_14 al::CollisionParts
+same S_0015406C SeesawMapParts
+same S_0014CDB8 KoopaMovePoint
+same S_0015ECD8 KoopaMovePointKeeper
+same S_0015ECB4 Koopa
+same S_001420E4 Koopa
+same S_0014222C Koopa
+same S_00142268 Koopa
+same S_0025A748 Koopa
+same S_00326820 Koopa
+same S_0014CC28 Koopa
+same S_0025A73C Koopa
+same S_0025A700 Koopa
+same S_0025A690 Koopa
+same S_0017FECC KoopaSequenceLast
+same S_0016EE98 KoopaSequenceLv3
+same S_0025A590 Koopa
+same S_0025A5C4 Koopa
+same S_00142ADC Koopa
+same S_002CEA38 al::CameraTicket
+same S_00142404 Koopa
+same S_00142680 Koopa
+same S_00142704 Koopa
+same S_00255DD4 Koopa
+same S_00142214 Koopa
+same S_0026F9DC KoopaSwitch
+same S_00142620 Koopa
+same S_00326844 Koopa
+same S_00142198 Koopa
+same S_001428FC Koopa
+same S_002737DC Koopa
+same S_001980E0 PlayerFigureStatus
+same S_0014292C Koopa
+same S_0014295C Koopa
+same S_0014298C Koopa
+same S_001429B4 Koopa
+same S_00142BD0 Koopa
+same S_00263A84 Koopa
+same S_00142BF8 al::HitSensor
+same S_00142BF8_ al::HitSensor
+same S_0031FFA0 NeedleBarParts
+same S_C_003C834C_60 al::LiveActorGroup
+same S_00143E4C SoundEmitArea
+same S_001BF0AC al::IUseAudioKeeper
+same S_0023F920 nw::snd::internal::BasicSound
+same S_0023F5E0 nw::snd::internal::BasicSound
+same S_00242D0C nw::snd::internal::BasicSound
+same S_001D8410__28 al::BgmPlayParam
+same S_001D7E60 al::BgmPlayParamList
+same S_0015A99C DemoPlayer
+same S_0015A624 DemoCamera
+same S_002136C8 DemoSceneObjHolder
+enum Layout/StaffRollLineKind s32 { cStaffRollLineKind_Job = 1, cStaffRollLineKind_Name = 2, cStaffRollLineKind_Blank = 3 }
+enum Boss/KoopaMovePointKind s32 { cKoopaMovePointKind_Normal = 0, cKoopaMovePointKind_Opening = 1, cKoopaMovePointKind_Punch = 2, cKoopaMovePointKind_Reappear = 3 }
+enum Boss/KoopaAttackKind s32 { cKoopaAttackKind_Throw = 0, cKoopaAttackKind_Dash = 1, cKoopaAttackKind_ThrowBarrel = 2 }
+struct BrosMovePoint 1C
+file F_0013B9BC MapObj/GyroLauncherExeBindStart
+file C_003C71C8 Enemy/KillerMagnum
+file F_0013C1D4 Enemy/KillerMagnumExePrepare
+file C_003C7264 Item/KinokoPoison
+file C_003C734C MapObj/LavaConveyer
+file C_003C747C Enemy/PackunFlower
+file F_0013D6D4 Enemy/PackunFlowerExeTurn
+file C_003C7514 Layout/PaneMovement
+file C_003C7538 Item/PatapataWing
+file C_003C7600 Layout/PauseMenuMap
+file C_003CC310 Player/PlayerActionSwimDive
+file C_003C7650 Player/PlayerEffect
+file C_003C7664 Player/PlayerBindPuppet
+file C_003C77FC MapObj/SoundEmitObj
+file C_003C7894 Layout/StaffRollFin
+file C_003CFF7C Layout/StaffRollLayoutHolder
+file C_003C78E4 Layout/StaffRollJob
+file F_0013E728 Save/GameDataCourseCtor
+file C_003C7934 MapObj/WoodBoxTrace
+file C_003C79CC MapObj/BlockQuestion
+file C_003CCD78 MapObj/BlockRailHolder
+file C_003C7B10 MapObj/BlockRoulette
+file C_003C7BA8 Enemy/BoomerangBros
+file C_003C7C58 Enemy/BrosStateMove
+file F_00140354 Library/Camera/CameraRotatorInvalidate
+file F_001403FC Library/Camera/CameraRotator
+file C_003C7C80 MapObj/ClockMapParts
+file C_003CE5C8 MapObj/CandlestandObserver
+file C_003C7D18 Item/CoinGathering
+file C_003C7DC0 Item/CoinGenerator
+file C_003C7E58 Demo/DemoDefault
+file C_003CBAFC Demo/DemoEndRoll
+file C_003BA55C Demo/DemoEndRollFlyControllerUpdate
+file C_003C7E80 Demo/DemoEndRollFlyController
+file F_00140E8C Demo/DemoEndRollPhoto
+file C_003C7E94 Layout/InkOnScreen
+file C_003C7F2C Item/ItemGathering
+file C_003C7FD4 Item/ItemStateOnGround
+file C_003C7FFC Item/ItemStateFallLeaf
+file F_00141684 MapObj/JumpFlipBoardRotate
+file C_003C8024 MapObj/JumpFlipBoard
+file C_003C80BC MapObj/KoopaDoorLast
+file F_00141B2C MapObj/KoopaDoorLastExeEnter
+file F_00141CCC Boss/KoopaParts
+file C_003CD620 Boss/KoopaSequenceLast
+file C_003CE150 Boss/KoopaStateDemoBlowDamage
+file F_00142168 Boss/KoopaMovePoint
+file F_00142404 Boss/KoopaBlowDemoCamera
+file F_00142434 Boss/KoopaMovePointHolder
+file C_003CBF8C Boss/KoopaSequenceLv3
+file F_00142620 Boss/KoopaSwitchPress
+file F_00142704 Boss/KoopaMovePointReturn
+file C_003D03BC Boss/KoopaStateReappear
+file F_001428B4 Boss/KoopaMovePointNext
+file C_003CFAE8 Boss/KoopaStateDemoBattleStart
+file C_003C9044 Boss/KoopaStateFire
+file C_003CD650 Boss/KoopaStateHipDrop
+file F_00142A24 Boss/KoopaTurn
+file F_00142BD0 Boss/KoopaPlayerPoint
+file C_003C8154 Boss/KoopaBeam
+file C_003C81EC Boss/KoopaSequence
+file C_003C821C MapObj/NeedleBarCore
+file C_003C82B4 Npc/PeachForTitle
+file C_003C834C MapObj/RailDotDrawer
+file C_003C83E4 MapObj/SlideMapParts
+file C_003CFECC Sound/SoundEmitAreaHolder
+file C_003C847C Area/SoundEmitArea
+file C_003C84B4 Area/SpotLightArea
+file C_003C84CC Layout/StaffRollName
+note 0013B9BC Brings the player who touched it to its middle within 5 steps.
+note KillerMagnum The big Bullet Bill.
+note 0013C1D4 Comes out of the launcher, shakes and waits before it is fired.
+note 0021372C Moves along the rail and turns; returns 0 while it rises at the start, 1 while it sinks at the end and 2 in between.
+note PackunFlower The Piranha Plant on the ground or in a pipe.
+note PaneMovement Something on a photo that moves when the player shakes the console.
+note PauseMenuMap The pause menu of the course select screen.
+note PlayerBindPuppet The player in the hands of an object that has caught him: a pole, a door, a cannon. The object moves him and plays his actions until it ends the bind.
+note StaffRollFin The words at the very end of the credits.
+note StaffRollJob A line of the credits that says what the people below it did.
+note StaffRollLineInfo What a line of the credits is and how many of each kind stand above it; that gives its height.
+note StaffRollLayoutHolder Scrolls the credits up the screen; only the lines in sight have a layout.
+note WoodBoxTrace What is left on the ground of a broken wooden box.
+note BlockRailHolder Connects the block rails of a stage whose ends meet and closes the open ends.
+note 0013F368 Lets out coins, a timer or the item of its group and turns on the switch for the last one that dies.
+note BoomerangBros The Hammer Bro's brother with two boomerangs.
+note BrosStateMove Jumps to one of the places linked to the brother, in turn or to the one farthest from the player.
+note ClockMapParts Turns on by the same angle again and again, with a pause in between, like the hand of a clock.
+note CandlestandObserver Turns on its switch as soon as all linked torches burn.
+note CoinGathering Coins that all have to be collected before one of them disappears.
+note DemoDefault For demo stages without a class of their own: plays the cameras one after the other; the A button goes on to the next one.
+note DemoEndRoll The credits: Mario and Peach fly home while the names scroll by.
+note DemoEndRollFlyController Lets the player steer the flight in the credits with the slide pad; a button makes the two spin.
+note 00140E8C Which of the twelve photos has this name; -1 if none.
+note 00141090 Fails when all items have disappeared.
+note ItemGathering A group of items linked to it; it is complete when all of them are taken in time.
+note ItemStateOnGround An item that has landed: it stays where it is, or on the bone roller coaster it landed on.
+note ItemStateFallLeaf An item that sails down like a leaf until it lands.
+note JumpFlipBoard Flips over whenever the player jumps.
+note KoopaDoorLast The door at the end of the last castle: it opens as the player comes near and takes them through.
+note 00267820 For the area and the kind, -2 means any.
+note 00267690 The first other point in whose range this position is; -1 if none.
+note 001420E4 The fires get bigger and faster when the last castle was already cleared.
+note KoopaSequence What Bowser does in one of his fights: every nerve is one of his moves.
+note KoopaBattleVibration Shakes the room of the last fight from time to time and lets debris fall.
+note 0017FECC Picks the next move by the place where Bowser stands and by where the player is.
+note KoopaStateDemoBlowDamage The player has pressed the switch: Bowser is startled, the floor breaks and he is blown away.
+note 00142460 Turns the direction from the mouth's axis toward the target, but by no more than this angle.
+note 00142638 A place where Bowser can be hurt, or any other one if the area has none.
+note KoopaStateReappear Bowser comes back after he was blown away: he jumps to a place near the player.
+note KoopaStateDemoBattleStart Bowser roars before the fight; the player can skip it once it has been seen.
+note KoopaStateFire Shoots a few fires in a row: straight ahead from afar, or at the player when near.
+note KoopaStateHipDrop Jumps up and comes down on the player; the landing sends a ring of fire over the floor.
+note KoopaBeam A ring of fire that grows over the floor when Bowser lands.
+note NeedleBarCore The hub of the turning bars of spikes; if one part breaks, all of them do.
+note PeachForTitle Peach on the title screen: turns to the player, and minds being jumped on.
+note RailDotDrawer Puts dots along a rail to show the way of a moving platform.
+note SoundEmitAreaHolder Starts and stops the sounds of the areas as the player goes in and out.
+note SpotLightArea Where the screen is dark except for a circle around the player.
+field KillerMagnum 94 EnemyStatePressDown* mStatePressDown
+field KillerMagnum 98 s32 mMoveFrame
+field KillerMagnum 9C s32 mStatueTouchTimer
+field KinokoPoison 68 ItemMoveParam* mMoveParam
+field LavaConveyer 60 sead::Quatf mStartQuat
+field LavaConveyer 70 sead::Vector3f mClippingCenter
+field LavaConveyer 7C sead::Vector3f mUpDir
+field LavaConveyer 88 f32 mMoveSpeed
+field LavaConveyer 8C f32 mLiftFrame
+field LavaConveyer 90 f32 mLiftHeight
+field LavaConveyer 98 s32 mRotateAxis
+field LavaConveyer 9C f32 mRotateSpeed
+field LavaConveyer A0 f32 mRotateDegree
+field PackunFlower 60 al::MtxConnector* mMtxConnector
+field PackunFlower 64 PackunTrace* mTrace
+field PackunFlower 68 sead::Vector3f mStartTrans
+field PackunFlower 74 f32 mTurnSpeedRate
+field PackunFlower 78 bool mIsLeaveTrace
+field PackunFlower 7C EnemyStateBlowDown* mStateBlowDown
+field PackunFlower 84 bool mIsDokan
+field PaneMovement 8 PhotoLayout* mLayout
+field PatapataWing 64 ItemMoveParam* mMoveParam
+field PatapataWing 68 al::NerveStateBase* mScaleState
+field PauseMenuMap 30 ButtonGroup* mButtonGroup
+field PlayerActionSwimDive 8 PlayerActionParts* mParts
+field PlayerActionSwimDive C bool mIsSlow
+field PlayerEffect 4 PlayerModelHolder* mModelHolder
+field PlayerBindPuppet 4 PlayerProperty* mProperty
+field PlayerBindPuppet 8 PlayerSound* mSound
+field PlayerBindPuppet C IUsePlayerAnimator* mAnimator
+field PlayerBindPuppet 10 al::HitSensor* mBindSensor
+field PlayerBindPuppet 14 al::HitSensor* mPlayerSensor
+field PlayerBindPuppet 18 PlayerDamageJudge* mDamageJudge
+field PlayerBindPuppet 1C PlayerModelHideRequest* mModelHideRequest
+field PlayerBindPuppet 20 IUsePlayerSilhouetteHide* mSilhouetteHolder
+field PlayerBindPuppet 24 PlayerInput* mInput
+field PlayerBindPuppet 28 C_003C9200* mCollision
+field PlayerBindPuppet 2C C_003CB0CC* mAttack
+field PlayerBindPuppet 38 IUsePlayerInputFrame* unk38
+field PlayerBindPuppet 3C C_003D0968* unk3C
+field SoundEmitObj 60 sead::Matrix34f mBaseMtx
+field SoundEmitObj 90 bool mIsPlayOnce
+field StaffRollLineInfo 0 StaffRollLineKind mKind
+field StaffRollLineInfo 4 s32 mPrevJobNum
+field StaffRollLineInfo 8 s32 mPrevNameNum
+field StaffRollLineInfo C s32 mPrevBlankNum
+field StaffRollShownLine 0 al::LayoutActor* mLayout
+field StaffRollShownLine 4 s32 mLine
+field StaffRollLineInfoBuffer 0 StaffRollLineInfo* mBuffer
+field StaffRollLineInfoBuffer 4 s32 mCapacity
+field StaffRollLineInfoBuffer 8 s32 mHead
+field StaffRollLineInfoBuffer C s32 mNum
+field StaffRollShownLineBuffer 0 StaffRollShownLine* mBuffer
+field StaffRollShownLineBuffer 4 s32 mCapacity
+field StaffRollShownLineBuffer 8 s32 mHead
+field StaffRollShownLineBuffer C s32 mNum
+field StaffRollJobBuffer 0 StaffRollJob** mBuffer
+field StaffRollJobBuffer 4 s32 mCapacity
+field StaffRollJobBuffer 8 s32 mHead
+field StaffRollJobBuffer C s32 mNum
+field StaffRollNameBuffer 0 StaffRollName** mBuffer
+field StaffRollNameBuffer 4 s32 mCapacity
+field StaffRollNameBuffer 8 s32 mHead
+field StaffRollNameBuffer C s32 mNum
+field StaffRollLayoutHolder 60 StaffRollLineInfoBuffer* mLineInfos
+field StaffRollLayoutHolder 64 s32 mLineNum
+field StaffRollLayoutHolder 68 StaffRollJobBuffer* mJobs
+field StaffRollLayoutHolder 6C StaffRollNameBuffer* mNames
+field StaffRollLayoutHolder 70 StaffRollFin* mFin
+field StaffRollLayoutHolder 74 C_003CDB68* unk74
+field StaffRollLayoutHolder 78 StaffRollShownLineBuffer* mShownLines
+field StaffRollLayoutHolder 7C s32 mJobNum
+field StaffRollLayoutHolder 80 s32 mNameNum
+field StaffRollLayoutHolder 84 s32 mBlankNum
+field BlockQuestion 60 C_003C8A2C* mStateBlockItem
+field BlockRail 60 BlockRail* mStartRail
+field BlockRail 64 BlockRail* mEndRail
+field BlockRailHolder 4 BlockRail** mRails
+field BlockRailHolder 8 s32 mRailNum
+field BlockRailHolder C s32 mMaxRailNum
+field BlockRoulette 60 C_003CDF2C* mStateRoulette
+field BlockRoulette 64 s32 mHitSeInterval
+field BoomerangBrosParam 0 const f32* mBoomerangReach
+field BoomerangBrosParam 4 const f32* mAppearHeight
+field BoomerangBros 64 BoomerangBrosParam* mParam
+field BoomerangBros 68 C_003D0B60* mAttackState
+field BoomerangBros 6C BrosStateAppear* mAppearState
+field BoomerangBros 70 BrosStateMove* mMoveState
+field BoomerangBros 74 EnemyStateBlowDown* mBlowDownState
+field BoomerangBros 78 EnemyStateBlowDown* mPressDownBlowState
+field BoomerangBros 80 BrosWeaponHolder* mBoomerangHolder
+field BoomerangBros 84 EnemyCounter* mEnemyCounter
+field BoomerangBros 88 al::MtxConnector* mMtxConnector
+field BoomerangBros 8C sead::Vector3f mConnectedTrans
+field BoomerangBros 9D bool mIsDropTimer
+field BrosStateMoveParam 0 const f32* mMaxHeight
+field BrosStateMoveParam 4 const f32* mSpeed
+field BrosStateMoveParam 8 const f32* mTurnSpeed
+field BrosMovePoint 0 sead::Vector3f mTrans
+field BrosMovePoint C sead::Quatf mQuat
+field BrosStateMove C al::LiveActor* mActor
+field BrosStateMove 10 BrosStateMoveParam* mParam
+field BrosStateMove 14 sead::PtrArrayImpl mPoints
+field BrosStateMove 20 BrosMovePoint** mCurrentPoint
+field BrosStateMove 24 C_003D707C* mParabola
+field BrosStateMove 28 al::LiveActor* mWeapon
+field BrosStateMove 2C sead::Vector3f* mConnectedTrans
+field BrosStateMove 30 bool mIsNoLinkedPoint
+field BrosStateMove 31 bool mIsAdjustShadowLength
+field BrosStateMove 32 bool mIsConnected
+field ClockMapParts 60 sead::Quatf mStartQuat
+field ClockMapParts 70 s32 mRotateAxis
+field ClockMapParts 74 f32 mClockAngleDegree
+field ClockMapParts 78 s32 mRotateCount
+field ClockMapParts 7C s32 mWaitTime
+field ClockMapParts 80 s32 mRotateTime
+field CandlestandObserver 60 al::LiveActorGroup* mCandlestandGroup
+field CandlestandObserver 64 s32 mCompleteSeType
+field CoinGenerator 60 s32 mCoinNum
+field DemoBase 8 DemoSceneObjHolder* mSceneObjHolder
+field DemoBase C const char* mStageName
+field DemoBase 10 bool mIsEnd
+field DemoEndRoll 14 PeachForEndRoll* mPeach
+field DemoEndRoll 18 DemoEndRollFlyController* mFlyController
+field DemoEndRoll 1C StaffRollLayoutHolder* mStaffRoll
+field DemoEndRoll 20 DualWipe* mWhiteFade
+field DemoEndRoll 24 DualWipe* mBlackFade
+field DemoEndRoll 28 al::SimpleLayoutAppearWaitEnd* mGuideButton
+field DemoEndRoll 2C PhotoLayout* mCompletePhoto
+field DemoEndRoll 30 al::AudioKeeper* mAudioKeeper
+field DemoEndRollFlyController 8 al::LiveActor* mPlayer
+field DemoEndRollFlyController C al::LiveActor* mPeach
+field DemoEndRollFlyController 10 sead::Vector3f mStartTrans
+field DemoEndRollFlyController 1C sead::Vector3f mOffset
+field DemoEndRollFlyController 28 sead::Vector3f mReturnOffset
+field DemoEndRollFlyController 34 sead::Vector3f mVelocity
+field DemoEndRollFlyController 40 sead::Vector3f mSideDir
+field DemoEndRollFlyController 4C sead::Vector3f mUpDir
+field DemoEndRollFlyController 58 s32 mReturnTime
+field DemoEndRollFlyController 5C bool mIsSpin
+field ItemGathering 60 sead::PtrArrayImpl mItems
+field ItemMoveParam 0 f32 mAccel
+field ItemMoveParam 4 f32 mGravityAccel
+field ItemMoveParam 8 f32 mGroundFriction
+field ItemMoveParam C f32 mAirFriction
+field ItemStateOnGround C al::LiveActor* mActor
+field ItemStateOnGround 10 ItemMoveParam* mMoveParam
+field ItemStateOnGround 14 al::CollisionParts* mConnectedParts
+field ItemStateOnGround 18 al::MtxConnector* mMtxConnector
+field ItemStateOnGround 1C sead::Vector3f mConnectedTrans
+field ItemStateFallLeaf C al::LiveActor* mActor
+field ItemStateFallLeaf 10 ItemMoveParam* mMoveParam
+field JumpFlipBoard 60 sead::Quatf mStartQuat
+field JumpFlipBoard 70 sead::Vector3f mShadowSize
+field JumpFlipBoard 7C sead::Vector3f mShadowOffset
+field JumpFlipBoard 88 f32 mRotateDegree
+field JumpFlipBoard 8C bool mIsFlipped
+field JumpFlipBoard 8D bool mIsExistRotateJoint
+field KoopaDoorLast 60 PlayerBindPuppet* mPuppet
+field KoopaMovePoint 60 s32 mAreaId
+field KoopaMovePoint 64 KoopaMovePointKind mKind
+field KoopaMovePoint 68 KoopaAttackKind mAttackKind
+field KoopaMovePoint 6C f32 mRange
+field KoopaMovePoint 70 bool mIsValid
+field KoopaMovePoint 74 al::AreaObjGroup* mAreaGroup
+field KoopaMovePointKeeper 4 al::ParabolicPath* mPath
+field KoopaMovePointKeeper 8 sead::PtrArrayImpl* mPoints
+field KoopaSequence C Koopa* mKoopa
+field KoopaBattleVibration 0 s32 mStep
+field KoopaBattleVibration 4 sead::Vector3f mDebrisTrans
+field KoopaBattleVibration 10 sead::Vector3f mSmallDebrisTrans
+field KoopaSequenceLast 10 bool mIsUseBattleCamera
+field KoopaSequenceLast 11 bool mIsUseDashCamera
+field KoopaSequenceLast 12 bool mIsBlown
+field KoopaSequenceLast 14 KoopaBattleVibration* mVibration
+field KoopaSequenceLv3 10 bool mIsUseBattleCamera
+field KoopaStateDemoBlowDamage C Koopa* mKoopa
+field KoopaStateDemoBlowDamage 10 sead::Vector3f mCameraTarget
+field KoopaStateReappear C Koopa* mKoopa
+field GhostPlayerRecorder 18 s32 mIsStopRecord
+field KoopaStateDemoBattleStart C Koopa* mKoopa
+field KoopaStateDemoBattleStart 10 PlayerPuppet* mPuppet
+field KoopaStateFire C Koopa* mKoopa
+field KoopaStateFire 10 s32 mFireCount
+field KoopaStateFire 14 s32 mFireNum
+field KoopaStateFire 18 bool mIsNear
+field KoopaStateFire 1C const sead::Vector3f* mMouthOffset
+field KoopaStateHipDropParam 0 const f32* mJumpHeight
+field KoopaStateHipDropParam 4 const f32* mPredictDistance
+field KoopaStateHipDropParam 8 const f32* mGoAroundDistance
+field KoopaStateHipDropParam C const f32* mTurnDegree
+field KoopaStateHipDropParam 10 const s32* mTakeoffStep
+field KoopaStateHipDropParam 14 const s32* mLandStep
+field KoopaStateHipDropParam 18 const s32* mLandVibrationStep
+field KoopaStateHipDropParam 1C const s32* mBeamVibrationStep
+field KoopaStateHipDrop C Koopa* mKoopa
+field KoopaStateHipDrop 10 KoopaStateHipDropParam* mParam
+field KoopaStateHipDrop 14 s32 mJumpStep
+field KoopaBeam 60 s32 mStep
+field KoopaBeam 64 s32 mStepMax
+field KoopaBeam 68 f32 mRadius
+field NeedleBarParts 60 sead::Matrix34f mLocalMtx
+field NeedleBarParts 90 bool mIsBroken
+field NeedleBarCore 60 NeedleBarParts** mParts
+field NeedleBarCore 64 s32 mNeedleNum
+field NeedleBarCore 68 s32 mBarNum
+field NeedleBarCore 6C f32 mRotateSpeed
+field NeedleBarCore 70 f32 mRotateDegree
+field PeachForTitle 60 s32 mTurnStep
+field RailDotDrawer 60 al::LiveActorGroup* mDotGroup
+field RailDotDrawer 64 s32 mDotNum
+field RailDotDrawer 68 f32 mDotInterval
+field SlideMapParts 60 sead::Vector3f mStartTrans
+field SlideMapParts 6C s32 mMoveAxis
+field SlideMapParts 70 f32 mMoveDistance
+field SlideMapParts 74 f32 mSpeed
+field SlideMapParts 78 s32 mWaitTime
+field SlideMapParts 80 s32 mDelayTime
+field SoundEmitAreaHolder 64 al::AreaObjGroup* mAreaGroup
+field SoundEmitArea 50 bool mIsOnce
+field SoundEmitArea 51 bool mIsPlayed
+field SoundEmitArea 54 al::AudioKeeper* mAudioKeeper
+field SoundEmitArea 58 bool mIsPlaying
+field SoundEmitArea 60 s32 mFadeFrames
+field nw::snd::internal::BasicSound 74 f32 mPauseFadeOrigin
+field nw::snd::internal::BasicSound 78 f32 mPauseFadeTarget
+field nw::snd::internal::BasicSound 7C s32 mPauseFadeFrame
+field nw::snd::internal::BasicSound 80 s32 mPauseFadeCounter
+field nw::snd::internal::BasicSound 85 bool mIsStart
+field nw::snd::internal::BasicSound 8B u8 mPauseState
+field nw::snd::internal::BasicSound A0 f32 mVolumeOrigin
+field nw::snd::internal::BasicSound A4 f32 mVolumeTarget
+field nw::snd::internal::BasicSound A8 s32 mVolumeFrame
+field nw::snd::internal::BasicSound AC s32 mVolumeCounter
+field nw::snd::SoundHandle 0 nw::snd::internal::BasicSound* mSound
+field al::BgmLinePlayer 4 nw::snd::SoundHandle* mSoundHandle
+field al::BgmLinePlayer 10 bool mIsPrepared
+field al::BgmLinePlayer 28 al::BgmPlayParam* mPlayParam
+field al::BgmLinePlayer 2C bool mIsHurryUp
+field al::BgmLinePlayer 30 al::BgmPlayParamList* mPlayParamList
+field DemoSceneObjHolder 34 DemoPlayer* mPlayer
+field DemoSceneObjHolder 38 DemoCamera* mCamera
+field DemoSceneObjHolder 3C PhotoLayout* mPhoto
+slot PaneMovement 0C void init(const al::ByamlIter& iter)
+slot PaneMovement 10 void reset()
+slot PaneMovement 14 void applyAccel(const sead::Vector3f& accel)
+slot PaneMovement 18 void shake()
+slot PlayerActionSwimDive 00 sead::RuntimeTypeInfo::Interface* getRuntimeTypeInfo()
+slot PlayerActionSwimDive 0C void moveCollision()
+slot PlayerActionSwimDive 10 void move()
+slot PlayerActionSwimDive 14 void setup()
+slot PlayerActionSwimDive 18 void end()
+slot PlayerEffect 00 void emit(const char* name)
+slot PlayerEffect 04 void tryDelete(const char* name)
+slot PlayerEffect 08 bool isAlive(const char* name)
+slot PlayerBindPuppet 00 void startBind(al::HitSensor* bindSensor, al::HitSensor* playerSensor)
+slot PlayerBindPuppet 04 void endBind()
+slot PlayerBindPuppet 08 void setTrans(const sead::Vector3f& trans)
+slot PlayerBindPuppet 0C void setVelocity(const sead::Vector3f& velocity)
+slot PlayerBindPuppet 10 void setFront(const sead::Vector3f& front)
+slot PlayerBindPuppet 14 void setUp(const sead::Vector3f& up)
+slot PlayerBindPuppet 18 const sead::Vector3f& getTrans()
+slot PlayerBindPuppet 1C const sead::Vector3f& getVelocity()
+slot PlayerBindPuppet 20 const sead::Vector3f& getFront()
+slot PlayerBindPuppet 24 const sead::Vector3f& getUp()
+slot PlayerBindPuppet 28 PlayerInput* getInput()
+slot PlayerBindPuppet 2C C_003C9200* getCollision()
+slot PlayerBindPuppet 40 void validateItemGet()
+slot PlayerBindPuppet 44 void invalidateItemGet()
+slot PlayerBindPuppet 48 void startAction(const sead::SafeString& actionName)
+slot PlayerBindPuppet 4C void setAnimRate(f32 rate)
+slot PlayerBindPuppet 50 bool isActionEnd()
+slot PlayerBindPuppet 54 bool isActionPlaying(const sead::SafeString& actionName)
+slot PlayerBindPuppet 58 f32 getAnimFrameMax()
+slot PlayerBindPuppet 5C f32 getAnimFrame()
+slot PlayerBindPuppet 60 al::Se* startSe(const sead::SafeString& name)
+slot PlayerBindPuppet 6C void hideModel()
+slot PlayerBindPuppet 70 void showModel()
+slot PlayerBindPuppet 78 void hideSilhouette()
+slot PlayerBindPuppet 7C void showSilhouette()
+slot BlockRail 68 void calcPos(sead::Vector3f* outPos, f32 rate)
+slot BlockRail 6C void calcDir(sead::Vector3f* outDir, f32 rate)
+slot BlockRail 70 bool isTerminater()
+slot BlockRailHolder 04 void initAfterPlacementSceneObj(const al::ActorInitInfo& info)
+slot ItemGathering 64 void onComplete()
+slot ItemGathering 68 void onGetItem()
+slot ItemGathering 6C void onFail()
+slot DemoBase 0C void init(const al::ActorInitInfo& info)
+slot DemoBase 10 void start()
+slot DemoBase 14 void end()
+slot DemoBase 18 bool update()
+slot DemoBase 1C void control()
+slot ItemGathering 60 IUseItemGathering* createItem(const al::ActorInitInfo& info, s32 index)
+slot KoopaSequence 20 void attackSensor(al::HitSensor* self, al::HitSensor* other)
+slot KoopaSequence 24 bool receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+slot DemoSceneObj 08 void startCut(s32 cut)
+slot DemoPlayer 10 bool isCutEnd()
+slot al::NerveStateBase 1C void control()
+func 0013B9BC void GyroLauncher::exeBindStart()
+func 0013C1D4 void KillerMagnum::exePrepare()
+func 0025F2F0 KillerMagnum::KillerMagnum(const sead::SafeString& name)
+func 0013C6B8 KinokoPoison::KinokoPoison(const sead::SafeString& name)
+func 0013C8A4 LavaConveyer::LavaConveyer(const sead::SafeString& name)
+func 0013C870 void LavaConveyer::startByStageSwitch()
+func 0021372C s32 LavaConveyer::updateMove()
+func 0013D8C4 PackunFlower::PackunFlower(const sead::SafeString& name)
+func 0013D6D4 void PackunFlower::exeTurn()
+func 00278BCC PaneMovement::PaneMovement(const char* name, PhotoLayout* layout)
+func 0013DBF0 PatapataWing::PatapataWing(const sead::SafeString& name)
+func 002CF4AC bool rp::stockPatapataWing(const sead::Vector3f& trans, bool isPopUp)
+func 0013DCC4 PauseMenuMap::PauseMenuMap(const char* name, const al::LayoutInitInfo& info)
+func 00171CD4 PlayerActionSwimDive::PlayerActionSwimDive(PlayerActionParts* parts)
+func 0013DE48 PlayerEffect::PlayerEffect(PlayerModelHolder* modelHolder)
+func 0013E068 PlayerBindPuppet::PlayerBindPuppet(PlayerProperty* property, PlayerSound* sound, IUsePlayerAnimator* animator, PlayerDamageJudge* damageJudge, PlayerModelHideRequest* modelHideRequest, IUsePlayerSilhouetteHide* silhouetteHolder, PlayerInput* input, C_003C9200* collision, C_003CB0CC* attack, IUsePlayerInputFrame* a10, C_003D0968* a11)
+func 001CBF18 void rp::sendMsgBindEnd(al::HitSensor* receiver, al::HitSensor* sender)
+func 002698A4 void rp::setPuppetTrans(PlayerBindPuppet* puppet, const sead::Vector3f& trans)
+func 0026A9E8 const sead::Vector3f& rp::getPuppetUp(const PlayerBindPuppet* puppet)
+func 0027308C const sead::Vector3f& rp::getPuppetVelocity(const PlayerBindPuppet* puppet)
+func 002695A4 al::Se* rp::startPuppetSe(PlayerBindPuppet* puppet, const sead::SafeString& name)
+func 002695B0 void rp::showPuppetModel(PlayerBindPuppet* puppet)
+func 002697F4 void rp::hidePuppetSilhouette(PlayerBindPuppet* puppet)
+func 002CE7E4 void rp::showPuppetSilhouette(PlayerBindPuppet* puppet)
+func 00267E04 void rp::setPuppetAnimRate(PlayerBindPuppet* puppet, f32 rate)
+func 002CC970 bool rp::isPuppetActionPlaying(const PlayerBindPuppet* puppet, const sead::SafeString& actionName)
+func 002CF114 void rp::invalidatePuppetItemGet(PlayerBindPuppet* puppet)
+func 0013E514 SoundEmitObj::SoundEmitObj(const sead::SafeString& name)
+func 0013E570 StaffRollFin::StaffRollFin(const al::LayoutInitInfo& info)
+func 0013E6AC StaffRollJob::StaffRollJob(const al::LayoutInitInfo& info)
+func 001A10CC StaffRollLayoutHolder::StaffRollLayoutHolder(const sead::SafeString& name)
+func 0013E5F0 void rp::setStaffRollJobText(al::LayoutActor* job, const char16* text)
+func 0014400C void rp::setStaffRollNameText(al::LayoutActor* name, const char16* text)
+func 001A05C4 al::LayoutActor* StaffRollLayoutHolder::tryShowLine(s32 line)
+func 001A08CC void StaffRollLayoutHolder::updateLinePositions()
+func 00252DF8 f32 StaffRollLayoutHolder::calcLineY(s32 line)
+func 001D25D8 s32 rp::countTextLines(const char16* text)
+func 00252D2C void rp::copyTextLine(char16* outText, s32 size, const char16* text, s32 line)
+func 00252DAC const char16* rp::getSystemMessageText(const char* messageName, const char* label)
+func 00242AC0 al::MessageHolder* al::MessageSystem::findSystemMessage(const char* messageName)
+func 001BE170 void al::setLocalTrans(al::LayoutActor* actor, const sead::Vector2f& trans)
+func 00264674 void al::setLocalTransAndCalcAnim(al::LayoutActor* actor, const sead::Vector2f& trans)
+func 0013E814 WoodBoxTrace::WoodBoxTrace(const sead::SafeString& name)
+func 00278390 void al::rotateQuatYDirDegree(al::LiveActor* actor, f32 degree)
+func 0013E914 BlockQuestion::BlockQuestion(const sead::SafeString& name)
+func 0013E948 void rp::tryConnectBlockRail(BlockRail* rail1, BlockRail* rail2)
+func 0013ED20 void rp::createBlockRailTerminaters(BlockRail* rail, const al::ActorInitInfo& info)
+func 0013EC24 void rp::createBlockRailTerminater(BlockRail* rail, const al::ActorInitInfo& info, const sead::Vector3f& trans, const sead::Vector3f& front)
+func 001C3254 void al::ActorInitInfo::initViewIdHostActor(const al::ActorInitInfo& info, const al::LiveActor* actor)
+func 00335130 al::ClippingActorInfo* al::ClippingActorHolder::findInfo(const al::LiveActor* actor)
+func 0013EFEC BlockRoulette::BlockRoulette(const sead::SafeString& name)
+func 0013FCD4 BoomerangBros::BoomerangBros(const sead::SafeString& name)
+func 0013F368 void BoomerangBros::die(bool isPressDown)
+func 00179AD0 al::LiveActor* BoomerangBros::createBoomerang(const al::ActorInitInfo& info, const char* name, BrosWeaponHolder* holder, f32 reach)
+func 00272DF4 void al::getLinksTransAndQuat(sead::Vector3f* outTrans, sead::Quatf* outQuat, const al::ActorInitInfo& info, s32 index)
+func 00268598 bool rp::isInUpperScreen(const sead::Vector3f& trans)
+func 0013FD64 void BrosStateMove::initPoints(const al::ActorInitInfo& info)
+func 001401F4 BrosStateMove::BrosStateMove(al::LiveActor* actor, const al::ActorInitInfo& info, al::LiveActor* weapon, sead::Vector3f* connectedTrans, bool isAdjustShadowLength, bool isConnected)
+func 002D5240 void rp::updateShadowLengthToGround(al::LiveActor* actor, f32 offset)
+func 00140354 void al::CameraRotator::invalidate()
+func 0014054C void al::CameraRotator::validate()
+func 001406E0 ClockMapParts::ClockMapParts(const sead::SafeString& name)
+func 001406A8 void ClockMapParts::startByStageSwitch()
+func 0018C630 CandlestandObserver::CandlestandObserver(const sead::SafeString& name)
+func 003267E8 bool Candlestand::isBurning() const
+func 0014097C CoinGathering::CoinGathering(const sead::SafeString& name)
+func 00140AB0 CoinGenerator::CoinGenerator(const sead::SafeString& name)
+func 0018DA6C void KeyMoveAndFallParts::startByStageSwitch()
+func 00267FD4 DemoBase::DemoBase(const char* stageName)
+func 00268010 void DemoBase::initSceneObjHolder(const char* stageName, const al::ActorInitInfo& info, s32 playerFigure, al::LiveActor* playerModel, bool isUseModelHolder)
+func 00140B4C DemoDefault::DemoDefault(const char* stageName)
+func 0016A970 DemoEndRoll::DemoEndRoll(const char* stageName)
+func 00140B64 void DemoEndRollFlyController::startReturn(s32 time)
+func 00140B74 void DemoEndRollFlyController::updateTrans()
+func 00140C30 void DemoEndRollFlyController::startMove(al::LiveActor* player, al::LiveActor* peach)
+func 00140C98 void DemoEndRollFlyController::updateInput()
+func 00327674 bool DemoEndRollFlyController::isEnd() const
+func 00140EF4 const char* rp::getCompletePhotoName()
+func 00140E8C s32 rp::findPhotoIndex(const char* photoName)
+func 00140ED4 bool rp::isSpecialWorld(s32 worldNo)
+func 00187A1C void PeachForEndRoll::setParentMtx(const sead::Matrix34f* parentMtx)
+func 00187A24 void al::MtxConnector::init(const sead::Matrix34f* parentMtx)
+func 00187A58 void al::MtxConnector::init(const sead::Matrix34f* parentMtx, const sead::Matrix34f& baseMtx)
+func 001D59A8 void al::prepareStageBgm(const char* kind)
+func 001D5AB4 void al::stopAllBgm(s32 fadeFrames)
+func 001D5AF4 bool al::isPreparedStageBgm()
+func 001D5BA4 void al::startPreparedStageBgm()
+func 001EA4CC void al::BgmLineDirector::prepareStageLine(const char* kind)
+func 001EA4D4 void al::BgmLine::prepare(const char* kind)
+func 001EA65C void al::BgmLineDirector::startPreparedStageLine()
+func 00337054 bool al::BgmLineDirector::isPreparedStageLine()
+func 0032C8C0 al::LiveActor* DemoSceneObjHolder::getPlayerActor()
+func 001DE890 bool rp::isPadHoldUp(s32 port)
+func 001E2884 bool rp::isPadHoldDown(s32 port)
+func 0027348C bool rp::isPadHoldLeft(s32 port)
+func 00273480 bool rp::isPadHoldRight(s32 port)
+func 0026DBBC bool rp::isPadTriggerXY(s32 port)
+func 00140FF4 InkOnScreen::InkOnScreen(const sead::SafeString& name)
+func 00141220 ItemGathering::ItemGathering(const char* name)
+func 00141090 void ItemGathering::checkFail()
+func 001410F4 void ItemGathering::checkComplete()
+func 00267E48 void rp::addVelocityFrontAndFall(al::LiveActor* actor, f32 accel, f32 gravityAccel, f32 groundFriction, f32 airFriction)
+func 0027FF74 ItemStateOnGround::ItemStateOnGround(al::LiveActor* actor, ItemMoveParam* param)
+func 00141284 bool ItemStateOnGround::tryConnectRollerCoaster()
+func 00141628 ItemStateFallLeaf::ItemStateFallLeaf(al::LiveActor* actor, ItemMoveParam* param)
+func 0014187C JumpFlipBoard::JumpFlipBoard(const sead::SafeString& name)
+func 00141684 void JumpFlipBoard::updateRotate()
+func 001DE964 void al::rotateQuatZDirDegree(al::LiveActor* actor, const sead::Quatf& baseQuat, f32 degree)
+func 00141C98 KoopaDoorLast::KoopaDoorLast(const sead::SafeString& name)
+func 00141B2C void KoopaDoorLast::exeEnter()
+func 00141CCC al::LiveActor* Koopa::getTrueFormLeafModel()
+func 00141CD8 al::LiveActor* Koopa::getTrueFormModel()
+func 00217BB8 bool rp::isPlayerJumpTrigger()
+func 0015406C void SeesawMapParts::exeWait()
+func 0014CDB8 bool KoopaMovePoint::isInRange(const sead::Vector3f& trans) const
+func 001C7A58 void al::ParabolicPath::initFromUpVector(const sead::Vector3f& start, const sead::Vector3f& end, const sead::Vector3f& up, f32 height)
+func 0025F1B8 void al::ParabolicPath::initFromUpVectorAddHeight(const sead::Vector3f& start, const sead::Vector3f& end, const sead::Vector3f& up, f32 height)
+func 00216F74 void al::ParabolicPath::calcPosition(sead::Vector3f* outPos, f32 rate)
+func 00267BF4 KoopaMovePoint* KoopaMovePointKeeper::getCurrentPoint() const
+func 00267594 void KoopaMovePointKeeper::setPoint(s32 index)
+func 00267690 s32 KoopaMovePointKeeper::findPointInRange(const sead::Vector3f& trans) const
+func 00267820 bool KoopaMovePointKeeper::selectNearestPoint(const sead::Vector3f& trans, s32 areaId, s32 kind, bool isIncludeCurrent)
+func 0015EB04 bool KoopaMovePointKeeper::selectNextPoint(s32 areaId, s32 kind)
+func 0015ECD8 void KoopaMovePointKeeper::invalidateAreaPoints(s32 areaId)
+func 0015ECB4 void Koopa::invalidateFirstAreaPoints()
+func 0015EC88 void Koopa::invalidateMovePoint(s32 index)
+func 001420E4 void Koopa::strengthenFires()
+func 002578AC bool rp::isLastCastleCleared()
+func 0014222C bool Koopa::endDashCamera()
+func 00142268 void Koopa::updateDashCamera()
+func 00142B0C bool Koopa::hitCollisionPartsAround()
+func 0025A748 void Koopa::setLookAtPlayer(bool isLookAt)
+func 00326820 bool Koopa::isLastSwitchPressed() const
+func 0014CC28 void Koopa::killFires()
+func 0025A73C bool Koopa::isSwitchPressed() const
+func 0025A700 bool Koopa::endBattleCamera()
+func 0025A690 void Koopa::updateBattleCamera()
+func 0032682C bool KoopaSwitch::isPressed() const
+func 0025A7A4 bool Koopa::canLookAtPlayer() const
+func 0025A4F0 void Koopa::prepareBattle()
+func 0025A670 KoopaSequence::KoopaSequence(const char* name, Koopa* koopa)
+func 00189224 void KoopaBattleVibration::update(al::LiveActor* koopa)
+func 001892F0 KoopaBattleVibration::KoopaBattleVibration(al::LiveActor* koopa)
+func 0017FECC void KoopaSequenceLast::exeDecide()
+func 00180144 KoopaSequenceLast::KoopaSequenceLast(Koopa* koopa, const al::ActorInitInfo& info)
+func 0016EE98 void KoopaSequenceLv3::decideNextNerve()
+func 0016F0D0 KoopaSequenceLv3::KoopaSequenceLv3(Koopa* koopa)
+func 001425F8 al::NerveStateBase* rp::createKoopaStateHipDrop(Koopa* koopa)
+func 0025A590 al::NerveStateBase* rp::createKoopaStateFireNear(Koopa* koopa)
+func 0025A5C4 al::NerveStateBase* rp::createKoopaStateFireLong(Koopa* koopa)
+func 00189698 KoopaStateDemoBlowDamage::KoopaStateDemoBlowDamage(Koopa* koopa)
+func 00142118 void Koopa::updateBlowVelocity()
+func 00142ADC void Koopa::setCameraBattleEndTarget(const sead::Vector3f* targetPos)
+func 002CEA38 void al::setCameraTargetPos(al::CameraTicket* ticket, const sead::Vector3f* targetPos)
+func 00142404 void Koopa::endCameraBattleEnd()
+func 00142680 void Koopa::startCameraBattleEnd()
+func 00142704 bool Koopa::selectMovePointAtSwitch()
+func 00255DD4 const sead::Vector3f& Koopa::getSwitchTrans() const
+func 00142214 void Koopa::onStageSwitchBySwitch()
+func 0026F9DC void KoopaSwitch::onStageSwitch()
+func 00142620 void Koopa::breakSwitchPillars()
+func 00326844 bool Koopa::isSwitchPressEnd() const
+func 00142168 bool Koopa::isPunchPoint() const
+func 001421F4 bool Koopa::isThrowPoint() const
+func 00142440 bool Koopa::isThrowBarrelPoint() const
+func 002578D4 bool Koopa::isDashPoint() const
+func 00142198 sead::Vector3f* rp::calcDirToLastKoopaSwitch(sead::Vector3f* outDir, const Koopa* koopa)
+func 00142434 s32 Koopa::getMovePointIndex() const
+func 00142460 void rp::turnKoopaFireDir(sead::Vector3f* dir, const al::LiveActor* koopa, const sead::Vector3f& targetDir, f32 maxDegree)
+func 00263C04 void rp::calcKoopaFireDir(sead::Vector3f* dir, const al::LiveActor* koopa, const sead::Vector3f& targetDir)
+func 00142638 void Koopa::selectMovePointOpening(const sead::Vector3f& trans, s32 areaId)
+func 00142768 bool Koopa::selectMovePointReappear()
+func 001428B4 void Koopa::selectMovePointNearPlayer()
+func 001A2FCC KoopaStateReappear::KoopaStateReappear(Koopa* koopa)
+func 001428FC void Koopa::startRoarCamera()
+func 002737DC void Koopa::endRoarCamera()
+func 001980E0 void PlayerFigureStatus::changeSilently(const s32& figure)
+func 0027381C void rp::changePlayerFigure(s32 figure)
+func 0027380C void rp::changePlayerFigureToStart()
+func 0025B784 s32 rp::getStartPlayerFigure()
+func 0018D5EC void GhostPlayerRecorder::stopRecord()
+func 0018D5F8 void GhostPlayerRecorder::restartRecord()
+func 002CCA78 void rp::stopGhostPlayerRecord(const al::LiveActor* actor)
+func 002CCCB4 void rp::restartGhostPlayerRecord(const al::LiveActor* actor)
+func 002CE730 bool rp::isPadTriggerAOrB(s32 port)
+func 0032AED4 bool rp::isOnSessionFlag(const char* flagName)
+func 002744DC void rp::onSessionFlag(const char* flagName)
+func 0021E0F8 bool rp::isCurrentCourseCleared()
+func 0025B8F4 bool GameDataFile::isCourseCleared(s32 courseIndex) const
+func 0019D6C4 KoopaStateDemoBattleStart::KoopaStateDemoBattleStart(Koopa* koopa)
+func 0014292C void Koopa::shootFireNear(const sead::Vector3f& trans, const sead::Vector3f& velocity, s32 lifeTime)
+func 0014295C void Koopa::shootFireLong(const sead::Vector3f& trans, const sead::Vector3f& velocity, s32 lifeTime)
+func 0014298C void Koopa::shootFire(const sead::Vector3f& trans, const sead::Vector3f& velocity, s32 lifeTime)
+func 0014D248 KoopaStateFire::KoopaStateFire(Koopa* koopa, bool isNear, const sead::Vector3f* mouthOffset)
+func 0014D0CC void KoopaStateFire::shoot()
+func 00263C10 sead::Vector3f* rp::calcKoopaMouthPos(sead::Vector3f* outPos, const al::LiveActor* koopa, f32 offsetX, f32 offsetY, f32 offsetZ)
+func 001807C4 KoopaStateHipDrop::KoopaStateHipDrop(Koopa* koopa)
+func 00180608 void KoopaStateHipDrop::updateJump()
+func 001806A4 void KoopaStateHipDrop::selectMovePoint()
+func 001429B4 void Koopa::turnToPlayerFromMovePoint(f32 degree)
+func 00142A24 void Koopa::turnToTargetFromMovePoint(const sead::Vector3f& target, f32 degree)
+func 00142A90 bool Koopa::selectMovePointInRange()
+func 00142BD0 bool Koopa::isPlayerInMovePointRange() const
+func 00263A84 void Koopa::selectMovePointNormal(const sead::Vector3f& trans, s32 areaId)
+func 00263AA0 void Koopa::selectMovePointOther(const sead::Vector3f& trans, s32 areaId)
+func 00263A7C bool Koopa::isPlayerInArea() const
+func 00267A58 bool Koopa::isPlayerInBattleArea() const
+func 00263B8C s32 Koopa::getPlayerAreaId() const
+func 00263B68 s32 Koopa::getMovePointAreaId() const
+func 00263ABC sead::Vector3f* rp::calcDirToKoopaSwitch(sead::Vector3f* outDir, const Koopa* koopa)
+func 00264004 bool Koopa::isPlayerInFront() const
+func 0025A31C bool Koopa::isPlayerInTailRange() const
+func 0025A364 bool Koopa::isPlayerOnSwitchSide() const
+func 002673FC void rp::turnToDirDegree(al::LiveActor* actor, const sead::Vector3f& dir, f32 degree)
+func 0026399C void rp::turnToTargetDegree(al::LiveActor* actor, const sead::Vector3f& target, f32 degree)
+func 00328A04 const sead::Vector3f& Koopa::getMoveEndTrans() const
+func 00328A14 const sead::Vector3f& Koopa::getMoveStartTrans() const
+func 003289F4 const sead::Quatf& Koopa::getMoveEndQuat() const
+func 00328AA4 void rp::calcKoopaMoveTrans(sead::Vector3f* outTrans, const Koopa* koopa, f32 rate, f32 height)
+func 0026FA58 void Koopa::onMovePointStageSwitch()
+func 00267A90 f32 Koopa::calcDashPathRate(const sead::Vector3f& trans) const
+func 00263F0C bool Koopa::isPlayerInDashWidth() const
+func 00263E70 bool Koopa::isPlayerOnDashPath() const
+func 00263DD4 bool Koopa::isPlayerInDashAttackRange() const
+func 00267A60 bool rp::isPlayerInAreaGroup(const al::AreaObjGroup* group)
+func 00267704 al::AreaObj* rp::tryFindPlayerAreaObj(const al::AreaObjGroup* group)
+func 00267B64 bool al::isFaceToTargetDegreeH(const al::LiveActor* actor, const sead::Vector3f& target, const sead::Vector3f& front, f32 degree)
+func 00217AB4 bool al::isFaceToTargetDegreeHV(const al::LiveActor* actor, const sead::Vector3f& target, const sead::Vector3f& front, f32 degreeH, f32 degreeV)
+func 00269288 bool al::isInSightFan(const al::LiveActor* actor, const sead::Vector3f& target, const sead::Vector3f& front, f32 distance, f32 degreeH, f32 degreeV)
+func 00264040 bool al::isNear(const al::LiveActor* actor, const sead::Vector3f& position, f32 distance)
+func 0026792C bool al::isActionPlaying(const al::LiveActor* actor, const char* actionName)
+func 00267DE8 void al::normalize(sead::Vector3f* outVec, const sead::Vector3f& vec)
+func 0026AB50 bool al::normalizeOrDirZ(sead::Vector3f* vec)
+func 0026739C al::HitSensor* al::getConnectedSensor(const al::SphereHitInfo& info)
+func 0031F12C void KoopaFire::setNear()
+func 0031F13C void KoopaFire::setLong()
+func 00142BF8 bool KoopaBeam::isHitRing(const al::HitSensor* self, const al::HitSensor* other) const
+func 00142FDC KoopaBeam::KoopaBeam(const sead::SafeString& name)
+func 0031FF64 void NeedleBarParts::updateMtx(const sead::Matrix34f& baseMtx)
+func 0031FFA0 void NeedleBarParts::setLocalMtx(const sead::Matrix34f& localMtx)
+func 0031FFD8 void NeedleBarParts::initParts(const al::ActorInitInfo& info, const char* archiveName)
+func 00143584 NeedleBarCore::NeedleBarCore(const sead::SafeString& name)
+func 00143740 PeachForTitle::PeachForTitle(const sead::SafeString& name)
+func 00143A88 RailDotDrawer::RailDotDrawer(const sead::SafeString& name)
+func 001766CC void RailMoveMapParts::startByStageSwitch()
+func 00176698 void RailMoveMapParts::stopByStageSwitch()
+func 00143DD4 SlideMapParts::SlideMapParts(const sead::SafeString& name)
+func 00143E4C void SoundEmitArea::tryStart()
+func 00143EB4 void SoundEmitArea::tryStop()
+func 00143F9C SoundEmitArea::SoundEmitArea(const char* name)
+func 001BF0AC void al::stopSeByAction(al::IUseAudioKeeper* user, const sead::SafeString& actionName, s32 fadeFrames)
+func 001E5720 S_001E5720* al::getSeEmitter(al::IUseAudioKeeper* user, const sead::SafeString& name)
+func 0026EE50 bool al::tryGetArg0(s32* arg, const al::ByamlIter& iter)
+func 0026712C bool al::tryGetArg1(s32* arg, const al::ByamlIter& iter)
+func 002670D0 bool al::tryGetArg2(s32* arg, const al::ByamlIter& iter)
+func 001BD038 bool al::tryGetArg3(bool* arg, const al::ByamlIter& iter)
+func 00143FE8 SpotLightArea::SpotLightArea(const char* name)
+func 002CD40C void rp::useSpotLight()
+func 001440C8 StaffRollName::StaffRollName(const al::LayoutInitInfo& info)
+func 0017B260 void C_003CD078::generateByStageSwitch()
+func 00320814 void PackunInk::startByStageSwitch()
+func 002691D4 void rp::validatePlayerItemGet(al::HitSensor* playerSensor)
+func 0018AA08 bool ItemStockDirector::tryStockPatapataWing(const sead::Vector3f& trans, bool isPopUp)
+func 00255C70 void ItemStockDirector::startStock(s32 item, const sead::Vector3f& trans, bool isPopUp)
+func 0023F920 void nw::snd::internal::BasicSound::startPrepared()
+func 0023F5E0 void nw::snd::internal::BasicSound::pause(bool isPause, s32 fadeFrames)
+func 001D7E60 al::BgmPlayParam* al::BgmPlayParamList::find(const char* label) const
+func 001E9104 void al::BgmLinePlayer::startPrepared()
+func 001E9130 void al::BgmLinePlayer::applyParam()
+func 001E9240 void al::BgmLinePlayer::pause(s32 fadeFrames)
+func 001E8D48 bool al::BgmLinePlayer::prepare(const sead::SafeString& label)
+func 00336C90 bool al::BgmLinePlayer::isPrepared() const
+func 00250B4C void al::BgmLinePlayer::stop(s32 fadeFrames)
+func 00250304 void al::BgmLine::stop(s32 fadeFrames, bool isWaitStop)
+func 002490C4 void al::BgmLine::pause(s32 fadeFrames)
+func 001D3A4C void al::BgmLineDirector::pauseAll()
+func 001D5A98 void al::pauseAllBgm()
+func 0015A624 void DemoCamera::endAll()
+func 00328940 al::LiveActor* DemoPlayer::getActor() const
+func 00213ED4 void DemoSceneObjHolder::startCut(s32 cut)
+func 002136F4 bool DemoSceneObjHolder::isExistPlayer() const
+func 002136D8 bool DemoSceneObjHolder::isPlayerCutEnd()
+func 002136C8 bool DemoSceneObjHolder::isExistCamera() const
+func 002136B4 void DemoSceneObjHolder::endCamera()
+func 002556BC void al::WipeSimple::startWait()
+func 0025BC90 void rp::onPhotoFlag(const char* photoName)
+func 0025A648 al::NerveStateBase* rp::createKoopaStateDemoBattleStart(Koopa* koopa)
+func 0025A620 al::NerveStateBase* rp::createKoopaStateDemoBattleMiddle(Koopa* koopa)
+func 0025A5F8 al::NerveStateBase* rp::createKoopaStateDemoBattleEnd(Koopa* koopa)
+func 0025A4C8 al::NerveStateBase* rp::createKoopaStateTailAttack(Koopa* koopa)
+func 0025A568 al::NerveStateBase* rp::createKoopaStateJump(Koopa* koopa)
+func 0024EBB8 bool al::isInAngleDegreeHV(const sead::Vector3f& vec, const sead::Vector3f& front, const sead::Vector3f& up, f32 degreeH, f32 degreeV)
+func 001DD1F8 bool al::isInAngleHV(const sead::Vector3f& vec, const sead::Vector3f& front, const sead::Vector3f& up, f32 radianH, f32 radianV)
+func 0024CA9C bool al::isNearAngleDegree(const sead::Vector3f& a, const sead::Vector3f& b, f32 degree)
+func 002592F0 void rp::getPlayerHeadPos(sead::Vector3f* outPos)
+func 0026CC0C void rp::getPlayerLookAtPos(sead::Vector3f* outPos)
+func 00266254 bool al::isExistAction(const al::LiveActor* actor, const char* actionName)
+func 0021728C bool rp::killItemByDeathArea(al::LiveActor* item)
+func 001E5E10 void al::setLightCalcAlways(al::LiveActor* actor)
+func 001E5E20 void al::setLightCalcOnlyOnAppear(al::LiveActor* actor)
+local 0013B9BC trans=b30 rate=26,0.13.s16 quat=b40
+local 0013BF7C velocity=b20 upDir=b1020
+local 0013C058 statePressDown=0,0.28.r0
+local 0013C170 moveFrame=6,0.2.r0 lifeStep=6,0.3.F1
+local 0013C1D4 prepareOffset=f,0.7.s17 shakeRate=f,0.11.s16 shakeOffset=f,0.22.s16
+local 0013C4F8 stateAppear=17,0.2.r0 statePopUpAbove=1e,0.6.r0 statePopUpForward=2d,0.6.r0 stateMove=3d,0.6.r0
+local 0013D33C upDir=b50 arrow=b28 checkTrans=b34
+local 0013D414 objectName=b18 isLightCalcAlways=b20 trace=33,0.1.r0 stateBlowDown=4b,0.1.r0
+local 0013D650 prevQuat=b18
+local 00359A7C isNearPlayer=9,0.4.r0
+local 00359AF4 isNearPlayer=9,0.4.r0
+local 0013D6D4 toPlayer=b24 frontDir=b50 sideDir=b38 turnSpeedRate=25,1.0.s0 sideDot=27,0.13.G2
+local 0013D94C isReceived=e,0.15.r0 isPopUp=e,0.5.r5
+local 0013D9FC statePopUpAbove=1b,0.2.r0 statePopUpFront=26,0.6.r0 stateAppear=36,0.6.r0 stateOnGround=41,0.6.r0
+local 00171B08 actionName=b10 maxSpeed=24,0.2.s5 speedSq=0,0.25.s1 scale=24,0.0.s1
+local 00171BD8 fallSpeed=0,0.14.s0 newFallSpeed=0,0.34.s0 fallVelocity=b30 newFallVelocity=b1030
+local 0013E3E8 seId=b18 isLoop=b14 seName=bb4
+local 001A05C4 text=b118 firstChar=25,0.8.r0 bufferIndex=6f,0.3.r1 layout=96,0.0.r6 lineY=7,0.1.s0 shownLine=18,1.0.r2 newLine=75,0.1.r1
+local 001A08CC trans=b28 lineY=1f,0.2.s0
+local 001A098C text=b118 lineInfoRing=19,0.2.r5 lineInfoBuffer=20,0.1.r0 shownLineRing=2b,0.1.r0 shownLineBuffer=35,0.6.r0 nameRing=46,0.1.r0 nameBuffer=50,0.6.r0 jobRing=5a,0.1.r0 jobBuffer=64,0.6.r0 firstChar=72,0.8.r0 kind=7c,1.0.r0 job=b5,1.0.r1 name=cf,1.0.r3
+local 001A0E14 nextHead=15,0.2.r2
+local 001A0ED8 lineY=3f,0.2.s0
+local 00141284 hitInfo=bb8 moveVec=b30 startTrans=b3c offset=b48
+local 0035B070 prevQuat=b18
+local 0035B118 prevQuat=b18
+local 001414B8 host=0,0.1.r4 groundTrans=b2c arrow=b20 actionFrame=19,0.4.r5 distance=19,0.19.s16
+local 00141684 shadowSize=b28
+local 0035B1C0 isEnd=1c,0.0.r5 isJump=28,0.2.r0
+local 0035B300 isJump=d,0.0.r0
+local 001418F8 isOpen=a,0.2.r0
+local 0035B39C toPlayer=b1c
+local 00141B2C front=b40 doorFront=b24 targetTrans=b4c toTarget=b30 targetDir=b1024 newTrans=b1030
+local 00142268 switchFront=b28 fromPlayer=b1c
+local 00142B0C center=b30 hitNum=11,0.0.r0
+local 00180144 stateFall=0,0.17.r0 stateTurn=17,0.6.r0 stateJumpHorizontal=22,0.6.r0 stateJumpSuper=2d,0.6.r0 stateJumpVertical=38,0.6.r0 stateFirePlayer=43,0.6.r0 stateFireLong=4e,0.13.r0 statePunch=70,1.3.r0 stateThrow=72,0.6.r0 stateThrowBarrel=7f,0.6.r0 stateDash=8d,0.6.r0 stateDashAttack=98,0.6.r0 stateDemoBlowDamage=a3,0.6.r0 stateReappear=ae,0.6.r0 stateDemoEnd=b9,0.6.r0
+local 00189224 step=0,0.4.r1
+local 0015ECD8 point=4,1.1.r3 pointNum=b,0.2.F0
+local 00189580 runStep=b,0.22.r6 rate=b,0.26.s16
+local 00142460 mouthDir=b1038 rotateQuat=b28
+local 00142704 koopaSwitch=0,0.3.r5 areaId=11,1.0.r0
+local 00142768 pointIndex=0,0.5.r0 frontDir=b28 offset=b54
+local 003700E8 frontDir=b20 rate=1e,0.4.s16
+local 0014D0CC mouthTrans=b2c frontDir=b14 straightVelocity=b38 fireDir=b1038 velocity=b1020
+local 0035D1AC fireCount=15,0.1.r0 fireNum=15,0.2.F1
+local 001429B4 dir=b20
+local 00142A24 dir=b20
+local 00142198 toSwitch=b20
+local 00180608 jumpStep=0,0.2.r0 rate=0,0.10.s16
+local 001806A4 playerAreaId=0,0.3.r5 pointAreaId=0,0.6.r6
+local 001807C4 param=0,0.10.r0
+local 0036671C isTailAttack=6,0.2.r0
+local 00142A90 pointIndex=0,0.6.r1
+local 00142BF8 toOther=b34 ringPoint=b50 upDir=b28 diff=b1044 distance=0,0.31.s4 scale=27,0.0.s3
+local 0025A748 lookAtPos=b1018
+local 0025A7A4 canLook=0,0.9.r0 frontDir=b18
+local 001430F4 shadowLength=b40 barDir=b10d8 partsTrans=bc0 upDir=bcc partsMtx=bb0 partsIndex=45,0.24.r6 shadowSize=bdc
+local 00143438 axis=b58 rotateMtx=b88
+local 0031FFD8 shadowLength=b28 shadowSize=b24
+local 0035B408 upDir=b20
+local 0035B4E4 frontDir=b30 isFace=0,0.12.r0 toPlayer=b24
+local 0035B600 frontDir=b18
+local 0035B794 frontDir=b18
+local 0014379C actorTrans=b3c railStartTrans=b48 offset=b1048 newGroup=3b,0.1.r0 dot=62,0.1.r0 dotEnd=55,0.1.r0 newDot=6c,0.0.r6 coord=83,0.4.s16 trans=b30 railLength=0,0.32.s0
+local 001A04B4 playerTrans=b20
+local 00143F0C seId=b14 keeperName=ba0
+local 001BE170 rootPaneName=a,0.4.r0
+local 00252DF8 prevJobNum=e,0.4.s0 prevNameNum=e,0.5.s2 prevBlankNum=e,0.6.s5 height=1a,0.2.s0 index=c,1.0.r1
+local 0013E948 start1=b40 end1=b34 start2=b28 end2=b6c
+local 0013EC24 terminater=13,1.0.r5 upDir=b20
+local 0013ED20 dir=b34
+local 00178B14 buffer=0,0.9.r0
+local 0013F2B8 upDir=b40 arrow=b28 startTrans=b34
+local 0013F470 isAdjustShadowLength=3a,0.0.r6 sensorRadius=98,0.0.s0 boomerang1=61,0.8.r0 boomerang2=61,0.20.r0 weapon1=b8,1.1.r3 weapon2=d0,1.1.r3 index=8d,0.2.F1
+local 0013FD64 pointNum=0,0.3.r0 point=32,0.1.r0 ownPoint=7,0.10.r4
+local 0013FE84 playerPos=9,0.2.r0 playerPos2=18,0.1.r0 maxDistanceSq=2a,1.0.s16 distanceSq=18,0.11.s17 it=2c,0.0.r5 end=2d,0.2.r0
+local 0013FFA8 targetTrans=b18
+local 001401F4 param=1b,0.11.r0
+local 002D5240 trans=0,0.3.r4 hitPos=b30 arrow=b24 length=1a,1.0.s0
+local 00140408 targetAngle=d,0.8.s0 lookDir=b28 lookDirN=b34 newLookDir=b40 newAt=b1028
+local 0014057C quat=0,0.13.r0
+local 0018C4C0 childNum=0,0.16.r7 group=0,0.18.r0 candlestand=22,0.1.r0
+local 00140748 objectName=0,0.5.r0 item=11,1.0.r4 coinRing=47,0.1.r0 coinRailMove=29,0.1.r0
+local 00140A30 upDir=b14 trans=0,0.14.r0
+local 00140B74 newTrans=b20
+local 00140C30 trans=0,0.6.r0
+local 0016A50C peach=0,0.12.r0 staffRoll=21,0.2.r0 guideButton=2d,0.4.r0 photoName=51,0.0.r0

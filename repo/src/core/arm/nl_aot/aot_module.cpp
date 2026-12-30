@@ -46,4 +46,8 @@ extern "C" NL_AOT_EXPORT const NlAot::RegionSpan* nl_aot_region_spans(NlAot::u32
     *count = NlAot::kRegionSpanCount;
     return NlAot::kRegionSpans;
 }
+// The decompiled functions' part, looked up the same way; null when there are none.
+extern "C" NL_AOT_EXPORT const NlAot::Decomp* nl_aot_decomp() {
+    return NlAot::kDecomp.functions ? &NlAot::kDecomp : nullptr;
+}
 #endif

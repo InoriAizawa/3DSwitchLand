@@ -727,7 +727,7 @@ static void set_next(void) {
 /* ---------------- textures ---------------- */
 typedef struct { uint32_t addr, w, h; int fmt, levels; Img im; uint64_t hash; uint32_t hgen, checked_list, used_batch, last_batch;
                  uint64_t rep_key; Img rep; int rep_extra; int find_pending; unsigned dump_gen;
-                 int glyph_sheet; unsigned glyph_ver; } Tex;   /* glyph_sheet: one of the game's face-button icon sheets (nl/glyphs.cpp) */   /* rep: a texture pack's replacement (nl/textures.cpp), rep_extra
+                 int glyph_sheet; unsigned glyph_ver, rep_ver; } Tex;   /* glyph_sheet: one of the game's face-button icon sheets (nl/glyphs.cpp) */   /* rep: a texture pack's replacement (nl/textures.cpp), rep_extra
                                                                           more mip levels than the game's (its scale, as a power of two) */
 static int tex_lod_extra[3];   /* per unit, for sampler_for: the replacement's extra levels */
 static int tex_packed[3];      /* per unit, for sampler_for: a texture pack's replacement is bound (smooth_packs) */
@@ -1144,10 +1144,15 @@ static VkImageView tex_get_(int unit, int *full) {
         if (ptrace && t->rep.img) fprintf(stderr, "texpack: %08x %ux%u fmt %d changed: its replacement dropped\n", addr, w, h, fmt);
         if (t->rep.img) img_retire(&t->rep);
         t->rep_extra = 0;
-        t->find_pending = 0;
+        t->find_pending = 0; t->rep_ver = nl_textures_version();
         t->rep_key = nl_textures_active() ? nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending) : 0;
     } else if (t->find_pending)   /* a pack worker works out its hash: asked again (the game's texture shows meanwhile) */
         t->rep_key = nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending);
+    else if (t->rep_ver != nl_textures_version()) {   /* the HUD's pictures chosen anew: this one may have another replacement */
+        t->rep_ver = nl_textures_version();
+        const uint64_t key = nl_texture_find(g_mem + addr, w, h, fmt, t->hash, &t->find_pending);
+        if (key != t->rep_key || t->find_pending) { if (t->rep.img) img_retire(&t->rep); t->rep_extra = 0; t->rep_key = key; }
+    }
     if (g_nl_dump_gen && (need || t->dump_gen != g_nl_dump_gen)) {   /* "Dump game textures": offered once (nl/textures.cpp) */
         t->dump_gen = g_nl_dump_gen; nl_texture_dump(g_mem + addr, w, h, fmt, t->hash);
     }
@@ -1319,6 +1324,20 @@ static VkPipeline make_pipeline(const PKey *kp) {
     return p;
 }
 
+/* what the log says of them (#69): the compiles in play since the last line, their time and the longest, and the draws the
+   generic pipelines stood in for or that were left out meanwhile */
+static pthread_mutex_t pn_lock = PTHREAD_MUTEX_INITIALIZER;
+static unsigned pn_done; static double pn_ms, pn_longest;
+static atomic_uint pn_generic, pn_skipped;
+void pica_vk_pipes_line(void) {
+    pthread_mutex_lock(&pn_lock);
+    const unsigned n = pn_done; const double ms = pn_ms, longest = pn_longest; pn_done = 0; pn_ms = pn_longest = 0;
+    pthread_mutex_unlock(&pn_lock);
+    const unsigned g = atomic_exchange(&pn_generic, 0), s = atomic_exchange(&pn_skipped, 0);
+    if (n || g || s) fprintf(stderr, "[gpu] new effects: %u pipelines compiled, %.0f ms of compiling, the longest %.0f ms; until then %u draws "
+                             "with a generic pipeline (slow on the GPU), %u left out; %d still to compile\n", n, ms, longest, g, s, atomic_load(&pipes_pending));
+}
+
 static void *pipe_worker(void *arg) {
     (void)arg;
     for (;;) {
@@ -1326,9 +1345,12 @@ static void *pipe_worker(void *arg) {
         while (pq_head == pq_tail) pthread_cond_wait(&pq_cond, &pq_lock);
         int i = pq[pq_head]; pq_head = (pq_head + 1) % PQ_N;
         pthread_mutex_unlock(&pq_lock);
+        const double t0 = now_ms();
         pipes[i].p = make_pipeline(&pipes[i].k);
+        const double ms = now_ms() - t0;
         atomic_store_explicit(&pipes[i].ready, 1, memory_order_release);
         atomic_fetch_sub(&pipes_pending, 1);
+        pthread_mutex_lock(&pn_lock); pn_done++; pn_ms += ms; if (ms > pn_longest) pn_longest = ms; pthread_mutex_unlock(&pn_lock);
     }
     return NULL;
 }
@@ -1572,7 +1594,9 @@ static void seed_load(void) {
    (pica.frag GENERIC_SELECTS), and a compile that Metal has not cached takes 30 ms or more, a fifth of them 200-480 ms. On
    an M3 Max at 7x from empty caches (Metal's too, 2026-11-18), the frames' time over 8.3 ms through start-up and a quick
    load: 1.59 s with three, 1.23 s with six, 1.14 s with eight; frames over 50 ms 9-12, then 4-8. The game's threads stay
-   ahead of them (k_game_thread). PWR_VK_PIPE_THREADS=<n> sets the number (A/B). */
+   ahead of them (k_game_thread). A phone: all its cores but two, 3 to 6 (#69: on an Adreno 619 with Turnip a compile takes
+   about 4 s and a frame with the generic pipelines 142 ms; five new effects, one round of compiles more than there were
+   threads, held the game at 7 to 16 FPS for 8 s). PWR_VK_PIPE_THREADS=<n> sets the number (A/B). */
 static int pipe_threads(void) {
     const char *e = getenv("PWR_VK_PIPE_THREADS");
     if (e && atoi(e) > 0) return atoi(e) > 16 ? 16 : atoi(e);
@@ -1581,6 +1605,9 @@ static int pipe_threads(void) {
     int p = 0; size_t n = sizeof p;
     if (sysctlbyname("hw.perflevel0.physicalcpu", &p, &n, NULL, 0) || p <= 0) p = k_cpu_threads() / 2;
     return p - 2 < 3 ? 3 : p - 2 > 8 ? 8 : p - 2;
+#elif defined(__ANDROID__)
+    const int n = k_cpu_threads() - 2;
+    return n < 3 ? 3 : n > 6 ? 6 : n;
 #else
     return 3;   /* (a new area or effect brings dozens) */
 #endif
@@ -1633,7 +1660,9 @@ static VkPipeline pipeline_for(PKey k, int must) {
     if (k.sc[0] == 0) return VK_NULL_HANDLE;   /* a generic pipeline that is still compiling */
     PKey g = k; memset(g.sc, 0, sizeof g.sc);   /* not ready yet: the generic pipeline for the same fixed-function state */
     Pipe *f = pipe_get(&g, 0, 1);
-    return f && atomic_load_explicit(&f->ready, memory_order_acquire) ? f->p : VK_NULL_HANDLE;   /* neither: the draw is skipped */
+    if (f && atomic_load_explicit(&f->ready, memory_order_acquire)) { atomic_fetch_add_explicit(&pn_generic, 1, memory_order_relaxed); return f->p; }
+    atomic_fetch_add_explicit(&pn_skipped, 1, memory_order_relaxed);
+    return VK_NULL_HANDLE;   /* neither: the draw is skipped */
 }
 
 /* ---------------- init ---------------- */

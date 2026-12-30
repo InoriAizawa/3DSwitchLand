@@ -70,6 +70,7 @@ for f in "$c/MacOS/3dnewland" "$c/Frameworks"/*.dylib; do
   if [ "$newest" != "$min" ]; then echo "$f is built for macOS $m, newer than $min" >&2; exit 1; fi
 done
 # the recompiler, where the launcher looks for it: Resources/recomp/tools/nl/recomp/build_module.py
+[ -f "$root/tools/nl/recomp/decomp.bin" ] || { echo "tools/nl/recomp/decomp.bin: missing, the decompiled game code (python3 tools/nl/decomp.py makes it, or copy it with its .sum)" >&2; exit 1; }
 grep -v '^#' "$root/tools/nl/recomp/bundle_files.txt" | tr -d '\r' | while read -r file; do
   [ -n "$file" ] || continue
   mkdir -p "$c/Resources/recomp/$(dirname "$file")"
@@ -85,6 +86,7 @@ cp "$root/tools/package/README.txt" "$c/Resources/doc/README.txt"
 cp "$root/native/LICENSE" "$c/Resources/doc/LICENSE-GPL-3.0.txt"
 cp "$root/license.txt" "$c/Resources/doc/LICENSE-GPL-2.0.txt"
 cp "$root/externals/nl-imgui/LICENSE.txt" "$c/Resources/doc/LICENSE-Dear-ImGui.txt"
+cp "$root/externals/inter/OFL.txt" "$c/Resources/doc/LICENSE-Inter-OFL.txt"   # the menu's letters
 for f in "$netdeps"/licenses/*; do cp "$f" "$c/Resources/doc/LICENSE-online-$(basename "$f")"; done   # online co-op's libraries
 cp "$root/native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt" "$c/Resources/doc/"
 cp "$NL_ZSTD_SOURCE/LICENSE" "$c/Resources/doc/LICENSE-zstd.txt"

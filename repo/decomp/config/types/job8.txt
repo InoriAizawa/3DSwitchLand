@@ -1,0 +1,861 @@
+class 003C5860 WooGanSand
+class 003C42E0 BlindCloud
+class 003C9994 BeatBlockHolder
+class 003D4604 BeatBlock
+class 003C4378 BlockBrick
+class 003C4410 BlockEmpty
+class 003C44F8 CameraArea
+class 003C5DE0 DemoStarter
+class 003C4218 AssistItem
+class 003C44A8 ButtonBack
+class 003C4510 CameraMenu
+class 003CD6E0 MysteryBoxRuleObj
+class 003D92D4 nw::font::WideTagProcessorBase
+class 003D75A0 al::MessageTagProcessorBase
+class 003D6C30 al::MessageTagProcessor
+class S_002409B4 nw::font::WideTextWriter
+class S_001D8748_ nw::font::PrintContext
+class S_00244B08 al::MessageTag
+class S_00244B08_0 al::MessageTagData
+class S_00118CB0 PlayerPuppet
+class 003BCCD0 WooGanSandNrvHide
+class 003BCD30 WooGanSandNrvAttackStart
+class 003BCD50 WooGanSandNrvAttack
+class 003BCCF0 WooGanSandNrvWait
+class 003BCD60 WooGanSandNrvSink
+class 003BCD70 WooGanSandNrvPressDown
+class 003BCD80 WooGanSandNrvBlowDown
+class 003BCD90 WooGanSandNrvDeath
+class 003BCCE0 WooGanSandNrvDisappear
+class 003BCFEC BlindCloudNrvMove
+class 003BCFC4 BlindCloudNrvStandBy
+class 003BCF0C BeatBlockHolderNrvAppearDisappear
+class 003BCF1C BeatBlockHolderNrvSwitch
+class 003BCEFC BeatBlockHolderNrvAppear
+class 003BD014 BlockBrickNrvWait
+class 003BD034 BlockBrickNrvBreak
+class 003BD024 BlockBrickNrvPunch
+class 003B9650 ButtonBackNrvAppear
+class 003B9660 ButtonBackNrvWait
+class 003B7974 CameraMenuNrvWait
+class 003B70EC MysteryBoxRuleObjNrvIntroduce
+class 003B710C MysteryBoxRuleObjNrvCountDown
+class 003B711C MysteryBoxRuleObjNrvTimeUp
+class 003B713C MysteryBoxRuleObjNrvStreetPassExplain
+class 003B6C20 AssistItemNrvWait
+class 003BCD00 WooGanSandNrvMoveStart
+class 003BCD10 WooGanSandNrvMoveRestart
+class 003BCD20 WooGanSandNrvMove
+class 003BCD40 WooGanSandNrvAttackWait
+class 003BD000 BlindCloudNrvStop
+class 003BCFD8 BlindCloudNrvWait
+class 003BCE90 BeatBlockNrvHide
+class 003BCEA0 BeatBlockNrvAppear
+class 003BCEB0 BeatBlockNrvWait
+class 003BCEC0 BeatBlockNrvDisappear
+class 003CAAA0 ButtonGroup
+class 003CC158 ButtonBase
+class 003CEF68 ButtonHold
+class S_00170F18 ButtonGroupEntry
+class S_0015F5A4 ButtonIdSet
+class S_0015F6DC_ ButtonInitInfo
+class 003B7984 CameraMenuNrvRotateLeft
+class 003B7994 CameraMenuNrvRotateRight
+class 003BA4EC DemoStarterNrvStart
+class 003BA4FC DemoStarterNrvPlay
+class 003BA50C DemoStarterNrvWipe
+class 003BA51C DemoStarterNrvEnd
+class 003B70FC MysteryBoxRuleObjNrvWaitPlayer
+class 003B712C MysteryBoxRuleObjNrvStartPuppet
+class 003CC294 PatapataWingWarper
+class 003AE0D8 PatapataWingWarperNrvWait
+class 003AE0E8 PatapataWingWarperNrvStart
+class 003AE0F8 PatapataWingWarperNrvJump
+class 003AE108 PatapataWingWarperNrvWarp
+class 003AE118 PatapataWingWarperNrvEnd
+class 003B6BE0 AssistItemNrvAppear
+class 003B6BF0 AssistItemNrvPopUpAbove
+class 003B6C00 AssistItemNrvPopUpFront
+class 003B6C10 AssistItemNrvLeaf
+class 003CE2F4 ItemStockDirector
+class S_00343C6C nw::font::Font
+class S_00343C6C_ nw::font::CharStrmReader
+class S_001DAFA0 nw::ut::Color8
+class S_00113C48 cfl::MemoryFileAccessor
+class S_00116824 cfl::DefaultMiiList
+class 003D1F3C Bird
+class 003BCF64 BirdNrvGroundWait
+class 003BCF74 BirdNrvGroundWaitAction
+class 003BCF84 BirdNrvFlyStart
+class 003BCF94 BirdNrvFlyWait
+class 003CE1F0 ButtonCursor
+class 003B97E0 ButtonCursorNrvAppear
+class 003B97F0 ButtonCursorNrvWait
+class 003B9800 ButtonCursorNrvPush
+class 003CD678 ButtonTouch
+class 003CEF50 ButtonNoTouch
+class 003CC1DC ButtonPaneAnim
+class 003B984C ButtonHoldNrvWait
+class 003B985C ButtonHoldNrvPush
+class 003B986C ButtonHoldNrvPushByCode
+class 003B987C ButtonHoldNrvDisable
+class 003CED30 CounterTimeLimitMini
+class 003CD690 CounterMii
+class 003C952C SnowCover
+class 003CBCB0 ButtonSelectable
+class 003B8114 ButtonGroupNrvActive
+class 003B9810 ButtonCursorNrvEnd
+same S_00205654__ nw::font::WideTextWriter
+same S_00394E48 nw::font::PrintContext
+same S_001DAAFC nw::ut::Rect
+same S_001D8748 al::MessageTag
+same S_00244A28 al::MessageTag
+same S_00244B2C al::MessageTag
+same S_001DAD38 al::MessageTag
+same S_002D5390 al::MessageTag
+same S_00335AF4 al::MessageTag
+same S_0032ED60_ al::MessageTag
+same S_00216968 al::MessageTag
+same S_0011091C LmsBinary
+same S_001109AC LmsBinary
+same S_00244B68 al::MessageProject
+same S_00244A1C al::MessageProject
+same S_0036E4A0 al::MessageSet
+same S_0036E47C al::MessageHolder
+same S_00242AC0_ al::MessageSystem
+same S_00118D54 PlayerPuppet
+same S_00118C84 PlayerPuppet
+same S_00118CEC PlayerPuppet
+same S_00118D3C PlayerPuppet
+same S_00118D74 PlayerPuppet
+same S_00118DA4 PlayerPuppet
+same S_00225C48 PlayerPuppet
+same S_00326184 PlayerPuppet
+same S_002281B4 PlayerPuppet
+same S_001D8748__ nw::ut::Rect
+same S_00272DE0 al::HitSensor
+same S_00272854 al::LiveActor
+same S_00117BF4 BlindCloud
+same S_0015F6DC ButtonGroup
+same S_0026C02C ButtonGroup
+same S_0027E904 ButtonGroup
+same S_00170E7C ButtonBase
+same S_001960E8 ButtonHold
+same S_00170EFC ButtonBase
+same S_0025F17C ButtonGroupEntry
+same S_0015F5A4_ ButtonIdSet
+same S_CameraMenu_30 ButtonGroup
+same S_00132B94 PlayerActor
+same S_00132A28 PlayerActor
+same S_0011773C al::HitSensor
+same S_001CD60C nw::ut::Color8
+same S_0024FEA8 al::FontHolder
+same S_00113AE4 cfl::FileAccessor
+same S_00113BAC cfl::FileAccessor
+same S_00113BFC cfl::FileAccessor
+same S_00114084 cfl::FileAccessor
+same S_00114150 cfl::FileAccessor
+same S_001155BC cfl::FileAccessor
+same S_00115668 cfl::FileAccessor
+same S_001167C4 cfl::FileAccessor
+same S_00117258 cfl::FileAccessor
+same S_00113C64 cfl::MemoryFileAccessor
+same S_00113EB0 cfl::MemoryFileAccessor
+same S_001141B4 cfl::MemoryFileAccessor
+same S_00115268 cfl::MemoryFileAccessor
+same S_00115700 cfl::MemoryFileAccessor
+same S_00115818 cfl::MemoryFileAccessor
+same S_001169D8 cfl::MemoryFileAccessor
+same S_0011738C cfl::MemoryFileAccessor
+same S_00117098 cfl::FileAccessor
+same S_002D67BC Coin
+same S_0032C8D4 DemoSceneObjHolder
+same S_0032AEF4 MysteryBoxData
+same S_00189E4C ButtonCursor
+same S_00189F8C ButtonCursor
+same S_00189E4C_ sead::Vector2f
+same S_00189E4C__ sead::Vector2f
+same S_00255D5C sead::Vector2f
+same S_00253AD0_ ButtonTouch
+same S_00253AD0 ButtonPaneAnim
+same S_0025ED20 ButtonBase
+same S_0025ED40 ButtonSelectable
+same S_0025EBAC ButtonSelectable
+same S_0025ED8C ButtonGroup
+enum Enemy/WooGanSandShadowState s32 { cWooGanSandShadowState_None = 0, cWooGanSandShadowState_Appear = 1, cWooGanSandShadowState_Wait = 2, cWooGanSandShadowState_Disappear = 3, cWooGanSandShadowState_Hide = 4 }
+enum Library/Message/MessageTagResult s32 { cMessageTagResult_Default = 0, cMessageTagResult_NoCharSpace = 1, cMessageTagResult_CharSpace = 2, cMessageTagResult_NextLine = 3, cMessageTagResult_End = 4 }
+struct cfl::FileFunctionTable 2C
+size PlayerPuppet 8
+size nw::font::WideTextWriter 64
+size nw::font::PrintContext 14
+size cfl::MemoryFileAccessor 138
+size Bird 98
+file C_003D6C30 Library/Message/MessageTagProcessor
+file C_003C5860 Enemy/WooGanSand
+file AppearStep MapObj/AppearStep
+file C_003C4218 Item/AssistItem
+file C_003C42E0 MapObj/BlindCloud
+file C_003C9994 MapObj/BeatBlockHolder
+file C_003C4378 MapObj/BlockBrick
+file C_003C4410 MapObj/BlockEmpty
+file C_003C44A8 Layout/ButtonBack
+file C_003C44F8 Area/CameraArea
+file C_003C4510 Layout/CameraMenu
+file C_003CD6E0 MapObj/MysteryBoxRuleObj
+file C_003C5DE0 Demo/DemoStarter
+file F_00118D54 Player/PlayerPuppet
+file F_001109AC Library/Message/LmsMessage
+file F_00110D4C Library/Message/LmsBinary
+file F_0011379C Library/Cfl/CflDatabaseLoad
+file F_00114150 Library/Cfl/CflFileAccessor
+file F_001149B0 Library/Cfl/CflHiddenDatabaseWrite
+file F_001162DC Library/Cfl/CflDatabaseSave
+file F_00118C84 Player/PlayerPuppetVelocity
+file F_00118CEC Player/PlayerPuppetAnim
+file F_00117BF4 MapObj/BlindCloudMove
+file C_003D4604 MapObj/BeatBlock
+file C_003CAAA0 Layout/ButtonGroup
+file C_003CE2F4 Item/ItemStockDirector
+file C_003D1FD4 Item/Coin
+file C_003D1F3C MapObj/Bird
+file C_003CE1F0 Layout/ButtonCursor
+file C_003CD678 Layout/ButtonTouch
+file C_003CEF50 Layout/ButtonNoTouch
+file C_003CC1DC Layout/ButtonPaneAnim
+file C_003CED30 Layout/CounterTimeLimitMini
+file C_003CD690 Layout/CounterMii
+file C_003C952C MapObj/SnowCover
+file C_003CBCB0 Layout/ButtonSelectable
+note WooGanSand A Goomba-like enemy that swims under the sand as a shadow and comes up to attack.
+note 00128764 Shared by AttackStart, which still follows the target, and AttackWait, which only slows down.
+note AppearStep A step that appears and disappears with its switch.
+note BlindCloud A cloud before the camera that follows key poses; its edge is an actor of its own.
+note BeatBlockHolder Makes its blocks appear and disappear in turn, with the beat of the music when it has one.
+note 00155C94 One group of blocks is there at a time.
+note 001560CC The groups appear one after the other, then all go.
+note 00156218 The groups appear one after the other, then go one after the other.
+note BlockBrick A brick block that breaks when it is hit by a Mario who isn't small; one kind has a coin on top.
+note BlockEmpty A block with nothing in it; it can only be bumped.
+note 00128A64 While the player is a statue it goes to random places around the player instead.
+note CameraMenu The touch screen's two buttons that turn the camera; left and right on the +Control Pad push them as well.
+note CameraArea An area with a camera of its own.
+note PlayerPuppet Lets a demo take the player: move it, hide it and play its actions.
+note DemoStarter Plays the demo of its own name when its switch comes on, and has the player hidden meanwhile.
+note 00118CEC Leaves the player as it stands and takes its particles away.
+note MysteryBoxRuleObj Runs a mystery box: explains it once, counts its ten seconds down and shows whose box it is.
+note PatapataWingWarper Takes the player who uses a P-Wing to its goal, behind a wipe.
+note 001D36D4 Ends the jingles, then plays the music of that name or, without one, brings back what played.
+note AssistItem The leaf of the assist block that makes the player invincible; the power-up worn until then goes to the stock.
+note 0018AA24 Keeps what is in the stock when that is worth more, and gives ten coins instead.
+note nw::font::WideTextWriter Prints a string in a font with the scale, colors and spacing it is set to.
+note al::MessageTagProcessorBase Skips the tags of a message and handles tabs and line ends.
+note al::MessageTagProcessor Carries out the tags of a message: colors, ruby, page breaks, pictures and numbers.
+note al::MessageTagData A tag inside a message's text, after its mark: which one it is and how many bytes of parameters follow.
+note 00244B08 In letters, with the mark.
+note 00110A1C In bytes; the tags count.
+note cfl::MemoryFileAccessor Stands in for the file accessor when the database lies in memory instead of in the system's save.
+note cfl::FileAccessor A file that is read or written step by step in the background, and calls back when it is done.
+note cfl::FileFunctionTable What a file accessor does its work with: one table for real files, one for the database in memory.
+note 001117C0 The state counts the parts of the work: seek, then write, then done.
+note 001173C8 Creates the file when it is to be written and isn't there yet.
+note 00111964 At most 0x100000 bytes at a time.
+note 0011379C The last part of cfl::initialize: makes a new database if there is none and reads what the resource file holds.
+note 00113D6C 1000 of the 3000 at a time, each time after the last ones are written.
+note 00114ABC Gives each Mii its place in the list, in place of the oldest one when the list is full, and writes them.
+note 0025EBE8 The direction is 0 up, 1 down, 2 left, 3 right.
+note ButtonIdSet The button's own number and the ones that the pad's four directions go to; -1 where there is none.
+field WooGanSand 60 s32 mTimer
+field WooGanSand 8A bool mIsSwitchOff
+field WooGanSand 8B bool mIsPlayerLost
+field WooGanSand 8C s32 mPlayerLostTime
+field WooGanSand 90 WooGanSandShadowState mShadowState
+field WooGanSand 94 u32 mAttackMsg
+field BlindCloud 60 al::LiveActor* mEdge
+field BlindCloud 64 al::KeyPoseKeeper* mKeyPoseKeeper
+field BlindCloud 68 sead::Vector3f mClippingTrans
+field BlindCloud 74 f32 mMoveSpeed
+field BlindCloud 78 s32 mMoveTime
+field BlindCloud 7C s32 mWaitTime
+field BlindCloud 80 s32 mCurrentMoveTime
+field BeatBlockHolder 60 al::LiveActorGroup* mBlocks
+field BeatBlockHolder 64 s32 mOrderMax
+field BeatBlockHolder 68 s32 mOrder
+field BeatBlockHolder 6C s32 mTimer
+field BeatBlockHolder 70 s32 mInterval
+field BeatBlockHolder 74 bool mIsSyncBgm
+field BeatBlockHolder 75 bool mIsAppearing
+field BeatBlockHolder 78 s32 mBeat
+field BeatBlock 60 s32 mOrder
+field BeatBlock 64 bool mIsExistDisappearAction
+field BlockBrick 60 al::BreakModel* mBreakModel
+field BlockBrick 64 Coin* mCoin
+field BlockBrick 68 s32 mCoinTimer
+field BlockBrick 6C bool mIsInWater
+field BlockBrick 70 sead::Vector3f mClippingTrans
+field BlockBrick 7C SnowCover* mSnowCover
+field BlockEmpty 60 s32 mHitSeTimer
+field BlockEmpty 64 sead::Vector3f mClippingTrans
+field ButtonGroupEntry 0 ButtonBase* mButton
+field ButtonGroupEntry 4 ButtonIdSet* mIdSet
+field ButtonInitInfo 0 const char* mPaneName
+field ButtonInitInfo 4 const char* mName
+field ButtonInitInfo 8 s32 mId
+field ButtonInitInfo C ButtonIdSet* mIdSet
+field ButtonInitInfo 10 bool mIsNoTouch
+field ButtonInitInfo 14 const char* mSeName
+field ButtonInitInfo 18 s32 mSeMax
+field ButtonGroup 34 s32 mSelectedId
+field ButtonBack 30 ButtonGroup* mButton
+field ButtonBack 34 bool mIsEnableB
+field ButtonBack 35 bool mIsDecided
+field ButtonBack 36 bool mIsTouched
+field CameraMenu 30 ButtonGroup* mButtons
+field CameraMenu 34 bool mIsEnabled
+field CameraMenu 35 bool mIsPadUsed
+field CameraArea 4C al::CameraTicket* mCameraTicket
+field CameraArea 50 sead::Vector3f mTrans
+field PlayerPuppet 0 PlayerActor* mPlayer
+field PlayerPuppet 4 bool mIsActive
+field PlayerActor A4 PlayerModelHolder* mModelHolder
+field PlayerActor 138 bool mIsPuppet
+field DemoStarter 60 DemoSceneObjHolder* mDemoObjHolder
+field DemoStarter 64 PlayerPuppet* mPuppet
+field DemoStarter 68 bool mIsKoopaDown
+field DemoStarter 69 bool mIsStopTimeLimit
+field MysteryBoxRuleObj 64 CounterTimeLimitMini* mTimer
+field MysteryBoxRuleObj 68 CounterMii* mStreetPassLayout
+field MysteryBoxRuleObj 6C MysteryBoxStreetPass* mStreetPass
+field MysteryBoxRuleObj 70 PlayerPuppet* mPuppet
+field PatapataWingWarper C sead::Vector3f mTrans
+field PatapataWingWarper 18 sead::Vector3f mRotate
+field PatapataWingWarper 24 PlayerPuppet* mPuppet
+field PatapataWingWarper 2C const char* mBgmName
+field AssistItem 64 ItemMoveParam* mMoveParam
+field AssistItem 68 al::NerveExecutor* mScaleState
+field nw::font::WideTextWriter 24 f32 mScaleX
+field nw::font::WideTextWriter 28 f32 mScaleY
+field nw::font::WideTextWriter 2C f32 mCursorX
+field nw::font::WideTextWriter 30 f32 mCursorY
+field nw::font::WideTextWriter 34 f32 mCursorZ
+field nw::font::WideTextWriter 38 f32 mFixedWidth
+field nw::font::WideTextWriter 3C nw::font::Font* mFont
+field nw::font::WideTextWriter 48 bool mIsWidthFixed
+field nw::font::WideTextWriter 4C f32 mWidthLimit
+field nw::font::WideTextWriter 50 f32 mCharSpace
+field nw::font::WideTextWriter 54 f32 mLineSpace
+field nw::font::WideTextWriter 58 s32 mTabWidth
+field nw::font::WideTextWriter 5C u32 mDrawFlags
+field nw::font::WideTextWriter 60 nw::font::WideTagProcessorBase* mTagProcessor
+field nw::font::PrintContext 0 nw::font::WideTextWriter* mWriter
+field nw::font::PrintContext 4 const u16* mString
+field nw::font::PrintContext 8 f32 mOriginX
+field nw::font::PrintContext C f32 mOriginY
+field nw::font::PrintContext 10 s32 mIsFirstLetter
+field al::MessageTagProcessor 4 al::MessageProject* mProject
+field al::MessageTagProcessor 10 u32 mBaseColor
+field al::MessageTagProcessor 14 nw::lyt::TextBox* mTextBox
+field al::MessageTagProcessor 18 bool mIsShadow
+field al::MessageTag 0 al::MessageTagData* mData
+field al::MessageTagData 0 u16 mGroup
+field al::MessageTagData 2 u16 mTag
+field al::MessageTagData 4 u16 mParamSize
+field nw::ut::Color8 0 u8 mR
+field nw::ut::Color8 1 u8 mG
+field nw::ut::Color8 2 u8 mB
+field nw::ut::Color8 3 u8 mA
+field cfl::FileAccessor 11 bool mIsOpen
+field cfl::FileAccessor 13 bool mIsFlush
+field cfl::Database E4C0 bool mIsSaved
+field cfl::Database E4C1 bool mIsHiddenChanged
+field cfl::Database E4CC s32 mRecreateCallback
+field cfl::Database E4D0 s32 mDirectoryCallback
+field cfl::Database E4D4 s32 mLoadEndCallback
+field cfl::Database E4D8 s32 mSaveEndCallback
+field cfl::Database E4DC s32 mRecreateEndCallback
+field cfl::Database E4E0 s32 mSaveKind
+field cfl::Database E544 const u8* mCrcData
+field cfl::Database E548 s32 mCrcSize
+field cfl::Database E54C s32 mCrcOffset
+field cfl::Database E550 u16 mCurrentCrc
+field cfl::Database E558 s32 mCrcCallback
+field cfl::Database E55C cfl::FileAccessor* mCrcFile
+field cfl::HiddenDatabase 2A10 void* mEmptyBlock
+field cfl::HiddenDatabase 2A18 s32 mClearedIndex
+field cfl::FileFunctionTable 0 void* mCreate
+field cfl::FileFunctionTable 4 void* mDelete
+field cfl::FileFunctionTable 8 void* mCreateFile
+field cfl::FileFunctionTable C void* mDeleteFile
+field cfl::FileFunctionTable 10 void* mOpen
+field cfl::FileFunctionTable 14 void* mClose
+field cfl::FileFunctionTable 18 void* mGetSize
+field cfl::FileFunctionTable 1C void* mRead
+field cfl::FileFunctionTable 20 void* mWrite
+field cfl::FileFunctionTable 24 void* mSeek
+field cfl::FileFunctionTable 28 void* mCreateDirectory
+field cfl::FileAccessor 0 const cfl::FileFunctionTable* mFunctions
+field cfl::FileAccessor 24 s32 mState
+field cfl::FileAccessor 138 nn::fs::FileBase mFile
+field cfl::MemoryFileAccessor 0 const cfl::FileFunctionTable* mFunctions
+field cfl::MemoryFileAccessor 4 CflResult mResult
+field cfl::MemoryFileAccessor 8 s32 mDetailResult
+field cfl::MemoryFileAccessor 11 bool mIsOpen
+field cfl::MemoryFileAccessor 130 s32 mMemoryPosition
+field cfl::MemoryFileAccessor 134 s32 mMemorySize
+field cfl::DefaultMiiList 0 s32 mNum
+field cfl::ResourceInfo B0 void* mHeaderBuffer
+field cfl::ResourceInfo B4 void* mPartBuffer
+field cfl::ResourceInfo B8 u8 mPartIndex
+field nw::font::WideTextWriter 8 nw::ut::Color8 mVertexColors[4]
+field nw::font::WideTextWriter 18 nw::ut::Color8 mTextColors[2]
+field nw::font::WideTextWriter 20 u8 mGradationMode
+field nw::font::WideTextWriter 44 u16* mDisplayString
+field Bird 60 sead::Quatf mInitialQuat
+field Bird 70 sead::Vector3f mInitialTrans
+field Bird 7C sead::Vector3f mFlyDir
+field Bird 88 f32 mRotateDegree
+field Bird 8C f32 mStartDegree
+field Bird 90 f32 mEndDegree
+field ButtonCursor 30 sead::Vector2f mCenter
+field ButtonCursor 38 sead::Vector2f mSize
+field ButtonTouch 4 nw::lyt::Pane* mPane
+field ButtonTouch 8 sead::Vector3f mCenter
+field ButtonTouch 14 sead::Vector2f mSize
+field ButtonTouch 1C bool mIsDisabled
+field ButtonPaneAnim 4 al::LayoutActor* mLayout
+field ButtonPaneAnim 8 const char* mGroupName
+field ButtonBase 18 ButtonTouch* mTouch
+field ButtonBase 1C ButtonPaneAnim* mAnim
+field ButtonBase 20 al::AudioKeeper* mAudioKeeper
+field ButtonBase 24 const char* mWaitAnimName
+field ButtonGroup 38 ButtonCursor* mCursor
+field ButtonGroup 3C bool mIsCursorDisabled
+field ButtonGroup 3D bool mIsCursorTop
+field ButtonGroup 3E bool mIsUseCursor
+field CounterMii 30 const MysteryBoxData* mBox
+field CounterMii 34 s32 mStarNum
+field CounterMii 38 bool mIsAssistBlockUnused
+field ButtonGroup 8 sead::PtrArrayImpl mEntries
+field ButtonSelectable 4 bool mIsSelected
+field ButtonIdSet 0 s32 mId
+field ButtonIdSet 4 s32 mUpId
+field ButtonIdSet 8 s32 mDownId
+field ButtonIdSet C s32 mLeftId
+field ButtonIdSet 10 s32 mRightId
+slot al::NerveAction 8 const char* getActionName()
+slot nw::font::WideTagProcessorBase 8 s32 process(s32 code, nw::font::PrintContext* context)
+slot nw::font::WideTagProcessorBase C s32 calcRect(nw::ut::Rect* rect, s32 code, nw::font::PrintContext* context)
+slot al::MessageTagProcessorBase 8 s32 process(s32 code, nw::font::PrintContext* context)
+slot al::MessageTagProcessorBase C s32 calcRect(nw::ut::Rect* rect, s32 code, nw::font::PrintContext* context)
+slot ButtonTouch 00 bool isHold()
+slot ButtonTouch 04 bool isTriggerInPane()
+slot ButtonTouch 08 bool isRelease()
+slot ButtonTouch 0C bool isHoldInPane()
+slot ButtonPaneAnim 00 al::LayoutActor* getLayout()
+slot ButtonPaneAnim 04 void start(const char* animName, s32 animIndex)
+slot ButtonPaneAnim 0C bool isEnd()
+slot ButtonBase 14 void enable()
+slot ButtonBase 18 void disable()
+slot ButtonBase 1C void release()
+slot ButtonBase 24 void push()
+slot ButtonBase_14 00 bool isDisabled()
+slot ButtonBase_14 04 bool isDecided()
+slot ButtonBase_14 08 bool isWait()
+slot ButtonBase_14 10 bool isReleased()
+slot ButtonBase_14 18 bool isPushed()
+slot ButtonBase 0C void start()
+slot ButtonSelectable 00 bool isSelectable()
+slot ButtonSelectable 04 void onSelect()
+slot ButtonSelectable 08 void onUnselect()
+slot ButtonBase 20 void decide()
+func 00272B58 void WooGanSand::setShadowState(WooGanSandShadowState state)
+func 00272D48 void WooGanSand::setVelocityZ(f32 z)
+func 00272D70 void WooGanSand::setVelocityX(f32 x)
+func 00128A64 void WooGanSand::exeMove()
+func 00128764 void WooGanSand::exeAttackStart()
+func 00128CDC void WooGanSand::onSwitchOn()
+func 00128D74 void WooGanSand::onSwitchOff()
+func 00272DE0 bool rp::isSensorWooGanSandBody(const al::HitSensor* sensor)
+func 001E34F8 bool al::sendMsg51(al::HitSensor* receiver, al::HitSensor* sender)
+func 00272D98 bool al::isMsgGororiBigAttack(u32 msg)
+func 00272DA8 bool al::isMsgGororiAttack(u32 msg)
+func 00272854 void al::hideModelIfShow(al::LiveActor* actor)
+func 00272AE4 void al::showModelIfHide(al::LiveActor* actor)
+func 0026B6DC bool rp::isNearPlayer(const al::LiveActor* actor, f32 distance)
+func 0027CE58 bool al::isActionEnd(const al::LiveActor* actor)
+func 00278728 bool al::isMsg41(u32 msg)
+func 0027D540 bool al::sendMsg41(al::HitSensor* receiver, al::HitSensor* sender)
+func 001175A4 void AppearStep::startAppear()
+func 00117608 void AppearStep::startDisappear()
+func 00117BF4 void BlindCloud::exeMove()
+func 00117BB4 void BlindCloud::start()
+func 0027F4CC f32 al::calcKeyMoveMoveTime(const al::KeyPoseKeeper* keyPoseKeeper)
+func 0027F480 f32 al::calcKeyMoveSpeed(const al::KeyPoseKeeper* keyPoseKeeper)
+func 0027F434 f32 al::calcKeyMoveDistance(const al::KeyPoseKeeper* keyPoseKeeper)
+func 00269744 void al::calcLerpKeyTrans(sead::Vector3f* trans, const al::KeyPoseKeeper* keyPoseKeeper, f32 rate)
+func 002695BC void al::calcSlerpKeyQuat(sead::Quatf* quat, const al::KeyPoseKeeper* keyPoseKeeper, f32 rate)
+func 0027FCB4 bool al::initStageSwitchA(al::IUseStageSwitch* user, const al::ActorInitInfo& info)
+func 0027FC00 bool al::listenStageSwitchOnA(al::IUseStageSwitch* user, const al::FunctorBase& functor)
+func 00155C94 void BeatBlockHolder::exeSwitch()
+func 001560CC void BeatBlockHolder::exeAppear()
+func 002623B4 void BeatBlock::startAppear()
+func 00262334 void BeatBlock::startDisappear()
+func 002794F0 bool al::tryGetArg0(s32* arg, const al::ActorInitInfo& info)
+func 0027D1D4 bool al::tryGetArg1(s32* arg, const al::ActorInitInfo& info)
+func 0027D178 bool al::tryGetArg2(s32* arg, const al::ActorInitInfo& info)
+func 0027EE08 bool al::tryGetArg3(bool* arg, const al::ActorInitInfo& info)
+func 0026ACC0 bool al::tryGetArg5(f32* arg, const al::ActorInitInfo& info)
+func 0027A9CC void al::initLinksActor(al::LiveActor* actor, const al::ActorInitInfo& info, s32 index)
+func 00263BB0 s32 al::getRandom(s32 min, s32 max)
+func 0027F114 bool al::isInWater(const sead::Vector3f& position)
+func 00270E6C void rp::appearBreakModel(al::LiveActor* actor)
+func 00266B10 void rp::appearItemCountUpCoin(const al::LiveActor* actor, const sead::Vector3f& trans)
+func 0027EC3C bool al::isOnSwitchDeadOn(const al::IUseStageSwitch* user)
+func 0027EBF4 void al::onSwitchDeadOn(al::IUseStageSwitch* user)
+func 0027F220 bool rp::isMsgHipDrop5Or8(u32 msg)
+func 001187F4 void CameraMenu::exeRotate()
+func 0015F5A4 ButtonIdSet::ButtonIdSet(const ButtonIdSet& other)
+func 00273320 void ButtonInitInfo::set(const char* paneName, const char* name, s32 id, const char* seName)
+func 0015F5D0 void ButtonGroup::resume()
+func 0015F5DC void ButtonGroup::start()
+func 0027E734 void ButtonGroup::startFromFirst()
+func 0027E904 void ButtonGroup::reset()
+func 0027E928 void ButtonGroup::resetButtons()
+func 0025F17C ButtonGroupEntry* ButtonGroup::findEntry(s32 id)
+func 0015F6DC ButtonBase* ButtonGroup::addHoldButton(al::LayoutActor* layout, const ButtonInitInfo& info)
+func 00273340 ButtonBase* ButtonGroup::addButton(al::LayoutActor* layout, const ButtonInitInfo& info)
+func 00195EBC void rp::addHoldButton(ButtonGroup* group, al::LayoutActor* layout, const char* paneName, const char* name, s32 id, const char* seName)
+func 0027E280 void rp::addButton(ButtonGroup* group, al::LayoutActor* layout, const char* paneName, const char* name, s32 id, const char* seName)
+func 00195F58 ButtonBase* rp::createHoldButton(al::LayoutActor* layout, const char* paneName, const char* name, bool isNoTouch)
+func 0027E2F0 ButtonGroup* rp::createButtonGroup(al::LayoutInitInfo* info)
+func 0027DFE0 void rp::updateButtonGroup(ButtonGroup* group)
+func 0027BE68 ButtonBase* rp::getButton(ButtonGroup* group, s32 id)
+func 0027DFE4 void rp::enableButton(ButtonGroup* group, s32 id)
+func 0027DFFC void rp::disableButton(ButtonGroup* group, s32 id)
+func 0027DF80 void rp::releaseButton(ButtonGroup* group, s32 id)
+func 00195EA4 void rp::pushButton(ButtonGroup* group, s32 id)
+func 0027DF38 bool rp::isButtonPushed(ButtonGroup* group, s32 id)
+func 002734EC bool rp::isButtonDecided(ButtonGroup* group, s32 id)
+func 0027DF98 bool al::isPadHoldRight(s32 port)
+func 0027DF30 bool al::isPadHoldLeft(s32 port)
+func 00250ED8 bool al::isPadHold(s32 port, u32 mask)
+func 0014037C void al::addCameraRotateDirection()
+func 001403BC void al::subCameraRotateDirection()
+func 00251C00 al::CameraTicket* al::initCameraAreaTicket(const char* name, s32 placementCameraId, const sead::Vector3f* trans)
+func 00272A94 bool rp::isPlayerStatueOnGround()
+func 00263860 bool rp::isButtonReleased(ButtonGroup* group, s32 id)
+func 00118C80 void rp::setPuppetVelocity(PlayerPuppet* puppet, const sead::Vector3f& velocity)
+func 00118C84 void PlayerPuppet::setVelocity(const sead::Vector3f& velocity)
+func 00118CB0 bool PlayerPuppet::start()
+func 00118D54 void PlayerPuppet::end()
+func 00118CE8 void rp::stopPuppetAnim(PlayerPuppet* puppet)
+func 00118CEC void PlayerPuppet::stopAnim()
+func 00118D3C void PlayerPuppet::show()
+func 002281B0 void rp::hidePuppet(PlayerPuppet* puppet)
+func 002281B4 void PlayerPuppet::hide()
+func 00118D70 void rp::setPuppetTrans(PlayerPuppet* puppet, const sead::Vector3f& trans)
+func 00118D74 void PlayerPuppet::setTrans(const sead::Vector3f& trans)
+func 00118DA0 void rp::setPuppetRotate(PlayerPuppet* puppet, const sead::Vector3f& rotate)
+func 00118DA4 void PlayerPuppet::setRotate(const sead::Vector3f& rotate)
+func 00225C44 void rp::startPuppetAction(PlayerPuppet* puppet, const char* actionName)
+func 00225C48 void PlayerPuppet::startAction(const char* actionName)
+func 00326184 bool PlayerPuppet::isActionEnd()
+func 00132B94 bool PlayerActor::startPuppet()
+func 00132A28 void PlayerActor::endPuppet()
+func 00273864 bool rp::tryStartPuppet(PlayerPuppet** puppet)
+func 00273840 void rp::endPuppet(PlayerPuppet** puppet)
+func 001952BC void DemoSceneObjHolder::setTrans(const sead::Vector3f& trans)
+func 00216ED4 bool al::isDead(const al::LiveActor* actor)
+func 00257858 void rp::setTimerNumber(al::LayoutActor* layout, s32 seconds)
+func 00257808 void rp::sendMysteryBox(MysteryBoxStreetPass* streetPass)
+func 001D5924 void rp::endJingle(const char* bgmName)
+func 002CCA04 bool rp::isWipeAlive()
+func 002CDE74 void rp::startSpotlight()
+func 002D1034 bool rp::tryStockPlayerItem(const sead::Vector3f& trans)
+func 002CE818 void rp::changePlayerInvincible(const al::HitSensor* player)
+func 002803EC bool rp::isPlayerChangingFigure(const al::HitSensor* player)
+func 002748EC s32 rp::getStockItem()
+func 001D8CAC al::MessageTagProcessor::MessageTagProcessor(al::MessageProject* project, nw::lyt::TextBox* textBox)
+func 001D8748 s32 al::MessageTagProcessor::processSystemTag(nw::ut::Rect* rect, al::MessageTag* tag, nw::font::PrintContext* context)
+func 001E555C s32 al::MessageTagProcessor::skipTag(nw::ut::Rect* rect, nw::font::PrintContext* context)
+func 001DAE18 static s32 al::processPictureFontTag(nw::ut::Rect* rect, al::MessageTag* tag, nw::font::PrintContext* context, bool isShadow)
+func 001DAD38 static s32 al::processNumberTag(nw::ut::Rect* rect, al::MessageTag* tag, nw::font::PrintContext* context)
+func 001DAAFC static void al::printString(nw::ut::Rect* rect, const u16* string, nw::font::PrintContext* context)
+func 001DAFA0 static s32 al::processColorTag(nw::ut::Rect* rect, al::MessageTag* tag, nw::font::PrintContext* context, nw::ut::Color8* baseColor, bool isShadow)
+func 001CD60C static void al::getMessageColor(nw::ut::Color8* color, s32 index)
+func 001BF678 static nw::font::Font* al::getRubyFont()
+func 001CBE48 static nw::font::Font* al::getPictureFont()
+func 0024FEA8 nw::font::Font* al::FontHolder::findFont(const char* name)
+func 0024FEB0 static al::FontHolder* al::getFontHolder()
+func 00244A28 al::MessageTag::MessageTag(const nw::font::PrintContext* context)
+func 00244B08 s32 al::MessageTag::getSize()
+func 00244B1C void* al::MessageTag::getParam(s32 offset)
+func 00244B2C s32 al::MessageTag::getParamU16(s32 index)
+func 00216968 s32 al::MessageTag::getParamS32(s32 index)
+func 002D5390 bool al::MessageTag::isPageBreak()
+func 0024438C static bool al::isMessageTagMark(u16 letter)
+func 00244A1C const char* al::MessageProject::getTagGroupName(s32 group)
+func 00244B68 const char* al::MessageProject::getTagName(s32 group, s32 tag)
+func 00244B44 static const char* al::getMessageTagName(s32 group, s32 tag)
+func 00244A00 static const char* al::getMessageTagGroupName(s32 group)
+func 00244CEC static al::MessageSystem* al::getMessageSystem()
+func 0036E4A0 s32 al::MessageSet::getTextSize(s32 index)
+func 0036E47C s32 al::MessageHolder::getTextSize(const char* label)
+func 003948E4 f32 nw::font::WideTextWriter::printImpl(const u16* string, s32 length)
+func 003946B4 f32 nw::font::WideTextWriter::adjustCursor(f32* originX, f32* originY, const u16* string, s32 length)
+func 00244250 void nw::font::WideTextWriter::calcStringRect(nw::ut::Rect* rect, const u16* string, s32 length)
+func 00244AC4 f32 nw::font::WideTextWriter::calcStringWidth(const u16* string, s32 length)
+func 00244A98 f32 nw::font::WideTextWriter::getFontAscent()
+func 00343840 f32 nw::font::WideTextWriter::getFontDescent()
+func 00244224 f32 nw::font::WideTextWriter::getFontHeight()
+func 0039D034 f32 nw::font::WideTextWriter::getLineHeight()
+func 0024415C void nw::font::WideTextWriter::updateVertexColor()
+func 002CA2AC void nw::font::WideTextWriter::printLetter(s32 letter)
+func 0011091C static const char* LMS_GetTagGroupName(LmsBinary* project, s32 group)
+func 0011093C static const char* LMS_GetTagName(LmsBinary* project, s32 group, s32 tag)
+func 001109AC static const char* LMS_GetTextByLabel(LmsBinary* message, const char* label)
+func 00110A1C static s32 LMS_GetTextSize(LmsBinary* message, s32 index)
+func 002842E8 static s32 LMS_GetTextIndexByLabel(LmsBinary* message, const char* label)
+func 00110EC0 static const char* LMSi_GetTagGroup(LmsBinary* project, s32 group)
+func 00116CFC cfl::FileAccessor* cfl::createFsFile(void* work, s32 workSize)
+func 00116738 void cfl::deleteFsFile(cfl::FileAccessor* file)
+func 001155BC s32 cfl::createFsFileOnDisk(cfl::FileAccessor* file, s32 size)
+func 00115668 s32 cfl::deleteFsFileOnDisk(cfl::FileAccessor* file)
+func 00113AE4 s32 cfl::openFsFile(cfl::FileAccessor* file)
+func 00114084 s32 cfl::closeFsFile(cfl::FileAccessor* file)
+func 001167C4 s32 cfl::getFsFileSize(cfl::FileAccessor* file, s32* size)
+func 00114150 s32 cfl::writeFsFile(cfl::FileAccessor* file, const void* buffer, s32 size, bool isFlush)
+func 00113BFC s32 cfl::seekFsFile(cfl::FileAccessor* file, s32 position)
+func 00117258 s32 cfl::createFsDirectory(cfl::FileAccessor* file, const char* path)
+func 00116D14 cfl::MemoryFileAccessor* cfl::createMemoryFile(void* work, s32 workSize)
+func 00116744 void cfl::deleteMemoryFile(cfl::MemoryFileAccessor* file)
+func 00115700 s32 cfl::createMemoryFileOnDisk(cfl::MemoryFileAccessor* file, s32 size)
+func 00115818 s32 cfl::deleteMemoryFileOnDisk(cfl::MemoryFileAccessor* file)
+func 00113C48 s32 cfl::openMemoryFile(cfl::MemoryFileAccessor* file)
+func 001141B4 s32 cfl::closeMemoryFile(cfl::MemoryFileAccessor* file)
+func 001169D8 s32 cfl::getMemoryFileSize(cfl::MemoryFileAccessor* file, s32* size)
+func 00113C64 s32 cfl::readMemoryFile(cfl::MemoryFileAccessor* file, void* buffer, s32 size)
+func 00115268 s32 cfl::writeMemoryFile(cfl::MemoryFileAccessor* file, const void* buffer, s32 size, bool isFlush)
+func 00113EB0 s32 cfl::seekMemoryFile(cfl::MemoryFileAccessor* file, s32 position)
+func 0011738C s32 cfl::createMemoryDirectory(cfl::MemoryFileAccessor* file, const char* path)
+func 0011673C s32 cfl::getDefaultMiiNum(const cfl::DefaultMiiList* list)
+func 00116824 cfl::MiiDataOfficial* cfl::getDefaultMii(cfl::DefaultMiiList* list, s32 index)
+func 00113A58 s32 cfl::getDetailResult()
+func 00111958 cfl::AuthorID* cfl::getOwnAuthorID()
+func 00113BAC s32 cfl::readFsFile(cfl::FileAccessor* file, void* buffer, s32 size, s32 unused)
+func 001EE484 s32 nn::fs::FileBase::trySetPosition(s32 unused, u32 positionLow, s32 positionHigh)
+func 00110F8C void cfl::stepDeleteFile(cfl::FileAccessor* file)
+func 001117C0 void cfl::stepWriteFile(cfl::FileAccessor* file)
+func 002843D4 void cfl::stepReadFile(cfl::FileAccessor* file)
+func 00284580 void cfl::stepCloseFile(cfl::FileAccessor* file)
+func 001149B0 void cfl::stepCreateDirectory(cfl::FileAccessor* file)
+func 001173C8 void cfl::stepOpenFile(cfl::FileAccessor* file)
+func 0011168C void cfl::stepGetFileSize(cfl::FileAccessor* file)
+func 00281C78 void cfl::writeFileAsync(cfl::FileAccessor* file, const void* buffer, s32 size, s32 position, bool isFlush, s32 callback)
+func 002806F0 void cfl::readFileAsync(cfl::FileAccessor* file, void* buffer, s32 size, s32 position, s32 callback)
+func 00280760 void cfl::closeFileAsync(cfl::FileAccessor* file, s32 callback)
+func 002877E8 void cfl::finalizeAfterClose(cfl::FileAccessor* file)
+func 00281E44 CflResult cfl::recreateDatabase(s32 callback)
+func 00281C50 void cfl::suspend(s32 kind)
+func 00283D90 void cfl::calcDatabaseCrc()
+func 00111964 void cfl::stepDatabaseCrc()
+func 00116D3C void cfl::startDatabaseCrc(cfl::FileAccessor* file, s32 callback)
+func 0011379C void cfl::onInitDatabaseLoaded()
+func 001139A8 void cfl::onDatabaseWritten(cfl::FileAccessor* file)
+func 00113A74 void cfl::onNewFileOpened(cfl::FileAccessor* file)
+func 00116748 void cfl::onNewDatabaseCrcCalculated(cfl::FileAccessor* file, s32 crc)
+func 00113D6C void cfl::clearNextHiddenMiis(cfl::FileAccessor* file)
+func 00113CB0 void cfl::onNewFileClosed(cfl::FileAccessor* file)
+func 00113EC8 void cfl::onHiddenFileOpened(cfl::FileAccessor* file)
+func 00113FEC void cfl::onHiddenDatabaseRead(cfl::FileAccessor* file)
+func 00114ABC void cfl::writeHiddenMiis(cfl::FileAccessor* file)
+func 00115210 void cfl::writeRecentMiis(cfl::FileAccessor* file)
+func 00115A6C void cfl::onRecentMiisWritten(cfl::FileAccessor* file)
+func 001152B0 void cfl::onLoadCrcCalculated(cfl::FileAccessor* file, s32 crc)
+func 001153BC void cfl::onDatabaseRead(cfl::FileAccessor* file)
+func 00115554 void cfl::onSaveFileOpened(cfl::FileAccessor* file)
+func 00115948 void cfl::openFileForHiddenMiis()
+func 00115A3C void cfl::onHiddenMiiFileOpened(cfl::FileAccessor* file)
+func 001166E0 void cfl::onHiddenMiisWritten(cfl::FileAccessor* file)
+func 00115AAC void cfl::onResourceFileOpened(cfl::FileAccessor* file)
+func 00117020 void cfl::onResourceSizeRead(cfl::FileAccessor* file)
+func 00116B58 void cfl::onResourceHeaderRead(cfl::FileAccessor* file)
+func 00116C10 void cfl::onResourcePartRead(cfl::FileAccessor* file)
+func 001169F4 void cfl::onDatabaseFileOpened(cfl::FileAccessor* file)
+func 00117098 void cfl::onDatabaseRecreated(cfl::FileAccessor* file)
+func 001170E4 void cfl::deleteOldFile()
+func 00117194 void cfl::onOldFileDeleted(cfl::FileAccessor* file)
+func 001171E8 void cfl::onSaveCrcCalculated(cfl::FileAccessor* file, s32 crc)
+func 00117344 void cfl::callLoadCallback()
+func 00117368 void cfl::callSaveCallback()
+func 001173A4 void cfl::callDirectoryCallback()
+func 001173A0 void cfl::ignoreCallback()
+func 00116DF0 void cfl::initManager(void* work, s32 workSize)
+func 00111040 void cfl::drawBackground(s32 width, s32 height, u32 color, bool isBehind)
+func 00116850 void cfl::setViewport(s32 width, s32 height)
+func 0011635C void cfl::convertToTiles(void* out, const u8* image, s32 width, s32 height, s32 mipNum, s32 format)
+func 0011582C void cfl::packFloat24(u32* out, const f32* values)
+func 001162DC bool cfl::isNumberLetter(s32 letter)
+func 00116338 s32 cfl::findLetter(const char* string, s32 letter)
+func 00115B00 s32 cfl::getStringLength(const char* string)
+func 00115714 void cfl::createParentDirectories(const char* path)
+func 001DB084 static s32 al::processPageBreakTag()
+func 0018AA24 bool ItemStockDirector::tryStockPlayerItem(const sead::Vector3f& trans)
+func 002D67BC void Coin::setInitPose(const sead::Quatf& quat, const sead::Vector3f& trans)
+func 001D36D4 void al::BgmLineDirector::endJingle(const char* bgmName)
+func 0032C8D4 s32 DemoSceneObjHolder::getCameraFrameMax(s32 index)
+func 00213F24 bool DemoSceneObjHolder::isCameraEnd(s32 index)
+func 00272EF4 void rp::stopTimeLimit()
+func 00255DE0 void rp::restartTimeLimit()
+func 00276CFC void rp::endDemo(DemoSceneObjHolder* holder)
+func 00276D14 void PlayerHolder::endPuppet()
+func 002579F0 PlayerPuppet* PlayerHolder::tryStartPuppet()
+func 0032AEF4 MysteryBoxData* rp::getMysteryBoxData()
+func 001DB358 u16* al::findNextPage(const u16* string)
+func 002CA49C nw::font::WideTextWriter* nw::font::WideTextWriter::destroy()
+func 00257D08 void al::scaleVelocityHV(al::LiveActor* actor, f32 scaleH, f32 scaleV)
+func 00262980 bool al::turnVecToTarget(const al::LiveActor* actor, sead::Vector3f* vec, const sead::Vector3f& target, f32 degree)
+func 00276E74 void rp::changeBgmVolume(s32 volumeKind, s32 frames)
+func 0025FB2C void rp::startBgm(const char* name)
+func 00274554 void rp::stopBgm(s32 frames)
+func 00257A84 void rp::startMessageWindow(const char* fileName, const char* label, bool isWait)
+func 00257A60 bool rp::isMessageWindowAlive()
+func 00244D78 void rp::openWipe(f32 frames)
+func 00266C0C void rp::closeWipe(f32 frames)
+func 0027DDBC void al::setSklAnimFrameRate(al::LiveActor* actor, bool isKeepRatio, f32 rate)
+func 0027DCEC void al::makeMtxRotateRadian(sead::Matrix34f* mtx, const sead::Vector3f& rotate)
+func 0027F180 bool al::isMsg21(u32 msg)
+func 0027F190 bool al::isMsg34(u32 msg)
+func 0027F14C bool rp::tryStartHitReactionByTailAttack(u32 msg, al::HitSensor* self, al::HitSensor* other)
+func 00262398 bool rp::isBgmBeat(s32 division)
+func 002D6064 void Bird::startFlyWait()
+func 00189E4C void ButtonCursor::setRect(const sead::Vector2f& center, const sead::Vector2f& size)
+func 0025ECE8 void ButtonCursor::appearAt(const sead::Vector2f& center, const sead::Vector2f& size)
+func 00255D5C void al::setPaneLocalTrans(al::LayoutActor* actor, const sead::SafeString& paneName, const sead::Vector2f& trans)
+func 00253AD0 ButtonBase::ButtonBase(ButtonTouch* touch, ButtonPaneAnim* anim, const char* name)
+func 001961D0 ButtonHold::ButtonHold(ButtonTouch* touch, ButtonPaneAnim* anim, const char* name)
+func 00170EFC void ButtonBase::initAudioKeeper(const sead::SafeString& name, s32 seMax)
+func 00170F18 ButtonGroupEntry::ButtonGroupEntry(ButtonBase* button, s32 id)
+func 00260768 void ButtonBase::validateTouch()
+func 0025ED20 F2 ButtonBase::getCenter()
+func 0025ED30 F2 ButtonBase::getSize()
+func 001960E8 void ButtonHold::exePush()
+func 0015F7EC ButtonGroup::ButtonGroup(al::LayoutInitInfo* info, bool isUseCursor, bool isCursorTop)
+func 0025F0D4 void ButtonGroup::moveCursor(s32 id, s32 isMoved)
+func 00194A60 CounterTimeLimitMini::CounterTimeLimitMini(al::LayoutInitInfo* info)
+func 00180A68 CounterMii::CounterMii(al::LayoutInitInfo* info, const MysteryBoxData* box, s32 starNum, bool isAssistBlockUnused)
+func 0027EDA4 SnowCover::SnowCover(const sead::SafeString& name)
+func 0037608C bool ButtonHold::isDisabled()
+func 0037609C bool ButtonHold::isPushed()
+func 003760DC bool ButtonHold::isWait()
+func 0025EBAC void ButtonSelectable::tryUnselect()
+func 0025ED8C void ButtonGroup::updatePadSelect()
+func 0025EBE8 s32 ButtonGroup::findNeighborId(s32 id, s32 direction)
+func 00328AFC s32 ButtonGroup::findNextEnabledId(s32 id)
+func 00328B50 s32 ButtonGroup::findPrevEnabledId(s32 id)
+func 00189FC8 void ButtonGroup::updateSelect()
+func 00189F8C void ButtonCursor::startPush()
+func 003509A8 const char* BlindCloudNrvMove::getActionName()
+func 00350A34 const char* BlindCloudNrvStandBy::getActionName()
+var 003AC780 cfl::FileFunctionTable sCflFsFileFunctions
+var 003A59D4 cfl::FileFunctionTable sCflMemoryFileFunctions
+var 003EF064 u8* sCflMemoryFile
+var 003EF056 bool sCflIsRecreating
+var 003EF169 bool sCflIsAuthorIDSet
+var 004245E4 s32 sCflRandomSeed
+var 004245E8 s32 sCflRandomMultiplier
+var 004245EC s32 sCflRandomIncrement
+var 003B8550 u32 sMessageColors[8]
+local 0011091C groupName=0,0.0.r0
+local 0011093C entry=0,0.2.r0
+local 001BF678 fontName=0,0.7.r4
+local 001CBE48 fontName=0,0.7.r4
+local 001D8748 baseText=b70 isColor=d,0.1.r0 isRuby=23,0.2.r0 baseLength=29,0.18.r6 rubyParam=29,0.22.r9 rubyLength=29,0.26.r5 baseWidth=29,0.66.s19 rubyWidth=29,0.70.s0 spacing=85,0.3.s0 charSpace=85,0.6.s0 cursorX=95,0.3.k-236 cursorY=99,0.7.s0 isPageBreak=30,0.2.r0 result=11,0.8.r0
+local 001D8A4C tag=b20 checkTag=b1c tagMark=0,0.1.F1 checkTagData=9,0.2.r0 tagData=13,0.7.r1 groupName=13,0.8.r7
+local 001D8B94 tag=b24 checkTag=b28 tagMark=0,0.0.F1 checkTagData=a,0.2.r0 tagData=14,0.7.r1 groupName=14,0.8.r8
+local 001DAAFC letter=18,0.4.r4 code=18,0.8.r0 paramSize=32,0.3.r0 letter2=d,0.5.r4 code2=d,0.4.r0 paramSize2=59,0.3.r0
+local 001DAD38 numberText=b30
+local 001DAE18 pictureLetter=b24 letterWidth=0,0.17.s0 width=0,0.22.s0 descent=37,0.3.s16 fontHeight=37,0.6.r0 fontWidth=47,0.3.r0
+local 001E555C tag=b10
+local 00244A98 ascent=0,0.4.r0
+local 00343840 descent=0,0.4.r0
+local 003948E4 isSpaceNeeded=0,0.1.r5 lineStart=0,0.4.r11 lineWidth=0,0.11.s17 lineLeft=0,0.17.s20 isWidthLimited=16,1.0.r8 textWidth=d9,0.0.s16 cursorOffsetY=18,0.7.s24 letterStart=18,0.19.r6 code=6a,0.0.r7 letterLeft=e9,0.0.s18 letterRight=f0,1.1.s0 charWidth=f3,0.4.r0 baseline=10d,0.4.r0 operation=73,0.5.r0 alignment=7e,0.1.r1 isCenter=81,1.0.r0 isRight=ac,1.0.r0 restLength=b0,0.4.r5 restLength2=85,0.4.r5 halfLineWidth=85,0.26.s19 halfWidth=85,0.28.s18 halfRestWidth=85,0.30.s0 lastLineWidth=131,0.3.s1 resultWidth=131,0.4.s0 verticalAlignment=131,0.5.r0
+local 001109AC text=10,0.3.r0 index=0,0.1.r0
+local 00110A1C end=1f,1.0.r1 start=f,1.0.r2 letter8=19,0.0.r0 letter16=26,0.0.r0 letter32=33,0.0.r0
+local 00110B24 message=0,0.2.r0
+local 00110D4C headerOffset=6,0.5.r5 blockNum=f,1.1.r0 blockOffset=11,0.8.r0 blockSize=1b,0.26.r3
+local 00110E80 hash=0,0.1.r0 index=0,0.2.r2 letter=4,0.0.r3 hash65=7,0.0.r0
+local 00110EFC offset=in.0.r3
+local 00110F8C callResult=a,1.0.r0
+local 00111040 projection=b7c colorCommand=b3c
+local 001111B8 widePath=b274 createPath=b284 fromSize=b50 fromStream=b48 toStream=b68 fromFile=b44 toFile=b64 writtenSize=b70 readSize=b6c fromPathLength=0,0.23.r2 fromOpenResult=1c,0.12.F0 copySize=a8,1.0.r5 toPathLength=3c,0.19.r2 toOpenResult=8a,0.10.r0 fromSizeLow=67,0.0.r7 fromSizeHigh=67,0.1.r8 createResult=67,0.13.F0 toPathLength2=80,0.6.r2 copyResult=a9,0.0.r9 buffer=a9,0.5.r8 position=a9,0.6.r7 partSize=b4,1.0.r3 readResult=b6,0.4.r0 writeResult=c0,0.7.r0 fromHandle=d0,0.4.F0 toHandle=d9,0.2.F0
+local 0011158C suspendFlags=10,1.0.r1 suspendFlags2=16,1.0.r1 isWorking=a,0.0.r0 isOnMemory=26,0.3.r0
+local 0011168C callResult=b,1.0.r0
+local 001117C0 writeCallResult=27,1.0.r0 seekCallResult=e,1.0.r0
+local 00111964 partSize=0,0.6.r6 crc=b,0.5.r0 nextOffset=b,0.6.r1
+local 0011379C partOffset=b20 loadResult=0,0.1.r0 restoreResult=6,0.0.r0 detailResult=64,0.0.r1 resourceResult=64,0.1.r0 partOffsetData=41,0.1.r1 partPosition=41,0.11.r1 partNum=in.0.r4 partMaxSize=in.0.r5 resourceLoadResult=6f,0.0.r0 lastResult=78,0.0.r0
+local 00113AE4 widePath=b220 openMode=7,1.0.r6 pathLength=11,1.0.r2 openResult=12,0.10.r0
+local 00113BAC readSize=b10 readResult=0,0.6.r0
+local 00113BFC seekResult=0,0.5.r0
+local 00113C64 readEnd=0,0.5.F0 readSize=8,0.0.r5
+local 00113CB0 result=0,0.1.r0 callbackBase=0,0.5.r0 recreateEndCallback=24,0.0.r2 recreateCallback=8,0.0.r4
+local 00113D6C blockOffset=12,1.0.r7
+local 00113EC8 openResult=0,0.3.r0 detailResult=b,0.0.r0
+local 00113FEC readResult=0,0.3.r0
+local 00114084 isOpen=0,0.3.F0
+local 001140C8 now=b28
+local 00114150 writtenSize=bc writeResult=4,0.6.r0
+local 001149B0 slashIndex=15,0.0.r0 callResult=1c,1.0.r0
+local 00114ABC hiddenList=0,0.7.r5 entryIndices=0,0.10.r6 emptyIndex=19,0.3.r8 isEmpty=20,0.3.r0 entryIndex=e5,0.0.r8 sameIndex=2a,0.5.k-68 isSame=30,0.4.r0 foundIndex=3b,0.1.r0 newEntry=e7,0.3.r4 tailIndex=e7,0.14.r0 tailEntry=103,0.3.r0 headIndex=a0,0.2.r4 oldestEntry=a0,0.7.r8 oldestNext=a9,0.0.r0 newHeadIndex=ad,1.0.r0 newHeadEntry=af,0.3.r0 lastEntry=af,0.7.r1 prevLink=50,0.0.r0 prevIndex=53,1.0.r2 prevEntry=5a,0.2.r2 nextLink=68,0.0.r0 nextIndex=6a,1.0.r2 nextEntry=71,0.2.r2 oldTailEntry=87,0.4.r0 indexSlot=124,0.0.r0 writeIndex=12b,0.1.r5 writeNum=133,0.4.r4 firstEntryIndex=133,0.8.r0 wordOffset=149,0.1.r10 writeSize=149,0.5.r11 writeResult=159,0.12.r0 blockResult=16c,0.0.r0 result=192,0.0.r0 canSave=1a1,0.0.r5
+local 00115268 writeEnd=0,0.4.F0 writtenSize=7,0.0.r5
+local 001153BC readResult=0,0.3.r0 recentSize=23,0.4.r1
+local 001155BC widePath=b230 createResult=0,0.14.r0 detailResult=20,1.0.r0
+local 00115668 widePath=b228 deleteResult=0,0.8.r0 detailResult=1b,1.0.r0
+local 00115714 pathCopy=b120 widePath=b33c name=0,0.5.r4 isRoot=0,0.6.r10 slashIndex=c,0.2.r0 createResult=18,0.7.r0
+local 0011582C xBits=0,0.1.r2 xExponent=0,0.2.r3 xFloat24=b,0.4.r4 yBits=10,0.1.r2 yExponent=10,0.2.r3 yFloat24=17,1.1.r3 zBits=1f,0.1.r2 zExponent=1f,0.2.r12 zFloat24=26,1.1.r2 wBits=2e,0.1.r1 wExponent=2e,0.2.r12
+local 0011596C canRegister=14,1.0.r4
+local 0011635C tileY=b138 texelOffsets=b134 pixelSize=a,1.0.r9 nextOffset=d,0.1.r0 tileOrder=11,0.0.r12 offset=11,0.4.r12 tileX=21,0.1.r11 rowFromBottom=24,0.3.r0 tileOut=29,0.2.r12 offsetPair=45,0.0.r0 texelOut=47,0.4.r3 texelOffset2=47,0.11.r1 offsets=2f,0.0.r3 pixel=2f,0.1.r0 texelOffset=32,0.0.r5 pixelEnd=32,0.10.r6 nextTileY=5d,0.2.r0 mipHeight=5d,0.3.F1 mipIndex=63,0.6.r0
+local 0011651C result=0,0.1.r7 indexBefore=0,0.2.r3 ownIndex=0,0.4.F0 packSlot=a,1.0.r1 flagWord=e,0.4.r1 packFlag=e,0.11.r1 ownIndex2=e,0.18.F0 packSlot2=e,0.20.r1 packOut=26,0.2.r6 miiIndex=26,0.4.r4 miiNum=26,0.5.F0 isMiiThere=2e,0.7.r0 isValid=39,0.8.r11 crc=39,0.12.r0 isIDEmpty=49,0.6.r0
+local 00116748 hiddenEnd=0,0.7.r4
+local 001167C4 fileSize=b18 sizeResult=0,0.4.r0
+local 00116850 commands=b4c halfWidthBits=0,0.33.r1 halfWidthExponent=0,0.34.r2 halfHeightBits=1f,0.4.r1 halfHeightExponent=1f,0.5.r2 invWidthBits=31,0.6.r1 invWidthExponent=31,0.8.r2 invHeightBits=45,0.3.r1 invHeightExponent=45,0.4.r2
+local 001169F4 openResult=0,0.3.r0 recreateResult=36,0.5.r0 loadEndCallback=46,0.1.r2
+local 00116B58 partBuffer=1b,0.6.r0
+local 00116C10 partOffset=13,0.5.r2 nextPartIndex=13,0.16.r0
+local 00116D14 file=0,0.1.r0
+local 00116DF0 now=b30 dayNum=7,0.21.r0 alignment=26,0.7.r1 heapAlignment=26,0.42.r1
+local 00117020 headerBuffer=10,0.2.r0
+local 00117098 result=0,0.1.r0
+local 00117258 widePath=b230 pathLength=0,0.4.r6 slashIndex=0,0.7.r0 createResult=f,0.9.r0 detailResult=30,1.0.r0
+local 001173C8 isOpened=4c,1.0.r0 createCallResult=42,1.0.r0 openCallResult=2d,1.0.r0 closeCallResult=17,1.0.r0
+local 00127FDC isPush=0,0.5.r0 pushScale=0,0.6.s17 isMoving=30,0.2.r0 pushSpeed=6e,0.0.s18 radius=36,0.2.s20 pushDiff=b54 diffX=36,0.12.s2 diffZ=36,0.14.s0 distanceRate=4d,0.3.s0 pushDir=b2060 isZero=5c,0.1.r0 isWooGanSand=64,0.1.r0 addSpeed=6f,0.11.s16 addVelocity=b48 isWait=8f,0.2.r0 isBlowDown=a6,0.1.r0 isTrample=ba,0.4.r0 trampleDiff=b60 trampleSpeedY=c4,0.13.s0 isHipDrop=dc,0.4.r0 hipDropDiff=b1060 hipDropSpeedY=ea,0.13.s0 isGororiAttack=129,0.8.r0
+local 00128764 isFirst=c,0.7.r0 isPlayerStatue=14,0.0.r0 randomOffset=b20 playerX=26,0.2.r1 playerY=26,0.2.r2
+local 00354CCC timer=1e,0.1.r0
+local 00354F38 timer=3c,0.1.r0 shadow=16,0.7.r0
+local 00355190 isFirst=c,0.5.r0 isPlayerStatue=16,0.0.r0
+local 00355370 isStepped=1e,1.0.r5
+local 001177E0 popUpAbove=1a,0.2.r0 popUpForward=25,0.6.r0 onSpot=35,0.6.r0 fallLeaf=40,0.6.r0 onGround=4e,0.6.r0
+local 0018AA24 newItem=1e,1.0.r4 oldItem=8,0.0.r0 oldPriority=c,1.0.r0 newPriority=f,1.0.r1
+local 002CE818 param=b10
+local 002D1034 stockSceneObj=0,0.2.r0
+local 00117A34 clippingRadius=b30 modelRadius=17,0.22.s0 wholeRadius=17,0.26.s0
+local 00156218 timer=0,0.3.r0 isBeat=c,0.2.r0 order=17,0.3.r8 orderMax=17,0.4.F1 beat=5f,0.2.r0 beatRate=65,0.2.s16 starBgmState=65,0.3.r0 random1=dd,0.2.r0 random2=ed,0.2.r0
+local 00156750 syncArg=b3c typeArg=b28 type=1e,0.3.r0 blockNum=2a,0.1.r0 group=42,0.1.r0 block=50,0.1.r0 createdBlock=50,0.2.r6 blockOrder=5e,0.4.r0
+local 00117BF4 keyMoveTime=6,0.3.r0 keySpeed=c,0.1.s0 keyDistance=1a,0.1.s0 stepNum=1a,0.5.r0 rate=24,0.3.s16
+local 00117DB8 isAccepted=68,0.1.r0
+local 00117FEC isShadowOn=0,0.3.r0 breakModel=17,0.9.r0 isWithCoin=34,0.14.r0 newCoin=46,0.1.r0 coinQuat=b28 coinTrans=b1038 isSnowCover=b2c isAppearLater=90,0.1.r0
+local 002CDA3C arg=b8 shadowRate=0,0.9.s0
+local 002D67BC quatX=0,0.11.r1 transX=0,0.20.r1
+local 00118468 scaleX=22,0.15.s17
+local 00118748 cameraId=b10
+local 0014037C direction=0,0.5.r1
+local 001403BC direction=0,0.5.r1
+local 0015F5DC entryButton=13,0.1.r0 cursorSize=b18 cursorCenter=b20
+local 0015F6DC entry=f,0.0.r0 newEntry=f,0.1.r7 idSet=12,0.1.r0
+local 00195F58 boxPaneName=b70 newTouch=1d,0.0.r0 touch=2a,0.0.r4 anim=2a,0.2.r0
+local 00118CB0 isStarted=0,0.2.r0
+local 00180B70 timer2=0,0.6.r0 counterMii=17,0.3.r0 streetPass=28,0.1.r0
+local 00366918 restStep=0,0.6.r1 scaledRestStep=0,0.8.r1
+local 0012BBDC objectName=b30 demoName=3f,0.5.r0
+local 0012BD64 playerFigure=0,0.1.r0
+local 0032C8D4 cameraHolder=0,0.0.r0
+local 00118DA4 radianZ=0,0.4.s2 radianY=0,0.6.s1 radian=b60 rotateMtx=b50 upVec=b20 frontVec=b14

@@ -1,0 +1,192 @@
+class 003DA538 sead::DefaultGfxMemoryMgrCtr
+class 003DAA88 sead::TaskCtrStereo
+class 003DAC18 sead::Framework
+class 003D9B04 sead::TaskCtr
+class 003D6724 sead::GameFrameworkCtrStereo
+class 003DA3B4 sead::PrimitiveRendererCtr
+class 003D9F44 sead::DirectProjection
+class 003DAA2C sead::TaskBase
+class 003D9BD8 sead::MethodTreeNode
+class 003D95A4 sead::OrthoCamera
+class 003D9D44 sead::OrthoProjection
+class 003D93D0 sead::FileDevice
+class 003D9660 sead::DirectTextureCtr
+class 003D9B80 sead::MainFileDevice
+class 003DA4D4 sead::PerspectiveProjection
+class S_0028B7E8 sead::TickTime
+class 003D9B6C sead::FrameBufferCtr
+class 003D8B58 nw::snd::Sound3DEngine
+class 003D8B74 nw::snd::Sound3DManager
+class 003D9360 sead::Controller
+class 003D9500 sead::TextureCtr
+class 003D953C sead::GraphicsCtr
+class 003D96F0 sead::AudioStopper
+class 003D9724 sead::CalculateTask
+class 003D9784 sead::ControllerMgr
+class 003D97E4 sead::CtrController
+class 003D9910 sead::FileDeviceMgrDisposer
+class 003D9920 sead::MethodTreeMgr
+class 003D9F10 sead::AudioStopperCtr
+class 003DA0E0 sead::PrimitiveRenderer
+class 003DA0F0 sead::MethodTreeMgrCtrStereo
+class 003DA358 sead::AudioDataMgr
+class 003DA418 sead::AudioSystemArg
+class 003DA448 sead::ControllerAccelerometerAddon
+class 003DA678 sead::MethodTreeMgrCtr
+class 003DA844 sead::Mutex
+class 003DA874 sead::Thread
+class 003D7E60 nn::cec::MessageBox
+class 003D8C2C nw::snd::SoundDataManager
+class 003D9628 sead::LookAtCamera
+class 003D9A00 sead::AudioPlayer
+class S_00393508 nw::snd::internal::MoveValue
+class 003D9868 sead::AssertEvent
+class 003D9878 sead::TaskDelegateSlot
+class 003DA970 sead::CalculateTaskDelegate
+class 003DA988 sead::TaskCtrDelegate
+class 003DA994 sead::MethodTreeNodeDelegate
+class 003DA9A0 sead::TaskCtrStereoDelegate
+field sead::DefaultGfxMemoryMgrCtr 4 bool mIsInitializing
+field sead::DefaultGfxMemoryMgrCtr 8 sead::Heap* mHeap
+field sead::DefaultGfxMemoryMgrCtr C s32 mVramAAddress
+field sead::DefaultGfxMemoryMgrCtr 10 s32 mVramBAddress
+field sead::DefaultGfxMemoryMgrCtr 14 s32 mVramAEnd
+field sead::DefaultGfxMemoryMgrCtr 18 s32 mVramBEnd
+field sead::DefaultGfxMemoryMgrCtr 1C s32 mVertexBufferSize
+field sead::DefaultGfxMemoryMgrCtr 20 s32 mTextureSize
+field sead::TaskCtr 6C sead::MethodTreeNode mCalcNode
+field sead::TaskCtr BC sead::MethodTreeNode mTopDrawNode
+field sead::TaskCtr 10C sead::MethodTreeNode mBottomDrawNode
+field sead::TaskBase 34 sead::ListNode mListNode
+field sead::TaskBase 40 sead::ListImpl* mList
+field sead::TaskBase 60 u8 mState
+field sead::MainFileDevice 50 sead::FileDevice* mFileDevice
+field sead::AudioDataMgr 224 void* mBuffer
+field sead::AudioDataMgr 22C bool mIsInitialized
+func 00100000 void start()
+func 00100024 void clearBss()
+func 0010015C void nninitCallStaticInitializers()
+func 00100190 s32 nninitLocale()
+func 001001DC void nninitSetup()
+func 00101398 void nninitSetupDaemons()
+func 00101A84 void initializeCrc32Table()
+func 00102B84 void nn::applet::callCloseCallbacks()
+func 00102BBC void nn::applet::clearCallbacks()
+func 00103AF4 void onCmdlistDone(s32 a0)
+func 001051A8 void nngxSetDisplayMode(s32 mode)
+func 00107258 void nngx::onUpperVBlank()
+func 0010729C void nngx::onLowerVBlank()
+func 00108278 void appendDisposer(sead::Heap* heap, sead::IDisposer* disposer)
+func 00108684 void nngx::markFramebufferDirty(s32* dirtyFlags)
+func 0010A1A8 s32 _get_lc_ctype(s32 unused, const char* locale)
+func 0010A1EC s32 _get_lc_numeric(s32 unused, const char* locale)
+func 0010B2BC s32 nngxGetPhysicalAddr(const void* address)
+func 00110E70 void LMSi_Free(void* memory)
+func 00110E80 s32 LMSi_GetHashTableIndexFromLabel(const char* label, s32 num)
+func 00110EFC s32 LMSi_MemCmp(const char* a, const char* b, s32 size, s32 a3)
+func 001BCAC4 s32 comparePointers(u32* a, u32* b)
+func 001EFEC8 bool nn::cec::isInitialized()
+func 001F1AB8 s32 nn::cec::connect()
+func 001F1F8C s32 nn::cec::ipcOpen(s32 titleId, s32 pathType, s32 openFlags, s32 outSize)
+func 001F21E0 s32 nn::cec::cmdSystemOpen(s32 titleId, s32 pathType, s32 openFlags, s32* outSize)
+func 001F2E68 bool nn::dsp::unregisterSleepCallbacks(s32 sleep)
+func 001F3688 void nn::fnd::ExpHeapHead::initialize(s32 signature, void* start, void* end, s32 options)
+func 001F6FD8 void nn::snd::finalizeSoundThread()
+func 00211C40 void __aeabi_atexit()
+func 00211F40 f32 reduceAngleF(s32* outQuadrant, s32 bits, f32 angle)
+func 00212094 f32 underflowF()
+func 002120A4 s32 classifyFloat(s32 bits)
+func 00221ADC void sead::MethodTreeNode::call()
+func 00221B54 void makeScaleTranslationMatrix(sead::Matrix34f* out, sead::Vector3f* scale, sead::Vector3f* translation)
+func 00221BA8 void makeSrtMatrix(sead::Matrix34f* out, sead::Vector3f* scale, sead::Vector3f* rotation, sead::Vector3f* translation)
+func 002228D4 void sead::MethodTreeNode::callRec()
+func 00222D74 s32 atanTable(f32 ratio)
+func 00223A18 void sead::MethodTreeNode::detachAll()
+func 00223AA0 void sead::MethodTreeNode::pushBackChild(sead::MethodTreeNode* child)
+func 00225078 void nn::math::VEC3Cross(sead::Vector3f* out, const sead::Vector3f* a, const sead::Vector3f* b)
+func 002250AC void nw::eft::normalizeOr(sead::Vector3f* out, const sead::Vector3f* vector, const sead::Vector3f* fallback)
+func 0022522C sead::OrthoCamera::OrthoCamera(sead::OrthoProjection* projection)
+func 0022E920 static f32 expF(f32 x)
+func 0024540C void nn::fs::closeDirectory(void* directory)
+func 00248E1C u32* writeCommandJump(u32* commands, bool isSecondBuffer)
+func 0024AE38 void makeQuat(sead::Quatf* out, sead::Matrix34f* matrix)
+func 00251D58 static void sortPtrArray(sead::PtrArrayImpl* array, void* compare)
+func 00254888 sead::Matrix34f* nn::math::MTX34Identity()
+func 00255678 void deleteArray(void* memory)
+func 0026054C bool makeVectorRotation(sead::Quatf* out, sead::Vector3f* from, sead::Vector3f* to)
+func 00265BC0 void sead::PerspectiveProjection::set(f32 near, f32 far, f32 fovy, f32 aspect)
+func 002682FC f32 tanF(f32 radians)
+func 0026A950 void multiplyQuat(sead::Quatf* out, sead::Quatf* a, sead::Quatf* b)
+func 0026AC58 void* sead::allocatePtrArrayBuffer(sead::PtrArrayImpl* array, s32 capacity, sead::Heap* heap, s32 alignment)
+func 0026E66C static void makeQuat(sead::Quatf* out, f32 angleX, f32 angleY, f32 angleZ)
+func 0026F7F0 f32 acosF(f32 x)
+func 00270770 void makeRotation(sead::Matrix34f* out, sead::Quatf* quat)
+func 0027083C void makeQuat(sead::Quatf* out, sead::Vector3f* axis, f32 angle)
+func 0027C184 void copyMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 0027C524 void invertMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 0027C66C void invertTransposeMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 0027C878 void transposeMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 0027C8B4 void clearMatrix(sead::Matrix34f* out)
+func 0027C8D4 void makeIdentity(sead::Matrix34f* out)
+func 0027CB00 f32 normalizeVector(sead::Vector2f* vector)
+func 0027CB78 void multiplyComponents(sead::Vector3f* out, sead::Vector3f* a, sead::Vector3f* b)
+func 0027CC04 void rotateVector(sead::Vector3f* out, sead::Matrix34f* matrix, sead::Vector3f* vector)
+func 0027CC40 void divideComponents(sead::Vector3f* out, sead::Vector3f* a, sead::Vector3f* b)
+func 0027CCFC void crossProduct(sead::Vector3f* out, sead::Vector3f* a, sead::Vector3f* b)
+func 002842D8 void* LMSi_Malloc(s32 size)
+func 0028488C void nngxRunCmdlist()
+func 002854E0 static f32 atan2F(f32 y, f32 x)
+func 0028727C bool nn::math::MTX34Inverse(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 00287900 static f32 sinF(f32 angle)
+func 00287AC8 static f32 cosF(f32 angle)
+func 002881E0 void nngxGetAllocator(void** allocator, void** deallocator)
+func 00288704 s32 __aeabi_idivmod(s32 dividend, s32 divisor)
+func 0028966C u32 __aeabi_uidivmod(u32 dividend, u32 divisor)
+func 00289F54 void nngx::initializeVertexSources(s32* dirtyFlags)
+func 0028A7AC void nn::gxlow::enableInterrupts(s32 a0)
+func 0028A80C void nn::gxlow::disableInterrupts(s32 a0)
+func 0028AF98 bool nn::gxlow::isVramShared()
+func 0028B35C void nngxMoveCommandbufferPointer(s32 size)
+func 0028B7E8 sead::TickTime::TickTime()
+func 0028B800 void* nn::os::getDeviceMemoryAddress()
+func 0028BA10 bool nn::dsp::isComponentLoaded()
+func 0028BA20 s32* nn::gxlow::getSession()
+func 0028C378 bool isValidByamlStringTable(const u32* table)
+func 0028CBD0 void sead::MethodTreeNode::unlock()
+func 0028CBE4 void sead::MethodTreeNode::lock()
+func 0028D1E8 void __aeabi_memclr(void* dst, u32 size)
+func 0028E238 s32 nn::gxlow::getVramEndAddress(s32 area)
+func 0028E278 u32 nn::gxlow::getVramStartAddress(s32 area)
+func 0028F098 void* memcpy(void* dst, const void* src, u32 size, s32 unused)
+func 002913DC void* newFromHeap(u32 size, sead::Heap* heap, s32 alignment)
+func 00291468 void nn::math::MTX34Copy(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 00293080 static sead::Heap* sead::Heap::getCurrent()
+func 00293474 void nninitSystem()
+func 00296040 void flushDataCache(const void* address, s32 size)
+func 00296044 void nn::gxlow::CTR::flushDataCache(void* address, s32 size)
+func 002C19BC static f32 nw::snd::internal::Util::calcVolumeRatio(f32 decibels)
+func 002D9734 sead::Controller::Controller(sead::ControllerMgr* mgr)
+func 002DAA94 sead::Audio3DMgr::Audio3DMgr()
+func 002DABA8 void sead::CalculateTask::attachDrawImpl()
+func 002DB264 sead::CtrController::CtrController(sead::ControllerMgr* mgr)
+func 002DC864 void sead::AudioPlayer::stopAll(s32 fadeFrames)
+func 002E0BB4 void sead::PrimitiveRendererCtr::createLine(sead::Heap* heap)
+func 002E1600 void sead::AudioSystemArg::addModule(void* module)
+func 002E1674 sead::AudioSystemArg::AudioSystemArg()
+func 002E1814 sead::ControllerAccelerometerAddon::ControllerAccelerometerAddon(sead::Controller* controller)
+func 002F0434 sead::Mutex::Mutex()
+func 002F0484 sead::Mutex::~Mutex()
+func 002F292C void insertListNodeFirst(sead::ListImpl* list, sead::ListNode* node)
+func 002F2A5C void sead::TaskBase::exit()
+func 002F2A64 void sead::TaskBase::onEvent()
+func 00377EDC static f32 fmodF(f32 x, f32 y)
+func 00381F00 void initVramBaseStatics()
+func 00381F24 void initMainThreadStatics()
+func 00386D30 void initUnusedHeapStatics()
+func 00387FBC void initTaskThreadStatics()
+func 0038AC44 void initSound3DManagerStatics()
+func 00393508 nw::snd::internal::MoveValue::MoveValue()
+func 0039A8AC sead::SafeString::~SafeString()
+func 0039AADC void constructVector2f(sead::Vector2f* vector)
+func 0039AAE0 void constructVector3f(sead::Vector3f* vector)
+func 003A0C08 s32 _frem(s32 x, s32 y)

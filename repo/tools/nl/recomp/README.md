@@ -1,13 +1,20 @@
-# Recompiled build
+# From the game's code to native code
 
-The game's ARM code is translated ahead of time into C++ and compiled into the player. A new
-CPU backend runs that native code instead of emulating the CPU. Everything else is still
-Azahar's: the 3DS operating system services (HLE), the PICA GPU on Vulkan, audio, and this
-fork's single-screen frontend.
+These scripts make the library that 3DNewLand runs the game from, on the player's computer. They take ARM code, translate it
+into C++ and compile that for the computer's own processor. The ARM code comes from two places:
 
-The feasibility study that led here is in [FEASIBILITY.md](FEASIBILITY.md).
+- **The USA release (revision 1) is decompiled:** 16,778 of its 17,670 functions come from the C++ source in
+  [`decomp/`](../../../decomp), compiled for the 3DS's processor into `decomp.bin` ([The decompiled source](#the-decompiled-source)).
+  Only the rest is recompiled from the player's copy.
+- **The European, Japanese, Korean and Taiwanese releases are recompiled:** all of their code comes from the player's copy
+  ([Other releases](#other-releases)).
 
-## Status (2026-10-27)
+[`native/`](../../../native) loads the library and stands in for the 3DS.
+
+The recompiler comes from [msr2ds](https://github.com/gminustwo/msr2ds), the *Metroid: Samus Returns* port. The status, the numbers
+and some of the notes below are from there, from when its code ran inside the Azahar emulator, which 3DNewLand doesn't use.
+
+## Status in msr2ds (2026-10-27)
 
 - **Boots and plays.** These all work:
   - title, file select and the first area, over runs of up to five and a half minutes;
@@ -191,6 +198,43 @@ The log reports the recompiled share every 30 emulated seconds:
 The generated code and the recompiled build folder contain code translated from the game. Keep them, and
 any package made from them, for your own use. The source tree has no game code; the generator
 reads your dump at build time.
+
+## The decompiled source
+
+The USA release's functions come from [`decomp/`](../../../decomp), the game's code as C++, where it has them:
+
+```
+decomp/src, decomp/include, decomp/config
+  -> ../decomp.py       clang, for the 3DS's own processor (ARMv6K); each function linked at a place that depends only on
+                        its address in the game: 0x01000000 + 2 * (address - 0x100000), larger ones after 0x01542EF8.
+                        Everything else it refers to (functions, variables, tables) is at the game's own addresses
+  -> decomp.bin         code and the table of functions; made when the program is built, part of its package
+  -> decomp_code.py     build_module.py puts it in place of those functions of code.bin
+  -> generate.py        translated with the rest. The game's address of such a function leads to the decompiled one
+```
+
+- `decomp.py` leaves out what didn't pass `decomp/tools/check.py`, what refers to something without an address, the callers in
+  `decomp/config/callers.tsv` that use registers in a way C++ can't say, and `../decomp_keep.txt`: functions the port looks into.
+  Those are recompiled from `code.bin`, as are the European, Japanese, Korean and Taiwanese releases (`decomp.bin` names the one it fits).
+- The game reaches some of its functions only by running on into them from the one before, so the analysis doesn't know them as
+  functions. `build_module.py` tells it which ones the decompiled code calls (`Analyzer.called`): without that they would run in
+  the interpreter.
+- A hook (`rt_add_call_hook`) works on a function's entry in either kind. A hook inside a function, one that reads more than the
+  arguments, or that knows its caller by the return address needs that function in `../decomp_keep.txt`.
+- Save states hold return addresses. A state is refused when the code of a decompiled function on one of its stacks has changed
+  since (`native/runtime/state.c`, "FRMS"). States from before the decompiled code load: a function that was under way ends in the
+  interpreter.
+- `--no-decomp` recompiles everything. Two libraries, one with and one without, make the test that counts: `PWR_SHADOW=<the one
+  without>[,<results>]` plays on the recompiled code, runs each decompiled function next to it on the same memory, and writes
+  down what differs (`native/runtime/shadow_check.h`). `PWR_DECOMP_OFF=<from>-<to>,...` runs those functions in the interpreter, to
+  halve the way to a culprit.
+- `../decomp_*.py` look for mistakes that `check.py` can't see; `decomp/GUIDE.md` says which.
+- The strongest test compares whole runs: `PWR_STEP=1` ties the clock to the frames, so two runs from the same save state with
+  the same scripted input (`PWR_STEP_SCRIPT=<seed>`) have the same memory, frame for frame, on the recompiled code. With the
+  decompiled code, every byte that differs has a reason (`PWR_STEP_DUMP`, `PWR_STEP_RAW`). `PWR_TEST_COURSE=<world x 8 + course,
+  from 0>` starts that course wherever the world map is left.
+- Co-op compares the game code of both players. The decompiled code counts (`rt_decomp_hash`), so all packages of a release need
+  the same `decomp.bin`.
 
 ## Next steps
 

@@ -1,0 +1,295 @@
+class C_003D30B0 Utsubo
+class C_003BCA28 UtsuboNrvStandBy
+class C_003BCA38 UtsuboNrvWait
+class C_003BCA48 UtsuboNrvAttackSign
+class C_003BCA58 UtsuboNrvAttack
+class C_003BCA68 UtsuboNrvAttackEnd
+class C_003BCA78 UtsuboNrvReturnWait
+class C_003BCA88 UtsuboNrvReturn
+class C_003BCA98 UtsuboNrvReturnEnd
+class C_003BCAA8 UtsuboNrvReaction
+class C_003BCAB8 UtsuboNrvDown
+class S_0024BBE0_ sead::StrTreeMapNodeDelegate
+class S_C_003D7E14_44 nngx::RenderBuffer
+same S_00244E18 sead::BufferedSafeString
+same S_00249128 al::BgmLine
+same S_00249CC8 nw::lyt::DrawInfo
+same S_0024B9AC nw::gfx::Model
+same S_0024BBE0 sead::StrTreeMapNode
+same S_0024BE18 sead::StrTreeMapNode
+same S_0022DD6C nngx::TextureImage
+same S_00149BF8 al::ShadowKeeper
+same S_002D9C18 sead::Matrix44f
+same S_0024E494 nw::anim::ResAnim
+same S_0024E494_ nw::os::IAllocator
+same S_0024E384 nw::gfx::TransformAnimEvaluator
+same S_C_003D62A0_10 nw::gfx::TransformAnimEvaluator
+same S_C_003D62A0_14 nw::gfx::AnimInterpolator
+same S_002A3668 nw::gfx::AnimEvaluator
+same S_0024E9F0 al::Se
+same S_0024EE5C JMapInfo
+same S_0024EEDC JMapInfo
+same S_0024EF9C_0 JMapInfo
+same S_0024EF9C JMapInfoIter
+same S_003339F8_ al::KCollisionServer
+same S_003339F8 al::KCPrismData
+same S_00191DF4_468 nw::gfx::ResFragmentLight
+same S_001C4404 nw::gfx::SkeletalModel
+struct JMapInfoIter 8
+struct JMapData 10
+file C_003D30B0 Enemy/Utsubo
+file F_00244E18 Library/Sead/SplitString
+file F_0024551C Library/Nn/NngxUniformAndProgram
+file F_002476C4 Library/Nn/NngxShader
+file F_00248E48 Library/Audio/BgmLineResume
+file F_0024B948 Library/Sead/RandomInit
+file C_003D9660 Library/Sead/DirectTextureCtr
+file C_003DAAF8 Library/Sead/Viewport
+file C_003D6414 Library/Model/AnimPlayerBase
+file al::AnimPlayerSimple Library/Model/AnimPlayerSimple
+file F_002490BC Library/Audio/BgmLineDirectorPauseStageLine
+file F_00249128 Library/LiveActor/ActorHitReactionStart
+file F_00249474 Library/Effect/EffectKeeperFind
+file F_00249544 Library/Model/AnimPlayerSklAnimObj
+file F_00249610 Library/KeyPose/KeyPoseCurrent
+file F_002499E0 Library/Sead/CopyString
+file F_00249F14 Library/Collision/KCollisionServerBlock
+file F_0024AC54 Library/System/Language
+file F_0024AD34 Library/Model/AnimPlayerSimpleStart
+file F_0024ADC4 Library/Math/MakeQuat
+file F_0024B0E0 Library/KeyPose/KeyPoseNext
+file F_0024B564 Library/Nw/SoundThreadInstance
+file F_0024B5F4 Library/Placement/PlacementMatrixTR
+file F_0024B9AC Library/Model/JointWorldMtx
+file F_0024BBE0 Library/Resource/ResourceCategoryName
+file F_0024C880 Library/Nw/SoundHandleVolume
+file F_0024C8F4 Library/Area/AreaObjFind
+file F_0024CC94 Library/Shadow/ShadowKeeperFind
+file F_0024D124 Library/Execute/CommandListCacheUse
+file F_0024D320 Library/Nw/ShaderContext
+file F_0024DA78 Library/Light/LightParam
+file F_0024DD44 Library/Camera/ViewFrustumSet
+file F_0024E04C Library/Light/LightParamCopy
+file F_0024E41C Library/Util/RemoveExtension
+file F_0024E494 Library/Model/EmptyResAnim
+file F_0024E5D8 Library/Model/AnimResourceFind
+file F_0024E9F0 Library/Sound/SeHoldByName
+file F_0024EB74 Library/Model/AnimEnd
+file F_0024ED74 Library/Layout/LayoutHide
+file F_0024EDD0 Library/Controller/PadReplayInput
+file F_0024EE5C Library/Collision/JMapInfoValue
+file F_0024F1D4 Library/Memory/GfxMemoryMgrVramPosition
+file F_0024F260 Library/Memory/MemorySystemPlayerHeap
+file F_0024F2E0 Library/Memory/MemorySystemSceneResourceHeap
+note Utsubo The moray eel. It moves from one key pose to the next: attack, wait, return, and it dies at the 15th hit.
+note 0030BF70 Whether the hit sends the eel on to its next key pose; a hit from behind only counts while it returns.
+note 00244E18 The head is copied into the buffer; the tail starts after the character at the index. A negative index gives the whole string as the head and an empty tail.
+note 00249624 offset is where in the object its list node lies.
+note 00249130 False if the two directions are parallel.
+note 0024B948 This is sead::Random::init(u32 seed), which the header declares.
+note 0024B9AC Null if the model has no such joint; it must be a model with a skeleton.
+note sead::StrTreeMapNodeDelegate A function of an object to call with each node of a map; like sead::MethodTreeNodeDelegate.
+note 0024BE18 The same code as sead::forEachStrTreeMapNode, made once more for the function that removes a category.
+note 0024BC5C The category of the resource table whose list of archives holds the path; null if there is none.
+note 0024CD40 The constructor as a plain function, for arrays.
+note 0024DD8C Brings the matrix and the one for the device up to date first.
+note 0024E494 An animation without members, for the player's animation object to start with.
+note JMapData The head of a table. After it one item of 12 bytes for each column: the hash of its name, a mask, the offset in the entry, a shift and a type; then the entries.
+note JMapInfoIter An entry of a table; no table and -1 mean none.
+note 0024EEDC The index of the column, or -1.
+note nw::gfx::ResFragmentLight mLightKind: 0 directional, 1 a point light, 2 a spotlight. The distance attenuation is kept as the graphics chip's own floats.
+note MiiTextureEntry A Mii's picture in one color. The entry is its own list node.
+note 0024E41C Copies the path without the last dot and what follows it, unless the dot is part of a folder's name or starts the file's.
+field Utsubo 60 al::KeyPoseKeeper* mKeyPoseKeeper
+field Utsubo 64 sead::Vector3f mBodySensorPos
+field Utsubo 70 f32 mPlayerRateOnBody
+field Utsubo 74 bool mIsStopAtPlayer
+field Utsubo 75 bool mIsReactToBackHit
+field Utsubo 76 bool mIsHitFromBehind
+field Utsubo 78 sead::Vector3f mStartTrans
+field Utsubo 84 sead::Vector3f mReactionTargetTrans
+field Utsubo 90 s32 mHitCount
+field Utsubo 94 s32 mHitInterval
+field Utsubo 98 u32 mHitMsg
+field sead::DirectTextureCtr 4 s32 mWidth
+field sead::DirectTextureCtr 8 s32 mHeight
+field sead::DirectTextureCtr C u32 mAddress
+field sead::DirectTextureCtr 10 u8 mFormat
+field sead::DirectTextureCtr 11 u8 mMaxLevel
+field sead::StrTreeMapNodeDelegate 4 void* mObject
+field sead::StrTreeMapNodeDelegate 8 s32 mFunction
+field sead::StrTreeMapNodeDelegate C s32 mFunctionAdjustment
+field nngx::RenderBuffer 0 nngx::TextureImage mImage
+field nngx::RenderBuffer 44 nngx::RenderBuffer* mNext
+field nngx::FrameBufferState 4 nngx::RenderBuffer* mRenderBuffers
+field nngx::FrameBufferState C nngx::RenderBuffer* mBoundRenderBuffer
+field nngx::Program 17 bool mIsShaderChanged
+field nngx::ShaderEntry 3 u8 mFixedPrimitiveRegister
+field nngx::ShaderEntry 4 u8 mSubdivisionVertexNum
+field nngx::ShaderEntry 5 u8 mFixedPrimitiveVertexNum
+field al::CommandListCache 18 bool mIsCopyCommand
+field al::AnimPlayerSimple 14 nw::anim::ResAnim* mEmptyAnim
+field JMapInfoIter 0 const JMapInfo* mInfo
+field JMapInfoIter 4 s32 mIndex
+field JMapData 0 s32 mEntryNum
+field JMapData 4 s32 mItemNum
+field JMapData 8 s32 mDataOffset
+field JMapData C s32 mEntrySize
+field al::MemorySystem 2C al::GfxVramPosition* mPlayerVramPosition
+field al::AnimPlayerSimple 10 nw::gfx::AnimEvaluator* mAnimObj
+field JMapInfo 0 const JMapData* mData
+field al::LightDirector 460 f32 mActiveDirectionW
+field al::LightDirector 464 nw::gfx::FragmentLight* mFragmentLight
+field al::LightDirector 468 nw::gfx::ResFragmentLight* mResFragmentLight
+field nw::gfx::ResFragmentLight B8 s32 mLightKind
+field nw::gfx::ResFragmentLight 128 u32 mDistanceAttenuationScale
+field nw::gfx::ResFragmentLight 12C u32 mDistanceAttenuationBias
+field MiiTextureEntry 8 MiiTextureEntry* mEntry
+field MiiTextureEntry C MiiTextureHolder* mHolder
+field MiiTextureHolder 0 MiiTextureEntry* mLast
+field MiiTextureHolder 4 MiiTextureEntry* mFirst
+field MiiTextureHolder 8 s32 mEntryNum
+field MiiTextureEntry 0 MiiTextureEntry* mPrev
+field MiiTextureEntry 4 MiiTextureEntry* mNext
+field nw::gfx::SkeletalModel 228 nw::gfx::AnimGroup* mSkeletalAnimGroup
+slot Utsubo 04 void init(const al::ActorInitInfo& info)
+func 0030C3D4 Utsubo::Utsubo(const sead::SafeString& name)
+func 0030BF70 bool Utsubo::isHitGoToNextKey(const al::HitSensor* other)
+func 00375400 s32 Utsubo::calcMoveFrame(const sead::Vector3f& startTrans) const
+func 00375494 static bool isHitFromAbove(const al::LiveActor* actor, const al::HitSensor* other, const al::HitSensor* self)
+func 0024960C static const sead::Quatf& al::getCurrentKeyQuat(const al::KeyPoseKeeper* keeper)
+func 00244E18 static void al::splitString(sead::SafeString* head, sead::BufferedSafeString* headBuffer, sead::SafeString* tail, const sead::SafeString& string, s32 splitIndex)
+func 00244FD4 static s32 al::findColonIndex(const sead::SafeString& string)
+func 00249128 void al::BgmLine::changeVolume(s32 frames, f32 volume)
+func 00249130 static bool al::calcRotationAxisAngle(sead::Vector3f* axis, f32* angle, const sead::Vector3f& from, const sead::Vector3f& to)
+func 00249498 al::Effect* al::EffectKeeper::findEffect(const char* effectName)
+func 002499E0 static s32 al::getInvalidResult()
+func 00249AF8 static bool al::tryGetArgS32(s32* arg, const al::ByamlIter& iter, const char* key)
+func 00249B48 static void nn::math::MTX44Mult(sead::Matrix44f* out, const sead::Matrix44f* a, const sead::Matrix44f* b)
+func 00249CC8 void nw::lyt::DrawInfo::setProjectionMtx(const sead::Matrix44f& mtx)
+func 0024B9AC static sead::Matrix34f* al::getJointWorldMtxPtr(nw::gfx::Model* model, s32 jointIndex)
+func 00245170 static void heapSortPtrArray(sead::PtrArrayImpl* array, void* compare)
+func 00249624 static void insertionSortList(sead::ListImpl* list, s32 offset, void* compare)
+func 0024B948 static void initRandom(sead::Random* random, u32 seed)
+func 0024BBE0 static void sead::forEachStrTreeMapNode(sead::StrTreeMapNode* node, const sead::StrTreeMapNodeDelegate& delegate)
+func 0024BE18 static void sead::forEachStrTreeMapNodeToRemove(sead::StrTreeMapNode* node, const sead::StrTreeMapNodeDelegate& delegate)
+func 0024BC5C const char* al::ResourceSystem::findCategoryName(const sead::SafeString& path) const
+func 0024BE94 static void glBindRenderbuffer(s32 target, s32 renderBuffer)
+func 0022DD6C static void glGetRenderbufferParameteriv(s32 target, s32 pname, s32* params)
+func 0038F9E8 static void glGetIntegerv(s32 name, s32* params)
+func 0024CA3C static bool al::isPadTriggerStart(s32 port)
+func 0024CC94 al::ShadowMask* al::ShadowKeeper::findShadow(const char* shadowName)
+func 0024CD40 static void al::constructSphereHitInfo(al::SphereHitInfo* hitInfo)
+func 0024CE68 static void al::separateScalarAndDirection(f32* scalar, sead::Vector3f* direction, const sead::Vector3f& vec)
+func 00286868 static void nngxUseSavedCmdlist(s32 list, s32 bufferOffset, s32 bufferSize, s32 requestIndex, s32 requestNum, s32 stateMask, bool isCopy)
+func 0024DD8C const sead::Matrix44f* sead::Projection::getProjectionMatrix()
+func 0024E494 static nw::anim::ResAnim* al::createEmptyResAnim(nw::os::IAllocator* allocator, const char* targetAnimGroupName)
+func 0024EA1C al::Se* al::AudioKeeper::holdSeByName(const sead::SafeString& name, const char* emitterName, s32 holdFrames)
+func 0024EC78 static bool al::tryGetScale(sead::Vector3f* scale, const al::ActorInitInfo& info)
+func 0024EE5C bool JMapInfo::getValueFast(s32 entryIndex, s32 itemIndex, s32* value) const
+func 0024EEDC s32 JMapInfo::searchItemInfo(const char* key) const
+func 0024EF9C static void al::getTriangleAttributes(JMapInfoIter* out, const al::Triangle& triangle)
+func 003339F8 static void al::getPrismAttributes(JMapInfoIter* out, const al::KCollisionServer* server, const al::KCPrismData* prism)
+func 0024F1D4 void al::MemorySystem::savePlayerVramPosition()
+func 0024F260 void al::GfxMemoryMgr::freeSceneHeap()
+func 0024F33C void al::MemorySystem::createSceneResourceHeap(const char* stageName)
+func 003342B0 static void al::calcLightDirection(const al::LightParam* light, sead::Vector3f* direction)
+func 0024FEC0 static const char* strrchr(const char* string, s32 character)
+func 0024CA44 static bool al::isPadTrigger(s32 port, s32 mask)
+func 0024E41C static void al::removeExtensionString(char* out, u32 size, const char* path)
+func 0024E630 static s32 alPlacementFunction::getClippingViewId(const al::ByamlIter& placementInfo)
+func 00293310 sead::Viewport::Viewport(f32 x, f32 y, f32 width, f32 height)
+var 0042FC18 sead::Vector3f sUtsuboBodyStart
+var 0042FC24 sead::Vector3f sUtsuboBodyEnd
+var 003EF6CC nw::ut::internal::RuntimeTypeInfo sSkeletalModelTypeInfo
+var 00420000 nn::os::CriticalSection sDriverCommandLock
+local 00244E18 copyLength=f,0.1.r4 bufferChars=14,0.8.r1 bufferLength=14,0.9.r0 oldLength=28,0.1.k-56 srcChars=2b,0.4.r0 newLength=42,0.10.r0 stringChars=4f,0.10.r1 length=64,0.0.r0
+local 00244FD4 length=0,0.12.r4 chars=0,0.10.r0 colonChars=19,0.4.r0 colonLength=19,0.5.r9 lastIndex=29,0.0.r11 rest=b30 compareLength=2c,0.6.r5 restChars=2c,0.14.r8 colon=2c,0.18.r1 charIndex=42,1.1.r0 restChar=49,0.0.r2 colonChar=50,0.0.r12 isSame=58,0.0.r0 index=29,0.1.r4
+local 00245170 root=0,0.4.r10 hole=1c,0.2.r8 child=15,1.0.r5 childPos=1c,0.4.F0 lastPos=1c,0.4.F1 item=8,0.4.r11 childPtr=16,0.1.r9 holePtr=1c,0.0.r1 lastPtr=2a,0.0.r0 lastItem=2a,0.2.r10 lastHole=2a,0.5.r8 nextChild=2a,0.6.r5 nextChildPtr=3b,0.1.r9 lastHolePtr=41,0.0.r1
+local 0024551C isEnable=14,1.0.r0
+local 0024558C values=b10
+local 002455B0 value=bc
+local 002455CC values=b14
+local 00245608 programObj=0,0.6.r4 uniformName=1f,0.11.r1 uniformIndex=f,0.1.r5 compareResult=40,0.1.r0
+local 00245748 programObj=0,0.6.r4 location=0,0.0.r7 attribute=11,0.1.r1
+local 002457F0 context=0,0.3.r4 lut=b,0.6.r0 loadedLut=b,0.13.r0 lutUpdateNum=b,0.14.r1 restNum=b,0.15.r2
+local 0024589C context=0,0.5.r4 programState=0,0.6.r2 newProgram=16,0.3.r5 oldProgram=21,0.0.r1 previousProgram=40,0.1.r0 replacedProgram=f1,0.1.r0 unusedProgram=100,0.0.r0 deletedProgram=8,0.0.r0 samplerType0=8f,0.0.r0 newSamplerType0=bf,0.1.r0 samplerType1=c7,0.0.r0 newSamplerType1=d4,0.1.r0 samplerType2=dc,0.0.r0 newSamplerType2=e9,0.1.r0
+local 00245D48 outputMapStart=bee0 geometryRegisterBits=bedc vertexRegisterBits=bed0 uniformTable=bec4 vertexUniforms=be98 geometryUniforms=bd04 programObj=0,0.8.r4 geometryEntry=0,0.1.r6 vertexEntry=23,0.5.r5 vertexEntryIndex=23,0.0.r1 geometryEntryIndex=2a,0.1.r0 vertexTypeBits=1ef,1.1.r0 geometryTypeBits=259,1.1.r0 reservedLocation=2ad,0.0.r1 vertexUniformIndex=7c,0.1.r11 uniformWord=45,0.1.r2 uniformType=45,0.2.r0 registerNumOffset=4d,0.1.r10 registerNum=4d,0.2.r0 registerCount=65,0.1.r0 registerOffset=65,0.13.r1 firstRegister=56,0.2.r1 firstRegisterOffset=63,0.1.r2 vertexRegister0=65,0.3.r8 vertexRegister1=65,0.12.r3 vertexBitsIndex=80,0.0.r2 vertexBit=81,0.0.r1 vertexBits=81,0.1.r0 newVertexValues=9c,0.2.r0 newGeometryValues=110,0.2.r0 newUniforms=123,0.7.r0 geometryUniformIndex=ae,0.1.r11 geometryUniformWord=b4,0.1.r3 geometryUniformType=b4,0.2.r0 geometryRegisterNumOffset=bc,0.1.r10 geometryRegisterNum=bc,0.2.r0 geometryRegisterCount=c1,0.0.r0 geometryRegisterOffset=c1,0.2.r1 firstGeometryRegister=c5,0.2.r1 firstGeometryRegisterOffset=d2,0.1.r3 geometryRegister0=d4,0.3.r8 geometryRegister1=d4,0.12.r14 geometryBitsIndex=ef,0.0.r2 geometryBit=f2,0.1.r1 geometryBits=f2,0.0.r0 vertexUniformNum=107,0.0.r0 uniformNum=11f,0.0.r0 index=17d,0.6.r3 vertexValueNum=189,0.0.r2 srcVertexRegister=18d,0.1.r0 dstVertexRegister=18d,0.2.r1 geometryValueNum=19d,0.2.r2 srcGeometryRegister=1a3,0.1.r0 dstGeometryRegister=1a3,0.2.r1 locationBase=1b3,0.16.r9 srcUniformWord=1c6,0.2.r8 uniformLocation=1c6,0.4.r10 srcUniformType=1c6,0.16.r2 uniformInfo=1c6,0.17.r1 valueIndex=209,0.1.r0 srcRegister=20d,0.1.r2 nameOffset=218,0.3.r2 dstUniform=218,0.6.r0 srcGeometryUniform=227,1.1.r14 srcGeometryWord=22c,0.2.r8 dstUniformIndex=22c,0.3.r10 srcGeometryType=22c,0.20.r2 geometryUniformInfo=22c,0.21.r1 geometryValueIndex=273,0.1.r0 srcGeometryFirstRegister=277,0.1.r2 geometryNameOffset=282,0.3.r2 reservedUniform=290,0.0.r0 reservedIndex=296,0.2.r3 reservedLocationBase=296,0.6.r1 reservedTypeIndex=296,0.8.r2 dstReservedUniform=2b6,0.3.r2 boundAttributeBits=2be,0.1.r9 boundAttribute=2c3,0.0.r7 boundAttributeEntry=2c4,0.0.r8 freeAttribute=2e7,0.0.r1 freeAttributeEntry=2e8,0.0.r2 freeAttributeType=2e8,0.2.F0 freeAttributeBit=2ec,0.1.r3 freeLocation=2ec,0.2.r0 freeLocationEntry=2f5,0.2.r0 geometryOutputMap=30a,0.1.r8 outputNum=30e,0.0.r7 sharedGeometryBits=30e,0.2.r3 sharedVertexBits=30e,0.3.r9 geometryOutput=30e,0.4.r2 geometryOutputValue=313,0.0.r1 vertexOutput=316,0.0.r0 restGeometryOutput=327,0.0.r0 restGeometryValue=329,0.0.r1 restVertexOutput=335,0.0.r0 lastOutputSlot=344,0.1.r0 emptyOutputNum=344,0.2.r2 emptyPairNum=349,0.0.r2 restMask=34f,0.0.r0 usedMaskBits=34f,0.2.r2 wholeMask=34f,0.3.r3 lightPositionZ=38a,0.22.r0 spotDirectionZ=38a,0.23.r1 spotLut=38a,0.24.r2 distanceAttenuationLut=38a,0.25.r3 distanceAttenuationScale=38a,0.26.r14 restLightNum=38a,0.27.r9 vertexEntryPoint=3c4,0.17.r0 vertexBools=3dc,0.5.r0 vertexInt0=3e8,0.2.r0 vertexInt1=400,0.2.r0 vertexInt2=409,0.2.r0 vertexInt3=412,0.2.r0 vertexOutputMask=41b,0.2.r0 lastVertexInput=424,0.5.r1 vertexMapIndex=58a,0.0.r0 vertexMapValue=58d,0.1.r2 lastVertexOutput=5d5,0.5.r0 geometryEntryPoint=446,0.6.r0 geometryBools=453,0.4.r0 geometryInt0=45e,0.2.r0 geometryInt1=467,0.2.r0 geometryInt2=470,0.2.r0 geometryInt3=479,0.2.r0 geometryMapIndex=492,0.0.r0 geometryMapValue=495,0.1.r1 lastSubdivisionVertex=52f,0.5.r0 fixedPrimitiveConfig=4cd,0.14.r0 context=619,0.2.r2 newDirtyFlags=633,0.2.r0 failedGeometryValues=13e,0.0.r0 failedVertexValues=148,0.0.r0
+local 002476C4 programObj=0,0.7.r4 binding=13,1.0.r0 newBinding=1a,0.0.r8 nameLength=1a,0.2.r0 newName=1f,1.0.r0 oldBinding=26,0.1.r5
+local 00247810 programState=0,0.3.r12 programObj=0,0.5.r2 shaderObj=13,0.3.r0
+local 002478D0 shaderCode=0,0.8.r5 isFailed=0,0.10.k-60 newBinary=c,1.0.r0 binaryObj=13,0.0.r4 newCode=15,0.19.r0 newOperands=28,0.4.r0 code=34,0.3.r1 codeNum=3b,0.1.r2 srcCode=3b,0.2.r0 operandNum=50,0.0.r0 srcOperand=50,0.3.r1 operandIndex=55,0.0.r0 newEntries=6b,0.1.r0 entryIndex=417,0.2.k-68 srcEntry=8a,0.4.r6 entryWord=8a,0.8.r5 constantNum=8a,0.56.r0 constants=8a,0.59.r8 newFloats=fb,1.0.r0 constantIndex=10b,0.1.r1 constant=114,0.1.r0 constantType=114,0.2.r3 intRegister=158,0.0.r3 outputEntry=18b,0.1.r0 outputEntries=18b,0.2.k-80 restOutputNum=18b,0.3.r2 outputMask=18b,0.4.r11 outputRegister=194,0.0.r12 outputNum=1a8,0.0.r0 outputIndex=1a2,0.4.r1 nextOutput=19c,0.6.k-76 output=1cb,0.2.r7 mappedRegister=1cb,0.3.r1 mapIndex=1ab,0.1.r12 semantic=1ab,0.4.r3 componentNum=1ab,0.2.r2 component=1d7,0.2.r0 newSymbolNames=23d,1.0.r0 srcUniforms=24b,0.11.k-84 srcUniformNum=24b,0.12.r0 newUniforms=28d,1.0.r0 uniformIndex=413,0.1.r8 srcUniform=2a4,0.3.r12 swizzleNum=2a4,0.4.r1 dotPos=2a4,0.7.r0 charPos=2a4,0.8.r14 uniformName=2a4,0.9.r3 character=2b1,0.0.r9 lastRegister=2c6,0.0.r11 registerNum=310,0.8.r14 swizzle=366,0.1.r1 firstRegister=2c9,0.0.r14 shaderIndex=429,0.2.r6 shaderId=42e,0.2.r0 shaderObj=42e,0.6.r5 referenceNum=43f,0.1.r1 oldBinary=43f,0.4.r0
+local 00248A40 newShader=5,1.0.r0 shaderId=c,0.16.r2 programState=c,0.16.r5 bucket=17,0.2.r1 shaderObj=17,0.3.r8 firstId=23,0.1.F0 nextShader=30,0.0.r1 isUsed=30,0.2.r12 nextId=35,0.1.F0
+local 00248B84 newMemory=5,1.0.r0 newProgram=c,0.0.r4 programId=c,0.5.r2 programState=c,0.6.r5 bucket=13,0.2.r0 programObj=13,0.3.r8 firstId=1f,0.1.F0 nextProgram=2c,0.0.r1 isUsed=2c,0.2.r3 nextId=31,0.1.F0
+local 00248E58 line=0,0.0.r1
+local 00249130 cross=b30 dot=11,0.10.s0 rotateAngle=23,0.0.s0 absAngle=23,0.4.s1
+local 00249230 newX=0,0.10.s4 newY=0,0.14.s0 newZ=0,0.14.s1 newSqLength=0,0.16.s2 scale=1d,0.0.s2
+local 002492CC betweenPos=b30 info=b,0.2.r4 effectPos=24,0.7.r2 effectUser=19,0.0.r0 audioUser=37,0.4.r0
+local 0024940C length=0,0.5.s0 invLength=a,0.1.s1
+local 00249544 isExist=17,1.0.r0
+local 002495C8 section=b10 length=0,0.9.s0
+local 00249624 nodeNum=0,0.4.F0 node=2f,0.1.r7 object=d,0.2.r10 order=d,0.4.r0 insertAfter=14,0.0.r4 insertOrder=17,0.2.r0 oldPrev=1f,0.0.r0 oldNext=23,0.0.r0 insertBefore=27,0.2.r0
+local 002499EC copiedLength=2,1.0.r0 length=1d,0.5.r4 dstChars=4,0.11.r0 dstLength=14,0.0.r10 srcChars=1d,0.4.r0 newLength=35,0.9.r0
+local 00249AF8 value=b18 isExist=0,0.5.r0 argValue=e,0.0.r0
+local 00249F14 corner=d,0.4.r0 positionIndex1=16,0.0.r3 edgeNormal2=16,0.8.r4 faceNormal1=16,0.9.r12 edgeNormal3=16,0.21.r3 crossX=16,0.22.s0 crossY=16,0.24.s1 crossZ=16,0.28.s2 corner1=16,0.31.r0 distance1=16,0.35.s3 header2nd=44,0.1.r0 faceNormal2=44,0.8.r12 edgeNormal1=44,0.9.r4 edgeNormal3Of2=44,0.22.r3 crossX2=44,0.23.s0 crossY2=44,0.25.s1 crossZ2=44,0.29.s2 corner2=44,0.24.r0 distance2=44,0.35.s3 lastZ=44,0.42.s0
+local 0024A0D8 firstShift=0,0.6.r4 offset=0,0.16.r3 entry=28,0.0.r0 shift=17,0.2.r0
+local 0024AE38 m00=0,0.0.s9 m11=0,0.1.s8 m22=0,0.2.s1 m21=0,0.7.s2 m12=0,0.8.s3 m02=0,0.9.s4 m20=0,0.10.s5 m10=0,0.11.s6 m01=0,0.12.s7 trace=0,0.13.s12 quatW=11,0.6.s0 quatX=11,0.7.s8 quatY=11,0.8.s9 quatZ=11,0.9.s10 rootX=36,0.3.s1 rootY=22,0.3.s1 rootZ=47,0.2.s1 rootW=11,0.4.s2 halfInvRoot=11,0.5.s1
+local 0024B0E0 nextIndex=b,1.1.r1
+local 0024B124 mixed=0,0.3.r1 result=0,0.6.r1
+local 0024B5BC nextSeed=0,0.5.r0
+local 0024B5F4 trans=b102c rotateRadian=b44 rotateDegree=b38 posX=b20 posY=b1c posZ=b18 isExist=24,0.8.r0 radianZ=2f,0.4.s2 radianY=2f,0.6.s1
+local 0024B948 newX=0,0.3.r1 newY=0,0.7.r2 newZ=0,0.13.r3
+local 0024B9AC skeletalModel=0,0.0.r4 typeInfo=c,0.0.r0 skeleton=10,0.0.r0 worldMtx=10,0.1.r4 worldMtxs=10,0.4.r0 worldMtxsBegin=17,0.2.r0 sizeQuotient=17,0.4.r1
+local 0024BC5C categoryIter=b1038 archiveListIter=b1030 localizedPath=bf0 localizedPathBuffer=be4 archivePath=b64 categoryName=b4c isLocalized=b48 categoryIndex=7,0.0.r8 archiveIndex=20,0.11.r4 isLocalizedPath=39,0.5.r0
+local 0024BE94 renderBufferObj=e,0.0.r4 context=0,0.4.r7 frameBufferState=0,0.3.r1 newRenderBuffer=1f,1.0.r0 previous=2a,0.3.r2
+local 0024BFDC frameBufferObj=a,0.0.r0 context=0,0.3.r4 frameBufferState=0,0.4.r0 previous=2f,0.3.r12
+local 0024C12C oldFrameBuffer=b108 oldRenderBuffer=b30 frameBufferCtr=bb0 isDrawn=0,0.6.r0 maxX=b,0.29.s2 maxY=b,0.34.s1 textureFormat=42,0.39.r0 drawAddress=42,0.33.r7
+local 0024C8F4 lower=0,0.0.r6 upper=0,0.3.r5 middle=8,0.2.r4 order=8,0.8.F0 group=18,0.1.r0
+local 0024C970 index=0,0.4.r4 candidate=8,0.2.r0
+local 0024CA44 pad=0,0.2.r0 controller=b,0.1.r0 isTrigger=11,0.1.r0
+local 0024CA9C dirA=b20 dirB=b34 dot=19,0.24.s17 isNear=36,1.0.r0
+local 0024CC3C paneGroup=0,0.7.r0 paneGroupsEnd=0,0.8.r1
+local 0024CC94 candidate=10,0.1.r0 found=1b,1.0.r0 index=b,0.2.r0 foundIndex=1d,0.2.r0
+local 0024CD94 lockNum=0,0.3.r0 lockState=9,0.0.r0 isStoreFailed=9,0.2.r12
+local 0024CDF8 lockState=7,0.0.r0 isStoreFailed=a,0.1.r2
+local 0024CEE8 dirtyMask=b20 context=0,0.4.r4 validMask=0,0.7.r5
+local 0024D124 message=b9c isDone=d,0.1.r0 isCopy=19,1.0.r1
+local 0024D1D8 position=b20 size=b18 frameBuffer=0,0.2.r4 graphics=0,0.12.r0
+local 0024D230 devicePosture=0,0.10.r2 frameBuffer=0,0.13.r1
+local 0024D320 ownerShader=in.0.r8 oldOwnerShader=0,0.4.r2 oldProgram=9,0.1.r1 isSameShader=c,0.0.r7 isUseGeometry=c,0.1.r6 isSameKind=c,0.3.r0 oldOwnerShaderOffset=11,0.3.r3 shaderCommandSize=26,0.0.r7 vertexBools=2f,0.7.r2 shaderBinary=2f,0.11.r8 vertexExe=2f,0.13.r1 vertexConstantNum=2f,0.15.r7 vertexConstants=2f,0.16.r12 vertexConstantIndex=2f,0.18.r0 vertexConstant=43,0.1.r1 geometryBools=65,0.3.r2 geometryExe=55,0.3.r1 geometryConstantNum=55,0.5.r6 geometryConstants=55,0.6.r12 geometryConstantIndex=69,0.0.r0 geometryConstant=5f,0.1.r1
+local 0024D4E8 referencedShader=b8 shaderObj=0,0.1.r0 target=0,0.2.r1
+local 0024D528 vertexViewCommand=6,0.4.r0 vertexProjectionCommand=6,0.15.r0 geometryViewCommand=6,0.26.r0 geometryProjectionCommand=6,0.36.r0
+local 0024D674 node=0,0.0.r5 byteIndex=11,0.0.r3
+local 0024DC00 direction=b20 constantColor5=b14 specialLight=b,1.0.r0
+local 0024DEE8 lineIter=b1030 entryIter=b1020 kind=b34 label=b24 lineInfo=0,0.10.r0 lineNum=f,0.1.r0 infoNum=f,0.3.r6 entries=14,0.2.r5 firstLineNum=14,0.5.r0 currentLineNum=1d,0.21.r0 entry=1d,0.15.r0 stageEntry=38,0.1.r0
+local 0024E41C lastDot=0,0.6.r4 lastSlash=0,0.9.r0
+local 0024E494 resAnim=0,0.5.r0
+local 0024E630 viewId=b8 result=7,1.0.r0
+local 0024EA1C soundId=b20 firstSoundId=0,0.4.r0
+local 0024EAD0 nwLayout=0,0.0.r0
+local 0024ED74 nwLayout=0,0.0.r0
+local 0024EB84 isEnd=b,0.0.r0
+local 0024EBCC joints=b10 resModel=0,0.3.r0 skeletonOffset=c,0.0.r3 jointDict=c,0.2.r2 resSkeleton=10,1.0.r0 jointDictOffset=12,0.1.r3
+local 0024EC78 value=b20
+local 0024EDD0 wrapper=0,0.0.r0
+local 0024EE5C item=0,0.5.r0 type=0,0.8.r12 entries=0,0.9.r2 valueOffset=0,0.10.r1 itemType=0,0.11.F0 wantedType=0,0.11.F1 rawValue=f,1.0.r1 isRead=16,1.0.r0
+local 0024EEDC hash=4,1.4.r2 itemIndex=b,1.0.r0 firstData=10,1.0.r12 loopData=1d,1.0.r1 itemWord=20,0.0.r12
+local 0024EFC4 controllerMgr=0,0.1.r1 wrapper=27,1.0.r0 node=a,0.3.r4 castWrapper=1b,0.1000.r0
+local 0024F0A8 hitGroup=d,1.0.r0
+local 0024F124 sensor=d,1.0.r5
+local 0024F33C stageIter=b1030 sizeMegaBytes=b38 stage=b34 heapSize=2b,0.11.r1
+local 0026FBE8 newAccesser=8,0.1.r0
+local 0030B898 frontDir=b20 reactionName=64,1.0.r1 isReceived=91,1.0.r0 hitCount=45,0.4.r0
+local 0030BB70 targetTrans=b38 moveDir=b2c diff=b20 trans=9,0.5.r0 nextKeyTrans=9,0.12.r0 transX=9,0.6.r1 targetX=9,0.13.r1 targetY=9,0.13.r2 targetZ=9,0.14.r0 diffX=9,0.24.s0 diffY=9,0.25.s1 diffZ=9,0.26.s2 moveX=3d,0.6.s0 moveY=3d,0.7.s1 moveZ=3d,0.9.s2 rate=3d,0.19.s16
+local 0030BD54 result=0,0.4.r0
+local 0030BE34 bodyAxis=b1024 bodyStart=b30 bodyDiff=b24 bodyEnd=b18 result=4,0.2.r0 playerTrans=c,0.22.r0 axisX=c,0.24.s2 axisY=c,0.46.G0 axisZ=c,0.29.s1 rate=c,0.43.s0
+local 0030BF70 frontDir=b38 dirToOther=b24 isTargetNerve=32,0.2.r0
+local 0030C0E4 quat=27,0.2.r5 keyQuat=27,0.5.r1
+local 0030C220 coinPos=b2c coinOffset=b50 jointMtx=11,0.5.r5 coinDir=b44 jointUp=b5c scaledUp=b38 jointBack=b80 scaledBack=b68 dirSum=b1068 upPart=b74 backPart=b8c
+local 00349D94 trans=7,0.5.r0 transX=7,0.6.r1 moveFrame=11,0.2.r0 rate=11,0.7.s16 nextKeyTrans=11,0.10.r5
+local 00349EB4 waitFrame=c,1.0.r0 isWaitEnd=d,0.2.r0
+local 00349F2C trans=7,0.5.r0 transX=7,0.6.r1 moveFrame=11,0.2.r0 rate=11,0.7.s16 nextKeyTrans=11,0.10.r5
+local 0034A018 waitFrame=c,1.0.r0
+local 00375400 frame=0,0.5.r0 keySpeed=a,0.1.s0 speed=12,0.2.s3 nextKeyTrans=12,0.0.r0 diffX=12,0.3.s0 diffY=12,0.4.s1 diffZ=12,0.5.s2
+local 00375494 vectors=b58 gravity=19,0.1.r0 gravity2=35,0.1.r0 gravity3=49,0.5.r0
+local 0024CE68 vecX=0,0.9.s0
+local 0024F1A8 accessor=0,0.2.r0

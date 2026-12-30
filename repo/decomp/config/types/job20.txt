@@ -1,0 +1,658 @@
+class C_003D7558 al::CollisionPartsKeeperOctree
+class S_001E5068 al::CollisionPartsOctreeNode
+class S_001FBC8C__ al::KCPrismData
+class S_001D0750_0 al::KCPrismHeader
+class S_001CFCA8___0 al::KCHitInfo
+class S_001CFCA8__ al::KCHitInfoBuffer
+class S_C_003CB2E4_10 PunpunStateMoveParam
+class S_00166A5C_1C_0 PunpunMovePoint
+class C_003CB3B8 StageStartParam
+class 003B9264 StartEventDoorNrvStart
+class 003B9254 StartEventDoorNrvStandBy
+class 003BC5C8 TentenGeneratorNrvWalk
+class 003BC5B8 TentenGeneratorNrvStandBy
+class 003C0C20 PackunTraceNrvWait
+class C_003CB7C0 BombHeiGenerator
+class 003BA750 BombHeiGeneratorNrvGenerate
+class C_003CB894 BunbunMysteryBox
+class S_C_003CB894_C8 BunbunMysteryBoxMoveParam
+class 003BA2D4 BunbunMysteryBoxNrvWait
+class 003BA2E4 BunbunMysteryBoxNrvSpinAttack
+class 003BA2F4 BunbunMysteryBoxNrvTired
+class 003BA304 BunbunMysteryBoxNrvPressDown
+class 003BA314 BunbunMysteryBoxNrvFireBallDown
+class 003BA324 BunbunMysteryBoxNrvTailDown
+class C_003CB92C al::CameraTower
+class C_003BD800 CollapseBreakMapPartsNrvBreak
+class 003BD854 CollapseMapPartsNrvWait
+class 003BD868 CollapseMapPartsNrvTouch
+class 003BD87C CollapseMapPartsNrvFallSign
+class C_003CB9EC CounterMarioInfo
+class 003B2210 CounterMarioInfoNrvHide
+class 003B2220 CounterMarioInfoNrvAppear
+class 003B2230 CounterMarioInfoNrvWait
+class 003B2240 CounterMarioInfoNrvFlash
+class 003B2250 CounterMarioInfoNrvEnd
+class C_003CBA3C CourseRoad
+class 003B8B40 CourseRoadNrvWait
+class C_003B6B50 CourseSelectWorldNrvOpenRoad
+class 003B6B40 CourseSelectWorldNrvWait
+class C_003B8D00 DemoEndRollNrvLetter
+class C_003CBB24 DemoOpening
+class 003B8E1C DemoOpeningNrvCut1
+class 003B8E2C DemoOpeningNrvWipeClose
+class 003B8E3C DemoOpeningNrvCut2
+class 003B8E4C DemoOpeningNrvPhoto
+class 003B8E5C DemoOpeningNrvPhotoEnd
+class 003B8E6C DemoOpeningNrvCut3
+class 003B8E7C DemoOpeningNrvEnd
+class 003AE1D0 ProductStateCourseSelectNrvLoad
+class 003AE1E0 ProductStateCourseSelectNrvLoadEnd
+class 003AE1F0 ProductStateCourseSelectNrvPlay
+class 003AE200 ProductStateCourseSelectNrvDestroy
+class 003AE210 ProductStateCourseSelectNrvLoadStageClear
+class 003AE220 ProductStateCourseSelectNrvLoadDemo
+class 003AE230 ProductStateCourseSelectNrvLoadMiss
+class 003AE280 ProductStateCourseSelectNrvChangePlayer
+class C_003B773C CourseSelectStateStartNrvStageClear
+class 003B8388 TitleSceneStateStreetPassNrvStart
+class C_003D469C BlockHelp
+class 003BD054 BlockHelpNrvWait
+class C_003CDF2C BlockStateRoulette
+class C_003C0FBC BlockStateRouletteNrvRoulette
+class C_003CE45C BlockQuestionFlying
+class 003BD110 BlockQuestionFlyingNrvStandBy
+class 003BD120 BlockQuestionFlyingNrvAppear
+class 003BD130 BlockQuestionFlyingNrvWait
+class 003BD140 BlockQuestionFlyingNrvMove
+class 003BD150 BlockQuestionFlyingNrvAppearItem
+class 003BD160 BlockQuestionFlyingNrvEnd
+class 003AE438 ProductStateKinopioHouseNrvLoad
+class 003AE448 ProductStateKinopioHouseNrvLoadEnd
+class 003AE458 ProductStateKinopioHouseNrvPlay
+class 003AE468 ProductStateKinopioHouseNrvDestroy
+class C_003CBB4C GoAndReturnParts
+class C_003BDDDC GoAndReturnPartsNrvGo
+class C_003BDE04 GoAndReturnPartsNrvReturn
+class C_003CBCC4 ItemStateMove
+class 003B9380 ItemStateMoveNrvMove
+class 003B9390 ItemStateMoveNrvLand
+class 003B93A0 ItemStateMoveNrvFall
+class S_00167CA4_ nw::gfx::ResGraphicsFile
+class S_00168758 nw::gfx::ResMaterial
+class C_003BDDC8 GoAndReturnPartsNrvActivate
+class C_003BDDF0 GoAndReturnPartsNrvGoEnd
+class C_003BDE18 GoAndReturnPartsNrvReturnEnd
+same S_001677AC al::CollisionParts
+same S_001CFCA8_ al::KCollisionServer
+same S_001D045C_ al::KCollisionServer
+same S_00333148 al::KCollisionServer
+same S_00332EF0 al::KCollisionServer
+same S_00332EF0_ al::KCPrismData
+same S_001DE634_ al::ArrowHitInfoPool
+same S_001E0FA4_ al::SphereHitInfoPool
+same S_001E7748 al::SphereHitInfoPool
+same S_001DE634 sead::ListImpl
+same S_001E4EF4 al::CollisionParts
+same S_001E5010 al::CollisionParts
+same S_00240DB8 sead::Vector3f
+same S_002435F0 sead::Vector3f
+same S_001676C4 al::SphereMoveHitInfo
+same S_00240DB8_ sead::BoundBox3f
+same S_002435F0_ sead::BoundBox3f
+same S_001DE634__ al::ArrowCheckInfo
+same S_001E0FA4__ al::SphereCheckInfo
+same S_001E7748_ al::SphereCheckInfo
+same S_00166A5C PunpunStateMove
+same S_C_003CB5BC_60 al::LiveActorGroup
+same S_0030A04C C_003D2ED0
+same S_001B521C ProductStateCourseSelect
+same S_001B577C ProductStateCourseSelect
+same S_0018C778 ProductStateCourseSelect
+same S_0018C9D8 C_003CE674
+same S_001B601C ProductStateKinopioHouse
+same S_0016C344 GoAndReturnParts
+same S_0017E484 ItemMoveParam
+same S_001685DC nw::gfx::ResMaterial
+same S_001684E8 al::ModelKeeper
+same S_00288398 GameDataCommon
+enum Library/Collision/CollisionLocation u8 { cCollisionLocation_None = 0, cCollisionLocation_Face = 1, cCollisionLocation_Edge1 = 2, cCollisionLocation_Edge2 = 3, cCollisionLocation_Edge3 = 4, cCollisionLocation_Corner1 = 5, cCollisionLocation_Corner2 = 6, cCollisionLocation_Corner3 = 7 }
+enum Sequence/CourseSelectReturnType s32 { cCourseSelectReturnType_None = 0, cCourseSelectReturnType_StageClear = 1, cCourseSelectReturnType_MysteryBoxClear = 2, cCourseSelectReturnType_MysteryBoxMiss = 3, cCourseSelectReturnType_KinopioHouse = 4, cCourseSelectReturnType_DokanAppear = 5 }
+enum Sequence/CourseSelectStartType s32 { cCourseSelectStartType_None = 0, cCourseSelectStartType_StageClear = 1, cCourseSelectStartType_MysteryBoxClear = 2, cCourseSelectStartType_MysteryBoxMiss = 3, cCourseSelectStartType_KinopioHouse = 4, cCourseSelectStartType_WorldJump = 5, cCourseSelectStartType_WorldChange = 6, cCourseSelectStartType_Opening = 7, cCourseSelectStartType_KoopaRunaway = 8, cCourseSelectStartType_DokanAppear = 9, cCourseSelectStartType_DokanOut = 10, cCourseSelectStartType_ChangePlayer = 11, cCourseSelectStartType_SpecialDokanMessage = 12 }
+enum MapObj/RouletteItem s32 { cRouletteItem_SuperStar = 0, cRouletteItem_KinokoSuper = 1, cRouletteItem_SuperLeaf = 2, cRouletteItem_FireFlower = 3, cRouletteItem_BoomerangFlower = 4 }
+enum MapObj/BlockQuestionFlyingType s32 { cBlockQuestionFlyingType_Question = 0, cBlockQuestionFlyingType_Roulette = 1 }
+struct sead::Vector3u C
+struct sead::BoundBox3f 18
+struct al::CheckInfoBase C
+struct al::SphereCheckInfo 10 al::CheckInfoBase
+struct al::ArrowCheckInfo 34 al::CheckInfoBase
+struct al::CollisionPartsOctreePoolNode 54
+struct StartEventDoorInfo C
+size al::CollisionPartsOctreeNode 4C
+size al::KCHitInfoBuffer 10
+size al::KCHitInfo C
+size al::KCPrismData 10
+size PunpunMovePoint 20
+file C_003D7558 Library/Collision/CollisionPartsKeeperOctree
+file F_001676A8 Library/Collision/SphereMoveHitInfo
+file F_00167744 Library/Collision/CollisionUtil
+file C_003CB2E4 Boss/PunpunStateMove
+file C_003CB3B8 Sequence/StageStartParam
+file StartEventDoor Demo/StartEventDoor
+file Chain MapObj/Chain
+file TentenGenerator Enemy/TentenGenerator
+file TransparentWall MapObj/TransparentWall
+file C_003CB6EC Enemy/WalkerStateFall
+file C_003CD798 Enemy/PackunTrace
+file C_003CB7C0 Enemy/BombHeiGenerator
+file F_00168C20 Enemy/BrosWeaponHolder
+file C_003CB858 Boss/BunbunStateBattleBase
+file C_003CB894 Boss/BunbunMysteryBox
+file C_003CB92C Library/Camera/CameraTower
+file C_003BD800 MapObj/CollapseMapPartsFallSign
+file F_00169E1C MapObj/CollapseMapPartsBreak
+file C_003CB9EC Layout/CounterMarioInfo
+file C_003CBA3C MapObj/CourseRoad
+file C_003B6B50 MapObj/CourseSelectWorldOpenRoad
+file C_003CD284 MapObj/CourseSelectWorld
+file C_003CBB24 Demo/DemoOpening
+file F_0016AB5C Save/CoursePresentEmpty
+file C_003D0CA4 Sequence/ProductStateCourseSelect
+file F_0016ACE4 Save/GameDataFileClear
+file C_003B773C Scene/CourseSelectStateStartStageClear
+file C_003D06F0 Scene/TitleSceneStateStreetPass
+file C_003D469C MapObj/BlockHelp
+file F_0016B680 Save/CourseOpen
+file F_0016BAFC Save/CourseCollectCoinNum
+file C_003CDF2C MapObj/BlockStateRoulette
+file F_0016BB74 Save/MysteryBoxFirstPlay
+file C_003CE45C MapObj/BlockQuestionFlying
+file F_0016BC80 Save/MysteryBoxMiss
+file F_0016BCD8 Save/MysteryBoxClear
+file F_0016BE68 Save/MysteryBoxStart
+file C_003D0CF4 Sequence/ProductStateKinopioHouse
+file F_0016BFF0 Save/CoursePresentReceived
+file C_003CBB4C MapObj/GoAndReturnParts
+file F_0016C344 MapObj/GoAndReturnPartsExeReturn
+file C_003CBC98 Enemy/HammerBrosHammerRelease
+file C_003CBCC4 Item/ItemStateMove
+file F_001678A8 Library/Resource/GraphicsFileSetup
+note al::CollisionPartsKeeperOctree All collision parts of a stage, sorted into a tree of boxes: each part lies in the smallest box that has it whole.
+note al::CollisionPartsOctreeNode A box of the tree; its eight children have half its size.
+note al::KCPrismData A triangle of a kcl file: a corner, its normal and those of its edges, as indexes.
+note al::KCHitInfoBuffer A ring buffer for the triangles that a check has hit.
+note 001DE634 Checks the collision parts of one box; the answer is how many triangles were hit.
+note 00336434 The box and all smaller ones inside that the arrow may touch.
+note 002409E0 Goes down to the smallest box that has the part whole, making boxes that aren't there yet.
+note 001E5068 Moves the parts of a box and its children; those that have left it have to find a new one.
+note 00333148 The answer is the nearest triangle.
+note 00249F14 The corner with this index (0 to 2): only the first is in the file.
+note PunpunStateMove Jumps from one place of the arena to another; the places are the objects linked to the boss.
+note PunpunMovePoint A place that Punpun can jump to.
+note 0016687C A linked object with Arg0 = 0 is never chosen; one with Arg1 set is only enabled later. Without links the boss stays where it is.
+note StageStartParam What the next stage is started with.
+note StartEventDoor The start of a course through a door, a pipe or Peepa's house: a sound, then the wipe opens.
+note TentenGenerator A row of ladybugs on a rail that all turn when one of them reaches its end.
+note 003BC5B8 Waits for switch A.
+note BombHeiGenerator Sends out a Bob-omb at a fixed interval, as long as one of its group isn't in use.
+note BunbunMysteryBox Boom Boom as an opponent in a mystery box: spins, gets tired, and is beaten with one hit.
+note al::CameraTower Goes around an axis, so that the player is between it and the camera; for climbing towers.
+note CounterMarioInfo How many lives are left, shown while the course select loads.
+note CourseRoad The way between two courses of a world map.
+note DemoEndRollNrvLetter Shows the letter until the player presses A.
+note DemoOpening The opening: three cuts, with the letter's photo after the second one.
+note 0016AB5C Whether the mystery box or the present of the Toad House there has been emptied.
+note ProductStateCourseSelect Loads and runs the course select; how it starts depends on what the player comes from.
+note ProductStateCourseSelectNrvLoadDemo Loads the scene in which Luigi is freed, after the last course of the first special world.
+note ProductStateCourseSelectNrvLoadMiss Loads while the number of lives left is shown.
+note 001B5B34 For the soft reset.
+note 0016ABF4 Sets the save file's flag for the world; the first one needs none.
+note 0016ACE4 With the last file goes what all files share, too.
+note 0016AD58 Whether the player has reached the top of the course's flagpole.
+note BlockHelp The blocks that help after many misses: the white Tanooki leaf after five, the P-Wing after ten.
+note 0025B500 Of the course's start and its checkpoint together.
+note 0016B680 Whether the course is open but not played yet, or can be opened with star medals.
+note 0016BAFC Three for a course, two for a long mystery box and one for a short one.
+note BlockStateRoulette The part of a roulette block that shows one item after another and gives the one that is shown when it is hit.
+note BlockQuestionFlying The winged blocks that fly along a rail: with one item, or as a roulette.
+note 0016BBC8 Whether the player starts from this checkpoint and has missed as often as makes the block appear.
+note 0016BEF4 Starts the play session of a mystery box.
+note ProductStateKinopioHouse Runs a Toad House, and the photo album that can be opened from it.
+note 001B62E0 For the soft reset.
+note 0016BFF0 Whether something from StreetPass waits in the mystery box or Toad House there.
+note GoAndReturnParts A platform that switch A sends along its key poses; it comes back by itself.
+note ItemStateMove How mushrooms walk: along the ground, down from an edge, and back from a wall.
+note 001678A8 The farthest corner of a box around the boxes of all meshes.
+note 00167CA4 Sends the textures and meshes to the memory area, and gives materials without a shader the one called "FastShader".
+note 001684E8 The model's first two materials become black with an alpha of 0.3.
+note 0017869C Two coins, left and right of the item.
+note CollapseMapPartsNrvFallSign Shakes until it falls, if there is no animation for it.
+note 001E5310 The boxes are taken from a pool; the depth limits how small they get.
+note 0016C2D0 Called when switch A comes on.
+field sead::Vector3u 0 u32 x
+field sead::Vector3u 4 u32 y
+field sead::Vector3u 8 u32 z
+field sead::BoundBox3f 0 sead::Vector3f mMin
+field sead::BoundBox3f C sead::Vector3f mMax
+field al::CheckInfoBase 0 const sead::Vector3f* mPosition
+field al::CheckInfoBase 4 const al::CollisionPartsFilterBase* mPartsFilter
+field al::CheckInfoBase 8 const al::TriangleFilterBase* mTriangleFilter
+field al::SphereCheckInfo C f32 mRadius
+field al::ArrowCheckInfo C const sead::Vector3f* mArrow
+field al::ArrowCheckInfo 10 sead::Vector3f mEnd
+field al::ArrowCheckInfo 1C sead::BoundBox3f mBox
+field al::SphereHitInfoPool 4 s32 mMaxHitInfoNum
+field al::SphereHitInfoPool C al::SphereHitInfo* mFreeHitInfo
+field al::ArrowHitInfoPool 4 s32 mMaxHitInfoNum
+field al::ArrowHitInfoPool C al::ArrowHitInfo* mFreeHitInfo
+field al::KCPrismData 0 f32 mHeight
+field al::KCPrismData 4 u16 mPositionIndex
+field al::KCPrismData 6 u16 mFaceNormalIndex
+field al::KCPrismData 8 u16 mEdgeNormal1Index
+field al::KCPrismData A u16 mEdgeNormal2Index
+field al::KCPrismData C u16 mEdgeNormal3Index
+field al::KCPrismData E u16 mAttributeIndex
+field al::KCHitInfo 0 const al::KCPrismData* mPrism
+field al::KCHitInfo 4 f32 mDistance
+field al::KCHitInfo 8 CollisionLocation mLocation
+field al::KCHitInfoBuffer 0 al::KCHitInfo* mBuffer
+field al::KCHitInfoBuffer 4 s32 mCapacity
+field al::KCHitInfoBuffer 8 s32 mHead
+field al::KCHitInfoBuffer C s32 mCount
+field al::KCPrismHeader 0 sead::Vector3f* mPositions
+field al::KCPrismHeader 4 sead::Vector3f* mNormals
+field al::KCPrismHeader 8 al::KCPrismData* mPrisms
+field al::KCPrismHeader C u8* mBlocks
+field al::KCPrismHeader 10 f32 mThickness
+field al::KCPrismHeader 14 sead::Vector3f mAreaMin
+field al::KCPrismHeader 20 u32 mAreaMaskX
+field al::KCPrismHeader 24 u32 mAreaMaskY
+field al::KCPrismHeader 28 u32 mAreaMaskZ
+field al::KCPrismHeader 2C s32 mBlockShift
+field al::KCPrismHeader 30 s32 mAreaShiftY
+field al::KCPrismHeader 34 s32 mAreaShiftZ
+field al::KCollisionServer 0 al::KCPrismHeader* mHeader
+field al::KCollisionServer 4 JMapInfo* mAttributeInfo
+field al::KCollisionServer 8 f32 mFarthestVertexDistance
+field al::CollisionParts 0 sead::ListNode mListNode
+field al::CollisionParts 8 al::CollisionParts* mListData
+field al::CollisionParts C sead::ListImpl* mList
+field al::CollisionParts 141 bool mIsJustValidated
+field al::CollisionPartsOctreeNode 0 al::CollisionPartsOctreeNode* mParent
+field al::CollisionPartsOctreeNode 4 al::CollisionPartsOctreeNode* mChildren[8]
+field al::CollisionPartsOctreeNode 24 sead::BoundBox3f mBox
+field al::CollisionPartsOctreeNode 3C s32 mDepth
+field al::CollisionPartsOctreeNode 40 sead::ListImpl mPartsList
+field al::CollisionPartsOctreePoolNode 0 al::CollisionPartsOctreeNode mNode
+field al::CollisionPartsOctreePoolNode 4C sead::ListNode mListNode
+field al::CollisionPartsKeeperOctree 4 sead::BoundBox3f mBox
+field al::CollisionPartsKeeperOctree 1C f32 mBoxSize
+field al::CollisionPartsKeeperOctree 20 al::CollisionPartsOctreeNode mRootNode
+field al::CollisionPartsKeeperOctree 6C sead::ListImpl mNodeList
+field al::CollisionPartsKeeperOctree 78 al::CollisionPartsOctreePoolNode* mFreeNodes
+field al::CollisionPartsKeeperOctree 7C al::CollisionPartsOctreePoolNode* mNodeBuffer
+field al::CollisionPartsKeeperOctree 80 s32 mMaxNodeNum
+field al::CollisionPartsKeeperOctree 84 sead::ListImpl mUnplacedList
+field al::CollisionPartsKeeperOctree 90 s32 mMaxDepth
+field al::CollisionPartsKeeperOctree 94 bool mIsInitEnd
+field al::ArrowHitInfo 84 u8 mHitLocation
+field PunpunMovePoint 0 sead::Vector3f mTrans
+field PunpunMovePoint C sead::Quatf mQuat
+field PunpunMovePoint 1C bool mIsEnable
+field PunpunMovePoint 1D bool mIsExcluded
+field PunpunStateMove C al::LiveActor* mActor
+field PunpunStateMove 10 PunpunStateMoveParam* mParam
+field PunpunStateMove 14 sead::PtrArrayImpl mPoints
+field PunpunStateMove 20 PunpunMovePoint** mCurrentPoint
+field PunpunStateMove 24 C_003D707C* mParabola
+field PunpunStateMove 28 PunpunBoomerang* mBoomerang
+field PunpunStateMove 2C bool mIsRecoverShell
+field StartEventDoorInfo 0 const char* mObjectName
+field StartEventDoorInfo 4 s32 mOpenStep
+field StartEventDoor 60 DualWipe* mWipe
+field StartEventDoor 64 s32 mOpenStep
+field TentenGenerator 60 al::LiveActorGroup* mTentenGroup
+field TentenGenerator 64 s32 mTentenNum
+field TentenGenerator 68 f32 mDistance
+field TentenGenerator 6C f32 mSpeed
+field TentenGenerator 70 sead::Vector3f mClippingCenter
+field TentenGenerator 7C s32 mColorOffset
+field TentenGenerator 80 s32 mOneUpType
+field C_003D2ED0 60 f32 mSpeed
+field C_003D2ED0 65 bool mIsOneUp
+field BombHeiGenerator 60 al::LiveActorGroup* mBombHeiGroup
+field BombHeiGenerator 64 s32 mBombHeiNum
+field BombHeiGenerator 68 s32 mInterval
+field BunbunMysteryBox 60 BunbunStateSpinAttack* mStateSpinAttack
+field BunbunMysteryBox 64 sead::Matrix34f mSpinWallHitMtxs[2]
+field BunbunMysteryBox C4 s32 mFireBallDamageNum
+field BunbunMysteryBox C8 BunbunMysteryBoxMoveParam* mMoveParam
+field BunbunMysteryBox CC const s32* mWaitTime
+field BunbunMysteryBox D0 const s32* mTiredTime
+field BunbunMysteryBox D4 ItemStateScale* mScaleState
+field BunbunMysteryBox D8 ItemStateScaleParam* mScaleParam
+field al::CameraTower 50 sead::Vector3f mTowerPosition
+field al::CameraTower 5C f32 mDistance
+field al::CameraTower 60 f32 mUpOffset
+field al::CameraTower 64 f32 mAngleV
+field al::CameraTower 68 bool mIsDistanceFix
+field al::CameraTower 6C f32 mLimitYMin
+field al::CameraTower 70 f32 mLimitYMax
+field DemoOpening 14 al::SimpleLayoutAppearWaitEnd* mGuideButton
+field DemoOpening 18 DualWipe* mBlackFade
+field DemoOpening 1C DualWipe* mWhiteFade
+field ProductStateCourseSelect 10 CourseSelectReturnType mReturnType
+field ProductStateCourseSelect 18 sead::FixedSafeString<64>* mDemoStageName
+field ProductStateCourseSelect 1C CourseSelectScene* mScene
+field ProductStateCourseSelect 20 DemoScene* mDemoScene
+field ProductStateCourseSelect 24 al::InitializeThread* mInitThread
+field ProductStateCourseSelect 28 C_003CE674* mStageClearInfo
+field ProductStateCourseSelect 2C CounterMarioInfo* mCounterMarioInfo
+field ProductStateCourseSelect 30 DualWipe* mMarioWipe
+field ProductStateCourseSelect 34 DualWipe* mLuigiWipe
+field ProductStateCourseSelect 38 al::AudioKeeper* mAudioKeeper
+field ProductStateCourseSelect 3C CourseSelectStartType mStartType
+field TitleSceneStateStreetPass 14 WindowConfirm* mWindowSetting
+field TitleSceneStateStreetPass 18 WindowConfirmSingle* mWindowBegin00
+field TitleSceneStateStreetPass 1C WindowConfirmSingle* mWindowBegin01
+field TitleSceneStateStreetPass 20 WindowConfirmSingle* mWindowBegin02
+field TitleSceneStateStreetPass 24 WindowConfirmSingle* mWindowSuccess
+field TitleSceneStateStreetPass 28 WindowConfirmSingle* mWindowWireless
+field TitleSceneStateStreetPass 2C WindowConfirmSingle* mWindowDisable
+field TitleSceneStateStreetPass 30 WindowConfirmSingle* mWindowMessageBoxFull
+field TitleSceneStateStreetPass 34 WindowConfirmSingle* mWindowParentalLock
+field TitleSceneStateStreetPass 38 WindowConfirmSingle* mWindowNotAvailable
+field GameDataCommon 39 bool mIsStreetPassSettingShown
+field BlockHelp 60 BlockStateItem* mStateBlockItem
+field BlockStateRoulette C al::MapObjActor* mActor
+field BlockStateRoulette 10 RouletteItem mItem
+field BlockStateRoulette 14 s32 mAppearDir
+field BlockStateRoulette 18 bool mIsAppearForward
+field BlockStateRoulette 1C s32 mShuffleSeIndex
+field BlockStateRoulette 20 al::PartsModel* mItemModels[5]
+field BlockStateRoulette 34 sead::Vector3f mShadowOffset
+field GameDataFile 12 s8 mPlayedMysteryBoxStageType
+field BlockQuestionFlying 60 BlockStateItem* mStateBlockItem
+field BlockQuestionFlying 64 BlockStateRoulette* mStateRoulette
+field BlockQuestionFlying 68 BlockEmpty* mBlockEmpty
+field BlockQuestionFlying 6C f32 mSpeed
+field BlockQuestionFlying 70 BlockQuestionFlyingType mType
+field BlockQuestionFlying 74 s32 mTimer
+field ProductStateKinopioHouse 14 C_003CD520* mScene
+field ProductStateKinopioHouse 18 PhotoAlbumScene* mPhotoAlbumScene
+field ProductStateKinopioHouse 1C C_003D45A0* mBookWipe
+field ProductStateKinopioHouse 20 al::InitializeThread* mInitThread
+field ProductStateKinopioHouse 24 al::Nerve* mNextNerve
+field ProductStateKinopioHouse 28 al::AudioKeeper* mAudioKeeper
+field ProductStateKinopioHouse 2C s32 mCheckpointIndex
+field GoAndReturnParts 60 al::KeyPoseKeeper* mKeyPoseKeeper
+field GoAndReturnParts 64 sead::Vector3f mClippingTrans
+field GoAndReturnParts 70 f32 mSpeed
+field GoAndReturnParts 74 s32 mMoveTime
+field GoAndReturnParts 78 s32 mWaitTime
+field GoAndReturnParts 7C s32 mMoveStep
+field ItemStateMove C al::LiveActor* mActor
+field ItemStateMove 10 const ItemMoveParam* mParam
+field al::Resource 98 nw::gfx::ResGraphicsFile* mGraphicsFile
+field al::Resource A0 u32 mMemoryArea
+field al::CameraTower 4C al::CameraVerticalAbsorber* mVerticalAbsorber
+field BunbunMysteryBoxMoveParam 0 f32 mMoveAccel
+field BunbunMysteryBoxMoveParam 4 f32 mGravity
+field BunbunMysteryBoxMoveParam 8 f32 mMoveFriction
+field BunbunMysteryBoxMoveParam C f32 mTurnSpeed
+slot al::CollisionPartsKeeperOctree 00 void endInit()
+slot al::CollisionPartsKeeperOctree 04 void addCollisionParts(al::CollisionParts* parts)
+slot al::CollisionPartsKeeperOctree 08 void connectToCollisionPartsList(al::CollisionParts* parts)
+slot al::CollisionPartsKeeperOctree 0C void disconnectToCollisionPartsList(al::CollisionParts* parts)
+slot al::CollisionPartsKeeperOctree 14 s32 checkStrikeSphere(al::SphereHitInfoPool* pool, const al::SphereCheckInfo& info, bool isMovingReaction)
+slot al::CollisionPartsKeeperOctree 18 s32 checkStrikeArrow(al::ArrowHitInfoPool* pool, const al::ArrowCheckInfo& info)
+slot al::CollisionPartsKeeperOctree 1C s32 checkStrikeSphereForPlayer(al::SphereHitInfoPool* pool, const al::SphereCheckInfo& info)
+slot al::CollisionPartsKeeperOctree 20 void movement()
+slot StageStartParam 04 s32 getScenario()
+slot StageStartParam 08 s32 getWorldIndex()
+slot StageStartParam 0C s32 getCourseIndex()
+slot StageStartParam 10 CourseType getCourseType()
+func 001E5310 al::CollisionPartsKeeperOctree::CollisionPartsKeeperOctree(s32 maxNodeNum, s32 maxDepth)
+func 001E5068 void al::CollisionPartsKeeperOctree::updateNode(al::CollisionPartsOctreeNode* node)
+func 002409E0 void al::CollisionPartsKeeperOctree::placeParts(al::CollisionPartsOctreeNode* node, al::CollisionParts* parts)
+func 00336300 bool al::CollisionPartsKeeperOctree::isInsideBox(const al::CollisionParts* parts, const sead::BoundBox3f& box)
+func 00336434 s32 al::CollisionPartsKeeperOctree::checkStrikeArrowNode(al::ArrowHitInfoPool* pool, const al::ArrowCheckInfo& info, al::CollisionPartsOctreeNode* node)
+func 002168D0 s32 al::CollisionPartsKeeperOctree::checkSphereNode(al::SphereHitInfoPool* pool, const al::SphereCheckInfo& info, al::CollisionPartsOctreeNode* node, s32 isMovingReaction, void* checkList)
+func 001DE634 s32 al::checkStrikeArrowList(al::ArrowHitInfoPool* pool, sead::ListImpl* partsList, const al::ArrowCheckInfo& info)
+func 001E0FA4 s32 al::checkStrikeSphereList(al::SphereHitInfoPool* pool, sead::ListImpl* partsList, const al::SphereCheckInfo& info, s32 isMovingReaction)
+func 001E7748 s32 al::checkStrikeSphereForPlayerList(al::SphereHitInfoPool* pool, sead::ListImpl* partsList, const al::SphereCheckInfo& info)
+func 00240D28 void al::addToCollisionPartsList(sead::ListImpl* partsList, al::CollisionParts* parts)
+func 001677AC bool al::isOutOfSphere(const al::CollisionParts* parts, const sead::Vector3f& position, f32 radius)
+func 002435F0 bool al::isInBox(const sead::Vector3f& position, const sead::BoundBox3f& box, f32 margin)
+func 00240DB8 void sead::BoundBox3f::set(const sead::Vector3f& center, f32 width, f32 height, f32 depth)
+func 0024336C bool al::checkHitSegmentSphere(const sead::Vector3f& center, const sead::Vector3f& start, const sead::Vector3f& end, sead::Vector3f* hitNormal, f32 radius, sead::Vector3f* hitPosition)
+func 001DEBD8 void al::CollisionParts::update()
+func 00331A9C s32 al::CollisionParts::checkStrikeArrow(al::ArrowHitInfoPool* pool, const sead::Vector3f& start, const sead::Vector3f& arrow, const al::TriangleFilterBase* triangleFilter)
+func 00331D04 s32 al::CollisionParts::checkStrikeSphere(al::SphereHitInfoPool* pool, const sead::Vector3f& position, s32 isMovingReaction, f32 radius, const al::TriangleFilterBase* triangleFilter)
+func 00331FA0 s32 al::CollisionParts::checkStrikeSphereCore(al::SphereHitInfoPool* pool, const sead::Vector3f& position, const sead::Vector3f& localPosition, f32 localRadius, const sead::Vector3f& movingReaction, const al::TriangleFilterBase* triangleFilter)
+func 003321CC s32 al::CollisionParts::checkStrikeSphereForPlayer(al::SphereHitInfoPool* pool, const sead::Vector3f& position, const al::TriangleFilterBase* triangleFilter, f32 radius)
+func 003323BC s32 al::CollisionParts::checkStrikeSphereForPlayerCore(al::SphereHitInfoPool* pool, const sead::Vector3f& position, const sead::Vector3f& localPosition, f32 localRadius, const sead::Vector3f& movingReaction, const al::TriangleFilterBase* triangleFilter)
+func 00249CDC void al::CollisionParts::calcCollidePosition(sead::Vector3f* position, const sead::Vector3f& localPosition, const al::KCPrismData* prism, CollisionLocation location)
+func 00216C58 void al::Triangle::fillData(al::CollisionParts* parts, const al::KCPrismData* prism)
+func 0024CD44 al::SphereHitInfo::SphereHitInfo()
+func 001676C4 al::SphereMoveHitInfo::SphereMoveHitInfo()
+func 001CFCA8 u32 al::KCollisionServer::checkSphere(const sead::Vector3f& position, u32 maxHitNum, al::KCHitInfoBuffer* hitInfos, f32 radius)
+func 001D045C u32 al::KCollisionServer::checkSphereForPlayer(const sead::Vector3f& position, u32 maxHitNum, al::KCHitInfoBuffer* hitInfos, f32 radius)
+func 00333148 const al::KCPrismData* al::KCollisionServer::checkArrow(const sead::Vector3f& start, const sead::Vector3f& arrow, al::KCHitInfoBuffer* hitInfos, u32* hitNum, u32 maxHitNum)
+func 00332EF0 bool al::KCollisionServer::hitArrow(const al::KCPrismData* prism, const sead::Vector3f& start, const sead::Vector3f& arrow, f32* rate, CollisionLocation* location)
+func 001CF7E8 bool al::KCollisionServer::hitSphere(const al::KCPrismData* prism, const sead::Vector3f& position, f32* depth, f32 radius, CollisionLocation* location)
+func 001CFF9C bool al::KCollisionServer::hitSphereForPlayer(const al::KCPrismData* prism, const sead::Vector3f& position, f32* depth, f32 radius, CollisionLocation* location)
+func 00333A6C bool al::KCollisionServer::calcBlockArea(sead::Vector3u* min, sead::Vector3u* max, const sead::Vector3f& minPosition, const sead::Vector3f& maxPosition)
+func 0024A0D8 const u16* al::KCollisionServer::searchBlock(s32* blockShift, const sead::Vector3u& position)
+func 00249F14 void al::KCollisionServer::getPosition(sead::Vector3f* position, const al::KCPrismData* prism, s32 index)
+func 00216D80 const sead::Vector3f& al::KCollisionServer::getNormal(u32 index)
+func 00333A0C const sead::Vector3f& al::KCollisionServer::getFaceNormal(const al::KCPrismData* prism)
+func 00333A24 const sead::Vector3f& al::KCollisionServer::getEdgeNormal1(const al::KCPrismData* prism)
+func 00333A3C const sead::Vector3f& al::KCollisionServer::getEdgeNormal2(const al::KCPrismData* prism)
+func 00333A54 const sead::Vector3f& al::KCollisionServer::getEdgeNormal3(const al::KCPrismData* prism)
+func 001676FC al::CollisionParts* al::getFirstCollisionPartsOnArrow(const sead::Vector3f& start, const sead::Vector3f& arrow, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter)
+func 00167744 bool al::getFirstSensorOnArrow(sead::Vector3f* hitPosition, al::HitSensor** sensor, const sead::Vector3f& start, const sead::Vector3f& arrow, const al::CollisionPartsFilterBase* partsFilter, const al::TriangleFilterBase* triangleFilter)
+func 0016687C void PunpunStateMove::initPoints(const al::ActorInitInfo& info)
+func 00166A5C void PunpunStateMove::enableAllPoints()
+func 0025CEF4 PunpunStateMove::PunpunStateMove(al::MapObjActor* actor, const al::ActorInitInfo& info, PunpunBoomerang* boomerang)
+func 00166AEC StageStartParam::StageStartParam()
+func 00166C98 StartEventDoor::StartEventDoor(const sead::SafeString& name)
+func 00167434 TentenGenerator::TentenGenerator(const sead::SafeString& name)
+func 0030A014 bool C_003D2ED0::isWalkEnd()
+func 0030A04C void C_003D2ED0::initOneUp(const al::ActorInitInfo& info)
+func 0030A350 void C_003D2ED0::startTurn()
+func 0030A35C void C_003D2ED0::startWalk()
+func 0030A368 void C_003D2ED0::setSpeed(const f32& speed)
+func 0016756C TransparentWall::TransparentWall(const sead::SafeString& name)
+func 00279244 PackunTrace::PackunTrace(const sead::SafeString& name)
+func 00168BD8 BombHeiGenerator::BombHeiGenerator(const sead::SafeString& name)
+func 00169454 BunbunMysteryBox::BunbunMysteryBox(const sead::SafeString& name)
+func 00169804 al::CameraTower::CameraTower(const char* name)
+func 00169DBC void CollapseMapParts::startBreak()
+func 00169D50 void CollapseMapParts::startFall()
+func 0016A084 CounterMarioInfo::CounterMarioInfo(const char* name, const al::LayoutInitInfo& info)
+func 0016A4B0 CourseRoad::CourseRoad()
+func 0016A450 void CourseRoad::setOpen(bool isOpen)
+func 0016A314 void CourseRoad::startOpen()
+func 00329828 bool CourseRoad::isWait()
+func 0016A388 void CourseRoad::initPlacement(s32 index, bool isOpen, bool isSpecial, f32 interval)
+func 0026AD28 bool isLastWorld(s32 worldIndex)
+func 001EC6B4 void al::setScaleX(al::LiveActor* actor, f32 scaleX)
+func 0016AB34 DemoOpening::DemoOpening(const char* stageName)
+func 00327B18 DemoSceneObjHolder* DemoBase::getSceneObjHolder()
+func 0016AB5C bool rp::isCoursePresentEmpty(s32 serialIndex)
+func 001B5B34 void ProductStateCourseSelect::reset()
+func 0016ABF4 void rp::openWorld(s32 worldIndex)
+func 0016AFF0 bool rp::isKinopioHousePresentTaken(s32 serialIndex)
+func 0017C6D0 void CourseSelectScene::startDokanAppear()
+func 0017C6F4 void CourseSelectScene::startStageClear()
+func 0017C718 void CourseSelectScene::startChangePlayer()
+func 0017C73C void CourseSelectScene::startKoopaRunaway()
+func 0017C760 void CourseSelectScene::startMysteryBoxMiss()
+func 0017C784 void CourseSelectScene::startKinopioHouse()
+func 0017C7A8 void CourseSelectScene::startMysteryBoxClear()
+func 0017C7CC void CourseSelectScene::startDokanOut()
+func 0017C988 void CourseSelectScene::startOpening()
+func 0017C9AC void CourseSelectScene::startWorldChange()
+func 0017C9D0 void CourseSelectScene::startSpecialDokanMessage()
+func 001B95E8 void CourseSelectStateStart::startDokanAppear()
+func 001B95FC void CourseSelectStateStart::startStageClear()
+func 001B9610 void CourseSelectStateStart::startChangePlayer()
+func 001B9624 void CourseSelectStateStart::startKoopaRunaway()
+func 001B9638 void CourseSelectStateStart::startMysteryBoxMiss()
+func 001B964C void CourseSelectStateStart::startKinopioHouse()
+func 001B9698 void CourseSelectStateStart::startMysteryBoxClear()
+func 001B96AC void CourseSelectStateStart::startDokanOut()
+func 001B96C0 void CourseSelectStateStart::startOpening()
+func 001B96D4 void CourseSelectStateStart::startWorldChange()
+func 001B96E8 void CourseSelectStateStart::startSpecialDokanMessage()
+func 0032B310 bool CourseSelectScene::isEndToTitle()
+func 0032B31C bool CourseSelectScene::isPlayerStageIn()
+func 0032EAE8 bool CourseSelectScene::isWorldJump()
+func 0032EAFC bool CourseSelectScene::isChangePlayer()
+func 0032EB10 bool CourseSelectScene::isEnterDokan()
+func 0032EB60 bool CourseSelectScene::isWorldChange()
+func 0032EB74 bool CourseSelectScene::isNextWorldAfterKoopa()
+func 0032EB24 bool CourseSelectStateExit::isPlayerStageIn()
+func 00183FB8 void WipeHolder::startCloseSpecialDokan()
+func 0018C9E4 void C_003CE674::reset()
+func 001BD348 bool rp::isPlayingBgm()
+func 0024F208 void al::MemorySystem::freeCourseSelectHeap()
+func 00251CB8 void rp::setPlayerCharacterLuigi(bool isLuigi)
+func 00251CD0 void al::destroyCourseSelectResource()
+func 0016AD58 bool rp::isGoalTop(s32 serialIndex)
+func 0016AF24 bool rp::isBestTimeUpdated()
+func 0016BCC0 void rp::resetBestTimeUpdated()
+func 0016AF38 void rp::setStreetPassSettingShown()
+func 0016BE24 bool rp::isStreetPassSettingShown()
+func 001A6190 TitleSceneStateStreetPass::TitleSceneStateStreetPass(TitleScene* scene, const al::LayoutInitInfo& info)
+func 002D143C WindowConfirm* rp::createWindowStreetPassSetting(const al::LayoutInitInfo& info)
+func 002D1A48 WindowConfirmSingle* rp::createWindowStreetPassBegin00(const al::LayoutInitInfo& info)
+func 002D1A90 WindowConfirmSingle* rp::createWindowStreetPassBegin01(const al::LayoutInitInfo& info)
+func 002D1AD8 WindowConfirmSingle* rp::createWindowStreetPassBegin02(const al::LayoutInitInfo& info)
+func 002D1B20 WindowConfirmSingle* rp::createWindowStreetPassDisable(const al::LayoutInitInfo& info)
+func 002D1B64 WindowConfirmSingle* rp::createWindowStreetPassSuccess(const al::LayoutInitInfo& info)
+func 002D1BA8 WindowConfirmSingle* rp::createWindowStreetPassWireless(const al::LayoutInitInfo& info)
+func 002D1C5C WindowConfirmSingle* rp::createWindowStreetPassNotAvailable(const al::LayoutInitInfo& info)
+func 002D1CAC WindowConfirmSingle* rp::createWindowStreetPassParentalLock(const al::LayoutInitInfo& info)
+func 002D1D00 WindowConfirmSingle* rp::createWindowStreetPassMessageBoxFull(const al::LayoutInitInfo& info)
+func 0031A618 BlockHelp::BlockHelp(const sead::SafeString& name)
+func 0016AF50 bool rp::isAppearBlockAssist(s32 checkpointIndex)
+func 0016B5E0 bool rp::isAppearBlockHelp(s32 checkpointIndex)
+func 0025B500 s32 GameDataFile::getMissNum(s32 serialIndex)
+func 0025B568 s32 GameDataFile::getMissNum(s32 serialIndex, s32 checkpointIndex)
+func 0025B5B8 s32 GameDataFile::getLastCourseIndex()
+func 0025B5A4 s32 rp::getLastCourseIndex()
+func 0016B680 bool rp::isCourseNew(s32 serialIndex)
+func 0016BAFC s32 rp::getCourseCollectCoinNum(s32 serialIndex)
+func 00187470 BlockStateRoulette::BlockStateRoulette(al::MapObjActor* actor, const al::ActorInitInfo& info, bool isFlying)
+func 00186D68 void BlockStateRoulette::appearItem()
+func 0018719C bool BlockStateRoulette::receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+func 001872CC void BlockStateRoulette::killItemModels()
+func 0018731C void BlockStateRoulette::exeRoulette()
+func 0032B97C bool BlockStateRoulette::isEnd()
+func 0016BB50 bool rp::isInSpecialWorld()
+func 00256AC4 al::PartsModel* al::createPartsModelByFixFile(al::LiveActor* actor, const al::ActorInitInfo& info, const char* name, const char* archiveName, const char* a5, const char* a6)
+func 0016BB74 bool rp::trySetPlayedMysteryBoxStageType(s32 stageType)
+func 0018C020 BlockQuestionFlying::BlockQuestionFlying(const sead::SafeString& name)
+func 0016BBC8 bool rp::isAppearByMissNum(s32 checkpointIndex, s32 interval)
+func 001D2C80 bool al::isOnStageSwitchAppear(const al::IUseStageSwitch* user)
+func 002CF4E4 void rp::appearItemSuperStar(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Quatf& quat)
+func 002D0DCC void rp::appearCountUpCoin(al::LiveActor* actor, const sead::Vector3f& trans)
+func 0016BC80 void rp::saveMysteryBoxMiss()
+func 0016BCD8 void rp::saveMysteryBoxClear()
+func 0016BE68 bool rp::isMysteryBoxOrPresentEmpty(s32 serialIndex)
+func 0016BEF4 MysteryBoxData* rp::openMysteryBox(s32 serialIndex)
+func 001B62E0 void ProductStateKinopioHouse::reset()
+func 0016BFB0 void rp::beginKinopioHousePresent(const char* stageName, s32 serialIndex)
+func 0025AE60 void PlaySession::begin(const char* stageName, s32 serialIndex, MysteryBoxData* mysteryBox)
+func 00319E60 void C_003D45A0::startOpen()
+func 00319EEC void C_003D45A0::reset()
+func 00375AE0 bool C_003D45A0::isOpenEnd()
+func 0032B39C bool C_003CD520::isEndToPhotoAlbum()
+func 0032B3A8 bool C_003CD520::isEndToCourseSelect()
+func 0016BFF0 bool rp::isExistCoursePresent(s32 serialIndex)
+func 0016C464 GoAndReturnParts::GoAndReturnParts(const sead::SafeString& name)
+func 0016C344 void GoAndReturnParts::exeReturn()
+func 002701F4 ItemStateMove::ItemStateMove(al::LiveActor* actor, const ItemMoveParam* param)
+func 0017E464 bool rp::isPlayingLandAction(const al::LiveActor* actor)
+func 0017E484 void rp::updateItemMove(al::LiveActor* actor, const ItemMoveParam* param)
+func 0017E5A8 bool rp::killItemByFloorCode(al::LiveActor* actor)
+func 001678A8 f32 al::calcModelBoundingRadius(al::LiveActor* actor)
+func 00167CA4 s32 al::setupGraphicsFile(const char* name, nw::gfx::ResGraphicsFile* file, al::LayoutAllocator* allocator, u32 memoryArea, nw::gfx::ResGraphicsFile* shaderFile)
+func 001684E8 void al::initShadowVolumeMaterial(al::ModelKeeper* modelKeeper)
+func 00168758 void al::initShadowVolumeMaterialFront(nw::gfx::ResMaterial* material)
+func 001685DC void al::initShadowVolumeMaterialBack(nw::gfx::ResMaterial* material)
+func 0017869C void BlockQuestionLong::appearCoins()
+func 003622A8 const char* GoAndReturnPartsNrvGo::getActionName()
+func 00362354 const char* GoAndReturnPartsNrvReturn::getActionName()
+func 00361564 const char* CollapseMapPartsNrvWait::getActionName()
+func 003615BC const char* CollapseMapPartsNrvTouch::getActionName()
+func 00361604 const char* CollapseMapPartsNrvFallSign::getActionName()
+func 0036C834 const char* CollapseBreakMapPartsNrvBreak::getActionName()
+func 00288398 void GameDataCommon::clear()
+var 004264CC al::KCHitInfoBuffer sKCHitInfoBuffer
+var 003B9218 StartEventDoorInfo sStartEventDoorInfos[3]
+local 0016687C linkNum=0,0.3.r0 selfPoint=8,0.8.r4 arg0=b28 arg1=b24 point=39,0.11.r0 pointsEnd=65,0.2.r2 trans=8,0.10.r0 quat=8,0.18.r0 pointNum=58,0.2.r1 selfPointNum=8,0.29.r0 enabledPoint=69,0.0.r1
+local 00166A5C point=3,0.0.r2
+local 00166AFC info=12,0.1.r0
+local 00166F40 objectName=b40 group=2e,0.21.r0 tenten=in.0.r6 colorIndex=88,0.14.r0 railPos=b3c
+local 001672B0 tenten=c,0.2.r6 isTurn=19,0.1.r7 walkIndex=19,0.2.r5 walkingTenten=1f,0.2.r6 turningTenten=4f,0.2.r6
+local 00167658 flows=0,0.4.r0
+local 00167744 isHit=0,0.13.r0
+local 001677AC radiusSum=0,0.4.s3 distX=0,0.6.s2 distY=f,0.1.s0 distZ=17,0.1.s1 partsY=0,0.5.s0 partsZ=0,0.8.s1 isOut=25,1.0.r0
+local 001684E8 resModel=0,0.3.r2 frontMaterial=a,1.0.r0 backMaterial=14,1.0.r0 resFront=b18 resBack=b14 resModel2=1c,0.7.r2 materialNum=1c,0.8.r3 material=2b,1.0.r0
+local 00168A64 group=0,0.20.r0 bombHeiGroup=1f,0.0.r6 bombHei=2a,1.0.r7
+local 00168C8C isReceived=99,0.1.r0 damageNum=7d,0.1.r0
+local 0016907C toOther=b30 gravity=3d,0.11.r0
+local 0016922C scaleParam=0,0.38.r0 spinAttack=3b,0.6.r0
+local 001694BC playerTrans=0,0.2.r1 upOffsetVec=b58 target=b64 towerToPlayerDir=b7c lookDir=b1070 cosAngleV=38,0.4.s17 sinAngleV=38,0.8.s18 cameraOffset=b34 lookTarget=b4c nextPosition=b88 limitMin=61,0.21.s1 limitMax=61,0.22.s2
+local 00169998 shakeOffset=b34 shakeTrans=b28 isFirst=0,0.2.r0
+local 00169E1C shake=15,0.8.s16
+local 00180D68 upDir=b50 arrow=b28 upOffset=b40 start=b34 trans=0,0.19.r5 connectedTrans=0,0.43.r0
+local 00180E40 randomDir=b18
+local 00180EEC quat=b18
+local 001C9968 newScale=a5,0.23.s4
+local 001CFCA8 hitNum=0,0.36.k-168 tallestBlock=0,0.34.k-160 prevBlock=0,0.37.r11 block=39,0.3.r0 prismIndex=9f,0.1.r4 stepZ=30,0.3.k-176 stepY=34,0.1.r8 maxRestY=34,0.3.k-172 blockSize=39,0.7.r1 restZ=39,0.13.r3 restX=39,0.14.r7 restY=39,0.17.r1 blockPos=bbc areaMin=b7c areaMax=b70 boxMax=b58 boxMin=b64 prism=5e,0.3.r0 distance=bc8 location=bc4 hitIndex=66,1.1.r9 bufferIndex=6e,0.2.r1 newIndex=8f,0.4.r0 hitInfo=96,0.2.r0
+local 001D045C hitNum=0,0.36.k-168 tallestBlock=0,0.34.k-160 prevBlock=0,0.37.r11 block=39,0.3.r0 prismIndex=9f,0.1.r4 stepZ=30,0.3.k-176 stepY=34,0.1.r8 maxRestY=34,0.3.k-172 blockSize=39,0.7.r1 restZ=39,0.13.r3 restX=39,0.14.r7 restY=39,0.17.r1 blockPos=bbc areaMin=b7c areaMax=b70 boxMax=b58 boxMin=b64 prism=5e,0.3.r0 distance=bc8 location=bc4 hitIndex=66,1.1.r9 bufferIndex=6e,0.2.r1 newIndex=8f,0.4.r0 hitInfo=96,0.2.r0
+local 001DE634 hitNum=0,0.4.r8 center=b3c parts=c,0.0.r5
+local 001E0FA4 hitNum=0,0.5.r8 parts=9,0.0.r7
+local 001E7748 hitNum=0,0.4.r8 parts=8,0.0.r7
+local 001E4EF4 center=b18 partsBox=b30 size=0,0.21.s0
+local 001E5068 parts=8,0.0.r5 partsX=e,0.1.s1 partsY=e,0.3.s2 partsZ=e,0.5.s4 child=3a,0.1.r1
+local 001E5174 size=0,0.5.s0 center=b28 parts=29,0.0.r2 partsList=33,0.0.r7
+local 001E5288 parts=a,0.0.r2 partsList=14,0.0.r7
+local 001E5310 nodes=36,0.2.r0 restNum=3f,1.1.r3 wordIndex=3f,1.0.r1
+local 0016A388 trans=b28
+local 0017DA6C courseId=b58 archiveNameBuffer=b98 archiveName=ba4 backGroundActor=44,0.1.r0 backGroundTrans=b50 serialIndex=6b,0.2.r0 course=6b,0.5.r6 newCourse=76,0.2.r11 collectCoinNum=7b,0.3.r6 courseTrans=b44 isSpecial=a6,0.3.r10 roadSerialIndex=d9,0.3.r8 road=be,0.0.r6
+local 0016A834 letter=8,0.0.r0 waitLetter=31,0.0.r0
+local 0016A9AC guideButton=0,0.10.r0
+local 0016AB5C courseId=b10
+local 0016ABF4 courseId=b20 flagName=b70 flagNameBuffer=b64 flagCourseId=b18 flag=2b,0.4.r4
+local 0016AFF0 courseId=b10
+local 0016AD58 courseId=b10 isTop=0,0.6.r0
+local 0016BAFC courseId=b10 coinNum=11,1.0.r0
+local 0016BB50 courseId=b10
+local 0016BE68 courseId=b10 presentCourseId=b1010
+local 0016BFF0 courseId=b18 presentCourseId=b1018
+local 0016BCD8 courseId=b20 collectCoinNum=1c,1.0.r5
+local 0016BEF4 stageName=0,0.8.r6
+local 001B4E18 bgmName=87,1.0.r0 bgmNameBuffer=b40
+local 001B5308 nextNerve=c,0.0.r6 isEnd=c,0.2.r7 demoName=b80 courseId=b28 demoStageName=8c,0.3.r0 isDemoPlayed=a4,0.11.r0
+local 001B58A0 demoStageName=0,0.2.r0
+local 001B591C serialIndex=3a,0.3.r0
+local 001A5F38 result=b,0.0.r0
+local 0016AF50 isCleared=0,0.9.r0
+local 0016B5E0 isCleared=0,0.9.r0
+local 0016B680 isNew=e,0.0.r0
+local 00187470 itemSet=b28 isForward=0,0.27.r0 superStarModel=51,0.10.r6 kinokoSuperModel=66,0.10.r6 superLeafModel=81,0.10.r6 fireFlowerModel=99,0.10.r6 boomerangFlowerModel=b2,0.10.r5
+local 0016BBC8 isAppear=d,1.0.r0
+local 0017869C coinTrans=b30
+local 00186D68 superStarTrans=b1028 kinokoSuperTrans=b2028 superLeafTrans=b3028 superLeafPopUpTrans=b4028 fireFlowerTrans=b5028 fireFlowerPopUpTrans=b6028 boomerangFlowerPopUpTrans=b7028
+local 0018719C actionName=2f,0.3.r1 isReceived=0,0.5.r0
+local 0018BC68 objectName=b20 stateItem=6b,0.7.r0 roulette=2e,0.26.r0 checkpointIndex=b30 interval=b2c
+local 0018BFA8 railPos=0,0.1.r0 trans=b18
+local 001B6078 serialIndex=8,0.1.r0 courseId=b18 isPresent=8,0.8.r0 scene=22,0.8.r0 initFunctor=b28
+local 0016C0B4 clippingRadius=b28 actorRadius=0,0.20.s0 radius=0,0.24.s0 startFunctor=b20
+local 0016C1A8 moveTime=8,0.6.r0 speed=11,0.1.s0 distance=1f,0.1.s0 moveStep=1f,0.5.r0 rate=29,0.3.s16 trans=29,0.5.r0 quat=29,0.10.r0
+local 0016C344 keyMoveTime=6,0.6.r0 keySpeed=f,0.1.s0 distance=1d,0.1.s0 moveStep=1d,0.5.r0 rate=27,0.3.s16 trans=27,0.5.r0 quat=27,0.10.r0

@@ -1,0 +1,990 @@
+class 003C6944 PlayerSound
+class 003C6978 PlayerInput
+class 003C6A14 PlayerModel
+class 003C6B44 TeresaGroup
+class 003C6BDC BalanceTruck
+class 003BC738 TeresaGroupNrvWait
+class 003BCE5C BalanceTruckNrvOnGround
+class 003BCE4C BalanceTruckNrvFall
+class 003BCE6C BalanceTruckNrvRail
+class 003C6AAC StickNeedle
+class 003C7664 PlayerBindPuppet
+class S_001814A4 PlayerParts
+class S_0019FB38 PlayerModelHideRequester
+class S_00181F08 PlayerInvincibleBlinker
+class S_001B4678 PlayerBindableSensorList
+class S_001B80EC PlayerWaterEffect
+class S_001BAFA8 PlayerMoveEffect
+class S_0015B7AC FootPrintController
+class S_00175520 PlayerLookAtController
+class S_00181D98 PlayerBinder
+class S_00198138 PlayerFigureStatus
+class S_00198828 PlayerLandTrigger
+class S_001A956C PlayerActionGraphBuilder
+class S_0018FA50 PlayerDamageJudge
+class S_0026DC84 PlayerCollisionHitIterator
+class S_001A81BC PlayerCeilingHitCounter
+class 003C7650 PlayerEffect
+class S_0013E068___ PlayerModelHideRequest
+class S_001B8A8C PlayerActionResetter
+class C_003F36B0 PlayerAction
+same S_00173604_0_4 C_003F36B0
+class S_00182038 PlayerBindFrameCounter
+class S_0019F994 PlayerLandListenerHolder
+class S_001B4D64 PlayerCountdown
+class 003CF144 PlayerStateInfo
+class C_003CF314 PlayerSuperStarDashCounter
+same S_00198558 PlayerSuperStarDashCounter
+class 003CC4B4 PlayerConst
+class 003CAAB4 PlayerConstLuigi
+class S_003EFF44 PlayerConstHolder
+class 003CE2A8 PlayerFigureBlinker
+class S_00217028 PlayerCollisionHit
+class 003CC3F8 PlayerActionNode
+class 003D0858 PlayerActionMultiConditionOr
+class 003CEDD0 EffectObjWaterColumn
+class 003CF8BC EffectObjBreathBubble
+class S_0014788C BlockRailRider
+class S_00197F3C PlayerJumpCounter
+same S_0027DEE8 C_003C6828
+same S_0013DE48 C_003CD9BC
+same S_001316F0 C_003C6828
+same S_00132A28 C_003C6828
+same S_00132B94 C_003C6828
+same S_00326A54 C_003C6828
+same S_00326B68 C_003C6828
+same S_00132D0C PlayerSound
+same S_00171CD4_C PlayerSound
+same S_00132D00 C_003CD9BC
+same S_001330F0 PlayerInput
+same S_001DEA24 al::HitSensor
+same S_001E726C al::HitSensor
+same S_001E95C8 al::HitSensor
+same S_0026E9E8 al::HitSensor
+same S_0026E994 al::HitSensor
+same S_0026E9CC al::HitSensor
+same S_001E881C al::HitSensor
+same S_001E79E8 al::HitSensor
+same S_0026E978 al::HitSensor
+same S_001E5780 al::HitSensor
+same S_001BF6E8 al::HitSensor
+same S_001302C4 al::HitSensor
+same S_001CD818 al::HitSensor
+same S_0013E03C al::HitSensor
+same S_001BB194 PlayerMoveEffect
+same S_00181EB8 PlayerBinder
+same S_00162930__ PlayerFigureStatus
+same S_00152788 PlayerProperty
+same S_00162930_ C_003C9200
+same S_0018F0EC C_003CE96C
+same S_0018201C C_003CFCEC
+same S_00171A70 C_003D0940
+same S_00162930 C_003D0968
+same S_00162930____ C_003CE29C
+same S_001814A4_34 C_003CE998
+same S_0018FB84 C_003CE998
+same S_0018201C_ C_003CF144
+same S_0018201C__ C_003CE2A8
+same S_00173B54 C_003D13E4
+same S_00197EE8_ C_003D15F0
+same S_00182E50 C_003CDA20
+same S_001814A4_B8 C_003D0C50
+same S_001814A4_9C C_003CE2C4
+same S_0018206C C_003CD98C
+same S_0018FDB0 C_003CE9A8
+same S_001B79A4 C_003D0C30
+same S_00173B54__ C_003CC4A8
+same S_00131AB4 PlayerActorInitInfo
+same S_00173F34 PlayerActionGraph
+same S_0026EAA4 PlayerFigureStatus
+same S_001B8A60 PlayerActionResetter
+same S_0026EAE4 PlayerAction
+same S_0019FC00 C_003CFD10
+same S_0018F120 PlayerAnimFrameCtrl
+same S_00173604_0 PlayerActionNode
+same S_0030A6EC C_003D2F68
+same S_00173B54_ PlayerJumpCounter
+same S_001D3564 al::BgmDirector
+same S_001D356C al::BgmLineDirector
+same S_0019F994_0 PlayerLandListenerList
+same S_0018EB9C C_003D1254
+same S_C_003C6828_13C C_003D04E8
+same S_0025E134 PlayerArchiveNames
+same S_003B95A4 PlayerAnimArchiveNames
+same S_001757D4 PlayerModel
+enum Player/PlayerFigure s32 { cPlayerFigure_Super = 0, cPlayerFigure_Mini = 1, cPlayerFigure_Fire = 2, cPlayerFigure_RaccoonDog = 3, cPlayerFigure_Boomerang = 4, cPlayerFigure_RaccoonDogSpecial = 5, cPlayerFigure_RaccoonDogWhite = 6, cPlayerFigure_Num = 7 }
+enum Player/PlayerMoveAnim s32 { cPlayerMoveAnim_None = -1, cPlayerMoveAnim_Walk = 0, cPlayerMoveAnim_Run = 1, cPlayerMoveAnim_Dash = 2, cPlayerMoveAnim_SuperStarDash = 3, cPlayerMoveAnim_DashStart = 4 }
+enum Player/PlayerSensorTrigger s32 { cPlayerSensorTrigger_Damage = 0, cPlayerSensorTrigger_Trample = 1, cPlayerSensorTrigger_UpperPunch = 2 }
+enum Player/PlayerCollisionTrigger s32 { cPlayerCollisionTrigger_RollingAttack13 = 0, cPlayerCollisionTrigger_RollingAttack14 = 1, cPlayerCollisionTrigger_UpperPunch = 2, cPlayerCollisionTrigger_Ceiling = 3, cPlayerCollisionTrigger_DamageFloor = 4 }
+struct FootPrintInfo 4
+struct PlayerBindableSensor 8
+struct PlayerActionEdge 18
+struct FootPrintTiming 10
+struct FootPrintAction 10
+struct PlayerLandListenerList 10
+struct PlayerHitSensorParam 10
+struct PlayerHitSensorParams 30
+struct PlayerArchiveNames 70
+struct PlayerAnimArchiveNames 20
+file C_003C6828 Player/PlayerActor
+file C_003C6944 Player/PlayerSound
+file C_003C6978 Player/PlayerInput
+file C_003C6A14 Player/PlayerModel
+file C_003C6B44 Enemy/TeresaGroup
+file C_003C6BDC MapObj/BalanceTruck
+file C_003C6AAC MapObj/StickNeedle
+file F_00132B94 Player/PlayerActorPuppet
+file F_0013435C MapObj/BalanceTruckGround
+file F_00134E04 MapObj/BalanceTruckFall
+note PlayerFigure The models that the player can have; Super is the big one without a power-up.
+note PlayerParts Everything that makes up the player besides its actor: properties, input, collision, action graph and the judges that are updated each frame.
+note PlayerModelHideRequester Hides the player's model, shadow and silhouette as long as anyone asks for it.
+note PlayerInvincibleBlinker Makes the model blink while damage doesn't count.
+note PlayerBindableSensorList The bindable sensors that the player touched in this frame, with how deep the player is in them.
+note PlayerWaterEffect Bubbles, water columns and ripples when the player is in water or goes in or out.
+note PlayerMoveEffect The effects of walking, running and dashing, and how the figure changes them.
+note FootPrintController Puts foot prints on the ground at the frames that the animation's file lists.
+note PlayerLookAtController Turns the head of the player's current model toward a point.
+note PlayerFigureStatus Which model the player has now and which one comes next. The state of a change is 0 for none, 1 without a sound, 2 by damage, 3 with blinking.
+note PlayerLandTrigger Tells in which frame the player lands.
+note 0018144C Takes the first node whose condition is met.
+note PlayerActionNode An action and the conditions under which another node follows it.
+note PlayerConst The numbers that make up how the player moves: sizes, speeds, times. Luigi has a table of his own.
+note PlayerFigureBlinker Shows the old and the new model in turn while the figure changes.
+note PlayerCollisionHit What the player's collision touched; floor code 1 hurts.
+note CollidedTriangleIterator Goes through the six places where the player can touch the ground, walls and ceiling.
+note 00133484 Works out where the stick and the buttons take the player, seen from the camera.
+note 001330F0 Pulls the stick's direction toward the nearest of eight.
+note 00133B58 Widens the ranges in which the stick counts as pushed straight to a side or straight up or down.
+note PlayerInput What the player's buttons and stick mean. X and Y dash, throw and attack, L and R squat; each meaning has a flag of its own.
+note PlayerCollisionHitIterator Goes through the six places where the player can touch the ground, walls and ceiling.
+note PlayerActionMultiConditionOr Is met when any of its conditions is; PlayerActionMultiCondition needs all of them.
+note PlayerActionEdge Leads from one node to the next when its condition is met.
+note 001B80EC In water a bubble comes out each time the player has moved far enough.
+note PlayerMoveAnim The animations that are blended while the player moves on the ground.
+note 0015B7AC Shows a foot print of the model that belongs to the ground's material and hides the oldest when there are too many.
+note StickNeedle A stick with needles that stays fixed to the ground it stands on and hurts whoever touches it.
+note TeresaGroup Creates the ghosts that are linked to it and gives them the linked areas.
+note BlockRailRider Moves along connected block rails, from one onto the next.
+note BalanceTruck A cart on rails that runs toward the side the player stands on; mRideSide is 1 at the front, -1 at the back.
+note PlayerJumpCounter How many jumps in a row the player has made, for the second and third jump; starts over when the player waits too long.
+note 002D0D80 Sets variable 1 of the sound sequences to -1; called while the player stands still.
+note PlayerSensorTrigger What happened to the player's sensors since the last frame.
+note PlayerCollisionTrigger What happened to the player's collision in this frame.
+note PlayerActionGraphBuilder Creates the player's actions, a node for each and the edges between them with their conditions.
+note PlayerActor Mario or Luigi. PlayerParts holds what makes the player move; the actor passes on messages, hit sensors, the camera's direction and the models.
+note PlayerHitSensorParams Where the hit sensors are and how big, for one figure of the player.
+note PlayerArchiveNames The names of the player's models: one set for Mario, one for Luigi.
+note PlayerAnimArchiveNames The names of what the player's models share: animations, effects and sounds.
+note PlayerStateInfo Answers questions about what the player is doing, mostly from the kind of the current action.
+note C_003CFCEC The time in which the player is invincible after touching a super star.
+note C_003CFD10 Where the camera is.
+field C_003C6828 8C al::HitSensor* mBindSensor
+field C_003C6828 90 al::HitSensor* mBodySensor
+field C_003C6828 124 al::HitSensor* mLookAtSensor
+field C_003C6828 128 s32 mLookAtFrame
+field C_003C6828 74 PlayerParts* mParts
+field C_003C6828 78 PlayerInput* mInput
+field C_003C6828 7C PlayerAnimator* mAnimator
+field C_003C6828 80 PlayerSound* mSound
+field C_003C6828 88 PlayerBindableSensorList* mBindableSensorList
+field C_003C6828 94 PlayerBindPuppet* mBindPuppet
+field C_003C6828 98 PlayerStateInfo* mStateInfo
+field C_003C6828 9C C_003CD978* mAreaChecker
+field C_003C6828 A0 C_003D0C94* mWaterHeightChecker
+field C_003C6828 A8 PlayerModelHideRequester* mModelHideRequester
+field C_003C6828 AC PlayerFigureBlinker* mFigureBlinker
+field C_003C6828 B0 PlayerInvincibleBlinker* mInvincibleBlinker
+field C_003C6828 B4 PlayerEffect* mEffect
+field C_003C6828 B8 sead::Vector3f mHeadSensorPosition
+field C_003C6828 C4 sead::Vector3f mBodySensorPosition
+field C_003C6828 D0 sead::Vector3f mFootSensorPosition
+field C_003C6828 E0 C_003D04D8* mFireBallHolder
+field C_003C6828 E4 C_003D0910* mBoomerang
+field C_003C6828 E8 s32 mTailAttackFlags
+field C_003C6828 EC s32 mIsTailAttack
+field C_003C6828 F0 s32 mTailAttackFrame
+field C_003C6828 F4 C_003CFD10* mCameraPosition
+field C_003C6828 FC C_003C9804* mTrampleCombo
+field C_003C6828 100 C_003D0804* mInvincibleCombo
+field C_003C6828 104 PlayerWaterEffect* mWaterEffect
+field C_003C6828 114 PlayerMoveEffect* mMoveEffect
+field C_003C6828 118 FootPrintController* mFootPrint
+field C_003C6828 11C FootPrintController* mFootPrintRaccoonDog
+field C_003C6828 120 PlayerLookAtController* mLookAtController
+field C_003C6828 13A bool mIsValidItemGet
+field PlayerActor 14C C_003D0F80* mHipDropMsgSender
+field C_003C6828 DC C_003D0B8C* mSoundNameWithMaterial
+field C_003C6828 10C C_003D0C78* mStatue
+field PlayerActor 108 C_003CF34C* mWaterFlow
+field PlayerActor 110 C_003D0C00* mCollisionMsgSender
+field PlayerActor 140 C_003CF334* mRollingChecker
+field C_003C6828 144 C_003D04CC* unk144
+field PlayerActor 148 C_003D13CC* mFloorTouchMsgSender
+field PlayerActor 150 C_003D0920* mTouchMsgSender
+field PlayerActor 154 C_003D13D8* mUpperPunchMsgSender
+field PlayerActor 158 C_003D0F9C* mRollingMsgSender
+field PlayerParts 0 PlayerProperty* mProperty
+field PlayerParts 4 C_003D112C* unk4
+field PlayerParts 8 C_003D0F58* unk8
+field PlayerParts C PlayerInput* mInput
+field PlayerParts 14 C_003C9200* mCollision
+field PlayerParts 18 C_003CE96C* mCollisionSizeChanger
+field PlayerParts 1C PlayerAnimator* mAnimator
+field PlayerParts 20 PlayerTrigger* mTrigger
+field PlayerParts 24 PlayerSound* mSound
+field PlayerParts 28 PlayerBinder* mBinder
+field PlayerParts 30 C_003CD978* mAreaChecker
+field PlayerParts 34 C_003CE998* mGroundHeightChecker
+field PlayerParts 38 C_003D0940* mDamageInvalidTimer
+field PlayerParts 40 PlayerFigureStatus* mFigureStatus
+field PlayerParts 48 PlayerActionGraph* mActionGraph
+field PlayerParts 4C IUsePlayerBind* mBindable
+field PlayerParts 50 C_003CD9A8* mDamageKeeper
+field PlayerParts 54 C_003CFCEC* mSuperStar
+field PlayerParts 58 C_003CB0CC* mAttack
+field PlayerParts 5C C_003CFD10* mCameraPosition
+field PlayerParts 60 PlayerEffect* mEffect
+field PlayerParts 64 bool mIsActionChanged
+field PlayerParts 68 C_003CE29C* mStandUpChecker
+field PlayerParts 70 PlayerLandTrigger* mLandTrigger
+field PlayerParts 7C C_003CF2E0* unk7C
+field PlayerParts 80 PlayerDamageJudge* mDamageJudge
+field PlayerParts 90 C_003CF34C* mWaterFlow
+field PlayerParts 94 C_003D0C94* mWaterHeightChecker
+field PlayerParts 98 C_003CD98C* mBodyTilt
+field PlayerParts 9C C_003CE2C4* unk9C
+field PlayerParts A0 C_003D13E4* mGroundSpeedAverage
+field PlayerParts A4 C_003D15F0* mJumpHeight
+field PlayerParts A8 C_003CDA20* mMiniEndTrigger
+field PlayerParts AC C_003D0968* mWearBox
+field PlayerParts B0 C_003D0C78* mStatue
+field PlayerParts B4 IUsePlayerHipDropLand* mHipDropListener
+field PlayerParts B8 C_003D0C50* unkB8
+field PlayerParts C0 C_003CE9A8* mFallDistance
+field PlayerParts C4 C_003D0C30* unkC4
+field PlayerParts C8 C_003CC4A8* mMoveDistance
+field PlayerParts D0 C_003CF304* unkD0
+field PlayerParts D4 PlayerCeilingHitCounter* mCeilingHitCounter
+field PlayerParts DC IUsePlayerTailAttack* mTailAttack
+field PlayerParts E0 PlayerCountdown* unkE0
+field PlayerParts E8 f32 unkE8
+field PlayerParts EC s32 mFrame
+field FootPrintInfo 0 al::ByamlIter* mIter
+field PlayerActionGraph 0 PlayerActionNode* mCurrentNode
+field PlayerActionGraph 4 PlayerActionNode* mNextNode
+field PlayerActionGraph 8 bool mIsNeedSetup
+field PlayerActionNode 4 PlayerAction* mAction
+field PlayerFigureStatus 0 PlayerFigure mFigure
+field PlayerFigureStatus 4 PlayerFigure mNextFigure
+field PlayerFigureStatus 14 PlayerSound* mSound
+field PlayerSound 4 PlayerModelHolder* mModelHolder
+field PlayerSound 8 PlayerInput* mInput
+field PlayerSound C f32 mLastMoveFrame
+field PlayerSound 10 bool mIsPowerUpInRoom
+field PlayerSound 11 bool mIsInWater
+field PlayerSound 12 bool mIsInWaterBefore
+field C_003CD9BC 10 PlayerModel* mModels[7]
+field C_003CD9BC 2C PlayerFigure mFigure
+field C_003CD9BC 34 al::JointLookAtController* mLookAtControllers[7]
+field C_003CD9BC 31 bool mIsHideModel
+field C_003CD9BC 32 bool mIsHideShadow
+field C_003CD9BC 33 bool mIsHideSilhouette
+field PlayerModel 60 s32 mSubActorNumMax
+field PlayerModel 64 s32 mSubActorNum
+field PlayerModel 68 al::LiveActor** mSubActors
+field PlayerModel 6C bool mIsValidMovement
+field PlayerAnimFrameCtrl 8C bool mIsLoop
+field PlayerAnimFrameCtrl 90 f32 mFrame
+field PlayerAnimFrameCtrl 94 f32 mFrameMax
+field PlayerAnimFrameCtrl 98 f32 mFrameRate
+field PlayerAnimFrameCtrl 9C bool mIsStart
+field PlayerAnimator 4 al::LiveActor* mActor
+field PlayerAnimator 8 PlayerModelHolder* mModelHolder
+field PlayerAnimator 10 PlayerAnimFrameCtrl* mAnimFrameCtrl
+field PlayerAnimator 14 bool mIsPlayingSubAnim
+field PlayerAnimator 16 bool mIsSetBlendWeight
+field PlayerAnimator 18 f32 mBlendWeight[5]
+field C_003CF144 4 PlayerParts* mParts
+field C_003CF144 8 PlayerActionGraph* mActionGraph
+field C_003CF144 C C_003C9200* mCollision
+field C_003CF144 10 PlayerBindFrameCounter* mBindFrameCounter
+field PlayerFigureStatus 10 u8 mChangeState
+field PlayerFigureStatus 11 u8 mAppliedChangeState
+field PlayerInvincibleBlinker 0 C_003D0940* mDamageInvalidTimer
+field PlayerInvincibleBlinker 4 PlayerFigureBlinker* mFigureBlinker
+field PlayerInvincibleBlinker 8 C_003CFCEC* mSuperStar
+field PlayerInvincibleBlinker C PlayerStateInfo* mStateInfo
+field PlayerInvincibleBlinker 10 PlayerFigureStatus* mFigureStatus
+field PlayerInvincibleBlinker 14 PlayerModelHideRequest* mHideRequest
+field PlayerInvincibleBlinker 18 u32 mFrame
+field PlayerModelHideRequest 4 bool mIsHide
+field PlayerModelHideRequest 8 sead::ListNode mListNode
+field PlayerModelHideRequester 10 IUsePlayerModelHide* mModelHolder
+field PlayerDamageJudge 0 PlayerActionGraph* mActionGraph
+field PlayerDamageJudge 4 PlayerTrigger* mTrigger
+field PlayerDamageJudge 8 C_003D0968* mWearBox
+field PlayerDamageJudge C C_003D0940* mDamageInvalidTimer
+field PlayerDamageJudge 10 PlayerEffect* mEffect
+field PlayerDamageJudge 14 C_003CD9A8* mDamageKeeper
+field PlayerLandTrigger 0 C_003C9200* mCollision
+field PlayerLandTrigger 4 bool mIsOnGroundBefore
+field PlayerLandTrigger 5 bool mIsLand
+field PlayerLandTrigger 6 bool mIsForceLand
+field PlayerJumpCounter 0 PlayerActionGraph* mActionGraph
+field PlayerJumpCounter 4 u32 mFrame
+field PlayerSuperStarDashCounter 4 u32 mFrame
+field PlayerSuperStarDashCounter 8 PlayerActionGraph* mActionGraph
+field PlayerSuperStarDashCounter C C_003CFCEC* mSuperStar
+field PlayerSuperStarDashCounter 10 PlayerInput* mInput
+field PlayerSuperStarDashCounter 14 PlayerProperty* mProperty
+field PlayerLandListenerHolder 4 PlayerLandTrigger* mLandTrigger
+field PlayerLandListenerHolder 8 PlayerTrigger* mTrigger
+field PlayerLandListenerHolder C PlayerActionGraph* mActionGraph
+field PlayerCeilingHitCounter 0 s32 mFrame
+field PlayerCountdown 0 s32 mFrame
+field PlayerActionResetter 0 PlayerActionGraph* mActionGraph
+field PlayerActionResetter 4 PlayerActionNode* mNode
+field PlayerActionResetter 8 PlayerLandTrigger* mLandTrigger
+field PlayerActionGraphBuilder 0 PlayerActionNode* mBindNode
+field PlayerActionGraphBuilder 8 PlayerActionNode* mResetNode
+field PlayerBinder 8 PlayerActionGraph* mActionGraph
+field PlayerBinder C PlayerActionNode* mBindNode
+field PlayerBinder 10 s32 mInterval
+field PlayerBindFrameCounter 0 PlayerActionGraph* mActionGraph
+field PlayerBindFrameCounter 4 u32 mFrame
+field PlayerParts 74 PlayerJumpCounter* mJumpCounter
+field PlayerParts 2C PlayerBindFrameCounter* mBindFrameCounter
+field PlayerParts 84 PlayerSuperStarDashCounter* mSuperStarDashCounter
+field PlayerParts 88 PlayerActionResetter* mActionResetter
+field PlayerParts CC PlayerLandListenerHolder* mLandListenerHolder
+field C_003CE998 4 PlayerArrowChecker* mArrowChecker
+field C_003CE998 8 bool mIsExistGround
+field C_003CE998 C f32 mHeight
+field C_003CDA20 4 PlayerFigureStatus* mFigureStatus
+field C_003CDA20 8 PlayerFigure mFigure
+field C_003CDA20 C bool mIsMiniEnd
+field C_003CC4A8 4 PlayerProperty* mProperty
+field C_003CC4A8 8 sead::Vector3f mPosition
+field C_003CC4A8 14 sead::Vector3f mMoveDistance
+field C_003CC4A8 20 bool mIsReset
+field C_003CE29C 8 PlayerProperty* mProperty
+field C_003CE29C 10 bool mIsExistSpace
+field PlayerDamageJudge 18 IUsePlayerDamage* mListener
+field PlayerBinder 0 IUsePlayerBind* mBindable
+field PlayerConstHolder 10 PlayerConst* mPlayerConst
+field C_003C6828 84 sead::LookAtCamera* mCamera
+field PlayerLookAtController 0 bool mIsActive
+field PlayerLookAtController 4 PlayerModelHolder* mModelHolder
+field PlayerBindableSensor 0 al::HitSensor* mSensor
+field PlayerBindableSensor 4 f32 mDepth
+field PlayerBindableSensorList 0 sead::PtrArrayImpl* mUsedList
+field PlayerBindableSensorList 4 sead::PtrArrayImpl* mFreeList
+field C_003CE2A8 4 PlayerFigureStatus* mFigureStatus
+field C_003CE2A8 8 PlayerModelHolder* mModelHolder
+field C_003CE2A8 C PlayerFigure mShownFigure
+field C_003CE2A8 10 PlayerFigure mFigure
+field C_003CE2A8 14 s32 mBlinkFrame
+field PlayerCollisionHit 0 sead::Vector3f mNormal
+field PlayerCollisionHit C s32 mFloorCode
+field PlayerInput C bool mIsMove
+field PlayerInput 10 sead::Vector3f mMoveInput
+field PlayerInput 1C sead::Vector3f mRawMoveInput
+field PlayerInput 28 sead::Vector2f mStick
+field PlayerInput 30 bool mIsHoldJump
+field PlayerInput 34 u32 mJumpTriggerFrame
+field PlayerInput 38 bool mIsValidJump
+field PlayerInput 39 bool mIsTriggerDash
+field PlayerInput 3A bool mIsHoldDash
+field PlayerInput 3B bool mIsTriggerSquat
+field PlayerInput 3C bool mIsHoldSquat
+field PlayerInput 3D bool mIsTriggerStatue
+field PlayerInput 3E bool mIsHoldStatue
+field PlayerInput 3F bool mIsTriggerThrow
+field PlayerInput 40 bool mIsTriggerTailAttack
+field PlayerInput 41 bool unk41
+field PlayerInput 42 bool unk42
+field PlayerInput 43 bool unk43
+field PlayerInput 44 bool unk44
+field PlayerInput 45 bool mIsHoldAction
+field PlayerInput 48 u32 mActionTriggerFrame
+field PlayerInput 54 s32 mInvalidFrame
+field PlayerInput 58 al::LiveActor* mActor
+field PlayerInput 5C C_003C9200* mCollision
+field PlayerInput 60 f32 mAlongWallRate
+field PlayerInput 64 s32 mAlongWallFrame
+field PlayerInput 68 bool mIsInvalidUntilOnGround
+field PlayerCollisionHitIterator 0 C_003C9200* mCollision
+field PlayerCollisionHitIterator 4 s32 mIndex
+field PlayerActionEdge 0 sead::ListNode mListNode
+field PlayerActionEdge 10 PlayerActionCondition* mCondition
+field PlayerActionEdge 14 PlayerActionNode* mNextNode
+field PlayerActionNode 8 sead::ListNode mEdgeList
+field PlayerActionNode 10 s32 mEdgeNum
+field PlayerWaterEffect 0 sead::PtrArrayImpl* mFreeBubbles
+field PlayerWaterEffect 4 sead::PtrArrayImpl* mLiveBubbles
+field PlayerWaterEffect 8 f32 mBubbleDistance
+field PlayerWaterEffect C s32 mBubbleIndex
+field PlayerWaterEffect 10 sead::PtrArrayImpl* mFreeWaterColumns
+field PlayerWaterEffect 14 sead::PtrArrayImpl* mLiveWaterColumns
+field PlayerWaterEffect 18 PlayerProperty* mProperty
+field PlayerWaterEffect 1C bool mIsInWater
+field PlayerWaterEffect 20 C_003D0C94* mWaterHeightChecker
+field PlayerWaterEffect 24 al::EffectObj* mRipple
+field PlayerMoveEffect 0 PlayerAnimator* mAnimator
+field PlayerMoveEffect 4 PlayerEffect* mEffect
+field PlayerMoveEffect 8 PlayerSound* mSound
+field PlayerMoveEffect C PlayerModelHolder* mModelHolder
+field PlayerMoveEffect 10 PlayerModel* mModel
+field PlayerMoveEffect 14 PlayerMoveAnim mMoveAnim
+field PlayerMoveEffect 18 bool mIsOnGround
+field PlayerMoveEffect 19 bool mIsOnGroundBefore
+field PlayerMoveEffect 1C s32 mLandFrame
+field PlayerMoveEffect 20 s32 mDashVoiceInterval
+field PlayerMoveEffect 24 bool mIsRequestDashSe
+field FootPrintTiming 0 s32 mFrame
+field FootPrintTiming 4 sead::Vector3f mOffset
+field FootPrintAction 0 const char* mActionName
+field FootPrintAction 4 s32 mTimingNumMax
+field FootPrintAction 8 s32 mTimingNum
+field FootPrintAction C FootPrintTiming* mTimings
+field FootPrintController 0 al::LiveActor* mActor
+field FootPrintController 4 al::ByamlIter* mIter
+field FootPrintController 8 s32 mActionNumMax
+field FootPrintController C s32 mActionNum
+field FootPrintController 10 FootPrintAction** mActions
+field FootPrintController 14 sead::ListNode mModelList
+field FootPrintController 1C s32 mModelNum
+field FootPrintController 20 s32 mModelListNodeOffset
+field FootPrintController 24 sead::PtrArrayImpl* mShownPrints
+field FootPrintController 28 const char* mLastActionName
+field FootPrintController 2C f32 mLastFrame
+field StickNeedle 60 al::MtxConnector* mMtxConnector
+field StickNeedle 64 sead::Vector3f mFixedTrans
+field StickNeedle 70 sead::Quatf mInitQuat
+field TeresaGroup 60 al::LiveActorGroup* mTeresaGroup
+field TeresaGroup 64 al::AreaObjGroup* mAreaGroup
+field BlockRailRider 0 BlockRail* mRail
+field BlockRailRider 4 f32 mCoord
+field BlockRailRider 8 bool mIsForward
+field BlockRailRider 9 bool mIsReachedTerminater
+field BalanceTruck 60 BlockRailRider* mBlockRailRider
+field BalanceTruck 64 al::SwitchKeepOnAreaGroup* mSwitchKeepOnAreaGroup
+field BalanceTruck 68 al::SwitchOnAreaGroup* mSwitchOnAreaGroup
+field BalanceTruck 6C sead::Quatf mInitQuat
+field BalanceTruck 7C sead::Vector3f mFallVelocity
+field BalanceTruck 88 f32 mTilt
+field BalanceTruck 8C f32 mBoardAngle
+field BalanceTruck 90 s32 mRideSide
+field BalanceTruck 94 s32 mRideSideBefore
+field BalanceTruck 98 s32 mRideFrame
+field BalanceTruck 9C f32 mSpeed
+field BalanceTruck A0 f32 mWheelAngleL
+field BalanceTruck A4 f32 mWheelAngleR
+field BalanceTruck A8 f32 mWheelSpeedL
+field BalanceTruck AC f32 mWheelSpeedR
+field BalanceTruck B0 s32 mTiltFrame
+field PlayerJumpCounter 8 s32 mCount
+field PlayerLandListenerList 0 sead::ListNode mList
+field PlayerLandListenerList 8 s32 mNum
+field PlayerLandListenerList C s32 mNodeOffset
+field PlayerLandListenerHolder 0 PlayerLandListenerList* mList
+field PlayerActionGraphBuilder 4 PlayerActionNode* unk4
+field PlayerActionGraphBuilder C PlayerActionNode* mMoveNode
+field PlayerActionGraphBuilder 1C PlayerActionNode* mSwimStandNode
+field PlayerActionGraphBuilder 20 PlayerActionNode* mSwimNode
+field PlayerParts 10 IUsePlayerInputFrame* mInputTriggerResetter
+field PlayerParts 6C C_003D0BE8* mBindPuppetInfo
+field PlayerParts BC C_003D1254* unkBC
+field PlayerParts E4 bool mIsFirstUpdate
+field PlayerParts F0 PlayerActionNode* mSwimStandNode
+field PlayerParts F4 PlayerActionNode* mSwimNode
+field PlayerParts 3C bool mIsRollingAttackAccepted
+field C_003CE29C 4 C_003D17A8* mSpaceChecker
+field PlayerStateInfo 14 PlayerFigureBlinker* mFigureBlinker
+field PlayerStateInfo 1C C_003CB0CC* mAttack
+field PlayerActor 13C C_003D04E8* mUpperPunchChecker
+field PlayerActor 12C sead::Vector3f mTailOffset
+field PlayerActor 139 bool mIsDamaged
+field PlayerHitSensorParam 0 sead::Vector3f mOffset
+field PlayerHitSensorParam C f32 mRadius
+field PlayerHitSensorParams 0 PlayerHitSensorParam mHead
+field PlayerHitSensorParams 10 PlayerHitSensorParam mBody
+field PlayerHitSensorParams 20 PlayerHitSensorParam mFoot
+field PlayerActorInitInfo 0 const PlayerArchiveNames* mArchiveNames
+field PlayerActorInitInfo 4 const PlayerAnimArchiveNames* mAnimArchiveNames
+field PlayerArchiveNames 0 const char* mSuper
+field PlayerArchiveNames 4 const char* mSuperSilhouette
+field PlayerArchiveNames 8 const char* mSuperSilhouetteCounterStop
+field PlayerArchiveNames C const char* mMini
+field PlayerArchiveNames 10 const char* mMiniSilhouette
+field PlayerArchiveNames 14 const char* mMiniSilhouetteCounterStop
+field PlayerArchiveNames 18 const char* mFire
+field PlayerArchiveNames 1C const char* mFireSilhouette
+field PlayerArchiveNames 20 const char* mRaccoonDog
+field PlayerArchiveNames 24 const char* mRaccoonDogSilhouette
+field PlayerArchiveNames 28 const char* mRaccoonDogTail
+field PlayerArchiveNames 2C const char* mBoomerang
+field PlayerArchiveNames 30 const char* mBoomerangSilhouette
+field PlayerArchiveNames 34 const char* mRaccoonDogSpecial
+field PlayerArchiveNames 38 const char* mRaccoonDogSpecialSilhouette
+field PlayerArchiveNames 3C const char* mRaccoonDogSpecialTail
+field PlayerArchiveNames 40 const char* mRaccoonDogWhite
+field PlayerArchiveNames 44 const char* mRaccoonDogWhiteSilhouette
+field PlayerArchiveNames 48 const char* mRaccoonDogWhiteTail
+field PlayerArchiveNames 4C const char* mHandL
+field PlayerArchiveNames 50 const char* mHandLControlName
+field PlayerArchiveNames 54 const char* mHandR
+field PlayerArchiveNames 58 const char* mHandRControlName
+field PlayerArchiveNames 5C const char* mMiniHandL
+field PlayerArchiveNames 60 const char* mMiniHandLControlName
+field PlayerArchiveNames 64 const char* mMiniHandR
+field PlayerArchiveNames 68 const char* mMiniHandRControlName
+field PlayerArchiveNames 6C const char* mStatue
+field PlayerAnimArchiveNames 0 const char* mAnim
+field PlayerAnimArchiveNames 4 const char* mMiniAnim
+field PlayerAnimArchiveNames 8 const char* mTailAnim
+field PlayerAnimArchiveNames C const char* mEffect
+field PlayerAnimArchiveNames 10 const char* mMiniEffect
+field PlayerAnimArchiveNames 14 const char* mSe
+field PlayerAnimArchiveNames 18 const char* mMiniSe
+field PlayerAnimArchiveNames 1C const char* mDemoAnim
+field PlayerStateInfo 18 bool mIsJump
+field PlayerStateInfo 19 bool mIsFallSlowly
+field C_003CFCEC 4 PlayerAnimator* mAnimator
+field C_003CFCEC 8 PlayerEffect* mEffect
+field C_003CFCEC C PlayerSound* mSound
+field C_003CFCEC 10 C_003D0940* mDamageInvalidTimer
+field C_003CFCEC 14 PlayerFigureStatus* mFigureStatus
+field C_003CFCEC 18 bool mIsPlayingBgm
+field C_003CFCEC 19 bool mIsActive
+field C_003CFCEC 1A bool mIsEnding
+field C_003CFCEC 1C s32 mRestFrame
+field C_003CFD10 4 sead::Vector3f mPosition
+field PlayerModelHideRequester 0 sead::ListNode mRequestList
+field PlayerModelHideRequester 8 s32 mRequestNum
+field PlayerModelHideRequester C s32 mNodeOffset
+field PlayerActionMultiCondition 4 sead::ListNode mConditionList
+field PlayerActionMultiCondition C s32 mConditionNum
+field PlayerActionMultiCondition 10 s32 mNodeOffset
+field PlayerActionMultiConditionOr 4 sead::ListNode mConditionList
+field PlayerActionMultiConditionOr C s32 mConditionNum
+field PlayerActionMultiConditionOr 10 s32 mNodeOffset
+slot PlayerAnimator 08 void startAnim(const sead::SafeString& name)
+slot PlayerAnimator 0C void setAnimRate(f32 rate)
+slot PlayerAnimator 10 void setAnimFrame(f32 frame)
+slot PlayerAnimator 14 bool isAnimEnd()
+slot PlayerAnimator 18 bool isAnim(const sead::SafeString& name)
+slot PlayerAnimator 20 f32 getAnimFrameMax()
+slot PlayerAnimator 28 void startSubAnim(const sead::SafeString& name)
+slot PlayerAnimator 2C void endSubAnim()
+slot PlayerAnimator 30 bool isSubAnimEnd()
+slot PlayerAnimator 34 bool isSubAnim(const sead::SafeString& name)
+slot PlayerAnimator 3C f32 getAnimFrameMaxByName(const sead::SafeString& name)
+slot PlayerAnimator 40 void startMclAnim(const sead::SafeString& name)
+slot PlayerAnimator 44 bool isMclAnimEnd()
+slot PlayerAnimator 48 void setBlendWeight(f32 weight0, f32 weight1, f32 weight2, f32 weight3, f32 weight4)
+slot PlayerAnimator 4C f32 getBlendWeight(s32 index)
+slot C_003CF144 00 bool isOnGround()
+slot C_003CF144 10 bool isBind()
+slot C_003CF144 2C bool isStatue()
+slot C_003C9200 24 bool isOnGround()
+slot PlayerConst 00 f32 getBodyHeight()
+slot PlayerConst 08 f32 getBodyRadius()
+slot PlayerConst 2C f32 getGroundCheckLength()
+slot PlayerConst BC f32 getCeilingHitFallSpeed()
+slot PlayerConst 2CC s32 getDamageInvalidFrame()
+slot PlayerConst 2D8 s32 getSuperStarDashFrameMax()
+slot PlayerConst 2E8 s32 getTailAttackStartFrame()
+slot PlayerConst 2EC s32 getTailAttackFrame()
+slot PlayerConst 2F0 s32 getTailAttackInterval()
+slot C_003C6828 60 void initPlayer(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo)
+slot PlayerFigureBlinker 00 bool isBlink()
+slot C_003C9200 18 void push(const sead::Vector3f& pushVec)
+slot C_003C9200 40 void getGroundHit(PlayerCollisionHit* hit)
+slot C_003C9200 4C void getCeilingHit(PlayerCollisionHit* hit)
+slot C_003C9200 30 bool isTouchCeiling()
+slot PlayerInput 08 bool isMove()
+slot PlayerInput 0C const sead::Vector3f& getMoveInput()
+slot PlayerInput 10 const sead::Vector3f& getRawMoveInput()
+slot PlayerInput 14 f32 getStickX()
+slot PlayerInput 18 f32 getStickY()
+slot PlayerInput 24 bool isJumpTriggeredRecently()
+slot PlayerInput 28 bool isHoldJump()
+slot PlayerInput 2C bool isTriggerDash()
+slot PlayerInput 30 bool isHoldDash()
+slot PlayerInput 34 bool isTriggerSquat()
+slot PlayerInput 38 bool isHoldSquat()
+slot PlayerInput 3C bool isTriggerStatue()
+slot PlayerInput 40 bool isHoldStatue()
+slot PlayerInput 44 bool isTriggerThrow()
+slot PlayerInput 48 bool isTriggerTailAttack()
+slot PlayerInput 4C bool vf4C()
+slot PlayerInput 50 bool vf50()
+slot PlayerInput 54 bool vf54()
+slot PlayerInput 58 bool vf58()
+slot PlayerInput 5C bool isActionTriggeredRecently()
+slot PlayerModelHolder 00 void changeFigure(const PlayerFigure& figure)
+slot PlayerModelHolder 18 bool isHideSilhouette()
+slot PlayerModelHolder 1C void hideShadow()
+slot PlayerModelHolder 20 void showShadow()
+slot PlayerSound 0C S_00278B90* startSe(const sead::SafeString& name)
+slot PlayerSound 10 S_00278B90* startSystemSe(s32 kind)
+slot PlayerSound 14 void holdSe(const sead::SafeString& name, s32 frame)
+slot PlayerSound 18 void stopSe(const sead::SafeString& name, s32 fadeFrame)
+slot PlayerSound 1C bool isInWater()
+slot PlayerSound 20 void clearPowerUpInRoom()
+slot PlayerSound 24 void init(PlayerModelHolder* modelHolder, PlayerInput* input)
+slot PlayerSound 28 void setPowerUpInRoom(bool isPowerUpInRoom)
+slot BlockRail 60 bool calcCrossRate(f32* outRate, const sead::Vector3f& start, const sead::Vector3f& end)
+slot BlockRail 64 f32 getLength()
+slot PlayerConst 88 u32 getJumpCountResetFrame()
+slot PlayerConst 8C u32 getJumpCountMax()
+slot PlayerStateInfo 08 bool isJumpStart()
+slot PlayerStateInfo 0C bool isBindAction()
+slot PlayerStateInfo 14 bool isBlinkFigure()
+slot PlayerStateInfo 18 bool isHipDrop()
+slot PlayerStateInfo 1C bool isSwim()
+slot PlayerStateInfo 20 bool isSwimSurface()
+slot PlayerStateInfo 28 bool isWallSlide()
+slot C_003CFCEC 00 bool isActive()
+slot C_003CD978 00 bool isInDeathArea(const sead::Vector3f& position)
+slot C_003CD978 04 bool isInWater(const sead::Vector3f& position)
+slot C_003CD978 08 bool isInWaterFall(const sead::Vector3f& position)
+slot C_003D0940 18 void start(u32 frame)
+slot C_003D0940 1C bool isInvalid()
+slot C_003CE96C 00 void changeSmall()
+slot C_003CE96C 04 void changeNormal()
+slot C_003CE96C 10 bool isSmall()
+slot C_003CD9A8 00 void damage()
+slot C_003CD9A8 04 void startInvalid()
+slot C_003CD9A8 08 bool isLastDamage()
+slot C_003D0968 04 bool isWear()
+slot C_003CE998 00 bool isExistGround()
+slot C_003CE998 04 f32 getHeight()
+slot C_003CFD10 00 const sead::Vector3f& getPosition()
+slot PlayerActionMultiConditionOr 0C void setup()
+func 0014F54C PlayerAnimator::PlayerAnimator(al::LiveActor* a1, C_003CD9BC* a2)
+func 0026E994 bool al::sendMsgPlayerTrample(al::HitSensor* receiver, al::HitSensor* sender)
+func 0026E9CC bool al::sendMsgPlayerHipDrop(al::HitSensor* receiver, al::HitSensor* sender)
+func 001E79E8 bool al::sendMsg7(al::HitSensor* receiver, al::HitSensor* sender)
+func 001E5780 bool al::sendMsg3(al::HitSensor* receiver, al::HitSensor* sender)
+func 001E881C bool al::sendMsg10(al::HitSensor* receiver, al::HitSensor* sender)
+func 001E95C8 bool al::sendMsg11(al::HitSensor* receiver, al::HitSensor* sender)
+func 0026E978 bool al::sendMsgPlayerStatueTouch(al::HitSensor* receiver, al::HitSensor* sender)
+func 001E726C bool al::sendMsg15(al::HitSensor* receiver, al::HitSensor* sender)
+func 001DEA24 bool rp::sendMsgItemGet(al::HitSensor* receiver, al::HitSensor* sender)
+func 001BF6E8 bool al::sendMsg62(al::HitSensor* receiver, al::HitSensor* sender)
+func 001CD818 void rp::sendMsgBindInit(al::HitSensor* receiver, al::HitSensor* sender)
+func 001D7A88 void al::sendMsg59(al::HitSensor* receiver, al::HitSensor* sender)
+func 0026E9B0 bool al::sendMsg9(al::HitSensor* receiver, al::HitSensor* sender)
+func 0026E95C bool al::sendMsgPlayerKick(al::HitSensor* receiver, al::HitSensor* sender)
+func 0026EA88 bool al::sendMsgPlayerInvincibleAttack(al::HitSensor* receiver, al::HitSensor* sender)
+func 001E34C0 void al::sendMsgPlayerTailAttack(al::HitSensor* receiver, al::HitSensor* sender)
+func 0026EC1C void al::sendMsg58(al::HitSensor* receiver, al::HitSensor* sender)
+func 001CD7DC bool al::isMsg42(u32 msg)
+func 001DD1E8 bool al::isMsg43(u32 msg)
+func 0027F1A0 bool al::isMsg53(u32 msg)
+func 0026EBF4 bool rp::isMsgEnemyAttack(u32 msg)
+func 001C2EC0 bool rp::isMsgBindEnd(u32 msg)
+func 0026EC08 bool al::isSensorEye(const al::HitSensor* sensor)
+func 0026E9FC bool al::isSensorBindable(const al::HitSensor* sensor)
+func 0026EA6C bool al::isSensorValid(const al::HitSensor* sensor)
+func 00332838 bool al::isExistSceneObj(s32 index)
+func 00184FFC const char* rp::getFootPrintAnimName(s32 index)
+func 00185038 const char* rp::getFootPrintAnimType(s32 index)
+func 001850D8 const char* rp::getFootPrintModelName(s32 index)
+func 00185114 s32 rp::getFootPrintNum()
+func 0018518C const char* rp::getFootPrintMaterialName(s32 index)
+func 001851C8 bool rp::isExistFootPrint()
+func 0032BD64 const char* FootPrintInfo::getAnimName(s32 index)
+func 0032BDE4 const char* FootPrintInfo::getAnimType(s32 index)
+func 0032BE64 const char* FootPrintInfo::getMaterialName(s32 index)
+func 0032BEEC s32 FootPrintInfo::getNum()
+func 0032BF3C bool FootPrintInfo::isExist()
+func 0032BF9C const char* FootPrintInfo::getModelName(s32 index)
+func 0026DD98 bool PlayerSound::isPassFrame(s32 frame)
+func 0026DE64 void PlayerMoveEffect::deleteEffect()
+func 0026EAE4 bool rp::isActionBind(const PlayerAction* action)
+func 00173F34 PlayerAction* PlayerActionGraph::getCurrentAction()
+func 00182038 void PlayerBindFrameCounter::update()
+func 00182060 PlayerBindFrameCounter::PlayerBindFrameCounter(PlayerActionGraph* actionGraph)
+func 0014F310 void PlayerAnimator::update()
+func 0018F120 void PlayerAnimFrameCtrl::updateFromActor(al::LiveActor* actor)
+func 0018F2C0 void PlayerAnimFrameCtrl::update()
+func 0018F350 PlayerAnimFrameCtrl::PlayerAnimFrameCtrl()
+func 00152788 PlayerProperty::PlayerProperty()
+func 00181D98 void PlayerBinder::update()
+func 00181E7C void PlayerBinder::endBind()
+func 00181F08 void PlayerInvincibleBlinker::update()
+func 0018201C PlayerInvincibleBlinker::PlayerInvincibleBlinker(C_003D0940* damageInvalidTimer, C_003CE2A8* a2, C_003CFCEC* superStar, PlayerStateInfo* stateInfo, PlayerFigureStatus* figureStatus, PlayerModelHideRequest* hideRequest)
+func 0019FB38 void PlayerModelHideRequester::update()
+func 0026E570 PlayerModelHideRequest* PlayerModelHideRequester::createRequest()
+func 0018FA50 void PlayerDamageJudge::update()
+func 0018FB68 PlayerDamageJudge::PlayerDamageJudge(PlayerActionGraph* actionGraph, PlayerTrigger* trigger, C_003D0968* wearBox, C_003D0940* damageInvalidTimer, PlayerEffect* effect, C_003CD9A8* damageKeeper)
+func 0018FB84 void C_003CE998::update(const sead::Vector3f& position, const sead::Vector3f& upVec)
+func 00198828 void PlayerLandTrigger::update()
+func 00198880 PlayerLandTrigger::PlayerLandTrigger(C_003C9200* collision)
+func 00197F3C void S_00197F3C::update()
+func 00198558 void PlayerSuperStarDashCounter::init(PlayerActionGraph* actionGraph, C_003CFCEC* superStar, PlayerInput* input, PlayerProperty* property)
+func 00198568 void PlayerSuperStarDashCounter::update()
+func 0019F994 void PlayerLandListenerHolder::update()
+func 0019FA90 PlayerLandListenerHolder::PlayerLandListenerHolder()
+func 001A81BC void PlayerCeilingHitCounter::update(const PlayerTrigger* trigger)
+func 001A820C PlayerCeilingHitCounter::PlayerCeilingHitCounter()
+func 001B4D64 void PlayerCountdown::update()
+func 001B4D78 PlayerCountdown::PlayerCountdown()
+func 001B8A60 void PlayerActionResetter::reset()
+func 001B8A8C PlayerActionResetter::PlayerActionResetter()
+func 001B4650 PlayerActionGraphBuilder::PlayerActionGraphBuilder()
+func 001A956C PlayerActionGraph* PlayerActionGraphBuilder::build(PlayerParts* parts)
+func 0019F674 void C_003CFCEC::update()
+func 00198138 PlayerFigureStatus::PlayerFigureStatus(PlayerSound* sound)
+func 0026E13C void PlayerFigureStatus::update()
+func 0026EAA4 bool PlayerFigureStatus::isRaccoonDog()
+func 001980F4 void PlayerFigureStatus::damage()
+func 001814A4 void PlayerParts::init()
+func 0018144C void PlayerActionGraph::findNextNode()
+func 001814AC void PlayerActionGraph::init()
+func 00181518 void PlayerActionGraph::moveCollision()
+func 00181550 PlayerActionGraph::PlayerActionGraph()
+func 00257788 bool PlayerActionGraph::tryChangeNode()
+func 0018A3BC void C_003CE29C::update()
+func 00182E50 void C_003CDA20::update()
+func 00175388 void C_003CC4A8::update()
+func 002CC994 void rp::createPlayerConst()
+func 002CE6F8 PlayerConstHolder* rp::getPlayerConstHolder()
+func 0026E1D4 PlayerConst* rp::getPlayerConst()
+func 002768A4 PlayerActor::PlayerActor(sead::LookAtCamera* camera)
+func 001310A8 void PlayerActor::updatePose()
+func 00131304 void PlayerActor::pushFromSensor(const al::HitSensor* other, const al::HitSensor* self, bool isStop, f32 pushMax)
+func 001318BC void PlayerActor::pushOutOfSensor(const al::HitSensor* other, const al::HitSensor* self)
+func 001314B0 void PlayerActor::createCollisionMsgSenders()
+func 001316F0 void PlayerActor::checkDamageFloor()
+func 00131A48 void rp::addPlayerInvincibleCombo(const al::HitSensor* playerSensor, const al::HitSensor* other)
+func 00175444 void PlayerActor::updateLookAt()
+func 00326A54 bool PlayerActor::isLostLookAtTarget()
+func 00326B68 bool PlayerActor::isHipDrop()
+func 0026E2C0 void PlayerActor::updateHitSensors()
+func 0026E5CC al::HitSensor* al::addHitSensorPlayer(al::LiveActor* actor, const char* name, s32 maxSensorNum, const sead::Vector3f& offset, f32 radius)
+func 001CD4C4 al::HitSensor* al::addHitSensorEye(al::LiveActor* actor, const char* name, s32 maxSensorNum, const sead::Vector3f& offset, f32 radius)
+func 001E6224 void al::initExecutorPlayer(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 001EBB08 void al::validateHitSensor(al::LiveActor* actor, const char* name)
+func 00132D0C void PlayerSound::update()
+func 001D578C void rp::setBgmInWater(bool isInWater)
+func 001EA608 void al::BgmLineDirector::setInWater(bool isInWater)
+func 0018B620 void al::WaterSoundModifier::setInWater(bool isInWater)
+func 002CF7C4 void rp::setShadowSizeRateInAir(al::LiveActor* actor)
+func 002D056C void rp::setShadowSizeRateOnGround(al::LiveActor* actor)
+func 001824B0 void PlayerModelHolder::invalidateMovement()
+func 00182544 void PlayerModelHolder::validateMovement()
+func 00175520 void PlayerLookAtController::validateKeepOutOfView()
+func 00175554 void PlayerLookAtController::invalidateKeepOutOfView()
+func 00175548 void PlayerLookAtController::activate()
+func 0017557C void PlayerLookAtController::setTarget(const sead::Vector3f& target)
+func 001755BC PlayerLookAtController::PlayerLookAtController()
+func 0026CBF0 void al::JointLookAtController::setTargetPos(const sead::Vector3f& targetPos)
+func 001B4678 al::HitSensor* PlayerBindableSensorList::get(s32 index)
+func 001B4698 void PlayerBindableSensorList::sort()
+func 001B46A8 void PlayerBindableSensorList::append(al::HitSensor* sensor, f32 depth)
+func 001B4700 PlayerBindableSensorList::PlayerBindableSensorList()
+func 002120FC void PlayerBindableSensorList::clear()
+func 00212154 s32 PlayerBindableSensorList::getNum()
+func 0019FBE0 PlayerModelHideRequester::PlayerModelHideRequester(IUsePlayerModelHide* modelHolder)
+func 0026E1E8 void C_003CE2A8::update()
+func 0018A500 void C_003CE2A8::init()
+func 00308A68 void PlayerParts::updateSound()
+func 00308C64 void PlayerParts::updateEffect()
+func 00308E84 void PlayerParts::hitCeiling(f32 fallSpeed)
+func 00308FB4 void PlayerParts::setDamageListener(IUsePlayerDamage* listener)
+func 00308FD0 void PlayerParts::updateCollisionSize()
+func 00309008 void PlayerParts::update()
+func 00196848 void PlayerStateInfo::update()
+func 0026DC84 void PlayerCollisionHitIterator::next()
+func 0026DC94 void PlayerCollisionHitIterator::get(PlayerCollisionHit* hit)
+func 0026DCF0 bool PlayerCollisionHitIterator::isCollided()
+func 0026DD4C bool PlayerCollisionHitIterator::isEnd()
+func 0026DD60 void PlayerCollisionHitIterator::init(C_003C9200* collision)
+func 0026DC40 bool rp::isInPlayerControlOffArea(const sead::Vector3f& position)
+func 00133484 void PlayerInput::update(const sead::Matrix34f& cameraPose)
+func 001332D4 bool PlayerInput::calcStickDirs(sead::Vector3f* frontDir, sead::Vector3f* sideDir, const sead::Matrix34f& cameraPose)
+func 001330F0 void PlayerInput::snapStick(sead::Vector2f* stick)
+func 001339B4 void PlayerInput::clear()
+func 00133A2C void PlayerInput::correctStick(sead::Vector2f* stick)
+func 00133B58 void PlayerInput::snapStickX(sead::Vector2f* stick)
+func 0026DC14 bool rp::isPadHoldJump(s32 port)
+func 0026DB90 bool rp::isPadHoldDash(s32 port)
+func 002CF620 bool rp::isPadTriggerAction(s32 port)
+func 002CEC94 bool rp::isPadHoldAction(s32 port)
+func 002CF150 bool rp::isPadTriggerSquat(s32 port)
+func 0026DBE8 bool rp::isPadHoldSquat(s32 port)
+func 002CF5F4 bool rp::isPadTriggerStatue(s32 port)
+func 002CEC68 bool rp::isPadHoldStatue(s32 port)
+func 002CF418 bool rp::isPadTriggerLR(s32 port)
+func 002CE9D0 bool rp::isPadHoldLR(s32 port)
+func 00225950 bool al::isPadTriggerR(s32 port)
+func 00225958 bool al::isPadTriggerL(s32 port)
+func 002D5338 bool al::isPadRelease(s32 port, u32 mask)
+func 002D5330 bool al::isPadReleaseX(s32 port)
+func 001C80F8 bool al::isPadReleaseY(s32 port)
+func 00251E20 void PlayerActionNode::appendEdge(PlayerActionCondition* condition, PlayerActionNode* nextNode)
+func 00252134 PlayerActionNode::PlayerActionNode(PlayerAction* action)
+func 00251F6C void PlayerActionMultiConditionOr::append(PlayerActionCondition* condition)
+func 00252000 void PlayerActionMultiCondition::append(PlayerActionCondition* condition)
+func 001B80EC void PlayerWaterEffect::updateBubble(bool isInWater)
+func 001B82DC void PlayerWaterEffect::updateWaterColumn(bool isInWater)
+func 001B8410 void PlayerWaterEffect::update()
+func 001B844C void PlayerWaterEffect::updateRipple()
+func 001B856C PlayerWaterEffect::PlayerWaterEffect(PlayerProperty* property, const al::ActorInitInfo& info, C_003D0C94* waterHeightChecker)
+func 001955A8 bool EffectObjWaterColumn::tryAppear(const sead::Vector3f& position, const sead::Vector3f& velocity)
+func 001BAFA8 void PlayerMoveEffect::emitEffect()
+func 001BB194 void PlayerMoveEffect::setOnGround(bool isOnGround)
+func 001BB1BC void PlayerMoveEffect::update()
+func 001BB390 PlayerMoveEffect::PlayerMoveEffect()
+func 0015B7AC void FootPrintController::put(const sead::Vector3f& offset)
+func 0015BC88 void FootPrintController::addModel(const al::ActorInitInfo& info, const char* materialName, const char* modelName, const char* animType, const char* animName)
+func 0015BE74 void FootPrintController::loadActions()
+func 0015C0D4 FootPrintTiming::FootPrintTiming()
+func 0015C0D8 void FootPrintController::update()
+func 0015C220 FootPrintController::FootPrintController(al::LiveActor* actor, const char* archiveName, FootPrintController* shareWith)
+func 001DD000 const char* rp::getFloorMaterialName(const al::Triangle& triangle)
+func 0025E244 PlayerModel::PlayerModel(const char* name, const char* archiveName, const char* silhouetteArchiveName, const char* animArchiveName, const char* effectName, const char* seName, const al::ActorInitInfo& info, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, s32 subActorNumMax)
+func 001E4A28 void PlayerModel::initExecutor(const al::ActorInitInfo& info)
+func 00133FBC StickNeedle::StickNeedle(const sead::SafeString& name)
+func 0013416C TeresaGroup::TeresaGroup(const sead::SafeString& name)
+func 0030A6EC void C_003D2F68::setAreaGroup(al::AreaObjGroup* areaGroup)
+func 0014788C void BlockRailRider::setRail(BlockRail* rail, f32 coord)
+func 001478A0 void BlockRailRider::move(sead::Vector3f* pos, sead::Vector3f* dir, f32 speed)
+func 00147ABC void BlockRailRider::reverse()
+func 00147AD4 BlockRailRider::BlockRailRider()
+func 00327AA8 bool BlockRailRider::isOnRail()
+func 002CCCEC bool BlockRailRider::trySetRailOnArrow(const sead::Vector3f& start, const sead::Vector3f& end)
+func 0026D19C bool BlockRailRider::calcPosAndDir(sead::Vector3f* pos, sead::Vector3f* dir)
+func 0026D6B8 void BalanceTruck::updateTilt()
+func 0013435C void BalanceTruck::exeOnGround()
+func 00134E04 void BalanceTruck::exeFall()
+func 00135418 BalanceTruck::BalanceTruck(const sead::SafeString& name)
+func 003376D8 bool al::isRailReachedStart(const al::LiveActor* actor)
+func 00337690 bool al::isRailReachedEnd(const al::LiveActor* actor)
+func 003376E4 bool al::RailRider::isReachedStart()
+func 0026D3C0 void al::SwitchKeepOnAreaGroup::update(const sead::Vector3f& position)
+func 0026D348 void al::SwitchOnAreaGroup::update(const sead::Vector3f& position)
+func 0026D8F0 void al::multVecPose(sead::Vector3f* outVec, const al::LiveActor* actor, const sead::Vector3f& vec)
+func 0026D92C bool al::isMsg60(u32 msg)
+func 001980CC PlayerJumpCounter::PlayerJumpCounter()
+func 00198090 void PlayerJumpCounter::countUp()
+func 001D3564 void al::BgmDirector::stopStarBgm(s32 fadeFrames)
+func 001D356C void al::BgmLineDirector::stopStarLine(s32 fadeFrames)
+func 00252F1C void al::stopStarBgm(s32 fadeFrames)
+func 0019FC00 void C_003CFD10::update(const sead::Matrix34f& cameraPose)
+func 001E1858 bool nw::snd::writeSequenceGlobalVariable(s32 varNo, s32 value)
+func 002D0D80 void rp::resetPlayerSeqVariable()
+func 0026E72C const sead::Vector3f& al::getRotate(const al::LiveActor* actor)
+func 0026E824 f32 asinF(f32 x)
+func 0036BC24 void rp::calcFigureAfterDamage(PlayerFigure* outFigure, s32 self, const PlayerFigure& figure)
+func 002187BC void PlayerLandListenerHolder::append(void* listener)
+func 0018A4D8 C_003CE29C::C_003CE29C(C_003D17A8* spaceChecker, PlayerProperty* property, PlayerFigureStatus* figureStatus)
+func 00309334 PlayerParts::PlayerParts(PlayerInput* input, IUsePlayerInputFrame* inputTriggerResetter, PlayerAnimator* animator, PlayerEffect* effect, PlayerSound* sound, IUsePlayerBind* bindable, C_003CD978* areaChecker, C_003D112C* a8, C_003D17A8* spaceChecker, C_003D0F58* a10, void* fireBallShooter, void* boomerangShooter, IUsePlayerTailAttack* tailAttack, C_003CFD10* cameraPosition, C_003D0BE8* bindPuppetInfo, C_003D092C* a16, C_003CF34C* waterFlow, void* a18, C_003D0C94* waterHeightChecker, C_003D0C78* statue, IUsePlayerHipDropLand* a21)
+func 00196CF0 PlayerStateInfo::PlayerStateInfo(PlayerParts* parts, PlayerActionGraph* actionGraph, C_003C9200* collision, PlayerFigureBlinker* figureBlinker, C_003CB0CC* attack)
+func 0026EBE0 void PlayerTrigger::set(PlayerSensorTrigger trigger)
+func 0026EA58 bool PlayerTrigger::isOn(PlayerSensorTrigger trigger)
+func 0026E7A4 void PlayerTrigger::set(PlayerCollisionTrigger trigger)
+func 0026EA38 bool PlayerTrigger::isOn(PlayerCollisionTrigger trigger)
+func 00182C10 PlayerModelHolder::PlayerModelHolder(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const sead::Vector3f* tailOffset)
+func 00173604 bool PlayerActionGraph::isCurrentActionBind()
+func 002605F8 const PlayerArchiveNames* rp::getPlayerArchiveNames()
+func 00260638 const PlayerAnimArchiveNames* rp::getPlayerAnimArchiveNames()
+func 0025E004 void PlayerModel::appendSubActor(al::LiveActor* subActor)
+func 001623C8 PlayerModel* rp::createPlayerModelSuper(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideShadow)
+func 00162228 PlayerModel* rp::createPlayerModelMini(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideShadow)
+func 00162074 PlayerModel* rp::createPlayerModelFire(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideShadow)
+func 001624C4 PlayerModel* rp::createPlayerModelBoomerang(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideShadow)
+func 00162564 PlayerModel* rp::createPlayerModelRaccoonDog(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideShadow, const sead::Vector3f* tailOffset)
+func 00162678 PlayerModel* rp::createPlayerModelRaccoonDogSpecial(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideShadow, const sead::Vector3f* tailOffset)
+func 00162114 PlayerModel* rp::createPlayerModelRaccoonDogWhite(const al::ActorInitInfo& info, const PlayerActorInitInfo& playerInfo, const sead::Vector3f& trans, const sead::Vector3f& rotate, C_003D0B8C* soundNameWithMaterial, const bool* isHideShadow, const sead::Vector3f* tailOffset)
+func 0025E134 PlayerModel* rp::appendPlayerHands(PlayerModel* model, const al::ActorInitInfo& info, const PlayerArchiveNames* archiveNames, const bool* isHideShadow)
+func 0019F950 C_003CFCEC::C_003CFCEC(PlayerAnimator* animator, PlayerEffect* effect, PlayerSound* sound, C_003D0940* damageInvalidTimer, PlayerFigureStatus* figureStatus)
+var 003EFF44 PlayerConstHolder* sPlayerConstHolder
+var 003EF268 PlayerHitSensorParams sPlayerHitSensorParams[7]
+var 003EF3B8 PlayerHitSensorParams sPlayerHitSensorParamsPole[7]
+var 003B94C4 PlayerArchiveNames sMarioArchiveNames
+var 003B9534 PlayerArchiveNames sLuigiArchiveNames
+var 003B95A4 PlayerAnimArchiveNames sPlayerAnimArchiveNames
+local 001302C4 isReceived=22,0.0.r0
+local 00130430 diffTmp=b4c diff=b58 oppositeGravity=4c,0.12.r0 heightDiff=4c,0.17.s17 radiusSum=e1,0.5.s17 diffX=e1,0.15.s0 diffY=101,0.19.G0 diffZ=e1,0.18.s2 frontVec=101,0.14.r0 footDiffY=154,0.9.r1 footDiffZ=154,0.9.r2 upVec=154,0.21.r0 isHipDropStart=27f,0.7.r0 isHipDropStart2=210,0.7.r0 trans=1fd,0.2.r0 headDiffY=2c1,0.9.r1 headDiffZ=2c1,0.9.r2 upVec2=2c1,0.20.r0 trans2=84,0.2.r0 lastDiffX=23,0.5.s16 lastDiffY=23,0.5.s17 lastDiffZ=23,0.5.s18 newDiffX=23,0.12.s3 newDiffY=23,0.15.s0 newDiffZ=23,0.15.s1
+local 001310A8 upVec=ba0 frontVec=b94 sideVec=b54 poseUpVec=b10a0 poseMtx=b88 offset=b34 transTmp=b28 trans=b48 frontX=0,0.13.r1 frontY=0,0.79.G0 m20=0,0.72.s16 m00=0,0.74.s17 absM20=0,0.75.s2 m10=0,0.76.s18 m21=0,0.77.s3 m22=0,0.78.s1 m02=59,0.3.s1 m01=59,0.4.s2 poseRotate=bb0 modelTransTmp=b1028 modelTrans=b1048
+local 00131304 diff=b38 pushVec=b44 pushDir=b50 pushVecTmp=b1038 upVec=0,0.7.r6 pushDistance=0,0.13.s16 diffX=0,0.24.s1 diffY=0,0.32.G0 diffZ=0,0.23.s0 horizontalX=26,0.4.s0 horizontalY=26,0.6.s1 horizontalZ=26,0.6.s2 backX=36,0.6.s1 backY=36,0.7.s2
+local 001316F0 hit=b28
+local 001318BC diffTmp=b38 diff=b68 verticalVec=b4c pushDir=b58 pushVecTmp=b1040 pushVec=b2c upVec=0,0.5.r5 radiusSum=0,0.11.s17 diffX=0,0.21.s2 diffY=0,0.31.G0 diffZ=0,0.23.s0 horizontalX=25,0.8.s0 horizontalY=25,0.10.s1 horizontalZ=25,0.10.s2 horizontalDistance=25,0.14.s16 pushDistance=25,0.16.s0 frontX=39,0.5.r1 frontY=39,0.5.r2 verticalX=42,0.0.s1 verticalY=42,0.2.s2 verticalZ=42,0.2.s3 horizontalRangeSquared=42,0.9.s1 overlap=50,0.1.s1 pushY=55,0.1.r1 pushZ=55,0.1.r2
+local 00131A48 invincibleCombo=11,0.0.r5 trans=11,0.2.r0
+local 00131AB4 rotate=0,0.22.r0 rotateX=0,0.23.r1 rotateY=0,0.23.r2 quatY=0,0.35.s1 quatZ=0,0.36.s3 quatX=0,0.37.s4 quatW=0,0.40.s5 frontTmpX=0,0.48.s6 frontTmpY=0,0.49.s7 frontTmpZ=0,0.50.s0 frontTmpW=0,0.51.s2 quatY2=0,0.68.s4 quatZ2=0,0.69.s1 quatX2=0,0.70.s2 quatW2=0,0.73.s3 upTmpX=0,0.81.s6 upTmpY=0,0.82.s5 upTmpZ=0,0.83.s0 upTmpW=0,0.84.s7 newInput=0,0.169.r0 newModelHolder=ca,0.2.r0 modelHolderMem=ca,0.3.r7 rotatePtr=d0,0.2.r6 transPtr=d0,0.6.r3 soundNameWithMaterial=d0,0.9.k-220 newModelHideRequester=df,0.2.r0 newStatue=176,0.2.r0 statueHideRequest=17d,0.1.r0 newParts=186,0.2.r0 partsMem=186,0.3.r12 property=1af,0.1.r9 trans=1af,0.3.r0 bindHideRequest=1ca,0.10.r9 newBindPuppet=1ca,0.12.r0 bindPuppetMem=1ca,0.13.r11 newFireBallHolder=1f4,0.3.r0 fireBallHolderMem=1f4,0.4.r6 newBoomerang=20d,0.3.r0 boomerangMem=20d,0.4.r12 newFigureBlinker=21c,0.3.r0 figureBlinkerMem=21c,0.4.r3 newStateInfo=229,0.3.r0 stateInfoMem=229,0.4.r6 blinkHideRequest=23b,0.7.r6 newInvincibleBlinker=23b,0.9.r0 invincibleBlinkerMem=23b,0.10.r7 damageInvalidTimer=24a,0.2.r1 stateInfo=24a,0.6.k-224 figureStatus=24a,0.7.k-220 newWaterEffect=255,0.2.r0 waterEffectMem=255,0.3.r12 isUseFootPrint=262,0.51.r0 footPrintNum=2b2,0.11.r0 animName=2c0,0.2.r7 animType=2c0,0.5.r6 modelName=2c0,0.8.r8 materialName=2c0,0.10.r0 animName2=2c0,0.27.r7 animType2=2c0,0.31.r6 raccoonDogModelName=2c0,0.35.r8 materialName2=2c0,0.37.r0 footPrintNum2=2c0,0.46.r0 spaceChecker=132,1.0.r9 bindPuppetInfoMem=13f,0.2.r0 bindPuppetInfo=145,1.0.r6 fireBallShooter=164,0.2.r0 boomerangShooter=16d,0.2.r0 newFireBallCreator=1fc,0.1.r0 fireBallCreatorMem=1fc,0.2.r12 arrowChecker=18d,0.13.r1
+local 00132A58 zeroVelocity=b18
+local 00132B94 isStarted=1c,0.7.r0
+local 00132C40 seName=c,1.0.r2 playSeName=1a,0.5000.r0 audioKeeper=10,0.7.r0
+local 00132D0C seName=b38 model=0,0.5.r5 frame=0,0.8.s19 frameRate=0,0.12.s18 isMove=0,0.18.r0 isDash=21,0.3.r0 walkPitchOffset=4a,0.2.s0 walkPitch=4a,0.6.s16 pitch=3b,0.2.s17 walkVolumeRate=59,0.4.s0 volume=64,0.0.s16 dashPitchOffset=2c,0.2.s0 dashPitch=2c,0.6.s16 dashVolumeOffset=3b,0.4.s0 isPassFrame0=6a,0.2.r0 isPassFrame15=a2,0.2.r0 isPassFrame5=af,0.2.r0 isPassFrame20=bc,0.2.r0 isInWaterNow=7d,0.2.r0 isSceneAudioReady=94,0.0.r0
+local 001326FC cameraPose=b78 cameraPoseCopy=b48 tailAttackStartFrame2=6b,0.4.r7 isOnGround=b6,0.4.r0 model=b6,0.9.r0 tailOffsetX=ab,0.2.r1 tailOffsetY=ab,0.2.r3
+local 001330F0 stickDir=b38 isZero=0,0.6.r0 dirX=b,0.5.s0 angle=19,0.0.s0 quadrant=19,0.8.s21 quadrantAngle=19,0.11.s16 axisRange=2c,1.0.s18 diagonalRange=2c,1.1.s0 nextAxisStart=31,0.0.s3 diagonalEnd=31,0.1.s2 snappedQuadrantAngle=36,1.0.s0 stickY=4c,0.2.s1 snappedAngle=4c,0.3.s18 stickX=4c,0.4.s0 stickLength=4c,0.7.s16 cosAngle=4c,0.9.s0 lastStickY=4c,0.13.G2
+local 001332D4 upVec=b30 cameraSideDir=b24 frontX=2f,0.16.s2 frontY=46,0.0.s2 frontZ=4d,0.0.s2 isValid=52,1.0.r0
+local 00133484 cameraDir=b8c hit=b68 hitIter=b28 stick=b48 frontDir=b40 sideDir=b34 frontMoveTmp=b1068 frontMove=ba0 sideMoveTmp=b2068 sideMove=b74 rawMove=b3068 correctedFrontMoveTmp=b4068 correctedFrontMove=b10a0 correctedSideMoveTmp=b5068 correctedSideMove=b80 correctedMove=b6068 newAlongWallRate=68,0.3.s0 isHoldJump=a0,0.1.r0 isHoldAction=d6,0.1.r0 rawMoveX=ef,0.22.r0 rawMoveY=ef,0.22.r1 rawMoveZ=ef,0.22.r2 moveX=ef,0.60.r0 moveY=ef,0.60.r1 moveZ=ef,0.60.r2 moveInputX=ef,0.70.s1 moveInputY=ef,0.71.s2
+local 00133A2C xSnappedStick=b18 stickRate=1b,0.6.s1 blendedY=1b,0.13.s0
+local 00133B58 stickDir=b20 dirX=a,0.5.s0 angle=18,0.0.s0 snappedAngle=1f,1.0.s17 backAngle=3f,0.4.s0 frontAngle=28,0.4.s0 stickX=4d,0.0.s0 stickY=4d,0.1.s1 stickLength=4d,0.4.s18 cosAngle=4d,0.6.s0 lastStickY=4d,0.10.G2 finalAngle=4d,0.12.s0
+local 00133E74 upDir=b24 trans=7,0.6.r5 upOffsetTmp=b18 upOffset=b48 startPosTmp=b1018 startPos=b3c arrowTmp=b2018 arrowX=7,0.27.r0 arrowY=7,0.27.r1 arrowZ=7,0.27.r2 arrow=b30
+local 00133F50 trans=0,0.4.r0 transX=0,0.5.r1 transY=0,0.5.r2 quat=0,0.12.r0 quatX=0,0.13.r1 quatY=0,0.13.r2 quatZ=0,0.13.r3
+local 00134020 teresaNum=0,0.9.r7 newTeresaGroup=0,0.19.r0 newTeresa=23,0.1.r0 teresa=23,0.2.r6
+local 001341A8 isFloorTouch=0,0.5.r0 isReceived=45,0.0.r0 isOnGround=4d,0.2.r0 isMyself=a,0.2.r0 riderTrans=18,0.1.r0 riderDiffY=20,0.12.s1 riderDiffZ=20,0.12.s2 frontY=20,0.14.s3 frontZ=20,0.14.s4 rideOffsetX=20,0.13.s0 rideOffset=20,0.18.s0 absRideOffset=20,0.22.s1
+local 0013435C trans=0,0.30.r0 lastTransX=0,0.31.r1 lastTransY=9f,0.2.G0 transPtr=0,0.42.r0 gravity=0,0.50.r0 gravity2=4e,0.1.r0 upY=4e,0.6.s0 upZ=4e,0.7.s2 absSpeed=9f,0.4.s1
+local 0013470C quat=3e,0.15.r0
+local 001348AC trans=7,0.1.r0 trans2=10,0.1.r0 wheelAngleL=16,0.5.s0 wheelAngleR=16,0.6.s1 absSpeed=16,0.26.s1 absSpeed2=35,0.2.s1 moveVolumeTmp=3b,0.0.s20 moveVolume=44,0.2.s26 leftVolumeTmp=4c,0.1.s20 leftVolume=56,0.2.s18 absWheelSpeedR=56,0.4.s6 rightVolume=65,1.0.s19 movePitchTmp=99,0.0.s21 movePitch=a3,0.1.s24 leftPitchTmp=a8,0.1.s1 leftPitch=a8,0.2.s20 rightPitch=b6,0.0.s21 moveSe=c1,0.7.r0 leftWheelSe=d5,0.7.r0 rightWheelSe=d5,0.24.r0 fallX=f7,0.0.s0 fallY=f7,0.3.s1 fallZ=f7,0.3.s2 fallSpeed=f7,0.6.s1 windVolume=103,0.0.s0 rideFrame=149,0.2.r0
+local 00134E04 wheelSpeedL=50,0.1.s17 wheelSpeedR=e,0.9.s0 fallX=e,0.30.s0 fallY=50,0.2.G0 fallZ=e,0.33.s2 fallSpeed=e,0.38.r0 landVelocityY=50,0.0.s16 absLandVelocityY=50,0.4.s0 landVolume=58,0.0.s0 transPtr=61,0.13.r0 railDirX=61,0.23.s3 railDirY=61,0.26.s0 railDirZ=61,0.26.s1 gravity=a6,0.1.r0 upX=a6,0.6.s1 upY=a6,0.7.s2
+local 001351B0 wheelOffsetL=b74 lastWheelPosL=b58 wheelOffsetR=b1074 lastWheelPosR=b4c railDir=b80 railDirPtr=3a,0.1.r0 frontDir=b1068 gravity=51,0.1.r0 upZ=51,0.5.s2 upY=51,0.6.s1 upVec=b28 wheelOffsetL2=b2074 wheelPosL=b40 wheelOffsetR2=b3074 wheelPosR=b34 wheelMoveL=b1028 wheelMoveR=b2028
+local 0014F310 sideDir=b18 cameraLookDir=b2c isMove=22,0.7.r0 isPlayingMove=2e,1.0.r0 model=33,0.6.r0 faceModel=40,0.4.r0 faceAnimName=40,0.3.r1 isBlink=46,0.1.r0 isSmile=3b,0.1.r0
+local 0015B7AC sideDir=b30 upDir=bcc frontDir=b70 actorTrans=0,0.13.r5 sideOffsetTmp=b84 sideOffsetY=0,0.18.r1 sideOffsetZ=0,0.18.r3 sideOffset=b90 sidePosTmp=b1084 sidePosY=0,0.27.r1 sidePosZ=0,0.27.r2 sidePos=b1a4 upOffsetTmp=b1b0 upOffset=be4 upPosTmp=b11b0 upPos=b198 frontOffsetTmp=b2084 frontOffsetY=0,0.54.r1 frontOffsetZ=0,0.54.r3 frontOffset=b18c printPosTmp=b3084 printPosY=0,0.62.r1 printPosZ=0,0.62.r2 printPos=b124 downZ=0,0.74.s2 downY=0,0.75.s1 downDir=b11a4 arrowTmp=b4084 arrowY=0,0.82.r1 arrowZ=0,0.82.r2 arrow=bd8 isHit=0,0.92.r0 actorMtx=b60 slopeQuat=b5080 isRotated=58,0.28.r0 slopeMtx=bc0 printMtx=b118 isFollowPos=7d,0.7.r9 modelNode=7d,0.11.r4 nextInfoNode=120,0.1.r0 infoNodeOffset=130,1.1.r6 printInfo=122,0.0.r5 floorMaterialName=8a,0.1.r0 isSameMaterial=8a,0.3.r0 printModel=a1,0.3.r0 shownPrint=a1,0.10.r3 animType=b5,0.0.r1 isMcl=b8,0.1.r0 isMtp=c5,0.2.r0 isMts=d3,0.2.r0 isSkl=ec,0.2.r0 isVis=fb,0.2.r0 nextIndex=106,0.1.r0 oldestPrint=111,1.0.r10
+local 0015BC88 modelNode=0,0.8.r4 newInfo=14,0.1.r0 modelNodeMem=30,0.1.r0 newModelNode=34,1.0.r5 firstInfo=3e,0.3.r0
+local 0015BE74 actionIter=b1040 timingListIter=b1038 timingIter=b1048 actionName=b30 timingNum=3a,0.1.r0 timings=3a,0.6.r0 offsetXPlace=61,0.1.r7 offsetYPlace=6d,0.1.r7 offsetZPlace=79,0.2.r7
+local 0015C0D8 actionName=0,0.3.r7 frame=10,0.3.s16 timingFrame=26,0.8.s1
+local 0015C220 newShownPrints=17,0.1.r0 newIter=2c,0.13.r0 iterMem=3f,0.2.r5 archiveIter=27,0.2.r5
+local 001814AC condition=11,0.1.r0
+local 0018144C condition=a,0.1.r0
+local 00182038 frame=0,0.3.r0
+local 001824B0 modelPlace=4,0.0.r5
+local 0018A3BC upVec=0,0.10.r7 checkRadius=0,0.12.s16 bodyHeight=0,0.17.s17 checkLength=0,0.26.s0 checkArrowTmp=b30 checkArrow=b48 radiusOffsetTmp=b1030 radiusOffset=b64 checkPosTmp=b2030 checkPos=b3c isExistSpace=3f,1.0.r0
+local 0018B620 paramTable=3,1.0.r8 param=22,0.1.r6 aboveWaterEmitter=22,0.4.r7 underWaterEmitter=22,0.13.r6 aboveWaterEmitter2=a,0.3.r6 underWaterEmitter2=a,0.13.r7 param2=a,0.10.r6
+local 0018F2C0 nextFrame=5,0.2.s0
+local 0018FA50 isBindAction=0,0.2.r0 isInvalid=10,0.3.r0 isWear=16,0.3.r0 isLastDamage=32,0.3.r0
+local 0018FB84 downZ=0,0.7.s2 downY=0,0.8.s1 downVec=b60 checkArrowTmp=b30 checkArrow=b3c startOffsetTmp=b1030 startOffset=b54 startPosTmp=b2030 startPos=b48 hitIndex=0,0.53.r5 hitDiff=b6c hitDiffX=3e,0.11.s0 hitDiffY=3e,0.16.G0 hitDiffZ=3e,0.11.s2 hitDistance=3e,0.15.s1
+local 001955A8 upOffset=b48 upperPosTmp=b24 upperPos=b3c upperPosY=24,0.11.G2 upperPosZ=0,0.11.r2 downOffset=b1048 lowerPosTmp=b1024 lowerPos=b30 lowerPosY=0,0.22.r1 lowerPosZ=0,0.22.r2 isAppeared=0,0.33.r0
+local 00197F3C count=5,0.3.F0
+local 00198568 horizontalVelocity=b30 velocityX=33,0.1.s0 velocityY=33,0.3.s1 velocityZ=33,0.3.s2 moveInputX=8b,0.4.s0 moveInputY=33,0.10.G0 moveInputZ=8b,0.7.s2 nextFrame=48,1.0.r0
+local 0019F994 node=2a,0.4.r4 listener=2f,0.0.r0
+local 0019FA90 newList=0,0.2.r0
+local 0019FB38 request=0,0.4.r4
+local 0019FC00 positionX=0,0.0.r2 positionY=0,0.1.r3
+local 001B4700 usedList=0,0.2.r0 newFreeList=b,0.2.r0 newSensor=2a,0.3.r1
+local 001B80EC bubble=0,0.2.r5 lastBubble=10,1.1.r0 deadBubble=1a,1.0.r1 velocityX=2c,0.2.s0 velocityY=2c,0.3.s2 velocityZ=2c,0.4.s1 restDistance=2c,0.12.s0 frontOffsetTmp=b20 frontOffset=b3c appearPosTmp=b1020 appearPos=b2c nextDistance=6b,0.4.r1
+local 001B82DC waterColumn=0,0.2.r5 lastWaterColumn=f,1.1.r0 deadWaterColumn=19,1.0.r1 isAppeared=36,0.3.r0
+local 001B844C surfaceOffsetTmp=b2c surfaceOffset=b38 surfacePosTmp=b48 surfacePos=b20
+local 001B856C newFreeBubbles=0,0.5.r0 newLiveBubbles=f,0.2.r0 newFreeWaterColumns=18,0.5.r0 newLiveWaterColumns=25,0.2.r0 newRipple=2f,0.6.r0 rippleMem=2f,0.8.r2 newBubble=4d,0.1.r0 bubble=57,0.0.r5 newWaterColumn=75,0.1.r0 waterColumn=7f,0.0.r5
+local 001BB1BC isNotMove=13,1.0.r0 moveAnim=20,0.1.r6 model=20,0.4.r7 weightMax=20,0.10.s16
+local 002187BC newNode=0,0.3.r0
+local 00251D58 first=2e,0.1.r8 last=1a,0.0.r9 lastSwap=12,0.2.r10 upIndex=17,0.0.r4 upItem=c,0.0.r7 upItemNext=12,0.1.r0 downIndex=1d,0.1.r4 downItem=20,0.0.r7 downItemBefore=26,0.1.r0
+local 00251E20 newEdge=0,0.4.r0 edgeList=d,0.1.r6
+local 00251F6C newNode=0,0.3.r0
+local 00252000 newNode=0,0.3.r0
+local 001A7288 isAnyMet=0,0.1.r7 node=f,0.1.r4 condition=6,0.0.r0 isConditionMet=6,0.3.r0
+local 001B8B74 isAllMet=0,0.1.r7 node=f,0.1.r4 condition=6,0.0.r0 isConditionMet=6,0.3.r0
+local 001A72E4 node=b,0.1.r4 condition=5,0.0.r0
+local 001B8BD0 node=b,0.1.r4 condition=5,0.0.r0
+local 00257788 condition=17,0.1.r0
+local 0026DC40 isInArea=0,0.6.r0
+local 0026DD98 currentFrame=0,0.7.s0
+local 0026DE2C actionName=7,0.0.r0
+local 0026E13C systemSeKind=e,0.5.r1
+local 0026E1E8 figure=b10 restFrame=f,0.0.r0 lastFrame=f,0.1.F0 patternFrame=12,0.0.r1
+local 0026E2C0 poseMtx=b68 sideVec=b38 trans=b2c animName=b20 params=0,0.7.r5 transPtr=22,0.27.r0 transX=22,0.28.r1 transY=22,0.28.r2
+local 0026E570 newRequest=0,0.2.r0
+local 0026E66C halfZ=0,0.4.s19 halfY=0,0.7.s20 halfX=0,0.12.s21 cosZ=0,0.9.s18 cosY=0,0.13.s17 cosX=0,0.18.s16 sinZ=0,0.22.s19 sinY=0,0.26.s20 sinX=0,0.27.s0
+local 00308A68 positionX=27,0.1.r1 positionY=27,0.1.r2 upVec=27,0.11.r7
+local 00308C64 upVec=13,0.10.r6 isInWaterFall=2c,0.4.r0
+local 00309008 isChanged=27,0.5.r0 isChangedAgain=39,0.3.r0 isRising=74,1.0.r6 limitFlags=78,1.0.r5 isUpperPunch=7f,0.6.r0 isTouchCeiling=99,0.3.r0
+local 00326A54 diff=b18 targetPosition=24,0.2.r5 diffX=24,0.11.s0 diffY=24,0.11.s1 diffZ=24,0.11.s2 isLost=3e,1.0.r0
+local 00326B68 hipDropName=b28 swimHipDropName=b20 swimDiveName=b18 isPlaying=18,0.7.r0

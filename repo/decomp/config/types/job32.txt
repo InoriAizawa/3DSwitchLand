@@ -1,0 +1,302 @@
+class 003D9AE4 sead::DirectResource
+class 003DA348 sead::ProcessMeterBarBase
+class S_002E03C4 sead::ProcessMeter
+class S_0036F188_ sead::TickSpan
+class S_0039AAAC sead::ProcessMeterSectionBuffer
+class 003DA3A4 sead::MultiProcessMeterBar3
+class S_00205ABC_ nw::anim::Hermite64Segment
+class S_00205ABC nw::anim::Hermite64Key
+class S_00205B94 nw::anim::Hermite48Segment
+class S_00205C4C nw::anim::UnifiedHermite96Segment
+class S_00205CFC nw::anim::UnifiedHermite48Segment
+class S_00205DC0_ nw::anim::UnifiedHermite32Segment
+class S_00205DC0 nw::anim::UnifiedHermite32Key
+class S_003E2E48_0 nngx::Program
+class S_0020F688 nngx::ShaderBinary
+class S_0020546C sead::SafeStringIterator
+same S_00222840 sead::ResourceMgr
+same S_002DBDA0 sead::FileLoadArg
+same S_002E372C_ sead::ResourceLoadArg
+same S_002E3644_ sead::ResourceLoadArg
+same S_002E3644__ sead::Decompressor
+same S_002E372C sead::DirectResource
+same S_002E3644 sead::DirectResource
+same S_002DA7E0 sead::ProcessMeter
+same S_002F3694 sead::TickSpan
+same S_0036F188 sead::TickTime
+same S_00205654 nw::ut::Rect
+same S_0039390C nw::anim::Hermite64Segment
+same S_00393F88 nw::anim::Hermite64Segment
+same S_003944DC nw::anim::Hermite64Segment
+same S_003938DC nw::anim::Hermite48Segment
+same S_00393EA0 nw::anim::Hermite48Segment
+same S_003943C4 nw::anim::Hermite48Segment
+same S_003938A4 nw::anim::UnifiedHermite48Segment
+same S_00393D48 nw::anim::UnifiedHermite48Segment
+same S_00394264 nw::anim::UnifiedHermite48Segment
+struct sead::ProcessMeterSection 28
+struct nw::anim::Hermite48Key 6
+struct nw::anim::UnifiedHermite96Key C
+struct nw::anim::UnifiedHermite48Key 6
+struct nngx::Shader 1C
+struct nngx::ShaderAttribute 8
+struct nngx::VertexAttribute C
+struct nngx::AttributeBinding C
+size sead::TickTime 8
+size sead::ProcessMeterBarBase 70
+size nw::anim::Hermite64Key 8
+size nw::anim::UnifiedHermite32Key 4
+size nw::anim::UnifiedHermite96Segment 14
+size nngx::Program E9C
+size nngx::ShaderBinary 24
+size sead::SafeStringIterator C
+file C_003D9D60 Library/Sead/ResourceFactory
+file C_003DA348 Library/Sead/ProcessMeter
+file F_0020546C Library/Nn/NngxProgram
+note sead::DirectResource A resource that is its file's data; bit 0 of mSettingFlags says that the data has to be freed.
+note sead::ProcessMeterBarBase One line of the process meter: how long the parts of a frame's work took, one color for each part.
+note sead::ProcessMeterSection One measured stretch of time; mParentIndex is the section that it lies in, or -1.
+note nngx::Program An OpenGL program: the attached shaders, its uniforms, and the values of the registers that come from them.
+note nngx::Shader An OpenGL shader object: one executable of a shader binary.
+note nngx::ShaderBinary The contents of one shader file; the shaders that were loaded from it share it.
+note nngx::UniformInfo A uniform's location, the offset of its name, and how its values are kept.
+note 0020612C The shader -1 stands for the chip's own fragment shader.
+note 0020646C Bit 0x40000 of the location marks a dmp_ uniform of the chip's fragment shader; the other uniforms are the vertex or geometry shader's own.
+note 0020546C Finds the number base from the prefix (0b, 0x, 0 or none) and moves the iterator past it.
+note nngx::ShaderEntry One entry point of a shader binary, with its constants, uniforms and attributes.
+field sead::DirectResource 20 u8* mRawData
+field sead::DirectResource 24 u32 mRawSize
+field sead::DirectResource 28 u32 mBufferSize
+field sead::DirectResource 2C s32 mSettingFlags
+field sead::ProcessMeterSection 0 sead::TickTime mBeginTime
+field sead::ProcessMeterSection 8 sead::TickSpan mSpan
+field sead::ProcessMeterSection 10 sead::Color4f mColor
+field sead::ProcessMeterSection 20 s32 mParentIndex
+field S_0039AAAC 0 s32 mSize
+field S_0039AAAC 4 sead::ProcessMeterSection* mBuffer
+field sead::ProcessMeter 240 sead::ListImpl mBars
+field sead::ProcessMeter 24C s32 mBarNodeOffset
+field sead::ProcessMeterBarBase 10 sead::SafeString mName
+field sead::ProcessMeterBarBase 18 sead::ListNode mListNode
+field sead::ProcessMeterBarBase 20 sead::ProcessMeter* mProcessMeter
+field sead::ProcessMeterBarBase 24 sead::Color4f mColor
+field sead::ProcessMeterBarBase 34 S_0039AAAC mSectionBuffers[2]
+field sead::ProcessMeterBarBase 48 sead::TickTime mLastEndTimes[2]
+field sead::ProcessMeterBarBase 58 s32 mSectionNums[2]
+field sead::ProcessMeterBarBase 60 s32 mBufferIndex
+field sead::ProcessMeterBarBase 64 s32 mCurrentSection
+field sead::ProcessMeterBarBase 68 s32 mOverflowNum
+field sead::TickTime 0 u32 mTickLow
+field sead::TickTime 4 s32 mTickHigh
+field sead::TickSpan 0 u32 mSpanLow
+field sead::TickSpan 4 s32 mSpanHigh
+field nw::anim::Hermite64Key 0 u32 mFrameAndValue
+field nw::anim::Hermite64Key 4 s16 mInSlope
+field nw::anim::Hermite64Key 6 s16 mOutSlope
+field nw::anim::Hermite48Key 0 u8 mFrame
+field nw::anim::Hermite48Key 1 u8 mValueLow
+field nw::anim::Hermite48Key 2 u8 mValueHigh
+field nw::anim::Hermite48Key 3 u8 mInSlopeLow
+field nw::anim::Hermite48Key 4 u8 mSlopeMiddle
+field nw::anim::Hermite48Key 5 s8 mOutSlopeHigh
+field nw::anim::UnifiedHermite96Key 0 f32 mFrame
+field nw::anim::UnifiedHermite96Key 4 f32 mValue
+field nw::anim::UnifiedHermite96Key 8 f32 mSlope
+field nw::anim::UnifiedHermite48Key 0 u16 mFrame
+field nw::anim::UnifiedHermite48Key 2 u16 mValue
+field nw::anim::UnifiedHermite48Key 4 s16 mSlope
+field nw::anim::UnifiedHermite32Key 0 u8 mFrame
+field nw::anim::UnifiedHermite32Key 1 u8 mValueLow
+field nw::anim::UnifiedHermite32Key 2 u8 mValueHighSlopeLow
+field nw::anim::UnifiedHermite32Key 3 s8 mSlopeHigh
+field nw::anim::Hermite64Segment 0 u16 mKeyNum
+field nw::anim::Hermite64Segment 4 f32 mInverseDuration
+field nw::anim::Hermite64Segment 8 f32 mValueScale
+field nw::anim::Hermite64Segment C f32 mValueOffset
+field nw::anim::Hermite64Segment 10 f32 mFrameScale
+field nw::anim::Hermite64Segment 14 nw::anim::Hermite64Key mKeys[1]
+field nw::anim::Hermite48Segment 0 u16 mKeyNum
+field nw::anim::Hermite48Segment 4 f32 mInverseDuration
+field nw::anim::Hermite48Segment 8 f32 mValueScale
+field nw::anim::Hermite48Segment C f32 mValueOffset
+field nw::anim::Hermite48Segment 10 f32 mFrameScale
+field nw::anim::Hermite48Segment 14 nw::anim::Hermite48Key mKeys[1]
+field nw::anim::UnifiedHermite48Segment 0 u16 mKeyNum
+field nw::anim::UnifiedHermite48Segment 4 f32 mInverseDuration
+field nw::anim::UnifiedHermite48Segment 8 f32 mValueScale
+field nw::anim::UnifiedHermite48Segment C f32 mValueOffset
+field nw::anim::UnifiedHermite48Segment 10 f32 mFrameScale
+field nw::anim::UnifiedHermite48Segment 14 nw::anim::UnifiedHermite48Key mKeys[1]
+field nw::anim::UnifiedHermite32Segment 0 u16 mKeyNum
+field nw::anim::UnifiedHermite32Segment 4 f32 mInverseDuration
+field nw::anim::UnifiedHermite32Segment 8 f32 mValueScale
+field nw::anim::UnifiedHermite32Segment C f32 mValueOffset
+field nw::anim::UnifiedHermite32Segment 10 f32 mFrameScale
+field nw::anim::UnifiedHermite32Segment 14 nw::anim::UnifiedHermite32Key mKeys[1]
+field nw::anim::UnifiedHermite96Segment 0 u16 mKeyNum
+field nw::anim::UnifiedHermite96Segment 4 f32 mInverseDuration
+field nw::anim::UnifiedHermite96Segment 8 nw::anim::UnifiedHermite96Key mKeys[1]
+field nngx::Program 0 nngx::Program* mNext
+field nngx::Program 4 s32 mId
+field nngx::Program 8 s32 mFragmentShader
+field nngx::Program C nngx::Shader* mVertexShader
+field nngx::Program 10 nngx::Shader* mGeometryShader
+field nngx::Program 14 bool mIsAttachmentChanged
+field nngx::Program 15 bool mIsDeleteRequested
+field nngx::Program 16 bool mIsLinked
+field nngx::Program 18 nngx::AttributeBinding* mAttributeBindings
+field nngx::Program 20 s32 mUniformNum
+field nngx::Program 24 s32 mFirstGeometryUniform
+field nngx::Program 28 s32 mFirstReservedUniform
+field nngx::Program 2C f32* mVertexUniformValues
+field nngx::Program 30 s32 mVertexUniformRegisters[96]
+field nngx::Program 1B0 s32 mVertexUniformRegisterNum
+field nngx::Program 1B4 s32 mVertexUniformDirtyBits[3]
+field nngx::Program 1C0 f32* mGeometryUniformValues
+field nngx::Program 1C4 s32 mGeometryUniformRegisters[96]
+field nngx::Program 344 s32 mGeometryUniformRegisterNum
+field nngx::Program 348 s32 mGeometryUniformDirtyBits[3]
+field nngx::Program 354 nngx::VertexAttribute mVertexAttributes[12]
+field nngx::Program 3E8 s32 mVertexEntry
+field nngx::Program 3EC s32 mGeometryEntry
+field nngx::Program 3F0 s32 mOutputAttributeClock
+field nngx::Program 3F4 bool mHasGeometryShader
+field nngx::Program 3F6 u8 mRegisterMasks[189]
+field nngx::Program 4B4 s32 mRegisterValues[189]
+field nngx::Program 96C bool mIsReflectionLutDisabled
+field nngx::Program 96D bool mIsPrimaryShadowed
+field nngx::Program 96E bool mIsSecondaryShadowed
+field nngx::Program 96F bool mIsAlphaShadowed
+field nngx::Program 970 bool mIsBumpRenormalized
+field nngx::Program 974 s32 mLightingSamplers[6]
+field nngx::Program 98C s32 mLightEnvConfig
+field nngx::Program D20 f32 mMaterialAmbient[4]
+field nngx::Program D30 f32 mMaterialDiffuse[4]
+field nngx::Program D40 f32 mMaterialSpecular0[4]
+field nngx::Program D50 f32 mMaterialSpecular1[4]
+field nngx::Program D60 f32 mMaterialEmission[4]
+field nngx::Program D70 s32 mProcTexSamplers[7]
+field nngx::Program D8C s32 mProcTexSamplerType
+field nngx::Program DAC s32 mTextureSamplerTypes[3]
+field nngx::Program DC4 f32 mShadowZBias
+field nngx::Program DC8 f32 mShadowZScale
+field nngx::Program DCC f32 mWScale
+field nngx::Program DD0 f32 mClippingPlane[4]
+field nngx::Program DE8 f32 mFogColor[3]
+field nngx::Program DF4 bool mIsGasAutoAcc
+field nngx::Program DF8 s32 mGasSamplers[3]
+field nngx::Program E04 f32 mGasLightXY[3]
+field nngx::Program E10 f32 mGasLightZ[4]
+field nngx::Program E20 f32 mGasDeltaZ
+field nngx::Program E2C f32 mTexEnvConstColors[24]
+field nngx::Program E8C f32 mTexEnvBufferColor[4]
+field nngx::VertexAttribute 0 s32 mType
+field nngx::VertexAttribute 4 s32 mRegister
+field nngx::VertexAttribute 8 s32 mNameOffset
+field nngx::AttributeBinding 0 char* mName
+field nngx::AttributeBinding 4 s32 mLocation
+field nngx::AttributeBinding 8 nngx::AttributeBinding* mNext
+field nngx::Shader 0 nngx::ShaderBinary* mBinary
+field nngx::Shader 4 s32 mEntryIndex
+field nngx::Shader 8 s32 mId
+field nngx::Shader C s32 mType
+field nngx::Shader 10 s32 mAttachCount
+field nngx::Shader 14 bool mIsDeleteRequested
+field nngx::Shader 18 nngx::Shader* mNext
+field nngx::ShaderBinary 1C nngx::ShaderBinary* mPrevious
+field nngx::ShaderBinary 20 nngx::ShaderBinary* mNext
+field nngx::ShaderAttribute 0 s32 mType
+field nngx::ShaderAttribute 4 s32 mNameOffset
+field nngx::ProgramState 0 nngx::Program* mCurrentProgram
+field nngx::ProgramState 8 nngx::Program* mPrograms[512]
+field nngx::ProgramState 808 nngx::Shader* mShaders[512]
+field nngx::ContextState F8 s32 mTextureSamplerTypes[3]
+field nngx::ContextState 104 bool mIsTexture2DEnabled[3]
+field nngx::ContextState 107 bool mIsTextureCubeEnabled
+field nngx::ContextState 1B bool mHasGeometryShader
+field sead::SafeStringIterator 4 const sead::SafeString* mString
+field sead::SafeStringIterator 8 s32 mIndex
+field nngx::ShaderEntry 0 bool mIsGeometryShader
+field nngx::ShaderEntry 1 bool mIsOutputMerged
+field nngx::ShaderEntry 2 u8 mGeometryShaderMode
+field nngx::ShaderEntry 6 u16 mInputRegisterMask
+field nngx::ShaderEntry 8 u16 mOutputRegisterMask
+field nngx::ShaderEntry C s32 mInputRegisterNum
+field nngx::ShaderEntry 10 s32 mOutputRegisterNum
+field nngx::ShaderEntry 14 s32 mMainOffset
+field nngx::ShaderEntry 18 s32 mMainEndOffset
+field nngx::ShaderEntry 1C s32 mBoolConstants
+field nngx::ShaderEntry 20 s32 mIntConstants[4]
+field nngx::ShaderEntry 38 s32 mOutputMap[7]
+field nngx::ShaderEntry 54 s32 mOutputAttributeClock
+field nngx::ShaderEntry 60 nngx::ShaderAttribute mAttributes[16]
+field nngx::ShaderEntry E4 s32 mSymbolNameSize
+field nw::font::CharStrmReader 0 const u16* mCharStrm
+field nw::font::CharStrmReader 4 s32 mReadFunc
+field nw::font::CharStrmReader 8 s32 mReadFuncAdjust
+slot sead::DirectResource 10 s32 getLoadDataAlignment()
+slot sead::DirectResource 14 void doCreate_(u8* buffer, u32 bufferSize, sead::Heap* heap)
+func 00222840 void sead::ResourceMgr::unregisterFactory(sead::ResourceFactory* factory)
+func 002DBDA0 u8* sead::FileDeviceMgr::tryLoad(sead::FileLoadArg* arg)
+func 00291278 u8* sead::FileDevice::tryLoad(sead::FileLoadArg* arg)
+func 002E0400 sead::ProcessMeterSection::ProcessMeterSection()
+func 002E0454 sead::ProcessMeterBarBase::ProcessMeterBarBase(sead::ProcessMeterSection* sections, s32 sectionNum, const sead::SafeString& name, const sead::Color4f& color)
+func 002E03C4 void sead::ProcessMeter::detachProcessMeterBar(sead::ProcessMeterBarBase* bar)
+func 002DA7E0 void sead::ProcessMeter::attachProcessMeterBar(sead::ProcessMeterBarBase* bar)
+func 002E017C void sead::ProcessMeterBarBase::measureEnd(const sead::TickTime& time)
+func 002E0298 void sead::ProcessMeterBarBase::measureEnd()
+func 002E02C0 void sead::ProcessMeterBarBase::measureBegin()
+func 002E02F8 void sead::ProcessMeterBarBase::measureBegin(const sead::TickTime& time, const sead::Color4f& color)
+func 00205654 bool nw::font::WideTextWriter::calcLineRect(nw::ut::Rect* rect, const u16** string, s32 length)
+func 00343C6C void nw::font::CharStrmReader::initialize(nw::font::Font* font)
+func 00228744 f32 floorF(f32 x)
+func 00205A70 f32 nw::anim::interpolateHermite(f32 value0, f32 slope0, f32 value1, f32 slope1, f32 frame, f32 duration)
+func 00205ABC nw::anim::Hermite64Key* nw::anim::Hermite64Segment::findKey(f32 frame)
+func 00205B94 nw::anim::Hermite48Key* nw::anim::Hermite48Segment::findKey(f32 frame)
+func 00205C4C nw::anim::UnifiedHermite96Key* nw::anim::UnifiedHermite96Segment::findKey(f32 frame)
+func 00205CFC nw::anim::UnifiedHermite48Key* nw::anim::UnifiedHermite48Segment::findKey(f32 frame)
+func 00205DC0 nw::anim::UnifiedHermite32Key* nw::anim::UnifiedHermite32Segment::findKey(f32 frame)
+func 0039390C f32 nw::anim::Hermite64Segment::calcStep(s32 a1, f32 frame)
+func 00393F88 f32 nw::anim::Hermite64Segment::calcLinear(s32 a1, f32 frame)
+func 003944DC f32 nw::anim::Hermite64Segment::calcHermite(s32 a1, f32 frame)
+func 003938DC f32 nw::anim::Hermite48Segment::calcStep(s32 a1, f32 frame)
+func 00393EA0 f32 nw::anim::Hermite48Segment::calcLinear(s32 a1, f32 frame)
+func 003943C4 f32 nw::anim::Hermite48Segment::calcHermite(s32 a1, f32 frame)
+func 003938CC f32 nw::anim::UnifiedHermite96Segment::calcStep(s32 a1, f32 frame)
+func 00393E28 f32 nw::anim::UnifiedHermite96Segment::calcLinear(s32 a1, f32 frame)
+func 00394358 f32 nw::anim::UnifiedHermite96Segment::calcHermite(s32 a1, f32 frame)
+func 003938A4 f32 nw::anim::UnifiedHermite48Segment::calcStep(s32 a1, f32 frame)
+func 00393D48 f32 nw::anim::UnifiedHermite48Segment::calcLinear(s32 a1, f32 frame)
+func 00394264 f32 nw::anim::UnifiedHermite48Segment::calcHermite(s32 a1, f32 frame)
+func 00393870 f32 nw::anim::UnifiedHermite32Segment::calcStep(s32 a1, f32 frame)
+func 00393C58 f32 nw::anim::UnifiedHermite32Segment::calcLinear(s32 a1, f32 frame)
+func 00394150 f32 nw::anim::UnifiedHermite32Segment::calcHermite(s32 a1, f32 frame)
+func 0020612C void nngx::detachShader(s32 program, s32 shader)
+func 002062D8 void nngx::destroyProgram(s32 program)
+func 0020646C void nngx::setUniformInts(s32 location, const s32* values, s32 componentNum, s32 count)
+func 0020546C bool sead::StringUtil::tryParseBase(s32* base, sead::SafeStringIterator* iterator, const sead::SafeString& string)
+func 002055B4 void sead::StringUtil::parseSign(s32* sign, sead::SafeStringIterator* iterator)
+var 003EF188 sead::ProcessMeter* sProcessMeter
+var 003A211C f32 cColorElementMin
+var 003A2118 f32 cColorElementMax
+var 0042013C nngx::Uniform sCurrentUniform
+local 002DBDA0 deviceArg=b38 pathInDevice=b148 device=0,0.17.r6
+local 002E3644 resource=0,0.7.r5 data=b,0.15.r12 dataSize=b20 bufferSize=b1c isAllocated=b18 settingFlags=2b,0.5.r1
+local 002E372C resource=0,0.6.r5 data=31,0.0.r0 loadedData=38,0.0.r1 alignmentSign=26,1.0.r6 settingFlags=4a,0.5.r12
+local 0020546C isFound=20,1.0.r0 numberBase=23,1.0.r0 iteratorString=0,0.3.r7 text=0,0.10.r1 length=0,0.12.r0 letterAddress=19,0.0.r9 letter=1d,0.0.r0 nextIndex=27,0.2.r6 nextText=27,0.7.r1 nextLength=27,0.8.r0 nextLetter=3e,0.0.r0
+local 002055B4 text=0,0.11.r1 length=0,0.12.r0 letter=1c,0.0.r0
+local 00205654 tagRect=b10c tagWriter=bfc tagContext=b98 controlRect=b84 reader=b74 result=b2,0.6.r0 nextX=ce,1.1.s0 widthLimit=0,0.6.r1 text=0,0.8.r8 context=b58 end=0,0.13.r11 isCharSpaceNeeded=0,0.27.r6 isWidthExceeded=0,0.28.r10 lastCharStrm=0,0.29.r7 isWidthLimited=22,1.0.r9 lineHeight=2b,0.6.s1 code=84,0.1.r8 charWidth=d1,0.4.r0 charX=c8,0.0.s19 tagResult=8e,0.6.r0
+local 00205A70 rate=0,0.0.s5 rateFromEnd=0,0.5.s6
+local 00205ABC key=0,0.9.r0 keyFrame=0,0.12.r1 nextKey=2d,0.0.r2 previousKey=26,0.0.r2
+local 00205B94 key=0,0.9.r0 keyFrame=0,0.10.r1 keyIndex=15,0.7.r0 nextFrame=27,0.0.r2 previousFrame=22,0.0.r2
+local 00205C4C key=0,0.1.r1 keyIndex=e,0.8.r1
+local 00205CFC key=0,0.11.r0 keyFrame=0,0.12.r1 keyIndex=17,0.7.r0 nextFrame=29,0.0.r2 previousFrame=24,0.0.r2
+local 00205DC0 key=0,0.9.r0 keyFrame=0,0.10.r1 nextFrame=25,0.0.r2 previousFrame=20,0.0.r2
+local 00205EE0 commandList=0,0.3.r4 request=0,0.8.r12 oldFlags=0,0.11.r7 formatFlags=0,0.17.r5 transferFlags=0,0.27.r0 runningCommandList=0,0.33.r0
+local 00205F9C isAllocated=0,0.1.r5 usage=0,0.7.r6 vramArea=46,1.0.r0 vramAddress=4a,1.0.r0 mainMemoryAddress=55,1.0.r0 copiedArea=10,1.0.r0 copiedAddress=17,1.0.r0 copyAddress=20,1.0.r0
+local 0020612C foundProgram=0,0.5.r2 foundShader=15,0.4.r0 deletedShader=15,0.1.r5 previousShader=40,0.1.r1 bucket=40,0.3.r2 deletedNode=40,0.4.r4 firstShader=40,0.6.r12 binary=57,0.0.r0 referenceNum=5a,0.1.r1
+local 002062D8 foundProgram=0,0.7.r4 previousProgram=0,0.4.r8 bucket=1f,0.1.r0 binding=43,0.0.r5
+local 0020646C uniformIndex=6b,0.1.r5 dirtyFlagsToSet=68,0.1.r0 ownUniformIndex=11,0.1.r0 value=49,0.4.r3 intRegister=49,0.5.r2 boolRegister=1c,1.0.r10 oldBools=22,0.5.r3 boolMask=22,0.6.r12 newBools=29,1.0.r3
+local 002E017C endTime=b20 elapsed=b18 span=b28 section=18,1.0.r5 endedSection=2e,1.0.r5
+local 002E02F8 sectionNum=0,0.1.r3 sectionIndex=12,0.0.r12 sectionBuffer=12,0.1.r3 section=15,0.0.r2 bufferSize=15,0.1.F0 sectionNumToRaise=29,0.4.r0
+local 002E0454 secondBuffer=28,0.3.r2

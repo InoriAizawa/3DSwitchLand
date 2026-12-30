@@ -1,0 +1,1159 @@
+class S_0025C74C al::ModelCtr
+class S_00252B14 al::ExecuteRequestKeeper
+class S_001CDCF4 al::ActorExecuteInfo
+class S_001C8C4C al::ActionFlagCtrl
+class S_001C2F44 al::ActionBgmCtrl
+class S_001E18A8 al::ActionPadAndCameraCtrl
+class S_001DD6C0 al::ActorHitReactionCtrl
+class S_001CDD14 al::ActorParamHolder
+class S_00331A7C al::ActionAnimCtrl
+class S_001EA3A4 al::Effect
+class S_001C5A68 al::EffectEmitter
+class S_001BF81C al::AreaObjGroup
+class S_001D415C al::ClippingActorInfo
+class S_00243C24 al::ClippingActorInfoList
+class S_001DBD64 al::ClippingActorHolder
+class S_001C96B8 al::CollisionParts
+class S_001BDF38 al::ActorSeInfo
+class C_003D6600 al::ClippingDirector
+same S_00277248_24 al::ClippingDirector
+class S_001DC1DC al::ClippingGroupHolder
+class S_001C2A04_10 al::ViewGroupHolder
+class S_00191DF4 al::LightDirector
+class S_001C5F70 al::AreaLight
+class S_00149BF8_24 al::MapLight
+class S_001CDCB4 al::ExecutorActorExecuteBase
+class C_003D64D0 al::ExecutorActorModelDrawBase
+same S_001CA3C8 al::ExecutorActorModelDrawBase
+class S_00252B14_0 al::ExecuteRequestInfo
+class S_001CBF68 al::SeActionHolder
+class S_001EA3A4_ al::EffectInfo
+class S_00178084_ al::EffectResourceInfo
+class S_00178188 al::EffectObjectInfo
+class S_00178188_ al::EffectSystem
+class S_00178188__4 al::EffectDataTable
+class C_003D6414 al::AnimPlayerBase
+class C_003D6A48 al::CollisionDirector
+same S_001D44C4 al::CollisionDirector
+class C_003D6930 al::ShadowMaskBase
+class S_001D97A0 al::ShadowMaskInfo
+class S_001D9080 al::AnimInterpTable
+class S_0025CA44_4 al::CollisionPartsKeeperBase
+class S_0025CA44_14 al::SphereHitInfoPool
+class S_001C2A04_10_C_0 al::ViewGroup
+class S_001CB5CC al::SensorHitGroup
+class C_003D6F58 al::StageSwitchDirector
+same S_001DCDBC al::StageSwitchDirector
+class C_003D75B8 al::StageSwitchListener
+class S_00199C9C al::SeEmitterHolder
+same S_001D3154 al::ActorActionKeeper
+same S_001D2F88 al::ActorActionKeeper
+same S_001D30BC al::ActorActionKeeper
+same S_001D3140 al::ActorActionKeeper
+same S_001C90B4 al::ActionFlagCtrl
+same S_001C918C al::ActionFlagCtrl
+same S_001C9424 al::ActionFlagCtrl
+same S_001C2FCC al::ActionBgmCtrl
+same S_001E1BDC al::ActionPadAndCameraCtrl
+same S_001E9AD4 al::Effect
+same S_001E98D4 al::Effect
+same S_001EA16C al::Effect
+same S_00336FDC al::Effect
+same S_001C5A80 al::EffectEmitter
+same S_001C5AAC al::EffectEmitter
+same S_0023EF88 al::EffectEmitter
+same S_001D4134 al::ClippingActorInfo
+same S_001DBD64_ al::ClippingActorInfo
+same S_001DBC8C al::ClippingActorHolder
+same S_001DBE44 al::ClippingActorHolder
+same S_0027FD40_ al::KeyPoseKeeper
+same S_001EA7A8 al::KeyPose
+same S_001C2A04 al::ClippingDirector
+same S_001DC1A0 al::ClippingDirector
+same S_001DBF14 al::ClippingActorHolder
+same S_001D40C0 al::ClippingActorHolder
+same S_00243D44 al::ClippingActorInfoList
+same S_00277248 al::LiveActorKit
+same S_00144544 al::ExecuteDirector
+same S_001E354C al::ExecuteTableHolderUpdate
+same S_001E1EF8 al::ExecuteTableHolderDraw
+same S_00335FE4 al::SeActionHolder
+same S_00335FF0 al::SeActionHolder
+same S_00336020 al::SeActionHolder
+same S_00334594 al::SoundUserInfo
+same S_001CDAF4 al::ActionEffectCtrl
+same S_0025C758 al::SphereHitInfo
+same S_0023EDA0 al::SphereHitInfo
+same S_001D43B8 al::SphereHitInfo
+same S_001EAF24 al::Collider
+same S_001C8314 al::ActionAnimCtrl
+same S_00332B28 al::ActorParamHolder
+same S_00332B94 al::ActorParamHolder
+same S_0010C378_ sead::Matrix34f
+same S_001D43D4 al::CollisionDirector
+same S_001C34A0__ al::AnimPlayerMat
+same S_00271D98 al::AnimPlayerSimple
+same S_001C36D4 al::AnimPlayerMat
+same S_00337518 al::ByamlData
+same S_001E5E74__ al::ByamlIter
+same S_0024E560 al::AnimResourceTable
+same S_001D943C al::AnimInterpTable
+same S_001D9434 C_003D62A0
+same S_0025CA44 al::CollisionDirector
+same S_001C2A04_10_4 al::ViewGroup
+same S_001E3E6C al::StageSwitchDirector
+enum Library/LiveActor/KeyPoseMoveType s32 { cKeyPoseMoveType_Loop = 0, cKeyPoseMoveType_Turn = 1, cKeyPoseMoveType_Stop = 2 }
+enum Library/LiveActor/ActorLightType s32 { cActorLightType_Player = 1, cActorLightType_Terrain = 2, cActorLightType_Chara = 3, cActorLightType_TerrainObj = 4, cActorLightType_TerrainConst5 = 5 }
+enum Library/Execute/ExecuteRequest s32 { cExecuteRequest_AddMovement = 0, cExecuteRequest_RemoveMovement = 1, cExecuteRequest_AddDraw = 2, cExecuteRequest_RemoveDraw = 3 }
+enum Library/Action/ActionFlagState u16 { cActionFlagState_None = 0, cActionFlagState_Off = 2, cActionFlagState_On = 3 }
+enum Library/Action/ActionAnimType s32 { cActionAnimType_None = -1, cActionAnimType_Skl = 0, cActionAnimType_Mcl = 1, cActionAnimType_Mtp = 2, cActionAnimType_Mts = 3, cActionAnimType_Mat = 4, cActionAnimType_Vis = 5 }
+enum Library/Action/ActorParamType s32 { cActorParamType_S32 = 0, cActorParamType_F32 = 1, cActorParamType_Move = 2, cActorParamType_Jump = 3, cActorParamType_Sight = 4, cActorParamType_Rebound = 5 }
+struct al::ModelKeeper 10
+struct al::AudioKeeper 40
+struct al::ShadowKeeper 14
+struct al::ActorLightCtrl 2C
+struct al::EffectKeeper 14
+struct al::ActionEffectCtrl 10
+struct al::ActionSeCtrl 18
+struct al::ActorMaterialCtrl 4
+struct al::ActorPoseKeeperBase 10
+struct al::FunctorBase 4
+struct al::LightParam 60
+struct al::EffectActionInfo 14
+struct al::ActionEffectInfo C
+struct al::SphereHitInfo 88
+struct al::SphereInterpolator 2C
+struct al::TriangleFilterBase 4
+struct al::CollisionPartsFilterBase 4
+struct al::ActionFlagInfo C
+struct al::ActionFlagSensorInfo C
+struct al::ActionAnimDataInfo C
+struct al::ActionBgmInfo 18
+struct al::ActionPadAndCameraInfo 2C
+struct al::HitReactionInfo 1C
+struct al::ActorParamInfo C
+struct al::ActorParamMove 10
+struct al::ActorParamJump 8
+struct al::ActorParamSight C
+struct al::ActorParamRebound C
+struct al::ByamlData 8
+struct al::NerveStateInfo C
+struct al::AreaLightId 8
+struct al::MapLightObject 8
+size al::ActorActionKeeper 2C
+size al::ActionFlagCtrl 1C
+size al::ActionBgmCtrl C
+size al::ActionPadAndCameraCtrl 14
+size al::ActionAnimCtrl 18
+size al::ModelCtr 38
+size al::KeyPoseKeeper 14
+size al::KeyPose 24
+size al::Collider 200
+size al::Effect 68
+size al::MapLight 64
+size al::SeActionHolder 10
+size al::EffectInfo 50
+size al::EffectResourceInfo 10
+size al::EffectObjectInfo C
+size al::EffectDataTable 8
+size al::ActorInitInfo 18
+size al::CollisionParts 148
+size al::ShadowMaskInfo 40
+size al::SeEmitterHolder C
+file al::LiveActor Library/LiveActor/LiveActor
+note 0024E72C Is there a switch at all (its number isn't -1)?
+note 0026F5C4 The table "Enemy[Movement]", in Japanese.
+note al::ActorPoseKeeperBase The parent of al::ActorPoseKeeperTRSV, TFSV, TQSV and TFGSV, whose functions are called by their place in the table: 0 getRotate, 4 getScale, 8 getVelocity, C getFront, 10 getQuat, 14 getGravity, 18 getRotatePtr, 1C getScalePtr, 20 getVelocityPtr, 24 getFrontPtr, 28 getQuatPtr, 30 updatePoseRotate, 34 updatePoseQuat, 38 updatePoseMtx, 3C copyPose, 40 calcBaseMtx.
+note al::ActorLightCtrl Which light an actor's model gets: that of the light area it is in (changed step by step) or, for terrain, one of its own.
+note al::LightParam Five colors with their alphas and a direction.
+note 00252B14 Puts the actor on the list for the request and takes it off the opposite one.
+note 001CC808 A table's name says what it is for: "...[Movement]" updates, "...[Draw]" draws.
+note al::SeActionHolder Those actions of an al::SoundUserInfo that an actor plays.
+note al::EffectInfo An effect of an actor, from EffectDataTable: what it is made of, where it goes and which actions play it.
+note al::SphereHitInfo Where a sphere touches a collision triangle.
+note al::SphereInterpolator Moves a sphere from one place to another in steps short enough not to pass through anything.
+note al::Collider What pushes an actor out of the stage. A depth below zero means that nothing of the kind was hit. mFlags: 1 moves along with the floor, 2 also asks how far a moving part pushed, 4 the offset turns with the actor, 8/10/20 a triangle's face (not only an edge) of a floor/wall/ceiling was hit.
+note al::ActorActionKeeper All that happens along with an actor's action (its animation): flags, effects, sounds, music, camera shakes. What an actor doesn't have a file for is NULL.
+note al::ActionFlagInfo What an action turns on and off: the states are those of SwitchA, SwitchB, ShowModel, CollisionParts, Collider, ClippingOff and FaceCtrl.
+note al::ActionAnimInfo The animations that an action plays; mActionAnimType is the one whose frames count for the action.
+note al::ActionPadAndCameraCtrl Shakes the camera when an action comes to a frame; how much depends on how far away the actor is.
+note al::ActorParamInfo mValue is a number (S32 or F32) or where the al::ActorParamMove, Jump, Sight or Rebound lies.
+note al::AnimResTable The animations of one kind in a model's archive, by name.
+note al::AnimResourceTable The animations of one kind in a model's archive, by name.
+note 0027AED0 For something that is only there to be seen: no clipping and nothing that others can touch.
+note al::ActorInitInfo What an actor is handed at init: where the stage file places it, and the systems to sign up with.
+note 0027A198 Collision made for a special purpose, a movement limit for example, only counts for an actor with the same purpose.
+note al::CollisionParts One piece of collision (a kcl file) and where it stands now and stood a frame ago; its scale has to be the same on all axes (mEqualScaleType: 1 takes the average, 2 takes one).
+note al::ShadowMaskBase A shadow of an actor: a shape that follows a joint or a position and falls along gravity or away from a light. al::ShadowMask is the same class as the tools saw it from outside.
+note al::ShadowMaskInfo mShapeType: 3 a cone, 5 a sphere, 6 a cylinder, 7 a cube, 8 a block, 9 the model in mArchivePath.
+note al::AnimInterpTable How many frames one animation takes to blend into another, from the model's AnimInterp file.
+note 00268710 Asked by an enemy that is dying: was it the last one of its group?
+note al::NerveStateCtrl Hands a nerve over to a state object (an actor's jump, its blow-down and so on) while that nerve is on.
+field al::LiveActor 18 al::ActorExecuteInfo* mActorExecuteInfo
+field al::LiveActor 24 al::CollisionParts* mCollisionParts
+field al::LiveActor 28 al::ModelKeeper* mModelKeeper
+field al::LiveActor 34 al::EffectKeeper* mEffectKeeper
+field al::LiveActor 38 al::AudioKeeper* mAudioKeeper
+field al::LiveActor 44 al::ShadowKeeper* mShadowKeeper
+field al::LiveActor 48 al::ActorLightCtrl* mActorLightCtrl
+field al::LiveActor 4C al::ActorMaterialCtrl* mActorMaterialCtrl
+field al::LiveActorFlag 7 bool mIsHideShadow
+field al::LiveActorFlag 8 bool mIsValidMaterialCode
+field al::ModelKeeper 0 al::ModelCtr* mModelCtr
+field al::ModelKeeper 4 const char* mModelName
+field al::ModelKeeper C al::LiveActor* mSilhouetteModel
+field al::ActorPoseKeeperBase 4 sead::Vector3f mTrans
+field al::LiveActor 14 al::ActorPoseKeeperBase* mPoseKeeper
+field al::ActorSeInfo 0 sead::SafeString mUserName
+field al::ActorSeInfo 8 s32 mMaxSeNum
+field al::ActorSeInfo C const sead::Vector3f* mTransPtr
+field al::ActorSeInfo 10 const sead::Matrix34f* mBaseMtx
+field al::ShadowKeeper C s32 mShadowNum
+field al::ShadowKeeper 10 bool mIsHidden
+field al::KeyPose 0 sead::Quatf mQuat
+field al::KeyPose 10 sead::Vector3f mTrans
+field al::KeyPose 1C al::ByamlIter* mPlacementInfo
+field al::KeyPoseKeeper 0 al::KeyPose* mKeyPoses
+field al::KeyPoseKeeper 4 s32 mKeyPoseNum
+field al::KeyPoseKeeper 8 s32 mCurrentIndex
+field al::KeyPoseKeeper 10 bool mIsForward
+field al::KeyPoseKeeper 11 bool mIsStop
+field al::KeyPoseKeeper C KeyPoseMoveType mMoveType
+field al::ClippingDirector 8 al::ClippingActorHolder* mActorHolder
+field al::ClippingDirector C al::ClippingGroupHolder* mGroupHolder
+field al::ClippingDirector 10 al::ViewGroupHolder* mViewGroupHolder
+field al::ClippingActorHolder 4 s32 mActorNum
+field al::ClippingActorHolder 8 al::ClippingActorInfoList* mTargetList
+field al::ClippingActorHolder C al::ClippingActorInfoList* mInvalidList
+field al::ClippingActorHolder 10 al::ClippingActorInfoList* mDeadList
+field al::ClippingActorHolder 14 al::ClippingActorInfoList* mGroupTargetList
+field al::ClippingActorInfoList 0 s32 mMaxInfoNum
+field al::ClippingActorInfoList 4 s32 mInfoNum
+field al::ClippingActorInfoList 8 al::ClippingActorInfo** mInfos
+field al::ClippingActorInfo 0 al::LiveActor* mActor
+field al::ClippingActorInfo 4 const sead::Vector3f* mTransPtr
+field al::ClippingActorInfo 8 f32 mRadius
+field al::ClippingActorInfo C f32 mNearClipDistance
+field al::ClippingActorInfo 10 s32 mGroupId
+field al::ClippingActorInfo 18 const u8* mViewFlag
+field al::ClippingActorInfo 1C s32 mViewId
+field al::LiveActorKit 18 al::LightDirector* mLightDirector
+field al::LiveActorKit 24 al::ClippingDirector* mClippingDirector
+field al::AreaLight 0 const char* mName
+field al::AreaLight 4 s32 mInterpolateStep
+field al::AreaLight 8 al::LightParam mPlayerLight
+field al::AreaLight 68 al::LightParam mCharaLight
+field al::AreaLight C8 al::LightParam mObjLight
+field al::MapLight 0 const char* mName
+field al::MapLight 4 al::LightParam mLight
+field al::LightParam 0 f32 mColors[20]
+field al::LightParam 50 sead::Vector3f mDirection
+field al::LightParam 5C u8 unk5C
+field al::ActorLightCtrl 0 ActorLightType mLightType
+field al::ActorLightCtrl 4 bool mIsBottomScreen
+field al::ActorLightCtrl 8 bool mIsCalcOnlyOnAppear
+field al::ActorLightCtrl C const sead::Vector3f* mTransPtr
+field al::ActorLightCtrl 10 const al::AreaLight* mAreaLight
+field al::ActorLightCtrl 14 const al::LightParam* mPreviousLight
+field al::ActorLightCtrl 18 al::LightParam* mCurrentLight
+field al::ActorLightCtrl 1C s32 mInterpolateStep
+field al::ActorLightCtrl 20 s32 mInterpolateCount
+field al::ActorLightCtrl 24 const al::MapLight* mMapLight
+field al::ExecutorActorExecuteBase 4 const char* mName
+field al::ExecutorActorExecuteBase 8 s32 mActorNum
+field al::ExecutorActorModelDrawBase 4 const char* mName
+field al::ActorExecuteInfo 0 al::ExecuteRequestKeeper* mRequestKeeper
+field al::ActorExecuteInfo 4 s32 mUpdaterNum
+field al::ActorExecuteInfo 8 al::ExecutorActorExecuteBase* mUpdaters[4]
+field al::ActorExecuteInfo 18 al::ExecutorActorModelDrawBase* mDrawer
+field al::ExecuteRequestInfo 0 s32 mMaxActorNum
+field al::ExecuteRequestInfo 4 s32 mActorNum
+field al::ExecuteRequestInfo 8 al::LiveActor** mActors
+field al::ExecuteRequestKeeper 0 al::ExecuteRequestInfo* mAddMovement
+field al::ExecuteRequestKeeper 4 al::ExecuteRequestInfo* mRemoveMovement
+field al::ExecuteRequestKeeper 8 al::ExecuteRequestInfo* mAddDraw
+field al::ExecuteRequestKeeper C al::ExecuteRequestInfo* mRemoveDraw
+field al::SeActionHolder 0 al::SoundUserInfo* mUserInfo
+field al::SeActionHolder 4 sead::PtrArray<al::SoundActionInfo> mActionInfos
+field al::AudioKeeper 0 bool mIsValid
+field al::AudioKeeper 4 al::SeActionHolder* mActionHolder
+field al::AudioKeeper C C_003D6D74* mSeList
+field al::AudioKeeper 10 sead::BufferedSafeString mName
+field al::AudioKeeper 1C sead::SafeString mUserName
+field al::AudioKeeper 24 sead::SafeString mActionGroupName
+field al::AudioKeeper 34 const al::MapSoundCode* mMapSoundCode
+field al::ActorSeInfo 14 al::SoundDataBaseHolder* mDataBaseHolder
+field al::ActorSeInfo 18 al::SoundResourceLoader* mResourceLoader
+field al::EffectSystem 4 al::EffectDataTable* mDataTable
+field al::EffectDataTable 0 s32 mObjectNum
+field al::EffectDataTable 4 al::EffectObjectInfo** mObjectInfos
+field al::EffectObjectInfo 0 const char* mObjectName
+field al::EffectObjectInfo 4 s32 mEffectNum
+field al::EffectObjectInfo 8 al::EffectInfo* mEffectInfos
+field al::EffectInfo 0 const char* mName
+field al::EffectInfo 4 s32 mResourceNum
+field al::EffectInfo 8 al::EffectResourceInfo* mResourceInfos
+field al::EffectInfo C s32 mDrawGroup
+field al::EffectInfo 10 const char* mJointName
+field al::EffectInfo 14 sead::Vector3f mPosOffset
+field al::EffectInfo 20 f32 mScale
+field al::EffectInfo 24 f32 mParticleScale
+field al::EffectInfo 28 f32 mEmitRatio
+field al::EffectInfo 2C sead::Color4f mColor
+field al::EffectInfo 3C bool mIsEmitIgnoreRotate
+field al::EffectInfo 3D bool mIsEmitIgnoreScale
+field al::EffectInfo 3E bool mIsDeleteAtClipping
+field al::EffectInfo 3F bool mIsFollowPos
+field al::EffectInfo 40 bool mIsFollowMtx
+field al::EffectInfo 41 bool mIsNeedProgramInfo
+field al::EffectInfo 44 bool mIsDirectPos
+field al::EffectInfo 45 bool mIsExistPosOffset
+field al::EffectInfo 46 bool mIsExistColor
+field al::EffectInfo 48 s32 mActionNum
+field al::EffectInfo 4C al::EffectActionInfo* mActionInfos
+field al::EffectResourceInfo 0 const char* mResourceName
+field al::EffectResourceInfo 4 const char* mMaterialType
+field al::EffectActionInfo 0 const char* mActionName
+field al::EffectActionInfo 4 s32 mStartFrame
+field al::EffectActionInfo 8 s32 mEndFrame
+field al::EffectActionInfo C bool mIsKeepEmitter
+field al::ActionEffectInfo 0 const al::EffectActionInfo* mActionInfo
+field al::ActionEffectInfo 4 const char* mEffectName
+field al::ActionEffectInfo 8 bool mIsActive
+field al::ActionEffectCtrl 0 al::IUseEffectKeeper* mUser
+field al::ActionEffectCtrl 4 const char* mActionName
+field al::ActionEffectCtrl 8 s32 mInfoNum
+field al::ActionEffectCtrl C al::ActionEffectInfo* mInfos
+field al::EffectKeeper C const char* mMaterialCode
+field al::EffectKeeper 11 bool mIsInWater
+field al::Effect 0 const char* mName
+field al::Effect 4 al::EffectEmitter** mEmitters
+field al::Effect 8 s32 mEmitterNum
+field al::Effect C const al::EffectInfo* mInfo
+field al::Effect 10 const sead::Vector3f* mTransPtr
+field al::Effect 18 bool mIsEmitting
+field al::Effect 1C sead::FixedSafeString<64> mMaterialName
+field al::EffectEmitter 8 const al::EffectResourceInfo* mResourceInfo
+field al::EffectResourceInfo 8 s32 mResourceId
+field al::EffectResourceInfo C bool mIsInfiniteEmission
+field al::EffectResourceInfo D bool mIsInfiniteLife
+field al::Triangle 0 al::CollisionParts* mCollisionParts
+field al::Triangle 8 sead::Vector3f mNormals[4]
+field al::Triangle 38 sead::Vector3f mVertices[3]
+field al::SphereHitInfo 0 al::Triangle mTriangle
+field al::SphereHitInfo 5C f32 mDepth
+field al::SphereHitInfo 60 sead::Vector3f mHitPosition
+field al::SphereHitInfo 6C sead::Vector3f mSpherePosition
+field al::SphereHitInfo 78 sead::Vector3f mMovingReaction
+field al::SphereHitInfo 84 u8 mHitLocation
+field al::SphereInterpolator 0 sead::Vector3f mStartPosition
+field al::SphereInterpolator C sead::Vector3f mMove
+field al::SphereInterpolator 18 f32 mStartRadius
+field al::SphereInterpolator 1C f32 mEndRadius
+field al::SphereInterpolator 20 f32 mStepRate
+field al::SphereInterpolator 24 f32 mRate
+field al::SphereInterpolator 28 f32 mPreviousRate
+field al::Collider 0 const al::TriangleFilterBase* mTriangleFilter
+field al::Collider 4 const al::CollisionPartsFilterBase* mPartsFilter
+field al::Collider 8 const sead::Matrix34f* mBaseMtx
+field al::Collider C const sead::Vector3f* mTransPtr
+field al::Collider 10 const sead::Vector3f* mGravityPtr
+field al::Collider 14 f32 mRadius
+field al::Collider 18 f32 mOffsetY
+field al::Collider 1C const sead::Vector3f* mOffset
+field al::Collider 20 u32 mMaxHitInfoNum
+field al::Collider 24 u32 mHitInfoNum
+field al::Collider 28 al::SphereHitInfo* mHitInfos
+field al::Collider 2C sead::Vector3f mFixVector
+field al::Collider 38 al::SphereHitInfo mFloorHitInfo
+field al::Collider C0 f32 mFloorDepth
+field al::Collider C4 al::SphereHitInfo mWallHitInfo
+field al::Collider 14C f32 mWallDepth
+field al::Collider 150 al::SphereHitInfo mCeilingHitInfo
+field al::Collider 1D8 f32 mCeilingDepth
+field al::Collider 1DC u32 mTimeInAir
+field al::Collider 1E0 sead::Vector3f mLastFloorNormal
+field al::Collider 1EC u8 mFlags
+field al::Collider 1F0 sead::Vector3f mPreviousPosition
+field al::Collider 1FC f32 mPreviousRadius
+field al::ActorActionKeeper 0 al::LiveActor* mActor
+field al::ActorActionKeeper 4 const char* mModelName
+field al::ActorActionKeeper 8 al::ActionAnimCtrl* mAnimCtrl
+field al::ActorActionKeeper C al::NerveActionCtrl* mNerveActionCtrl
+field al::ActorActionKeeper 10 al::ActionFlagCtrl* mFlagCtrl
+field al::ActorActionKeeper 14 al::ActionEffectCtrl* mEffectCtrl
+field al::ActorActionKeeper 18 al::ActionSeCtrl* mSeCtrl
+field al::ActorActionKeeper 1C al::ActionBgmCtrl* mBgmCtrl
+field al::ActorActionKeeper 20 al::ActionPadAndCameraCtrl* mPadAndCameraCtrl
+field al::ActorActionKeeper 24 al::ActorHitReactionCtrl* mHitReactionCtrl
+field al::ActorActionKeeper 28 al::ActorParamHolder* mParamHolder
+field al::ActionFlagCtrl 0 al::LiveActor* mActor
+field al::ActionFlagCtrl 4 const char* mSuffix
+field al::ActionFlagCtrl 8 al::HitSensorKeeper* mHitSensorKeeper
+field al::ActionFlagCtrl C s32 mInfoNum
+field al::ActionFlagCtrl 10 al::ActionFlagInfo** mInfos
+field al::ActionFlagCtrl 14 al::ActionFlagInfo* mCurrentInfo
+field al::ActionFlagCtrl 18 bool mIsExistSensorFrame
+field al::ActionFlagInfo 0 const char* mActionName
+field al::ActionFlagInfo 4 ActionFlagState* mStates
+field al::ActionFlagInfo 8 al::ActionFlagSensorInfo* mSensorInfos
+field al::ActionFlagSensorInfo 0 const char* mSensorName
+field al::ActionFlagSensorInfo 4 ActionFlagState mState
+field al::ActionFlagSensorInfo 6 s16 mStartFrame
+field al::ActionFlagSensorInfo 8 s16 mEndFrame
+field al::ActionAnimCtrl 0 al::LiveActor* mActor
+field al::ActionAnimCtrl 4 const char* mModelName
+field al::ActionAnimCtrl 8 const char* mSuffix
+field al::ActionAnimCtrl C s32 mInfoNum
+field al::ActionAnimCtrl 10 al::ActionAnimInfo** mInfos
+field al::ActionAnimCtrl 14 al::ActionAnimInfo* mCurrentInfo
+field al::ActionAnimInfo 0 const char* mActionName
+field al::ActionAnimInfo 4 s32 mSklAnimNum
+field al::ActionAnimInfo 8 al::ActionAnimDataInfo* mSklAnims
+field al::ActionAnimInfo C al::ActionAnimDataInfo mMatAnim
+field al::ActionAnimInfo 18 al::ActionAnimDataInfo mMclAnim
+field al::ActionAnimInfo 24 al::ActionAnimDataInfo mMtpAnim
+field al::ActionAnimInfo 30 al::ActionAnimDataInfo mMtsAnim
+field al::ActionAnimInfo 3C al::ActionAnimDataInfo mVisAnim
+field al::ActionAnimInfo 48 ActionAnimType mActionAnimType
+field al::ActionAnimDataInfo 0 const char* mName
+field al::ActionAnimDataInfo 4 f32 mFrame
+field al::ActionAnimDataInfo 8 bool mIsKeepAnim
+field al::ActionAnimDataInfo 9 bool mIsActionAnim
+field al::ActionBgmCtrl 0 const char* mActionName
+field al::ActionBgmCtrl 4 s32 mInfoNum
+field al::ActionBgmCtrl 8 al::ActionBgmInfo* mInfos
+field al::ActionBgmInfo 0 const char* mActionName
+field al::ActionBgmInfo 4 s32 mStartFrame
+field al::ActionBgmInfo 8 const char* mBgmName
+field al::ActionBgmInfo C bool mIsBgmStop
+field al::ActionBgmInfo 10 s32 mBgmFadeStep
+field al::ActionBgmInfo 14 bool mIsPlayLineStar
+field al::ActionBgmInfo 15 bool mIsActive
+field al::ActionBgmInfo 16 bool mIsDone
+field al::ActionPadAndCameraCtrl 0 al::LiveActor* mActor
+field al::ActionPadAndCameraCtrl 4 const sead::Vector3f* mTransPtr
+field al::ActionPadAndCameraCtrl 8 const char* mActionName
+field al::ActionPadAndCameraCtrl C s32 mInfoNum
+field al::ActionPadAndCameraCtrl 10 al::ActionPadAndCameraInfo* mInfos
+field al::ActionPadAndCameraInfo 0 const char* mActionName
+field al::ActionPadAndCameraInfo 4 s32 mStartFrame
+field al::ActionPadAndCameraInfo 8 s32 mEndFrame
+field al::ActionPadAndCameraInfo C const char* mCameraShakeName
+field al::ActionPadAndCameraInfo 10 const char* mCameraShakeNameMiddle
+field al::ActionPadAndCameraInfo 14 const char* mCameraShakeNameFar
+field al::ActionPadAndCameraInfo 18 f32 mDistanceNear
+field al::ActionPadAndCameraInfo 1C f32 mDistanceFar
+field al::ActionPadAndCameraInfo 20 f32 mDistanceInvalid
+field al::ActionPadAndCameraInfo 24 bool mIsActive
+field al::ActorHitReactionCtrl 0 al::LiveActor* mActor
+field al::ActorHitReactionCtrl 4 s32 mInfoNum
+field al::ActorHitReactionCtrl 8 al::HitReactionInfo* mInfos
+field al::HitReactionInfo 0 const char* mReactionName
+field al::HitReactionInfo 4 const char* mEffectName
+field al::HitReactionInfo 8 f32 mEffectPosOffsetBetweenSensors
+field al::HitReactionInfo C const char* mSoundName
+field al::HitReactionInfo 10 const char* mCameraShakeName
+field al::HitReactionInfo 14 s32 mStopSceneFrame
+field al::HitReactionInfo 18 bool mIsStopSceneForHitEffect
+field al::ActorParamHolder 0 s32 mParamNum
+field al::ActorParamHolder 4 al::ActorParamInfo* mParams
+field al::ActorParamInfo 0 const char* mName
+field al::ActorParamInfo 4 ActorParamType mType
+field al::ActorParamInfo 8 s32 mValue
+field al::ActorParamMove 0 f32 mMoveAccel
+field al::ActorParamMove 4 f32 mGravity
+field al::ActorParamMove 8 f32 mMoveFriction
+field al::ActorParamMove C f32 mTurnSpeedDegree
+field al::ActorParamJump 0 f32 mSpeedFront
+field al::ActorParamJump 4 f32 mSpeedUp
+field al::ActorParamSight 0 f32 mDistance
+field al::ActorParamSight 4 f32 mDegreeH
+field al::ActorParamSight 8 f32 mDegreeV
+field al::ActorParamRebound 0 f32 mReboundRate
+field al::ActorParamRebound 4 f32 mSpeedMinToRebound
+field al::ActorParamRebound 8 f32 mFrictionH
+field al::ModelCtr 0 const char* mArchivePath
+field al::ModelCtr 4 const char* mAnimArchivePath
+field al::ModelCtr 8 S_00167854* mGfxModel
+field al::ModelCtr 10 al::Resource* mResource
+field al::ModelCtr 14 al::Resource* mAnimResource
+field al::CollisionParts 10 const sead::Matrix34f* mSyncMtx
+field al::CollisionParts 14 sead::Matrix34f mNextBaseMtx
+field al::CollisionParts 134 s32 mFramesSinceMoved
+field al::CollisionParts 140 bool mIsValid
+field al::AreaObjGroup 0 const char* mName
+field al::AreaObjGroup 4 al::AreaObj** mAreaObjs
+field al::AreaObjGroup 8 s32 mAreaObjNum
+field al::AreaObjGroup C s32 mMaxAreaObjNum
+field al::ByamlData 0 s32 mValue
+field al::ByamlData 4 s32 mType
+field al::AnimPlayerBase 4 al::AnimResourceTable* mResourceTable
+field al::AnimPlayerBase 8 bool mIsUpdated
+field al::AnimPlayerBase 9 bool mIsPlaying
+field al::AnimPlayerMat 4 al::AnimResourceTable* mResourceTable
+field al::AnimPlayerMat 8 bool mIsUpdated
+field al::AnimPlayerMat C S_00167854* mGfxModel
+field al::AnimPlayerMat 10 sead::PtrArrayImpl mAnims
+field al::AnimPlayerSimple 4 al::AnimResourceTable* mResourceTable
+field al::AnimPlayerSimple 8 bool mIsUpdated
+field al::AnimPlayerSimple 9 bool mIsPlaying
+field al::AnimPlayerSimple C S_00167854* mGfxModel
+field al::ActorInitInfo 0 const al::ByamlIter* mPlacementInfo
+field al::ActorInitInfo 8 al::ExecuteDirector* mExecuteDirector
+field al::ActorInitInfo 10 al::EffectSystem* mEffectSystem
+field al::ActorInitInfo 14 s32 mClippingViewId
+field al::Triangle 4 void* mPrism
+field al::CollisionParts 124 const char* mSpecialPurpose
+field al::CollisionParts 44 sead::Matrix34f mBaseMtx
+field al::CollisionParts 74 sead::Matrix34f mBaseInvMtx
+field al::CollisionParts A4 sead::Matrix34f mPrevBaseMtx
+field al::CollisionParts D4 sead::Matrix34f mPrevBaseInvMtx
+field al::CollisionParts 104 sead::Vector3f mInvMtxScale
+field al::CollisionParts 110 f32 mInvScale
+field al::CollisionParts 118 s32 mPriority
+field al::CollisionParts 11C al::KCollisionServer* mCollisionServer
+field al::CollisionParts 120 al::HitSensor* mConnectedSensor
+field al::CollisionParts 138 f32 mBoundingRadius
+field al::CollisionParts 13C f32 mBaseScale
+field al::CollisionParts 144 u8 mEqualScaleType
+field al::ShadowMaskInfo 0 s32 mShapeType
+field al::ShadowMaskInfo 4 sead::Vector3f mSize
+field al::ShadowMaskInfo 10 sead::Vector3f mOffset
+field al::ShadowMaskInfo 1C sead::Vector3f mRotateDegree
+field al::ShadowMaskInfo 28 f32 mDropLength
+field al::ShadowMaskInfo 2C const char* mShadowName
+field al::ShadowMaskInfo 30 const char* mArchivePath
+field al::ShadowMaskInfo 34 const sead::Matrix34f* mBaseMtx
+field al::ShadowMaskInfo 38 const sead::Vector3f* mTransPtr
+field al::ShadowMaskInfo 3C const sead::Vector3f* mScalePtr
+field al::ShadowMaskBase 60 s32 mShapeType
+field al::ShadowMaskBase 64 const sead::Matrix34f* mBaseMtx
+field al::ShadowMaskBase 68 const sead::Vector3f* mTransPtr
+field al::ShadowMaskBase 6C const sead::Vector3f* mScalePtr
+field al::ShadowMaskBase 70 const char* mShadowName
+field al::ShadowMaskBase 7C sead::Vector3f mSize
+field al::ShadowMaskBase 88 sead::Vector3f mOffset
+field al::ShadowMaskBase 94 sead::Vector3f mRotateDegree
+field al::ShadowMaskBase A0 sead::Vector3f mSizeRate
+field al::ShadowMaskBase AC sead::Quatf mRotateQuat
+field al::ShadowMaskBase BC f32 mDropLength
+field al::ShadowMaskBase C0 bool mIsInvalid
+field al::AnimInterpTable 14 s32 mDefaultInterpFrame
+field S_0026F5E4 7C al::AreaObjGroup* mAreaObjGroup
+field al::AnimInterpTable 4 sead::StrTreeMap* mInterpFrames
+field C_003D62A0 24 al::AnimInterpTable* mInterpTable
+field al::CollisionDirector 4 al::CollisionPartsKeeperBase* mPartsKeeper
+field al::CollisionDirector 14 al::SphereHitInfoPool* mSphereHitInfoPool
+field al::CollisionDirector 18 al::SphereHitInfo* mSphereHitInfoBuffer
+field al::SphereHitInfoPool 0 s32 mHitInfoNum
+field al::SphereHitInfoPool 8 al::SphereHitInfo** mHitInfos
+field S_0013FCCC 60 s32 mMemberNum
+field al::CollisionParts 128 sead::Vector3f mBaseMtxScale
+field al::CollisionParts 114 f32 mInvScaleReciprocal
+field al::NerveStateInfo 0 al::NerveStateBase* mState
+field al::NerveStateInfo 4 const al::Nerve* mNerve
+field al::NerveStateInfo 8 const char* mName
+field al::NerveStateCtrl 0 s32 mMaxStateNum
+field al::NerveStateCtrl 4 s32 mStateNum
+field al::NerveStateCtrl 8 al::NerveStateInfo* mStates
+field al::NerveStateCtrl C al::NerveStateInfo* mCurrentState
+field al::AreaLightId 0 s32 mLightId
+field al::AreaLightId 4 const char* mLightName
+field al::MapLightObject 0 const char* mObjectName
+field al::MapLightObject 4 const char* mLightName
+field al::LightDirector 0 al::AreaLight* mDefaultAreaLight
+field al::LightDirector 4 al::MapLight* mDefaultMapLight
+field al::LightDirector 8 al::AreaLight* mAreaLights
+field al::LightDirector C s32 mMaxAreaLightNum
+field al::LightDirector 10 s32 mFirstAreaLightIndex
+field al::LightDirector 14 s32 mAreaLightNum
+field al::LightDirector 18 al::MapLight* mMapLights
+field al::LightDirector 1C s32 mMaxMapLightNum
+field al::LightDirector 20 s32 mFirstMapLightIndex
+field al::LightDirector 24 s32 mMapLightNum
+field al::LightDirector 28 al::AreaLightId* mAreaLightIds
+field al::LightDirector 2C s32 mMaxAreaLightIdNum
+field al::LightDirector 30 s32 mFirstAreaLightIdIndex
+field al::LightDirector 34 s32 mAreaLightIdNum
+field al::LightDirector 3C al::MapLightObject* mMapLightObjects
+field al::LightDirector 40 s32 mMaxMapLightObjectNum
+field al::LightDirector 44 s32 mFirstMapLightObjectIndex
+field al::LightDirector 48 s32 mMapLightObjectNum
+field al::LightDirector 44C const al::ByamlIter* mMapLightObjectIter
+field al::ViewGroup 0 s32 mViewId
+field al::ViewGroup 4 u8 mViewFlag
+field al::ViewGroupHolder 4 al::ViewGroup* mDefaultGroup
+field al::ViewGroupHolder 8 s32 mGroupNum
+field al::ViewGroupHolder C al::ViewGroup** mGroups
+field al::ExecuteTableHolderUpdate 18 s32 mActorListNum
+field al::ExecuteTableHolderUpdate 1C al::ExecutorListActorExecuteBase** mActorLists
+field al::ExecuteTableHolderDraw 1C s32 mActorListNum
+field al::ExecuteTableHolderDraw 20 al::ExecutorListActorModelDrawBase** mActorLists
+field al::EffectEmitter 0 al::EffectSystem* mEffectSystem
+field al::SensorHitGroup 4 s32 mSensorNum
+field al::SensorHitGroup 8 al::HitSensor** mSensors
+field al::HitSensor 20 al::SensorHitGroup* mHitGroup
+field al::LiveActorKit 34 al::StageSwitchDirector* mStageSwitchDirector
+field al::StageSwitchListener 4 al::FunctorBase* mOnFunctor
+field al::StageSwitchListener 8 al::FunctorBase* mOffFunctor
+field al::SeEmitterHolder 0 sead::PtrArrayImpl mEmitters
+field al::AudioKeeper 8 al::SeEmitterHolder* mEmitterHolder
+field al::AudioKeeper 30 C_003D7130* mJointMtxFinder
+field al::EffectKeeper 10 bool mIsNeedUpdate
+slot al::LiveActor 00 al::NerveKeeper* getNerveKeeper()
+slot al::LiveActor 28 void startClipped()
+slot al::LiveActor 2C void endClipped()
+slot al::LiveActor 30 void attackSensor(al::HitSensor* self, al::HitSensor* other)
+slot al::LiveActor 34 bool receiveMsg(u32 msg, al::HitSensor* other, al::HitSensor* self)
+slot al::LiveActor 38 sead::Matrix34f* getBaseMtx()
+slot al::LiveActor 3C al::EffectKeeper* getEffectKeeper()
+slot al::LiveActor 40 al::AudioKeeper* getAudioKeeper()
+slot al::ShadowMaskBase 60 void initShadowMask(const al::ActorInitInfo& info, const char* executorName)
+slot al::ShadowMaskBase 64 void initExecutorAndScale(const al::ActorInitInfo& info, const char* executorName)
+slot al::ShadowMaskBase 68 void updateShadowMask()
+slot al::ShadowMaskBase 6C void calcShadowDirection(sead::Vector3f* direction, const sead::Vector3f& position)
+func 0018B9DC void alSubActorFunction::trySyncDead(al::SubActorKeeper* keeper)
+func 0018BA2C void alSubActorFunction::trySyncAlive(al::SubActorKeeper* keeper)
+func 0018BA7C void alSubActorFunction::tryCalcAnim(al::SubActorKeeper* keeper)
+func 0018BAE0 void alSubActorFunction::tryMovement(al::SubActorKeeper* keeper)
+func 0018BB44 void alSubActorFunction::trySyncClippingEnd(al::SubActorKeeper* keeper)
+func 0018BBBC void alSubActorFunction::trySyncClippingStart(al::SubActorKeeper* keeper)
+func 001EBDCC void al::LiveActor::initNerveKeeper(al::NerveKeeper* nerveKeeper)
+func 00244CE4 void al::LiveActor::initPoseKeeper(al::ActorPoseKeeperBase* poseKeeper)
+func 0027FE94 al::LiveActor::LiveActor(const char* actorName)
+func 00266F2C void al::initActorPoseTRSV(al::LiveActor* actor)
+func 00270B6C void al::initActorPoseTFSV(al::LiveActor* actor)
+func 00280588 void al::initActorPoseTQSV(al::LiveActor* actor)
+func 0026DAE0 void al::initActorPoseTRSV(al::LiveActor* actor, const sead::Vector3f& trans, const sead::Vector3f& rotate)
+func 00270AA8 void al::initActorSRT(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 00270114 void al::updatePoseMtx(al::LiveActor* actor, const sead::Matrix34f* mtx)
+func 0026E814 void al::updatePoseRotate(al::LiveActor* actor, const sead::Vector3f& rotate)
+func 0024F1C4 sead::Vector3f* al::getScalePtr(al::LiveActor* actor)
+func 0027C044 sead::Vector3f* al::getFrontPtr(al::LiveActor* actor)
+func 00270E3C void al::setRotate(al::LiveActor* actor, const sead::Vector3f& rotate)
+func 0026E770 void al::setScale(al::LiveActor* actor, const sead::Vector3f& scale)
+func 00266240 void al::copyPose(al::LiveActor* actor, const al::LiveActor* source)
+func 00272DB8 sead::Vector3f* al::getVelocityPtr(al::LiveActor* actor)
+func 00272DD0 const sead::Vector3f& al::getVelocity(const al::LiveActor* actor)
+func 00272DC8 const sead::Vector3f& al::getActorVelocity(const al::HitSensor* sensor)
+func 0027A1D0 void al::setVelocity(al::LiveActor* actor, const sead::Vector3f& velocity)
+func 00279FF8 void al::setVelocityZero(al::LiveActor* actor)
+func 0027C054 void al::resetPosition(al::LiveActor* actor)
+func 00266EEC void al::makeMtxSRT(sead::Matrix34f* mtx, const al::LiveActor* actor)
+func 0026D0DC void alLiveActorFunction::calcAnimDirect(al::LiveActor* actor)
+func 0026E134 void al::updateHitSensors(al::LiveActor* actor)
+func 0026E49C void al::initActorActionKeeper(al::LiveActor* actor, const char* modelName, const char* suffix, const char* hitReactionFileName)
+func 0026DA4C void al::initActorShadow(al::LiveActor* actor, const al::ActorInitInfo& info, const char* suffix)
+func 0026F5A0 void al::initActorClipping(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 0026F564 void al::initGroupClipping(al::LiveActor* actor, const al::ActorInitInfo& info, s32 maxActorNum)
+func 0026F5C4 void al::initExecutorEnemyMovement(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 0026279C void al::initExecutor(al::LiveActor* actor, const al::ActorInitInfo& info, const char* tableName)
+func 00270708 bool al::isExistShadow(const al::LiveActor* actor)
+func 0026F74C void al::showShadow(al::LiveActor* actor)
+func 00270E60 void al::hideShadow(al::LiveActor* actor)
+func 0025F888 void al::validateShadow(al::LiveActor* actor)
+func 0027AE7C void al::hideModel(al::LiveActor* actor)
+func 00262CC0 void al::showSilhouetteModel(al::LiveActor* actor)
+func 0024C79C bool al::isExistModel(const al::LiveActor* actor)
+func 0024FB8C al::Resource* al::getModelResource(const al::LiveActor* actor)
+func 0024CC8C al::LiveActor* al::getShadow(const al::LiveActor* actor, const char* name)
+func 0025E504 void al::setColliderRadius(al::LiveActor* actor, f32 radius)
+func 00265EB8 f32 al::getColliderRadius(const al::LiveActor* actor)
+func 0027A6CC void al::startHitReaction(const al::LiveActor* actor, const char* reactionName, const sead::Vector3f* position)
+func 0027AE34 void al::trySyncStageSwitchKill(al::LiveActor* actor)
+func 0027FAB0 bool al::trySyncStageSwitchAppear(al::LiveActor* actor)
+func 0026865C bool al::listenStageSwitchOnKill(al::IUseStageSwitch* user, const al::FunctorBase& onKill)
+func 0025F8B4 bool al::listenStageSwitchOnOffA(al::IUseStageSwitch* user, const al::FunctorBase& onSwitchOn, const al::FunctorBase& onSwitchOff)
+func 0024C80C void al::offStageSwitchA(al::IUseStageSwitch* user)
+func 0025AA9C void al::onStageSwitchB(al::IUseStageSwitch* user)
+func 0025AAE4 bool al::isValidStageSwitchB(const al::IUseStageSwitch* user)
+func 0024E6FC void al::onStageSwitch(al::StageSwitchAccesser* accesser)
+func 0027FD08 void al::setClippingInfo(al::LiveActor* actor, const sead::Vector3f* transPtr, f32 radius)
+func 0027FD40 void al::calcKeyMoveClippingInfo(sead::Vector3f* center, f32* radius, const al::KeyPoseKeeper* keeper, f32 margin)
+func 0027FE5C al::KeyPoseKeeper* al::createKeyPoseKeeper(const al::ActorInitInfo& info)
+func 0026D08C void al::attachToJointAndUpdate(al::LiveActor* actor, const al::LiveActor* parent, const char* jointName)
+func 00267F24 void al::initChildActorWithArchiveNameNoPlacementInfo(al::LiveActor* actor, const al::ActorInitInfo& info, const sead::SafeString& archiveName, const char* suffix)
+func 002801D8 void al::initActorWithArchiveName(al::LiveActor* actor, const al::ActorInitInfo& info, const sead::SafeString& archiveName, const char* suffix)
+func 0027B688 void al::initActor(al::LiveActor* actor, const al::ActorInitInfo& info)
+func 0026D9E4 void al::initActorSeKeeper(al::LiveActor* actor, const sead::SafeString& userName, s32 maxSeNum, const sead::Vector3f* transPtr, const sead::Matrix34f* baseMtx)
+func 0026F714 bool al::isNearZero(const sead::Vector3f& vector, f32 tolerance)
+func 001EBDD4 void al::initActorEffectKeeper(al::LiveActor* actor, const al::ActorInitInfo& info, const char* effectName)
+func 001E78AC const char* al::getCollidedFloorMaterialCodeName(const al::LiveActor* actor)
+func 0027AF00 void al::onCollide(al::LiveActor* actor)
+func 0027B508 void al::offCollide(al::LiveActor* actor)
+func 0027B04C f32 al::getSensorRadius(const al::LiveActor* actor, const char* name)
+func 00262B9C bool al::isCollidedGround(const al::LiveActor* actor)
+func 00262BC0 bool al::isCollidedWallVelocity(const al::LiveActor* actor)
+func 00262C30 bool al::isCollidedCeilingVelocity(const al::LiveActor* actor)
+func 0026FB14 void al::validateCollisionParts(al::LiveActor* actor)
+func 00263574 void al::startMtpAnim(al::LiveActor* actor, const char* animName)
+func 002687FC bool al::tryStartMclAnimIfExist(al::LiveActor* actor, const char* animName)
+func 0012906C void al::setModelMtxAndScale(al::LiveActor* actor, const sead::Matrix34f& mtx, const sead::Vector3f& scale)
+func 0024B930 void alActorSystemFunction::addToExecutorMovement(al::LiveActor* actor)
+func 00252AFC void alActorSystemFunction::removeFromExecutorMovement(al::LiveActor* actor)
+func 00250F74 void alActorSystemFunction::addToExecutorDraw(al::LiveActor* actor)
+func 00250F8C void alActorSystemFunction::removeFromExecutorDraw(al::LiveActor* actor)
+func 001CCE68 void alSensorFunction::clearHitSensors(al::LiveActor* actor)
+func 00192760 s32 alPlacementFunction::getClippingGroupId(const al::ActorInitInfo& info)
+func 0024E72C bool al::StageSwitchAccesser::FUN_0024e734()
+func 00252B14 void al::ExecuteRequestKeeper::request(al::LiveActor* actor, ExecuteRequest request)
+func 001CC808 void al::registerExecutorActor(al::LiveActor* actor, al::ExecuteDirector* director, const char* updateTableName, const char* drawTableName)
+func 001CDCF4 al::ActorExecuteInfo::ActorExecuteInfo(al::ExecuteRequestKeeper* requestKeeper)
+func 001CDCEC void al::ActorExecuteInfo::setDrawer(al::ExecutorActorModelDrawBase* drawer)
+func 001CDCB4 void al::ExecutorActorExecuteBase::registerActor(al::LiveActor* actor)
+func 001E5A98 void al::ExecutorListActorExecuteBase::registerActor(al::LiveActor* actor)
+func 001E7408 void al::ExecutorListActorModelDrawBase::registerActor(al::LiveActor* actor)
+func 001E354C void al::ExecuteTableHolderUpdate::registerActor(al::LiveActor* actor, const char* listName)
+func 001E1EF8 bool al::ExecuteTableHolderDraw::tryRegisterActor(al::LiveActor* actor, const char* listName)
+func 001CD2E8 void al::ExecutorActorModelDrawBase::setModelInfo(S_00167854* model, s32 resModel, s32 resFile, s32 a4, const al::ActorLightCtrl* lightCtrl)
+func 001C2A04 void al::ClippingDirector::registerActor(al::LiveActor* actor, s32 viewId)
+func 001DC1A0 void al::ClippingDirector::initGroupClipping(al::LiveActor* actor, s32 groupId, s32 maxActorNum)
+func 001D40C0 void al::ClippingActorHolder::setClippingInfo(al::LiveActor* actor, const sead::Vector3f* transPtr, f32 radius)
+func 001DBC8C al::ClippingActorInfo* al::ClippingActorHolder::registerActor(al::LiveActor* actor)
+func 001DBD64 al::ClippingActorInfo* al::ClippingActorHolder::initGroupClipping(al::LiveActor* actor, s32 groupId)
+func 001DBE44 void al::ClippingActorHolder::invalidateClipping(al::LiveActor* actor)
+func 001DBF14 void al::ClippingActorHolder::addToClippingTarget(al::LiveActor* actor)
+func 001DBEF4 void alClippingFunction::addToClippingTarget(al::LiveActor* actor)
+func 001DC030 void alClippingFunction::removeFromClippingTarget(al::LiveActor* actor)
+func 001DBF98 void al::setNearClipDistance(al::LiveActor* actor, f32 distance)
+func 001D415C al::ClippingActorInfo::ClippingActorInfo(al::LiveActor* actor)
+func 001D4134 void al::ClippingActorInfo::setTypeSphere(const sead::Vector3f* transPtr, f32 radius)
+func 00243C24 bool al::ClippingActorInfoList::isExist(const al::LiveActor* actor)
+func 001CA3B4 void al::ActorLightCtrl::init(const ActorLightType& lightType, const sead::Vector3f* transPtr, bool isCalcOnlyOnAppear)
+func 001CA5E0 void al::initActorLight(al::LiveActor* actor, const al::ByamlIter& iter)
+func 001CA884 void al::ActorLightCtrl::updateOnAppear(al::ExecutorActorModelDrawBase* drawer)
+func 001CA990 void al::ActorLightCtrl::update(al::ExecutorActorModelDrawBase* drawer)
+func 001CAAA8 al::ActorLightCtrl::ActorLightCtrl()
+func 001E63AC void al::initActorPlayerLight(al::LiveActor* actor)
+func 001DB29C const al::LightParam& al::getDefaultLightParam()
+func 0024C3E8 al::LightDirector* al::getLightDirector()
+func 0024C3F8 void al::lerpColor(sead::Color4f* out, const sead::Color4f& start, const sead::Color4f& end, f32 rate)
+func 001C5D2C const al::MapLight* al::LightDirector::findMapLight(const char* objectName)
+func 001C5E20 void al::LightDirector::registerMapLight(const char* objectName)
+func 001C5F70 const al::AreaLight* al::LightDirector::findAreaLight(const sead::Vector3f& position, s32* lightId)
+func 001BF02C void al::AudioKeeper::initSource3D(const al::ActorSeInfo& info)
+func 001BF538 void al::AudioKeeper::init(const al::ActorSeInfo& info, C_003D6DD8* sourceSetting)
+func 001BF0D4 void al::AudioKeeper::stopSeByAction(const sead::SafeString& actionName, s32 fadeFrames)
+func 001BF12C void al::AudioKeeper::validate()
+func 001BF138 void al::holdSeWithParam(const al::IUseAudioKeeper* user, const sead::SafeString& actionName, s32 param)
+func 001BF248 void al::startSe(const al::IUseAudioKeeper* user, const sead::SafeString& actionName)
+func 001BF268 void al::AudioKeeper::startSeByAction(const sead::SafeString& actionName)
+func 001BF2DC void al::AudioKeeper::setMapSoundCode(const char* codeName)
+func 001BF30C s32 al::AudioKeeper::holdSeByAction(const sead::SafeString& actionName, s32 param)
+func 001BF400 s32 al::AudioKeeper::tryStartSeByAction(const sead::SafeString& actionName)
+func 0025076C void al::AudioKeeper::initSource2D(const al::ActorSeInfo& info)
+func 002507C4 al::AudioKeeper::AudioKeeper(const sead::SafeString& name, s32 maxSeNum)
+func 002506F4 void al::initActorAudioKeeper(al::LiveActor* actor, const al::ActorSeInfo& info)
+func 001E2F7C al::SeActionHolder::SeActionHolder(al::SoundUserInfo* userInfo, const sead::SafeString& actionGroupName)
+func 00335FD8 al::SoundActionInfo* al::SeActionHolder::getActionInfo(s32 index)
+func 00335FF0 al::MapSoundCode* al::SeActionHolder::tryFindMapSoundCode(const char* codeName)
+func 00336020 bool al::SeActionHolder::isExistMapSoundCode()
+func 00334594 al::MapSoundCode* al::SoundUserInfo::tryFindMapSoundCode(const sead::SafeString& codeName)
+func 001CBF94 al::ActionSeCtrl* al::ActionSeCtrl::tryCreate(al::AudioKeeper* audioKeeper)
+func 001DEDEC void al::ActionSeList::update(al::AudioKeeper* audioKeeper, f32 frame, f32 frameRate)
+func 001DEE40 al::ActionSeList::ActionSeList(al::SoundActionInfo* actionInfo)
+func 0018B9B0 const char* al::getCollidedFloorSoundCodeName(const al::LiveActor* actor)
+func 001CDC94 al::EffectActionInfo::EffectActionInfo()
+func 001DD5B8 al::ActionEffectInfo::ActionEffectInfo()
+func 001CDA40 void al::ActionEffectCtrl::update(f32 frame, f32 frameRate)
+func 0024B710 void al::ActionEffectCtrl::startAction(const char* actionName)
+func 001CDAF4 static al::ActionEffectCtrl* al::ActionEffectCtrl::tryCreate(al::IUseEffectKeeper* user)
+func 001BFC90 al::EffectKeeper::EffectKeeper(al::EffectSystem* effectSystem, const char* name, const sead::Vector3f* transPtr, const sead::Matrix34f* mtx)
+func 001B93C8 void al::EffectKeeper::connectToModel(al::ModelKeeper* modelKeeper)
+func 001BFA9C void al::EffectKeeper::endClipped()
+func 001BFAD8 void al::EffectKeeper::setInWater(bool isInWater)
+func 001BFB28 void al::EffectKeeper::tryDeleteEffect(const char* effectName)
+func 001BFC08 void al::EffectKeeper::killAll()
+func 001BFB90 void al::setEffectMaterialCode(al::IUseEffectKeeper* user, const char* materialCode)
+func 001BFC40 void al::tryKillEmitterAndParticleAll(al::IUseEffectKeeper* user)
+func 00178188 const al::EffectObjectInfo* al::EffectSystem::tryFindObjectInfo(const char* objectName)
+func 001E9AD4 bool al::Effect::tryDelete()
+func 001E9B28 void al::Effect::setMaterialCode(const char* materialCode, bool isInWater)
+func 001EA004 void al::Effect::setClipped(bool isClipped)
+func 001EA16C void al::Effect::kill()
+func 001EA3A4 al::Effect::Effect(al::EffectSystem* effectSystem, const al::EffectInfo* info, const sead::Vector3f* transPtr, const sead::Matrix34f* mtx)
+func 001C5A80 void al::EffectEmitter::releaseIfDead()
+func 0023EF88 bool al::EffectEmitter::tryDelete(bool isKillParticle)
+func 00336FDC bool al::Effect::isExistLoopResource()
+func 001C0F90 bool al::ShadowKeeper::isExistShadow()
+func 001C0FA4 void al::updateShadow(al::LiveActor* actor)
+func 001C0FAC void al::ShadowKeeper::update()
+func 001C105C void al::ShadowKeeper::init(al::LiveActor* actor, const al::ActorInitInfo& info, const al::ByamlIter& iter)
+func 001C1F48 void al::hideShadowKeeper(al::LiveActor* actor)
+func 001C1FD8 void al::ShadowKeeper::show()
+func 001C217C al::ShadowKeeper::ShadowKeeper()
+func 001EA898 bool al::Collider::findCollidePos(al::SphereInterpolator* interpolator, sead::Vector3f* position, f32* radius, al::SphereHitInfo* hitInfos, u32 maxHitInfoNum)
+func 001EAA2C void al::setColliderFilterTriangle(al::LiveActor* actor, const al::TriangleFilterBase* filter)
+func 001EAA3C void al::Collider::storeCurrentHitInfo(al::SphereHitInfo* hitInfos)
+func 001EAF24 void al::Collider::setCollisionPartsFilter(const al::CollisionPartsFilterBase* filter)
+func 001EAF2C F3 al::Collider::collide(const sead::Vector3f& velocity)
+func 0023E920 void al::Collider::calcResultVec(al::SphereHitInfo* hitInfos, sead::Vector3f* fixVector, sead::Vector3f* fixNormal, bool isFirst, u32 startIndex)
+func 0023EDA0 u32 al::Collider::obtainMoreCollisionHitInfo(al::SphereHitInfo* hitInfos, u32 maxHitInfoNum)
+func 00331624 void al::SphereHitInfo::calcFixVector(sead::Vector3f* fixVector, sead::Vector3f* fixNormal)
+func 00331F10 void al::Triangle::calcForceMovePower(sead::Vector3f* power, const sead::Vector3f& position)
+func 00337454 bool al::Triangle::isHostMoved()
+func 001DA3A4 void al::SphereInterpolator::calcInterpPos(sead::Vector3f* position)
+func 0027A198 void al::setColliderFilterSpecialPurpose(al::LiveActor* actor, const char* specialPurpose)
+func 0010C378 bool nn::math::MTX34InvTranspose(sead::Matrix34f* out, const sead::Matrix34f* mtx)
+func 002723D8 void nn::math::MTX34MultScale(sead::Matrix34f* out, const sead::Matrix34f* mtx, const sead::Vector3f* scale)
+func 0010C89C void* memset(void* destination, s32 value, u32 size)
+func 0026E7B8 s32 snprintf(char* buffer, u32 size, const char* format, ...)
+func 00128DE0 void al::ModelCtr::clearAnimUpdated()
+func 00128E30 void al::ModelKeeper::initResource(const char* archivePath, const char* animArchivePath, bool isFixedModel)
+func 00129358 void al::ModelKeeper::hide()
+func 00129394 void al::ModelKeeper::show()
+func 0012940C void al::ModelKeeper::updateAnim()
+func 00129470 void al::ModelKeeper::createModel(s32 blendAnimMax, const al::ModelCtr* original)
+func 00129724 al::ModelCtr::ModelCtr()
+func 00243240 al::ModelKeeper::ModelKeeper()
+func 0023FC54 void al::ModelKeeper::initSilhouetteMaterial()
+func 002431CC void al::ModelKeeper::enableMaterialFog()
+func 0024E560 void al::AnimResourceTable::add(const char* name, const void* resource)
+func 0024E590 al::AnimResourceTable::AnimResourceTable(s32 maxResourceNum)
+func 0024E6C0 bool alAnimFunction::checkPass(f32 frame, f32 frameRate, f32 checkFrame)
+func 001E7F74 void al::initActorModel(al::LiveActor* actor, const al::ActorInitInfo& info, const al::ByamlIter& iter, const char* archivePath, s32 blendAnimMax, const char* animArchivePath)
+func 001E8838 void al::initActorModelSilhouette(al::LiveActor* actor, const al::ActorInitInfo& info, const char* archivePath, s32 blendAnimMax, const char* silhouetteArchivePath, const char* animArchivePath, const al::LiveActor* original)
+func 0026E4C0 void al::initActorModel(al::LiveActor* actor, const al::ActorInitInfo& info, const char* archivePath, s32 blendAnimMax, const char* animArchivePath)
+func 002417E0 void al::initActorByInitActorFile(al::LiveActor* actor, const al::ActorInitInfo& info, const sead::SafeString& actorName, const sead::SafeString& archivePath, const char* suffix)
+func 00243E6C al::Resource* al::ModelCtr::getAnimResource()
+func 0025FA38 bool al::isMclAnimPlaying(const al::LiveActor* actor, const char* animName)
+func 0025FA60 void startBgm(const sead::SafeString& bgmName)
+func 00243A4C bool al::isExistModelResourceYaml(const al::LiveActor* actor, const char* name, const char* suffix)
+func 00243A5C bool al::isExistResourceYaml(const al::Resource* resource, const char* name, const char* suffix)
+func 0024B05C const u8* al::getResourceYaml(const al::Resource* resource, const char* name, const char* suffix)
+func 0024B000 const u8* al::getAnimResourceYaml(const al::LiveActor* actor, const char* name, const char* suffix)
+func 0024E660 bool al::isExistAnimResourceYaml(const al::LiveActor* actor, const char* name, const char* suffix)
+func 002604F8 const u8* al::getModelResourceYaml(const al::LiveActor* actor, const char* name, const char* suffix)
+func 00250FA4 void al::createFileNameBySuffix(sead::BufferedSafeString* fileName, const char* name, const char* suffix)
+func 001C85EC static al::ActionAnimCtrl* al::ActionAnimCtrl::tryCreate(al::LiveActor* actor, const char* modelName, const char* suffix)
+func 001C86FC al::ActionAnimCtrl::ActionAnimCtrl(al::LiveActor* actor, const char* modelName, const char* suffix)
+func 001D7B7C al::ActionAnimDataInfo::ActionAnimDataInfo()
+func 001C8C4C void al::ActionFlagCtrl::updateFlags()
+func 001C8FB0 void al::ActionFlagCtrl::startAction(const char* actionName)
+func 001C90B4 void al::ActionFlagCtrl::update(f32 frame, f32 frameRate)
+func 001C918C void al::ActionFlagCtrl::init()
+func 001C9424 static al::ActionFlagCtrl* al::ActionFlagCtrl::tryCreate(al::LiveActor* actor, const char* suffix)
+func 001DD5CC al::ActionFlagSensorInfo::ActionFlagSensorInfo()
+func 001C2F44 void al::ActionBgmCtrl::startAction(const char* actionName)
+func 001C2FCC void al::ActionBgmCtrl::update(f32 frame, f32 frameRate)
+func 001C30B4 static al::ActionBgmCtrl* al::ActionBgmCtrl::tryCreate(al::LiveActor* actor)
+func 001D2F60 al::ActionBgmInfo::ActionBgmInfo()
+func 001E18A8 void al::ActionPadAndCameraCtrl::startAction(const char* actionName)
+func 001E1BDC static al::ActionPadAndCameraCtrl* al::ActionPadAndCameraCtrl::tryCreate(al::LiveActor* actor, const sead::Vector3f* transPtr)
+func 001DD5E8 static al::ActorHitReactionCtrl* al::ActorHitReactionCtrl::tryCreate(al::LiveActor* actor, const char* suffix, const char* fileName)
+func 001DD6C0 al::ActorHitReactionCtrl::ActorHitReactionCtrl(al::LiveActor* actor, const char* suffix, const char* fileName)
+func 001DD884 al::HitReactionInfo::HitReactionInfo()
+func 001CDD14 static al::ActorParamHolder* al::ActorParamHolder::tryCreate(al::LiveActor* actor)
+func 001C949C al::ActorParamInfo::ActorParamInfo()
+func 00332B94 const s32* al::ActorParamHolder::getParamS32(const char* name)
+func 00332B28 const f32* al::ActorParamHolder::getParamF32(const char* name)
+func 0026C9A0 const s32* al::getActorParamS32(const al::LiveActor* actor, const char* name)
+func 0027B0D4 const f32* al::getActorParamF32(const al::LiveActor* actor, const char* name)
+func 001D2F88 void al::ActorActionKeeper::update()
+func 001D3140 void al::ActorActionKeeper::init()
+func 001D3154 static al::ActorActionKeeper* al::ActorActionKeeper::tryCreate(al::LiveActor* actor, const char* modelName, const char* suffix, const char* hitReactionFileName)
+func 001C96F4 void al::CollisionParts::resetAllMtx(const sead::Matrix34f& mtx)
+func 001C9794 void al::CollisionParts::resetAllMtx()
+func 001C9834 void al::CollisionParts::validate()
+func 0024C47C void al::CollisionParts::resetAllMtxPrivate(const sead::Matrix34f& mtx)
+func 0024C510 void al::CollisionParts::syncMtx(const sead::Matrix34f& mtx)
+func 0024C530 f32 al::CollisionParts::makeEqualScale(sead::Matrix34f* mtx)
+func 001D2D3C void al::syncCollisionMtx(al::LiveActor* actor, const sead::Matrix34f* mtx)
+func 0025F978 void al::calcMtxScale(sead::Vector3f* scale, const sead::Matrix34f& mtx)
+func 001676D8 al::CollisionDirector* al::getCollisionDirector()
+func 001D44C4 void al::CollisionDirector::getSphereHitInfoBuffer(al::SphereHitInfo** hitInfos, u32* maxHitInfoNum)
+func 0026F620 al::Triangle::Triangle()
+func 001CACAC void al::initNerveState(al::IUseNerve* user, al::NerveStateBase* state, const al::Nerve* nerve, const char* name)
+func 001D2DA8 bool al::tryGetByamlColor(sead::Color4f* color, const al::ByamlIter& iter, const char* key)
+func 001D2EA0 bool al::tryGetByamlIntV3f(sead::Vector3f* vector, const al::ByamlIter& iter, const char* key)
+func 001D79EC s32 al::getAreaChildrenNum(const al::ByamlIter& iter)
+func 00243310 void al::getAreaChildInfoByIndex(al::ByamlIter* child, const al::ByamlIter& iter, s32 index)
+func 001DD48C static al::RailKeeper* al::tryCreateRailKeeper(const al::ByamlIter& iter)
+func 0032F610 bool al::RailKeeper::isExistRail()
+func 00273F74 void al::setSyncRailToNearestPos(al::LiveActor* actor)
+func 00331470 const al::KeyPose* al::KeyPoseKeeper::getKeyPose(s32 index)
+func 001C5BCC void al::KeyPoseKeeper::next()
+func 001C5B00 void al::KeyPoseKeeper::init(const al::ActorInitInfo& info)
+func 001E5E74 bool al::tryGetByamlIntAndKeyByIndex(const char** key, s32* value, const al::ByamlIter& iter, s32 index)
+func 0024C7AC bool al::tryGetByamlS16(s16* value, const al::ByamlIter& iter, const char* key)
+func 0024C7E4 bool al::isEqualStringPtr(const char* a, const char* b)
+func 001EBA84 void al::HitSensor::update()
+func 00332A34 al::HitSensor* al::HitSensorKeeper::getSensor(s32 index)
+func 001EBE8C void al::initMaterialProjTex1dRelTransY(al::LiveActor* actor, f32 offset, f32 heightScale)
+func 001BF81C void al::AreaObjGroup::createBuffer(s32 maxAreaObjNum)
+func 001BF874 void al::AreaObjGroup::registerAreaObj(al::AreaObj* areaObj)
+func 001BF898 al::AreaObjGroup::AreaObjGroup(const char* name)
+func 0026F408 al::AreaObjGroup* al::createLinkAreaGroup(al::LiveActor* actor, const al::ActorInitInfo& info, const char* linkName, const char* groupName, const char* areaName)
+func 0026F604 bool al::isInAreaObj(const al::AreaObjGroup* group, const sead::Vector3f& position)
+func 0027AFF0 bool al::tryGetArg3(s32* arg, const al::ActorInitInfo& info)
+func 0024C65C s32 al::getAreaObjArg3(const al::AreaObj* areaObj)
+func 0024C69C s32 al::getAreaObjArg7(const al::AreaObj* areaObj)
+func 0024C6DC s32 al::getAreaObjArg6(const al::AreaObj* areaObj)
+func 0024C71C s32 al::getAreaObjArg5(const al::AreaObj* areaObj)
+func 0024C75C s32 al::getAreaObjArg4(const al::AreaObj* areaObj)
+func 001DD534 void al::walkAndTurnToTarget(al::LiveActor* actor, const sead::Vector3f& target, bool isAlongGround, f32 moveAccel, f32 gravity, f32 moveFriction, f32 turnSpeedDegree)
+func 002714F8 bool al::tryReceiveMsgPushAndAddVelocity(al::LiveActor* actor, u32 msg, const al::HitSensor* other, const al::HitSensor* self, f32 power)
+func 00272C6C void al::sendMsgPushAndKillVelocityToTarget(al::LiveActor* actor, al::HitSensor* self, al::HitSensor* other)
+func 0027B060 void rp::registerPopCoin(const al::LiveActor* actor, const char* actorName, const al::ActorInitInfo& info, s32 num)
+func 00268770 void rp::popCountUpTimer(const al::LiveActor* actor)
+func 00337534 bool al::ByamlIter::getByamlDataAndKeyName(al::ByamlData* data, const char** key, s32 index)
+func 00337518 bool al::ByamlIter::tryConvertInt(s32* value, const al::ByamlData* data)
+func 00377ED8 f32 al::modf(f32 x, f32 y)
+func 00271D98 void al::AnimPlayerSimple::calcAnim()
+func 001C36D4 void al::AnimPlayerMat::calcAnim()
+func 001C34A0 void al::AnimPlayerMat::init(S_001C34A0_* resModel, S_001C34A0* allocator)
+func 001C3754 static al::AnimPlayerMat* al::AnimPlayerMat::tryCreate(S_001C34A0_* resModel, S_00167854* gfxModel, S_001C34A0* allocator)
+func 001C3A88 al::AnimPlayerSimple* al::tryCreateMclAnimPlayer(S_001C34A0_* resModel, S_00167854* gfxModel, S_001C34A0* allocator)
+func 001C3E14 al::AnimPlayerSimple* al::tryCreateMtpAnimPlayer(S_001C34A0_* resModel, S_00167854* gfxModel, S_001C34A0* allocator)
+func 001C41A0 al::AnimPlayerSimple* al::tryCreateMtsAnimPlayer(S_001C34A0_* resModel, S_00167854* gfxModel, S_001C34A0* allocator)
+func 001C4E2C al::AnimPlayerSimple* al::tryCreateVisAnimPlayer(S_001C34A0_* resModel, S_00167854* gfxModel, S_001C34A0* allocator)
+func 002D582C s32 al::getMatAnimNum(const S_001C34A0_* resModel)
+func 0026B798 void al::walkAndTurnToDirection(al::LiveActor* actor, sead::Vector3f* front, const sead::Vector3f& direction, bool isAlongGround, f32 moveAccel, f32 gravity, f32 moveFriction, f32 turnSpeedDegree)
+func 0027AED0 void al::startActionWithoutInteraction(al::LiveActor* actor, const char* actionName)
+func 0027F23C bool al::tryStartAction(al::LiveActor* actor, const char* actionName)
+func 0027CF18 void rp::initItemCoin(const al::LiveActor* actor, const al::ActorInitInfo& info, s32 num)
+func 00335FE4 sead::PtrArrayImpl* al::SeActionHolder::getActionInfos()
+func 00326778 s32 al::ModelCtr::getGfxResource()
+func 0027EBE8 void al::LiveActor::kill()
+func 001BF47C S_001BF47C* al::AudioKeeper::holdSe(s32 seId, const al::SoundProperty* property, const char* emitterName, s32 param, s32 a5)
+func 001BF518 S_001BF47C* al::AudioKeeper::startSe(s32 seId, const al::SoundProperty* property, const char* emitterName, s32 a4)
+func 0024FEE4 S_001BF47C* al::AudioKeeper::startSeCore(s32 seId, const al::SoundProperty* property, s32 param, const char* emitterName, s32 a5)
+func 002501DC al::SoundActionInfo* al::SeActionHolder::tryFindActionInfo(const sead::SafeString& actionName)
+func 0024C9E4 void al::Collider::clear()
+func 003370AC void al::Collider::calcCheckPos(sead::Vector3f* position)
+func 0025C788 void al::SphereInterpolator::calcInterp(sead::Vector3f* position, f32* radius, sead::Vector3f* remainMove)
+func 0025C7F0 void al::SphereInterpolator::nextStep()
+func 0025C81C void al::SphereInterpolator::startInterp(const sead::Vector3f& start, const sead::Vector3f& end, f32 startRadius, f32 endRadius, f32 stepLength)
+func 0025C778 bool al::SphereHitInfo::isCollisionAtFace()
+func 00262DCC const sead::Vector3f& al::Triangle::getNormal(s32 index)
+func 002796B8 void al::tryDeleteEffect(al::IUseEffectKeeper* user, const char* effectName)
+func 0024CC20 bool al::isSklAnimExist(const al::LiveActor* actor, const char* animName)
+func 0024CBB0 bool al::isMatAnimExist(const al::LiveActor* actor, const char* animName)
+func 0024CC04 bool al::isMclAnimExist(const al::LiveActor* actor, const char* animName)
+func 0024CBE8 bool al::isMtpAnimExist(const al::LiveActor* actor, const char* animName)
+func 0024CBCC bool al::isMtsAnimExist(const al::LiveActor* actor, const char* animName)
+func 0024CB94 bool al::isVisAnimExist(const al::LiveActor* actor, const char* animName)
+func 00263584 bool al::isMtpAnimPlaying(const al::LiveActor* actor, const char* animName)
+func 002922D8 bool al::isMtsAnimPlaying(const al::LiveActor* actor, const char* animName)
+func 001D2CE0 bool al::isVisAnimPlaying(const al::LiveActor* actor, const char* animName)
+func 001D43B8 al::SphereHitInfo* al::getStrikeSphereInfo(u32 index)
+func 00334290 u32 al::getStrikeSphereInfoNum()
+func 0026FFC0 void al::SphereHitInfo::calcFixVectorNormal(sead::Vector3f* fixVector, sead::Vector3f* fixNormal)
+func 0023FAFC bool al::isFloorPolygon(const sead::Vector3f& normal, const sead::Vector3f& gravity)
+func 0023FA84 bool al::isWallPolygon(const sead::Vector3f& normal, const sead::Vector3f& gravity)
+func 001D20F8 void al::ShadowMaskBase::initExecutorAndScale(const al::ActorInitInfo& info, const char* executorName)
+func 001D21E0 void al::ShadowMaskBase::appear()
+func 0033410C void al::ShadowMaskBase::calcShadowScale(sead::Vector3f* scale)
+func 001D217C void al::ShadowMaskBase::updateRotateQuat()
+func 001D9788 void C_003D6C48::initShadowMask(const al::ActorInitInfo& info, const char* executorName)
+func 001D9794 void C_003D6C48::updateShadowMask()
+func 00334688 void C_003D6C48::calcShadowDirection(sead::Vector3f* direction, const sead::Vector3f& position)
+func 001D9080 void al::AnimInterpTable::init(const char* archivePath)
+func 00243B00 const char* al::getMaterialCodeName(s32 floorCode, s32 materialCode)
+func 0026F5E4 bool rp::isPlayerInAreaObj(const S_0026F5E4* areaHolder)
+func 00250A74 const sead::Vector3f& rp::tryGetPlayerTrans(const al::LiveActor* actor)
+func 0026EFD0 al::LiveActor* al::getPlayerActor()
+func 0025FB48 void C_003D6A68::startBgm(const char* bgmName)
+func 0025FB90 void C_003D6A68::startLineStarBgm(const char* bgmName)
+func 001D34D0 void C_003D6A68::stopBgm(s32 fadeFrames)
+func 0025FA90 bool C_003CA4F4::startBgm(const char* bgmName)
+func 001EA838 f32 getBgmVolumeRate(s32 volumeType)
+func 0027240C void al::ModelKeeper::setModelMtx(const sead::Matrix34f* mtx)
+func 0015C950 C_003D6A68* rp::getStageBgmCtrl()
+func 001D943C void al::AnimInterpTable::cancelInterp()
+func 001D9434 void C_003D62A0::cancelInterp()
+func 001676E8 al::CollisionPartsKeeperBase* al::getCollisionPartsKeeper()
+func 001D43D4 al::SphereHitInfo* al::CollisionDirector::getStrikeSphereInfo(s32 index)
+func 0025CA44 s32 al::CollisionDirector::checkStrikeSphere(const sead::Vector3f& position, bool isMovingReaction, f32 radius)
+func 00268710 bool rp::isAllOtherMembersDead(const S_0013FCCC* group)
+func 001C9870 void al::CollisionParts::initParts(const sead::Matrix34f& mtx)
+func 001C9C84 al::CollisionParts::CollisionParts(const void* kcl, const void* attributes)
+func 001C9968 void al::CollisionParts::updateMtx()
+func 001C96B8 void al::CollisionParts::invalidate()
+func 001C96B0 void al::invalidateCollisionParts(al::LiveActor* actor)
+func 00128FF4 void al::ModelCtr::calcSkeleton(bool isForced)
+func 00272418 void al::setGfxModelWorldMtx(S_00167854* model, const sead::Matrix34f* mtx)
+func 001CAD24 al::NerveStateCtrl::NerveStateCtrl(s32 maxStateNum)
+func 001CABD0 void al::NerveStateCtrl::startState(const al::Nerve* nerve)
+func 001CAC34 void al::NerveStateCtrl::tryEndCurrentState()
+func 001CAC8C bool al::NerveStateCtrl::updateCurrentState()
+func 001CAC70 bool al::updateNerveState(al::IUseNerve* user)
+func 001C5AAC al::EffectEmitter::EffectEmitter(al::EffectSystem* effectSystem, al::EffectResourceInfo* resourceInfo)
+func 0023F454 bool al::EffectEmitter::isAlive()
+func 001C5A68 void al::EffectEmitter::setStopCalc(bool isStopCalc)
+func 00178084 void al::EffectSystem::initResourceInfo(al::EffectResourceInfo* resourceInfo)
+func 0023F024 void al::Effect::emitEmitter(al::EffectEmitter* emitter, const sead::Vector3f* position)
+func 001CB5CC void al::SensorHitGroup::add(al::HitSensor* sensor)
+func 001CB5E4 void al::SensorHitGroup::remove(al::HitSensor* sensor)
+func 001DCDBC void al::StageSwitchDirector::onSwitch(al::StageSwitchAccesser* accesser)
+func 001E3E6C void al::StageSwitchDirector::registerListener(C_003D75B8* listener, al::StageSwitchAccesser* accesser)
+func 00242FCC void al::StageSwitchListener::setOnFunctor(const al::FunctorBase& functor)
+func 00242DE8 void al::StageSwitchListener::setOffFunctor(const al::FunctorBase& functor)
+func 00267048 bool al::isObjectName(const al::ByamlIter& iter, const char* objectName)
+func 00267080 void al::getLinksInfoByIndex(al::ByamlIter* linkIter, const al::ActorInitInfo& info, s32 index)
+func 0027B630 void al::LiveActor::initRailKeeper(const al::ActorInitInfo& info)
+func 0027B648 bool al::isExistRail(const al::ActorInitInfo& info)
+func 00270F8C bool al::isExistRail(const al::LiveActor* actor)
+func 002504A0 const char* al::createStringIfInStack(const char* string)
+func 001CBF34 bool al::tryGetRailIter(al::ByamlIter* railIter, const al::ByamlIter& iter)
+func 001EA7A8 void al::KeyPose::init(const al::ByamlIter& iter)
+func 0024C854 bool al::ByamlIter::isTypeArray()
+func 0024FE68 bool al::ByamlIter::isTypeContainer()
+func 0026E7A4 void PlayerTrigger::set(s32 trigger)
+func 00276A98 bool al::ByamlIter::isValid()
+func 001EBF20 void al::LiveActor::init(const al::ActorInitInfo& info)
+func 0024AD8C void al::AudioKeeper::invalidate()
+func 0024ADC4 void al::EffectKeeper::startClipped()
+func 00268E78 void al::AudioKeeper::update()
+func 002553AC void al::EffectKeeper::update()
+func 00250154 void C_003D6D74::stopSe(s32 seId, s32 fadeFrames)
+func 0025001C S_001BF47C* C_003D6D74::tryFindPlayingSe(s32 seId)
+func 00250084 bool al::MapSoundCode::tryConvertSeId(s32* seId)
+func 002500D4 al::SoundProperty* al::SeActionHolder::tryFindSeProperty(s32 seId)
+func 003347B4 S_003305E4* al::tryFindSeEmitter(const sead::PtrArrayImpl* emitters, const char* emitterName)
+func 001D9DF0 al::SeEmitterHolder::SeEmitterHolder(const sead::SafeString& name, const sead::PtrArrayImpl* actionInfos, C_003D7130* jointMtxFinder, s32 source, C_003D6DD8* sourceSetting)
+func 001EA218 bool al::Effect::update()
+local 0010C89C pattern=0,0.3.r2
+local 00128E30 modelCtr=0,0.11.r0 allocator=b30 fileName=b250 animFileName=b144 graphicsData=4c,0.6.r0 dictOffset=4c,0.7.r1 modelNode=57,1.0.r0 modelOffset=5b,0.0.r1 offsetPos=5b,0.1.r0 modelData=e,0.20.r10
+local 0012906C flags=0,0.36.r0 uniformFlags=32,0.0.r1 scaleXBits=32,0.4.F0 scaleX=26,0.3.s0 worldTransform=0,0.6.r5 localTransform=0,0.23.r5
+local 00129470 allocator=b58 bufferOption=0,0.9.r6 bufferNum=0,0.10.r5 sklAnim=6b,0.0.r0 newModel=36,0.21.r5 skeletalModel=64,0.0.r1 resModel=36,0.12.r1 resModel2=1c,0.0.r9
+local 00167854 typeInfo=f,0.0.r0
+local 0018B9B0 materialCode=0,0.2.r0
+local 00192760 groupId=b8
+local 001BF02C source=a,1.3.r0 sourceSetting=b18
+local 001BF138 seId=b28 playingSe=2b,0.2.r0
+local 001BF30C seId=b30 playingSe=22,0.2.r0 actionInfo=0,0.5.r8 startNum=0,0.1.r6 playIndex=a,0.1.r5
+local 001BF400 playIndex=c,0.14.r4 actionInfo=0,0.3.r6 startNum=c,0.15.r5
+local 001BF47C convertedSeId=b20 playingSe=12,0.2.r0 se=18,0.2.r0
+local 001BF538 emitterHolder=11,0.2.r0 newEmitterHolder=11,0.3.r6
+local 001BF81C areaObjs=0,0.1.r0
+local 001BFB90 effectKeeper=0,0.3.r0
+local 001BFC40 effectKeeper=0,0.2.r0
+local 001C0FAC function=0,0.5.r7 adjust=0,0.7.r6 index=c,1.0.r0 shadow=d,0.3.r1
+local 001C1F48 function=7,0.3.r7 adjust=7,0.6.r6 index=e,0.1.r0 shadow=13,0.2.r1
+local 001C1FD8 adjust=5,0.4.r7 function=5,0.5.r8 index=d,0.1.r0 shadow=11,0.3.r1 index2=24,0.2.r0 index3=37,0.2.r0 index4=3c,0.8.r0 wrappedIndex=3c,0.10.r1
+local 001C2A04 viewFlag=f,1.1.r0 newGroup=21,0.1.r0 group=17,0.0.r2
+local 001C30B4 bgmCtrl=10,0.3.r6 infos=10,0.23.r0 info=38,0.9.r4 infosIter=b18 infoIter=b1020
+local 001C34A0 animNum=0,0.5.r4 table=0,0.7.r0 resIndex=e,0.1.r4 dictOffset=12,0.0.r1 dict=14,1.0.r0 node=19,0.0.r0 animOffset=19,0.1.r1 animRes=17,1.0.r8 nameOffset=1e,0.1.r1 name=1e,0.0.r0 isMcl=24,0.0.r0 nameOffset2=28,0.0.r1 name2=28,0.1.r0 isMtp=2e,0.0.r0 nameOffset3=32,0.0.r1 name3=32,0.1.r0 isMts=38,0.0.r0 nameOffset4=3c,0.0.r0 namePos=3c,0.1.r2 memberNum=55,0.12.k-52 animGroup=4a,0.2.r6 anim=69,0.2.r10 newAnim=55,0.16.r0
+local 001C36D4 anim=15,1.1.r0
+local 001C3754 result=1c,0.4.r0 newPlayer=8,0.1.r0 player=c,1.0.r4
+local 001C3A88 animNum=0,0.0.r6 zero=0,0.4.r9 resIndex=0,0.5.r4 dictOffset=8,0.0.r1 animRes=a,1.0.r0 node=e,0.0.r0 animOffset=e,0.1.r1 nameOffset=13,0.0.r1 name=13,0.1.r0 isMcl=18,0.0.r0 result=22,1.0.r0 newPlayer=24,0.1.r0 player=28,1.0.r4
+local 001C3E14 animNum=0,0.0.r6 zero=0,0.4.r9 resIndex=0,0.5.r4 dictOffset=8,0.0.r1 animRes=a,1.0.r0 node=e,0.0.r0 animOffset=e,0.1.r1 nameOffset=13,0.0.r1 name=13,0.1.r0 isMtp=18,0.0.r0 result=22,1.0.r0 newPlayer=24,0.1.r0 player=28,1.0.r4
+local 001C41A0 animNum=0,0.0.r6 zero=0,0.4.r9 resIndex=0,0.5.r4 dictOffset=8,0.0.r1 animRes=a,1.0.r0 node=e,0.0.r0 animOffset=e,0.1.r1 nameOffset=13,0.0.r1 name=13,0.1.r0 isMts=18,0.0.r0 result=22,1.0.r0 newPlayer=24,0.1.r0 player=28,1.0.r4
+local 001C4E2C result=14,0.6.r0 newPlayer=a,0.1.r0 player=d,1.0.r4
+local 001C5B00 keyPoses=0,0.12.r0
+local 001C5BCC nextIndex=15,0.1.r1 nextIndex2=24,0.1.r1 nextIndex3=c,0.1.r1
+local 001C5D2C objectIndex=b,0.2.r0 lightIndex=24,0.2.r1 mapLightObject=10,0.1.r6 mapLight=22,1.0.r6
+local 001C5E20 objectIndex=d,0.2.r1 lightIndex=31,0.3.r1 newIndex=48,0.4.r0 lightName=b1c newLightName=4f,0.0.r2 existingObject=b,1.0.r0 mapLight=2f,1.0.r0
+local 001C5F70 areaId=7,0.0.r0 idIndex=c,0.4.r0 ringIndex=16,0.1.r2 lightIndex=2a,0.2.r1 areaLight=28,1.0.r5 lightArea=0,0.3.r0
+local 001C85EC fileNameBuffer=b94 fileName=ba0
+local 001C86FC fileNameBuffer=bd4 fileName=be0 sklAnimNum=30,0.6.r6 newInfo=48,0.1.r0 info=4c,1.0.r5 sklAnimNum2=4e,0.28.r4 sklAnims=6f,0.5.r0 sklAnim=9f,0.0.r4 sklAnimEntry=8e,0.2.r7 mclAnim=af,0.2.r4 mtpAnim=ca,0.2.r4 mtsAnim=e5,0.2.r4 matAnim=100,0.2.r4 visAnim=131,0.2.r4 infosIter=b40 infoIter=b1050 sklAnimIter=b2048 sklAnimEntryIter=b1038 mclAnimIter=b3038 mtpAnimIter=b5038 mtsAnimIter=b7038 matAnimIter=b9038 visAnimIter=bb038
+local 001C8C4C isShown=5b,0.3.r0 isShown2=67,0.3.r0 isValidCollision=7e,0.0.r0 isValidCollision2=88,0.1.r0 isCollide=9e,0.2.r0 isCollide2=a9,0.3.r0 isOnA=b,0.0.r0 isOnA2=18,0.0.r0 isOnB=38,0.0.r0 isOnB2=45,0.0.r0
+local 001C918C isOn=b70 info=1b,0.7.r0 flagName=37,0.3.r2 isExistFlag=37,0.6.r0 statePtr=45,0.1.r1 sensorInfos=54,0.3.r0 sensorInfo=63,0.2.r5 isExistSensor=63,0.12.r0 isExistState=73,0.6.r0 infosIter=b60 infoIter=b1058 sensorListIter=b1050
+local 001C9424 result=0,0.2.r0 flagCtrl=11,0.0.r4
+local 001CA5E0 lightTypeName=b28 ctrlTypeName=b24 calcTypeName=b20 newLightCtrl=6,1.0.r5 lightCtrl=a,0.14.r4 lightType=27,1.0.r0 isBottomScreen=4e,1.0.r0 calcType=65,0.3.r0 currentType=6a,0.0.r0 transPtr=a,0.5.r2
+local 001CAAA8 lightParam=0,0.13.r0 newLightParam=0,0.14.r5
+local 001CACAC nerveKeeper=0,0.11.r0 stateCtrl=0,0.12.r0 stateNum=0,0.16.r12 stateInfo=0,0.19.r12
+local 001CAD24 wordIndex=f,0.1.r2 state=f,0.4.r1
+local 001CBF34 isExist=0,0.4.r0
+local 001CBF94 seCtrl=6,0.2.r5 seList=1e,0.5.r0 listNum=28,0.1.r2
+local 001CDAF4 result=0,0.4.r0 effectKeeper=8,0.3.r0 effectNum=8,0.4.r3 infoNum=13,0.5.r1 effectIndex=13,0.1.r0 effects=11,1.0.r2 effect=13,0.0.r12 effectCtrl=21,0.4.r4 effectKeeper2=21,0.9.r0 effectNum2=21,0.10.r1 infoNum2=21,0.12.r6 effectIndex2=21,0.14.r0 effects2=30,1.0.r2 effect2=32,0.0.r3 infos=39,0.3.r0 effectIndex3=45,0.3.r3 effectInfo=4b,0.2.r1 infoWords=52,0.1.r6 wordIndex=52,0.3.r7 infoIndex=45,0.2.r2 actionIndex=4b,0.3.r0
+local 001CDD14 result=0,0.2.r0 paramHolder=10,0.4.r6 params=10,0.24.r0 param=3c,0.2.r5 reboundParam=c0,0.3.r0 sightParam=a5,0.3.r0 jumpParam=8f,0.2.r0 moveParam=71,0.2.r0 paramsIter=b30 paramIter=b1038 s32Iter=b1040 f32Iter=b2040 moveIter=b3040 jumpIter=b4040 sightIter=b5040 reboundIter=b6040
+local 001D2DA8 green=27,0.6.s0 blue=27,0.6.s1 alpha=27,0.6.s2 isExist=0,0.8.r0 isFound=e,0.4.r4 isFoundAlpha=27,0.3.r0
+local 001D2EA0 xValue=b30 yValue=b2c zValue=b28 isExist=0,0.8.r0 isFound=d,0.3.r4 isFoundZ=1f,0.3.r0 vectorIter=b1020
+local 001D2F88 nerveKeeper=19,0.2.r0 frame=23,0.1.s16 frameRate=29,0.0.s17
+local 001D3154 modelBaseName=0,0.5.r0 nerveKeeper=14,0.3.r0 nerveActionCtrl=19,0.1.k-64 actionKeeper=2c,0.22.r0
+local 001D40C0 actorInfo=0,0.5.r0
+local 001D7460 length=0,0.4.r0 work=0,0.6.r1 newWork=9,0.2.r4 buffer=e,0.4.r0
+local 001DBC8C actorInfo=a,0.4.r5
+local 001DBD64 actorInfo=0,0.4.r5
+local 001DBE44 actorInfo=13,0.2.r0
+local 001DBF14 actorInfo=11,0.2.r0
+local 001DBF98 actorInfo=0,0.11.r0
+local 001DC030 actorInfo=19,0.2.r0
+local 001DD48C result=0,0.5.r0 railKeeper=e,0.4.r4 rail=e,0.6.r0 railIter=b1018
+local 001DD5E8 yamlNameBuffer=b94 yamlName=ba0 result=0,0.3.r0
+local 001DD6C0 yamlNameBuffer=ba4 yamlName=bb0 infos=1b,0.17.r0 infoIter=b1020 infosIter=b18
+local 001DEE40 newSe=11,0.5.r0 se=19,1.0.r1
+local 001E18A8 wordIndex=a,0.3.r1 info=a,0.5.r1 playerTrans=29,0.0.r0 diffX=29,0.6.s1 diffY=29,0.7.s0 diffZ=29,0.8.s2 distance=29,0.5.s4
+local 001E1BDC result=0,0.2.r0 padAndCameraCtrl=11,0.2.r6 infos=11,0.23.r0 info=3a,0.3.r4 infoIter=b1020 infosIter=b18
+local 001E1EF8 isRegistered=0,0.1.r7 listIndex=0,0.5.r4 actorList=9,0.2.r6
+local 001E2F7C actionInfos=20,0.0.r0 actionInfo=12,0.1.r0 groupName=12,0.3.r0 infoNum=20,0.1.r1
+local 001E5E74 isFound=0,0.5.r0
+local 001E63AC lightType=b10 lightCtrl=5,1.0.r4 transPtr=9,0.6.r2
+local 001E78AC materialCode=0,0.6.r7 attributeIndex=0,0.10.r5 defaultFloorCode=17,0.0.r8 columnIndex=17,0.5.r0 floorCode=b1020 attributeTable=0,0.10.r4 attribute=b20
+local 001E7F74 executorName=b38 silhouetteName=b34 silhouettePath=b10c isFixedModel=0,0.4.r8 silhouetteKeeper=24,1.0.r4 modelKeeper=67,1.0.r4 silhouettePathString=57,0.9.r0 silhouetteModel=6b,0.15.r0 customPathString=9e,0.15.r9 modelKeeper2=b3,1.0.r4 customSilhouetteModel=b7,0.15.r0 modelKeeper3=10a,1.0.r7 executorIter=b1040 modelIter=b1048 scalePtr=d3,0.10.r2 baseMtx=d3,0.11.r1
+local 001E8838 modelKeeper=c,1.0.r5 silhouetteModel=25,0.3.r0
+local 001E9AD4 isAnyDeleted=0,0.2.r6 emitterIndex=0,0.3.r4 isDeleted=7,0.3.r0
+local 001E9B28 newMaterialName=bd8 waterName=b78 formatString=74,0.3.k-140 bufferSize=74,0.4.r0 nameBuffer=2a,0.4.r8 maxLength=4d,0.0.r0 copyLength=52,0.10.r0 currentName=ac,0.6.r5 newName=ac,0.10.r1 currentName2=c5,0.9.r1 newName2=10b,0.8.r1 emitterIndex=c1,0.1.r5 emitterIndex2=107,0.1.r5 emitter=c5,0.2.r8 emitter2=10b,0.2.r6
+local 001EA004 materialName=23,0.6.r1 emitter=47,0.1.r6 emitter2=e,0.1.r6
+local 001EA898 stepRadius=b78 isCollided=0,0.3.r6 isHit=1b,0.12.r0 stepPosition=b58 fixSum=b74 stepFix=b1064 movedPosition=b64
+local 001EAF2C hitInfoBuffer=b10c maxHitNum=b108 currentRadius=b104 hitInfoBuffer2=137,0.20.r10 slideRadius=b70 hitNum=be8 stepRadius=bec startIndex=a8,0.13.r6 isFirst=a8,0.19.r7 isHit=d0,0.0.r0 addedHitNum=e3,0.3.r0 maxHitNum2=137,0.22.k-324 isHitSlide=163,0.0.r0 slideHitNum=181,0.3.r0 checkPosition=b88 endPosition=b94 floorMove=be4 currentPosition=bd8 stepPosition=bb0 moveResult=bc0 fixVector=b10b0 fixDirection=b10f4 fixSum=b68 fixNormal=ba0 forceStepSize=b,0.21.s17 stepSize=a0,0.3.s17
+local 001EBCE4 fixedMove=b20 velocity=6,0.2.r5
+local 001EBD8C nerveKeeper=0,0.4.r0
+local 001EBDD4 effectKeeper=0,0.4.r0 newEffectKeeper=0,0.5.r8 createdKeeper=15,0.3.r2 baseMtx=8,0.4.r6 transPtr=8,0.6.r0
+local 001EBE8C newMaterialCtrl=7,0.1.r0 projTexCtrl=e,0.1.r0 newProjTexCtrl=e,0.2.r6 trans=14,0.1.r0
+local 0023E920 infoIndex=0,0.6.r6 checkIndex=0,0.10.r5 newFlags=2b,1.1.r0 isWall=114,0.2.r0 maxFix=b88 minFix=b58 maxNormal=b70 minNormal=b4c hitFix=b7c hitNormal=b64 checkInfo=10,0.1.r10 hitInfo=44,0.2.r5
+local 0023EDA0 strikeNum=0,0.3.r0 strikeIndex=0,0.6.r6 infoIndex=13,0.6.r0 wordIndex=13,0.8.r12 hitInfo=13,0.12.r0 strikeInfo=13,0.2.r2 addNum=0,0.4.r4
+local 0023FC54 materialNum=0,0.3.r14 dictOffset=15,0.1.r1 material=18,1.0.r0 node=1c,0.0.r0 materialOffset=1c,0.1.r1 resModel=0,0.2.r0
+local 002417E0 yamlName=b334 yamlNameBuffer=b328 blendAnimMax=b198 animArcName=b174 animArchivePath=55,1.0.r10 archivePathString=60,0.3.r0 lightYamlName=75,0.5.r4 poseName=27,0.0.r0 initPoseFunction=34,0.1.r1 hasModel=70,0.2.F0 isExistMaterialCtrl=a5,0.6.r0 isExistProjTex=af,0.5.r0 transOffset=b340 initActorIter=b190 modelIter=b1180 materialCtrlIter=b1298 lightIter=b258
+local 002431CC materialNum=0,0.3.r3 dictOffset=8,0.0.r4 material=b,1.0.r0 node=f,0.0.r0 materialOffset=f,0.1.r4 resModel=0,0.2.r2
+local 00243274 categoryIndex=11,0.9.r1 categories=11,0.8.r0 categoryIter=b18
+local 00243A5C fileName=be0
+local 0024B000 isExist=0,0.6.r0
+local 0024B05C fileName=ba8
+local 0024B710 effectKeeper=15,0.3.r0
+local 0024C458 fileSize=b8 fileDevice=0,0.1.r0
+local 0024C65C arg=b10
+local 0024C69C arg=b10
+local 0024C6DC arg=b10
+local 0024C71C arg=b10
+local 0024C75C arg=b10
+local 0024C7AC readValue=b10 isFound=0,0.3.r4
+local 0024C7E4 isEqual=3,1.0.r0
+local 0024C854 data=0,0.0.r0
+local 0024E590 resources=0,0.6.r0
+local 0024FE68 data=0,0.0.r0 nodeType=3,0.0.r0 isContainer=6,1.0.r0
+local 002504A0 result=0,0.3.r0 copiedString=6,0.3.r0 bufferSize=6,0.1.r4
+local 002506F4 newAudioKeeper=0,0.3.r0 createdKeeper=e,0.0.r6
+local 0025076C sourceSetting=b18
+local 002507C4 nameString=0,0.13.r1 firstBufferSize=1a,0.0.r6 newBuffer=1a,0.4.r0 nameBuffer=20,1.0.r6 nameString2=26,0.4.r2 bufferSize2=36,0.1.r0 ownName=45,0.10.r1 ownLength=5b,0.0.k-52 nameString3=5b,0.5.r0 copyLength=73,0.10.r0 seList=80,0.13.r0 newSeList=80,0.14.r5
+local 00252B14 requestInfo=0,0.2.r5 actorSlot=12,0.1.r2 requestActorNum=24,0.0.r12 requestActors=27,1.0.r3 oppositeInfo=0,0.1.r3
+local 0025F8B4 listener=1c,1.0.r5
+local 0025FA60 bgmNameString=0,0.5.r4
+local 0025FA90 isStarted=1c,0.6.r0 bgmLabel=15,0.1.r0
+local 00262BC0 isCollided=16,1.0.r0 velocity=9,0.2.r4 wallNormal=9,0.5.r0
+local 00262C30 isCollided=16,1.0.r0 velocity=9,0.2.r4 ceilingNormal=9,0.5.r0
+local 00266F2C poseKeeper=0,0.2.r0
+local 00267048 name=b10 isEqual=0,0.6.r0
+local 0026865C listener=1b,1.0.r5
+local 00268710 deadNum=0,0.2.r6 memberIndex=0,0.3.r4 isDead=7,0.4.r0 member=7,0.1.r0
+local 0026DA4C shadowKeeper=19,1.0.r4
+local 0026DF3C soundCodeName=25,0.1.r0
+local 0026E4C0 modelKeeper=a,1.0.r5
+local 0026E770 scalePtr=0,0.4.r0
+local 0026E7B8 writer=b28 args=b4 length=9,0.5.r5
+local 0026F408 childNum=0,0.5.r0 areaNum=a,0.1.r6 group=26,1.0.r8 areaObj=44,1.0.r6
+local 0026F564 groupId=0,0.3.r0
+local 0026F604 isInside=2,0.0.r0
+local 00270B6C poseKeeper=0,0.2.r0
+local 00272418 typeInfo=16,0.0.r0 currentTypeInfo=b,0.0.F0
+local 002797EC isDrawClipping=0,0.3.F0
+local 00279FF8 velocity=0,0.4.r0
+local 0027A198 newFilter=0,0.3.r0 filter=0,0.3.r1
+local 0027AE34 function=0,0.2.r2 adjust=0,0.3.r1 functor=b18
+local 0027AFF0 value=b18 isFound=10,1.0.r0
+local 0027B0B0 ptrNum=0,0.0.r2
+local 0027B648 isExist=0,0.7.r0 railIter=b1018
+local 0027B688 objectName=b18 archivePath=b12c
+local 0027EA38 calcType=20,0.0.r1
+local 0027FAB0 isListening=10,0.1.r0 onFunctor=b18 offFunctor=b28
+local 0027FE5C keyPoseKeeper=5,1.0.r4
+local 00280588 poseKeeper=0,0.2.r0
+local 002D582C animNum=0,0.1.r7 zero=0,0.2.r8 resIndex=0,0.3.r4 dictOffset=6,0.0.r1 dict=8,1.0.r0 animRes=b,1.0.r6 node=d,0.0.r0 animOffset=d,0.1.r1 name=12,0.0.r0 nameOffset=12,0.1.r1 isMcl=18,0.0.r0 nameOffset2=1c,0.0.r1 name2=1c,0.1.r0 isMtp=22,0.0.r0 nameOffset3=26,0.0.r0 isMts=2b,0.0.r0
+local 00332B28 value=11,1.0.r0
+local 00332B94 value=11,1.0.r0
+local 00334594 mapSoundCode=a,0.1.r6
+local 00337518 isInt=2,1.2.r0
+local 00337534 containerData=0,0.1.r1 dictionary=b20 stringTable=b1c pair=c,0.4.r4

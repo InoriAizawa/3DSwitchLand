@@ -248,6 +248,14 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     while (p + 8 <= end) {
         uint32_t param = LW(p), hdr = LW(p + 4);
         uint32_t id = hdr & 0xffff, mask = (hdr >> 16) & 15, extra = (hdr >> 20) & 0xff, consec = hdr >> 31;
+        if (extra > (end - p - 8) / 4) {   /* a command longer than what is left of the list: damaged, or the list's end not where it should be */
+            static int told;
+            if (told++ < 5) {
+                fprintf(stderr, "pica: list %u at %08x (%u bytes, after %u jumps): the command at +0x%x (%08x %08x) reaches past its end; the rest left out\n", n_lists, va, size, jumps, p - va, param, hdr);
+                if (getenv("PWR_FAULT_LOG")) { char fn[64]; snprintf(fn, sizeof fn, "bad_list_%d.bin", told); FILE *f = fopen(fn, "wb"); if (f) { fwrite(buf, 1, end - va, f); fclose(f); } }
+            }
+            break;
+        }
         if (id < PICA_REG_COUNT && !pica_imm_n && !dump_f && !reglog_n && (again || !recording())) {
             if (!extra) {
                 if (plain[id]) { const uint32_t m = byte_mask[mask]; regs[id] = (regs[id] & ~m) | (param & m); p += 8; continue; }
@@ -569,6 +577,11 @@ int pica_overlay_hud_shown(void) { return hud_shown; }
 static int ov_menu_seen;   /* overlay_replay: a draw of the menu's own (screen.cpp nl_overlay_menu_texture) has come */
 static float ov_vp[4];     /* overlay_replay: the draw's own viewport as its lists set it (half across, half along, offset x, y) */
 static int ov_report;      /* overlay_replay of the game's frame (not the pictures between): its draws reported (nl_overlay_draw_seen) */
+static int ov_prompt;      /* overlay_replay: the title's "Press A to Start!" alone (screen.cpp nl_title_prompt) */
+static float ov_prompt_end = .95f, ov_prompt_next;   /* its left end, clip units: the last frame's, this one's */
+extern int nl_title_prompt(void);
+extern int nl_title_prompt_draw(float x0, float x1);
+extern void nl_title_prompt_place(float along, float place[4]);
 static int ov_right_eye;   /* overlay_replay into the right eye (stereoscopic 3D): reported for the left one already */
 int pica_overlay_skip(const Vtx *shaded, const uint32_t *slots, uint32_t count) {
     if (!overlay_replaying || overlay_card_drawing || !shaded) return 0;
@@ -585,6 +598,11 @@ int pica_overlay_skip(const Vtx *shaded, const uint32_t *slots, uint32_t count) 
             hud_box[hud_draw][0] = x0; hud_box[hud_draw][1] = x1; hud_box[hud_draw][2] = y0; hud_box[hud_draw][3] = y1; hud_boxed[hud_draw] = 1;
         }
         return 1;
+    }
+    if (ov_prompt) {
+        if (!count || !nl_title_prompt_draw(x0, x1)) return 1;
+        if (y1 > ov_prompt_next) ov_prompt_next = y1;
+        return 0;
     }
     if (hud_placing) return hud_draw < 0 || hud_draw >= HUD_MAX_DRAWS || hud_group[hud_draw] == HUD_NONE;
     if (count && x0 <= -.97f && x1 >= .97f && y0 <= -.97f && y1 >= .97f) return 1;
@@ -664,13 +682,14 @@ static void overlay_focus_ring(const float ring[3]) {
 static int target_reg(uint32_t id) { return id >= 0x110 && id <= 0x11F && (id < 0x112 || id > 0x115); }
 static void overlay_replay(void) {
     float place[4], dim, sx, sy;   /* where the touch screen goes in the top screen's buffer (x0, y0 across, along), scale */
-    if (!nl_overlay_place(place, &dim)) return;
+    if (ov_prompt) { nl_title_prompt_place(ov_prompt_end, place); dim = 0.f; ov_prompt_next = -1.f; }
+    else if (!nl_overlay_place(place, &dim)) return;
     SBuf saved = { 0 };
     pica_state_save(&saved);
     overlay_replaying = 1;
     ov_menu_seen = 0;
     extern void nl_overlay_frame_begin(void); extern void nl_overlay_frame_end(void);
-    ov_report = !g_fi_replaying && !ov_right_eye;
+    ov_report = !g_fi_replaying && !ov_right_eye && !ov_prompt;
     if (ov_report) nl_overlay_frame_begin();
     static const uint16_t fbr[5] = { 0x116, 0x117, 0x11C, 0x11D, 0x11E };
     for (int i = 0; i < 5; i++) if (regs[fbr[i]] != top_fb[i]) write_reg(fbr[i], top_fb[i], 0xf);
@@ -803,8 +822,14 @@ static int hud_replay(void) {
         looked_gen = rec_ready_gen;
     }
     const int n = looked_n;
-    float gb[HUD_GROUPS][4];
-    for (int g = 0; g < HUD_GROUPS; g++) { gb[g][0] = gb[g][2] = 1e9f; gb[g][1] = gb[g][3] = -1e9f; }
+    /* Each group's box is its layout's: how tall it is there (its rows on the touch screen) never changes, and how wide it
+       is is told by the draws within those rows alone. The rays and the ring that fly off a Star Medal as it is taken are
+       drawn with their group but don't count: with them in its box, the medals were drawn at half to a fifth of their size
+       as long as they showed (#78). The ring and the medals are always as wide, too. */
+    static const float rows[HUD_GROUPS][2] = { { -.732f, .548f }, { .682f, .975f }, { .683f, .958f }, { .683f, .958f } };
+    static const float across[HUD_GROUPS][2] = { { -.480f, .480f }, { 0.f, 0.f }, { -.287f, .275f }, { 0.f, 0.f } };
+    float gb[HUD_GROUPS][4], any[HUD_GROUPS][2];   /* (any: how wide with all of its draws, for a group with none within its rows) */
+    for (int g = 0; g < HUD_GROUPS; g++) { gb[g][0] = gb[g][2] = any[g][0] = 1e9f; gb[g][1] = gb[g][3] = any[g][1] = -1e9f; }
     for (int i = 0; i < n; i++) {
         const float *b = hud_box[i];
         int g = HUD_NONE;
@@ -817,10 +842,14 @@ static int hud_replay(void) {
         }
         hud_group[i] = (signed char)g;
         if (g != HUD_NONE) {
-            if (b[0] < gb[g][0]) gb[g][0] = b[0]; if (b[1] > gb[g][1]) gb[g][1] = b[1];
+            gb[g][0] = rows[g][0]; gb[g][1] = rows[g][1];
+            if (across[g][1] > across[g][0]) { gb[g][2] = across[g][0]; gb[g][3] = across[g][1]; continue; }
+            if (b[2] < any[g][0]) any[g][0] = b[2]; if (b[3] > any[g][1]) any[g][1] = b[3];
+            if (b[0] < rows[g][0] - .02f || b[1] > rows[g][1] + .02f) continue;
             if (b[2] < gb[g][2]) gb[g][2] = b[2]; if (b[3] > gb[g][3]) gb[g][3] = b[3];
         }
     }
+    for (int g = 0; g < HUD_GROUPS; g++) if (!(gb[g][3] > gb[g][2])) { gb[g][2] = any[g][0]; gb[g][3] = any[g][1]; }
     for (int i = n; i < HUD_MAX_DRAWS; i++) hud_group[i] = HUD_NONE;
     {   /* PWR_NL_HUDLOG=2: each touch-screen frame whose ring group differs from the one before, with every draw's box,
            texture and color buffer; =3: the draws with a VRAM texture every frame (tests) */
@@ -850,7 +879,8 @@ static int hud_replay(void) {
     }
     {   /* each group's place: its scale (across the 240, along the 400) and offset (top-screen buffer pixels) */
         float ux = 1.f, uy = 1.f; nl_ui_scale(&ux, &uy);
-        const float h = tb[1] - tb[0];
+        extern float nl_hud_size(void);
+        const float h = (tb[1] - tb[0]) * nl_hud_size();
         for (int g = 0; g < HUD_GROUPS; g++) {
             hud_place[g][0] = 0.f;
             const float *s = gb[g];
@@ -874,7 +904,7 @@ static int hud_replay(void) {
             told++;
             fprintf(stderr, "hud: timer x %.4f..%.4f y %.3f..%.3f; %d draws;", tb[0], tb[1], tb[2], tb[3], n);
             static const char *const name[HUD_GROUPS] = { "ring", "name", "medals", "lives" };
-            for (int g = 0; g < HUD_GROUPS; g++) fprintf(stderr, " %s x %.2f..%.2f y %.2f..%.2f scale %.3f %.3f at %.1f %.1f;", name[g], gb[g][0], gb[g][1], gb[g][2], gb[g][3],
+            for (int g = 0; g < HUD_GROUPS; g++) fprintf(stderr, " %s x %.3f..%.3f y %.3f..%.3f scale %.3f %.3f at %.1f %.1f;", name[g], gb[g][0], gb[g][1], gb[g][2], gb[g][3],
                                                        hud_place[g][0], hud_place[g][1], hud_place[g][2], hud_place[g][3]);
             fputc('\n', stderr);
         }
@@ -903,6 +933,14 @@ static int hud_replay(void) {
 }
 /* gsp.c: a DisplayTransfer from the color buffer at in (in_dim, out_dim: height << 16 | width), before it runs: a top
    screen's (240 x 400 out) or the touch screen's (240 x 320 out, its input the buffer's last 320 lines) */
+static int title_prompt_replay(void) {
+    if (!nl_title_prompt()) return 0;
+    ov_prompt = 1;
+    overlay_replay();
+    ov_prompt = 0;
+    if (ov_prompt_next > -1.f) ov_prompt_end = ov_prompt_next;
+    return 1;
+}
 void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
     extern int video_stereo(void);
     const uint32_t w = out_dim & 0xffff, h = out_dim >> 16;
@@ -915,7 +953,7 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
             overlay_replay();
             if (pica_vk_enabled()) pica_vk_flush();
         } else if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && fi_frame_hud()) {   /* the course's HUD too */
-            if (hud_replay() && pica_vk_enabled()) pica_vk_flush();
+            if ((title_prompt_replay() || hud_replay()) && pica_vk_enabled()) pica_vk_flush();
         }
         pica_gl_draws_go(); pthread_mutex_unlock(&P);
         return;
@@ -929,6 +967,9 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
             overlay_replay();
             if (pica_vk_enabled()) pica_vk_flush();
             shown = 1;
+        } else if (left_eye && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && title_prompt_replay()) {
+            hud = 1;
+            if (pica_vk_enabled()) pica_vk_flush();
         } else if (left_eye && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && nl_course_hud_on_top()) {
             hud = hud_replay();   /* (the course's HUD from the touch screen: only with the top's own HUD shown) */
             if (hud && pica_vk_enabled()) pica_vk_flush();
@@ -939,7 +980,7 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
             /* stereoscopic 3D: the right eye gets what the left one got this frame, into its own buffers */
             uint32_t keep[5]; memcpy(keep, top_fb, sizeof keep); memcpy(top_fb, top_fb_r, sizeof keep);
             if (overlay_shown_left) { ov_right_eye = 1; overlay_replay(); ov_right_eye = 0; if (pica_vk_enabled()) pica_vk_flush(); }
-            else if (hud_replay() && pica_vk_enabled()) pica_vk_flush();
+            else if ((title_prompt_replay() || hud_replay()) && pica_vk_enabled()) pica_vk_flush();
             memcpy(top_fb, keep, sizeof keep);
             static int told; if (!told++) fprintf(stderr, "pica: stereoscopic 3D: the touch screen's menu and HUD drawn into the right eye too\n");
         }

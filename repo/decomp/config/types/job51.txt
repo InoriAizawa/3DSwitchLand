@@ -1,0 +1,714 @@
+class C_003D1B94 PlayerActionConditionHipDrop
+class C_003D1BAC PlayerActionConditionStop
+class C_003D1BC4 PlayerActionConditionInWaterFlow
+class C_003D1BDC PlayerActionConditionActionCancelMove
+class C_003D1BF4 PlayerActionConditionAttack
+class C_003D1C0C PlayerActionConditionTriggerPaddle
+class C_003D1C24 PlayerActionConditionCountdown
+class C_003D1C3C PlayerActionConditionWallSlideLand
+class C_003D1C54 PlayerActionConditionWallCode
+class C_003D1C6C PlayerActionConditionBrake
+class C_003D1C84 PlayerActionConditionHoldSquat
+class C_003D1C9C PlayerActionConditionDamageSmallCancel
+class C_003D1E7C PlayerActionConditionLand
+class C_003D1E94 PlayerActionConditionBindDead
+class C_003D1EC4 PlayerActionConditionLandSquat
+class C_003D1EDC PlayerActionConditionFaceWall
+class C_003D1EF4 PlayerActionConditionDashSquat
+class C_003D1F0C PlayerActionConditionHoldLR
+class C_003D1F24 PlayerActionConditionSquatAtSpeed
+class S_002D4104 PlayerFireBallThrowerRef
+class S_002D4114 PlayerBoomerangThrowerRef
+class S_002D4124 PlayerAfterMoveUpdater
+class S_002D5160 al::Triangle
+class C_003D213C Pole
+class 003BEE94 PoleNrvWait
+class 003BEEA4 PoleNrvBindStart
+class 003BEEB4 PoleNrvBindWait
+class 003BEEC4 PoleNrvClimb
+class 003BEED4 PoleNrvFall
+class 003BEEE4 PoleNrvTurnLeft
+class 003BEEF4 PoleNrvTurnRight
+class 003BEF04 PoleNrvJump
+class C_003F39B0 sead::Texture
+class C_003D9528 sead::FrameBuffer
+class C_003D95BC sead::ResourceMgrDisposer
+class C_003D9618 sead::GlobalRandomDisposer
+class C_003DA0D0 sead::PrimitiveRendererDisposer
+class C_003DA114 sead::BinaryStreamFormat
+class C_003DAB08 sead::AudioTask
+class C_003DA424 al::ViewMatrixUpdater
+class C_003DA6F4 al::ProjectionMatrixUpdater
+class C_003F3928 sead::TaskParameter
+class C_003F3910 sead::ControllerMgrParameter
+class S_002E43F8 nw::eft::EmitterRandom
+class C_003DA7B0 nw::eft::Editor
+class S_002E98B0 nw::eft::EditorEmitterSetList
+class S_002E9800 nw::eft::EditorPreview
+class S_002EBC14 nw::eft::EditorCamera
+class S_002E98B0_ nw::eft::EditorSettings
+class S_002E9D54 nw::eft::EditorTexture
+class C_003DA69C sead::SoundArchive
+same S_002D3B1C PlayerArrowChecker
+same S_002D3BC8 PlayerWaterFlow
+same S_002D50EC C_003D0BE8
+same S_002D3C38 IUsePlayerActionCancel
+same S_002D3F6C PlayerActionMove_4
+same S_002D59D8 PlayerActionMove_4
+same S_002D4104_4 PlayerThrowObjPool
+same S_002D4114_4 PlayerBoomerangThrower
+same S_001814A4_8C PlayerAfterMoveUpdater
+same S_002DAAF8 sead::AudioMgr
+same S_002DC864 sead::AudioPlayer
+same S_002F2204_18 sead::AudioStopper
+same S_002DFC68 sead::StreamSrc
+same S_002DFC8C sead::StreamSrc
+same S_002DFCB0 sead::StreamSrc
+same S_002DFCC8 sead::StreamSrc
+same S_002DFD1C sead::StreamSrc
+same S_002DFD6C sead::StreamSrc
+same S_002DFD7C sead::StreamSrc
+same S_002DFDD8 sead::StreamSrc
+same S_002DFE2C sead::StreamSrc
+same S_002DFE80 sead::StreamSrc
+same S_002DFEE0 sead::StreamSrc
+same S_002DFF34 sead::StreamSrc
+same S_002DFF84 sead::StreamSrc
+same S_002DFFDC sead::StreamSrc
+same S_002E0030 sead::StreamSrc
+same S_002E0084 sead::StreamSrc
+same S_002E16B4 nw::os::IAllocator
+same S_002E38F8 nw::os::IAllocator
+same S_002DB588 sead::FaderTaskBase
+same S_002DB2A8 sead::TaskBase
+same S_002DB588_E4 sead::TaskBase
+same S_00223698_ sead::TaskDelegateSlot
+same S_002F2344 sead::AudioSystemArg
+same S_002F28D8_ sead::ListImpl
+same S_002F28D8 sead::ListNode
+same S_002F28D8_0 sead::ListNode
+same S_002F28D8_4 sead::ListNode
+same S_002EBC00 nw::eft::EmitterInstance
+same S_0036EA44 nw::eft::EditorModel
+same S_0036EA44_C S_002F0344
+enum Library/Sead/FaderState u8 { cFaderState_None = 0, cFaderState_FadeOut = 1, cFaderState_Wait = 2, cFaderState_FadeIn = 3 }
+enum Library/Sead/FaderMode u8 { cFaderMode_Create = 0, cFaderMode_DestroyAndCreate = 1, cFaderMode_Switch = 2, cFaderMode_PauseAndCreate = 3, cFaderMode_DestroyAndReturn = 4, cFaderMode_None = 5 }
+enum Library/Sead/FaderEvent s32 { cFaderEvent_FadeInStart = 0, cFaderEvent_FadeInEnd = 1, cFaderEvent_FadeOutStart = 2, cFaderEvent_FadeOutEnd = 3 }
+enum Library/Sead/TaskEventId u8 { cTaskEventId_Return = 0, cTaskEventId_SwitchFrom = 1, cTaskEventId_SwitchTo = 2, cTaskEventId_FadeInStart = 4 }
+struct sead::TaskEvent 8
+size PlayerActionConditionTriggerPaddle 8
+size Pole C8
+size sead::RamStreamSrc 10
+size al::ViewMatrixUpdater 14
+size al::ProjectionMatrixUpdater 2C
+size sead::TaskDelegateSlot 3C
+size nw::eft::EmitterRandom 8
+size nw::eft::EditorSettings EE4
+size nw::eft::EditorTexture 38
+size nw::eft::EditorEmitterSetList 2F8
+size nw::eft::EditorPreview 228
+size nw::eft::EditorCamera B4
+size S_002EBB98 520
+size C_003DA7B0 11140
+file C_003D1B94 Player/PlayerActionConditionHipDrop
+file C_003D1BAC Player/PlayerActionConditionStop
+file C_003D1BC4 Player/PlayerActionConditionInWaterFlow
+file C_003D1BDC Player/PlayerActionConditionActionCancelMove
+file C_003D1BF4 Player/PlayerActionConditionAttack
+file C_003D1C0C Player/PlayerActionConditionTriggerPaddle
+file C_003D1C24 Player/PlayerActionConditionCountdown
+file C_003D1C3C Player/PlayerActionConditionWallSlideLand
+file C_003D1C54 Player/PlayerActionConditionWallCode
+file C_003D1C6C Player/PlayerActionConditionBrake
+file C_003D1C84 Player/PlayerActionConditionHoldSquat
+file C_003D1C9C Player/PlayerActionConditionDamageSmallCancel
+file C_003D1E7C Player/PlayerActionConditionLand
+file C_003D1E94 Player/PlayerActionConditionBindDead
+file C_003D1EC4 Player/PlayerActionConditionLandSquat
+file C_003D1EDC Player/PlayerActionConditionFaceWall
+file C_003D1EF4 Player/PlayerActionConditionDashSquat
+file C_003D1F0C Player/PlayerActionConditionHoldLR
+file C_003D1F24 Player/PlayerActionConditionSquatAtSpeed
+file F_002D4104 Player/PlayerThrowerRef
+file F_002D3FB8 System/PhotoWriterThread
+file F_002D515C Library/Collision/WallTriangleFilter
+file F_002D5390 Library/Message/MessageTagPageBreak
+file F_002D559C Library/Message/MessageStaticObject
+file F_002D5910 Library/Light/LightNameCompare
+file F_002D59F0 Enemy/KuriboTowerChildParam
+file F_002D5A18 Library/Sound/SeadAudioPlayerLoadSound
+file F_002DD330 Library/Sead/DirectoryEntry
+file C_003D1F3C MapObj/Bird
+file C_003D213C MapObj/Pole
+file F_002D7274 MapObj/PoleFall
+file F_002D7984 MapObj/PoleBindStart
+file F_002D86DC MapObj/RopeWait
+file sead::Controller Library/Sead/Controller
+file C_003D9428 Library/Sead/FileHandle
+file C_003D9438 Library/Sead/MainThread
+file F_002D9B94 Library/Sead/StreamRead
+file sead::TextureCtr Library/Sead/TextureCtr
+file C_003D9528 Library/Sead/FrameBuffer
+file F_002DA254 Library/Sead/ResourceMgrPostCreate
+file C_003D95BC Library/Sead/ResourceMgrDisposer
+file F_002DA2E4 Library/Sead/ResourceMgrRemove
+file F_002DA37C Library/Sead/StreamWrite
+file C_003D73B8 Library/Sead/Audio3DActorDelete
+file F_002DA404 Library/Sead/CalendarTime
+file C_003D9618 Library/Sead/GlobalRandomDisposer
+file C_003D9638 Library/Sead/RamStreamSrc
+file sead::AudioStopperCtr Library/Sead/AudioStopperCtr
+file sead::AudioStopper Library/Sead/AudioStopper
+file F_002DAD28 Library/Sead/ControllerMgrInstance
+file sead::ControllerMgr Library/Sead/ControllerMgr
+file C_003D980C Library/Sead/CtrRomFileDevice
+file C_003DA1B4 Library/Sead/CtrDataFileDevice
+file C_003D98A8 Library/Sead/FaderTaskBase
+file F_002DBC84 Library/Sead/FileDeviceMgrFind
+file sead::FileDeviceMgrDisposer Library/Sead/FileDeviceMgrDisposer
+file sead::MethodTreeMgr Library/Sead/MethodTreeMgr
+file C_003D9984 Library/Sead/NullFaderTask
+file C_003D99F0 Library/Sead/RamReadStream
+file F_002DC614 Library/Sead/StereoCameraCalc
+file F_002DDA0C Library/Message/MessageProjectMemory
+file F_002DDA9C Library/Message/MessageSetMemory
+file C_003D9C84 Library/Sead/DirectoryHandle
+file F_002DDC60 Library/Math/ScaleMtx
+file C_003DA0D0 Library/Sead/PrimitiveRendererDisposer
+file F_002DF884 Library/Sead/PrimitiveRendererTexturedQuad
+file sead::PrimitiveRenderer Library/Sead/PrimitiveRenderer
+file sead::MethodTreeMgrCtrStereo Library/Sead/MethodTreeMgrCtrStereo
+file C_003DA114 Library/Sead/BinaryStreamFormat
+file C_003DAB08 Library/Sead/AudioTask
+file F_002E0530 Library/Sead/StereoCamera
+file F_002E08BC Library/Sead/AudioDataMgrLoad
+file sead::AudioDataMgr Library/Sead/AudioDataMgr
+file sead::AudioSystemArg Library/Sead/AudioSystemArg
+file sead::ControllerAccelerometerAddon Library/Sead/ControllerAccelerometerAddon
+file F_002E226C Library/Sead/PrimitiveVertex
+file C_003DA69C Library/Sead/SoundArchiveBase
+file F_002E3A08 Library/Sead/Path
+file C_003DA424 Library/Model/ViewMatrixUpdater
+file C_003DA6F4 Library/Model/ProjectionMatrixUpdater
+file F_002DA7E0 Library/Sead/ProcessMeterAttach
+file C_003DA4F0 Library/Sead/AudioInitializerBase
+file F_002E6208 Library/Eft/EmitterVolume
+file C_003DA7B0 Library/Eft/Editor
+file F_002E4438 Library/Eft/PtclStripeCtor
+file C_003DA82C Library/Eft/EmitterComplexCalc
+note PlayerActionConditionHipDrop The ground pound was pressed and there is enough room below the player.
+note PlayerActionConditionStop The player's horizontal speed is close to zero.
+note PlayerActionConditionInWaterFlow The water around the player flows.
+note PlayerActionConditionActionCancelMove The action may be cut short, the stick is moved and the player is on the ground.
+note PlayerActionConditionAttack The player is attacking.
+note PlayerActionConditionCountdown The countdown is still running. SwimSquat starts only when it is not.
+note PlayerActionConditionWallSlideLand The player is on the ground. Leads from WallSlide to Land.
+note PlayerActionConditionWallCode The wall in front of the player has wall code 1. Push starts only at other walls.
+note PlayerActionConditionBrake The stick was let go within a few frames of a dash at full tilt.
+note PlayerActionConditionDamageSmallCancel The stick is moved on the ground some frames after the damage. Leads from DamageSmall to Move.
+note PlayerActionConditionLand The player is on the ground and not moving up.
+note PlayerActionConditionBindDead Leads from Bind to BindDead.
+note PlayerActionConditionLandSquat The player landed while the squat is held or where there is no room to stand up.
+note PlayerActionConditionFaceWall The player touches a wall and faces straight at it. Part of what starts Push.
+note PlayerActionConditionDashSquat The squat was pressed while the player dashes faster than the walking speed. Made by the graph's builder but not used in it.
+note PlayerActionConditionHoldLR L or R is held. Statue ends when it is not.
+note PlayerActionConditionSquatAtSpeed The squat was pressed at more than a part of the walking speed. Made by the graph's builder but not used in it.
+note 002D4104 Object 003A8C44 stands in for the fire balls until PlayerActor::initPlayer has made them.
+note 002D4114 Object 003A8C54 stands in for the boomerang until PlayerActor::initPlayer has made it.
+note 002D4124 PlayerParts::update calls it once the player's collision has moved.
+note 002D5160 Filter for GyroLauncher::isPredictLanding's hit check.
+note Pole A pole that the player climbs. It has four faces, or two with 0 as the first argument, and is as long as its scale says.
+note 002D7A78 Moves the player onto the pole at the height of the catch and turns the player to the face that is nearest.
+note 002D9C18 Gets the edges of the view volume back out of a projection matrix.
+note sead::BinaryStreamFormat Reads and writes values as they are in memory, with the bytes swapped if the endian differs.
+note al::ViewMatrixUpdater Hands the view matrix of one of sead's cameras to nw::gfx.
+note al::ProjectionMatrixUpdater Hands the matrix of one of sead's projections to nw::gfx.
+note sead::FaderTaskBase Fades out, makes the next task or goes back to an earlier one, waits until it is ready and fades in.
+note 002DD330 Goes to the function at 0010CAEC, which runs at exit; the entries are constructed at 00383290.
+note C_003D9BEC Its only object, 003EF1B0, is made at startup and used nowhere.
+note 003F0E80 In the order of the volume types: point, circle, circle in equal steps, filled circle, sphere, sphere in equal steps, filled sphere, cylinder, filled cylinder, box, filled box, line, line in equal steps, rectangle.
+note 003F0E18 In the order of the rotation types: none, X, Y, Z, all three.
+note nw::eft::EmitterRandom The three values are nw::eft::EmitterInstance's fields from offset 78 on.
+note C_003DA7B0 The part of the effect editor that runs in the game. Its performance meter is called "PtclEditor".
+note nw::eft::EditorSettings The texts tell the editor on the PC the limits of its controls: "Off" means the control can't be used, "Plus" that it starts at 0 or 1.
+note 002E3E2C The list and the resource's number: the list is made before the number is set, so the list gets whatever was in the memory.
+note S_002EBB98 Made by the effect editor for its 64 emitter sets, with five values each; what they are for doesn't show, since nothing reads them.
+note 002D559C Nothing to destroy: runs at exit for the object at 003EF8B8, which has only virtual functions.
+note 002D59F0 Nothing to destroy: runs at exit for KuriboTowerChild's parameters at 004300D0.
+note 002D515C Nothing to destroy: runs at exit for GamaguchiKun's parameters at 0042F510.
+note 002D51A4 Nothing to destroy: runs at exit for the object at 003F73A8.
+note 002D3FFC The only virtual function of nn::applet's sTerminateHandler: being told is enough, it does nothing itself.
+note 002D4000 Nothing to destroy: runs at exit for nn::applet's sTerminateHandler.
+note sead::AudioStopperCtr Both states are 0 (nothing), 1 (waiting for the master volume to reach 0) or 2 (done).
+field PlayerActionConditionHipDrop 4 PlayerInput* mInput
+field PlayerActionConditionHipDrop 8 PlayerProperty* mProperty
+field PlayerActionConditionHipDrop C PlayerArrowChecker* mArrowChecker
+field PlayerActionConditionStop 4 PlayerProperty* mProperty
+field PlayerActionConditionInWaterFlow 4 PlayerWaterFlow* mWaterFlow
+field PlayerActionConditionActionCancelMove 4 PlayerInput* mInput
+field PlayerActionConditionActionCancelMove 8 PlayerCollision* mCollision
+field PlayerActionConditionAttack 4 PlayerAttack* mAttack
+field PlayerActionConditionTriggerPaddle 4 PlayerInput* mInput
+field PlayerActionConditionCountdown 4 PlayerCountdown* mCountdown
+field PlayerActionConditionWallSlideLand 4 PlayerCollision* mCollision
+field PlayerActionConditionWallCode 4 PlayerCollision* mCollision
+field PlayerActionConditionBrake 4 PlayerProperty* mProperty
+field PlayerActionConditionBrake 8 PlayerInput* mInput
+field PlayerActionConditionBrake 10 s32 mValidFrame
+field PlayerActionConditionDamageSmallCancel 4 u32 mFrame
+field PlayerActionConditionDamageSmallCancel 8 PlayerCollision* mCollision
+field PlayerActionConditionDamageSmallCancel C PlayerInput* mInput
+field PlayerActionConditionLand 4 PlayerCollision* mCollision
+field PlayerActionConditionLand 8 PlayerProperty* mProperty
+field PlayerActionConditionBindDead 4 C_003D0BE8* mBindPuppetInfo
+field PlayerActionConditionLandSquat 4 PlayerCollision* mCollision
+field PlayerActionConditionLandSquat 8 PlayerProperty* mProperty
+field PlayerActionConditionLandSquat C PlayerInput* mInput
+field PlayerActionConditionLandSquat 10 PlayerStandUpChecker* mStandUpChecker
+field PlayerActionConditionFaceWall 4 PlayerProperty* mProperty
+field PlayerActionConditionFaceWall 8 PlayerCollision* mCollision
+field PlayerActionConditionDashSquat 4 PlayerProperty* mProperty
+field PlayerActionConditionDashSquat C PlayerInput* mInput
+field PlayerActionConditionHoldLR 4 PlayerInput* mInput
+field PlayerActionConditionSquatAtSpeed 4 PlayerProperty* mProperty
+field PlayerActionConditionSquatAtSpeed 8 PlayerInput* mInput
+field PlayerActionConditionActionCancelMove C IUsePlayerActionCancel* mAction
+field PlayerActionConditionBrake C PlayerActionMove_4* mDash
+field PlayerActionConditionDashSquat 8 PlayerActionMove_4* mDash
+field PlayerActionConditionDamageSmallCancel 10 IUsePlayerActionEnd* mAction
+field PlayerFireBallThrowerRef 4 PlayerThrowObjPool* mThrower
+field PlayerBoomerangThrowerRef 4 PlayerBoomerangThrower* mThrower
+field PlayerAfterMoveUpdater 4 PlayerActor* mPlayer
+field PlayerParts 8C PlayerAfterMoveUpdater* mAfterMoveUpdater
+field Bird 94 ItemType mItemType
+field Pole 60 PlayerBindPuppet* mPuppet
+field Pole 64 al::MtxConnector* mMtxConnector
+field Pole 68 sead::Vector3f mClippingPos
+field Pole 74 sead::Vector3f mInitialTrans
+field Pole 80 sead::Quatf mInitialQuat
+field Pole 90 sead::Vector3f mUpJointTrans
+field Pole 9C sead::Vector3f mBindSensorPos
+field Pole A8 f32 mPuppetHeight
+field Pole AC f32 mFallSpeed
+field Pole B0 s32 mFaceIndex
+field Pole B4 al::CameraTicket* mCamera
+field Pole B8 s32 mFaceNum
+field sead::RamStreamSrc 4 u8* mBuffer
+field sead::RamStreamSrc 8 u32 mSize
+field sead::RamStreamSrc C u32 mPos
+field sead::AudioStopper 4 sead::AudioMgr* mAudioMgr
+field sead::AudioMgr 18 sead::AudioStopper* mAudioStopper
+field al::ViewMatrixUpdater 4 nw::os::IAllocator* mAllocator
+field al::ViewMatrixUpdater 8 bool mIsResourceOwner
+field al::ViewMatrixUpdater 10 u32 mTypeInfo
+field al::ProjectionMatrixUpdater 4 nw::os::IAllocator* mAllocator
+field al::ProjectionMatrixUpdater 8 bool mIsResourceOwner
+field al::ProjectionMatrixUpdater 9 bool mIsDirty
+field al::ProjectionMatrixUpdater C sead::Vector2f mTextureScale
+field al::ProjectionMatrixUpdater 14 sead::Vector2f mTextureTranslate
+field al::ProjectionMatrixUpdater 1C const sead::Projection* mProjection
+field al::ProjectionMatrixUpdater 20 u32 mTypeInfo
+field sead::ControllerAccelerometerAddon 4 sead::ListNode mListNode
+field sead::ControllerAccelerometerAddon C u8 mId
+field sead::ControllerAccelerometerAddon 10 sead::Controller* mController
+field sead::ControllerAccelerometerAddon 14 bool mIsValid
+field sead::ControllerAccelerometerAddon 18 sead::Vector3f mAcceleration
+field sead::ControllerAccelerometerAddon 24 u16 mRawX
+field sead::ControllerAccelerometerAddon 26 u16 mRawY
+field sead::ControllerAccelerometerAddon 28 u16 mRawZ
+field sead::AudioTask C0 sead::ProcessMeterBarBase* mProcessMeterBar
+field sead::AudioTask C4 u8 unkC4
+field sead::FaderTaskBase E4 sead::TaskBase* mNextTask
+field sead::FaderTaskBase 124 sead::MethodTreeNode mMethodTreeNode
+field sead::FaderTaskBase 174 sead::MethodTreeNode mCalcCoreNode
+field sead::FaderTaskBase 1C4 s32 mFrame
+field sead::FaderTaskBase 1C8 s32 mFadeOutEndFrame
+field sead::FaderTaskBase 1CC s32 mWaitEndFrame
+field sead::FaderTaskBase 1D0 s32 mFadeInEndFrame
+field sead::FaderTaskBase 1D4 f32 mFadeRate
+field sead::FaderTaskBase 1D8 bool mIsTaskReady
+field sead::FaderTaskBase 1D9 FaderState mState
+field sead::FaderTaskBase 6C FaderMode mMode
+field sead::TaskDelegateSlot 10 sead::ListNode mListNode
+field sead::TaskDelegateSlot 1C sead::ListImpl* mList
+field sead::TaskDelegateSlot 38 bool mIsConnected
+field sead::FaderTaskBase E8 sead::TaskDelegateSlot mCreatedSlot
+field sead::TaskEvent 4 u8 mId
+field sead::TaskDelegateSlot 18 sead::TaskDelegateSlot* mListData
+field sead::ControllerMgrParameter 4 s32 mControllerNum
+field sead::TaskBase 2C sead::TaskParameter* mParameter
+field sead::TaskCreateArg 50 sead::TaskParameter* mParameter
+field sead::AudioSystemArg 8 sead::AudioStopper* mAudioStopper
+field sead::AudioSystemArg 14 sead::ListNode mModuleList
+field sead::AudioSystemArg 20 s32 mModuleListOffset
+field sead::AudioMgr 24 sead::ListNode mModuleList
+field sead::AudioMgr 30 s32 mModuleListOffset
+field nw::eft::EmitterRandom 0 u16 mVelocityIndex
+field nw::eft::EmitterRandom 2 u16 mPositionIndex
+field nw::eft::EmitterRandom 4 s32 mRandom
+field nw::eft::EditorSettings 0 nw::eft::Editor* mEditor
+field nw::eft::EditorSettings 4 sead::Matrix34f mEditorMatrix
+field nw::eft::EditorSettings 38 f32 mPositionMax
+field nw::eft::EditorSettings 3C f32 mValueMax
+field nw::eft::EditorSettings 40 f32 mRatioMax
+field nw::eft::EditorSettings 44 f32 mOtherValueMax
+field nw::eft::EditorSettings 48 s32 mCountMax
+field nw::eft::EditorSettings 4C sead::FixedSafeString<64> mPositionText
+field nw::eft::EditorSettings 98 sead::FixedSafeString<64> mPositionPlusText
+field nw::eft::EditorSettings E4 sead::FixedSafeString<64> mRatioText
+field nw::eft::EditorSettings 130 sead::FixedSafeString<64> mRatioPlusText
+field nw::eft::EditorSettings 17C sead::FixedSafeString<64> mSmallRatioText
+field nw::eft::EditorSettings 1C8 sead::FixedSafeString<96> mRatioMenuText
+field nw::eft::EditorSettings 234 sead::FixedSafeString<96> mValueText
+field nw::eft::EditorSettings 2A0 sead::FixedSafeString<96> mValuePlusText
+field nw::eft::EditorSettings 30C sead::FixedSafeString<96> mOtherValueText
+field nw::eft::EditorSettings 378 sead::FixedSafeString<96> mOtherValuePlusText
+field nw::eft::EditorSettings 3E4 sead::FixedSafeString<64> mCountText
+field nw::eft::EditorSettings 430 sead::FixedSafeString<64> mCountPlusText
+field nw::eft::EditorSettings 47C sead::FixedSafeString<64> mPositionOffText
+field nw::eft::EditorSettings 4C8 sead::FixedSafeString<64> mPositionPlusOffText
+field nw::eft::EditorSettings 514 sead::FixedSafeString<64> mRatioPlusOffText
+field nw::eft::EditorSettings 560 sead::FixedSafeString<96> mValueOffText
+field nw::eft::EditorSettings 5CC sead::FixedSafeString<96> mValuePlusOffText
+field nw::eft::EditorSettings 638 sead::FixedSafeString<64> mOtherValueOffText
+field nw::eft::EditorSettings 684 sead::FixedSafeString<96> mOtherValuePlusOffText
+field nw::eft::EditorSettings 6F0 sead::FixedSafeString<64> mCountOffText
+field nw::eft::EditorSettings 73C sead::FixedSafeString<64> mCountPlusOffText
+field nw::eft::EditorSettings 788 sead::FixedSafeString<64> mLargeCountText
+field nw::eft::EditorSettings 7D4 sead::FixedSafeString<64> mLargeCountPlusText
+field nw::eft::EditorSettings 820 sead::FixedSafeString<64> mLargeCountOffText
+field nw::eft::EditorSettings 86C sead::FixedSafeString<64> mLargeCountPlusOffText
+field nw::eft::EditorSettings 8B8 sead::Vector3f mLightDirection
+field nw::eft::EditorSettings 8C4 sead::Color4f mLightDiffuse
+field nw::eft::EditorSettings 8D4 sead::Color4f mLightAmbient
+field nw::eft::EditorSettings 8E4 sead::Color4f mLightSpecular0
+field nw::eft::EditorSettings 8F4 sead::Color4f mLightSpecular1
+field nw::eft::EditorSettings 904 sead::Vector3f mHemisphereDirection
+field nw::eft::EditorSettings 910 sead::Color4f mHemisphereSkyColor
+field nw::eft::EditorSettings 920 sead::Color4f mHemisphereGroundColor
+field nw::eft::EditorSettings 930 f32 mHemisphereRate
+field nw::eft::EditorSettings 934 sead::Color4f mFogColor
+field nw::eft::EditorSettings 944 f32 mFogNear
+field nw::eft::EditorSettings 948 f32 mFogFar
+field nw::eft::EditorSettings 94C f32 mFogDensity
+field nw::eft::EditorSettings 984 sead::FixedSafeString<64> mIndexTexts[16]
+field nw::eft::EditorSettings E44 sead::FixedSafeString<64> mNumberTexts[2]
+field nw::eft::EditorSettings EDC nw::eft::EditorCamera* mCamera
+field nw::eft::EditorTexture 24 sead::DirectTextureCtr mTexture
+field nw::eft::EditorEmitterSetList 4 sead::Heap* mHeap
+field nw::eft::EditorEmitterSetList 8 nw::eft::EditorEmitterSet* mEmitterSets[64]
+field nw::eft::EditorEmitterSetList 108 nw::eft::System* mSystem
+field nw::eft::EditorEmitterSetList 10C nw::eft::Editor* mEditor
+field nw::eft::EditorEmitterSetList 110 sead::FixedSafeString<256> mEditorText
+field nw::eft::EditorEmitterSetList 21C sead::FixedSafeString<64> mName
+field nw::eft::EditorEmitterSetList 268 sead::FixedSafeString<128> mUnusedText
+field nw::eft::EditorEmitterSetList 2F4 s32 mResourceIndex
+field nw::eft::EditorPreview 4 sead::Heap* mHeap
+field nw::eft::EditorPreview 8 nw::eft::EditorEmitterSetList* mEmitterSetList
+field nw::eft::EditorPreview C nw::eft::EditorModel* mModels[5]
+field nw::eft::EditorPreview 20 s32 mActiveModelNum
+field nw::eft::EditorPreview 24 nw::eft::EditorModel* mActiveModels[5]
+field nw::eft::EditorPreview 38 sead::FixedSafeString<256> mEditorText
+field nw::eft::EditorPreview 144 sead::Color4f mColor
+field nw::eft::EditorPreview 154 nw::eft::EditorTexture mTexture
+field nw::eft::EditorPreview 18C nw::eft::EditorSettings* mSettings
+field nw::eft::EditorPreview 1C4 s32 mMoveAngle
+field nw::eft::EditorPreview 1C8 s32 mMoveAngleSpeed
+field nw::eft::EditorPreview 1CC f32 mMoveRadius
+field nw::eft::EditorPreview 1D0 sead::Matrix34f mMatrix
+field nw::eft::EditorPreview 210 sead::Vector3f mTrans
+field nw::eft::EditorCamera 0 sead::LookAtCamera mCamera
+field nw::eft::EditorCamera 58 f32* mPositionMax
+field nw::eft::EditorCamera 68 sead::Vector3f mTarget
+field S_002EBB98 0 nw::eft::EditorEmitterSetList* mEmitterSetList
+field S_002EBB98 4 nw::eft::System* mSystem
+field S_002EBB98 14 s32 mResourceIndex
+field C_003DA7B0 4 sead::Heap* mHeap
+field C_003DA7B0 8 nw::eft::EditorEmitterSetList* mEmitterSetList
+field C_003DA7B0 C s32 mResourceIndex
+field C_003DA7B0 10 nw::eft::System* mSystem
+field C_003DA7B0 1C nw::eft::EditorPreview* mPreview
+field C_003DA7B0 20 nw::eft::EditorSettings mSettings
+field C_003DA7B0 F08 nw::eft::EditorCamera* mCamera
+field C_003DA7B0 10F88 u16* mStripeIndexBuffer
+field C_003DA7B0 10F90 sead::ProcessMeterBarBase mMeterBar
+field C_003DA7B0 11000 sead::ProcessMeterSection mMeterSections[6]
+field S_002EBB98 20 s32 mEmitterSetValues[320]
+field C_003DA7B0 18 void* unk18
+field C_003DA7B0 10F70 void* unk10F70[2]
+field C_003DA7B0 10F80 void* mStripeVertexBuffers[2]
+field sead::AudioStopperCtr 8 u8 mStopState
+field sead::AudioStopperCtr 9 u8 mMuteState
+slot PlayerActionConditionHipDrop 0C void setup()
+slot PlayerConst 150 f32 getHipDropGroundHeightMin()
+slot PlayerActionConditionStop 0C void setup()
+slot PlayerActionConditionInWaterFlow 0C void setup()
+slot PlayerActionConditionActionCancelMove 0C void setup()
+slot PlayerActionConditionAttack 0C void setup()
+slot PlayerActionConditionTriggerPaddle 0C void setup()
+slot PlayerActionConditionCountdown 0C void setup()
+slot PlayerActionConditionWallSlideLand 0C void setup()
+slot PlayerActionConditionWallCode 0C void setup()
+slot PlayerActionConditionBrake 0C void setup()
+slot PlayerConst 2C4 s32 getBrakeValidFrame()
+slot PlayerConst 2C8 f32 getBrakeSpeedMin()
+slot PlayerActionConditionDamageSmallCancel 0C void setup()
+slot PlayerConst 2D0 s32 getDamageSmallCancelFrame()
+slot PlayerActionConditionLand 0C void setup()
+slot PlayerActionConditionBindDead 0C void setup()
+slot PlayerActionConditionLandSquat 0C void setup()
+slot PlayerActionConditionFaceWall 0C void setup()
+slot PlayerActionConditionDashSquat 0C void setup()
+slot PlayerActionConditionHoldLR 0C void setup()
+slot PlayerInput 58 bool isHoldLR()
+slot PlayerActionConditionSquatAtSpeed 0C void setup()
+slot ClockMapPartsNrvWait 08 const char* getName()
+slot sead::FrameBuffer 08 void bindImpl_()
+slot sead::RamStreamSrc 00 u32 read(void* data, u32 size)
+slot sead::RamStreamSrc 04 u32 write(const void* data, u32 size)
+slot sead::RamStreamSrc 08 void skip(s32 offset)
+slot sead::RamStreamSrc 0C void rewind()
+slot sead::RamStreamSrc 14 bool flush()
+slot sead::AudioStopperCtr 08 void initialize(sead::AudioMgr* audioMgr)
+slot sead::AudioStopperCtr 0C void calc()
+slot sead::AudioStopperCtr 14 bool isStopping()
+slot sead::BinaryStreamFormat 08 u32 readU32(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 0C u64 readU64(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 1C s64 readS64(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 20 f32 readF32(sead::StreamSrc* src, s32 endian)
+slot sead::BinaryStreamFormat 30 void writeU8(sead::StreamSrc* src, s32 endian, u8 value)
+slot sead::BinaryStreamFormat 34 void writeU16(sead::StreamSrc* src, s32 endian, u16 value)
+slot sead::BinaryStreamFormat 38 void writeU32(sead::StreamSrc* src, s32 endian, u32 value)
+slot sead::BinaryStreamFormat 3C void writeU64(sead::StreamSrc* src, s32 endian, u64 value)
+slot sead::BinaryStreamFormat 40 void writeS8(sead::StreamSrc* src, s32 endian, s8 value)
+slot sead::BinaryStreamFormat 44 void writeS16(sead::StreamSrc* src, s32 endian, s16 value)
+slot sead::BinaryStreamFormat 48 void writeS32(sead::StreamSrc* src, s32 endian, s32 value)
+slot sead::BinaryStreamFormat 4C void writeS64(sead::StreamSrc* src, s32 endian, s64 value)
+slot sead::BinaryStreamFormat 50 void writeF32(sead::StreamSrc* src, s32 endian, f32 value)
+slot sead::BinaryStreamFormat 2C u32 readMemBlock(sead::StreamSrc* src, u8* buffer, u32 size)
+slot sead::BinaryStreamFormat 5C void writeMemBlock(sead::StreamSrc* src, const u8* buffer, u32 size)
+slot sead::BinaryStreamFormat 68 void skip(sead::StreamSrc* src, u32 size)
+slot sead::BinaryStreamFormat 6C void flush(sead::StreamSrc* src)
+slot sead::BinaryStreamFormat 70 void rewind(sead::StreamSrc* src)
+slot al::ViewMatrixUpdater 0C void update(sead::Matrix34f* viewMatrix)
+slot al::ViewMatrixUpdater 10 void* getResource()
+slot al::ViewMatrixUpdater 14 const void* getConstResource()
+slot al::ViewMatrixUpdater 18 ViewUpdaterKind getKind()
+slot al::ProjectionMatrixUpdater 0C void update(sead::Matrix44f* projectionMatrix, sead::Matrix34f* textureProjectionMatrix)
+slot al::ProjectionMatrixUpdater 10 void* getResource()
+slot al::ProjectionMatrixUpdater 14 const void* getConstResource()
+slot al::ProjectionMatrixUpdater 18 ProjectionUpdaterKind getKind()
+slot sead::ControllerAccelerometerAddon 0C bool calc()
+slot sead::AudioTask 30 void exit()
+slot sead::FaderTaskBase 5C void calcFade()
+slot sead::FaderTaskBase 58 void onFadeEvent(const FaderEvent& event)
+slot sead::FaderTaskBase 54 void updateFade()
+slot sead::TaskBase 34 void onEvent(const sead::TaskEvent& event)
+func 002D3B1C PlayerActionConditionHipDrop::PlayerActionConditionHipDrop(PlayerInput* input, PlayerProperty* property, PlayerArrowChecker* arrowChecker)
+func 002D3B8C PlayerActionConditionStop::PlayerActionConditionStop(PlayerProperty* property)
+func 002D3BC8 PlayerActionConditionInWaterFlow::PlayerActionConditionInWaterFlow(PlayerWaterFlow* waterFlow)
+func 002D3C60 PlayerActionConditionAttack::PlayerActionConditionAttack(PlayerAttack* attack)
+func 002D3C98 PlayerActionConditionCountdown::PlayerActionConditionCountdown(PlayerCountdown* countdown)
+func 002D3CBC PlayerActionConditionWallSlideLand::PlayerActionConditionWallSlideLand(PlayerCollision* collision)
+func 002D3D44 PlayerActionConditionWallCode::PlayerActionConditionWallCode(PlayerCollision* collision)
+func 002D3FA4 PlayerActionConditionHoldSquat::PlayerActionConditionHoldSquat(PlayerInput* input)
+func 002D50C4 PlayerActionConditionLand::PlayerActionConditionLand(PlayerCollision* collision, PlayerProperty* property)
+func 002D50EC PlayerActionConditionBindDead::PlayerActionConditionBindDead(C_003D0BE8* bindPuppetInfo)
+func 002D5218 PlayerActionConditionLandSquat::PlayerActionConditionLandSquat(PlayerCollision* collision, PlayerProperty* property, PlayerInput* input, PlayerStandUpChecker* standUpChecker)
+func 002D5644 PlayerActionConditionFaceWall::PlayerActionConditionFaceWall(PlayerProperty* property, PlayerCollision* collision)
+func 002D5A04 PlayerActionConditionHoldLR::PlayerActionConditionHoldLR(PlayerInput* input)
+func 002D5AB8 PlayerActionConditionSquatAtSpeed::PlayerActionConditionSquatAtSpeed(PlayerProperty* property, PlayerInput* input)
+func 002D3C38 PlayerActionConditionActionCancelMove::PlayerActionConditionActionCancelMove(PlayerInput* input, PlayerCollision* collision, IUsePlayerActionCancel* action)
+func 002D3F6C PlayerActionConditionBrake::PlayerActionConditionBrake(PlayerProperty* property, PlayerInput* input, PlayerActionMove_4* dash)
+func 002D59D8 PlayerActionConditionDashSquat::PlayerActionConditionDashSquat(PlayerProperty* property, PlayerActionMove_4* dash, PlayerInput* input)
+func 002D40DC PlayerActionConditionDamageSmallCancel::PlayerActionConditionDamageSmallCancel(PlayerCollision* collision, PlayerInput* input, IUsePlayerActionEnd* action)
+func 002D4104 void PlayerFireBallThrowerRef::throwObj()
+func 002D4114 void PlayerBoomerangThrowerRef::startThrow()
+func 002D4124 void PlayerAfterMoveUpdater::update()
+func 002D4004 u8 sead::Endian::noSwapU8(u8 value)
+func 002D4008 u8 sead::Endian::swapU8(u8 value)
+func 002D400C u16 sead::Endian::noSwapU16(u16 value)
+func 002D4018 u16 sead::Endian::swapU16(u16 value)
+func 002D4010 u32 sead::Endian::noSwapU32(u32 value)
+func 002D4028 u32 sead::Endian::swapU32(u32 value)
+func 002D4014 u64 sead::Endian::noSwapU64(u64 value)
+func 002D4030 u64 sead::Endian::swapU64(u64 value)
+func 002D5160 bool isNotFloorTriangle(const al::Triangle& triangle)
+func 002D5A18 bool al::loadSeadSound(al::SeadAudioPlayer* player, s32 itemId, s32 loadFlag)
+func 002D84D0 Pole::Pole(const sead::SafeString& name)
+func 002D7984 void Pole::exeBindStart()
+func 002D7274 void Pole::exeFall()
+func 002D7408 void Pole::exeTurn()
+func 002D7A78 void Pole::catchNearestFace()
+func 002D9B94 void sead::Stream::readS16(s16* value)
+func 002D9BC0 void sead::Stream::readS32(s32* value)
+func 002D9BEC void sead::Stream::readU16(u16* value)
+func 002D9C18 static void sead::getFrustum(f32* top, f32* bottom, f32* left, f32* right, f32* nearDistance, f32* farDistance, const sead::Matrix44f& projection)
+func 0036E080 bool sead::AudioStopperCtr::isAnyModuleStopping()
+func 002DAF68 sead::ControllerMgr::ControllerMgr(sead::TaskConstructArg* arg)
+func 002DC578 sead::NullFaderTask::NullFaderTask(sead::TaskConstructArg* arg)
+func 002E16B4 static al::ViewMatrixUpdater* al::ViewMatrixUpdater::create(nw::os::IAllocator* allocator, const sead::Camera* camera)
+func 002E38F8 static al::ProjectionMatrixUpdater* al::ProjectionMatrixUpdater::create(nw::os::IAllocator* allocator, const sead::Projection* projection)
+func 002F2E74 sead::AudioTask::AudioTask(sead::TaskConstructArg* arg)
+func 002F211C static sead::AudioMgr* sead::AudioMgr::createInstance(sead::Heap* heap)
+func 002F2204 void sead::AudioMgr::calc()
+func 0036F188 void sead::calcTickSpan(sead::TickSpan* span, const sead::TickTime& end, u32 beginLow, s32 beginHigh)
+func 002E05B0 void sead::AudioPlayer::createSoundHeap(u32 size, sead::Heap* heap)
+func 002E08BC bool sead::AudioDataMgr::loadData(const char* label, u32 loadFlag, u32 loadBlockSize, sead::SoundHeap* heap)
+func 002DB988 sead::FaderTaskBase::FaderTaskBase(sead::TaskConstructArg* arg, const char* name)
+func 002DB588 void sead::FaderTaskBase::calcCore_()
+func 002DB2A8 void sead::FaderTaskBase::onTaskCreated_(sead::TaskBase* task)
+func 002F2344 void sead::AudioMgr::initialize(sead::AudioSystemArg* arg, sead::Heap* heap)
+func 002DC614 static void sead::calcStereoMatrices(nn::ulcd::StereoCamera* stereoCamera, sead::DirectProjection* leftProjection, sead::DirectCamera* leftCamera, sead::DirectProjection* rightProjection, f32 depthLevel, f32 factor, sead::DirectCamera* rightCamera, const sead::Projection* baseProjection, const sead::Camera* baseCamera, bool isReal)
+func 002F28D8 static sead::ListNode* sead::popFrontListNode(sead::ListImpl* list)
+func 002DDA0C void al::freeMessageProjectMemory(void* ptr)
+func 002DDA10 void* al::allocMessageProjectMemory(u32 size)
+func 002DDA9C void al::freeMessageSetMemory(void* ptr)
+func 002DDAA0 void* al::allocMessageSetMemory(u32 size)
+func 002DD330 sead::DirectoryEntry::~DirectoryEntry()
+func 002E6208 void nw::eft::emitPoint(nw::eft::EmitterInstance* emitter)
+func 002E62F4 void nw::eft::emitCircle(nw::eft::EmitterInstance* emitter)
+func 002E6438 void nw::eft::emitSphere(nw::eft::EmitterInstance* emitter)
+func 002E65DC void nw::eft::emitFillBox(nw::eft::EmitterInstance* emitter)
+func 002E678C void nw::eft::emitCylinder(nw::eft::EmitterInstance* emitter)
+func 002E690C void nw::eft::emitRectangle(nw::eft::EmitterInstance* emitter)
+func 002E6CEC void nw::eft::emitFillCircle(nw::eft::EmitterInstance* emitter)
+func 002E6E60 void nw::eft::emitFillSphere(nw::eft::EmitterInstance* emitter)
+func 002E71C8 void nw::eft::emitFillCylinder(nw::eft::EmitterInstance* emitter)
+func 002E6AA0 u32* nw::eft::writeChildRotateX(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* child)
+func 002E6B64 u32* nw::eft::writeChildRotateY(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* child)
+func 002E6C28 u32* nw::eft::writeChildRotateZ(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* child)
+func 002E7050 u32* nw::eft::writeChildRotateXYZ(u32* command, nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* child)
+func 002E4438 nw::eft::PtclStripe::PtclStripe()
+func 002E43F8 nw::eft::EmitterRandom::EmitterRandom()
+func 002EBC00 nw::eft::EmitterInstance::EmitterInstance()
+func 002E3E2C nw::eft::Editor::Editor(sead::Heap* heap, nw::eft::System* system, s32 resourceIndex)
+func 002E9C4C nw::eft::EditorEmitterSetList::EditorEmitterSetList(sead::Heap* heap, nw::eft::System* system, nw::eft::Editor* editor, s32 resourceIndex)
+func 002E98B0 nw::eft::EditorPreview::EditorPreview(sead::Heap* heap, nw::eft::EditorSettings* settings, nw::eft::EditorEmitterSetList* emitterSetList)
+func 002EB3A8 static nw::eft::ResHeader* nw::eft::Editor::createReservedResource(sead::Heap* heap, s32 emitterSetNum)
+func 002EC5D4 u32* nw::eft::EmitterComplexCalc::calcAndDrawChildren(u32* command, nw::eft::EmitterInstance* emitter, s32* outParticleNum)
+func 002ED468 u32* nw::eft::EmitterComplexCalc::calcAndDrawParticles(u32* command, nw::eft::EmitterInstance* emitter, s32* outParticleNum)
+func 002ED8FC u32* nw::eft::EmitterComplexCalc::makeChildRenderStateCommand(u32* command, nw::eft::EmitterInstance* emitter)
+func 002ECBC8 void nw::eft::EmitterComplexCalc::calcStripeAndEmitChildren(nw::eft::EmitterInstance* emitter, nw::eft::PtclInstance* particle)
+func 002EDFE0 nw::eft::EditorSettings::EditorSettings(nw::eft::Editor* editor)
+func 002E9D54 nw::eft::EditorTexture::EditorTexture()
+func 002E9A24 void nw::eft::EditorEmitterSetList::initTexts()
+func 002E9800 void nw::eft::EditorPreview::reset(bool isResetAll)
+func 0036EA44 bool nw::eft::EditorModel::isActive()
+func 002EBC14 void nw::eft::EditorCamera::reset()
+func 0037602C sead::Audio3DActor* sead::Audio3DActor::destroyFromDisposer(sead::IDisposer* disposer)
+var 003A87A4 void* cEndianConvertU8[2]
+var 003A87BC void* cEndianConvertU64[2]
+var 003E26E8 sead::ResourceMgrDisposer* sResourceMgrDisposer
+var 003E26E0 sead::GlobalRandomDisposer* sGlobalRandomDisposer
+var 003EF180 sead::AudioMgr* sAudioMgrInstance
+var 003EF8BC sead::Heap* sMessageProjectHeap
+var 003EF8C0 sead::Heap* sMessageSetHeap
+var 0042646C sead::Vector3f sChildMove
+var 003EF924 s32 sChildMoveGuard
+local 002D3A3C gravity=a,0.2.r6 scaledGravity=b24 arrow=b30 scaledUp=b1024 startOffset=b50 startSum=b2024 start=b3c result=31,1.0.r0
+local 002D3B34 horizontalVelocity=b10 velocityX=0,0.5.s0 velocityY=0,0.7.s1 velocityZ=0,0.7.s2
+local 002D3BDC result=13,1.0.r0
+local 002D3D58 result=74,1.0.r0 inputX=0,0.5.s0 inputY=2e,0.23.G0 inputZ=0,0.7.s2 inputLength=0,0.14.s16 newMoveInput=0,0.15.r0 inputDir=b40 isInputBack=0,0.32.r6 horizontalVelocity=b34 velocityDir=b28 frontVec=2e,0.12.r5 velocityX=2e,0.14.s0 velocityY=2e,0.16.s1 velocityZ=2e,0.16.s2 dirX=49,0.1.s3 dirY=49,0.3.s1 dirZ=49,0.3.s2 inputY=0,0.7.s1 newInputX=0,0.16.r1 newInputY=0,0.16.r2
+local 002D4040 result=0,0.7.r0 inputX=12,0.4.s0 inputY=12,0.7.s1 inputZ=12,0.7.s2
+local 002D4124 groundMaterialName=c,0.16.r0 materialName=c,0.21.r1 model=c,0.20.r2 isSwim=26,0.4.r0 isInWater=26,0.9.r1 currentModel=26,0.8.r2 isAccepted=32,0.31.r0 isOnGround=57,0.22.r0
+local 002D5088 result=b,1.0.r0
+local 002D5160 down=b10 downX=0,0.4.s1 downY=0,0.5.s2
+local 002D5390 result=1e,1.0.r0 groupName=0,0.9.r1 tagName=11,0.8.r1
+local 002D5470 result=1,1.0.r0
+local 002D55A0 result=0,0.4.r0 frontVec=9,0.17.r0
+local 002D5948 result=1f,1.0.r0 velocityX=f,0.3.s0 velocityY=f,0.4.s2 velocityZ=f,0.5.s1
+local 002D5A28 result=1f,1.0.r0 velocityX=b,0.1.s0 velocityY=b,0.4.s1 velocityZ=b,0.4.s2 walkRate=b,0.13.s17
+local 002D5F6C dir=b1020 initialDir=b20
+local 002D6070 isWaitAction=b20 sensorRadius=b1c quatX=0,0.20.r1 quatY=0,0.20.r2 quatZ=0,0.20.r3 trans=0,0.28.r0 transX=0,0.29.r1 transY=0,0.29.r2 hasSensorRadius=2c,0.8.r0 appearFunctor=b38
+local 002D61C8 unitY=0,0.18.s1 unitZ=0,0.18.s2 unitW=0,0.18.s3
+local 003449AC flyOffset=b14 velocity=b20
+local 00344AA4 turnDegree=12,1.0.s16 degree=16,0.7.s0
+local 00344B74 actionName=8,1.0.r1
+local 00344CDC timer=1a,0.0.r0 currentTimer=21,0.1.r0
+local 00344DC8 rotateDegree=0,0.5.s0
+local 002D6E50 puppetFront=9,0.1.r0 backZ=9,0.9.s2 backY=9,0.10.s0 velocity=b2c oldFront=9,0.23.r0 newFrontY=9,0.28.s2 newFrontZ=9,0.29.s1 newFront=b38 puppetTrans=9,0.38.r5 frontOffset=b20 offset=b48 transSum=b1020 newTrans=b1038
+local 002D6FE8 result=a,0.2.r0 senderOffset=b3c horizontalOffset=b48 reflectDir=b103c axisPosDiff=b24 axisPos=b30 offsetX=60,0.17.s0 offsetY=60,0.20.s1 offsetZ=60,0.20.s2
+local 002D7408 actionName=b8c isFirst=0,0.1.r0 isTurnLeft=f,0.17.r0 buffer=26,0.2.r11 insertPos=73,0.2.r5 leftInsertPos=38,0.2.r5 endPos=8e,0.10.r0 bufferSize=87,0.0.r0 leftBufferSize=4c,0.0.r0 suffix=79,0.2.r0 suffixText=8e,0.5.r0 leftSuffix=3e,0.2.r0 leftSuffixText=53,0.5.r0 text=61,0.6.r0 leftText=26,0.6.r0 leftSuffixLength=3e,0.3.r6 suffixLength=79,0.3.r6 textLength=6c,0.0.r10 leftTextLength=26,0.7.r10 isTriggerJump=9f,0.1.r0 animFrame=a4,0.1.s16 animFrameMax=a4,0.3.s0 isJumpFromLeft=ae,0.2.r0 isActionEnd=d3,0.0.r0 isLeft=d8,0.2.r0
+local 002D77E8 zeroVelocity=b20
+local 002D7CCC up=b50 downArrow=b1c arrow=b28 trans=0,0.19.r5 upOffset=b101c startOffset=b40 startSum=b201c start=b34 currentTrans=0,0.43.r0 transX=0,0.44.r1 transY=0,0.44.r2 quatX=0,0.52.r1 quatY=0,0.52.r2 quatZ=0,0.52.r3
+local 002D7DB8 scale=0,0.4.r0 halfLength=0,0.7.s17 up=b44 trans=0,0.37.r7 upOffset=b38 clippingOffset=b70 currentTrans=0,0.54.r0 transX=0,0.55.r1 transY=0,0.55.r2 reactionOffset=b64 upDir=b54 upJointY=5e,0.0.s0 lengthOffset=b1074 pushOffsetSum=b1038 pushOffset=b1044 poleType=b48 halfLength=0,0.23.s16
+local 002D8048 up=b40 trans=0,0.10.r0 transX=0,0.11.r1 transY=0,0.11.r2 top=b34 bottom=0,0.24.r0 newUp=b28 newTrans=0,0.51.r6 upOffset=b1c clippingOffset=b50
+local 002D8160 up=b44 isReverse=7,0.13.r0 isUpsideDown=7,0.16.r5 heightLimit=26,0.3.s1 otherHeightLimit=18,0.4.s2 upJointY=7,0.15.s0 trans=31,0.3.r6 heightOffset=b28 puppetOffset=b5c puppetTransSum=b1028 puppetTrans=b34 front=b50 puppetFront=b1050 rotateAxis=b1c axisX=59,0.3.s1 axisY=59,0.4.s2
+local 002D8358 isFirst=0,0.2.r0 isDash=10,0.1.r0 up=b28 isDashNow=17,0.10.r0 upY=17,0.14.G0 climbSpeed=25,1.0.s1 isHoldDown=2b,0.2.r0 isHoldUp=37,0.1.r0 isTriggerJump=3c,0.1.r0
+local 002D7274 animRate=15,1.0.s0 up=b28 isDash=17,0.15.r0 upY=2a,0.3.G0 upY=17,0.18.s2
+local 002D7984 actionName=b1020 zeroVelocity=b18
+local 002D7A78 puppetTrans=0,0.3.r4 offsetX=0,0.11.s18 offsetY=0,0.12.s17 offsetZ=0,0.13.s16 localXPart=0,0.30.s20 localYPart=0,0.31.s19 localZPart=0,0.32.s18 localY=0,0.39.s19 trans=0,0.45.r4 faceNum=0,0.75.s0 maxDot=0,0.76.s17 frontX=0,0.77.r0 frontY=67,0.8.G0 frontZ=0,0.77.r2 dirX=67,0.1.s1 dot=67,0.7.s16 oppositeY=73,0.4.s1 oppositeZ=73,0.5.s3
+local 002D9640 idleFrame=26,1.1.r0 prevPadHold=0,0.2.r8 wasPointerOn=0,0.3.r9 isAddonsIdle=0,0.14.r7 addon=19,0.1.r5 nextAddon=0,0.12.r0 nextWrapper=2a,0.1.r0 wrapper=36,0.1.r5
+local 002D9C18 nearValue=0,0.6.s1 rightValue=0,0.3.s2 topValue=0,0.31.s0 rightValue=0,0.18.s1
+local 002DA42C year=b18 month=b14 day=b10
+local 002DA82C bufferSize=0,0.3.r1 readSize=0,0.4.r5
+local 002DA878 skipSize=0,0.1.r0
+local 002DC864 soundPlayerNum=0,0.2.r5
+local 002DE268 muteState=21,0.0.r0 player=43,0.1000.r0
+local 0036E080 module=12,0.2.r4
+local 0036E5A8 result=4,0.0.r0
+local 002DAD4C device=b,0.1.r5 controllers=10,1.0.r5 controller=13,0.0.r0
+local 002DADC4 controller=48,1.0.r5 device=2d,0.11.r0 newController=3c,0.10.r0 addon=55,0.4.r0 creator=20,0.5.r0
+local 002DB344 isRequested=19,0.4.r7
+local 002DB434 event=b18 frame=2f,0.1.F0
+local 002DB588 parentTask=in.0.r5 event=b38 eventData=b34 fadeInEvent=b30 fadeOutEvent=b2c
+local 002DB920 pauseFlag=10,0.0.r5
+local 002DB988 createdFunction=0,0.17.r6 createdAdjustment=0,0.17.r8 delegate=0,0.29.r1 emptyFunction=32,0.1.r2 emptyAdjustment=32,0.1.r3 emptyCoreFunction=47,0.1.r2 emptyCoreAdjustment=47,0.1.r3 calcAdjustment=64,0.4.r9 calcFunction=64,0.5.r10 calcCoreFunction=77,0.0.r9 calcCoreAdjustment=77,0.2.r7
+local 002DC614 farDistance=b124 leftProjectionMatrix=b120 leftCameraMatrix=b70 rightProjectionMatrix=be0 rightCameraMatrix=ba0 top=b40 bottom=b3c left=b38 right=b34 nearDistance=b30
+local 002DF884 width=0,0.3.r1 height=0,0.6.r0 scale=b98 quadMatrix=b88 turnedScale=b1098 rotation=b28 matrix34=b58
+local 002DF9F0 pauseFlag=13,0.0.r5
+local 002DFCC8 value=b10
+local 002DFD1C value=b10
+local 002DFD7C value=b10
+local 002DFDD8 value=b10
+local 002DFE2C value=b10
+local 002DFE80 value=b10 low=0,0.18.r0 high=0,0.18.r1
+local 002DFEE0 buffer=bc byteValue=0,0.3.r1
+local 002DFF34 buffer=bc
+local 002DFF84 buffer=bc
+local 002DFFDC buffer=bc
+local 002E0030 buffer=bc
+local 002E0084 low=0,0.8.r0 high=0,0.8.r1
+local 002E02C0 barColor=b20
+local 002F211C audioMgr=5,0.3.r0 disposer=c,0.2.r0
+local 002F2204 module=1d,0.1.r4
+local 002F2344 newSystem=2e,0.3.r0 newPlayer=39,0.3.r0 newStopper=44,0.3.r0 module=74,0.1.r5
+local 002F2E74 meterBar=0,0.11.r0
+local 0036F188 spanHigh=0,0.2.r2
+local 002E05B0 soundHeap=0,0.6.r0
+local 002E16B4 updater=0,0.7.r0
+local 002E1720 isRead=22,0.2.r0 accelerationX=26,0.3.r1 accelerationY=26,0.3.r2 rawY=26,0.12.r2 rawZ=26,0.13.r3
+local 002E38F8 updater=0,0.7.r0
+local 0036EA1C kind=0,0.3.r0
+local 002E3A08 oldName=b,0.4.r1 oldLength=b,0.5.r0
+local 002E3AC4 oldPath=b,0.4.r1 oldLength=b,0.5.r0 newLength=39,0.0.F0 start=39,0.0.F1
+local 002E3E2C emitterSetList=0,0.88.r0 values=70,0.7.r0 preview=76,0.13.r0 camera=8b,0.5.r5
+local 002E98B0 model=29,0.3.r0 modelSlot=37,0.0.r1 activeSlot=3e,0.0.r6 activeModel=44,0.1.r2
+local 002E9A24 text=b30 oldText=d,0.7.r0 newText=20,0.4.r0 newLength=37,0.9.r0 nameTop=4b,0.3.r8 oldName=4b,0.7.r0 newName=5e,0.4.r0 nameLength=67,0.0.r4 newNameLength=75,0.9.r0 oldLength=d,0.8.r11 length=20,0.5.r4 oldNameLength=4b,0.8.r9
+local 002E9C4C index=0,0.48.r2 num=0,0.50.r1 nextSlot=2f,0.3.r4
+local 002EB3A8 nameTableOffset=0,0.4.r5 size=0,0.6.r6 resource=0,0.10.r0 emitterSet=0,0.27.r6 nameOffset=0,0.31.r4 name=ba0 nameDest=26,0.14.k-64 nameText=26,0.19.k-60 nameToCopy=26,0.24.r0 nameToSkip=49,0.6.r1 copyLength=26,0.25.r2 skipLength=49,0.7.r0
+local 002EBB98 valueIndex=11,0.0.r1
+local 002EDFE0 diffuse=b4040 ambient=b5040 specular0=b6040 specular1=b7040 skyColor=b8040 groundColor=b9040 fogColor=ba040 positionMax=0,0.75.D0 ratioMin=0,0.84.D0 ratioMax=0,0.90.D0 smallRatioMax=0,0.98.D0 valueMin=0,0.107.D0 valueMax=0,0.113.D0 otherValueMin=0,0.122.D0 otherValueMax=0,0.128.D0 stackArgs=b40
+local 0036EA44 result=3,1.0.r0
+local 002E49F4 groupSlot=0,0.7.r12
+local 002EC5D4 firstCommand=0,0.10.r0 quadNum=0,0.15.r7 childNum=0,0.16.k-72 child=0,0.11.r4 firstChild=1a,0.0.r1 newFirst=1f,0.0.r1 prevX=3a,0.12.s13 prevY=36,0.1.s17 prevZ=36,0.1.s18 newVelocityY=5c,0.7.s0 newVelocityZ=5c,0.8.s1 gravityX=3a,0.1.s0 gravityY=3a,0.15.s2 gravityZ=3a,0.15.s3 worldVelocityY=3a,0.30.s1 worldVelocityZ=3a,0.31.s2 setAlpha=c5,0.4.s5 width=c5,0.18.s0 height=c5,0.19.s1 offsetU=c5,0.20.s3 offsetV=c5,0.20.s4 scaleU=c5,0.20.s5 scaleV=c5,0.20.s6 alpha=c5,0.22.s2 worldX=c5,0.23.s9 worldY=c5,0.24.s7 worldZ=c5,0.24.s8 moveX=128,0.7.s1 moveY=128,0.8.s2 fieldData=73,0.4.r2 data=0,0.4.k-80 emitterSet=0,0.6.k-76 currentCommand=0,0.12.r5 prevX=36,0.1.s16
+local 002E6208 emissionNum=0,0.7.r5 outwardSpeed=c,0.4.s16 particle=15,0.2.r1 zeroX=1a,0.2.r2 zeroY=1a,0.2.r3 directions=1a,0.9.r3 direction=1a,0.14.r0 velocityY=1a,0.19.s0 velocityZ=1a,0.20.s2
+local 002E62F4 emissionNum=0,0.7.r7 outwardSpeed=c,0.6.s16 radiusX=c,0.7.s17 radiusZ=c,0.8.s18 particle=1c,0.2.r4 randomAngle=21,0.9.r1 sample=21,0.19.r0 rate=21,0.25.s2 angleSin=21,0.28.s0 angleCos=21,0.29.s1
+local 002E6438 emissionNum=0,0.8.r8 outwardSpeed=c,0.8.s16 radiusX=c,0.9.s17 radiusY=c,0.6.s3 radiusZ=c,0.3.s4 randomState=c,0.14.r9 particle=1f,0.3.r4 random=25,0.2.r0 nextRandom=25,0.7.r7 yaw=25,0.14.r0 pitch=25,0.15.r1 pitchSample=25,0.28.r1 yawSample=25,0.29.r0 yawRate=25,0.33.s0 pitchRate=25,0.34.s2 pitchCos=25,0.42.s1 directionX=25,0.45.s0 directionZ=25,0.46.s1 directionY=25,0.47.s2 radiusY=c,0.10.s19 radiusZ=c,0.11.s18
+local 002E65DC emissionNum=0,0.7.r6 outwardSpeed=c,0.8.s16 sizeX=c,0.9.s17 sizeY=c,0.6.s3 sizeZ=c,0.3.s4 particle=21,0.2.r1 randomX=26,0.1.s4 randomY=26,0.13.s4 randomZ=26,0.20.r0 posX=26,0.25.s6 posZ=26,0.35.s4 posY=26,0.39.s6 length=26,0.43.s4 inverseLength=55,0.0.s0 directionX=21,0.1.s0 directionY=21,0.1.s1 directionZ=21,0.1.s2 sizeY=c,0.10.s19 sizeZ=c,0.11.s18
+local 002E678C emissionNum=0,0.8.r7 outwardSpeed=c,0.8.s16 radiusX=c,0.9.s17 sizeY=c,0.5.s3 radiusZ=c,0.3.s4 randomState=c,0.15.r8 particle=21,0.3.r4 random=27,0.2.r0 angle=27,0.11.r0 sample=27,0.16.r0 vectors=27,0.17.r2 randomIndex=27,0.19.r1 baseSin=27,0.21.s1 baseCos=27,0.25.s0 rate=27,0.24.s2 angleSin=27,0.32.s1 angleCos=27,0.33.s0 posY=27,0.35.s3 sizeY=c,0.10.s18 radiusZ=c,0.11.s19
+local 002E690C emissionNum=0,0.7.r6 outwardSpeed=c,0.6.s17 sizeX=c,0.7.s18 sizeZ=c,0.8.s16 particle=1f,0.2.r1 axisRandom=24,0.3.r0 sideRandom=24,0.8.r0 vectors=24,0.14.r12 randomVector=24,0.19.r3 edgeZ=58,0.2.s2 edgeX=39,0.2.s2 posX=40,0.0.s5 posZ=40,0.1.s4 length=40,0.5.s3 inverseLength=49,0.0.s0 directionX=1f,0.1.s0 directionZ=1f,0.1.s1
+local 002E6AA0 angleX=0,0.3.r3 sample=0,0.12.r1 rate=0,0.18.s2 sinX=0,0.22.s1 cosX=0,0.23.s0 green=0,0.28.s4 blue=0,0.29.s3
+local 002E6B64 angleY=0,0.3.r3 sample=0,0.12.r1 setGreen=0,0.18.s6 rate=0,0.20.s2 sinY=0,0.24.s1 cosY=0,0.25.s0 green=0,0.26.s2 blue=0,0.26.s3 setBlue=0,0.28.s4
+local 002E6C28 angleZ=0,0.3.r3 sample=0,0.12.r1 rate=0,0.18.s2 sinZ=0,0.22.s1 cosZ=0,0.23.s0 green=0,0.29.s3 blue=0,0.30.s4
+local 002E6CEC emissionNum=0,0.7.r8 outwardSpeed=c,0.6.s16 radiusX=c,0.7.s17 radiusZ=c,0.8.s18 particle=1c,0.3.r4 radiusRandom=22,0.6.r7 angle=22,0.14.r0 sample=22,0.23.r0 baseCos=22,0.25.s1 baseSin=22,0.30.s0 radiusRate=22,0.28.s2 rate=22,0.29.s3 angleCos=22,0.36.s1 angleSin=22,0.37.s0
+local 002E6E60 emissionNum=0,0.8.r9 outwardSpeed=d,0.8.s16 radiusX=d,0.9.s19 radiusY=d,0.5.s3 radiusZ=d,0.3.s4 sweepStart=d,0.16.k-72 particle=23,0.3.r4 pitchRandom=29,0.6.r8 pitch=29,0.13.r0 yaw=29,0.14.r1 yawSample=29,0.22.r1 pitchSample=29,0.26.r0 radiusRandom=29,0.29.r3 yawRate=29,0.37.s9 pitchRate=29,0.44.s10 pitchCos=29,0.43.s3 yawCos=29,0.45.s5 pitchSin=29,0.47.s6 radiusRate=29,0.49.s2 directionX=29,0.52.s0 radiusY=d,0.10.s17 radiusZ=d,0.11.s18 yawRate=29,0.32.s0 pitchRate=29,0.33.s1
+local 002E7050 angleZ=0,0.6.r4 angleX=0,0.7.r12 angleY=0,0.10.r3 sampleX=0,0.20.r12 rateX=0,0.26.s1 sampleY=0,0.30.r3 sinX=0,0.36.s2 cosX=0,0.37.s8 newAngleZ=0,0.41.r3 green=0,0.43.s12 blue=0,0.47.s10 sampleZ=0,0.48.r3 rateY=0,0.49.s1 sinY=0,0.61.s7 cosY=0,0.51.s5 rateZ=0,0.58.s0 sinZ=0,0.62.s4 cosZ=0,0.63.s7 sinY=0,0.50.s3
+local 002E71C8 emissionNum=0,0.8.r9 outwardSpeed=c,0.8.s16 radiusX=c,0.9.s17 sizeY=c,0.5.s3 radiusZ=c,0.3.s4 randomState=c,0.15.r7 particle=21,0.3.r4 random=27,0.2.r0 radiusRandom=27,0.6.r8 angle=27,0.11.r0 sample=27,0.19.r0 baseSin=27,0.23.s1 baseCos=27,0.29.s0 radiusRate=27,0.27.s3 rate=27,0.28.s2 randomIndex=27,0.33.r0 vectors=27,0.34.r2 angleCos=27,0.37.s0 angleSin=27,0.38.s1 posY=27,0.44.s4 sizeY=c,0.10.s18 radiusZ=c,0.11.s19
+local 002ECBC8 age=0,0.4.r10 stripeData=d,0.4.r9 historyMatrix=25,0.4.r0 sourceMatrix=25,0.5.r1 newRear=2f,0.6.r0 prevIndex=39,0.0.r0 history=1b,0.8.r8 prevHistory=3d,0.4.r11 directionY=43,0.10.r1 directionZ=43,0.10.r2 stripeType=7a,0.0.r0 edgeX=e3,0.4.s1 edgeY=e3,0.5.s2 upY=ee,0.1.s0 upZ=ee,0.2.s1 nextRear=87,0.1.r0 historyNum=97,0.3.r0 maxHistoryNum=97,0.5.r2 startFrame=c8,0.5.r0 childIndex=d8,0.3.k-100 nextChildIndex=21f,0.3.F1 child=10a,0.3.r4 childFlags=110,0.5.r1 inheritedX=11c,0.5.s2 inheritedY=11c,0.6.s3 childAlpha=131,1.2.s0 inheritedScaleY=137,0.7.s1 randomY=150,0.11.r1 rotationY=150,0.17.r1 randomZ=150,0.18.r2 angularVelocityX=172,0.15.r11 secondRandom=172,0.17.r14 thirdRandom=172,0.24.r10 life=19b,0.1.r0 alphaChange=19b,0.6.s8 scaleFrameNum=19b,0.7.r0 endScaleY=19b,0.10.s7 fadeFrameNum=19b,0.11.s2 scaleX=19b,0.12.s4 scaleY=19b,0.12.s5 endScaleChange=19b,0.13.s6 textureScaleX=19b,0.14.s1 textureScaleY=19b,0.15.s3 inverseFrameNum=19b,0.27.s0 directions=19b,0.34.r12 direction=19b,0.40.r1 randomDirX=19b,0.41.s1 randomDirY=19b,0.41.s2 randomDirZ=19b,0.42.s0 vectors=19b,0.44.r2 randomVector=19b,0.54.r2 velocityX=19b,0.55.s10 randomVelocityY=19b,0.57.s12 vectorY=19b,0.58.s14 randomVelocityZ=19b,0.59.s11 posX=19b,0.60.s5 posY=19b,0.61.s7 posZ=19b,0.62.s4 randomSpeedX=19b,0.63.s15 velocityY=19b,0.64.s13 velocityZ=19b,0.65.s8 randomSpeedZ=19b,0.77.s6 flags=19b,0.91.r0 childMatrix=20b,0.2.r0 parentMatrix=20b,0.3.r1 oldFirst=215,0.0.r0
+local 002ED468 currentCommand=0,0.8.r5 particle=6f,0.0.r4 particleNum=f,0.3.r6 quadNum=f,0.4.r8 isDrawn=19,0.1.k-68 registerIndex=77,0.2.r1 extraVectorNum=7c,0.11.r11 emitterSet=0,0.5.k-72 width=8b,0.15.s1 height=8b,0.16.s2 worldY=bf,0.4.r3 worldZ=bf,0.4.r12 vertexStart=bf,0.5.r0 worldX=bf,0.7.s6 scaleV=bf,0.8.s7 scaleU=bf,0.9.s3 offsetU=bf,0.10.s4 offsetV=bf,0.10.s5 nextAddress=9e,0.32.r0 longWorldZ=9e,0.6.s9 longVertexStart=9e,0.7.r0 longWorldY=9e,0.8.s7 longWorldX=9e,0.9.s3 longScaleV=9e,0.10.s8 longScaleU=9e,0.11.s4 longOffsetU=9e,0.12.s5 longOffsetV=9e,0.12.s6 zero=66,0.1.r0 newFirst=6b,0.0.r1 firstParticle=66,0.0.r1 currentFirst=2e,0.3.r1 stripeData=27,0.5.r0 lastCommand=10e,0.17.r2 particleAlpha=8b,0.17.s0
+local 002ED8FC stateCommand=d7,0.0.r0 fogCommand=b0,0.23.r0 currentCommand=7f,0.5.r0 combinerCommand=a7,0.3.r0 red=0,0.13.s3 green=0,0.14.s2 blue=0,0.15.s1 billboardType=0,0.9.s4 centerX=37,0.4.r0 centerY=37,0.4.r5 otherCenterX=16,0.2.r0 otherCenterY=16,0.2.r7 constantColor=78,0.3.r5 combiner=b0,0.3.r1 billboardType=0,0.16.s0
+local 002EDD04 particleNum=b40 childNum=b3c next=7b,0.3.r0 result=90,0.4.r0 isEmitting=12,1.0.r1 newFade=19,0.0.s0 frame=20,0.3.r0 system=0,0.9.r2 emissionPointNum=35,0.3.F0 oldFirst=3c,0.1.r5 particle=3c,0.5.r0 pointIndex=44,0.0.r1
+local 002DA8BC writeSize=0,0.2.r5 bufferSize=0,0.3.r2
+local 002D86DC moveDir=b1028 jumpDir=b1c

@@ -3,19 +3,19 @@
 #   cmake -S native -B build-native -G Ninja && cmake --build build-native
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
-project(nl_native C CXX)
-set(NL_NATIVE_VERSION "0.2.2")   # the launcher shows it; the native code's module.json records it
+project(nl_native C CXX ASM)
+set(NL_NATIVE_VERSION "1.0.0")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp)
 set(NL_UPDATE_REPO "gminustwo/3DNewLand" CACHE STRING "GitHub repository whose releases the launcher offers as updates")
 # Discord Rich Presence (runtime/nl/discord.cpp): the project's application on Discord's developer portal (empty: none),
-# and its server's invite (the Join the Discord buttons of the launcher's GAME tab and the game's menu). Both are plain
+# and its server's invite (the Discord buttons of the start screen and the settings' Game tab). Both are plain
 # variables, not cache entries, so a build folder configured before they were set (with "") still gets them.
 set(NL_DISCORD_APP_ID "1580288426840817666")
 set(NL_DISCORD_INVITE "https://discord.gg/AxmxK2dmRR")
 # Bug reports from the launcher (launcher.cpp, the bug reports section): the client ID of the project's GitHub App the
 # player signs in to (GitHub's device sign-in; it opens issues on NL_UPDATE_REPO and makes the log's gist). Empty: the
-# REPORT tab opens the repository's bug report form instead.
+# Report tab opens the repository's bug report form instead.
 set(NL_REPORT_CLIENT_ID "" CACHE STRING "GitHub App client ID for the launcher's bug reports (empty: the web form)")
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 20)
@@ -213,13 +213,15 @@ set(NL_NATIVE_SOURCES
   runtime/dsp.c runtime/pica_sw.c runtime/input.c runtime/pica_vk.c runtime/pica_vsgen.c runtime/runtime.c
   runtime/stubs.c runtime/interp.c runtime/interp_full.c runtime/dispatch.cpp runtime/state.c runtime/vk_push.c runtime/vk_rp.c runtime/vk_diag.c
   runtime/log.c runtime/threads.c runtime/release.c runtime/soc.c runtime/step.c runtime/netrelay.cpp runtime/nl/coop_net.c
-  runtime/nl/settings.cpp runtime/nl/patches.cpp runtime/nl/gx_trace.cpp runtime/nl/screen.cpp runtime/nl/font_glyphs.cpp runtime/nl/cheats.cpp runtime/nl/camera_fov.cpp runtime/nl/rumble.cpp runtime/nl/touch_controls.cpp runtime/nl/draw_lists.cpp runtime/nl/glyphs.cpp
-  runtime/nl/textures.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/common/cityhash.cpp
+  runtime/nl/settings.cpp runtime/nl/patches.cpp runtime/nl/gx_trace.cpp runtime/nl/screen.cpp runtime/nl/font_glyphs.cpp runtime/nl/cheats.cpp runtime/nl/camera_fov.cpp runtime/nl/camera_lock.cpp runtime/nl/rumble.cpp runtime/nl/touch_controls.cpp runtime/nl/draw_lists.cpp runtime/nl/glyphs.cpp
+  runtime/nl/textures.cpp runtime/nl/world_files.cpp runtime/nl/world_hud.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/common/cityhash.cpp
   runtime/nl/ini.cpp runtime/nl/user_move.cpp runtime/nl/mods.cpp runtime/nl/patch.cpp runtime/nl/layered_fs.cpp runtime/nl/overlay_host.cpp
   runtime/nl/music.cpp runtime/nl/music_decoders.c
   runtime/nl/launcher.cpp runtime/nl/discord.cpp runtime/nl/coop.cpp
   runtime/nl/save_sync.cpp runtime/recomp_saves/recomp_saves_client.cpp runtime/recomp_saves/recomp_saves_sync.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/overlay.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/overlay.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_look.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_rows.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_settings.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_start.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_files.S
   ${SHO}/pica.vert.inc ${SHO}/pica_vs.vert.inc ${SHO}/pica.frag.inc
   ${SHO}/present.vert.inc ${SHO}/present.frag.inc
   ${SHO}/fsr_easu.frag.inc ${SHO}/fsr_rcas.frag.inc ${SHO}/pica_nd.frag.inc ${SHO}/nl.vert.inc ${SHO}/nl.frag.inc
@@ -313,6 +315,11 @@ target_include_directories(3dnewland PRIVATE runtime/nl/compat runtime ${SHO} ${
 # The music mods' decoders (runtime/nl/music.cpp; externals/audio-decoders, unmodified: their warnings left out)
 target_include_directories(3dnewland PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../externals/audio-decoders)
 set_source_files_properties(runtime/nl/music_decoders.c PROPERTIES COMPILE_OPTIONS "-w")
+# The menu's icon and letters (Inter, externals/inter, OFL) inside the program, by paths from the repository's folder
+set(NL_MENU_FILES tools/package/3dnewland.png externals/inter/Inter-Regular.ttf externals/inter/Inter-SemiBold.ttf externals/inter/Inter-Bold.ttf)
+list(TRANSFORM NL_MENU_FILES PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/../")
+set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_files.S PROPERTIES
+                            INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/.." OBJECT_DEPENDS "${NL_MENU_FILES}")
 target_compile_definitions(3dnewland PRIVATE _FILE_OFFSET_BITS=64 NL_AOT_RUNTIME_SHA256="${NL_AOT_RUNTIME_SHA256}" NL_NATIVE
                            NL_NATIVE_VERSION="${NL_NATIVE_VERSION}" NL_UPDATE_REPO="${NL_UPDATE_REPO}")
 # Only the two files that use them, so changing an ID rebuilds those two and not the whole game
@@ -331,6 +338,34 @@ string(REPLACE "\r" "" NL_VSGEN_TEXT "${NL_VSGEN_TEXT}")
 string(SHA256 NL_VSGEN_SHA256 "${NL_VSGEN_TEXT}")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/runtime/pica_vsgen.c)
 set_source_files_properties(runtime/pica_vsgen.c PROPERTIES COMPILE_DEFINITIONS NL_VSGEN_SHA256="${NL_VSGEN_SHA256}")
+# The USA release's game code comes from the decompiled source in decomp/: tools/nl/decomp.py compiles it into decomp.bin,
+# beside the recompiler, which builds the player's code from it (and from the player's dump, what it lacks). It needs Python
+# and a recent clang with the ARM target; a file made from the same sources on another machine is taken as it is.
+set(NL_DECOMP "auto" CACHE STRING "auto: decomp/ if this machine can; ON: an error if it can't; OFF: only recompiled code")
+set(NL_DECOMP_BIN ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/recomp/decomp.bin)
+if(NL_DECOMP STREQUAL "OFF")
+    file(REMOVE ${NL_DECOMP_BIN} ${NL_DECOMP_BIN}.sum)
+elseif(NOT CMAKE_CROSSCOMPILING)
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_FOUND)
+        file(GLOB_RECURSE NL_DECOMP_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/src/* ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/include/*
+             ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/config/*)
+        set(NL_DECOMP_ARGS "")
+        if(NL_DECOMP STREQUAL "auto")
+            set(NL_DECOMP_ARGS --auto)
+        endif()
+        add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/decomp.py --work ${CMAKE_CURRENT_BINARY_DIR}/decomp ${NL_DECOMP_ARGS}
+            COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            DEPENDS ${NL_DECOMP_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/decomp.py ${CMAKE_CURRENT_SOURCE_DIR}/../tools/nl/decomp_keep.txt
+            COMMENT "The decompiled game code" VERBATIM)
+        add_custom_target(nl-decomp ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp)
+    elseif(NOT NL_DECOMP STREQUAL "auto")
+        message(FATAL_ERROR "NL_DECOMP: needs Python 3")
+    else()
+        message(STATUS "3dnewland: no Python 3, the game's code is recompiled only")
+    endif()
+endif()
 # The settings overlay is the emulator-based build's (src/nl/overlay.cpp) on Dear ImGui (externals/nl-imgui, unmodified
 # upstream, MIT), its Vulkan functions loaded at run time as there.
 set(NL_IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../externals/nl-imgui)
@@ -443,16 +478,22 @@ if(WIN32)
   target_link_libraries(3dnewland PRIVATE winmm shell32 dxgi dwmapi comdlg32 ole32 uuid ws2_32)   # ws2_32: soc.c   # ole32, uuid: the folder dialog
   # a window program: no console opens with it (the launcher logs to user/launcher.log, the game to the file it is given)
   set_target_properties(3dnewland PROPERTIES WIN32_EXECUTABLE TRUE)
-  # 3dnewland-direct.exe (runtime/win/direct.c): the game without the launcher. It is inside 3dnewland.exe (resource
-  # 200), and the launcher writes it beside the program once the native code is built. Windows' libraries only.
-  add_executable(3dnewland-direct WIN32 runtime/win/direct.c runtime/win/direct.rc)
+  # the name, version and source both programs carry (version.rc.in; "0.2.3a" is 0,2,3,0 as a number)
+  string(REGEX REPLACE "^([0-9]+)[.]([0-9]+)[.]([0-9]+).*$" "\\1,\\2,\\3,0" NL_VERSION_COMMAS "${NL_NATIVE_VERSION}")
+  set(NL_RC_FILE "3dnewland")
+  set(NL_RC_DESCRIPTION "3DNewLand")
+  configure_file(runtime/win/version.rc.in ${CMAKE_CURRENT_BINARY_DIR}/version.rc @ONLY)
+  target_sources(3dnewland PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/version.rc)
+  set(NL_RC_FILE "3dnewland-direct")
+  set(NL_RC_DESCRIPTION "3DNewLand (starts the game without the launcher)")
+  configure_file(runtime/win/version.rc.in ${CMAKE_CURRENT_BINARY_DIR}/direct/version.rc @ONLY)
+  # 3dnewland-direct.exe (runtime/win/direct.c): the game without the launcher, beside the program in the release's zip
+  # (tools/package/windows.py). Until 0.2.2 it was also inside 3dnewland.exe, which wrote it out when it was missing: a
+  # program that carries another and writes it is what virus scanners look for (#64). Windows' libraries only.
+  add_executable(3dnewland-direct WIN32 runtime/win/direct.c runtime/win/direct.rc ${CMAKE_CURRENT_BINARY_DIR}/direct/version.rc)
   set_target_properties(3dnewland-direct PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/direct)
   set_source_files_properties(runtime/win/direct.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/runtime/win/pwr.manifest;${CMAKE_CURRENT_SOURCE_DIR}/runtime/win/3dnewland.ico")
   target_link_options(3dnewland-direct PRIVATE -static -s)
-  set(NL_DIRECT_EXE ${CMAKE_CURRENT_BINARY_DIR}/direct/3dnewland-direct.exe)
-  configure_file(runtime/win/direct_embed.rc.in ${CMAKE_CURRENT_BINARY_DIR}/direct_embed.rc @ONLY)
-  target_sources(3dnewland PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/direct_embed.rc)
-  set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/direct_embed.rc PROPERTIES OBJECT_DEPENDS ${NL_DIRECT_EXE})
   add_dependencies(3dnewland 3dnewland-direct)
 endif()
 

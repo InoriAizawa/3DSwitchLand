@@ -1,0 +1,12 @@
+class 003C1ED0 PunpunStateBattleVs1NrvShellAttack
+class 003C1FD0 PunpunStateBattleVs2NrvShellAttack
+class 003C20B0 PunpunStateBattleVs4NrvShellAttack
+class 003ADF24 ItemStockDirectorNrvStock
+class 003ADF34 ItemStockDirectorNrvStockIntroduce
+class 003BC49C SamboHeadNrvMoveRail
+class 003B946C PeachNrvCaptivityWait
+class 003B947C PeachNrvCaptivityWaitL
+class 003B948C PeachNrvCaptivityWaitR
+class 003C02DC BunbunStateBattleNrvKouraAttack
+class 003C03B8 BunbunStateBattleVs2NrvKouraAttack
+class 003BDFD4 GroundRiserAttachmentNrvAppear

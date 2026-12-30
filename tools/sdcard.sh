@@ -18,7 +18,8 @@ cp "$rom" "$app/user/game.3ds"
 [ ! -f "$P/.deps/seen-programs.bin" ] || cp "$P/.deps/seen-programs.bin" "$app/pwr_gl_programs.bin"
 if [ "$sound" != --sound ]; then
     echo '{ "mute": true }' > "$app/user/graphics-only.json"
-    { echo "# graphics only: no sound. Delete this file to have sound."; echo "PWR_SETTINGS=user/graphics-only.json"; } > "$app/user/env.txt"
+    { echo "# graphics only: no sound. Delete the next line to have sound."; echo "PWR_SETTINGS=user/graphics-only.json"; } > "$app/user/env.txt"
 fi
+{ echo "# the pictures a second in the log every 2 s (else 30)"; echo "PWR_STATS_EVERY=2"; } >> "$app/user/env.txt"
 (cd "$out" && find . -type f -exec sha256sum {} +) | tee "$out-symbols/sha256.txt"
 du -sh "$out"

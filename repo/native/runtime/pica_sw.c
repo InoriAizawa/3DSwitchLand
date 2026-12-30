@@ -102,6 +102,13 @@ void pica_sw_write(uint32_t id, uint32_t v) {
     }
 }
 
+/* 0x232 (attr, not 15) and the three words after it at once */
+void pica_sw_fixed(uint32_t attr, const uint32_t w[3]) {
+    fixed_idx = attr; fixed_n = 0; memcpy(fixed_buf, w, 12);
+    if (attr < 12) fixed_attr[attr] = unpack_f24x4(fixed_buf);
+    fixed_idx++;
+}
+
 /* n words for one of the ports that take whole tables: the lighting LUTs (0x1C8-0x1CF), the vertex program (0x2CC-0x2D3),
    its swizzles (0x2D6-0x2DD); 0 when id is none of them. In Super Mario 3D Land's opening they are two thirds of a
    picture's register writes (200 lighting tables of 256 words each: every material brings its own, for either eye), and
@@ -637,7 +644,7 @@ static int vb_run(VBatch *b, uint32_t pc, uint32_t end, int depth) {
 #ifdef __SWITCH__
 #include "pica_vsjit.h"
 #else
-typedef void (*VjFn)(void *, const void *, const uint32_t *, const void *, const void *, const void *);
+typedef void (*VjFn)(const void *);
 #endif
 static struct { int on, nop, nattr; FetchOp op[48]; V4 def[16]; uint8_t in[16]; int16_t sem[24]; VjFn jit; } vbd;   /* sem: output register * 4 + component; -1: 0, -2: 1 */
 static int vb_enabled(void) {
@@ -652,7 +659,17 @@ static int vb_enabled(void) {
     return on;
 }
 #ifdef __aarch64__
-static void vj_plan(void);
+static void vj_plan(uint32_t inputs);
+#ifdef __SWITCH__
+static V4 vj_cf[VJ_CONSTS] __attribute__((aligned(16)));   /* the draw's float uniforms as the code takes them */
+/* vj_cf made; 1: a float uniform is infinite or no number (none are, but where the game left one never set) */
+static int vj_uniforms(void) {
+    const uint32x4_t e = vdupq_n_u32(0x7f800000); uint32x4_t odd = vdupq_n_u32(0);
+    if (vj_cf[0].x != 1) for (int i = 0; i < 3; i++) vj_cf[i] = vj_cf[VJ_CONSTS - 1 - i] = (V4){ 1, 1, 1, 1 };
+    for (int i = 0; i < 96; i++) { const float32x4_t v = vld1q_f32(&cf[i].x); vst1q_f32(&vj_cf[3 + i].x, v); odd = vorrq_u32(odd, vceqq_u32(vandq_u32(vreinterpretq_u32_f32(v), e), e)); }
+    return vmaxvq_u32(odd) != 0;
+}
+#endif
 #endif
 static void vb_draw(void) {   /* (before the draw's vertices are shaded: the GX thread) */
     vbd.on = 0;
@@ -676,12 +693,21 @@ static void vb_draw(void) {   /* (before the draw's vertices are shaded: the GX 
     /* (the programs' instructions are taken apart by whichever worker meets them first: each writes the same) */
     vbd.jit = NULL;
 #ifdef __SWITCH__
-    {   /* the program as code (pica_vsjit.h), looked up again when the game has uploaded words or moved the entry */
-        static int jit_on = -1; if (jit_on < 0) jit_on = getenv("PWR_VS_NO_JIT") == NULL;
-        static uint32_t ver = UINT32_MAX, entry = UINT32_MAX; static VjFn fn;
-        if (jit_on && (ver != pica_vs_version || entry != (R(0x2BA) & 0xffff))) { ver = pica_vs_version; entry = R(0x2BA) & 0xffff; fn = vj_get(pica_vs_prog, entry); }
-        if (jit_on) vbd.jit = fn;
-        if (vbd.jit) vj_plan();
+    {   /* the program as code (pica_vsjit.h), for the switches (bool uniforms) and the output map as they are */
+        static int jit_on = -1; if (jit_on < 0) { jit_on = getenv("PWR_VS_NO_JIT") == NULL; vj_exact = getenv("PWR_VS_CHECK") != NULL || getenv("PWR_VS_EXACT") != NULL; }
+        if (jit_on) {
+            static const uint8_t sem_of[22] = { 0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23, 16, 4, 5, 6, 7, 18, 19, 20 };   /* (Vtx: pica_int.h) */
+            uint8_t map[22]; for (int k = 0; k < 22; k++) { const int m = vbd.sem[sem_of[k]]; map[k] = (uint8_t)(m >= 0 ? m : m == -1 ? VJ_ZERO : VJ_ONE); }
+            const uint32_t entry = R(0x2BA) & 0xffff, bools = R(0x2B0) & 0xffff; const int odd = vj_uniforms();
+            static struct { uint32_t ver, entry, bools, gen; int odd; uint8_t map[22]; const VjProg *p; } seen[64];
+            const uint32_t k = ((bools * 0x9E3779B1u ^ entry * 0x85EBCA6Bu) + map[4] * 7u + map[15] + map[19] * 3u) >> 4 & 63;
+            if (seen[k].gen != vj_gen || seen[k].ver != pica_vs_version || seen[k].entry != entry || seen[k].bools != bools || seen[k].odd != odd || memcmp(seen[k].map, map, 22)) {
+                seen[k].p = vj_find(pica_vs_prog, entry, bools, map, odd);
+                seen[k].ver = pica_vs_version; seen[k].entry = entry; seen[k].bools = bools; seen[k].odd = odd; memcpy(seen[k].map, map, 22); seen[k].gen = vj_gen;
+            }
+            const VjProg *p = seen[k].p;
+            if (p && p->fn) { vbd.jit = p->fn; vj_plan(p->inputs); }
+        }
     }
 #endif
     if (!vbd.jit && vop_version != pica_vs_version) { memset(vop_have, 0, sizeof vop_have); vop_version = pica_vs_version; }
@@ -689,74 +715,175 @@ static void vb_draw(void) {   /* (before the draw's vertices are shaded: the GX 
 }
 /* the draw's vertices with the program's code: one at a time, its registers in st (inputs, temporaries, outputs) */
 #ifdef __aarch64__
-/* What a vertex takes in and gives out, worked out once per draw (vj_plan): the fetches with their input register, the
-   inputs that are the same for every vertex, and where each of a Vtx's 22 floats comes from in the vertex's block */
-typedef struct { V4 in[16], r[16], out[16], ta, tb, tr; int cx, cy, pad[2]; V4 known; } VjBlock;   /* (ta-cy: pica_vsjit.h's calls; known: 0, 1) */
-static struct {
-    int nfetch; struct { const uint8_t *at; uint32_t stride; uint8_t type, n, reg; } fetch[48];
+/* What a draw's program takes in, worked out once (vj_plan): the fetches with their input register, the inputs that are the
+   same for every vertex */
+typedef struct {
+    int nfetch;             /* -1: immediate mode */
+    uint32_t fixed;         /* the input registers `in` has */
+    struct { const uint8_t *at; uint32_t stride; uint8_t type, n, reg; } fetch[48];
     V4 in[16];
-    uint16_t from[22];      /* a Vtx's floats, as floats into the block */
-    uint8_t whole[5];       /* pos, col, uv 0 and 1, quat: four in a row from a whole register */
-} vjp;
-static void vj_plan(void) {   /* (the GX thread, with vbd made) */
-    memset(vjp.in, 0, sizeof vjp.in); vjp.nfetch = 0;
+} VjPlan;
+static VjPlan vjp;
+static void vj_plan(uint32_t inputs) {   /* (the GX thread, with vbd made; inputs: the registers the program reads) */
     int last[16]; for (int r = 0; r < 16; r++) last[r] = -1;
     for (int a = 0; a < vbd.nattr; a++) last[vbd.in[a]] = a;   /* two attributes to one register: the later one's */
-    if (vbd.nop >= 0) {
-        for (int a = 0; a < vbd.nattr; a++) if (last[vbd.in[a]] == a) vjp.in[vbd.in[a]] = vbd.def[a];
-        for (int o = 0; o < vbd.nop; o++) {
-            const FetchOp *f = &vbd.op[o]; const int r = vbd.in[f->dst];
-            if (last[r] != f->dst) continue;
-            vjp.fetch[vjp.nfetch].at = g_mem + f->addr; vjp.fetch[vjp.nfetch].stride = f->stride;
-            vjp.fetch[vjp.nfetch].type = f->type; vjp.fetch[vjp.nfetch].n = f->n; vjp.fetch[vjp.nfetch++].reg = (uint8_t)r;
-        }
+    vjp.nfetch = vbd.nop < 0 ? -1 : 0; vjp.fixed = inputs;
+    for (int r = 0; r < 16; r++) vjp.in[r] = last[r] >= 0 && vbd.nop >= 0 ? vbd.def[last[r]] : (V4){ 0, 0, 0, 0 };
+    for (int o = 0; o < vbd.nop; o++) {
+        const FetchOp *f = &vbd.op[o]; const int r = vbd.in[f->dst];
+        if (last[r] != f->dst || !(inputs >> r & 1)) continue;
+        vjp.fetch[vjp.nfetch].at = g_mem + f->addr; vjp.fetch[vjp.nfetch].stride = f->stride;
+        vjp.fetch[vjp.nfetch].type = f->type; vjp.fetch[vjp.nfetch].n = f->n; vjp.fetch[vjp.nfetch++].reg = (uint8_t)r;
+        vjp.fixed &= ~(1u << r);
     }
-    static const uint8_t sem_of[22] = { 0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23, 16, 4, 5, 6, 7, 18, 19, 20 };   /* (Vtx: pica_int.h) */
-    _Static_assert(sizeof(Vtx) == 22 * 4 && offsetof(Vtx, col) == 16 && offsetof(Vtx, uv) == 32 && offsetof(Vtx, tw) == 56 && offsetof(Vtx, quat) == 60 && offsetof(Vtx, view) == 76, "Vtx");
-    const uint16_t out = offsetof(VjBlock, out) / 4, known = offsetof(VjBlock, known) / 4;
-    for (int k = 0; k < 22; k++) { const int m = vbd.sem[sem_of[k]]; vjp.from[k] = (uint16_t)(m >= 0 ? out + m : m == -1 ? known : known + 1); }
-    static const uint8_t at[5] = { 0, 4, 8, 12, 15 };
-    for (int g = 0; g < 5; g++) { const uint16_t *f = vjp.from + at[g]; vjp.whole[g] = g != 3 && f[1] == f[0] + 1 && f[2] == f[0] + 2 && f[3] == f[0] + 3; }
 }
-static inline float32x4_t vj_fetch(const uint8_t *p, int type, int n) {
-    float32x4_t v = { 0, 0, 0, 1 };
-    if (type == 3) {
-        switch (n) {   /* (only the bytes there are: the next may be past the game's memory) */
-        case 4: return vld1q_f32((const float *)p);
-        case 3: v = vcombine_f32(vld1_f32((const float *)p), vget_high_f32(v)); return vld1q_lane_f32((const float *)p + 2, v, 2);
-        case 2: return vcombine_f32(vld1_f32((const float *)p), vget_high_f32(v));
-        default: return vld1q_lane_f32((const float *)p, v, 0);
-        }
+#ifdef __SWITCH__
+/* one attribute of n vertices (index[i], or first + i), as floats: 0, 0, 0, 1 where it has fewer than four */
+static void vj_fetch(const uint8_t *at, uint32_t stride, int type, int n, const uint32_t *index, uint32_t first, uint32_t count, V4 *to) {
+    #define EACH(...) for (uint32_t i = 0; i < count; i++) { const uint8_t *p = at + (size_t)((index ? index[i] : first + i) * stride); float32x4_t v; __VA_ARGS__; vst1q_f32(&to[i].x, v); }
+    const float32x4_t none = { 0, 0, 0, 1 };
+    const uint32x4_t have = vcltq_s32((int32x4_t){ 0, 1, 2, 3 }, vdupq_n_s32(n));
+    if (type == 3) {   /* (only the bytes there are: the next may be past the game's memory) */
+        if (n == 4) EACH(v = vld1q_f32((const float *)p))
+        else if (n == 3) EACH(v = vld1q_lane_f32((const float *)p + 2, vcombine_f32(vld1_f32((const float *)p), vget_high_f32(none)), 2))
+        else if (n == 2) EACH(v = vcombine_f32(vld1_f32((const float *)p), vget_high_f32(none)))
+        else EACH(v = vld1q_lane_f32((const float *)p, none, 0))
+    } else if (type == 2) {
+        #define SHORTS vbslq_f32(have, vcvtq_f32_s32(vmovl_s16(h)), none)
+        if (n == 4) EACH(const int16x4_t h = vld1_s16((const int16_t *)p); v = vcvtq_f32_s32(vmovl_s16(h)))
+        else if (n == 3) EACH(uint32_t a; uint16_t b; memcpy(&a, p, 4); memcpy(&b, p + 4, 2); const int16x4_t h = vcreate_s16(a | (uint64_t)b << 32); v = SHORTS)
+        else if (n == 2) EACH(uint32_t a; memcpy(&a, p, 4); const int16x4_t h = vcreate_s16(a); v = SHORTS)
+        else EACH(uint16_t a; memcpy(&a, p, 2); const int16x4_t h = vcreate_s16(a); v = SHORTS)
+        #undef SHORTS
+    } else {
+        #define BYTES(raw) const uint8x8_t b = vcreate_u8(raw); const int16x4_t h = vget_low_s16(type ? vreinterpretq_s16_u16(vmovl_u8(b)) : vmovl_s8(vreinterpret_s8_u8(b))); v = vbslq_f32(have, vcvtq_f32_s32(vmovl_s16(h)), none)
+        if (n == 4) EACH(uint32_t a; memcpy(&a, p, 4); BYTES(a))
+        else if (n == 3) EACH(BYTES((uint64_t)p[0] | (uint64_t)p[1] << 8 | (uint64_t)p[2] << 16))
+        else if (n == 2) EACH(uint16_t a; memcpy(&a, p, 2); BYTES(a))
+        else EACH(BYTES((uint64_t)p[0]))
+        #undef BYTES
     }
-    int16x4_t h; uint64_t raw = 0;
-    if (type == 2) { if (n == 4) memcpy(&raw, p, 8); else if (n == 2) memcpy(&raw, p, 4); else if (n == 3) { uint32_t a; uint16_t b; memcpy(&a, p, 4); memcpy(&b, p + 4, 2); raw = a | (uint64_t)b << 32; } else memcpy(&raw, p, 2);
-                     h = vcreate_s16(raw); }
-    else { if (n == 4) memcpy(&raw, p, 4); else if (n == 2) memcpy(&raw, p, 2); else if (n == 3) raw = p[0] | (uint64_t)p[1] << 8 | (uint64_t)p[2] << 16; else raw = p[0];
-           h = type ? vget_low_s16(vreinterpretq_s16_u16(vmovl_u8(vcreate_u8(raw)))) : vget_low_s16(vmovl_s8(vcreate_s8(raw))); }
-    const float32x4_t f = vcvtq_f32_s32(vmovl_s16(h));
-    return n == 4 ? f : vbslq_f32(vcltq_s32((int32x4_t){ 0, 1, 2, 3 }, vdupq_n_s32(n)), f, v);
+    #undef EACH
 }
-static void shade_jit(const uint32_t *index, const uint32_t *slot, uint32_t n, Vtx *to) {
-    static __thread VjBlock st __attribute__((aligned(16)));
-    static const V4 ones = { 1, 1, 1, 1 };
-    const VjFn fn = vbd.jit; const int imm = vbd.nop < 0, nf = vjp.nfetch;
-    memset(&st, 0, sizeof st); memcpy(st.in, vjp.in, sizeof st.in); st.known = (V4){ 0, 1, 0, 0 };
-    const float *fl = (const float *)&st;
-    for (uint32_t i = 0; i < n; i++) {
-        const uint32_t ix = index[i];
-        if (i) memset(st.r, 0, offsetof(VjBlock, known) - offsetof(VjBlock, r));
-        if (imm) for (int a = 0; a < vbd.nattr; a++) st.in[vbd.in[a]] = imm_v[ix][a];
-        else for (int o = 0; o < nf; o++) vst1q_f32(&st.in[vjp.fetch[o].reg].x, vj_fetch(vjp.fetch[o].at + (size_t)(ix * vjp.fetch[o].stride), vjp.fetch[o].type, vjp.fetch[o].n));
-        fn(&st, cf, pica_regs, vs_swz, vs_dmask, &ones);
-        float *v = (float *)&to[slot[i]];
-        #define FOUR(g, k) (vjp.whole[g] ? vld1q_f32(fl + vjp.from[k]) : (float32x4_t){ fl[vjp.from[k]], fl[vjp.from[(k) + 1]], fl[vjp.from[(k) + 2]], fl[vjp.from[(k) + 3]] })
-        vst1q_f32(v, FOUR(0, 0));
-        vst1q_f32(v + 4, vminnmq_f32(vabsq_f32(FOUR(1, 4)), vdupq_n_f32(1.f)));   /* (fminf(fabsf(c), 1)) */
-        vst1q_f32(v + 8, FOUR(2, 8));
-        v[12] = fl[vjp.from[12]]; v[13] = fl[vjp.from[13]]; v[14] = fl[vjp.from[14]];
-        vst1q_f32(v + 15, FOUR(4, 15));
-        v[19] = fl[vjp.from[19]]; v[20] = fl[vjp.from[20]]; v[21] = fl[vjp.from[21]];
-        #undef FOUR
+/* index: the vertices, NULL for a run of them from first on; into to, one after another; xf: the position's scale and
+   offset (pica_gl.c), or NULL */
+static void shade_jit(const VjPlan *plan, VjFn fn, const V4 *consts, const uint32_t *regs, const uint32_t *index, uint32_t first, uint32_t n, Vtx *to, const float *xf) {
+    static const V4 ones[4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 }, { 1, 1, 1, 1 }, { 1, 1, 1, 1 } };
+    V4 in[16][VJ_BATCH] __attribute__((aligned(16))); float st[VJ_ST_FLOATS] __attribute__((aligned(16)));
+    const float place[8] __attribute__((aligned(16))) = { xf ? xf[0] : 1, xf ? xf[1] : 1, 1, 1, xf ? xf[2] : 0, xf ? xf[3] : 0, 0, 0 };
+    VjRun run = { &in[0][0], consts + 3, regs, vs_swz, NULL, 0, xf ? place : NULL, st, ones };
+    const uint32_t most = n < VJ_BATCH ? n : VJ_BATCH;
+    for (uint32_t m = plan->fixed; m; m &= m - 1) {
+        const int r = __builtin_ctz(m); const float32x4_t v = vld1q_f32(&plan->in[r].x);
+        for (uint32_t i = 0; i < most; i++) vst1q_f32(&in[r][i].x, v);
+    }
+    for (uint32_t lo = 0; lo < n; lo += VJ_BATCH) {
+        const uint32_t k = n - lo < VJ_BATCH ? n - lo : VJ_BATCH;
+        for (int o = 0; o < plan->nfetch; o++) vj_fetch(plan->fetch[o].at, plan->fetch[o].stride, plan->fetch[o].type, plan->fetch[o].n, index ? index + lo : NULL, first + lo, k, in[plan->fetch[o].reg]);
+        if (plan->nfetch < 0) for (int a = 0; a < vbd.nattr; a++) for (uint32_t i = 0; i < k; i++) in[vbd.in[a]][i] = imm_v[index ? index[lo + i] : first + lo + i][a];
+        run.out = &to[lo].pos.x; run.n = k;
+        fn(&run);
+    }
+}
+#endif
+#endif
+#ifdef __SWITCH__
+/* ---------------- vertices shaded while the GX thread goes on ----------------
+ * A draw whose vertices nobody but the GPU looks at leaves them to a worker: what its program needs is copied (the plan of
+ * its fetches, the constants), and they are written straight into the draw's place in the mapped buffer. pica_gl.c keeps
+ * the draw's OpenGL calls back until they are there (draws_go), when the GX thread helps with those not taken yet. The
+ * vertices were a third of the GX thread's time in a course, and two of the Switch's three cores had time to spare
+ * (2026-12-29). The game's vertex data is read before the list ends, as before. PWR_SHADE_LATER=0: on the GX thread;
+ * =<n>: n workers. */
+#define SL_JOBS 192
+#define SL_PARTS 2048      /* (a power of two) */
+#define SL_INDEX 131072
+typedef struct { VjPlan plan; VjFn fn; V4 consts[VJ_CONSTS]; uint32_t bools[8]; float xf[4]; int placed; Vtx *to; const uint32_t *index; uint32_t first; } ShadeLater;
+static ShadeLater sl_job[SL_JOBS]; static int sl_jobs;
+static struct { uint32_t lo, n; int job; } sl_part[SL_PARTS];
+static uint32_t sl_index[SL_INDEX], sl_indices, sl_quiet;
+static _Atomic uint32_t sl_next, sl_pub, sl_done;   /* parts: the next to take, how many there are, how many are finished (never set back) */
+static _Atomic int sl_asleep, sl_waiting;
+static pthread_mutex_t SLM = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t sl_more = PTHREAD_COND_INITIALIZER, sl_all = PTHREAD_COND_INITIALIZER;
+static int sl_take(void) {   /* one part, if there is one */
+    uint32_t at = atomic_load_explicit(&sl_next, memory_order_acquire);
+    do { if ((int32_t)(atomic_load_explicit(&sl_pub, memory_order_acquire) - at) <= 0) return 0; }
+    while (!atomic_compare_exchange_weak_explicit(&sl_next, &at, at + 1, memory_order_acq_rel, memory_order_acquire));
+    const ShadeLater *j = &sl_job[sl_part[at & (SL_PARTS - 1)].job]; const uint32_t lo = sl_part[at & (SL_PARTS - 1)].lo, n = sl_part[at & (SL_PARTS - 1)].n;
+    /* (the program reads its bool and integer uniforms from the registers: these, where they would be) */
+    shade_jit(&j->plan, j->fn, j->consts, (const uint32_t *)((uintptr_t)j->bools - 0x2B0 * 4), j->index ? j->index + lo : NULL, j->first + lo, n, j->to + lo, j->placed ? j->xf : NULL);
+    __asm__ volatile("dsb st");   /* (the buffer is the GPU's memory: out of this core before it is said to be there) */
+    atomic_fetch_add(&sl_done, 1);
+    if (atomic_load(&sl_waiting)) { pthread_mutex_lock(&SLM); pthread_cond_signal(&sl_all); pthread_mutex_unlock(&SLM); }
+    return 1;
+}
+static void *sl_worker(void *arg) {
+    k_game_thread();
+    { extern void nl_thread_note(const char *name, int number); nl_thread_note("vertices", (int)(intptr_t)arg); }
+    for (;;) {
+        while (sl_take()) {}
+        int more = 0;   /* (the next draw's come in a moment, mostly) */
+        for (int i = 0; i < 2000 && !more; i++) { __asm__ volatile("yield"); more = atomic_load_explicit(&sl_pub, memory_order_acquire) != atomic_load_explicit(&sl_next, memory_order_acquire); }
+        if (more) continue;
+        pthread_mutex_lock(&SLM);
+        atomic_fetch_add(&sl_asleep, 1);
+        while (atomic_load(&sl_pub) == atomic_load(&sl_next)) pthread_cond_wait(&sl_more, &SLM);
+        atomic_fetch_sub(&sl_asleep, 1);
+        pthread_mutex_unlock(&SLM);
+    }
+    return NULL;
+}
+static int sl_on(void) {
+    static int on = -1;
+    if (on < 0) {
+        const char *e = getenv("PWR_SHADE_LATER"); on = e ? atoi(e) : 1;
+        if (getenv("PWR_VS_CHECK") || getenv("PWR_SW_SAMPLE")) on = 0;
+        for (int i = 0; i < on && i < 4; i++) { pthread_t t; if (!pthread_create(&t, NULL, sl_worker, (void *)(intptr_t)(i + 1))) pthread_detach(t); }
+    }
+    return on;
+}
+/* every vertex left to the worker is there (the GX thread) */
+void pica_shade_wait(void) {
+    if (!sl_jobs) return;
+    while (sl_take()) {}
+    const uint32_t all = atomic_load_explicit(&sl_pub, memory_order_relaxed);
+    for (int i = 0; i < 2000 && atomic_load_explicit(&sl_done, memory_order_acquire) != all; i++) __asm__ volatile("yield");
+    if (atomic_load(&sl_done) != all) {
+        pthread_mutex_lock(&SLM);
+        atomic_store(&sl_waiting, 1);
+        while (atomic_load(&sl_done) != all) pthread_cond_wait(&sl_all, &SLM);
+        atomic_store(&sl_waiting, 0);
+        pthread_mutex_unlock(&SLM);
+    }
+    sl_jobs = 0; sl_indices = 0; sl_quiet = 0;
+}
+static uint32_t sl_step(uint32_t n) { return n <= 64 * 256 ? 64 : (n + 255) / 256; }   /* vertices a part: 256 parts at most */
+/* is there room for a draw of n vertices (else pica_shade_wait first) */
+int pica_shade_room(uint32_t n) {
+    return sl_jobs < SL_JOBS && sl_indices + n <= SL_INDEX &&
+           atomic_load_explicit(&sl_pub, memory_order_relaxed) - atomic_load_explicit(&sl_done, memory_order_relaxed) + 257 <= SL_PARTS;
+}
+/* the current draw's n vertices (vb_draw's) into to, one after another: those index lists, or a run from first on */
+void pica_shade_later(Vtx *to, const uint32_t *index, uint32_t first, uint32_t n, float sx, float sy, float ox, float oy) {
+    ShadeLater *j = &sl_job[sl_jobs];
+    j->plan.nfetch = vjp.nfetch; j->plan.fixed = vjp.fixed;
+    memcpy(j->plan.fetch, vjp.fetch, (size_t)vjp.nfetch * sizeof vjp.fetch[0]);
+    memcpy(j->plan.in, vjp.in, sizeof vjp.in);
+    j->fn = vbd.jit; memcpy(j->consts, vj_cf, sizeof j->consts); memcpy(j->bools, &pica_regs[0x2B0], sizeof j->bools);
+    j->xf[0] = sx; j->xf[1] = sy; j->xf[2] = ox; j->xf[3] = oy; j->placed = sx != 1 || sy != 1 || ox != 0 || oy != 0;
+    j->to = to; j->first = first; j->index = NULL;
+    if (index) { j->index = memcpy(sl_index + sl_indices, index, 4 * (size_t)n); sl_indices += n; }
+    uint32_t pub = atomic_load_explicit(&sl_pub, memory_order_relaxed);
+    for (uint32_t lo = 0, step = sl_step(n); lo < n; lo += step, pub++) {
+        sl_part[pub & (SL_PARTS - 1)].lo = lo; sl_part[pub & (SL_PARTS - 1)].n = n - lo < step ? n - lo : step; sl_part[pub & (SL_PARTS - 1)].job = sl_jobs;
+    }
+    sl_jobs++;
+    atomic_store(&sl_pub, pub);
+    sl_quiet += n;
+    if (sl_quiet >= 96 && atomic_load(&sl_asleep)) {   /* (waking it costs more than a few vertices) */
+        sl_quiet = 0;
+        pthread_mutex_lock(&SLM); pthread_cond_signal(&sl_more); pthread_mutex_unlock(&SLM);
     }
 }
 #endif
@@ -1553,15 +1680,26 @@ static uint32_t vseen[65536], draw_stamp;   /* by index: the draw it was last me
 
 #define SHADE_PART 64   /* vertices a part (a multiple of VB) */
 int g_sw_prof_on; double g_sw_prof[2];   /* (pica_gl.c PWR_GL_PROF) numbering the vertices, shading them */
+#ifdef __SWITCH__
+#define prof_ms_now pica_tick_ms
+#else
 static double prof_ms_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (double)t.tv_sec * 1e3 + (double)t.tv_nsec * 1e-6; }
+#endif
 static void job_shade(int id, int n) {
 #ifdef __aarch64__
     if (vbd.on) {   /* a run of the vertices each, in batches */
         static int check = -1; if (check < 0) check = getenv("PWR_VS_CHECK") != NULL;
         const uint32_t lo = n == 1 ? 0 : (uint32_t)id * SHADE_PART, hi = n == 1 || lo + SHADE_PART > nvlist ? nvlist : lo + SHADE_PART;
+#ifdef __SWITCH__
+        if (vbd.jit) {   /* (vlist_slot[i] is i) */
+            shade_jit(&vjp, vbd.jit, vj_cf, pica_regs, vlist_index + lo, 0, hi - lo, vcache + lo, NULL);
+            if (check) vb_check(vlist_index + lo, vlist_slot + lo, hi - lo, vcache);
+            return;
+        }
+#endif
         for (uint32_t i = lo; i < hi; i += VB) {
             const uint32_t k = hi - i < VB ? hi - i : VB;
-            if (vbd.jit) shade_jit(vlist_index + i, vlist_slot + i, k, vcache); else shade_batch(vlist_index + i, vlist_slot + i, k, vcache);
+            shade_batch(vlist_index + i, vlist_slot + i, k, vcache);
             if (check) vb_check(vlist_index + i, vlist_slot + i, k, vcache);
         }
         return;
@@ -2198,6 +2336,10 @@ int pica_iris_draw(void) {
 unsigned long long g_gs_draws;   /* draws with the geometry shader stage enabled (not implemented) */
 /* A world draw on a world map with its first vertex in a HUD group at a side (pica_ui_world_place): shaded on the CPU, so
    the renderer has all its corners. One vertex of each world draw there is shaded for it. */
+static int ui_world_may(void) {   /* (what can be told without its vertices) */
+    extern int nl_map_shown(void);
+    return ui_ngroups && (R(0x107) & 1) && nl_map_shown();
+}
 static int ui_world_probe(void) {
     extern int nl_map_shown(void); extern int pica_overlay_replaying(void);
     if (!nl_single() || !ui_ngroups || !(R(0x107) & 1) || (R(0x100) & 3) == 3 || f24(R(0x041)) != 120.f || f24(R(0x043)) != 200.f ||
@@ -2211,6 +2353,47 @@ static int ui_world_probe(void) {
     float dx, dy;
     return ui_world_group(x, x, y, y, &dx, &dy);
 }
+#ifdef __SWITCH__
+/* A draw left to the worker mostly takes every vertex between its lowest and its highest: those are shaded as they lie and
+ * its indices copied less the lowest, without numbering them (86,000 indices a picture in course 1-1, a tenth of the GX
+ * thread's time, 2026-12-29). How many it takes is counted the first time a list of indices is met; should it change
+ * under the same bounds, vertices too many are shaded, or are numbered as before: the picture is the same. */
+static void index_bounds(const uint8_t *at, int idx16, uint32_t n, uint32_t *lo, uint32_t *hi) {
+    uint32_t a = 0xffff, b = 0, i = 0;
+    if (idx16) {
+        uint16x8_t l = vdupq_n_u16(0xffff), h = vdupq_n_u16(0);
+        for (; i + 8 <= n; i += 8) { const uint16x8_t v = vld1q_u16((const uint16_t *)(at + 2 * (size_t)i)); l = vminq_u16(l, v); h = vmaxq_u16(h, v); }
+        if (i) { a = vminvq_u16(l); b = vmaxvq_u16(h); }
+        for (; i < n; i++) { uint16_t v; memcpy(&v, at + 2 * (size_t)i, 2); if (v < a) a = v; if (v > b) b = v; }
+    } else {
+        uint8x16_t l = vdupq_n_u8(0xff), h = vdupq_n_u8(0);
+        for (; i + 16 <= n; i += 16) { const uint8x16_t v = vld1q_u8(at + i); l = vminq_u8(l, v); h = vmaxq_u8(h, v); }
+        if (i) { a = vminvq_u8(l); b = vmaxvq_u8(h); }
+        for (; i < n; i++) { const uint32_t v = at[i]; if (v < a) a = v; if (v > b) b = v; }
+    }
+    *lo = a; *hi = b;
+}
+static struct { uint32_t base, n, lo, hi, distinct; } index_seen[1024];
+/* 1: the draw's vertices are lo..hi, nearly all of them used */
+static int index_dense(uint32_t ibase, int idx16, uint32_t n, uint32_t *lo, uint32_t *hi) {
+    const uint8_t *at = g_mem + ibase;
+    index_bounds(at, idx16, n, lo, hi);
+    const uint32_t k = ((ibase >> 1) * 0x9E3779B1u ^ n * 0x85EBCA6Bu) >> 22;
+    if (index_seen[k].base != ibase || index_seen[k].n != n || index_seen[k].lo != *lo || index_seen[k].hi != *hi) {
+        static uint8_t used[65536 / 8]; uint32_t d = 0; memset(used, 0, sizeof used);
+        for (uint32_t i = 0; i < n; i++) {
+            uint32_t v = at[i]; if (idx16) { uint16_t w; memcpy(&w, at + 2 * (size_t)i, 2); v = w; }
+            if (!(used[v >> 3] >> (v & 7) & 1)) { used[v >> 3] |= (uint8_t)(1u << (v & 7)); d++; }
+        }
+        index_seen[k].base = ibase; index_seen[k].n = n; index_seen[k].lo = *lo; index_seen[k].hi = *hi; index_seen[k].distinct = d;
+    }
+    return *hi - *lo + 1 <= index_seen[k].distinct + index_seen[k].distinct / 8 + 4;
+}
+int pica_hud_placing(void);
+static int later_can(void) {   /* the draw's vertices can be left to the worker (vb_draw done): the same draws a GPU's vertex shaders would take */
+    return vbd.on && vbd.jit && vjp.nfetch >= 0 && pica_gl_later_ok() && sl_on() && !pica_top_ui() && (!pica_overlay_replaying() || pica_hud_placing());
+}
+#endif
 void pica_sw_draw(int indexed) {
     {   /* PWR_SKIP_TEX=<hex>: drop the draws with that texture (its address register, 0x085), to see what they are */
         static int st = -1; static uint32_t tex;
@@ -2250,6 +2433,19 @@ void pica_sw_draw(int indexed) {
     if (n > 65536) return;
     static uint32_t idx[65536];   /* cache slot of each vertex in draw order */
     const double prof0 = g_sw_prof_on ? prof_ms_now() : 0;
+#ifdef __SWITCH__
+    int vb_done = 0;
+    if (indexed && !imm_active && n >= 3 && topo != 2 && ibase) {
+        SEC(SEC_VERTEX_PLAN); vb_draw(); vb_done = 1;
+        uint32_t lo, hi; SEC(SEC_INDEX_LOOK);
+        if (later_can() && !ui_world_may() && index_dense(ibase, idx16, n, &lo, &hi)) {
+            if (g_sw_prof_on) g_sw_prof[0] += prof_ms_now() - prof0;
+            SEC(SEC_GL); pica_gl_draw_run(g_mem + ibase, idx16, lo, hi - lo + 1, n, topo);
+            return;
+        }
+    }
+#endif
+    SEC(SEC_DRAW);
     static int slots_made; if (!slots_made) { slots_made = 1; for (uint32_t i = 0; i < 65536; i++) vlist_slot[i] = i; }
     nvlist = 0;
     if (!indexed) { for (uint32_t i = 0; i < n; i++) { idx[i] = i; vlist_index[i] = first + i; } nvlist = n; }
@@ -2270,13 +2466,20 @@ void pica_sw_draw(int indexed) {
        of a Steam Deck's GX thread a picture, 2026-12-07) */
     extern int pica_hud_placing(void);
     if (pica_vk_enabled() && pica_vk_gpu_vs() && pica_vk_vs_ready() && !pica_top_ui() && (!pica_overlay_replaying() || pica_hud_placing()) && !ui_world_probe()) { draw_debug(n, topo, idx, 0); pica_vk_draw(NULL, vlist_index, vlist_slot, nvlist, idx, n, topo); return; }
-#ifdef __aarch64__
-    vb_draw();
+#ifdef __SWITCH__
+    if (!vb_done) vb_draw();
+    if (nvlist && later_can() && !ui_world_probe()) {
+        draw_debug(n, topo, idx, 0);
+        SEC(SEC_GL); pica_gl_draw_later(vlist_index, vlist_slot, nvlist, idx, n, topo);
+        return;
+    }
 #endif
     const double prof1 = g_sw_prof_on ? prof_ms_now() : 0;
+    SEC(SEC_SHADE_HERE);
     if (nvlist < 128) job_shade(0, 1); else pool_run_parts(job_shade, (int)((nvlist + SHADE_PART - 1) / SHADE_PART));   /* waking the pool costs more than a small draw */
     if (g_sw_prof_on) g_sw_prof[1] += prof_ms_now() - prof1;
     draw_debug(n, topo, idx, 1);
+    SEC(SEC_GL);
     if (pica_vk_enabled()) { pica_vk_draw(vcache, vlist_index, vlist_slot, nvlist, idx, n, topo); return; }
     Vtx *vb = vcache;
     ntris = 0;
@@ -2305,3 +2508,8 @@ void pica_state_load(SRd *r) {
     imm_n = 0;
     pica_vs_version++; light_lut_version++; light_lut_dirty = 0x1ffffff;   /* uploaded again, and the vertex shaders looked up again */
 }
+#ifndef __SWITCH__   /* (only the Switch leaves vertices to a worker) */
+void pica_shade_wait(void) {}
+int pica_shade_room(uint32_t n) { (void)n; return 0; }
+void pica_shade_later(Vtx *to, const uint32_t *index, uint32_t first, uint32_t n, float sx, float sy, float ox, float oy) { (void)to; (void)index; (void)first; (void)n; (void)sx; (void)sy; (void)ox; (void)oy; }
+#endif

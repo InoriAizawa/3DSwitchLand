@@ -6,6 +6,33 @@
 typedef struct { float x, y, z, w; } V4;
 /* clip-space vertex after the vertex shader's output map; the Vulkan vertex layout uses these offsets */
 typedef struct { V4 pos; V4 col; float uv[3][2]; float tw; V4 quat; float view[3]; } Vtx;
+#ifdef __SWITCH__   /* (the processor's counter: a system clock read costs as much as what is measured) */
+static inline double pica_tick_ms(void) { uint64_t t; __asm__ volatile("mrs %0, cntpct_el0" : "=r"(t)); return (double)t / 19200.0; }
+#endif
+/* PICA_SECTIONS (a build to measure with): the GX thread's time by what it does, each part without those within it
+   (pica_gl.c prints them with PWR_GL_PROF=1). SEC(k): from here on it is k; gives what it was */
+enum { SEC_ELSE, SEC_LIST, SEC_LIST_RIGHT, SEC_UNIFORMS, SEC_TABLES, SEC_DRAW, SEC_VERTEX_PLAN, SEC_INDEX_LOOK, SEC_SHADE_HERE, SEC_GL, SEC_TEXTURE, SEC_PROGRAM,
+       SEC_UNIFORM_BLOCK, SEC_ROOM, SEC_BLOCK_COPY, SEC_JOB, SEC_INDEX_COPY, SEC_STATE, SEC_WAIT, SEC_ISSUE, SEC_FLUSH, SEC_SKIPPED, SEC_N };
+#ifdef PICA_SECTIONS
+extern double g_sec_ms[SEC_N]; extern unsigned g_sec_n[SEC_N]; extern int g_sec; extern uint64_t g_sec_t;
+static inline int SEC(int k) {
+    uint64_t t; __asm__ volatile("mrs %0, cntpct_el0" : "=r"(t));
+    g_sec_ms[g_sec] += (double)(t - g_sec_t) / 19200.0; g_sec_t = t; g_sec_n[k]++;
+    const int was = g_sec; g_sec = k; return was;
+}
+#else
+static inline int SEC(int k) { (void)k; return 0; }
+#endif
+/* pica_sw.c: a draw's vertices shaded by a worker, into the renderer's buffer (sx, sy, ox, oy: their clip-space scale and
+   offset); pica_shade_wait: until all left to it are there. pica_gl.c: the OpenGL calls of the draws that wait for them */
+void pica_shade_wait(void);
+int  pica_shade_room(uint32_t n);
+void pica_shade_later(Vtx *to, const uint32_t *index, uint32_t first, uint32_t n, float sx, float sy, float ox, float oy);
+int  pica_gl_later_ok(void);
+void pica_gl_draw_later(const uint32_t *vlist_index, const uint32_t *vlist_slot, uint32_t nvlist, const uint32_t *slots, uint32_t n, int topo);
+/* the same, its vertices a run of nv from first on, its n indices at `at` as the game has them */
+void pica_gl_draw_run(const uint8_t *at, int idx16, uint32_t first, uint32_t nv, uint32_t n, int topo);
+void pica_gl_draws_go(void);
 
 extern uint32_t pica_regs[0x300];
 /* The color channels a draw writes (0x107 bits 8-11 as cmask), given the logic op: with blending off (0x100 bit 8) the

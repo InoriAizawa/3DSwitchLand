@@ -19,6 +19,7 @@ uint32_t pica_regs[PICA_REG_COUNT];
 
 #define regs pica_regs
 void pica_sw_write(uint32_t id, uint32_t v);
+void pica_sw_fixed(uint32_t attr, const uint32_t w[3]);
 void pica_sw_draw(int indexed);
 void pica_sw_imm_flush(void);
 void pica_sw_uniforms(const void *words, uint32_t n);
@@ -50,6 +51,11 @@ static void order_flush(void) {
    (240 x 320) ends it (a scene drawing one eye). The register writes go on as the game sends them. PWR_BOTH_EYES=1 draws
    both (A/B). */
 static int right_eye_skip;
+/* While it is on, the writes are not kept for the touch screen either (rec_on, below): they are the right eye's, thrown
+   away at its transfer; with its draws' vertices and its textures' keys that took as long as reading its list (1.5 ms of
+   the GX thread's time a picture on the Switch, 2026-12-29). rec_lost: they were the touch screen's after all (a scene that
+   begins to draw one eye): its last frame stays for this one. */
+static int rec_lost;
 /* Which eye a picture of the top screen is: told by the framebuffer it goes to (gsp.c gsp_eye_of, from the game's swaps;
    before the game has shown that one, by turns: the first after the touch screen's is the left one). By turns alone, a
    frame without the touch screen's picture had its left eye taken for a right one, and what the touch screen shows was
@@ -76,7 +82,7 @@ static unsigned eye_count[2];   /* this frame's top-screen draws: drawn (the lef
 unsigned long long g_right_eye_draws_skipped;
 static int pica_right_eye_skip(void) {
     if (!right_eye_skip || g_fi_replaying || pica_overlay_replaying()) return 0;
-    if (f24(regs[0x043]) != 200.f) { right_eye_skip = 0; return 0; }
+    if (f24(regs[0x043]) != 200.f) { right_eye_skip = 0; rec_lost = 1; return 0; }
     if (!g_right_eye_draws_skipped++) fprintf(stderr, "pica: the right eye's draws are left out (the game draws both eyes every frame; no stereoscopic 3D shown)\n");
     return 1;
 }
@@ -107,6 +113,7 @@ static long reglog[8]; static int reglog_n = -1;   /* -1: not looked yet */
 static int rec_on;   /* (below) the touch screen's writes are being kept */
 extern uint32_t pica_imm_n;   /* pica_sw.c: immediate-mode vertices waiting for their draw */
 static void pica_overlay_rec(uint32_t id, uint32_t value, uint32_t mask);
+static inline int recording(void) { return rec_on && !right_eye_skip && !overlay_replaying; }
 static __attribute__((noinline)) void write_reg_tests(uint32_t id, uint32_t value, uint32_t mask) {
     if (reglog_n < 0) { const char *e = getenv("PWR_PICA_REGLOG"); reglog_n = 0; while (e && *e && reglog_n < 8) { char *x; reglog[reglog_n++] = strtol(e, &x, 16); e = *x ? x + 1 : x; } }
     if (dump_f) fprintf(dump_f, "%03x %08x %x\n", id, value, mask);
@@ -143,7 +150,9 @@ static __attribute__((noinline)) void write_reg_draw(uint32_t id) {
     if (pica_right_eye_skip()) { eye_count[1]++; goto skipped; }   /* the right eye, which only stereoscopic 3D shows */
     if (f24(regs[0x043]) == 200.f && !g_fi_replaying && !pica_overlay_replaying()) eye_count[0]++;
     fi_draw_pre(id == 0x22F);   /* frame interpolation: the draw's uniforms kept, or moved toward the frame before's */
+    SEC(SEC_DRAW);
     n_draws++; pica_sw_draw(id == 0x22F);
+    SEC(SEC_SKIPPED);
     fi_draw_post();
 skipped:;
     if (tfog || tst) { regs[0x0E0] = s0e0; regs[0x0E1] = s0e1; regs[0x105] = s105; regs[0x106] = s106; }
@@ -151,7 +160,7 @@ skipped:;
 /* Thousands of these run a frame (a third of the GX thread's time on a Cortex-A57), so what is seldom on costs one look */
 static void write_reg(uint32_t id, uint32_t value, uint32_t mask) {
     if (RARE(g_fi_replaying)) value = fi_remap_reg(id, value);   /* frame interpolation: the shadow VRAM */
-    else if (rec_on && !overlay_replaying) pica_overlay_rec(id, value, mask);
+    else if (recording()) pica_overlay_rec(id, value, mask);
     if (RARE(dump_f || reglog_n)) write_reg_tests(id, value, mask);
     if (id >= PICA_REG_COUNT) return;
     if (RARE(id - 0x0A8u < 0x10 && value)) write_reg_proctex(id, value);   /* procedural texture registers: say so the first time */
@@ -162,8 +171,19 @@ static void write_reg(uint32_t id, uint32_t value, uint32_t mask) {
     if (id >= 0x232 || (id >= 0x1C5 && id <= 0x1CF) || id == 0x0E6 || (id >= 0x0E8 && id <= 0x0EF)) pica_sw_write(id, regs[id]);
     /* any write starts the draw, whatever its value (as on the PICA and in Azahar): the game's effect library writes 0, and
        its particles (the world map's sparkle and rings as Mario jumps into a course, 2026-12-05) were never drawn */
-    if (id == 0x22E || id == 0x22F) { write_reg_draw(id); return; }
+    if (id == 0x22E || id == 0x22F) { const int sw = SEC(SEC_SKIPPED); write_reg_draw(id); SEC(sw); return; }
     if (id == 0x23C || id == 0x23D) jump_req = (int)(id - 0x23C);   /* a jump to command buffer 0 or 1 (pica_run_buf) */
+}
+
+/* Registers whose write is only kept (write_reg and pica_sw_write do nothing else for them), as the length of the run of
+   them from each on: most of a list's words, taken without asking about each. */
+static uint8_t plain_run[PICA_REG_COUNT + 1];
+static void plain_make(void) {
+    for (int id = PICA_REG_COUNT - 1; id >= 0; id--) {
+        const int more = (id >= 0x0A8 && id < 0x0B8) || id == 0x0E6 || (id >= 0x0E8 && id <= 0x0EF) || (id >= 0x1C5 && id <= 0x1CF) || id == 0x22E || id == 0x22F ||
+                         (id >= 0x232 && id <= 0x235) || id == 0x23C || id == 0x23D || id == 0x245 || id >= 0x2C0;
+        plain_run[id] = more ? 0 : plain_run[id + 1] < 255 ? (uint8_t)(plain_run[id + 1] + 1) : 255;
+    }
 }
 
 /* The bytes a queued list will run: its own, and those of the command buffers it jumps to (0x23C, 0x23D: a jump to the
@@ -220,14 +240,42 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     }
     uint32_t p = va, end = va + size, jumps = 0; g_pica_list_va = va;
     jump_req = -1;
+    const int sec_was = SEC(right_eye_skip ? SEC_LIST_RIGHT : SEC_LIST);
+    if (!plain_run[0]) plain_make();
     while (p + 8 <= end) {
         uint32_t param = LW(p), hdr = LW(p + 4);
         uint32_t id = hdr & 0xffff, mask = (hdr >> 16) & 15, extra = (hdr >> 20) & 0xff, consec = hdr >> 31;
+        if (id < PICA_REG_COUNT && !pica_imm_n && !g_fi_replaying && !dump_f && !reglog_n && !recording()) {
+            if (!extra) {
+                if (plain_run[id]) { const uint32_t m = byte_mask[mask]; regs[id] = (regs[id] & ~m) | (param & m); p += 8; continue; }
+                if (mask == 15 && (id == 0x2C0 || id == 0x1C5)) { regs[id] = param; pica_sw_write(id, param); p += 8; continue; }
+            } else if (mask != 15) {
+            } else if (id == 0x232 && consec && extra == 3 && (param & 15) != 15) {   /* an attribute the same for every vertex */
+                const uint8_t *more = buf + (p + 8 - va);
+                regs[id] = param; memcpy(&regs[id + 1], more, 12); pica_sw_fixed(param & 15, &regs[id + 1]);
+                p += 8 + 16;
+                continue;
+            } else if (consec && plain_run[id] > extra) {
+                regs[id] = param; memcpy(&regs[id + 1], buf + (p + 8 - va), 4 * (size_t)extra);
+                p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
+                continue;
+            } else if (id == 0x2C0 && consec && extra <= 8) {   /* where float uniforms go, then their words */
+                const uint8_t *more = buf + (p + 8 - va);
+                const int sw = SEC(SEC_UNIFORMS);
+                regs[id] = param; pica_sw_write(id, param); pica_sw_uniforms(more, extra);
+                memcpy(&regs[id + 1], more, 4 * (size_t)extra);
+                SEC(sw);
+                p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
+                continue;
+            }
+        }
         if (extra && !consec && id - 0x2C1u < 8 && mask == 15 && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
             /* a run of float uniform words to one port: what write_reg does with each, without asking again every time */
             const uint8_t *more = buf + (p + 8 - va);
-            if (rec_on && !overlay_replaying) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            if (recording()) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            const int sw = SEC(SEC_UNIFORMS);
             pica_sw_uniforms(&param, 1); pica_sw_uniforms(more, extra);
+            SEC(sw);
             memcpy(&regs[id], more + 4 * (extra - 1), 4);
             p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
             continue;
@@ -235,8 +283,10 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
         if (extra > 3 && !consec && mask == 15 && (id - 0x1C8u < 8 || id - 0x2CCu < 8 || id - 0x2D6u < 8) && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
             /* a run of words for one table's port (lighting, vertex program), the same */
             const uint8_t *more = buf + (p + 8 - va);
-            if (rec_on && !overlay_replaying) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            if (recording()) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            const int sw = SEC(SEC_TABLES);
             pica_sw_table(id, &param, 1); pica_sw_table(id, more, extra);
+            SEC(sw);
             memcpy(&regs[id], more + 4 * (extra - 1), 4);
             p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
             continue;
@@ -281,7 +331,7 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     pica_sw_imm_flush();
     if (pica_vk_enabled()) pica_vk_flush();
     if (dump_f) { fclose(dump_f); dump_f = NULL; }
-    pthread_mutex_unlock(&P);
+    pica_gl_draws_go(); SEC(sec_was); pthread_mutex_unlock(&P);
     #undef LW
 }
 
@@ -313,7 +363,7 @@ void pica_order_transfer(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t ou
         fprintf(stderr, "order: transfer %08x %ux%u -> %08x %ux%u\n", in, in_dim & 0xffff, in_dim >> 16, out, out_dim & 0xffff, out_dim >> 16);
         order_left--;
     }
-    pthread_mutex_unlock(&P);
+    pica_gl_draws_go(); SEC(SEC_ELSE); pthread_mutex_unlock(&P);
 }
 
 /* float -> float24 (1.7.16, as f24 reads it) */
@@ -390,7 +440,7 @@ static uint32_t tex_key(void) {
 uint32_t pica_tex_key(void) { return tex_key(); }   /* (pica_sw.c: the top screen's draws left out by their texture) */
 static void pica_overlay_draw_note(void) {
     if (overlay_replaying || g_fi_replaying) return;
-    if (rec_on && sig_cur_n < 64) {
+    if (recording() && sig_cur_n < 64) {
         const uint32_t k = tex_key();
         int seen = 0;
         for (int i = 0; i < sig_cur_n; i++) seen |= sig_cur[i] == k;
@@ -399,7 +449,7 @@ static void pica_overlay_draw_note(void) {
     const uint32_t fh = ((regs[0x11E] >> 12) & 0x3ff) + 1, fw = regs[0x11E] & 0x7ff;
     if (fw == 240 && fh == 400 && !rec_on) { top_fb[0] = regs[0x116]; top_fb[1] = regs[0x117]; top_fb[2] = regs[0x11C]; top_fb[3] = regs[0x11D]; top_fb[4] = regs[0x11E]; top_fb_ok = 1; }
     if (fw == 240 && fh == 400 && rec_on && right_eye_next) { top_fb_r[0] = regs[0x116]; top_fb_r[1] = regs[0x117]; top_fb_r[2] = regs[0x11C]; top_fb_r[3] = regs[0x11D]; top_fb_r[4] = regs[0x11E]; top_fb_r_ok = 1; }
-    if (rec_on) rec_draws++;
+    if (recording()) rec_draws++;
 }
 /* the touch screen's viewport and scissor registers placed in the top screen: scaled by ov_sx across the 240 and ov_sy
    along the 400 and offset by (ov_x0, ov_y0). (Its viewport starts at 0: the PICA's buffers run bottom-up, so its 320
@@ -864,7 +914,7 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
         } else if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && fi_frame_hud()) {   /* the course's HUD too */
             if (hud_replay() && pica_vk_enabled()) pica_vk_flush();
         }
-        pthread_mutex_unlock(&P);
+        pica_gl_draws_go(); pthread_mutex_unlock(&P);
         return;
     }
     if (h == 400) {   /* a top screen (an eye): the touch screen's last frame drawn into the left eye's, then its next kept */
@@ -893,11 +943,11 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
         if (left_eye) overlay_shown_left = shown;
         right_eye_next = left_eye; if (left_eye) top_fb_r_ok = 0;   /* (the right eye's draws come next, if any) */
         left_eye_next = 0;
-        rec_on = 1; rec_n = 0; rec_draws = 0;   /* the touch screen's writes come next (after the right eye's, if any) */
+        rec_on = 1; rec_lost = 0; rec_n = 0; rec_draws = 0;   /* the touch screen's writes come next (after the right eye's, if any) */
         touch_used = 0;
         sig_cur_n = 0;
     } else {   /* the touch screen: its writes since the last top transfer are its frame */
-        if (rec_on && rec_draws) {
+        if (rec_on && rec_draws && !rec_lost) {
             RecWrite *t = rec_ready; size_t tc = rec_ready_cap;
             rec_ready = rec_cur; rec_ready_cap = rec_cap; rec_ready_n = rec_n; rec_ready_draws = rec_draws; rec_ready_gen++;
             touch_area ^= 1; touch_used = 0;   /* (its copies stay with it: the next frame copies into the other area) */
@@ -920,7 +970,7 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
         rec_on = 0; rec_n = 0; rec_draws = 0;
         left_eye_next = 1;
     }
-    pthread_mutex_unlock(&P);
+    pica_gl_draws_go(); SEC(SEC_ELSE); pthread_mutex_unlock(&P);
 }
 
 /* The touch screen's draws replayed a frame later (overlay_replay, hud_replay) read their vertices from copies taken as

@@ -57,7 +57,10 @@ SAME(svc, svc);
 SAME(excl_valid, excl_valid);
 SAME(excl_addr, excl_addr);
 SAME(excl_value, excl_value);
-SAME(pages, pages);
+SAME(there, there);
+SAME(base, base);
+SAME(chain, chain);
+SAME(stack_limit, stack_limit);
 SAME(mem, mem);
 #undef SAME
 
@@ -69,15 +72,15 @@ const NlAot::RegionSpan* spans;   // each function's addresses (nl_aot_region_sp
 NlAot::u32 span_count;
 std::vector<NlAot::Handler> arm_handlers; // by (pc - text base) / 4
 std::unordered_map<uint32_t, NlAot::Handler> thumb_handlers;
-std::vector<uint8_t*> pages; // every guest page, straight into g_mem (the Switch: null where nothing is behind it)
+std::vector<uint8_t> there; // by 64 KiB piece of guest memory: 1, but on the Switch 0 where nothing is behind it
 
-/// Where the recompiled functions go straight from one to the next (tools/nl/recomp/generate.py chain_lines): arm_handlers
-/// without the functions this program must see entered, which come back to rt_run's loop. Libraries built before it have
-/// no nl_aot_set_chain: every call and return goes by the loop. PWR_NO_CHAIN=1: so with this one (A/B).
+/// What the recompiled functions call by themselves (Ctx::chain; tools/nl/recomp/generate.py): arm_handlers without the
+/// functions this program must see entered, which come back to rt_run's loop. PWR_NO_CHAIN=1: every one of them (A/B).
 std::vector<NlAot::Handler> chain;
+bool chaining = true;
 bool Hooked(uint32_t pc);
 void ChainUpdate() {   // (before the game runs, or for functions it has not reached: rt_add_call_hook)
-    if (chain.empty()) return;
+    if (chain.empty() || !chaining) return;
     for (size_t i = 0; i < arm_handlers.size(); ++i) {
         const NlAot::Handler h = arm_handlers[i] && !Hooked(module->text_base + 4 * static_cast<uint32_t>(i)) ? arm_handlers[i] : nullptr;
         if (chain[i] != h) __atomic_store_n(&chain[i], h, __ATOMIC_RELAXED);
@@ -289,9 +292,9 @@ extern "C" void rt_wr8(uint32_t a, uint32_t v) { WriteChecked(a, static_cast<uin
 extern "C" void rt_wr16(uint32_t a, uint32_t v) { WriteChecked(a, static_cast<uint16_t>(v), FROM); }
 extern "C" void rt_wr32(uint32_t a, uint32_t v) { WriteChecked(a, v, FROM); }
 extern "C" void rt_pages_there(uint32_t addr, uint64_t len) {
-    if (pages.empty()) return;   // (not made yet: rt_module_load fills it from what is there)
-    for (uint64_t a = addr & ~0xFFFull; a < addr + len && a < (1ull << 32); a += 0x1000) {
-        __atomic_store_n(&pages[a >> 12], g_mem + a, __ATOMIC_RELEASE);
+    if (there.empty()) return;   // (not made yet: rt_module_load fills it from what is there)
+    for (uint64_t a = addr & ~0xFFFFull; a < addr + len && a < (1ull << 32); a += 0x10000) {   // (nx.c GUEST_CHUNK)
+        __atomic_store_n(&there[a >> 16], uint8_t{1}, __ATOMIC_RELEASE);
     }
 }
 #endif
@@ -305,7 +308,7 @@ bool Hooked(uint32_t pc) {
 }
 void ChainNote(uint32_t pc) {   // a hook set or taken away there
     const uint32_t i = module ? (pc - module->text_base) / 4 : 0xFFFFFFFFu;
-    if (i < chain.size() && !(pc & 3)) __atomic_store_n(&chain[i], Hooked(pc) ? nullptr : arm_handlers[i], __ATOMIC_RELAXED);
+    if (chaining && i < chain.size() && !(pc & 3)) __atomic_store_n(&chain[i], Hooked(pc) ? nullptr : arm_handlers[i], __ATOMIC_RELAXED);
 }
 }  // namespace
 
@@ -360,7 +363,6 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
     }
     auto get = reinterpret_cast<const NlAot::Module* (*)()>(GetProcAddress(lib, "nl_aot_module"));
     auto get_spans = reinterpret_cast<const NlAot::RegionSpan* (*)(NlAot::u32*)>(GetProcAddress(lib, "nl_aot_region_spans"));
-    auto set_chain = reinterpret_cast<void (*)(const NlAot::Handler*)>(GetProcAddress(lib, "nl_aot_set_chain"));
 #else
     void* lib = dlopen(path, RTLD_NOW | RTLD_LOCAL);
     if (!lib) {
@@ -369,7 +371,6 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
     }
     auto get = reinterpret_cast<const NlAot::Module* (*)()>(dlsym(lib, "nl_aot_module"));
     auto get_spans = reinterpret_cast<const NlAot::RegionSpan* (*)(NlAot::u32*)>(dlsym(lib, "nl_aot_region_spans"));
-    auto set_chain = reinterpret_cast<void (*)(const NlAot::Handler*)>(dlsym(lib, "nl_aot_set_chain"));
 #endif
     if (get_spans) spans = get_spans(&span_count);
     module = get ? get() : nullptr;
@@ -410,20 +411,15 @@ extern "C" int rt_module_load(const char* path, const uint8_t text_sha256[32]) {
         }
     }
     // (PWR_FUNC_COUNT counts the functions entered from the loop: all of them there)
-    if (set_chain && !std::getenv("PWR_NO_CHAIN") && !std::getenv("PWR_FUNC_COUNT")) {
-        chain.assign(arm_handlers.size(), nullptr);
-        ChainUpdate();
-        set_chain(chain.data());
-    }
-    pages.resize(1u << 20);
-    for (uint32_t i = 0; i < (1u << 20); ++i) {
+    chaining = !std::getenv("PWR_NO_CHAIN") && !std::getenv("PWR_FUNC_COUNT");
+    chain.assign(arm_handlers.size(), nullptr);
+    ChainUpdate();
+    there.assign(1u << 16, 1);
 #ifdef __SWITCH__
-        if (!nl_nx_guest_present(i << 12)) continue;   // (rt_pages_there, when the game is given it)
+    for (uint32_t i = 0; i < (1u << 16); ++i) there[i] = nl_nx_guest_present(i << 16) != 0;   // (rt_pages_there, when the game is given it)
 #endif
-        pages[i] = g_mem + (static_cast<size_t>(i) << 12);
-    }
     std::fprintf(stderr, "native: %zu entry points in %u shards from %s%s\n", entries,
-                 module->shard_count, path, chain.empty() ? " (each call by the dispatcher)" : "");
+                 module->shard_count, path, chaining ? "" : " (each call by the dispatcher)");
     if (const char* list = std::getenv("PWR_CALL_TRACE")) {   // <hex>[,<hex>...]: each call of those ARM functions
         for (const char* p = list; *p;) {
             char* end;
@@ -548,7 +544,9 @@ extern "C" void rt_cpu_init(CPU* c, uint32_t entry) {
     c->fpscr = 0x03C00000;   // RunFast: default NaN, flush to zero, round to nearest
     c->thumb = entry & 1;
     c->r[15] = entry & ~1u;
-    c->pages = pages.data();
+    c->there = there.data();
+    c->base = g_mem;
+    c->chain = chain.data();
     c->mem = {nullptr, Read8, Read16, Read32, Write8, Write16, Write32, WriteExclusive32,
               WriteExclusive64};
 }
@@ -637,6 +635,11 @@ extern "C" void rt_run(CPU* c) {
         Depth() { k_nest(1); }
         ~Depth() { k_nest(-1); }
     } depth;
+    struct Stack {   // how far down the recompiled functions may call one another: 768 KiB from here (the Switch's threads
+        NlAot::Ctx& c; const NlAot::u64 before;   // have 4 MiB, and a hook may run the game's code within the game's)
+        explicit Stack(NlAot::Ctx& ctx) : c(ctx), before(ctx.stack_limit) { c.stack_limit = reinterpret_cast<uintptr_t>(__builtin_frame_address(0)) - (768u << 10); }
+        ~Stack() { c.stack_limit = before; }
+    } stack(ctx);
     for (;;) {
         if (ctx.r[15] == EXIT_MAGIC || k_abandoned()) {
             return;
@@ -645,21 +648,30 @@ extern "C" void rt_run(CPU* c) {
         ctx.ticks = 0;
         ctx.budget = k_preempt_take() ? 0 : kSlice;
         ctx.exit = NlAot::Exit::Branch;
-        NlAot::Handler handler;
-        while ((handler = Lookup(ctx.r[15], ctx.thumb)) != nullptr) {
-            if (ctx.r[15] == hook_pc && !ctx.thumb) {
-                hook_fn(c);
-                if (k_abandoned()) {   // the hook waited (gsp.c) while a save state was loaded
-                    return;
+        NlAot::Handler handler = nullptr;
+        // The return addresses the functions called one another from are gone after each system call: each return then
+        // comes back to here. A function in the table is one this loop has nothing to do for.
+        const auto quick = [&]() -> NlAot::Handler {
+            const uint32_t i = (ctx.r[15] - module->text_base) / 4;
+            return i < chain.size() && !(ctx.thumb | (ctx.r[15] & 3)) ? __atomic_load_n(&chain[i], __ATOMIC_RELAXED) : nullptr;
+        };
+        for (;;) {
+            if ((handler = quick()) == nullptr) {
+                if ((handler = Lookup(ctx.r[15], ctx.thumb)) == nullptr) break;
+                if (ctx.r[15] == hook_pc && !ctx.thumb) {
+                    hook_fn(c);
+                    if (k_abandoned()) {   // the hook waited (gsp.c) while a save state was loaded
+                        return;
+                    }
                 }
+                if ((hook_bits >> ((ctx.r[15] >> 2) & 63)) & 1 && !ctx.thumb) {
+                    const uint32_t at = ctx.r[15];
+                    for (int i = 0; i < hook_count && ctx.r[15] == at; i++) if (hook_pcs[i] == at) hook_fns[i](c);
+                    if (k_abandoned()) return;
+                    if (ctx.r[15] != at) continue;   // the hook ran the function itself, or answered for it (nl/coop.cpp)
+                }
+                if (func_count.state.load(std::memory_order_relaxed) != 0) FuncCountNote(ctx.r[15] | ctx.thumb);
             }
-            if ((hook_bits >> ((ctx.r[15] >> 2) & 63)) & 1 && !ctx.thumb) {
-                const uint32_t at = ctx.r[15];
-                for (int i = 0; i < hook_count && ctx.r[15] == at; i++) if (hook_pcs[i] == at) hook_fns[i](c);
-                if (k_abandoned()) return;
-                if (ctx.r[15] != at) continue;   // the hook ran the function itself, or answered for it (nl/coop.cpp)
-            }
-            if (func_count.state.load(std::memory_order_relaxed) != 0) FuncCountNote(ctx.r[15] | ctx.thumb);
             handler(ctx);
             if (ctx.exit != NlAot::Exit::Branch || ctx.ticks >= ctx.budget) {
                 break;

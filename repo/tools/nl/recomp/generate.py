@@ -1,9 +1,11 @@
 """Generates the ahead-of-time recompiled Samus Returns code (C++) from code.bin.
 
 One C++ function per region: the code reachable from a function entry without crossing calls.
-Calls, returns, indirect branches and system calls leave the function for the dispatcher
-(src/core/arm/nl_aot/arm_aot.cpp); a function resumes at its entry, after each call or system
-call, at loop heads (where it yields when the time slice ends) and at switch targets.
+A call is a call of the next region's function and a return a return, with the guest's state in
+the context; what does not come back where the call left (a system call, the end of the time slice)
+returns all the way to the dispatcher (native/runtime/dispatch.cpp), which goes on from there: a
+function resumes at its entry, after each call or system call, at loop heads (where it yields when
+the time slice ends) and at switch targets.
 Instructions the translator does not handle exit to the interpreter for that one instruction.
 Instructions listed in patchable.txt, which the player rewrites in memory (the frame limit,
 src/nl/frame_rate.h), first check their word and run on the interpreter when it changed.
@@ -107,21 +109,140 @@ def instruction_body(an, region, a):
             # Computed jumps into the switch: continue through the function's own dispatch.
             body = [l.replace('return;', 'goto dispatch;') if 'c.r[15] = (' in l or l.strip() == 'return;' else l
                     for l in body]
+        body = direct_memory(raw, region.thumb, body)
+        body = leaving(an, region, a, rec, body)
         if (a, region.thumb) in getattr(an, 'patchable', ()):
             word = raw if raw2 is None else raw | (raw2 << 16)
             read = 'R32' if rec['size'] == 4 else 'R16'
-            body = ['if (%s(c, 0x%08Xu) != 0x%08Xu) { c.r[15] = 0x%08Xu; c.thumb = %d; c.exit = Exit::Patched; return; }'
+            body = ['if (%s(c, 0x%08Xu) != 0x%08Xu) { c.r[15] = 0x%08Xu; c.thumb = %d; c.exit = Exit::Patched; NL_RETURN; }'
                     % (read, a, word, a, region.thumb)] + body
         return body
     except Unsupported as error:
         region.interpret[a] = str(error)
         region.resume.add(a + rec['size'])
-        return ['c.r[15] = 0x%08Xu; c.thumb = %d; c.exit = Exit::Interpret; return;' % (a, region.thumb)]
+        return ['c.r[15] = 0x%08Xu; c.thumb = %d; c.exit = Exit::Interpret; NL_RETURN;' % (a, region.thumb)]
+
+
+FMSTAT = 'SetCpsrFlags(c, (c.fpscr & 0xF0000000u) | (Cpsr(c) & 0x0FFFFFFFu), false);'
+FCMP = re.compile(r'^Compare<(float|double)>\(c, (.*)\);$')
+
+
+def compare_flags(order, bodies, labels):
+    """A float comparison and the FMSTAT right after it, which is how compilers use them: straight into the CPU's flags.
+    FPSCR's own copy of the flags is written only in a function with an FMSTAT that stands elsewhere."""
+    pairs, alone = [], []
+    for i, a in enumerate(order):
+        if bodies[a] == [FMSTAT]:
+            before = order[i - 1] if i else None
+            if before is not None and before + 4 == a and a not in labels and len(bodies[before]) == 1 and FCMP.match(bodies[before][0]):
+                pairs.append((before, a))
+            else:
+                alone.append(a)
+    for before, a in pairs:
+        compare = bodies[before][0]
+        m = FCMP.match(compare)
+        bodies[before] = ([compare] if alone else []) + ['CompareFlagsL<%s>(c.n, c.z, c.c, c.v, %s);' % m.groups()]
+        bodies[a] = []
+    for a in alone:
+        bodies[a] = ['{ const u32 f = c.fpscr >> 28; c.n = f >> 3; c.z = (f >> 2) & 1; c.c = (f >> 1) & 1; c.v = f & 1; }']
+    return len(alone)
+
+
+FLOAT_LOAD = re.compile(r'\bc\.s\[(\d+)\] = R32([LBS])\((.*)\);$')
+FLOAT_SET = re.compile(r'\bSetF\(c, (\d+), (.*)\);$')
+FLOAT_BITS = re.compile(r'\bc\.s\[(\d+)\] = ([^;]*);')
+FLOAT_USE = re.compile(r'\b(?:SetF\(c, |F\(c, |c\.s\[)(\d+)')
+
+
+def float_locals(body, calls):
+    """The single-precision registers in locals too, where that saves more memory accesses than it costs at the calls
+    (each stores them and loads them again). Returns the new body, the registers and those it changes."""
+    text = '\n'.join(body)
+    uses = [int(m) for m in FLOAT_USE.findall(text)]
+    if not uses or re.search(r'\b(?:D|SetD)\(c, |c\.s\[[^\d]', text):
+        return body, [], []
+    regs = sorted(set(uses))
+    changed = sorted({int(a or b) for a, b in re.findall(r'\bSetF\(c, (\d+)|\bc\.s\[(\d+)\] = ', text)})
+    if len(uses) <= (len(regs) + len(changed)) * (1 + calls):
+        return body, [], []
+    out = []
+    for line in body:
+        line = FLOAT_LOAD.sub(lambda m: 'fp%s = R32%sF(%s);' % m.groups(), line)
+        line = FLOAT_SET.sub(lambda m: 'fp%s = %s;' % m.groups(), line)
+        line = re.sub(r'\bc\.s\[(\d+)\] = c\.s\[(\d+)\];', r'fp\1 = fp\2;', line)
+        line = FLOAT_BITS.sub(lambda m: 'fp%s = AsF(%s);' % m.groups(), line)
+        line = re.sub(r'(?<![\w])F\(c, (\d+)\)', r'fp\1', line)
+        line = re.sub(r'\bc\.s\[(\d+)\]', r'AsU(fp\1)', line)
+        out.append(line)
+    return out, regs, changed
+
+
+MEMORY = re.compile(r'\b([RW](?:8|16|32))\(c, ')
+BLOCK = re.compile(r'\b([RW]32)\(c, a\b')
+
+
+def direct_memory(raw, thumb, body):
+    """The memory accesses of one instruction that need no look at the table for each: those from the stack pointer or the
+    PC by a constant (the stack and a function's constants are there), and transfers of several registers (one look)."""
+    text = ' '.join(body)
+    if thumb or not MEMORY.search(text) or 'Exclusive' in text:
+        return body
+    rn, op = (raw >> 16) & 15, (raw >> 25) & 7
+    constant = op in (2, 4, 6) or (op == 0 and (raw >> 22) & 1)   # an immediate offset, or a block transfer
+    if rn in (13, 15) and constant:
+        return [MEMORY.sub(lambda m: m.group(1) + 'S(mb, ', line) for line in body]
+    count = len(BLOCK.findall(text))
+    if count < 2 or op not in (4, 6):
+        return body
+    out = []
+    for line in body:
+        out.append(BLOCK.sub(lambda m: m.group(1) + 'B(c, ok, mb, a', line))
+        if re.match(r'\s*(const )?u32 a = ', line):
+            out.append('    const bool ok = There(th, a, %du);' % (4 * count))
+    return out
+
+
+STATIC_CALL = re.compile(r'^(\s*)c\.r\[15\] = 0x([0-9A-F]+)u; c\.thumb = 0; return;$')
+
+
+def leaving(an, region, a, rec, body):
+    """How the instruction leaves the function: a call goes on after it when the function called comes back there; a
+    return returns. What stays "return;" is a jump into another function (NL_NEXT, at the end)."""
+    kind = rec['kind']
+    back = a + rec['size']
+    if kind in ('call', 'icall') and back not in region.insns:
+        return body   # nothing after it (a function that never comes back): as a jump there
+    if kind in ('call', 'icall'):
+        out = []
+        for line in body:
+            m = STATIC_CALL.match(line)
+            target = int(m.group(2), 16) if m else 0
+            if m and an.base <= target < an.text_end and not target & 3:
+                out.append('%sNL_CALL(0x%08Xu, 0x%Xu, 0x%08Xu);' % (m.group(1), target, (target - an.base) >> 2, back))
+            elif line.strip() == 'return;' and 'c.r[15] = 0x' not in line:
+                out.append(line.replace('return;', 'NL_CALL_AT(0x%08Xu);' % back))
+            else:
+                out.append(line.replace('return;', 'NL_RETURN;'))
+        return out
+    if kind in ('return', 'svc'):
+        return [line.replace('return;', 'NL_RETURN;') for line in body]
+    return body
+
+
+def written(text, regs, flags):
+    """The registers and flags the function's code changes: the others need not be stored when it leaves."""
+    changed = {int(m) for m in re.findall(r'\br(\d+) (?:[-+*/&|^]|<<|>>)?=(?!=)', text)}
+    set_flags = set(re.findall(r'\bf([nzcv]) (?:[-+*/&|^]|<<|>>)?=(?!=)', text))
+    for name, which in (('AddFlagsL(', 'nzcv'), ('CompareFlagsL<', 'nzcv'), ('LogicalL(', 'nzc'), ('NZL(', 'nz')):
+        if name in text:
+            set_flags |= set(which)
+    return [r for r in regs if r in changed], [f for f in flags if f in set_flags]
 
 
 def render_region(an, region):
     order = sorted(region.insns)
     bodies = {a: instruction_body(an, region, a) for a in order}
+    compare_flags(order, bodies, region.resume | region.gotos)
     # Fallthrough into an address emitted elsewhere (or outside the region).
     tails = {}
     for i, a in enumerate(order):
@@ -148,20 +269,42 @@ def render_region(an, region):
     text = '\n'.join(body)
     regs = sorted({int(m) for m in LOCAL_REGISTER.findall(text)})
     flags = [f for f in 'nzcv' if re.search(r'\bf%s\b' % f, text)]
+    calls = text.count('NL_CALL')
+    body, floats, set_floats = float_locals(body, calls)
+    text = '\n'.join(body)
+    set_regs, set_flags = written(text, regs, flags)
+    # (without calls, what the code is taken not to change is const: the compiler says if it does)
+    const = lambda name, changed: 'const u32 ' if not calls and name not in changed else 'u32 '
     out = ['static void %s(Ctx& c) {' % region.name]
-    if regs:
-        out.append('    u32 %s;' % ', '.join('r%d = c.r[%d]' % (r, r) for r in regs))
-    if flags:
-        out.append('    u32 %s;' % ', '.join('f%s = c.%s' % (f, f) for f in flags))
+    out += ['    %sr%d = c.r[%d];' % (const(r, set_regs), r, r) for r in regs]
+    out += ['    %sf%s = c.%s;' % (const(f, set_flags), f, f) for f in flags]
+    out += ['    float fp%d = F(c, %d);' % (n, n) for n in floats]
     out.append('    u64 tk = c.ticks;')
+    if 'th, ' in text:
+        out.append('    const u8* const th = c.there;')
+    if 'mb, ' in text:
+        out.append('    u8* const mb = c.base;')
+    stores = ' '.join(['c.r[%d] = r%d;' % (r, r) for r in set_regs] + ['c.%s = f%s;' % (f, f) for f in set_flags] +
+                      ['SetF(c, %d, fp%d);' % (n, n) for n in set_floats] + ['c.ticks = tk;'])
+    loads = ' '.join(['r%d = c.r[%d];' % (r, r) for r in regs] + ['f%s = c.%s;' % (f, f) for f in flags] +
+                     ['fp%d = F(c, %d);' % (n, n) for n in floats] + ['tk = c.ticks;'])
+    call = lambda head, handler, back: ('%s%s if (const Handler h = %s) { h(c); if (__builtin_expect(c.r[15] == 0x%su, 1)) { %s goto L_%s; } } return;'
+                                        % (head, stores, handler, back, loads, back))
+    body = [re.sub(r'NL_CALL_AT\(0x(\w+)u\);', lambda m: call('', 'NlNext(c, tk)', m.group(1)), line) for line in body]
+    body = [re.sub(r'NL_CALL\((0x\w+u), (0x\w+u), 0x(\w+)u\);', lambda m: call('c.r[15] = %s; c.thumb = 0; ' % m.group(1),
+                   'MayCall(c, tk) ? c.chain[%s] : nullptr' % m.group(2), m.group(3)), line) for line in body]
+    if region.entry in region.insns:   # nearly always there
+        out.append('    if (__builtin_expect(c.r[15] == 0x%08Xu, 1)) goto L_%08X;' % (region.entry, region.entry))
     out += ['dispatch:', '    switch (c.r[15]) {']
     for pc in sorted(region.resume):
         if pc in region.insns:
             out.append('    case 0x%08Xu: goto L_%08X;' % (pc, pc))
     out += ['    default: goto out;', '    }']
     out += body
-    stores = ['c.r[%d] = r%d;' % (r, r) for r in regs] + ['c.%s = f%s;' % (f, f) for f in flags]
-    out += ['out:', '    ' + ' '.join(stores + ['c.ticks = tk;']), '    NL_CHAIN', '}']
+    out += ['out:', '    ' + stores, '    NL_TAIL(NlNext(c, tk))', '    return;']
+    if 'goto ret;' in text:
+        out += ['ret:', '    ' + stores]
+    out.append('}')
     return out
 
 
@@ -178,7 +321,8 @@ def localize(line):
     line = line.replace('NZ(c, ', 'NZL(fn, fz, ')
     line = re.sub(r'\bc\.r\[(\d+)\]', lambda m: m.group(0) if m.group(1) == '15' else 'r' + m.group(1), line)
     line = re.sub(r'\bc\.([nzcv])\b', r'f\1', line)
-    line = line.replace('c.ticks', 'tk').replace('return;', 'goto out;')
+    line = line.replace('c.ticks', 'tk').replace('return;', 'goto out;').replace('NL_RETURN;', 'goto ret;')
+    line = MEMORY.sub(lambda m: m.group(1) + 'L(c, th, mb, ', line)
     if sync:
         # MRS, MSR and FMSTAT read or write the whole CPSR: flags through the context.
         stripped = line.lstrip()
@@ -229,19 +373,20 @@ def write_if_changed(path, text):
 
 
 def chain_lines(an):
-    """How a function leaves for the next one: straight there, by the program's table of functions (dispatch.cpp gives it:
-    nl_aot_set_chain), instead of back to the dispatcher's loop, which was a fifth of the game thread's time in the
-    opening (2026-12-28). A tail call: the stack does not grow. Back to the loop as before for a system call or an
-    instruction to interpret (c.exit), the end of the time slice, Thumb code, and where the table has nothing: a function
-    with a hook, one a mod changed, an address outside the code. Without a table (or tail calls): always.
-    (Functions that keep none of their caller's registers, clang's preserve_none, were no faster: 2381 against 2353 ms.)"""
-    return ['extern const NlAot::Handler* nl_aot_chain __attribute__((visibility("hidden")));',
+    """How a function finds the next one: in the program's table of functions (Ctx::chain, dispatch.cpp), instead of back
+    in the dispatcher's loop, which was a fifth of the game thread's time in the opening (2026-12-28). Back to the loop
+    for a system call or an instruction to interpret, the end of the time slice, Thumb code, and where the table has
+    nothing: a function with a hook, one a mod changed, an address outside the code. A jump into another function is a
+    tail call: the host stack does not grow."""
+    return ['namespace {',
+            'NL_AOT_INLINE NlAot::Handler NlNext(const NlAot::Ctx& c, NlAot::u64 ticks) {',
+            '    const NlAot::u32 at = c.r[15] - 0x%08Xu;' % an.base,
+            '    return at < 0x%Xu && !(c.thumb | (at & 3)) && NlAot::MayCall(c, ticks) ? c.chain[at >> 2] : nullptr;' % (an.text_end - an.base),
+            '}', '}',
             '#if defined(__has_cpp_attribute)',
             '#if __has_cpp_attribute(clang::musttail)',
-            '#define NL_CHAIN { const Handler* t = nl_aot_chain; const u32 o = c.r[15] - 0x%08Xu; \\' % an.base,
-            '    if (tk < c.budget && t && o < 0x%Xu && !(static_cast<u32>(c.exit) | c.thumb | (o & 3))) \\' % (an.text_end - an.base),
-            '        if (const Handler h = t[o >> 2]) [[clang::musttail]] return h(c); }',
-            '#endif', '#endif', '#ifndef NL_CHAIN', '#define NL_CHAIN', '#endif', '']
+            '#define NL_TAIL(next) if (const Handler h = next) [[clang::musttail]] return h(c);',
+            '#endif', '#endif', '#ifndef NL_TAIL', '#define NL_TAIL(next)', '#endif', '']
 
 
 def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0):
@@ -290,13 +435,10 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
                   'extern const NlAot::Entry nl_aot_shard_%d[] = {' % index] + (entries or ['    {0u, 0u, nullptr},']) + \
                  ['};', 'extern const NlAot::u32 nl_aot_shard_%d_size = %du;' % (index, len(entries)), '']
         write_if_changed(out_dir / ('aot_shard_%03d.cpp' % index), '\n'.join(lines))
-    registry = ['// Generated by tools/nl/recomp/generate.py. Do not edit.', '#include "aot_runtime.h"', '#include "aot_generated.h"', '']
+    registry = ['// Generated by tools/nl/recomp/generate.py. Do not edit.', '#include "aot_generated.h"', '']
     for index in range(len(shards)):
         registry.append('extern const NlAot::Entry nl_aot_shard_%d[];' % index)
         registry.append('extern const NlAot::u32 nl_aot_shard_%d_size;' % index)
-    registry += ['', 'const NlAot::Handler* nl_aot_chain __attribute__((visibility("hidden")));   // (chain_lines)', '#ifdef _WIN32',
-                 '#define NL_EXPORT __declspec(dllexport)', '#else', '#define NL_EXPORT __attribute__((visibility("default")))', '#endif',
-                 'extern "C" NL_EXPORT void nl_aot_set_chain(const NlAot::Handler* table) { nl_aot_chain = table; }']
     registry += ['', 'namespace NlAot {', 'const Shard kShards[] = {']
     registry += ['    {nl_aot_shard_%d, &nl_aot_shard_%d_size},' % (i, i) for i in range(len(shards))]
     registry += ['};', 'const u32 kShardCount = %du;' % len(shards)]

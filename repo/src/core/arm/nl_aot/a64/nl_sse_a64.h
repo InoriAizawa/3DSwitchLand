@@ -36,11 +36,16 @@ NL_SSE_A64 void nl_a64_set_fpcr(uint64_t v) {
     __asm__ volatile("msr fpcr, %0" : : "r"(v) : "memory");   // (the AArch64 instruction: msr, not the project prefix)
 }
 
+// Not one of MXCSR's: FPCR's default-NaN mode, which SSE lacks. Each operation that makes a NaN then makes the guest's
+// (0x7FC00000) by itself: aot_runtime.h NanF.
+#define NL_A64_DEFAULT_NAN 0x10000u
+
 NL_SSE_A64 unsigned int _mm_getcsr(void) {
     static const unsigned int rc[4] = {0x0000u, 0x4000u, 0x2000u, 0x6000u}; // RMode RN, RP, RM, RZ
     const uint64_t f = nl_a64_fpcr();
     unsigned int m = 0x1F80u | rc[(f >> 22) & 3];
     if (f & (1u << 24)) m |= 0x8040u;
+    if (f & (1u << 25)) m |= NL_A64_DEFAULT_NAN;
     return m;
 }
 
@@ -49,6 +54,7 @@ NL_SSE_A64 void _mm_setcsr(unsigned int m) {
     uint64_t f = nl_a64_fpcr() & ~((3ull << 22) | (1ull << 24) | (1ull << 25) | 0x9F00ull);
     f |= rmode[(m >> 13) & 3] << 22;
     if (m & 0x8000u) f |= 1ull << 24;
+    if (m & NL_A64_DEFAULT_NAN) f |= 1ull << 25;
     nl_a64_set_fpcr(f);
 }
 

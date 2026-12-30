@@ -46,7 +46,10 @@ typedef struct CPU {
     uint32_t svc;
     uint32_t excl_valid, excl_addr;
     uint64_t excl_value;
-    uint8_t *const *pages;    /* 4 KiB page -> host pointer */
+    const uint8_t *there;     /* by 64 KiB piece of guest memory: 1 when it is there */
+    uint8_t *base;            /* g_mem */
+    const void *chain;        /* the functions the recompiled code calls by itself (dispatch.cpp) */
+    uint64_t stack_limit;     /* no host calls below this host stack address */
     MemoryCallbacks mem;
 } CPU;
 

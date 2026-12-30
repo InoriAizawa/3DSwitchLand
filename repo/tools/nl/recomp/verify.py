@@ -66,12 +66,15 @@ HARNESS = r'''
 #include <cstring>
 #include <unordered_map>
 #include <vector>
+#include <sys/mman.h>
 #include "aot_generated.h"
 
 using namespace NlAot;
 
-static std::vector<u8> code_image, ram;
+static std::vector<u8> code_image;
+static struct { u8* p; size_t n; size_t size() const { return n; } u8& operator[](size_t i) { return p[i]; } } ram;
 static u32 code_base, ram_base;
+static u8* code;
 static bool faulted;
 static u32 fault_address;
 static Ctx* current; // a fault ends the run at the next loop check (reads return 0 after it)
@@ -81,7 +84,7 @@ static void Fault(u32 a) {
 }
 
 static u8* At(u32 a) {
-    if (a >= code_base && a - code_base < code_image.size()) return &code_image[a - code_base];
+    if (a >= code_base && a - code_base < code_image.size()) return &code[a - code_base];
     if (a >= ram_base && a - ram_base < ram.size()) return &ram[a - ram_base];
     return nullptr;
 }
@@ -130,10 +133,16 @@ int main(int argc, char** argv) {
     code_base = std::strtoul(argv[4], nullptr, 0);
     ram_base = std::strtoul(argv[5], nullptr, 0);
     const u32 ram_words = std::strtoul(argv[6], nullptr, 0);
-    ram.resize(ram_words * 4);
-    std::vector<u8*> pages(1u << 20, nullptr);
-    for (u32 off = 0; off + 0x1000 <= code_image.size(); off += 0x1000) pages[(code_base + off) >> 12] = &code_image[off];
-    for (u32 off = 0; off < ram.size(); off += 0x1000) pages[(ram_base + off) >> 12] = &ram[off];
+    // The guest's 4 GiB in one block, as the program has it; the pieces the test gives memory are marked there.
+    u8* const mem = static_cast<u8*>(mmap(nullptr, size_t(1) << 32, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0));
+    if (mem == MAP_FAILED) return 1;
+    ram.p = mem + ram_base; ram.n = ram_words * 4;
+    std::memcpy(mem + code_base, code_image.data(), code_image.size());
+    code = mem + code_base;
+    std::vector<u8> there(1u << 16);
+    for (u32 off = 0; off + 0x10000 <= code_image.size(); off += 0x10000) there[(code_base + off) >> 16] = 1;
+    for (u32 off = 0; off < ram.size(); off += 0x10000) there[(ram_base + off) >> 16] = 1;
+    const std::vector<Handler> chain(code_image.size() / 4 + 1);   // (each function on its own: tools/chaincheck.cpp has them all)
 
     std::unordered_map<u64, Handler> handlers;
     for (u32 s = 0; s < kShardCount; ++s)
@@ -160,7 +169,7 @@ int main(int argc, char** argv) {
             else w = 0x3F800000U + u32((z >> 8) & 0x7FFFFF);
             std::memcpy(&ram[i * 4], &w, 4);
         }
-        const std::vector<u8> ram_before = ram;
+        const std::vector<u8> ram_before(ram.p, ram.p + ram.n);
         Ctx c{};
         for (int i = 0; i < 16; ++i) c.r[i] = regs[i];
         SetCpsrFlags(c, cpsr, false);
@@ -170,7 +179,7 @@ int main(int argc, char** argv) {
         c.tls_ro = tls;
         c.budget = 5000000; // well past the reference's step limit
         current = &c;
-        c.pages = pages.data();
+        c.there = there.data(); c.base = mem; c.chain = chain.data();
         c.mem.read8 = SlowRead<u8>; c.mem.read16 = SlowRead<u16>; c.mem.read32 = SlowRead<u32>;
         c.mem.write8 = SlowWrite<u8>; c.mem.write16 = SlowWrite<u16>; c.mem.write32 = SlowWrite<u32>;
         c.mem.write_exclusive32 = WriteExclusive32;
@@ -188,7 +197,7 @@ int main(int argc, char** argv) {
         std::vector<std::pair<u32, u32>> changed;
         for (u32 i = 0; i < ram.size(); ++i) if (ram[i] != ram_before[i]) changed.push_back({ram_base + i, ram[i]});
         for (u32 i = 0; i < code_image.size(); ++i)
-            if (code_image[i] != pristine[i]) { changed.push_back({code_base + i, code_image[i]}); code_image[i] = pristine[i]; }
+            if (code[i] != pristine[i]) { changed.push_back({code_base + i, code[i]}); code[i] = pristine[i]; }
         const u32 n = u32(changed.size());
         std::fwrite(&n, 4, 1, out);
         for (auto& [a, v] : changed) { std::fwrite(&a, 4, 1, out); std::fwrite(&v, 4, 1, out); }
@@ -311,6 +320,7 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--thumb-share', type=float, default=0.15)
     parser.add_argument('--max-region', type=int, default=400, help='skip larger regions')
+    parser.add_argument('--arm', nargs=2, metavar=('ZIG', 'QEMU'), help='the AArch64 code (the Switch, Android): its compiler, and qemu-aarch64 to run it')
     parser.add_argument('--runtime', help='alternative runtime header directory (mutation tests)')
     args = parser.parse_args()
     directory = pathlib.Path(args.directory)
@@ -322,20 +332,23 @@ def main():
     an.run()
     an.ticks = generate.instruction_ticks(an, work / 'ticks')
     rng = random.Random(args.seed)
-    regions = [r for r in generate.all_regions(an) if len(r.insns) <= args.max_region]
+    regions = [r for r in generate.all_regions(an) if r.entry in r.insns and len(r.insns) <= args.max_region]
     sample = sorted(pick_regions(regions, args.regions, args.thumb_share, rng), key=lambda r: (r.entry, r.thumb))
     stats = generate.generate(an, sample, gen_dir, shard_size=3000)
     (work / 'harness.cpp').write_text(HARNESS)
     runtime = pathlib.Path(args.runtime) if args.runtime else REPO / 'src/core/arm/nl_aot'
     exe = work / 'harness.exe'
     sources = [work / 'harness.cpp'] + sorted(gen_dir.glob('*.cpp'))
-    flags = ['-std=c++20', '-O1', '-w', '-ffp-contract=off', '-fno-strict-aliasing', '-I', str(runtime)]
+    compiler, runner = ['g++'], []
+    if args.arm:
+        compiler, runner = [args.arm[0], 'c++', '-target', 'aarch64-linux-musl'], [args.arm[1]]
+    flags = (['-I', str(runtime / 'a64')] if args.arm else []) + ['-std=c++20', '-O1', '-w', '-ffp-contract=off', '-fno-strict-aliasing', '-I', str(runtime)]
     objects = work / 'obj'
     objects.mkdir(exist_ok=True)
 
     def compile_one(source):
         obj = objects / (source.stem + '.o')
-        result = subprocess.run(['g++'] + flags + ['-c', str(source), '-o', str(obj)],
+        result = subprocess.run(compiler + flags + ['-c', str(source), '-o', str(obj)],
                                 capture_output=True, text=True)
         return obj, result
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 4) - 4)) as pool:
@@ -343,7 +356,7 @@ def main():
     for obj, result in compiled:
         if result.returncode != 0:
             sys.exit('harness build failed:\n' + result.stderr[-6000:])
-    build = subprocess.run(['g++', '-o', str(exe)] + [str(obj) for obj, _ in compiled],
+    build = subprocess.run(compiler + ['-o', str(exe)] + [str(obj) for obj, _ in compiled],
                            capture_output=True, text=True)
     if build.returncode != 0:
         sys.exit('harness link failed:\n' + build.stderr[-6000:])
@@ -381,7 +394,7 @@ def main():
             f.write(struct.pack('<II', c['cpsr'], c['fpscr']))
             f.write(struct.pack('<32I', *c['vfp']))
             f.write(struct.pack('<I', c['tls']))
-    run = subprocess.run([str(exe), str(work / 'image.bin'), str(work / 'cases.bin'), str(work / 'results.bin'),
+    run = subprocess.run(runner + [str(exe), str(work / 'image.bin'), str(work / 'cases.bin'), str(work / 'results.bin'),
                           hex(an.base), hex(RAM_BASE), str(RAM_WORDS)], capture_output=True, text=True, timeout=1200)
     if run.returncode != 0:
         sys.exit('harness failed (%d): %s' % (run.returncode, run.stderr[-2000:]))
@@ -424,7 +437,8 @@ def main():
                     problems.append('r%d 0x%X vs 0x%X' % (i, regs[i], want['regs'][i]))
             if (cpsr ^ want['cpsr']) & 0xF80F0000:
                 problems.append('cpsr 0x%08X vs 0x%08X' % (cpsr & 0xF80F0000, want['cpsr'] & 0xF80F0000))
-            if (fpscr ^ want['fpscr']) & 0xF3C00000:
+            # (its flags: only what a comparison leaves for the FMSTAT right after it, generate.py compare_flags)
+            if (fpscr ^ want['fpscr']) & 0x03C00000:
                 problems.append('fpscr 0x%08X vs 0x%08X' % (fpscr, want['fpscr']))
             for i in range(32):
                 if vfp[i] != want['vfp'][i]:
@@ -453,7 +467,7 @@ def main():
                                       'total': sum(steps)},
         'problem_kinds': problems_by_kind.most_common(),
         'regions_with_mismatches': len(bad_regions),
-        'samples': list(bad_regions.items())[:20],
+        'samples': list(bad_regions.items()),
     }
     (work / 'report.json').write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))

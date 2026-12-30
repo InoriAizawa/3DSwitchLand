@@ -6,12 +6,18 @@
 //
 // Each generated function holds the code reachable from one guest entry point, with calls,
 // returns, indirect branches and system calls leaving it: the guest call stack stays in guest
-// memory and the dispatcher (arm_aot.cpp) is the only host frame between guest functions, so a
-// system call can switch guest threads at any time. A function starts at the PC in r[15]: its
-// entry, a return site after a call, or a loop head (where it yields when the time slice ends).
+// memory. A function starts at the PC in r[15]: its entry, a return site after a call, or a
+// loop head (where it yields when the time slice ends).
 //
-// Memory goes through the emulator's page table, falling back to the memory system for
-// anything that is not plain RAM. Floating point uses the host's SSE with MXCSR set from the
+// A guest call is a host call too (by the dispatcher's table, Ctx::chain), and a guest return a
+// host return: the processor predicts both. That is a shortcut only: a caller goes on in place
+// when the called function came back to the address after the call, and else returns to its own
+// caller, up to the dispatcher (native/runtime/dispatch.cpp rt_run), which goes on at r[15]
+// wherever that is. So a system call, the end of the time slice or an instruction for the
+// interpreter still leaves everything, with the guest's state all in Ctx.
+//
+// Guest memory is one block of host memory (Ctx::base); a table says which 64 KiB pieces of it
+// are there, and the others go to the callbacks. The stack and a function's constants are not looked up. Floating point uses the host's SSE with MXCSR set from the
 // guest FPSCR (flush-to-zero as denormals-are-zero plus flush-to-zero, and the rounding mode);
 // default-NaN mode is applied after each operation.
 
@@ -44,7 +50,7 @@ enum class Exit : u32 {
     Patched,   ///< r[15] was rewritten in memory (patchable.txt): the interpreter runs it
 };
 
-/// Slow paths: the memory system for pages without a direct pointer.
+/// Slow paths: the memory system for places with nothing behind them.
 struct MemoryCallbacks {
     void* user = nullptr;
     u8 (*read8)(void*, u32) = nullptr;
@@ -56,6 +62,9 @@ struct MemoryCallbacks {
     bool (*write_exclusive32)(void*, u32, u32 value, u32 expected) = nullptr;
     bool (*write_exclusive64)(void*, u32, u64 value, u64 expected) = nullptr;
 };
+
+struct Ctx;
+using Handler = void (*)(Ctx&);
 
 struct Ctx {
     u32 r[16]{};
@@ -73,11 +82,12 @@ struct Ctx {
     u32 svc = 0;
     u32 excl_valid = 0, excl_addr = 0;
     u64 excl_value = 0;
-    u8* const* pages = nullptr; ///< 4 KiB page -> host pointer, or null
+    const u8* there = nullptr;  ///< by 64 KiB piece of guest memory: 1 when it is there, at base + address
+    u8* base = nullptr;
+    const Handler* chain = nullptr; ///< by (address - text base) / 4: the ARM function to call there, or null: by the dispatcher
+    u64 stack_limit = 0;        ///< no host calls below this host stack address: back to the dispatcher, which starts afresh
     MemoryCallbacks mem;
 };
-
-using Handler = void (*)(Ctx&);
 
 struct Entry {
     u32 pc;
@@ -87,37 +97,48 @@ struct Entry {
 
 // -- memory ---------------------------------------------------------------------------------
 
-template <typename T>
-NL_AOT_INLINE T* Direct(const Ctx& c, u32 a) {
-    u8* page = c.pages[a >> 12];
-    return (page && (a & 0xFFF) <= 0x1000 - sizeof(T)) ? reinterpret_cast<T*>(page + (a & 0xFFF))
-                                                        : nullptr;
-}
+// The slow paths are kept out of the functions' way: called once in a blue moon, yet each function would have to keep its
+// registers safe from them (preserve_most: they keep the registers themselves).
+#if defined(__has_attribute)
+#if __has_attribute(preserve_most)
+#define NL_AOT_SLOW static __attribute__((noinline, cold, preserve_most))
+#endif
+#endif
+#ifndef NL_AOT_SLOW
+#define NL_AOT_SLOW static __attribute__((noinline, cold))
+#endif
+NL_AOT_SLOW u32 SlowR8(Ctx& c, u32 a) { return c.mem.read8(c.mem.user, a); }
+NL_AOT_SLOW u32 SlowR16(Ctx& c, u32 a) { return c.mem.read16(c.mem.user, a); }
+NL_AOT_SLOW u32 SlowR32(Ctx& c, u32 a) { return c.mem.read32(c.mem.user, a); }
+NL_AOT_SLOW void SlowW8(Ctx& c, u32 a, u32 v) { c.mem.write8(c.mem.user, a, static_cast<u8>(v)); }
+NL_AOT_SLOW void SlowW16(Ctx& c, u32 a, u32 v) { c.mem.write16(c.mem.user, a, static_cast<u16>(v)); }
+NL_AOT_SLOW void SlowW32(Ctx& c, u32 a, u32 v) { c.mem.write32(c.mem.user, a, v); }
 
-NL_AOT_INLINE u8 R8(Ctx& c, u32 a) {
-    if (u8* p = Direct<u8>(c, a)) return *p;
-    return c.mem.read8(c.mem.user, a);
-}
-NL_AOT_INLINE u16 R16(Ctx& c, u32 a) {
-    if (u16* p = Direct<u16>(c, a)) { u16 v; std::memcpy(&v, p, 2); return v; }
-    return c.mem.read16(c.mem.user, a);
-}
-NL_AOT_INLINE u32 R32(Ctx& c, u32 a) {
-    if (u32* p = Direct<u32>(c, a)) { u32 v; std::memcpy(&v, p, 4); return v; }
-    return c.mem.read32(c.mem.user, a);
-}
-NL_AOT_INLINE void W8(Ctx& c, u32 a, u32 v) {
-    if (u8* p = Direct<u8>(c, a)) { *p = static_cast<u8>(v); return; }
-    c.mem.write8(c.mem.user, a, static_cast<u8>(v));
-}
-NL_AOT_INLINE void W16(Ctx& c, u32 a, u32 v) {
-    if (u16* p = Direct<u16>(c, a)) { const u16 h = static_cast<u16>(v); std::memcpy(p, &h, 2); return; }
-    c.mem.write16(c.mem.user, a, static_cast<u16>(v));
-}
-NL_AOT_INLINE void W32(Ctx& c, u32 a, u32 v) {
-    if (u32* p = Direct<u32>(c, a)) { std::memcpy(p, &v, 4); return; }
-    c.mem.write32(c.mem.user, a, v);
-}
+// S: at a place that is there for certain (the stack, a function's constants).
+NL_AOT_INLINE u8 R8S(u8* m, u32 a) { return m[a]; }
+NL_AOT_INLINE u16 R16S(u8* m, u32 a) { u16 v; std::memcpy(&v, m + a, 2); return v; }
+NL_AOT_INLINE u32 R32S(u8* m, u32 a) { u32 v; std::memcpy(&v, m + a, 4); return v; }
+NL_AOT_INLINE void W8S(u8* m, u32 a, u32 v) { m[a] = static_cast<u8>(v); }
+NL_AOT_INLINE void W16S(u8* m, u32 a, u32 v) { const u16 h = static_cast<u16>(v); std::memcpy(m + a, &h, 2); }
+NL_AOT_INLINE void W32S(u8* m, u32 a, u32 v) { std::memcpy(m + a, &v, 4); }
+
+// B: `ok` was looked up for all of a transfer of several registers (There).
+NL_AOT_INLINE bool There(const u8* t, u32 a, u32 size) { return __builtin_expect(t[a >> 16] & t[(a + size - 1) >> 16], 1); }
+NL_AOT_INLINE u32 R32B(Ctx& c, bool ok, u8* m, u32 a) { return __builtin_expect(ok, 1) ? R32S(m, a) : SlowR32(c, a); }
+NL_AOT_INLINE void W32B(Ctx& c, bool ok, u8* m, u32 a, u32 v) { if (__builtin_expect(ok, 1)) W32S(m, a, v); else SlowW32(c, a, v); }
+
+// L: with the table and the memory's address in the generated function's locals.
+NL_AOT_INLINE u8 R8L(Ctx& c, const u8* t, u8* m, u32 a) { return __builtin_expect(t[a >> 16], 1) ? R8S(m, a) : static_cast<u8>(SlowR8(c, a)); }
+NL_AOT_INLINE u16 R16L(Ctx& c, const u8* t, u8* m, u32 a) { return __builtin_expect(t[a >> 16], 1) ? R16S(m, a) : static_cast<u16>(SlowR16(c, a)); }
+NL_AOT_INLINE u32 R32L(Ctx& c, const u8* t, u8* m, u32 a) { return __builtin_expect(t[a >> 16], 1) ? R32S(m, a) : SlowR32(c, a); }
+NL_AOT_INLINE void W8L(Ctx& c, const u8* t, u8* m, u32 a, u32 v) { if (__builtin_expect(t[a >> 16], 1)) W8S(m, a, v); else SlowW8(c, a, v); }
+NL_AOT_INLINE void W16L(Ctx& c, const u8* t, u8* m, u32 a, u32 v) { if (__builtin_expect(t[a >> 16], 1)) W16S(m, a, v); else SlowW16(c, a, v); }
+NL_AOT_INLINE void W32L(Ctx& c, const u8* t, u8* m, u32 a, u32 v) { if (__builtin_expect(t[a >> 16], 1)) W32S(m, a, v); else SlowW32(c, a, v); }
+
+NL_AOT_INLINE u8 R8(Ctx& c, u32 a) { return R8L(c, c.there, c.base, a); }
+NL_AOT_INLINE u16 R16(Ctx& c, u32 a) { return R16L(c, c.there, c.base, a); }
+NL_AOT_INLINE void W8(Ctx& c, u32 a, u32 v) { W8L(c, c.there, c.base, a, v); }
+NL_AOT_INLINE void W16(Ctx& c, u32 a, u32 v) { W16L(c, c.there, c.base, a, v); }
 
 // Exclusive access: one guest core runs the application, so a value check suffices.
 inline u32 LoadExclusive(Ctx& c, u32 a, u32 value) {
@@ -308,6 +329,11 @@ inline void SetCpsrFlags(Ctx& c, u32 value, bool control) {
 
 // -- branches -------------------------------------------------------------------------------
 
+/// Whether a function may call the next one itself: time left in the slice, and host stack.
+NL_AOT_INLINE bool MayCall(const Ctx& c, u64 ticks) {
+    return __builtin_expect(ticks < c.budget, 1) && __builtin_expect(reinterpret_cast<std::uintptr_t>(__builtin_frame_address(0)) > c.stack_limit, 1);
+}
+
 /// BX-style branch: bit 0 selects Thumb.
 NL_AOT_INLINE void BranchX(Ctx& c, u32 target) {
     c.thumb = target & 1;
@@ -325,6 +351,10 @@ inline u32 MxcsrFor(u32 fpscr, u32 host) {
     u32 m = host & ~(0x6000u | 0x8040u);
     m |= rounding[(fpscr >> 22) & 3];
     if (fpscr & FpscrFz) m |= 0x8040u; // FTZ | DAZ
+#ifdef NL_A64_DEFAULT_NAN
+    m &= ~NL_A64_DEFAULT_NAN;
+    if (fpscr & FpscrDn) m |= NL_A64_DEFAULT_NAN;
+#endif
     return m | 0x1F80u;                // all exceptions masked
 }
 
@@ -349,7 +379,11 @@ NL_AOT_INLINE double D(const Ctx& c, u32 i) {
 NL_AOT_INLINE void SetD(Ctx& c, u32 i, double d) {
     std::memcpy(&c.s[i * 2], &d, 8);
 }
+// Default-NaN mode. AArch64's processor has it (MxcsrFor).
 NL_AOT_INLINE float NanF(const Ctx& c, float x) {
+#ifdef NL_A64_DEFAULT_NAN
+    return x;
+#endif
     if (x != x && (c.fpscr & FpscrDn)) {
         const u32 bits = 0x7FC00000u;
         std::memcpy(&x, &bits, 4);
@@ -357,6 +391,9 @@ NL_AOT_INLINE float NanF(const Ctx& c, float x) {
     return x;
 }
 NL_AOT_INLINE double NanD(const Ctx& c, double x) {
+#ifdef NL_A64_DEFAULT_NAN
+    return x;
+#endif
     if (x != x && (c.fpscr & FpscrDn)) {
         const u64 bits = 0x7FF8000000000000ull;
         std::memcpy(&x, &bits, 8);
@@ -385,8 +422,30 @@ NL_AOT_INLINE void Compare(Ctx& c, T a, T b) {
     else f = 0x2;
     c.fpscr = (c.fpscr & 0x0FFFFFFFu) | (f << 28);
 }
+/// The same with FMSTAT right after it: straight into the CPU's flags, FPSCR's left as they were.
+template <typename T>
+NL_AOT_INLINE void CompareFlagsL(u32& n, u32& z, u32& c, u32& v, T a, T b) {
+    const bool less = a < b;
+    n = less;
+    z = a == b;
+    c = !less;
+    v = __builtin_isunordered(a, b);
+}
+/// A single-precision register held in a local of the generated function, and as bits.
+NL_AOT_INLINE float AsF(u32 v) { float f; std::memcpy(&f, &v, 4); return f; }
+NL_AOT_INLINE u32 AsU(float f) { u32 v; std::memcpy(&v, &f, 4); return v; }
+NL_AOT_INLINE float LoadF(u8* m, u32 a) { float f; std::memcpy(&f, m + a, 4); return f; }
+NL_AOT_INLINE float R32LF(Ctx& c, const u8* t, u8* m, u32 a) { return __builtin_expect(t[a >> 16], 1) ? LoadF(m, a) : AsF(SlowR32(c, a)); }
+NL_AOT_INLINE float R32BF(Ctx& c, bool ok, u8* m, u32 a) { return __builtin_expect(ok, 1) ? LoadF(m, a) : AsF(SlowR32(c, a)); }
+NL_AOT_INLINE float R32SF(u8* m, u32 a) { return LoadF(m, a); }
 /// Float to integer, saturating; NaN gives 0. Rounds toward zero or with the current mode.
 inline u32 ToS32(double x, bool toward_zero) {
+#ifdef __aarch64__   // (its conversion is the guest's: saturating, 0 for a NaN)
+    u32 r;
+    if (!toward_zero) __asm__("frinti %d0, %d1" : "=w"(x) : "w"(x));
+    __asm__("fcvtzs %w0, %d1" : "=r"(r) : "w"(x));
+    return r;
+#endif
     if (x != x) return 0;
     if (x >= 2147483648.0) {
         const s64 i = toward_zero ? _mm_cvttsd_si64(_mm_set_sd(x)) : _mm_cvtsd_si64(_mm_set_sd(x));
@@ -399,6 +458,12 @@ inline u32 ToS32(double x, bool toward_zero) {
     return static_cast<u32>(static_cast<s32>(i));
 }
 inline u32 ToU32(double x, bool toward_zero) {
+#ifdef __aarch64__
+    u32 r;
+    if (!toward_zero) __asm__("frinti %d0, %d1" : "=w"(x) : "w"(x));
+    __asm__("fcvtzu %w0, %d1" : "=r"(r) : "w"(x));
+    return r;
+#endif
     if (x != x) return 0;
     if (x >= 4294967296.0) return 0xFFFFFFFFu;
     if (x <= -1.0) {

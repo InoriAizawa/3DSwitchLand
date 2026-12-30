@@ -44,9 +44,15 @@ code.bin (from your dump)
   -> src/core/arm/nl_aot/   ARM_AOT backend + aot_runtime.h
 ```
 
-**Regions.** Calls, returns, indirect branches and system calls leave a region and return to
-the dispatcher. The guest call stack therefore stays in guest memory, and no host frames sit
-between guest functions, so a system call can switch guest threads at any time. A region
+**Regions.** A guest call is a host call: the function called is looked up in `Ctx::chain` (the
+dispatcher's table of ARM functions, by address) and called, and when it comes back to the
+instruction after the call, the caller goes on there. When it comes back anywhere else, or the
+callee is not in the table (it is hooked, Thumb or not recompiled), or the time slice or the
+host stack set aside for this (`Ctx::stack_limit`) is used up, the caller returns too, down to
+the dispatcher, which goes on from the guest's PC. A jump into another function is a tail call.
+All guest state is in the context at each call and return and the guest's call stack stays in
+guest memory, so a system call, which leaves every host frame, can still switch guest threads at
+any time. `PWR_NO_CHAIN=1` sends each call through the dispatcher (for comparing). A region
 resumes at:
 - its entry;
 - the instruction after each call or system call;
@@ -57,18 +63,22 @@ resumes at:
 - It wraps Azahar's dynarmic JIT, which keeps the canonical register state. Kernel calls,
   context switches and save states therefore work unchanged, and save states are
   interchangeable with the JIT build.
-- `Run()` copies the state into the runtime context. It then dispatches from function to
-  function, with an O(1) table lookup per PC, until a system call, a reschedule or the end of
-  the time slice.
+- `Run()` copies the state into the runtime context. It then runs function after function, with
+  an O(1) table lookup per PC for those the functions do not call themselves, until a system
+  call, a reschedule or the end of the time slice.
 - Code without a recompiled entry point runs on the JIT one instruction at a time until it
   reaches one.
 - Instructions listed in `patchable.txt` are rewritten in memory while the game runs (the
   frame limit, `src/nl/frame_rate.h`). Their recompiled code first compares the word in
   memory with the original, and when it differs hands that one instruction to the JIT, which
   runs the new word. These hand-offs are not reported as missing code.
-- Memory goes through Azahar's page table, with the memory system as the slow path.
+- Memory is one flat range at `Ctx::base`, with a table of the 64 KiB pieces that are there
+  (`Ctx::there`) and the memory system as the slow path. The stack and a function's constants
+  are read and written without looking at the table.
 - Floating point runs on SSE, with MXCSR set from the guest FPSCR (the 3DS runs games in
-  flush-to-zero, default-NaN mode). The NaN canonicalization is applied after each operation.
+  flush-to-zero, default-NaN mode). The NaN canonicalization is applied after each operation;
+  on AArch64 the processor's own default-NaN mode does it. A comparison and the `FMSTAT` after
+  it set the CPU's flags directly.
 - The recompiled code is used only when the loaded program's text matches the SHA-256 it was
   generated from. Any other program runs on the JIT.
 
@@ -186,7 +196,6 @@ reads your dump at build time.
 - Play further into the game. Add entry points from `recomp-jit-entries-*.txt` (automatic on
   rebuild), and run `verify.py` on any new regions.
 - Performance:
-  - direct host calls for direct guest calls;
   - keep guest registers in host locals within a region;
   - a faster Thumb lookup;
   - `-O2` for hot shards.

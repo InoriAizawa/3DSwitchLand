@@ -315,6 +315,9 @@ void log_finish(const char *how) {
     const unsigned s = (unsigned)(mono_s() - g_t0);
     fprintf(stderr, "exit: the session ended (%s) after %u:%02u:%02u\n", how ? how : "?", s / 3600, s / 60 % 60, s % 60);
     sync_writer(1000);
+#ifdef __SWITCH__
+    fsync(g_file);   /* (the program ends without closing it: nx.c nl_nx_game_end) */
+#endif
     go_direct();   /* (anything the runtime's exit writes) */
 }
 static void log_at_exit(void) { log_finish("the program ended"); }

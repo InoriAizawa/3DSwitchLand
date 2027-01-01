@@ -1,0 +1,309 @@
+# Super Mario 3D Land for the Switch: the full guide
+
+The build script turns your own copy of Super Mario 3D Land into a program for your Switch. You need no programming knowledge: start the
+script and answer its questions. [README.md](README.md) says what this port is and how far it has come.
+
+| System | Script |
+| --- | --- |
+| Linux, and Windows with WSL | `build-linux.sh` |
+| Linux with a read-only system: NixOS, Silverblue, Bazzite, SteamOS and others | `build-immutable.sh` |
+
+**Contents:** [What you need](#what-you-need) · [Linux](#linux) · [Linux with a read-only system](#linux-with-a-read-only-system) ·
+[Windows](#windows) · [What the script asks](#what-the-script-asks) · [SD card](#putting-it-on-the-sd-card) · [Playing](#playing) ·
+[Settings](#settings) · [Saves and logs](#saves-and-logs) · [New version](#building-a-new-version) · [Options](#options) ·
+[Problems](#if-something-goes-wrong) · [What gets installed](#what-gets-installed-and-how-to-remove-it) ·
+[What has been tested](#what-has-been-tested) · [By hand](#building-by-hand)
+
+## What you need
+
+- **Your own copy of the game** as a decrypted `.3ds`, `.cci` or `.cxi` file. The script accepts these versions:
+
+  | Version | Revision |
+  | --- | --- |
+  | America (`CTR-P-AREE`) | 1 |
+  | Europe (`CTR-P-AREP`) | 2 |
+  | Japan (`CTR-P-AREJ`) | 2 |
+  | Korea (`CTR-P-AREK`) | the first |
+  | Taiwan (`CTR-P-AREW`) | the first |
+
+  The script checks the file and says so if it is another one, encrypted or not complete.
+- **A Switch that already runs homebrew** (Atmosphère), with about 400 MB free on its SD card.
+- **A 64-bit computer** with about 3 GB of free space, and an internet connection for the first run.
+- Some patience. From nothing to the finished folder it took 12 minutes with 4 processor cores and 8 GB of memory, and 6 minutes with
+  12 cores. A slow internet connection adds to that. Later builds take seconds to a few minutes.
+
+Put the project into a folder with a plain name, for example `3DSwitchLand` in your home folder. The build tools cannot work with spaces
+or characters like `'`, `&` or `$` in the path; the script tells you if it finds one.
+
+## Linux
+
+1. Get the project, and open a terminal in its folder:
+
+   ```sh
+   git clone --depth 1 https://github.com/InoriAizawa/3DSwitchLand.git
+   cd 3DSwitchLand
+   ```
+
+   Without Git: on the project's GitHub page choose **Code**, then **Download ZIP**, and unpack it.
+2. Start the script:
+
+   ```sh
+   bash build-linux.sh
+   ```
+
+3. Enter your password when asked; it installs the tools.
+4. Answer [the questions](#what-the-script-asks).
+
+On Ubuntu, Debian, Fedora and their relatives the script sets up everything. On Arch and others, set up devkitPro's package manager once
+[as described by devkitPro](https://devkitpro.org/wiki/devkitPro_pacman), then start the script.
+
+On Fedora, devkitPro's packages are installed with Fedora's own `pacman` program. It comes with the package sources of Arch Linux; the
+script switches those off, because their packages do not belong on Fedora. The original settings stay in `/etc/pacman.conf.original`.
+
+## Linux with a read-only system
+
+On some Linux systems programs cannot be installed the usual way: NixOS, Fedora Silverblue and Kinoite, Bazzite, SteamOS, openSUSE Aeon
+and others. For these there is `build-immutable.sh`.
+
+It changes nothing on your system. Everything the build needs goes into a **container**, a small Fedora Linux that runs beside your
+system, and the normal script runs in there. It only writes in your home folder.
+
+1. Put the project in your home folder. The game file can be anywhere.
+2. Open a terminal in the project's folder and start the script:
+
+   ```sh
+   bash build-immutable.sh
+   ```
+
+3. Press Enter when it asks whether to make the container. After that it installs everything without asking again.
+4. Answer [the questions](#what-the-script-asks) about the game file and the folder. The folder for the finished files has to be in your
+   home folder.
+
+The script needs Podman or Docker, and most of these systems bring one of them along. If you have neither, it tells you what to do.
+
+## Windows
+
+There is no script for Windows itself. It should work with **WSL**, which runs Linux inside Windows, but nobody has tried this on a real
+Windows PC yet.
+
+1. Open PowerShell as administrator, install Ubuntu with `wsl --install -d Ubuntu`, and restart the computer if it asks for that.
+2. Open **Ubuntu** from the start menu and choose a name and a password.
+3. Follow [the steps for Linux](#linux) in that window. Keep the project in Ubuntu's own home folder (`cd ~` takes you there), not on a
+   Windows drive: building does not work there, and the script says so.
+4. Your Windows drives are under `/mnt`. A game file in your downloads is, for example,
+   `/mnt/c/Users/YourName/Downloads/game.3ds`.
+5. To get at the finished files, type `\\wsl.localhost\Ubuntu\home` into the address bar of the Explorer.
+
+## What the script asks
+
+It works in six steps and asks before it installs anything. Where it shows `[Y/n]`, Enter means yes.
+
+1. **Installing what is missing.** It lists what it wants to install and asks.
+2. **Checking.** It prints a list with `ok` or `MISSING` for every part. There is nothing to answer.
+3. **Your game.** Type the path of your game file, or drop the file into the window, and press Enter. On later runs it offers the same file
+   again. Then type the folder for the finished files, or press Enter for `build/finished` in the project. It can also be the SD card
+   itself.
+4. **Translating the game.** The game's code becomes code for the Switch's processor. This is the longest part, and it is only done once.
+5. **The graphics driver.** It builds the Switch's OpenGL driver with an addition that keeps finished shaders on the SD card. Also only once.
+6. **Building the program.** At the end you see where the files are.
+
+You can stop with Ctrl+C at any time. Start the script again to go on; what is finished is kept.
+
+## Putting it on the SD card
+
+Copy the folder `switch` from `build/finished` to the top of the SD card. If the card has a `switch` folder already, let them be merged.
+The card should then look like this:
+
+```text
+switch/3dnewland/
+  3dnewland.nro
+  user/game.3ds
+  user/nl/recomp-android/libnl_aot.so
+  user/nl/recomp-android/module.json
+```
+
+The name `recomp-android` is right: the Switch runs the same translated code as 3DNewLand's Android version.
+
+These files contain your copy of the game. They are for you only; please do not share them.
+
+## Playing
+
+Start the Homebrew Menu **with full memory**: hold R while you start any game, until the menu opens. Then choose **3DNewLand**. From the
+album the program does not get enough memory.
+
+While you play for the first time, new places can stutter for a moment, because the console prepares the shaders for them. It keeps them on
+the SD card, and the next time is smoother.
+
+| Button | What it does |
+| --- | --- |
+| Left stick or D-pad | move |
+| A or B | jump. In menus, A confirms and B goes back |
+| X or Y | run, throw, use a power-up |
+| L, R, ZL or ZR | crouch; in the air: ground pound |
+| Right stick | turn the camera |
+| + | pause |
+| - | use the stocked item |
+| + and - together | settings |
+| - and R | quick save |
+| - and L | quick load |
+| Press the right stick | fast-forward while held |
+
+To leave, open the settings and choose **Return to Homebrew Menu**, twice to confirm. Save in the game first.
+
+While the game runs, the processor is set to 1785 MHz instead of 1020 MHz, and in handheld mode the graphics chip to 460 MHz. Both are
+speeds the system uses itself. They go back when you leave.
+
+## Settings
+
+Press **+** and **-** together. The game stands still while the settings are open.
+
+**Game**
+
+| Setting | Meaning |
+| --- | --- |
+| Language | the language of the game's text, as far as your version of the game has several. Changes at the next start |
+| 3DS mode | both screens as on the 3DS, one above the other. Changes at the next start |
+| Credits | the projects this port is made with |
+| Return to Homebrew Menu | ends the game |
+
+**Display**
+
+| Setting | Meaning |
+| --- | --- |
+| Video preset: Recommended | 3x resolution (720p) at 30 FPS. This is the standard |
+| Video preset: Minimum | 2x resolution (480p) at 30 FPS, and saves power |
+| More video options | resolution, frame rate, colors and more, one by one. More than Recommended can be too much for the console |
+| The HUD and More HUD options | what the game shows at the edges, where, and how large |
+
+If a setting makes the game unplayable, delete `switch/3dnewland/user/nl/settings.ini` on the SD card. The next start uses the standard
+settings again.
+
+## Saves and logs
+
+Everything is in `switch/3dnewland/user` on the SD card:
+
+| Folder or file | What it is |
+| --- | --- |
+| `native-save` | your saves. Keep a copy of your own |
+| `states` | quick saves. They only work with the build they were made with |
+| `nl/settings.ini` | your settings |
+| `shaders` | finished shaders. Can be deleted; the console makes them again |
+| `logs` | one log for each start, the newest ten |
+
+## Building a new version
+
+```sh
+git pull
+bash build-linux.sh
+```
+
+The script only builds what has changed. Then copy the `switch` folder to the SD card again and replace the files there. Your saves and
+settings stay. Quick saves from the older build no longer load, so save in the game before you change versions.
+
+If you downloaded a ZIP, unpack the new one into a new folder and start the script there.
+
+## Options
+
+Without options the script asks for everything. With options it can run without questions, for example:
+
+```sh
+bash build-linux.sh --game "/path/to/game.3ds" --output ~/switch-card --yes
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--game FILE` | your game file |
+| `--output FOLDER` | folder for the finished files. It can be the SD card itself |
+| `--jobs NUMBER` | how many files are compiled at once. Less needs less memory |
+| `--yes` | installs without asking, takes the standard answers and replaces an earlier build in the folder |
+| `--check` | only shows what is installed |
+| `--help` | lists the options |
+| `--remove` | only for `build-immutable.sh`: deletes the container with everything installed in it |
+
+Even with `--yes`, the first run can ask for your password.
+
+## If something goes wrong
+
+The last lines on the screen say what happened. Starting the script again is safe: it goes on with what is still missing.
+
+| Message or problem | What to do |
+| --- | --- |
+| A part is `MISSING` | Start the script again without `--check` and agree to install it |
+| `That file is encrypted` | The script needs a decrypted file |
+| `The file is not complete` | Copy or dump it again |
+| `This is not Super Mario 3D Land` or `Another revision, or a modified or damaged dump?` | Compare your file with [the list of versions](#what-you-need) |
+| `That is not a file the game can be made from` | It has to be a `.3ds`, `.cci` or `.cxi` file. A `.cia` file does not work |
+| `That file is compressed` | Decompress it first, for example with the 3DS emulator Azahar |
+| `wrong checksum` | The download was incomplete or changed, and was deleted. Start again |
+| `The build tools cannot work in a folder with…` | Move the project to a folder with a plain name |
+| `The project is on a Windows drive…` | Move the project into your Linux home folder |
+| `Your devkitPro has the compiler…` | Yours is older than the one this version is made with. Agree to the update |
+| `Killed` or `out of memory` | Start again with `--jobs 1` |
+| `This Linux keeps its system read-only…` | Use [`build-immutable.sh`](#linux-with-a-read-only-system) |
+| `The container could not be made` or `does not start` | Start `bash build-immutable.sh --remove`, then try again |
+| The game does not start on the console | Compare the SD card with [the list above](#putting-it-on-the-sd-card), and start with full memory (hold R) |
+
+For a problem with the build, the file `logs/switch-build.log` in the project's folder has the details. For a problem on the console, use the
+newest file in `switch/3dnewland/user/logs` on the SD card, and say where in the game you were. Both can contain names of your folders; the
+build log's often include your user name.
+
+## What gets installed, and how to remove it
+
+| What | Where | Size |
+| --- | --- | --- |
+| devkitPro: the compiler and the Switch libraries | `/opt/devkitpro` | about 0.7 GB |
+| From your system: CMake, Ninja, Meson, Mako, Bison, Flex, Patch, XZ, pkg-config, Binutils, Which, glslang, and if missing Python, `curl`, `wget`, `tar`, `gzip` and `ca-certificates` | your system | up to 0.6 GB, depending on what is there |
+| Zig, Capstone, Vulkan headers and the graphics driver | `.deps` in the project | about 0.6 GB |
+| Build files and the finished folder | `build` in the project | about 0.6 GB |
+
+With `build-immutable.sh`, devkitPro and the programs are in the container `3dswitchland-build` instead, which takes about 1.2 GB. It stays
+there for the next build.
+
+To remove everything, delete the project's folder. Remove devkitPro only if you do not build other homebrew with it:
+
+- **Ubuntu and Debian:** `sudo apt remove devkitpro-pacman`, then delete `/opt/devkitpro`.
+- **Fedora:** `sudo pacman -Rns $(pacman -Qq)`, then `sudo dnf remove pacman`. The first command removes everything that was installed with
+  `pacman`; on Fedora that is normally only devkitPro.
+- **Read-only systems:** `bash build-immutable.sh --remove`, before you delete the project's folder.
+
+## What has been tested
+
+The script:
+
+| System | State |
+| --- | --- |
+| Ubuntu | Complete, on a fresh Ubuntu 24.04 (Intel/AMD), from installing to the finished folder |
+| Fedora | Complete, on a fresh Fedora 45 (Intel/AMD), from installing to the finished folder |
+| Linux with a read-only system | `build-immutable.sh` complete with Podman, from installing to the finished folder, but on Ubuntu. **Not run on a read-only system yet**, and not with Docker |
+| Windows with WSL | **Not run yet** |
+| Linux on Arm processors | **Not run yet** |
+
+- The European version was built as a `.3ds` and as a `.cxi` file. The other four versions were not built with this script yet.
+- The fresh systems were containers. They contain less than an installed system does, so nothing was there by accident.
+- From the same game file, every system made exactly the same translated code as the build that runs on the Switch.
+- devkitPro always installs its newest compiler, 16.2.0 in these tests. The versions that ran on a console so far were made with 16.1.0.
+
+The program on the console: see [State of the port](README.md#state-of-the-port).
+
+## Building by hand
+
+The script runs these steps; you need them only for changes to the port. They expect the tools from the table above, and Zig and Capstone
+in `.deps/kit`, where the script puts them.
+
+```sh
+export DEVKITPRO=/opt/devkitpro
+
+# the game's code
+python3 repo/tools/nl/recomp/build_module.py --dump game.3ds --user build/game/mine --kit "$PWD/.deps/kit" --target android-arm64
+
+# the graphics driver, into .deps/mesa/prefix
+bash tools/mesa.sh
+
+# the program, build/switch1/3dnewland.nro
+cmake -S repo/native -B build/switch1 -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_TOOLCHAIN_FILE=/opt/devkitpro/cmake/Switch.cmake \
+    -DNL_SWITCH_MESA="$PWD/.deps/mesa/prefix" -DNL_VULKAN_HEADERS="$PWD/.deps/Vulkan-Headers-1.4.341/include"
+cmake --build build/switch1
+```
+
+`build/switch1/3dnewland.elf` belongs to the program with the same build; keep it to read crash reports.

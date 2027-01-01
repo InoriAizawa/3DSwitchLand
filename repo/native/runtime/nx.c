@@ -322,7 +322,19 @@ void nl_nx_game_end(void) {
     fflush(NULL);
     nl_nx_clocks_restore();
     nx_to_menu();        /* back to the homebrew loader, which starts its menu (nx_end.c); it returns when that cannot be done */
-    svcExitProcess();    /* the whole program ended at once, its threads with it: the HOME menu */
+    nx_home();
+}
+/* Closed to the HOME menu. The system is asked for it, as a program's own "exit" does: one that just ends its process
+   (svcExitProcess) is taken for one that crashed. That only when it is not done within 5 s */
+void nx_home(void) {
+    Service *self = appletGetServiceSession_SelfController();
+    if (serviceIsActive(self)) {
+        const Result r = serviceDispatch(self, 0);   /* ISelfController's Exit (libnx's _appletSelfExit) */
+        if (R_SUCCEEDED(r)) for (int i = 0; i < 50; i++) svcSleepThread(100000000LL);
+        char line[120]; const int w = snprintf(line, sizeof line, "[end] the system did not close the program (0x%x): its process ended\n", r);
+        nx_log_line(line, (size_t)w);
+    }
+    svcExitProcess();
 }
 
 /* ---- memory ---- */
@@ -853,6 +865,8 @@ void nx_files_close(void) {
     romfsExit();
     if (g_nxlink >= 0) socketExit();
 }
+/* what is still open of the system's services but libnx's own (__appExit closes those): SDL's battery, the clocks */
+void nx_services_close(void) { for (int i = 0; i < 8; i++) { psmExit(); clkrstExit(); pcvExit(); } }   /* (counted; more do nothing) */
 /* A mapping of heap memory as a program's own undone, a piece at a time: the system takes only one kind of memory at once */
 static int unmap(uint8_t *at, void *src, size_t bytes, const char *what) {
     for (size_t o = 0; o < bytes;) {

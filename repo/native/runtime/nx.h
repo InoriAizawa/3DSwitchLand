@@ -60,6 +60,8 @@ void nx_gl_finish(void);
 void nx_image(uint64_t *lo, uint64_t *hi);
 void nx_log_line(const char *line, size_t n);
 void nx_files_close(void);
+void nx_services_close(void);
+void nx_home(void) __attribute__((noreturn));   /* closed to the HOME menu */
 int  nx_unmap_all(void);
 /* A [memory] line in the log: the heap (all of it, what malloc took from it and what it holds now), at `when` */
 void nl_nx_memory_line(const char *when);

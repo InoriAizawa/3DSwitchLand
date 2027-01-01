@@ -4,15 +4,15 @@
  * The homebrew loader (nx-hbloader) starts hbmenu.nro when a program returns to it, in the same process: it unmaps the
  * program's code and loads the next one over its heap. So nothing of this one may be left: a thread still running would
  * run from memory that is gone, and a page still lent out (a thread's stack, the 3DS's memory, the graphics driver's
- * buffers) stops the loader with an error screen. svcExitProcess has none of that, and goes to the HOME menu instead.
+ * buffers) stops the loader with an error screen. Closed to the HOME menu instead, a program may leave all of that.
  *
  * The program's threads were never made to end: the game's, the GX worker, the shader compiler, the sound, the log's
  * writer and the driver's wait for work for ever. Nearly all of their waits and sleeps end in four functions of libnx,
  * which the linker sends here (--wrap: CMakeLists.txt). Once the end has begun, a thread that comes to one of them, or
  * is woken in it, ends there. Then the mappings are undone, the graphics service is closed (the system gives the
  * driver's memory back, as when a program is closed), and the heap is looked through page by page. Only when nothing is
- * left does it return to the loader; else, or when it takes too long, the process is ended, to the HOME menu, and the log
- * says what was left. */
+ * left does it return to the loader; else, or when it takes too long, the program is closed to the HOME menu (nx.c
+ * nx_home), and the log says what was left. */
 #include "nx.h"
 #include <malloc.h>
 #include <stdarg.h>
@@ -191,8 +191,9 @@ static void guard(void *arg) {   /* the HOME menu after all when a step waits fo
     (void)arg;
     for (int i = 0; i < 200; i++) { if (__atomic_load_n(&g_guard_off, __ATOMIC_SEQ_CST)) return; __real_svcSleepThread(50000000LL); }
     say("no end to it after 10 s (%s): closed, to the HOME menu", __atomic_load_n(&g_at, __ATOMIC_SEQ_CST));
-    svcExitProcess();
+    nx_home();
 }
+static void guard_end(void) { __atomic_store_n(&g_guard_off, 1, __ATOMIC_SEQ_CST); threadWaitForExit(&g_guard); threadClose(&g_guard); }
 static void at(const char *what) { __atomic_store_n(&g_at, what, __ATOMIC_SEQ_CST); }
 
 static int threads_end(void) {
@@ -232,18 +233,17 @@ static int threads_end(void) {
 }
 
 /* whether every page from lo to hi is plain memory again, with nothing else holding it (what was only uncached for the
-   GPU is made plain here); the heap's (heap), or this program's own image */
+   GPU is made plain here: the loader's mapping and unmapping take neither); the heap's (heap), or this program's own image */
 static int plain(u64 lo, u64 hi, int heap, int tell) {
     int bad = 0;
     for (u64 a = lo; a < hi;) {
         MemoryInfo mi = { 0 }; u32 page;
         if (R_FAILED(svcQueryMemory(&mi, &page, a)) || !mi.size) return 0;
         const u64 from = mi.addr > lo ? mi.addr : lo, to = mi.addr + mi.size < hi ? mi.addr + mi.size : hi;
-        int held = mi.device_refcount || mi.ipc_refcount || (mi.attr & ~MemAttr_IsUncached);
-        if (heap) {
-            held = held || (mi.type & 0xff) != MemType_Heap || mi.perm != Perm_Rw;
-            if (!held && mi.attr & MemAttr_IsUncached) held = R_FAILED(svcSetMemoryAttribute((void *)from, to - from, MemAttr_IsUncached, 0));
-        }
+        /* (as the system's own checks: unmapping the image minds every attribute but "permission locked", using the heap all) */
+        int held = mi.device_refcount || mi.ipc_refcount || (mi.attr & ~(MemAttr_IsUncached | (heap ? 0 : MemAttr_IsPermissionLocked)));
+        if (heap) held = held || (mi.type & 0xff) != MemType_Heap || mi.perm != Perm_Rw;
+        if (!held && mi.attr & MemAttr_IsUncached) held = R_FAILED(svcSetMemoryAttribute((void *)from, to - from, MemAttr_IsUncached, 0));
         if (held && bad++ < 6 && tell)
             say("still held: %llx, %llu KiB (kind %x, attributes %x, access %x, the GPU's %u, the system's %u)", (unsigned long long)from,
                 (unsigned long long)((to - from) >> 10), mi.type & 0xff, mi.attr, mi.perm, mi.device_refcount, mi.ipc_refcount);
@@ -265,18 +265,25 @@ void nx_to_menu(void) {
     at("the 3DS's memory and its code"); if (nx_unmap_all()) return;
     at("the picture"); nwindowClose(nwindowGetDefault());
     at("the graphics service"); for (int i = 0; i < 64; i++) nvExit();   /* (counted: one for each nvInitialize; more do nothing) */
-    at("the memory");
-    int ok = 0;   /* (the system gives the driver's back in its own time) */
-    for (int i = 0; i < 150 && !(ok = plain(lo, hi, 1, 0)); i++) __real_svcSleepThread(20000000LL);
-    if (!ok) { plain(lo, hi, 1, 1); return; }
+    /* The guard first: its own stack is memory of the heap, lent out for as long as it runs, so the look through the heap
+       found that and nothing else, every time (2027-01-01, opening-8: closed to the HOME menu). What follows waits for nothing
+       without an end of its own. */
+    guard_end();
     u64 image_lo, image_hi; nx_image(&image_lo, &image_hi);
-    if (!plain(image_lo, image_hi, 0, 1)) return;
-    at("the last thread"); __atomic_store_n(&g_guard_off, 1, __ATOMIC_SEQ_CST); threadWaitForExit(&g_guard); threadClose(&g_guard);
-    const s64 now = thread_count();
-    if (now >= 0 && g_threads_before >= 0 && now > g_threads_before) { say("%lld threads, %lld at the start", (long long)now, (long long)g_threads_before); return; }
-    if (!plain(lo, hi, 1, 1)) return;
+    int ok = 0; s64 now = -1;   /* (the system gives the driver's memory back, and counts an ended thread out, in its own time) */
+    for (int i = 0; i < 150 && !ok; i++) {
+        if (i) __real_svcSleepThread(20000000LL);
+        now = thread_count();
+        ok = !(now >= 0 && g_threads_before >= 0 && now > g_threads_before) && plain(lo, hi, 1, 0) && plain(image_lo, image_hi, 0, 0);
+    }
+    if (!ok) {
+        plain(lo, hi, 1, 1); plain(image_lo, image_hi, 0, 1);
+        say("not back to the Homebrew Menu: %lld threads, %lld at the start", (long long)now, (long long)g_threads_before);
+        return;
+    }
     say("nothing left (%lld threads, %lld at the start; %llu MiB looked through) after %u ms: back to the Homebrew Menu", (long long)now,
         (long long)g_threads_before, (unsigned long long)((hi - lo) >> 20), (unsigned)(armTicksToNs(armGetSystemTick() - t0) / 1000000));
+    nx_services_close();
     nx_files_close();   /* (the log too: a file left open for writing stays locked for the next program) */
     if (g_main_mask) svcSetThreadCoreMask(CUR_THREAD_HANDLE, g_main_core, (u32)g_main_mask);
     if (g_main_prio >= 0) svcSetThreadPriority(CUR_THREAD_HANDLE, (u32)g_main_prio);

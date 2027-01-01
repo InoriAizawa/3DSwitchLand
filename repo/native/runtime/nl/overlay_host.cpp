@@ -6,15 +6,18 @@
 #include <SDL.h>
 #include <imgui.h>
 #include <vulkan/vulkan.h>
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cmath>
 #include <condition_variable>
 #include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <mutex>
 #include <string>
 #include <thread>
+#include <vector>
 #include "ini.h"
 #include "mods.h"
 #include "nl.h"
@@ -758,9 +761,48 @@ extern "C" int nl_overlay_event(const SDL_Event* e, float sx, float sy) {
     }
 }
 
+/// A test: PWR_TEST_BUTTONS="20:back+start,22:down,24.5:a": the gamepad's buttons (SDL's names) pressed for a tenth of a
+/// second, so many seconds after the first frame, as SDL's own events: the menu, which PWR_TEST_PAD (the game's) never sees.
+static void TestButtons() {
+    struct Press { double at; int button; bool down; };
+    static const double start = Now();
+    static std::vector<Press> presses = [] {
+        std::vector<Press> out;
+        const char* e = std::getenv("PWR_TEST_BUTTONS");
+        for (std::string rest = e ? e : ""; !rest.empty();) {
+            const std::size_t end = rest.find(',');
+            const std::string one = rest.substr(0, end);
+            rest = end == std::string::npos ? "" : rest.substr(end + 1);
+            const std::size_t colon = one.find(':');
+            if (colon == std::string::npos) continue;
+            const double at = std::atof(one.c_str());
+            double n = 0;   // (the buttons of one press come down one after the other, as fingers do)
+            for (std::string names = one.substr(colon + 1); !names.empty(); n += .03) {
+                const std::size_t plus = names.find('+');
+                const int button = SDL_GameControllerGetButtonFromString(names.substr(0, plus).c_str());
+                names = plus == std::string::npos ? "" : names.substr(plus + 1);
+                if (button == SDL_CONTROLLER_BUTTON_INVALID) continue;
+                out.push_back({at + n, button, true});
+                out.push_back({at + .15, button, false});
+            }
+        }
+        std::stable_sort(out.begin(), out.end(), [](const Press& a, const Press& b) { return a.at < b.at; });
+        return out;
+    }();
+    static std::size_t next = 0;
+    for (; next < presses.size() && Now() - start >= presses[next].at; ++next) {
+        SDL_Event e{};
+        e.type = presses[next].down ? SDL_CONTROLLERBUTTONDOWN : SDL_CONTROLLERBUTTONUP;
+        e.cbutton.button = static_cast<Uint8>(presses[next].button);
+        e.cbutton.state = presses[next].down ? SDL_PRESSED : SDL_RELEASED;
+        SDL_PushEvent(&e);
+    }
+}
+
 /// Each presented frame, before drawing: the game's frame count (the FPS counter) and the overlay's actions.
 extern "C" void nl_overlay_frame(void) {
     using Kind = NL::OverlayAction::Kind;
+    TestButtons();
     {   // the pictures shown: frame interpolation's while it makes them (frame_interp.c), else the game's frames
         NL::FrameRate::game_frames.store(fi_enabled() && !video_stereo() ? g_fi_pictures : g_gsp_top_frames,
                                          std::memory_order_relaxed);

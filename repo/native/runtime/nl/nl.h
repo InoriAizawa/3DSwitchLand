@@ -206,6 +206,8 @@ void nl_bottom_frame(void);
    slots). Only while the HUD shows. input.c then holds the tap nl_injected_touch gives (1 while it lasts; a missile
    tap ends when R, in the buttons the game gets, comes up). */
 void nl_trigger(int which);
+/* 3DSwitchLand: the buttons that take the game past the title it starts with (screen.cpp): A, for a moment, once */
+uint32_t nl_title_start(void);
 /* 3DNewLand: the course's touch-screen controls on buttons (screen.cpp): the game's Select taps the stocked item's
    ring, the D-pad's Left and Right tap the camera's turn arrows, while the touch screen shows the course's HUD and no
    menu. *buttons loses the Select it took (the game pauses on Select too); 1 while a tap lasts, at *x, *y. */

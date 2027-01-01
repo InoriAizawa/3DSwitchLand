@@ -71,7 +71,7 @@ void Arrow(ImDrawList* draw, ImVec2 c, float s, int dir, ImU32 col) {
     else draw->AddTriangleFilled(tip, top, low, col);
 }
 
-enum class Kind { Plain, Arrows, Switch, Check, Radio, Action, Progress };
+enum class Kind { Plain, Arrows, Switch, Check, Radio, Action, Progress, Fold };
 struct Shape {
     Kind kind = Kind::Plain;
     bool on = false;          // a switch's, a check's or a radio's state
@@ -159,6 +159,7 @@ Did Row(const char* label, const std::string& value, const char* explained, cons
         for (const ImGuiKey key : right) r |= ImGui::IsKeyPressed(key);
         if (!off && (l || r)) {
             if (look.kind == Kind::Switch) did.step = r != look.on ? 2 : did.step;   // (left: off, right: on, as its sides)
+            else if (look.kind == Kind::Fold) did.step = r != look.on ? 2 : did.step;   // (left: closed, right: open)
             else if (look.kind == Kind::Arrows) did.step = l ? -1 : 1;
             else if (look.place && (l ? look.place > 1 : look.place < look.count)) did.step = l ? -1 : 1;
         }
@@ -267,6 +268,14 @@ Did Row(const char* label, const std::string& value, const char* explained, cons
         const std::string v = Shrink(Bold, &vpx, 13.f * k, value, bw);
         const ImVec2 z = Measure(Bold, vpx, v.c_str());
         Look::Text(draw, Bold, vpx, {vx + (vw - z.x) * .5f, p.y + 4.f * k}, lit ? ink : Color(White), v.c_str());
+        break;
+    }
+    case Kind::Fold: {   // (pointing down: more below; up: to put away)
+        const ImU32 col = lit ? ink : Color(White, .9f * a);
+        const float s = 8.f * k, d = look.on ? -1.f : 1.f;
+        const ImVec2 c{vx + vw * .5f, cy}, point{c.x, c.y + d * s * .6f}, one{c.x - s, c.y - d * s * .6f}, two{c.x + s, one.y};
+        if (look.on) draw->AddTriangleFilled(point, two, one, col);
+        else draw->AddTriangleFilled(one, two, point, col);
         break;
     }
     default:
@@ -486,6 +495,11 @@ bool Number(const char* label, int* value, int low, int high, int step, int stan
 
 bool Action(const char* label, const std::string& value, const char* explained) {
     return Row(label, value, explained, {.kind = Kind::Action}).step == 2;
+}
+bool Fold(const char* label, bool* open, const char* explained) {
+    if (Row(label, {}, explained, {.kind = Kind::Fold, .on = *open}).step != 2) return false;
+    *open = !*open;
+    return true;
 }
 bool Check(const char* label, bool on, const std::string& value, const char* explained) {
     return Row(label, value, explained, {.kind = Kind::Check, .on = on}).step == 2;

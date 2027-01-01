@@ -4313,7 +4313,11 @@ int PlayWithoutLauncher(const char* how) {
         std::fprintf(stderr, "launcher: the game cannot start yet (the game file, the native code or the saves folder): the launcher\n");
         return Launcher();
     }
+#ifdef __SWITCH__
+    const bool own_updates = false;   // (a new 3dnewland.nro is copied over this one)
+#else
     const bool own_updates = !UnderRecompLauncher();   // (RecompLauncher brings each release itself)
+#endif
     if (own_updates && UpdateWaiting()) {
         std::fprintf(stderr, "launcher: a newer release to install: the launcher\n");
         return Launcher();
@@ -4362,6 +4366,9 @@ int PlayWithoutLauncher(const char* how) {
 #ifndef __ANDROID__
 // Skip the launcher (PlayerSettings::skip_launcher, the launcher's Game tab), from the settings file
 bool SkipLauncher() {
+#ifdef __SWITCH__
+    return true;   // (3DSwitchLand, 2027-01-01, the user: "I want the game to launch right away": the start screen only when the game can't start)
+#endif
     return NlIni::File(Utf8(S.settings)).Bool("General", "skip_launcher", false);
 }
 #endif

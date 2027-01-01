@@ -3,17 +3,19 @@
 # Runs the Switch build in Ryujinx without a window. The test switches (PWR_...) go into user/env.txt on the emulator's
 # SD card; the program's log and pictures are copied to .deps/emu/runs/<tag>/.
 #   ARGS="--mute --scale=1"   more start arguments for the game        LAUNCHER=1   start the launcher instead of the game
+#   TITLE=1   started as the console starts it: no arguments, the settings there, past the title by itself (without it the
+#             title waits: the other tests press their buttons at set times)
 #   CS=PWR_X=1   read-backs by the port's own compute shader, as on the console (Ryujinx cannot run it: some pictures
 #                come out wrong), in place of the slower glReadPixels
 #   In the hand (1280x720), as Wonders Beyond's tests; DOCKED=1: in the dock (1920x1080). The emulator gives neither the
 #   console's speed: it has no clocks, its processor and graphics are this PC's.
 #   CARD=dist/<name>   a finished SD card folder as it is (a copy; its own program, settings and code), <nro> ignored,
-#                      from the launcher, Play pressed after 5 s
+#                      started as the console starts it
 set -u
 P=$(cd "$(dirname "$0")/.." && pwd); E=$P/.deps/emu; D=$E/data
 if [ -n "${CARD:-}" ]; then
     D=$E/data-card; rm -rf "$D"; mkdir -p "$D/sdcard"; cp -r "$E"/data/{Config.json,bis,games,profiles,system} "$D/"
-    cp -r "$P/$CARD/switch" "$D/sdcard/"; set -- "$D/sdcard/switch/3dnewland/3dnewland.nro" "${@:2}" PWR_TEST_PLAY=5; LAUNCHER=1
+    cp -r "$P/$CARD/switch" "$D/sdcard/"; set -- "$D/sdcard/switch/3dnewland/3dnewland.nro" "${@:2}"; TITLE=1
 fi
 APP=$D/sdcard/switch/3dnewland; U=$APP/user
 nro=$(readlink -f "$1"); secs=$2; tag=$3; shift 3
@@ -25,8 +27,10 @@ if [ -z "${CARD:-}" ]; then
     cp "$nro" "$APP/3dnewland.nro"
     mkdir -p "$U/nl/recomp-android"; cp -u "$P"/user/nl/recomp-android/* "$U/nl/recomp-android/"
 fi
+[ -n "${TITLE:-}" ] || set -- NL_TITLE_START=0 "$@"
 for e in PWR_NX_NO_FONT=1 PWR_GL_SHOT_WIDE=1 ${CS:-PWR_GL_READPIXELS=1} "$@"; do echo "$e"; done >> "$U/env.txt"
-if [ -z "${LAUNCHER:-}" ]; then
+if [ -n "${LAUNCHER:-}" ]; then echo --launcher > "$U/switch-args.txt"
+elif [ -z "${TITLE:-}" ]; then
     { echo --direct; echo "--game=user/$(basename "$rom")"; for a in ${ARGS:-}; do echo "$a"; done; } > "$U/switch-args.txt"
 fi
 export SDL_VIDEODRIVER=offscreen SDL_VIDEO_DRIVER=offscreen SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy

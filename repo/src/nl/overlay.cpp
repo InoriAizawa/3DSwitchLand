@@ -398,6 +398,8 @@ void Overlay::SetVisible(bool show) {
     // Input goes back to the game only once the closing button is released (InputBridge).
     if (show) {
         Presentation::block_game_input = true;
+        std::scoped_lock lock{mutex};
+        player.menu_found = true;   // (kept with the settings when it closes)
     }
     if (!show) {
         // Persist anything changed while the menu was open.
@@ -694,7 +696,8 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
     ImGui::NewFrame();
     if (!launching) {
         DrawPreload(w, h);
-        DrawHint(h);
+        if (SimpleMenu()) DrawMenuTip(w, h);
+        else DrawHint(h);
     }
     if (!show) {
         DrawControlHints(w, h);

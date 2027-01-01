@@ -431,6 +431,7 @@ void input_sample(PadFrame *out) {
        the world map before it takes either. There the circle pad's digital Left and Right (WASD, the arrows, a pad's
        D-pad under the right stick option) are the D-pad's; the analog stick still moves the map. */
     if (dx && !mouse_aim && nl_station_map()) { btn |= dx > 0 ? B_RIGHT : B_LEFT; cx = 0; }
+    btn |= nl_title_start();   /* the title the game starts with goes by itself (nl/screen.cpp) */
     if (nl_input_blocked()) { btn = 0; cx = cy = 0; }   /* Samus Returns' touch navigation has the pad (nl/compositor.cpp) */
     if (cx > 0x28) btn |= B_CRIGHT; if (cx < -0x28) btn |= B_CLEFT;
     if (cy > 0x28) btn |= B_CUP;    if (cy < -0x28) btn |= B_CDOWN;

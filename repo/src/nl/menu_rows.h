@@ -33,6 +33,9 @@ bool Number(const char* label, float* value, float low, float high, float step, 
 bool Number(const char* label, int* value, int low, int high, int step, int standard, const char* format, const char* explained);
 /// Something to do; true when chosen
 bool Action(const char* label, const std::string& value, const char* explained);
+/// Rows kept out of sight until asked for: chosen, it opens or closes (`open`), right opens it, left closes it. The caller
+/// draws what is in it, a step in (Indent), while it is open.
+bool Fold(const char* label, bool* open, const char* explained);
 /// An item to turn on or off (a mod), or one of several (a log); true when chosen, and the caller changes it
 bool Check(const char* label, bool on, const std::string& value, const char* explained);
 bool Radio(const char* label, bool on, const std::string& value, const char* explained);

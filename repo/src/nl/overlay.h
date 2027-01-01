@@ -34,6 +34,18 @@ inline constexpr std::array<const char*, 4> HudFromKeys{"hud_text_from", "hud_nu
 /// settings.ini's names for the HUD's pieces (PlayerSettings::hud_place)
 inline constexpr std::array<const char*, 6> HudKeys{"hud_coins", "hud_item", "hud_time", "hud_course", "hud_medals", "hud_lives"};
 
+/// 3DSwitchLand, the Switch's menu (menu_simple.cpp): two pages with little on them, the rest of their options behind a
+/// row that opens, two video presets, the credits; no start screen before the game, which goes past its title by itself
+/// (screen.cpp nl_title_start). NL_SIMPLE_MENU=1: the same menu elsewhere, to look at it.
+inline bool SimpleMenu() {
+#ifdef __SWITCH__
+    return true;
+#else
+    static const bool on = std::getenv("NL_SIMPLE_MENU") != nullptr;
+    return on;
+#endif
+}
+
 /// Options of the single-screen presentation, saved in user/nl/settings.ini.
 struct PlayerSettings {
     bool widescreen = true;
@@ -65,6 +77,7 @@ struct PlayerSettings {
     float menu_backdrop = .5f; ///< How dark the game behind the touch-screen menus is (nl_overlay_place)
     bool control_hints = true;  ///< Help text beside the pause menu, file select and touch mode
     float menu_scale = 1.f;   ///< The settings' size (menu_look.h): .7..1.3, 1 = laid out for the whole view
+    bool menu_found = false;  ///< 3DSwitchLand: the menu has been opened once, so the start no longer says how (DrawMenuTip)
     bool show_fps = false;
     int frame_rate = 60; ///< One of FrameRate::Choices (nl/frame_rate.h)
     // 3dnewland's picture (EmulatorSettings::bloom_option, hdr_option)
@@ -601,6 +614,13 @@ private:
     void PageMods(Edit& m);
     void PageTextures(Edit& m);
     void PageCheats(Edit& m);
+    // The Switch's two pages in their place (menu_simple.cpp, SimpleMenu), made of those pages' parts
+    void SimpleGame(Edit& m);
+    void SimpleDisplay(Edit& m);
+    void SimpleCredits();
+    void DisplayRows(Edit& m);   ///< The Display page under its Video preset
+    void HudShowRow(Edit& m);
+    void HudRows(Edit& m);       ///< The HUD page under its Show the HUD
     void PageReport(Edit& m);   ///< A bug report, sent to GitHub with a play session's log
     void RestartRow(const char* why);
     void SyncRows(const LauncherSnapshot& launcher);   ///< Save sync, only while it is on
@@ -621,6 +641,7 @@ private:
     void DrawControlHints(float width, float height);
     void DrawMenu(bool appearing);
     void DrawHint(float height);
+    void DrawMenuTip(float width, float height);   ///< 3DSwitchLand: how the menu opens, until it has been opened once
     void DrawPreload(float width, float height);   ///< (#32) the start's pipeline preload, with a bar
     void DrawCoopState(float width, bool menu);
     void DrawFps(float width, float height, bool menu);
@@ -656,6 +677,7 @@ private:
     bool fonts_fitted = false;
     double previous_time = 0.0;
     int tab = 0;
+    bool credits = false;      ///< SimpleMenu: the Game page shows the credits
     bool page_fresh = false;   ///< The settings' page starts from its top again
     Screen screen = Screen::Settings;
     bool was_visible = false;

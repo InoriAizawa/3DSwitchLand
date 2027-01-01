@@ -221,6 +221,7 @@ set(NL_NATIVE_SOURCES
   runtime/nl/save_sync.cpp runtime/recomp_saves/recomp_saves_client.cpp runtime/recomp_saves/recomp_saves_sync.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/overlay.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_look.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_rows.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_settings.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_simple.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_start.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_files.S
   ${SHO}/pica.vert.inc ${SHO}/pica_vs.vert.inc ${SHO}/pica.frag.inc
   ${SHO}/present.vert.inc ${SHO}/present.frag.inc

@@ -263,6 +263,14 @@ bool HudGrid(std::array<int, 6>& place) {
 void Overlay::RestartRow(const char* why) {
     Rows::Words(why, Tone::Good);
     Rows::Indent(1);
+    if (SimpleMenu()) {   // (the Switch's program cannot start itself again: nx.c nl_nx_game_end)
+        if (Rows::Action((std::string("Close the game##") + why).c_str(), {}, "Closes the game; open it again for the change. What you haven't saved in the game is lost.")) {
+            Act(Kind::Player);
+            Act(Kind::Quit);
+        }
+        Rows::Indent(-1);
+        return;
+    }
     if (Rows::Action((std::string("Restart now##") + why).c_str(), {}, "Starts the game again. What you haven't saved in the game, or with Quick save, is lost.")) {
         Act(Kind::Restart);
         SetVisible(false);
@@ -464,15 +472,6 @@ void Overlay::PageCoop(Edit& m) {
 void Overlay::PageDisplay(Edit& m) {
     PlayerSettings& p = m.player;
     EmulatorSettings& e = m.emulator;
-    const LauncherSnapshot& l = m.launcher;
-    // (3DS mode sets the rows about the view's shape: they wait while it is on)
-    const bool original = l.active ? p.original_3ds : Presentation::original.load(std::memory_order_relaxed);
-    const auto on_off = [&](const char* label, bool& value, bool standard, const char* explained) {
-        const bool changed = Rows::Switch(label, &value, standard, explained);
-        m.player_changed |= changed;
-        return changed;
-    };
-
     Rows::Section("Picture");
     if (e.deck_preset) {
         // msr2ds measured on a Steam Deck OLED (2026-11-03, Samus Returns): 3x, the Deck's own 720p, left 40% of the GPU
@@ -514,8 +513,23 @@ void Overlay::PageDisplay(Edit& m) {
             m.emulator_changed = m.player_changed = true;
         }
     }
+    DisplayRows(m);
+}
+
+void Overlay::DisplayRows(Edit& m) {
+    PlayerSettings& p = m.player;
+    EmulatorSettings& e = m.emulator;
+    const LauncherSnapshot& l = m.launcher;
+    const bool simple = SimpleMenu();   // (the Switch: without what its screen and its OpenGL don't have, 30 FPS and 3x its defaults)
+    // (3DS mode sets the rows about the view's shape: they wait while it is on)
+    const bool original = l.active ? p.original_3ds : Presentation::original.load(std::memory_order_relaxed);
+    const auto on_off = [&](const char* label, bool& value, bool standard, const char* explained) {
+        const bool changed = Rows::Switch(label, &value, standard, explained);
+        m.player_changed |= changed;
+        return changed;
+    };
     const int resolutions = std::clamp(e.max_resolution + 1, 2, static_cast<int>(ResolutionNames.size()));
-    m.emulator_changed |= Rows::Choice("Internal resolution", &e.resolution, ResolutionNames.data(), resolutions, 4,
+    m.emulator_changed |= Rows::Choice("Internal resolution", &e.resolution, ResolutionNames.data(), resolutions, simple ? 3 : 4,
                                        "How finely the game is drawn before it's fitted to the window, in steps of the 3DS's 240 lines. Higher is "
                                        "sharper and asks more of the graphics card.");
     if (e.aniso_option) {
@@ -529,7 +543,7 @@ void Overlay::PageDisplay(Edit& m) {
     if (e.performance_options) {
         static constexpr const char* names[] = {"FSR 1 (sharper)", "Linear (lighter)"};
         int filter = e.fsr ? 0 : 1;
-        if (Rows::Choice("Upscaling", &filter, names, 2, 0, "How the picture is fitted to the window's size: FSR 1 sharpens it on the way, linear is "
+        if (Rows::Choice("Upscaling", &filter, names, 2, simple ? 1 : 0, "How the picture is fitted to the window's size: FSR 1 sharpens it on the way, linear is "
                                                             "one plain stretch.")) {
             e.fsr = filter == 0;
             m.emulator_changed = true;
@@ -548,7 +562,15 @@ void Overlay::PageDisplay(Edit& m) {
         const auto& choices = FrameRate::Choices;
         int rate = std::min(static_cast<int>(std::find(choices.begin(), choices.end(), p.frame_rate) - choices.begin()),
                             static_cast<int>(FrameRateNames.size()) - 1);
-        if (Rows::Choice("Frame rate", &rate, FrameRateNames.data(), static_cast<int>(FrameRateNames.size()), 1,
+        if (simple) {   // (its screen has 60 pictures a second at most)
+            static constexpr const char* names[] = {"30 FPS", "60 FPS"};
+            rate = std::min(rate, 1);
+            if (Rows::Choice("Frame rate", &rate, names, 2, 0, "The game's own 30, or 60: the pictures in between are made here, which takes more of the "
+                                                               "console, so that not every place keeps up.")) {
+                p.frame_rate = choices[static_cast<std::size_t>(rate)];
+                m.player_changed = true;
+            }
+        } else if (Rows::Choice("Frame rate", &rate, FrameRateNames.data(), static_cast<int>(FrameRateNames.size()), 1,
                          "The game runs at 30; the pictures in between are made here, so that everything moves smoothly. \"Your display's\" "
                          "is the refresh rate of the display the game is on.") &&
             rate < static_cast<int>(choices.size())) {
@@ -560,7 +582,7 @@ void Overlay::PageDisplay(Edit& m) {
     on_off("Show FPS", p.show_fps, false, "The frames shown each second, at the top of the picture.");
 
     Rows::Section("Screen");
-    m.emulator_changed |= Rows::Switch("Fullscreen", &e.fullscreen, false, "The whole screen instead of a window. F11 changes it too.");
+    if (!simple) m.emulator_changed |= Rows::Switch("Fullscreen", &e.fullscreen, false, "The whole screen instead of a window. F11 changes it too.");
     if (original) {
         Rows::Words(l.active ? "3DS mode is on (Game page): it shows the 3DS's 5:3 view, so the shape of the view waits until it's off."
                              : "In 3DS mode (Game page): it shows the 3DS's 5:3 view, so the shape of the view waits until it's off.", Tone::Warn);
@@ -572,7 +594,7 @@ void Overlay::PageDisplay(Edit& m) {
         p.ultrawide = p.ultrawide && p.widescreen;
         p.fill_16_10 = p.fill_16_10 && p.widescreen;
     }
-    if (e.ultrawide_option) {
+    if (e.ultrawide_option && !simple) {
         if (on_off("Ultrawide (up to 32:9)", p.ultrawide, true, "In play, a window wider than 16:9 shows more of the level. It needs Widescreen (16:9), "
                                                                 "which it turns on.")) {
             p.widescreen = p.widescreen || p.ultrawide;
@@ -662,7 +684,7 @@ void Overlay::PageDisplay(Edit& m) {
             }
         }
     }
-    if (e.stereo_option) {   // stereoscopic 3D (#17), the presenter's (video.c) with Vulkan only
+    if (e.stereo_option && !simple) {   // stereoscopic 3D (#17), the presenter's (video.c) with Vulkan only
         const bool vulkan = e.renderer_active != 2;
         Rows::Section("3D");
         Rows::BeginDisabled(!vulkan);
@@ -684,7 +706,7 @@ void Overlay::PageDisplay(Edit& m) {
         }
     }
     if (e.performance_options) {
-        Rows::Section("For slower computers");
+        Rows::Section(simple ? "Performance" : "For slower computers");
         m.emulator_changed |= Rows::Switch("Power-saving waits", &e.power_saving, PowerSavingDefault(),
                                            "While the game waits (for the next frame, for the graphics), it sleeps instead of checking in a loop: more of a "
                                            "slow processor for the game, and on a handheld or laptop more power for the graphics. On by default with 4 "
@@ -706,7 +728,7 @@ void Overlay::PageDisplay(Edit& m) {
             m.emulator_changed = true;
         }
         if (!l.active && e.texture_detail != e.texture_detail_running) RestartRow("Restart the game to load the packs at this size.");
-        if (e.renderer_option) {
+        if (e.renderer_option && !simple) {
             static constexpr const char* apis[] = {"Automatic", "Vulkan", "OpenGL"};
             m.emulator_changed |= Rows::Choice("Graphics API", &e.renderer, apis, 3, 0,
                                                e.renderer_active == 2
@@ -726,10 +748,23 @@ void Overlay::PageHud(Edit& m) {
     }
     Rows::BeginDisabled(original);
     Rows::Section("In a course");
+    HudShowRow(m);
+    Rows::EndDisabled();
+    HudRows(m);
+}
+
+void Overlay::HudShowRow(Edit& m) {
+    PlayerSettings& p = m.player;
     // (#19) each piece of a course's HUD hidden or moved, as A Link Between Screens' HUD tab: all of them here
     m.player_changed |= Rows::Switch("Show the HUD", &p.show_hud, true,
                                      "The coins, the stored item, the time, the course's number, the Star Medals and the lives in a course. Off: the "
                                      "picture alone. The world map and the menus keep theirs.");
+}
+
+void Overlay::HudRows(Edit& m) {
+    PlayerSettings& p = m.player;
+    const bool original = m.launcher.active ? p.original_3ds : Presentation::original.load(std::memory_order_relaxed);
+    Rows::BeginDisabled(original);
     if (!original && p.show_hud) {
         m.player_changed |= HudGrid(p.hud_place);
         if (Rows::Action("Default places", {}, "Every piece back where the game has it.")) {
@@ -739,13 +774,14 @@ void Overlay::PageHud(Edit& m) {
         m.player_changed |= Rows::Number("HUD size", &p.hud_size, .5f, 1.5f, .05f, 1.f, "%.2f",
                                          "How large the coins, the time and the rest of a course's HUD are, times the game's own size.");
     }
-    if (m.emulator.ultrawide_option) {
+    if (m.emulator.ultrawide_option && !SimpleMenu()) {
         m.player_changed |= Rows::Switch("HUD within 16:9", &p.hud_within_16_9, false,
                                          "In a view wider than 16:9 (21:9, 32:9), the coins, the time and the rest of the game's HUD keep to the edges of "
                                          "its middle 16:9 instead of the window's.");
     }
     Rows::EndDisabled();
-    HudPictures(m.player.hud_from, m.player_changed);
+    // (the Switch's menu: once there are any to choose; they are added on a PC)
+    if (!SimpleMenu() || Presentation::hud_worlds.load(std::memory_order_relaxed)) HudPictures(m.player.hud_from, m.player_changed);
     Rows::BeginDisabled(original);
     Rows::Section("The game's menus");
     m.player_changed |= Rows::Number("Size", &p.panel_scale, .5f, 1.f, .05f, 1.f, "%.2f",
@@ -1213,15 +1249,21 @@ bool Overlay::DrawSettings(Edit& m, bool appearing) {
 
     // The tabs: the open one on a white plate that slides to it, the buttons that change them at their ends
     static constexpr const char* names[TabCount] = {"Game", "Co-op", "Display", "HUD", "Controls", "Mods", "Textures", "Cheats", "Report"};
-    const int count = l.report_tab ? TabCount : TabCount - 1;
-    if (tab >= count) tab = 0;
+    // The pages there are, in their order: on the Switch the two that menu_simple.cpp fills
+    int pages[TabCount], count = 0;
+    for (int i = 0; i < TabCount; ++i) {
+        if (SimpleMenu() ? i == TabGame || i == TabDisplay : i != TabReport || l.report_tab) pages[count++] = i;
+    }
+    if (std::find(pages, pages + count, tab) == pages + count) tab = pages[0];
     const int was = tab;
+    int at = static_cast<int>(std::find(pages, pages + count, tab) - pages);
+    if (appearing) credits = false;
     if (!busy) {
         const auto pressed = [](std::initializer_list<ImGuiKey> keys) {
             return std::any_of(keys.begin(), keys.end(), [](ImGuiKey key) { return ImGui::IsKeyPressed(key, false); });
         };
-        if (pressed({ImGuiKey_GamepadL1, ImGuiKey_Q, ImGuiKey_PageUp})) tab = (tab + count - 1) % count;
-        if (pressed({ImGuiKey_GamepadR1, ImGuiKey_E, ImGuiKey_PageDown})) tab = (tab + 1) % count;
+        if (pressed({ImGuiKey_GamepadL1, ImGuiKey_Q, ImGuiKey_PageUp})) at = (at + count - 1) % count;
+        if (pressed({ImGuiKey_GamepadR1, ImGuiKey_E, ImGuiKey_PageDown})) at = (at + 1) % count;
     }
     std::string left, right;
     TabButtons(&left, &right);
@@ -1231,7 +1273,7 @@ bool Overlay::DrawSettings(Edit& m, bool appearing) {
     float px = 22.f * k, total = 0.f, widths[TabCount], places[TabCount];
     for (;; px -= k) {   // (all of them on the bar: smaller words if need be)
         total = -gap;
-        for (int i = 0; i < count; ++i) total += (widths[i] = Measure(Bold, px, names[i]).x + pad * 2.f) + gap;
+        for (int i = 0; i < count; ++i) total += (widths[i] = Measure(Bold, px, names[pages[i]]).x + pad * 2.f) + gap;
         if (total <= room || px <= 10.f * k) break;
     }
     float x = (x0 + x1 - total) * .5f;
@@ -1243,23 +1285,25 @@ bool Overlay::DrawSettings(Edit& m, bool appearing) {
         places[i] = x;
         ImGui::SetCursorScreenPos({x, 0.f});
         ImGui::PushID(i);
-        if (ImGui::InvisibleButton("##tab", {widths[i], bar})) tab = i;
-        if (ImGui::IsItemHovered() && i != tab) draw->AddRectFilled({x, y}, {x + widths[i], y + plate}, Color(White, .18f), plate * .5f);
+        if (ImGui::InvisibleButton("##tab", {widths[i], bar})) at = i;
+        if (ImGui::IsItemHovered() && i != at) draw->AddRectFilled({x, y}, {x + widths[i], y + plate}, Color(White, .18f), plate * .5f);
         ImGui::PopID();
         x += widths[i] + gap;
     }
     ImGui::PopItemFlag();
+    tab = pages[at];
+    if (tab != was) credits = false;
     static float plate_x = -1.f, plate_w = 0.f, plate_k = 0.f;   // (in the box's units, so that a resized window doesn't send it sliding)
-    const float want_x = (places[tab] - x0) / k, want_w = widths[tab] / k;
+    const float want_x = (places[at] - x0) / k, want_w = widths[at] / k;
     if (appearing || plate_k != k) plate_x = want_x, plate_w = want_w, plate_k = k;
     plate_x += (want_x - plate_x) * Ease();
     plate_w += (want_w - plate_w) * Ease();
     const float plate_at = x0 + plate_x * k;
     draw->AddRectFilled({plate_at, y}, {plate_at + plate_w * k, y + plate}, Color(White), plate * .5f);
     for (int i = 0; i < count; ++i) {
-        const ImVec2 z = Measure(Bold, px, names[i]);
-        const bool on = i == tab && std::fabs(plate_at - places[i]) < widths[i] * .5f;
-        Look::Text(draw, Bold, px, {places[i] + pad, y + (plate - z.y) * .5f}, Color(on ? RedBar : White), names[i]);
+        const ImVec2 z = Measure(Bold, px, names[pages[i]]);
+        const bool on = i == at && std::fabs(plate_at - places[i]) < widths[i] * .5f;
+        Look::Text(draw, Bold, px, {places[i] + pad, y + (plate - z.y) * .5f}, Color(on ? RedBar : White), names[pages[i]]);
     }
 
     // The open page
@@ -1268,9 +1312,13 @@ bool Overlay::DrawSettings(Edit& m, bool appearing) {
     const float top = bar + 28.f * k, bottom = size.y - 50.f * k;
     ImGui::SetCursorScreenPos({x0 + 36.f * k, top});
     ImGui::BeginChild("##page", {box - 72.f * k, bottom - top}, ImGuiChildFlags_NavFlattened, ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar);
-    Rows::Begin(names[tab], fresh);
+    Rows::Begin(credits ? "Credits" : names[tab], fresh);
     TouchPage();
-    switch (tab) {
+    if (SimpleMenu()) {
+        if (credits) SimpleCredits();
+        else if (tab == TabGame) SimpleGame(m);
+        else SimpleDisplay(m);
+    } else switch (tab) {
     case TabGame: PageGame(m); break;
     case TabCoop: PageCoop(m); break;
     case TabDisplay: PageDisplay(m); break;
@@ -1293,7 +1341,7 @@ bool Overlay::DrawSettings(Edit& m, bool appearing) {
     back->AddRectFilledMultiColor({0.f, size.y - 76.f * k}, {size.x, size.y - 46.f * k}, Color(shade, 0.f), Color(shade, 0.f), Color(shade, .88f), Color(shade, .88f));
     back->AddRectFilled({0.f, size.y - 46.f * k}, size, Color(shade, .88f));
     struct Prompt { std::string a, b; const char* label; };
-    const Prompt prompts[] = {{"up", "down", "Choose"}, {"left", "right", "Change"}, {left, right, "Tabs"}, {Button("{Back}"), {}, l.active ? "Back" : "Close"}};
+    const Prompt prompts[] = {{"up", "down", "Choose"}, {"left", "right", "Change"}, {left, right, "Tabs"}, {Button("{Back}"), {}, l.active || credits ? "Back" : "Close"}};
     const float lpx = 20.f * k, py = size.y - 12.f * k - cap;
     x = x1 - 36.f * k;
     for (int i = static_cast<int>(std::size(prompts)) - 1; i >= 0; --i) {
@@ -1320,7 +1368,7 @@ bool Overlay::DrawSettings(Edit& m, bool appearing) {
     // settings.ini): kept, so the Video preset row's Custom brings them back after a preset replaced them
     PlayerSettings& p = m.player;
     const EmulatorSettings& e = m.emulator;
-    if (VideoPresetOf(p, e) < 0 &&
+    if (!SimpleMenu() && VideoPresetOf(p, e) < 0 &&
         (!p.custom_video || p.custom_resolution != e.resolution || p.custom_aniso != e.aniso ||
          p.custom_fsr != e.fsr || p.custom_frame_rate != p.frame_rate ||
          p.custom_wide_culling != p.wide_culling || p.custom_power_saving != e.power_saving)) {
@@ -1339,6 +1387,11 @@ bool Overlay::DrawSettings(Edit& m, bool appearing) {
         for (const ImGuiKey key : {ImGuiKey_GamepadFaceDown, ImGuiKey_Escape, ImGuiKey_GamepadBack, ImGuiKey_GamepadStart}) {
             close |= ImGui::IsKeyPressed(key, false);
         }
+    }
+    if (close && credits) {   // (out of the credits first)
+        credits = false;
+        page_fresh = true;
+        close = false;
     }
     return !close;
 }

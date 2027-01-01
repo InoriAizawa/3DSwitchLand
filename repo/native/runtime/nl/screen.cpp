@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 #include "nl.h"
+#include "nl/overlay.h"
 #include "nl/presentation.h"
 #include "nl/cheats.h"
 #include "cpu.h"
@@ -441,6 +442,34 @@ extern "C" int nl_overlay_place(float place[4], float* dim) {
 extern "C" int nl_title_prompt(void) {
     static const int off = [] { const char* e = std::getenv("PWR_NL_OVERLAY"); return e != nullptr; }();   // (the tests of the menus)
     return !off && !P::original.load(std::memory_order_relaxed) && TitleShown() == 1 ? 1 : 0;
+}
+// 3DSwitchLand: the game goes past its title by itself when it starts (2027-01-01, the user: "I don't want the game to hold
+// until you hit A"): A is pressed for the player once the title waits for it, and again should it not have been taken.
+// Only the title the game starts with: one the player goes back to waits as ever. The buttons pressed now (input.c).
+// NL_TITLE_START=0 leaves the title to the player, 1 does it where the full menu is.
+extern "C" uint32_t nl_title_start(void) {
+    constexpr uint32_t kA = 1u << 0;
+    static const bool on = [] { const char* e = std::getenv("NL_TITLE_START"); return e ? std::atoi(e) != 0 : NL::SimpleMenu(); }();
+    static enum { Waiting, Up, Pressed, Done } state = on ? Waiting : Done;
+    static double since = 0, seen = 0;   // this state, and the title
+    static bool pressed = false;
+    if (state == Done) return 0;
+    const double now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+    if (TitleShown() == 1) {
+        seen = now;
+        if (state == Waiting) state = Up, since = now;
+    } else if (state != Waiting && now - seen > .7) {
+        std::fprintf(stderr, "nl: past the title%s\n", pressed ? " by itself" : "");
+        state = Done;
+        return 0;
+    }
+    if (state == Up) {
+        if (nl_overlay_visible()) since = now;   // (the settings are open over it: after them)
+        else if (now - since > .25) state = Pressed, since = now, pressed = true;
+    } else if (state == Pressed && now - since > 1.5) {
+        state = Up, since = now;
+    }
+    return state == Pressed && now - since < .15 ? kA : 0;
 }
 extern "C" int nl_title_prompt_draw(float x0, float x1) { return x1 - x0 > .24f && x1 - x0 < .34f && std::fabs(x0 + x1) < .5f ? 1 : 0; }   // (it bounces)
 extern "C" void nl_title_prompt_place(float along, float place[4]) {

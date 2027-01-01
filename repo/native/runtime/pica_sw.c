@@ -2491,6 +2491,11 @@ void pica_sw_draw(int indexed) {
     draw_debug(n, topo, idx, 1);
     SEC(SEC_GL);
     if (pica_vk_enabled()) { pica_vk_draw(vcache, vlist_index, vlist_slot, nvlist, idx, n, topo); return; }
+    {   /* the touch screen's backdrop, "Press A" alone on the title, the course HUD's looking pass (pica.c), as pica_gl.c and
+           pica_vk.c: without it the whole touch screen stood on the title (2027-01-01) */
+        extern int pica_overlay_skip(const Vtx *shaded, const uint32_t *slots, uint32_t count);
+        if (pica_overlay_skip(vcache, vlist_slot, nvlist)) return;
+    }
     Vtx *vb = vcache;
     ntris = 0;
     #define V(i) (&vb[idx[i]])

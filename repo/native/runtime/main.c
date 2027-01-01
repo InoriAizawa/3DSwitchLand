@@ -1444,7 +1444,7 @@ int main(int argc, char **argv) {
     { extern void pica_vk_saves_wait(void); pica_vk_saves_wait(); }   /* a shader cache save under way lands first */
     if (vk_diag_lost_where()) gpu_lost_end(how, 1);   /* (no shutdown: the driver may never let go of it) */
 #ifdef __SWITCH__
-    /* The Switch: the program ends here, its graphics as they are, as when it is closed from the HOME menu. Taking them
+    /* The Switch: back to the Homebrew Menu, or the whole program ended (nx_end.c), its graphics as they are: taking them
        apart waited for ever for the threads that still draw with them (2027-01-01: "Close the game" in the menu) */
     coop_net_shutdown();
     recomp_saves_finish();

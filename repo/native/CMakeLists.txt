@@ -124,12 +124,19 @@ elseif (NL_SDL2_SOURCE AND NOT TARGET SDL2::SDL2)
     add_subdirectory(${NL_SDL2_SOURCE} ${CMAKE_CURRENT_BINARY_DIR}/sdl2 EXCLUDE_FROM_ALL)
     add_library(SDL2::SDL2 ALIAS SDL2-static)
 endif()
+# The Switch: a folder with lib/libEGL.a, libGLESv2.a and libglapi.a to link in place of devkitPro's, built by this port's
+# tools/mesa.sh: the same Mesa, which also keeps the finished shaders on the SD card
+set(NL_SWITCH_MESA "" CACHE PATH "The Switch: an OpenGL driver with the shader cache (empty: devkitPro's)")
 if (NINTENDO_SWITCH AND NOT TARGET SDL2::SDL2)
+    set(NL_MESA_LIB ${DEVKITPRO}/portlibs/switch/lib)
+    if (NL_SWITCH_MESA)
+        set(NL_MESA_LIB ${NL_SWITCH_MESA}/lib)
+    endif()
     # devkitPro's SDL 2 (switch-sdl2), with Mesa's EGL and OpenGL for its windows
     add_library(SDL2::SDL2 INTERFACE IMPORTED)
     set_target_properties(SDL2::SDL2 PROPERTIES
         INTERFACE_INCLUDE_DIRECTORIES ${DEVKITPRO}/portlibs/switch/include/SDL2
-        INTERFACE_LINK_LIBRARIES "${DEVKITPRO}/portlibs/switch/lib/libSDL2.a;${DEVKITPRO}/portlibs/switch/lib/libEGL.a;${DEVKITPRO}/portlibs/switch/lib/libglapi.a;${DEVKITPRO}/portlibs/switch/lib/libdrm_nouveau.a;stdc++")
+        INTERFACE_LINK_LIBRARIES "${DEVKITPRO}/portlibs/switch/lib/libSDL2.a;${NL_MESA_LIB}/libEGL.a;${NL_MESA_LIB}/libglapi.a;${DEVKITPRO}/portlibs/switch/lib/libdrm_nouveau.a;stdc++")
 endif()
 if (NOT TARGET SDL2::SDL2)   # inside the main build the system SDL2 may already be found
     find_package(SDL2 REQUIRED)
@@ -239,11 +246,18 @@ if (ANDROID)
 elseif (NINTENDO_SWITCH)
     # The Switch: 3dnewland.nro, which Atmosphere's homebrew menu starts (runtime/nx.c: the user folder beside it,
     # the native code built on a PC for Android loaded as it is, the start again with other arguments for Play)
-    add_executable(3dnewland ${NL_NATIVE_SOURCES} runtime/nx.c)
+    add_executable(3dnewland ${NL_NATIVE_SOURCES} runtime/nx.c runtime/nx_end.c)
     target_compile_options(3dnewland PRIVATE -ffp-contract=off)
     # every thread may run on each of the program's cores (nx.c __wrap_pthread_create)
     # (--wrap=rename: over a file that is there, which the Switch's own refuses: nx.c __wrap_rename)
     target_link_options(3dnewland PRIVATE "LINKER:--wrap=pthread_create" "LINKER:--wrap=rename" "LINKER:--wrap=fchmod" "LINKER:--wrap=chmod")
+    # the program's threads end when it does, for the way back to the Homebrew Menu (nx_end.c)
+    target_link_options(3dnewland PRIVATE "LINKER:--wrap=svcSleepThread" "LINKER:--wrap=__syscall_cond_wait" "LINKER:--wrap=__syscall_cond_wait_recursive"
+                                          "LINKER:--wrap=__syscall_thread_create" "LINKER:--wrap=__syscall_thread_join")
+    if (NL_SWITCH_MESA)
+        target_compile_definitions(3dnewland PRIVATE NL_SWITCH_MESA)
+        target_include_directories(3dnewland PRIVATE ${NL_SWITCH_MESA}/include/nl)
+    endif()
     # OpenGL contexts that share their objects: devkitPro's EGL drops eglCreateContext's share_context (nx.c)
     target_link_options(3dnewland PRIVATE "LINKER:--wrap=st_create_context")
     # the driver's lists of what its compute shaders use, which grew with each picture (nx.c)

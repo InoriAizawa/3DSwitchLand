@@ -254,6 +254,7 @@ void dsp_close_wav(void) {   /* also main.c, which ends without atexit on Linux 
     fclose(wavf); wavf = NULL;
 }
 
+void dsp_device_close(void) { if (adev) { SDL_CloseAudioDevice(adev); adev = 0; } }   /* (nx_end.c: its thread and its memory with it) */
 static void audio_open(void) {
     static int done; if (done) return; done = 1;
     const char *w = getenv("PWR_DSP_WAV");

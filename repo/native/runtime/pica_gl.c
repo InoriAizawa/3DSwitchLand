@@ -1341,6 +1341,24 @@ static void link_program(GLuint prog) {
 #endif
     glLinkProgram(prog);
 }
+#ifdef NL_SWITCH_MESA
+#include <mesa_switch.h>
+/* The driver's own shader cache (tools/mesa.sh): how the programs made since the last line came to be, for the log */
+static void driver_cache_line(const char *when) {
+    static uint64_t was[MESA_SWITCH_STAT_COUNT]; uint64_t now[MESA_SWITCH_STAT_COUNT] = { 0 }, d[MESA_SWITCH_STAT_COUNT];
+    mesa_switch_get_stats(now, MESA_SWITCH_STAT_COUNT);
+    if (now[MESA_SWITCH_LINKS] == was[MESA_SWITCH_LINKS]) return;
+    for (int i = 0; i < MESA_SWITCH_STAT_COUNT; i++) { d[i] = now[i] - was[i]; was[i] = now[i]; }
+#define D(x) ((unsigned long long)d[MESA_SWITCH_##x])
+#define MS(x) (d[MESA_SWITCH_##x] / 1e6)
+    fprintf(stderr, "shaders: %s: %llu programs, %llu of them read from the SD card (%.1f ms each, linking and compiling together); machine code: %llu made, %llu read; "
+            "the card: %llu reads %.0f ms, %llu writes %.0f ms (%llu KiB), %llu damaged, %llu dropped\n", when, D(LINKS), D(LINKS_FROM_CACHE),
+            (MS(LINK_NS) + MS(GLSL_COMPILE_NS)) / (double)d[MESA_SWITCH_LINKS], D(NVC0_TRANSLATES) - D(NVC0_CACHE_HITS), D(NVC0_CACHE_HITS),
+            D(CACHE_GETS), MS(CACHE_GET_NS), D(CACHE_PUTS), MS(CACHE_PUT_NS), D(CACHE_PUT_BYTES) >> 10, D(CACHE_CORRUPT), D(CACHE_PUTS_DROPPED));
+#undef D
+#undef MS
+}
+#endif
 /* makes program i, from its binary if it has one (no compiling), else from its shaders. On the compile thread each
    fragment shader is compiled once and kept for the next programs; here: on the GX thread, in its own context (prog_now) */
 static void make_program(int i, int here) {
@@ -1459,6 +1477,12 @@ void *pica_gl_compiler(void *arg) {
     for (;;) {
         pthread_mutex_lock(&jq_lock);
         while (jq_head == jq_tail) {
+#ifdef NL_SWITCH_MESA
+            {   /* once all that was asked for is made, then at most every 10 s */
+                static double told; static int first = 1;
+                if (first || prof_now() - told >= 10000.0) { pthread_mutex_unlock(&jq_lock); driver_cache_line(first ? "at the start" : "since then"); told = prof_now(); first = 0; pthread_mutex_lock(&jq_lock); if (jq_head != jq_tail) break; }
+            }
+#endif
             if (atomic_load(&cache_dirty) && prof_now() - last_save >= 5000.0) {   /* idle: the cache saved */
                 pthread_mutex_unlock(&jq_lock); cache_save(); last_save = prof_now(); pthread_mutex_lock(&jq_lock); continue;
             }
@@ -1469,6 +1493,9 @@ void *pica_gl_compiler(void *arg) {
         }
         const int i = jq[jq_head]; jq_head = (jq_head + 1) % (MAX_PROG + 1);
         pthread_mutex_unlock(&jq_lock);
+#ifdef __SWITCH__
+        { extern void nl_nx_thread_point(void); nl_nx_thread_point(); }   /* (with programs left to make, it waits for nothing) */
+#endif
         if (!atomic_exchange(&progs[i].taken, 1)) make_program(i, 0);   /* (not if the GX thread could not wait for it) */
     }
     return NULL;
@@ -1519,6 +1546,9 @@ int pica_gl_init(void) {
     state = 0;
     if (vgl_renderer_bind()) { fprintf(stderr, "pica_gl: no context for the renderer\n"); return -1; }
     owner = pthread_self();
+#ifdef NL_SWITCH_MESA
+    fprintf(stderr, "shaders: the driver's file of them: %s\n", mesa_switch_shader_cache_status());
+#endif
     prof_on = getenv("PWR_GL_PROF") != NULL; { extern int g_sw_prof_on; g_sw_prof_on = prof_on; }
     if (getenv("PWR_GL_DEBUG")) {
         typedef void (APIENTRY *Callback)(GLenum, GLenum, GLuint, GLenum, GLsizei, const GLchar *, const void *);
@@ -1546,6 +1576,9 @@ int pica_gl_init(void) {
     sampler_parameterfv = (void (APIENTRY *)(GLuint, GLenum, const GLfloat *))SDL_GL_GetProcAddress("glSamplerParameterfv");
     if (nl_gl_version() >= 41 || nl_gl_has("GL_ARB_get_program_binary")) {
         GLint formats = 0; glGetIntegerv(0x87FE /* GL_NUM_PROGRAM_BINARY_FORMATS */, &formats);
+#ifdef __SWITCH__
+        formats = 0;   /* (the driver's own file has them, tools/mesa.sh: here they would be written twice, and this file whole each time) */
+#endif
         if (formats > 0) {
             get_program_binary = (void (APIENTRY *)(GLuint, GLsizei, GLsizei *, GLenum *, void *))SDL_GL_GetProcAddress("glGetProgramBinary");
             program_binary = (void (APIENTRY *)(GLuint, GLenum, const void *, GLsizei))SDL_GL_GetProcAddress("glProgramBinary");

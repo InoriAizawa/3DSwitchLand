@@ -259,15 +259,30 @@ bool HudGrid(std::array<int, 6>& place) {
 
 } // namespace
 
+/// Back to the Homebrew Menu (runtime/nx_end.c), on a second press: a row among the others, and what is not saved is lost
+void Overlay::LeaveRow(const char* id) {
+    static std::string asked;   // the row pressed once, and when
+    static double since = 0.0;
+    const double now = ImGui::GetTime();
+    const bool sure = asked == id && now - since < 5.0;
+    const std::string label = std::string(sure ? "Press again to leave the game" : "Return to Homebrew Menu") + "###leave" + id;
+    if (!Rows::Action(label.c_str(), {}, "Ends the game and goes back to the Homebrew Menu. What you haven't saved in the game is lost.")) return;
+    if (!sure) {
+        asked = id;
+        since = now;
+        return;
+    }
+    asked.clear();
+    Act(Kind::Player);
+    Act(Kind::Quit);
+}
+
 /// "Restart the game" where a setting waits for it, with a row that does it
 void Overlay::RestartRow(const char* why) {
     Rows::Words(why, Tone::Good);
     Rows::Indent(1);
-    if (SimpleMenu()) {   // (the Switch's program cannot start itself again: nx.c nl_nx_game_end)
-        if (Rows::Action((std::string("Close the game##") + why).c_str(), {}, "Closes the game; open it again for the change. What you haven't saved in the game is lost.")) {
-            Act(Kind::Player);
-            Act(Kind::Quit);
-        }
+    if (SimpleMenu()) {   // (the Switch's program does not start itself again: back to where it is started from)
+        LeaveRow(why);
         Rows::Indent(-1);
         return;
     }

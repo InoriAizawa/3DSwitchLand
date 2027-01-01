@@ -65,6 +65,7 @@ static int g_nxlink = -1;
 void nl_nx_start(int *argc, char ***argv) {
     if (__nxlink_host.s_addr && R_SUCCEEDED(socketInitializeDefault())) g_nxlink = nxlinkStdio();
     romfsInit();   /* the .nro's own files: sysdata/ (the open-source system archives, sysdata.c, SDL's base path) */
+    nx_end_start();   /* (what the loader gave, for the way back to it: nx_end.c) */
     core_mask_init();   /* the main thread as the others (__wrap_pthread_create): priority 59, any core, core 0 first */
     svcSetThreadPriority(CUR_THREAD_HANDLE, NX_THREAD_PRIO);
     svcSetThreadCoreMask(CUR_THREAD_HANDLE, 0, (u32)g_core_mask);
@@ -80,6 +81,7 @@ void nl_nx_start(int *argc, char ***argv) {
     }
     mkdir(g_root, 0777);
     if (chdir(g_root)) fprintf(stderr, "native: could not enter %s\n", g_root);
+    setenv("MESA_SHADER_CACHE_DIR", "user/shaders", 0);   /* (tools/mesa.sh's driver keeps its finished shaders there; devkitPro's does not ask) */
     if (*argc < 1) {   /* a loader that gives not even the program's name (an emulator) */
         static char *only[2]; only[0] = g_nro; only[1] = NULL; *argc = 1; *argv = only;
     }
@@ -258,42 +260,6 @@ void nl_android_perf_thread(void) {}
 void nl_android_perf_guest(int begin) { (void)begin; }
 void nl_android_perf_frame(int which, int64_t target_ns, int64_t work_ns) { (void)which; (void)target_ns; (void)work_ns; }
 
-/* pthread_detach: libnx has none (newlib's then returns ENOSYS, and std::thread::detach throws: the program ended at
-   the first detached thread, 3DNewLand's font scan). A detached thread is kept in a list that a thread of its own looks
-   at every 250 ms, closing those that have ended (their stack freed), as pthread_join does (libnx's
-   __syscall_thread_join: a struct __pthread_t is its Thread and the start routine's result, from __libnx_alloc). */
-#define NX_DETACHED_MAX 256
-static Thread *g_detached[NX_DETACHED_MAX];
-static int g_detached_n;
-static Mutex g_detached_lock;
-static Thread g_reaper;
-extern void __libnx_free(void *p);
-static void reaper(void *arg) {
-    (void)arg;
-    for (;;) {
-        svcSleepThread(250000000LL);
-        mutexLock(&g_detached_lock);
-        for (int i = 0; i < g_detached_n; ) {
-            if (R_SUCCEEDED(waitSingleHandle(g_detached[i]->handle, 0))) {   /* (it has ended) */
-                threadClose(g_detached[i]);
-                __libnx_free(g_detached[i]);
-                g_detached[i] = g_detached[--g_detached_n];
-            } else i++;
-        }
-        mutexUnlock(&g_detached_lock);
-    }
-}
-struct __pthread_t;
-int __syscall_thread_detach(struct __pthread_t *t) {
-    static int started;
-    mutexLock(&g_detached_lock);
-    if (!started && R_SUCCEEDED(threadCreate(&g_reaper, reaper, NULL, NULL, 0x4000, 0x2C, -2))) started = R_SUCCEEDED(threadStart(&g_reaper));
-    const int ok = g_detached_n < NX_DETACHED_MAX;
-    if (ok) g_detached[g_detached_n++] = (Thread *)t;   /* (else it stays: its memory not freed) */
-    mutexUnlock(&g_detached_lock);
-    return 0;
-}
-
 /* ---- clocks ---- */
 
 static u32 g_cpu_was, g_gpu_was;
@@ -355,7 +321,8 @@ void nl_nx_clocks_restore(void) {
 void nl_nx_game_end(void) {
     fflush(NULL);
     nl_nx_clocks_restore();
-    svcExitProcess();
+    nx_to_menu();        /* back to the homebrew loader, which starts its menu (nx_end.c); it returns when that cannot be done */
+    svcExitProcess();    /* the whole program ended at once, its threads with it: the HOME menu */
 }
 
 /* ---- memory ---- */
@@ -365,6 +332,7 @@ static uint8_t *g_guest;
 static uint8_t g_committed[(1u << 16) / 8];   /* a bit per 64 KiB of the 4 GiB */
 static pthread_mutex_t g_commit_lock = PTHREAD_MUTEX_INITIALIZER;
 static uint64_t g_committed_bytes;
+static struct { uint8_t *at; void *src; size_t bytes; } g_maps[512]; static int g_nmaps, g_maps_lost;   /* (undone at the end: nx_unmap_all) */
 
 static int chunk_on(uint32_t c) { return g_committed[c >> 3] >> (c & 7) & 1; }
 int nl_nx_guest_present(uint32_t addr) { return chunk_on(addr / GUEST_CHUNK); }
@@ -453,6 +421,8 @@ int nl_nx_guest_commit(uint32_t addr, size_t len) {
             r = -1;
             break;
         }
+        if (g_nmaps < (int)(sizeof g_maps / sizeof g_maps[0])) { g_maps[g_nmaps].at = g_guest + (uint64_t)c * GUEST_CHUNK; g_maps[g_nmaps].src = src; g_maps[g_nmaps++].bytes = bytes; }
+        else g_maps_lost++;
         for (uint32_t k = 0; k < n; k++) g_committed[(c + k) >> 3] |= (uint8_t)(1u << ((c + k) & 7));
         rt_pages_there(c * GUEST_CHUNK, bytes);
         g_committed_bytes += bytes;
@@ -867,6 +837,46 @@ void *nl_nx_jit_put(const void *code, size_t bytes, int reset) {
     void *at = (uint8_t *)(rw ? jitGetRwAddr(&g_jit) : jitGetRxAddr(&g_jit)) + g_jit_used;
     g_jit_used += room;
     return at;
+}
+
+/* ---- what the end needs (nx_end.c) ---- */
+
+/* OpenGL's lock let go of by a thread that ends with it */
+void nx_gl_leave(void) { while (mutexIsLockedByCurrentThread(&g_gl_lock.lock) && g_gl_lock.counter) rmutexUnlock(&g_gl_lock); }
+void nx_gl_finish(void) { void (*finish)(void) = (void (*)(void))eglGetProcAddress("glFinish"); if (finish && eglGetCurrentContext() != EGL_NO_CONTEXT) finish(); }
+void nx_image(uint64_t *lo, uint64_t *hi) { image_range(); *lo = g_image_lo; *hi = g_image_hi; }
+void nx_log_line(const char *line, size_t n) { if (g_direct_fd >= 0) { if (write(g_direct_fd, line, n) < 0) return; fsync(g_direct_fd); } }
+void nx_files_close(void) {
+    if (g_direct_fd >= 0) fsync(g_direct_fd);
+    g_direct_fd = -1;
+    for (int fd = 3; fd < 1024; fd++) close(fd);
+    romfsExit();
+    if (g_nxlink >= 0) socketExit();
+}
+/* A mapping of heap memory as a program's own undone, a piece at a time: the system takes only one kind of memory at once */
+static int unmap(uint8_t *at, void *src, size_t bytes, const char *what) {
+    for (size_t o = 0; o < bytes;) {
+        MemoryInfo mi = { 0 }; u32 page;
+        Result r = svcQueryMemory(&mi, &page, (u64)(uintptr_t)(at + o));
+        const u64 end = mi.addr + mi.size, left = bytes - o;
+        const size_t n = R_SUCCEEDED(r) && end > (u64)(uintptr_t)(at + o) && end - (u64)(uintptr_t)(at + o) < left ? (size_t)(end - (u64)(uintptr_t)(at + o)) : left;
+        if (R_SUCCEEDED(r)) r = svcUnmapProcessCodeMemory(own_process(), (u64)(uintptr_t)(at + o), (u64)(uintptr_t)src + o, n);
+        if (R_FAILED(r)) {
+            char line[200]; const int w = snprintf(line, sizeof line, "[end] %s at %p (%zu KiB) could not be given back: 0x%x\n", what, (void *)(at + o), n >> 10, r);
+            nx_log_line(line, (size_t)w);
+            return -1;
+        }
+        o += n;
+    }
+    return 0;
+}
+int nx_unmap_all(void) {
+    if (g_maps_lost) return -1;
+    if (g_jit_on > 0 && R_FAILED(jitClose(&g_jit))) return -1;
+    g_jit_on = -1;
+    for (size_t i = 0; i < sizeof g_libs / sizeof g_libs[0]; i++) if (g_libs[i]) { if (unmap(g_libs[i]->base, g_libs[i]->source, g_libs[i]->size, "the game's code")) return -1; g_libs[i] = NULL; }
+    while (g_nmaps) { g_nmaps--; if (unmap(g_maps[g_nmaps].at, g_maps[g_nmaps].src, g_maps[g_nmaps].bytes, "the 3DS's memory")) return -1; }
+    return 0;
 }
 
 /* ---- the crash report ---- */

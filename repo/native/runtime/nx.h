@@ -1,6 +1,6 @@
 /* The Switch's side of the program (nx.c): 3dnewland.nro, started from Atmosphere's homebrew menu. The launcher and
  * the game run one after the other in the same program (nl_nx_play: the Switch starts no second one); the end of either
- * goes back to the HOME menu. The user folder is beside the .nro
+ * goes back to the Homebrew Menu (nx_end.c), or to the HOME menu when that cannot be done. The user folder is beside the .nro
  * (sdmc:/switch/3dnewland/user), where a PC copies the game file and the native code (Build for Android: the same
  * AArch64 code, loaded by nx.c's own loader). The Switch also gives the functions of android.h that make sense there
  * (nl_android_root, nl_android_module, nl_android_relaunch, nl_android_open_url, nl_android_http, the performance
@@ -47,9 +47,20 @@ void rt_pages_there(uint32_t addr, uint64_t len);     /* (dispatch.cpp) memory w
 void nl_nx_unbuffered(FILE *f);
 size_t nl_nx_fread(void *dst, size_t n, FILE *f);
 size_t nl_nx_fwrite(const void *src, size_t n, FILE *f);
-/* The game's end: the clocks put back and the whole program ended at once, its threads with it (back to the HOME
-   menu). Does not return. */
+/* The game's end: the clocks put back, then back to the Homebrew Menu (nx_end.c) or, when something of the program would
+   be left behind, the whole of it ended at once (the HOME menu). Does not return. */
 void nl_nx_game_end(void);
+/* In a thread's loop that may not wait for a long time: the thread ends here once the program's end has begun */
+void nl_nx_thread_point(void);
+/* nx.c and nx_end.c between them */
+void nx_end_start(void);
+void nx_to_menu(void);
+void nx_gl_leave(void);
+void nx_gl_finish(void);
+void nx_image(uint64_t *lo, uint64_t *hi);
+void nx_log_line(const char *line, size_t n);
+void nx_files_close(void);
+int  nx_unmap_all(void);
 /* A [memory] line in the log: the heap (all of it, what malloc took from it and what it holds now), at `when` */
 void nl_nx_memory_line(const char *when);
 /* The memory this program may use and what it uses now, in bytes */

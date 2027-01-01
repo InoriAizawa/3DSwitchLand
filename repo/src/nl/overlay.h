@@ -623,6 +623,7 @@ private:
     void HudRows(Edit& m);       ///< The HUD page under its Show the HUD
     void PageReport(Edit& m);   ///< A bug report, sent to GitHub with a play session's log
     void RestartRow(const char* why);
+    void LeaveRow(const char* id);
     void SyncRows(const LauncherSnapshot& launcher);   ///< Save sync, only while it is on
     void ModRows(const ModsSnapshot& snapshot, std::vector<ModsSnapshot::Entry> ModsSnapshot::*list, OverlayAction::Kind toggle,
                  OverlayAction::Kind up, OverlayAction::Kind down);

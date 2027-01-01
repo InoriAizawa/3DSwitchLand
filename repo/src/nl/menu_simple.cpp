@@ -85,6 +85,9 @@ constexpr Credit Switch[] = {
     {"libnx", "ISC", "By the switchbrew authors. What homebrew uses to talk to the Switch's system.\n\ngithub.com/switchbrew/libnx"},
     {"devkitPro", "GPL", "By the devkitPro team. devkitA64, the compiler for the Switch, and the libraries built for it.\n\ndevkitpro.org"},
     {"Mesa", "MIT", "By the Mesa authors, with the nouveau driver and libdrm_nouveau. OpenGL on the Switch.\n\nmesa3d.org"},
+    {"SwitchWaker", "MIT", "By Pulpparty, depende3000 and contributors. Its changes to Mesa keep the finished shaders on the SD card, so that they are not "
+                           "made again at each start.\n\ngithub.com/centollOS/SwitchWaker"},
+    {"nx-hbloader", "ISC", "By the switchbrew authors. Starts the game, and takes you back to the Homebrew Menu.\n\ngithub.com/switchbrew/nx-hbloader"},
     {"SDL 2", "zlib", "By Sam Lantinga and contributors. The window, the controllers and the sound.\n\nlibsdl.org"},
 };
 constexpr Credit Libraries[] = {
@@ -148,6 +151,7 @@ void Overlay::SimpleGame(Edit& m) {
         credits = true;
         page_fresh = true;
     }
+    if (!l.active) LeaveRow("");
 }
 
 void Overlay::SimpleDisplay(Edit& m) {

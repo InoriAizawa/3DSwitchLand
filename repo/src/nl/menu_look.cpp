@@ -508,18 +508,6 @@ void DrawIcon(ImDrawList* draw, Icon icon, ImVec2 c, float z, ImU32 col) {
         line(-.42f, .44f, .16f, -.14f, .9f);
         break;
     }
-    case Icon::Discord: {
-        // (its right half, from the middle of the top round to the middle of the mouth)
-        static constexpr float half[][2] = {{0.f, -.29f}, {.13f, -.30f}, {.16f, -.36f}, {.33f, -.30f}, {.41f, -.15f}, {.46f, .06f},
-                                            {.47f, .23f}, {.38f, .30f}, {.27f, .35f}, {.21f, .25f}, {.11f, .275f}, {0.f, .285f}};
-        constexpr int n = static_cast<int>(std::size(half));
-        draw->PathClear();
-        for (int i = 0; i < n; ++i) draw->PathLineTo({c.x + half[i][0] * z, c.y + half[i][1] * z});
-        for (int i = n - 2; i > 0; --i) draw->PathLineTo({c.x - half[i][0] * z, c.y + half[i][1] * z});
-        draw->PathStroke(col, ImDrawFlags_Closed, t);
-        for (const float side : {-.165f, .165f}) draw->AddEllipseFilled({c.x + side * z, c.y + z * .02f}, {z * .08f, z * .095f}, col, 0.f, 16);
-        break;
-    }
     case Icon::Wrench:   // the game's code: brackets
         path({{-.2f, -.3f}, {-.44f, 0.f}, {-.2f, .3f}}, false);
         path({{.2f, -.3f}, {.44f, 0.f}, {.2f, .3f}}, false);

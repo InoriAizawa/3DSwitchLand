@@ -11,5 +11,6 @@ env SDL_VIDEODRIVER=${VIDEO:-offscreen} SDL_AUDIODRIVER=dummy PWR_GL_SHOT_TARGET
 echo "exit $?"
 grep -q 'using the software renderer' "$out/out.txt" && echo "NOTE: the 3D was drawn on the CPU, not with OpenGL as on the Switch"
 cp user/logs/*.log user/gl-shot-*.ppm "$out/" 2>/dev/null
-for f in "$out"/*.ppm; do [ -f "$f" ] && python3 -I -c "import sys; from PIL import Image; i=Image.open(sys.argv[1]); i=i.transpose(1); i.thumbnail((960,960)); i.save(sys.argv[1][:-3]+'png')" "$f" && rm "$f"; done
+upright=; case " $* " in *" PWR_GL_SHOT_MENU="*) upright=1;; esac   # (with the menu drawn in they come the right way up, without it upside down)
+for f in "$out"/*.ppm; do [ -f "$f" ] && python3 -I -c "import sys; from PIL import Image; i=Image.open(sys.argv[1]); i=i if sys.argv[2] else i.transpose(1); i.thumbnail((960,960)); i.save(sys.argv[1][:-3]+'png')" "$f" "$upright" && rm "$f"; done
 ls -la "$out"

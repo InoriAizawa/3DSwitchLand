@@ -131,7 +131,7 @@ inline const ImVec4 AccentHeld = Rgb(0xC43435);
 inline const ImVec4 Gold = Rgb(0xF9BC1B);          // the cursor's ring
 inline const ImVec4 Good = Rgb(0x4CC366), Bad = Rgb(0xF96158), Warn = Rgb(0xE7A836);
 
-enum class Icon { None, Play, Gear, Close, Folder, Box, Download, Check, Heart, Back, Leaf, Discord, Wrench, Phone, Save, Chip, Cloud, Star };
+enum class Icon { None, Play, Gear, Close, Folder, Box, Download, Check, Heart, Back, Leaf, Wrench, Phone, Save, Chip, Cloud, Star };
 void DrawIcon(ImDrawList* draw, Icon icon, ImVec2 center, float size, ImU32 color);
 
 /// The start screen's scale this frame

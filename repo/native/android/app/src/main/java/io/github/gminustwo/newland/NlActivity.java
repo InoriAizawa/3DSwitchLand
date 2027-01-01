@@ -164,7 +164,7 @@ public class NlActivity extends SDLActivity {
         startActivity(intent);
     }
 
-    /** From the launcher: a page in the system's browser (the Discord invite, GitHub's sign-in page, an issue). */
+    /** From the launcher: a page in the system's browser (GitHub's sign-in page, an issue). */
     public void openUrl(String url) {
         try {
             final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));

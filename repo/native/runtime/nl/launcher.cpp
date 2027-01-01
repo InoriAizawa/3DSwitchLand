@@ -95,9 +95,6 @@
 #ifndef NL_REPORT_CLIENT_ID
 #define NL_REPORT_CLIENT_ID ""
 #endif
-#ifndef NL_DISCORD_INVITE
-#define NL_DISCORD_INVITE ""
-#endif
 // the Android app: the video of its setup, the PC's Build for Android and the phone's part (its launcher's
 // "How to install")
 #define NL_ANDROID_GUIDE "https://youtu.be/MQ2ipegMHRg"
@@ -3169,7 +3166,7 @@ LogSummary Summarize(const std::vector<std::string>& lines) {
         } else if (line.rfind("exit: ", 0) == 0) {
             s.ended = true;
             if (const std::size_t after = line.rfind(" after "); after != std::string::npos) s.played = Trim(line.substr(after + 7));
-        } else if (line.rfind("[state] place: ", 0) == 0) {   // (discord.cpp, on each change)
+        } else if (line.rfind("[state] place: ", 0) == 0) {   // (place.cpp, on each change)
             s.area = Trim(line.substr(15));
         }
     }
@@ -3637,7 +3634,6 @@ bool StartGame() {
         return false;
     }
     std::fprintf(stderr, "launcher: started the game\n");
-    nl_discord_hold(1);   // the game shows its own Discord presence
     std::scoped_lock lock{S.lock};
     S.game_process = c;
     S.playing = true;
@@ -3714,7 +3710,6 @@ void Publish() {
         s.report_note = S.report_note;
         s.report_issue = S.report_issue;
         s.report_signed_in = !S.report_token.empty();
-        s.discord = NL_DISCORD_INVITE;
         s.support = NL_SUPPORT_PAGE;
         s.report_tab = true;
     }
@@ -3726,7 +3721,7 @@ void Publish() {
     NL::GetOverlay().SetLauncher(s);
 }
 
-// The game's menu (nl_report_tick): the REPORT tab and the Discord button, none of the launcher's own rows; Quit to
+// The game's menu (nl_report_tick): the REPORT tab, none of the launcher's own rows; Quit to
 // the launcher in a game started without it
 bool game_reports = false;   // (nl_report_game_start's ReportOption)
 bool game_has_launcher = false;   // (nl_report_game_start's: NL_STARTED_BY set, StartGame's: a launcher waits)
@@ -3745,7 +3740,6 @@ void PublishGame() {
         s.report_note = S.report_note;
         s.report_issue = S.report_issue;
         s.report_signed_in = !S.report_token.empty();
-        s.discord = NL_DISCORD_INVITE;
     }
     s.report_option = game_reports;
     s.quit_to_launcher = game_has_launcher;
@@ -3758,7 +3752,7 @@ void PublishGame() {
 // A line with the home folder hidden, for save_sync.cpp's [sync] lines (the launcher's own log has no writer to hide it)
 std::string NlHideHome(const std::string& s) { return HideHome(s); }
 
-// The game's process (main.c): its menu gets the REPORT tab and the Discord button, and Quit to the launcher when a
+// The game's process (main.c): its menu gets the REPORT tab, and Quit to the launcher when a
 // launcher's process started it (its exit code NL_EXIT_LAUNCHER opens the launcher's window). The user folder is the one its mods are
 // found in (beside nl/settings.ini); the logs are read when the tab first opens.
 extern "C" void nl_report_game_start(const char* user_dir) {
@@ -3905,7 +3899,6 @@ extern "C" void nl_launcher_action(int kind, const char* text) {
         OpenPage(page);
         break;
     }
-    case Kind::LauncherDiscord: OpenPage(NL_DISCORD_INVITE); break;
     case Kind::LauncherSupport:
         std::fprintf(stderr, "launcher: opening Buy Me a Coffee\n");
         OpenPage(NL_SUPPORT_PAGE);
@@ -4108,7 +4101,6 @@ int Launcher() {
     const std::string settings = Utf8(S.settings);
     nl_settings_load(settings.c_str());
     nl_save_sync_start(Utf8(S.user).c_str(), 0);   // save sync (save_sync.cpp), when set up: the server asked now
-    nl_discord_start(1);   // Discord Rich Presence: "In the launcher" (discord.cpp)
     {
         char* base = SDL_GetBasePath();
         nl_mods_init(Utf8(S.user).c_str(), settings.c_str(), base ? base : "");
@@ -4218,7 +4210,6 @@ int Launcher() {
             recomp_saves_resume();   // save sync: the server asked again (the game may have saved)
             nl_overlay_reload();   // what its menu changed
             CheckCode();
-            nl_discord_hold(0);
             {   // the session just played is the newest log (the REPORT tab)
                 auto logs = ScanLogs();
                 std::scoped_lock lock{S.lock};
@@ -4262,7 +4253,6 @@ int Launcher() {
         Kill(S.report_tool);
     }
     if (S.report_worker.joinable()) S.report_worker.join();
-    nl_discord_stop();
 #ifdef __ANDROID__
     if (S.place_worker.joinable()) S.place_worker.join();   // a move: finished first
     if (!S.place_restart) nl_settings_save();   // (moved: saved before it, and the old place is gone)
@@ -4341,7 +4331,6 @@ int PlayWithoutLauncher(const char* how) {
             Close(S.game_process);
             S.playing = false;
         }
-        nl_discord_hold(0);
         if (code != NL_EXIT_RESTART) break;
     }
     if (code != 0 && code != NL_EXIT_LAUNCHER && !own_updates) {

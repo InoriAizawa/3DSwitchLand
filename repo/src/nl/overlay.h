@@ -119,7 +119,6 @@ struct PlayerSettings {
     bool two_players = false; ///< 3dnewland: a second player in the courses (runtime/nl/coop.cpp), on a second controller
     bool share_items = true;  ///< 3dnewland: a power-up one brother takes is the other's too, unless he has one (coop.cpp)
     bool coop_bounce = true;  ///< 3dnewland: one brother landing on the other bounces off him (coop.cpp)
-    bool discord_presence = true; ///< 3dnewland: Discord Rich Presence (runtime/nl/discord.cpp)
     /// 3dnewland (a PC): a Randovania seed's game connection (runtime/soc.c) takes other devices' connections, not
     /// only this computer's. Off by default; the Android app always takes them.
     bool randovania_lan = false;
@@ -430,7 +429,6 @@ struct LauncherSnapshot {
     std::string report_note;      ///< The step under way, what failed, or the issue sent
     std::string report_issue;     ///< Sent: the issue's page
     bool report_signed_in = false; ///< Signed in while this launcher (or the game) runs (kept in memory until it closes)
-    std::string discord;          ///< The project's Discord invite, empty when there is none
     std::string support;          ///< The launcher's Buy Me a Coffee page, empty in the game's menu
     /// 3dnewland's Android app: the user folder on the phone's storage or the SD card, and a move between them (#39)
     enum class Place { Idle, Confirm, Moving, Failed };
@@ -498,7 +496,6 @@ struct OverlayAction {
         LauncherGpuDriverInstall, ///< 3dnewland (Android): install a GPU driver package (the system's file picker)
         LauncherGpuDriverRemove,  ///< 3dnewland (Android): remove the GPU driver `text`
         LauncherAndroidGuide,     ///< 3dnewland (Android): open the video on installing the app
-        LauncherDiscord,          ///< Open the project's Discord invite
         LauncherSupport,          ///< Open the Buy Me a Coffee page
         LauncherReportLogs,       ///< Look at the play sessions' logs again (the REPORT tab shown)
         LauncherReportSend,       ///< Sign in if needed, then send the report: `text` its fields, '\x1f' between them

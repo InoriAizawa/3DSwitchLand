@@ -213,7 +213,6 @@ void Overlay::StartHome(Edit& m, bool appearing) {
         tab = TabGame;
     }
     if (!l.support.empty() && round("##support", Icon::Heart, "Buy Me a Coffee")) Act(Action::LauncherSupport);
-    if (!l.discord.empty() && round("##discord", Icon::Discord, "Join the Mario Recomps Discord")) Act(Action::LauncherDiscord);
     if (l.update != Update::None) {
         const std::string label = l.update == Update::Working ? "Updating" + (l.update_progress >= 0.f ? " " + Percent(l.update_progress) : std::string("..."))
                                                               : "Update to " + l.update_version;

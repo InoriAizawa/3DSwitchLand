@@ -361,17 +361,6 @@ void Overlay::PageGame(Edit& m) {
         m.player_changed |= Rows::Switch("Skip the start screen", &p.skip_launcher, false, explained.c_str());
     }
 #endif
-#ifndef __ANDROID__
-    // Discord Rich Presence (runtime/nl/discord.cpp), on and off at once
-    m.player_changed |= Rows::Switch("Discord Rich Presence", &p.discord_presence, true,
-                                     "Your Discord profile shows that you're playing, the course or world map you're on and your Star "
-                                     "Medals. It needs the Discord app open on this computer.");
-#endif
-    if (!l.discord.empty() &&   // the project's Discord server
-        Rows::Action("Join the Mario Recomps Discord", {}, "Opens the invite in your browser: chat and news. Bug reports go on GitHub Issues, "
-                                                           "from the Report page.")) {
-        Act(Kind::LauncherDiscord);
-    }
 }
 
 // Two players on this computer, or online with a friend (runtime/nl/coop.cpp, coop_net.c)

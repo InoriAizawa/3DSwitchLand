@@ -34,7 +34,7 @@ const char *nl_android_native_libs(void);
 void nl_android_pick_gpu_driver(void);
 /* the system's picker for the game file (2) or the PC's recomp-android folder (3), copied into `into` (NlActivity.pickFiles) */
 void nl_android_pick_files(int what, const char *into);
-/* A page in the system's browser (the launcher's Discord button, the bug reports' sign-in page and issue) */
+/* A page in the system's browser (the bug reports' sign-in page and issue) */
 void nl_android_open_url(const char *url);
 /* An HTTPS request for the launcher's bug reports (NlActivity.httpRequest, on the calling thread): `headers` one a
    line, the body read from `body_path` ("" none), the answer's body written to `out_path`. Its status, -1 for none. */

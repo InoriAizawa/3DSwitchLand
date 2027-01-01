@@ -929,7 +929,6 @@ extern "C" void nl_overlay_frame(void) {
         case Kind::LauncherGpuDriverInstall:
         case Kind::LauncherGpuDriverRemove:
         case Kind::LauncherAndroidGuide:
-        case Kind::LauncherDiscord:
         case Kind::LauncherSupport:
         case Kind::LauncherReportLogs:
         case Kind::LauncherReportSend:

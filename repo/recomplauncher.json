@@ -3,7 +3,6 @@
     "format": 1,
     "name": "3DNewLand",
     "repo": "gminustwo/3DNewLand",
-    "handles_discord_presence": true,
     "inputs": [
         {
             "id": "game",

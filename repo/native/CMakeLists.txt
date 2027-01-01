@@ -8,11 +8,6 @@ set(NL_NATIVE_VERSION "1.0.0")   # the launcher shows it; the native code's modu
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp)
 set(NL_UPDATE_REPO "gminustwo/3DNewLand" CACHE STRING "GitHub repository whose releases the launcher offers as updates")
-# Discord Rich Presence (runtime/nl/discord.cpp): the project's application on Discord's developer portal (empty: none),
-# and its server's invite (the Discord buttons of the start screen and the settings' Game tab). Both are plain
-# variables, not cache entries, so a build folder configured before they were set (with "") still gets them.
-set(NL_DISCORD_APP_ID "1580288426840817666")
-set(NL_DISCORD_INVITE "https://discord.gg/AxmxK2dmRR")
 # Bug reports from the launcher (launcher.cpp, the bug reports section): the client ID of the project's GitHub App the
 # player signs in to (GitHub's device sign-in; it opens issues on NL_UPDATE_REPO and makes the log's gist). Empty: the
 # Report tab opens the repository's bug report form instead.
@@ -224,7 +219,7 @@ set(NL_NATIVE_SOURCES
   runtime/nl/textures.cpp runtime/nl/world_files.cpp runtime/nl/world_hud.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/common/cityhash.cpp
   runtime/nl/ini.cpp runtime/nl/user_move.cpp runtime/nl/mods.cpp runtime/nl/patch.cpp runtime/nl/layered_fs.cpp runtime/nl/overlay_host.cpp
   runtime/nl/music.cpp runtime/nl/music_decoders.c
-  runtime/nl/launcher.cpp runtime/nl/discord.cpp runtime/nl/coop.cpp
+  runtime/nl/launcher.cpp runtime/nl/place.cpp runtime/nl/coop.cpp
   runtime/nl/save_sync.cpp runtime/recomp_saves/recomp_saves_client.cpp runtime/recomp_saves/recomp_saves_sync.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/overlay.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_look.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_rows.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_settings.cpp
@@ -337,9 +332,8 @@ set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../src/nl/menu_files.S P
                             INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/.." OBJECT_DEPENDS "${NL_MENU_FILES}")
 target_compile_definitions(3dnewland PRIVATE _FILE_OFFSET_BITS=64 NL_AOT_RUNTIME_SHA256="${NL_AOT_RUNTIME_SHA256}" NL_NATIVE
                            NL_NATIVE_VERSION="${NL_NATIVE_VERSION}" NL_UPDATE_REPO="${NL_UPDATE_REPO}")
-# Only the two files that use them, so changing an ID rebuilds those two and not the whole game
-set_source_files_properties(runtime/nl/launcher.cpp runtime/nl/discord.cpp PROPERTIES COMPILE_DEFINITIONS
-                            "NL_DISCORD_APP_ID=\"${NL_DISCORD_APP_ID}\";NL_DISCORD_INVITE=\"${NL_DISCORD_INVITE}\";NL_REPORT_CLIENT_ID=\"${NL_REPORT_CLIENT_ID}\"")
+# Only the file that uses it, so changing the ID rebuilds that one and not the whole game
+set_source_files_properties(runtime/nl/launcher.cpp PROPERTIES COMPILE_DEFINITIONS "NL_REPORT_CLIENT_ID=\"${NL_REPORT_CLIENT_ID}\"")
 # The log's first line names the build's commit and date (runtime/log.c): build_info.h, brought up to date before each build
 add_custom_target(nl-build-info
     COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_CURRENT_SOURCE_DIR}/.. -DOUT=${CMAKE_CURRENT_BINARY_DIR}/build_info.h

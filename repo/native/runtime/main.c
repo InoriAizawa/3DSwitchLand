@@ -1067,14 +1067,13 @@ int main(int argc, char **argv) {
     if (nl_original_3ds_start()) video_option("layout", "stacked");   /* 3DS mode: both screens as the console has them, in
                                                                          place of the launcher's --layout=single */
     else if (nl_settings_aspect_4_3()) video_option("window_aspect", "4:3");   /* 4:3 mode: a window of its shape */
-    nl_discord_start(0);   /* Discord Rich Presence, when the player's setting has it (nl/discord.cpp) */
     {   /* the game mods and texture packs, found as the launcher finds them: <user>/mods, <user>/nl/settings.ini */
         char nl_dir[4096], user_dir[4096];
         folder_of(settings, nl_dir, sizeof nl_dir);
         snprintf(user_dir, sizeof user_dir, "%s..", nl_dir[0] ? nl_dir : "./");
         char *base = SDL_GetBasePath();
         nl_mods_init(user_dir, settings, base ? base : "");
-        nl_report_game_start(user_dir);   /* the menu's REPORT tab and Discord button (nl/launcher.cpp) */
+        nl_report_game_start(user_dir);   /* the menu's REPORT tab (nl/launcher.cpp) */
         if (base) SDL_free(base);
         nl_mods_boot(packs_given);
     }
@@ -1282,7 +1281,7 @@ int main(int argc, char **argv) {
         else if (t - next > 0.25) next = t;          /* fell behind: don't try to catch up */
         if (still) last_stat = t;   /* (no frame rate to tell) */
         if (t - last_stat >= 2.0) {
-            nl_discord_tick();   /* where the player is, for the log and Discord Rich Presence */
+            nl_place_tick();   /* where the player is, for the log (nl/place.cpp) */
             stage_set(STAGE_MAIN, "writing the stats and the log");
             uint32_t lists, draws; pica_stats(&lists, &draws);
             extern unsigned g_vid_acquire_fail, g_vid_present_fail, g_vid_presented; extern int g_vid_last_err;
@@ -1453,7 +1452,6 @@ int main(int argc, char **argv) {
 #endif
     video_shutdown();
     coop_net_shutdown();   /* an online session left */
-    nl_discord_stop();   /* the Discord presence cleared */
     nl_report_stop();    /* a bug report under way stopped (nl/launcher.cpp) */
     recomp_saves_finish();   /* save sync: a save not sent yet goes to the server (a few seconds at most, the window closed) */
 #ifndef _WIN32

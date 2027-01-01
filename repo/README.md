@@ -227,17 +227,14 @@ picks.
 ## Settings
 
 The start screen has the game itself: **Play**, **Game files** (the game file, the native code, the build for Android, the HUD from Super Mario 3D World, saves
-import, where the saves are kept, the user folder) and **Mods**, and at its top the update when there is one, the project's
-Discord (chat and news; bugs still go to GitHub Issues), **Buy Me a Coffee** (support the project), the settings (the gear)
+import, where the saves are kept, the user folder) and **Mods**, and at its top the update when there is one, **Buy Me a Coffee** (support the project), the settings (the gear)
 and quit.
 
 The settings (the start screen's gear; F1 or Back + Start in the game) are rows on tabs: up and down choose a row, left and
 right change it (hold them for a value), LB and RB (Q and E) change the tab. The card at the right says what the row does; a
 value in yellow isn't the default. The mouse and touch work everywhere. The tabs:
 
-- **Game**: volume, 3DS mode (from the next start), **Discord Rich Presence** (on: with the Discord
-  app open on the same computer, your profile shows the course or world map you're on and your
-  Star Medals; not in the Android app); in the game also quick save and load, restart and quit, on the start screen the
+- **Game**: volume, 3DS mode (from the next start); in the game also quick save and load, restart and quit, on the start screen the
   language (the ones your release has) and **Skip the start screen**.
 - **Co-op**: two players here or online ([Playing together](#playing-together)).
 - **Display**: video presets, fullscreen, widescreen, ultrawide, fill 16:10, 4:3 mode (a quarter

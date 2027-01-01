@@ -59,6 +59,7 @@ double g_main_iter_max_ms, g_main_part_max[5];   /* main.c: its longest loop pas
 /* main.c's long-frame lines (its watchdog thread samples what each thread does while a frame takes long): when the last
    frame ended (CLOCK_MONOTONIC, ms), and each frame over 200 ms, its length and the swap that ended it */
 volatile double g_frame_last_ms, g_long_frame_ms;
+volatile int g_frame_restart;   /* main.c: the game stood still (the settings open): the next frame has no length */
 volatile unsigned g_long_frame_end, g_long_frames;
 /* (#37) Why a game frame missed its VBlank, in the log (main.c): per frame, the frame thread's work (the frame less its
    waits and sleeps, kernel.c) and in it its waits for the run token and its own GX time (commands it ran itself, waits
@@ -182,6 +183,7 @@ void gsp_missed_worst_line(void) {
 static void frame_time_note(void) {
     struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
     double now = (double)ts.tv_sec * 1e3 + ts.tv_nsec * 1e-6; static double last;
+    if (g_frame_restart) { g_frame_restart = 0; last = 0; }
     frame_split(now);
     if (last > 0 && now - last > 200) {
         g_long_frame_ms = now - last; g_long_frame_end = g_gsp_top_swaps;

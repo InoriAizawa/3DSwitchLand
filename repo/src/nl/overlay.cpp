@@ -626,7 +626,11 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
 
     // The game's own frames: the display refreshes at least twice per frame at 30 FPS.
     const std::uint64_t frames = FrameRate::game_frames.load(std::memory_order_relaxed);
-    if (now - fps_started >= 1.0) {
+    const bool still = visible.load() && SimpleMenu();   // (the game stands still under it: no rate to tell, the last one kept)
+    if (still) {
+        fps_frames = frames;
+        fps_started = now;
+    } else if (now - fps_started >= 1.0) {
         fps = static_cast<float>(static_cast<double>(frames - fps_frames) / (now - fps_started));
         fps_frames = frames;
         fps_started = now;
@@ -703,7 +707,7 @@ void Overlay::BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_f
         DrawControlHints(w, h);
     }
     if (!launching) DrawCoopState(w, show);
-    if (GetPlayerSettings().show_fps && !launching) {
+    if (GetPlayerSettings().show_fps && !launching && !still) {
         DrawFps(w, h, show);
     }
     if (!show && !launching) {   // (#1) phones and tablets: the touch controls (nl/touch_controls.cpp), under the menu

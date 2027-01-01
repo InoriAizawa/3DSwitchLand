@@ -11,6 +11,15 @@
 #include "dump.h"
 #include "nl/nl.h"
 #include "recomp_saves/recomp_saves_c.h"
+#include <time.h>
+/* When the game last changed its save, so that it is not stopped half way through one (main.c, the settings open: a game
+   closed from there would leave the save cut off). Each change of it is marked for save sync already: there */
+static volatile uint64_t save_ms;
+static uint64_t ms_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (uint64_t)t.tv_sec * 1000u + (uint64_t)t.tv_nsec / 1000000u; }
+static void save_touch(void) { save_ms = ms_now(); }
+int fs_saving(void) { return save_ms && ms_now() - save_ms < 400; }
+#define recomp_saves_write_begin() (save_touch(), (recomp_saves_write_begin)())
+#define recomp_saves_write_end() (save_touch(), (recomp_saves_write_end)())
 #ifdef __SWITCH__
 #include "nx.h"
 #endif
@@ -185,6 +194,7 @@ static uint32_t open_file(Archive *a, uint32_t ptype, uint32_t psize, uint32_t p
         }
         snprintf(ff->path, sizeof ff->path, "%s", p); ff->write = write != 0;
         k_trace("fs: OpenFile %s flags=%x -> %s", p, flags, ff->f ? "ok" : "not found");
+        if (ff->save && write) save_touch();
         if (!ff->f) { free(ff); return RES_NOT_FOUND; }
     }
     KObject *o = k_alloc(KO_SESSION); o->svc = &file_service; o->svc_state = ff;
@@ -257,7 +267,7 @@ void fs_user_handle(KThread *t, uint32_t *cmd, KObject *s) {
         uint64_t ah = 0; uint32_t r = open_archive(cmd[1], cmd[2], cmd[3], cmd[5], &ah);
         cmd[0] = HDR(0x80C, 3, 0); cmd[1] = r; cmd[2] = (uint32_t)ah; cmd[3] = (uint32_t)(ah >> 32); return;
     }
-    case 0x80D: cmd[0] = HDR(0x80D, 1, 0); cmd[1] = RES_OK; return;                                /* ControlArchive (commit) */
+    case 0x80D: save_touch(); cmd[0] = HDR(0x80D, 1, 0); cmd[1] = RES_OK; return;                                /* ControlArchive (commit) */
     case 0x80E: { Archive *a = arch(cmd[1]); if (a) a->id = 0; cmd[0] = HDR(0x80E, 1, 0); cmd[1] = RES_OK; return; }  /* CloseArchive */
     case 0x80F: { char p[1100]; snprintf(p, sizeof p, "%s/savedata", save_root()); mkdirs(p);   /* FormatThisUserSaveData */
         cmd[0] = HDR(0x80F, 1, 0); cmd[1] = RES_OK; return; }
@@ -386,7 +396,7 @@ static void file_handle(KThread *t, uint32_t *cmd, KObject *s) {
         if (ff->save) recomp_saves_write_end();
         cmd[0] = HDR(0x805, 1, 0); cmd[1] = RES_OK; return;
     }
-    case 0x808: if (ff->f) fclose(ff->f); ff->f = NULL; ff->ropen = 0; cmd[0] = HDR(0x808, 1, 0); cmd[1] = RES_OK; return;   /* Close */
+    case 0x808: if (ff->save && ff->write) save_touch(); if (ff->f) fclose(ff->f); ff->f = NULL; ff->ropen = 0; cmd[0] = HDR(0x808, 1, 0); cmd[1] = RES_OK; return;   /* Close */
     case 0x809: if (ff->f) fflush(ff->f); cmd[0] = HDR(0x809, 1, 0); cmd[1] = RES_OK; return;                  /* Flush */
     case 0x80A: cmd[0] = HDR(0x80A, 1, 0); cmd[1] = RES_OK; return;                                            /* SetPriority */
     case 0x80C: {   /* OpenLinkFile -> another session of the same file (the Korean and Taiwanese games' newer SDK opens the

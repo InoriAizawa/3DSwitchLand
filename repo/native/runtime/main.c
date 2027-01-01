@@ -26,6 +26,7 @@
 #define _GNU_SOURCE   /* glibc's dladdr, Dl_info and REG_RIP (the crash report, crash_report) */
 #endif
 #include "step.h"
+#include "state.h"
 #include "nl/coop_net.h"
 #include "frame_interp.h"
 #include "gpu.h"
@@ -335,6 +336,25 @@ static void folder_of(const char *path, char *out, size_t n) {
    inside vk_open, which says nothing of where. */
 static struct { const char *volatile what; volatile double since; volatile unsigned long tid; } stages[STAGE_COUNT];
 static const char *const stage_name[STAGE_COUNT] = { "the main thread", "the GX thread" };
+/* The game stands still while the Switch's menu is open (nl_overlay_pauses): its threads and its clock (kernel.c k_hold), its
+   sound and its VBlanks; the menu is drawn over its last picture, with nothing else drawing. Not while it writes its save,
+   nor with another player online. Each pass of the main loop; whether it stands still. */
+static double g_stood;   /* how long in all since the last stats block (s) */
+static int game_still(void) {
+    extern volatile double g_frame_last_ms; extern volatile int g_frame_restart; extern unsigned g_vid_presented;
+    extern int nl_overlay_pauses(void);
+    static unsigned shown; static int stands;   /* (a state saved or loaded meanwhile let it go: stopped again) */
+    const int want = nl_overlay_pauses() && !coop_net_busy() && !k_step() && g_exit < 0;
+    if (want && !k_held_now() && !fs_saving() && k_hold(4) == 0) {
+        dsp_hold(1); g_frame_last_ms = 0; shown = g_vid_presented; stands = 1;
+        fprintf(stderr, "[pause] the game stands still (the settings open)\n");
+    } else if (!want && stands) {
+        const double s = k_hold_end();
+        dsp_hold(0); stands = 0; g_frame_restart = 1; g_stood += s;
+        fprintf(stderr, "[pause] the game goes on after %.1f s (%.1f pictures of the menu a second)\n", s, s > 0 ? (g_vid_presented - shown) / s : 0.);
+    }
+    return k_held_now();
+}
 static volatile int g_booted;   /* the game's threads exist: the watchdog's report includes where they wait */
 const char *stage_set(int who, const char *what) {
     const char *was = stages[who].what;
@@ -1146,6 +1166,7 @@ int main(int argc, char **argv) {
         stage_set(STAGE_MAIN, "reading input");
         coop_net_frame();   /* online co-op: holding and loading the game */
         if (k_step()) step_input(); else input_update();   /* (step mode: given to the game VBlank by VBlank, step.c) */
+        const int still = game_still();
         pt1 = now_s();
         extern int video_fast_forward(void);
         const int fast_forward = video_fast_forward();   /* held: the right stick's click, G (video.c) */
@@ -1177,7 +1198,7 @@ int main(int argc, char **argv) {
                 }
                 deliver = !keeping_up || (tick++ & 1) == 0;
             } else { window = 0; swaps = g_gsp_top_swaps; keeping_up = 1; }
-            if (deliver) {   /* its tick and the time to the next one for the game's frame timer (kernel.c, #73) */
+            if (deliver && !still) {   /* its tick and the time to the next one for the game's frame timer (kernel.c, #73) */
                 extern void k_vblank_mark(uint64_t period_ns, uint64_t late_ns);
                 const double step = 1.0 / 60.0;
                 const double late = now_s() - next;
@@ -1194,7 +1215,8 @@ int main(int argc, char **argv) {
         { extern void nl_watch_tick(void); nl_watch_tick(); }   /* PWR_NL_WATCH: a test (dispatch.cpp) */
         if (!k_step()) nl_camera_frame(now_s());   /* the camera zoom: the game's field of view widened for it (nl/camera_fov.cpp) */
         pt3 = now_s();
-        if (fi_paced()) fi_pace_tick();
+        if (still) ;   /* (no picture between two to come) */
+        else if (fi_paced()) fi_pace_tick();
         else if (fi_enabled() && !video_stereo() && !fast_forward) {   /* frame interpolation: the picture for this moment, made by the GX worker
                                                    (gsp.c); not with stereoscopic 3D (it makes the left eye's only) */
             stage_set(STAGE_MAIN, "waiting for frame interpolation's picture");
@@ -1258,6 +1280,7 @@ int main(int argc, char **argv) {
         }
         if (next > t) k_sleep_ns((int64_t)((next - t) * 1e9));   /* to the microsecond: the game's frame limiter wakes just before it */
         else if (t - next > 0.25) next = t;          /* fell behind: don't try to catch up */
+        if (still) last_stat = t;   /* (no frame rate to tell) */
         if (t - last_stat >= 2.0) {
             nl_discord_tick();   /* where the player is, for the log and Discord Rich Presence */
             stage_set(STAGE_MAIN, "writing the stats and the log");
@@ -1273,6 +1296,7 @@ int main(int argc, char **argv) {
             static double every = -1, block_t0, block_max_ms; static unsigned block_swaps, block_over[3], told_underruns, told_fails;
             static int dip_run;
             if (every < 0) { const char *e = getenv("PWR_STATS_EVERY"); every = e && atof(e) > 0 ? atof(e) : 30; block_t0 = last_stat; block_swaps = last_swaps; }
+            block_t0 += g_stood; g_stood = 0;
             extern unsigned dsp_underruns(void);
             const unsigned underruns = dsp_underruns(), fails = g_vid_acquire_fail + g_vid_present_fail;
             const double window_fps = (g_gsp_top_swaps - last_swaps) / (t - last_stat);

@@ -577,6 +577,13 @@ extern "C" int nl_overlay_visible(void) {
     return O().Visible();
 }
 
+/// The game stands still while the Switch's menu is open (main.c). Not under the full menu: a PC plays on behind it.
+/// NL_MENU_PAUSE=0 or 1: never, or under the full menu too.
+extern "C" int nl_overlay_pauses(void) {
+    static const bool on = [] { const char* e = std::getenv("NL_MENU_PAUSE"); return e ? std::atoi(e) != 0 : NL::SimpleMenu(); }();
+    return on && O().Visible() && !launcher_mode;
+}
+
 extern "C" int nl_overlay_capturing(void) {
     return capturing >= 0 || combo_capturing >= 0;
 }

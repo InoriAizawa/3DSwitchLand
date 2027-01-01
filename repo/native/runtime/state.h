@@ -34,6 +34,9 @@ void fs_online_saves(int on);
 extern int g_fs_foreign;   /* a state of another computer is loading: its paths can only name the online folder */
 int  k_freeze(int timeout_ms);       /* every guest thread stopped where its state is complete; 0 on success */
 void k_thaw(void);                   /* after a save: they go on */
+int  k_hold(int timeout_ms);         /* the game stands still, its clock too (main.c, the settings open); 0 on success */
+double k_hold_end(void);             /* it goes on; how long it stood (s) */
+int  k_held_now(void);
 int  k_abandon_all(int timeout_ms);  /* for a load: every guest thread leaves what it was doing and waits for its new state */
 uint32_t ks_id(KObject *o);          /* while saving: an object's number in the state (0 = none) */
 KObject *ks_obj(uint32_t id);        /* while loading */
@@ -56,6 +59,8 @@ void pica_state_save(SBuf *b);       /* pica_sw.c: registers, shader program, un
 void pica_state_load(SRd *r);
 void pica_vk_state_reset(void);      /* pica_vk.c: every render target and copy re-made from guest memory */
 void dsp_pause(int on);
+void dsp_hold(int on);               /* the sound stands still, faded out and in (the settings open) */
+int  fs_saving(void);                /* fs.c: the game is writing its save, or was a moment ago */
 void dsp_state_save(SBuf *b);
 void dsp_state_load(SRd *r);
 void services_state_save(SBuf *b);

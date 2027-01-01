@@ -86,6 +86,7 @@ static struct { uint64_t t; int16_t who; uint16_t code; uint32_t a, b; } *evs;
 static uint32_t ev_n; static int ev_on = -1; static uint64_t ev_from;
 static uint64_t now_ns(void);
 static uint64_t guest_ns(void);   /* the game's clock: the same, but in step mode */
+static volatile int held;          /* the game stands still (k_hold): its waits and its timers too */
 void k_ev(int code, uint32_t a, uint32_t b) {
     if (ev_on == 0) return;
     if (ev_on < 0) { const char *e = getenv("PWR_EVTRACE"); ev_on = e != NULL; if (!e) return;
@@ -809,7 +810,7 @@ static int kwait_until_(uint64_t deadline) {
     pthread_cond_t *cv = cur ? &tcv[cur->index] : &KC;
     if (cur) t_blocked[cur->index] = 1;
     int r;
-    if (deadline == UINT64_MAX) { pthread_cond_wait(cv, &K); r = 1; }
+    if (deadline == UINT64_MAX || held) { pthread_cond_wait(cv, &K); r = 1; }   /* (held: k_hold_end wakes it, its time left as it was) */
     else {
         uint64_t n = now_ns();
         if (n >= deadline) r = 0;
@@ -818,7 +819,7 @@ static int kwait_until_(uint64_t deadline) {
             uint64_t add = deadline - n;
             ts.tv_sec += (time_t)(add / 1000000000ull); ts.tv_nsec += (long)(add % 1000000000ull);
             if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
-            r = pthread_cond_timedwait(cv, &K, &ts) != ETIMEDOUT || now_ns() < deadline;
+            r = pthread_cond_timedwait(cv, &K, &ts) != ETIMEDOUT || held || now_ns() < deadline;
         }
     }
     k_held();
@@ -1220,7 +1221,7 @@ static void *timer_main(void *arg) {
     k_lock();
     for (;;) {
         k_held();   /* (back from its wait below) */
-        if (step_on) { pthread_cond_wait(&TC, &K); continue; }
+        if (step_on || held) { pthread_cond_wait(&TC, &K); continue; }
         uint64_t n = now_ns(), next = UINT64_MAX;
         for (int i = 0; i < MAX_TIMERS; i++) {
             Timer *tm = &timers[i];
@@ -1515,7 +1516,7 @@ static void svc_body(CPU *c, uint32_t num, uint32_t pc) {
         k_lock(); give_token(t); pthread_mutex_unlock(&K);   /* sleep(0) = yield; sched_point re-takes it */
         const int was = frame ? k_frame_at_set(limiter ? K_AT_LIMITER : K_AT_WAIT) : 0;
         if (ns <= 0) sched_yield();
-        while (ns > 0 && !(t && t->abandon)) { int64_t piece = ns > 20000000 ? 20000000 : ns; k_sleep_ns(piece); ns -= piece; }   /* a load ends it */
+        while (ns > 0 && !(t && t->abandon)) { int64_t piece = ns > 20000000 ? 20000000 : ns; k_sleep_ns(piece); if (!held) ns -= piece; }   /* a load ends it */
         if (frame) { g_k_frame_idle_ns += now_ns() - s0; g_k_frame_at = was; }
         return;
     }
@@ -1792,6 +1793,7 @@ static int parked_n;
 static void freeze_note(void) { if (freeze_req) pthread_cond_broadcast(&KF); }
 
 int k_freeze(int timeout_ms) {
+    k_hold_end();   /* (stopped already, by the settings: it goes on and stops again, for its new reason) */
     k_lock();
     freeze_req = 1;
     uint64_t dl = now_ns() + (uint64_t)timeout_ms * 1000000ull;
@@ -1810,6 +1812,33 @@ int k_freeze(int timeout_ms) {
 
 void k_thaw(void) {
     k_lock(); freeze_req = 0; wake_ready(); pthread_mutex_unlock(&K);
+}
+
+/* ---- the game standing still while the settings are open (main.c; 2027-01-01, the user: "I want the game to pause entirely
+ * when we open the settings menu") ----
+ * Its threads stopped as for a save state, and its clock with them: what is left of a wait, a sleep or a timer is the same
+ * when it goes on, however long it stood. */
+static uint64_t held_at;
+int k_held_now(void) { return held; }
+int k_hold(int timeout_ms) {
+    if (held) return 0;
+    if (step_on || k_freeze(timeout_ms)) return -1;
+    k_lock(); held_at = now_ns(); held = 1; pthread_cond_signal(&TC); pthread_mutex_unlock(&K);
+    return 0;
+}
+double k_hold_end(void) {   /* how long it stood, in seconds */
+    if (!held) return 0;
+    k_lock();
+    const uint64_t stood = now_ns() - held_at;
+    const uint64_t base = (uint64_t)t0.tv_sec * 1000000000ull + (uint64_t)t0.tv_nsec + stood;
+    t0.tv_sec = (time_t)(base / 1000000000ull); t0.tv_nsec = (long)(base % 1000000000ull);
+    vblank_ns = 0;   /* (the last one was on the clock before) */
+    held = 0; freeze_req = 0;
+    for (int i = 0; i < MAX_THREADS; i++) if (threads[i]) pthread_cond_signal(&tcv[i]);
+    pthread_cond_broadcast(&KC); pthread_cond_signal(&TC);
+    wake_ready();
+    pthread_mutex_unlock(&K);
+    return (double)stood / 1e9;
 }
 
 /* every live guest thread leaves its wait, sleep or scheduling point and parks (thread_body); 0 when all have */

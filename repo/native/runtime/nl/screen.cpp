@@ -32,6 +32,7 @@ namespace {
 std::mutex scene_lock;
 std::string scene_name;                    // "CourseSelectW1", "TitleStage"... (the stage file's name to "Stage")
 std::atomic<int> scene_kind{NL_SCENE_BOOT};
+std::atomic<bool> scene_begun{false};   // a map or a course was read (nl_scene_begun)
 std::atomic<int> scene_area{0};            // the stage file's number (Map1, Map2: the course's areas)
 
 int KindOf(const std::string& name) {
@@ -113,10 +114,12 @@ extern "C" void nl_scene_note(const char* path) {
     }
     scene_area.store(area, std::memory_order_relaxed);
     scene_kind.store(kind, std::memory_order_relaxed);
+    if (kind == NL_SCENE_MAP || kind == NL_SCENE_COURSE) scene_begun.store(true, std::memory_order_relaxed);
     nl_coop_scene(kind);
 }
 
 extern "C" int nl_scene(void) { return scene_kind.load(std::memory_order_relaxed); }
+extern "C" int nl_scene_begun(void) { return scene_begun.load(std::memory_order_relaxed); }
 
 extern "C" int nl_scene_name(char* out, int size) {
     std::lock_guard<std::mutex> guard(scene_lock);
@@ -455,6 +458,11 @@ extern "C" uint32_t nl_title_start(void) {
     static bool pressed = false;
     if (state == Done) return 0;
     const double now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+    if (state != Waiting && nl_overlay_visible()) {   // (the settings are open over it: after them)
+        if (state == Pressed) state = Up;
+        since = seen = now;
+        return 0;
+    }
     if (TitleShown() == 1) {
         seen = now;
         if (state == Waiting) state = Up, since = now;
@@ -464,8 +472,7 @@ extern "C" uint32_t nl_title_start(void) {
         return 0;
     }
     if (state == Up) {
-        if (nl_overlay_visible()) since = now;   // (the settings are open over it: after them)
-        else if (now - since > .25) state = Pressed, since = now, pressed = true;
+        if (now - since > .25) state = Pressed, since = now, pressed = true;
     } else if (state == Pressed && now - since > 1.5) {
         state = Up, since = now;
     }

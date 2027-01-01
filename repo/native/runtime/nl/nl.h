@@ -107,6 +107,7 @@ void nl_draw_lists_install(void);   /* the level's pieces past the 3DS's budget 
 enum { NL_SCENE_BOOT, NL_SCENE_TITLE, NL_SCENE_MAP, NL_SCENE_DEMO, NL_SCENE_COURSE };
 void nl_scene_note(const char *path);          /* a RomFS file the game read whole (/StageData/<name>Stage<part><n>.szs) */
 int  nl_scene(void);                           /* NL_SCENE_* */
+int  nl_scene_begun(void);                     /* a map or a course was read in this run (the title and the files are over) */
 int  nl_course_shown(void);                    /* the touch screen draws a course's HUD (reliable after a save state) */
 int  nl_scene_name(char *out, int size);       /* the stage's name ("CourseSelectW1"); its length */
 void nl_scene_forget(void);                    /* a save state loaded (state.c): the stage read last is not the one shown */

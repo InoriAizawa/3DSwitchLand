@@ -35,6 +35,7 @@
 extern int g_mute;
 
 #include "state.h"
+#include <math.h>
 static pthread_mutex_t D = PTHREAD_MUTEX_INITIALIZER;
 static KObject *pipe_irq[4];          /* event registered for (interrupt 2 = pipe, channel n) */
 static KObject *sem_event;            /* GetSemaphoreEventHandle */
@@ -226,13 +227,21 @@ static FILE *wavf; static uint32_t wav_frames;
 
 #define PREFILL 1600                     /* frames (~50 ms) collected before playback starts or resumes after an underrun */
 #define TARGET_FILL 2048.0               /* frames (~63 ms) the DSP clock keeps in the ring while playing */
+static volatile int sound_held;          /* dsp_hold: no frames made, what the ring holds kept for after */
+void dsp_hold(int on) { sound_held = on != 0; }
 static volatile float volume = 1.f;   /* the settings overlay's Volume (--volume) */
 void dsp_set_volume(float v) { volume = v < 0 ? 0 : v > 1 ? 1 : v; }
 static void audio_cb(void *u, Uint8 *stream, int len) {
     (void)u; int16_t *o = (int16_t *)stream; int n = len / 4; static int playing; const float g = volume;
+    static float fade = 1.f; const int hold = sound_held; const float step = 1.f / (32728 * .03f);   /* (30 ms: cut off at once, it clicks) */
+    if (!hold && fade <= 0.f && rhead - rtail < PREFILL) playing = 0;   /* on again with little left: collected first, as at the start */
     if (!playing && rhead - rtail >= PREFILL) playing = 1;
     for (int i = 0; i < n; i++) {
-        if (playing && rtail != rhead) { o[2 * i] = (int16_t)(ring[rtail % RING][0] * g); o[2 * i + 1] = (int16_t)(ring[rtail % RING][1] * g); rtail++; }
+        if (hold && (fade <= 0.f || rtail == rhead)) { fade = 0.f; o[2 * i] = o[2 * i + 1] = 0; continue; }
+        if (playing && rtail != rhead) {
+            if (hold || fade < 1.f) fade = hold ? fmaxf(fade - step, 0.f) : fminf(fade + step, 1.f);
+            o[2 * i] = (int16_t)(ring[rtail % RING][0] * g * fade); o[2 * i + 1] = (int16_t)(ring[rtail % RING][1] * g * fade); rtail++;
+        }
         else { if (playing) a_underruns++; o[2 * i] = o[2 * i + 1] = 0; playing = 0; }
     }
 }
@@ -382,7 +391,7 @@ static void *dsp_clock(void *arg) {
     const char *hz = getenv("PWR_DSP_HZ");   /* A/B: tick rate (default 32728/160 = 204.55); the guest sound engine runs once per tick */
     double period = hz ? 1.0 / atof(hz) : 160.0 / 32728.0, fill = TARGET_FILL;
     for (;;) {
-        if (k_step()) {   /* step mode (step.h): the DSP's frames come on the game's clock */
+        if (k_step() || sound_held) {   /* step mode (step.h): the DSP's frames come on the game's clock */
             struct timespec d = { 0, 2000000 }; nanosleep(&d, NULL);
             clock_gettime(CLOCK_MONOTONIC, &ts); next = (double)ts.tv_sec + ts.tv_nsec * 1e-9;
             continue;

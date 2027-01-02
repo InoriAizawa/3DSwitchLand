@@ -143,8 +143,10 @@ if (ANDROID AND NOT GLSLC)   # the Android app: the NDK's own (shader-tools/<hos
         set(GLSLC ${NL_NDK_GLSLC} CACHE FILEPATH "glslc")
     endif()
 endif()
-find_program(GLSLC glslc)
-if (NOT GLSLC)
+if (NOT NINTENDO_SWITCH)   # (the Switch needs none of these shaders: nl_shader)
+    find_program(GLSLC glslc)
+endif()
+if (NOT GLSLC AND NOT NINTENDO_SWITCH)
     # glslangValidator instead (Linux build environments often have only glslang-tools): SPIR-V, then the same C
     # initializer glslc -mfmt=c writes (cmake/spv2inc.cmake)
     find_program(GLSLANG glslangValidator REQUIRED)
@@ -154,7 +156,11 @@ set(SH ${CMAKE_CURRENT_SOURCE_DIR}/runtime/shaders)
 set(SHO ${CMAKE_CURRENT_BINARY_DIR}/shaders)
 # out: the .inc name; src: the shader; env: the Vulkan version it is for (vulkan1.3, vulkan1.1); extra: defines
 function(nl_shader out src env)
-  if (GLSLC)
+  if (NINTENDO_SWITCH)
+    # OpenGL draws there, from the shaders' text (NL_GL_SOURCES below), and Vulkan is never loaded (runtime/nx.c dlopen,
+    # runtime/video.c): SPIR-V's first word alone in each one's place, and building needs no shader compiler
+    file(GENERATE OUTPUT ${SHO}/${out} CONTENT "{0x07230203}\n")
+  elseif (GLSLC)
     add_custom_command(OUTPUT ${SHO}/${out}
       COMMAND ${CMAKE_COMMAND} -E make_directory ${SHO}
       COMMAND ${GLSLC} --target-env=${env} -O ${ARGN} -mfmt=c -o ${SHO}/${out} ${SH}/${src}

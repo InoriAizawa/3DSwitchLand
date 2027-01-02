@@ -2,9 +2,12 @@
 # build_info.h, and rewritten only when they change, so a build with nothing new recompiles nothing.
 # cmake -DSRC=<the repository> -DOUT=<build_info.h> -P build_info.cmake
 set(git git -c safe.directory=* -C "${SRC}")   # (WSL builds from /mnt/d: the checkout belongs to Windows' user)
-execute_process(COMMAND ${git} rev-parse --short=9 HEAD OUTPUT_VARIABLE commit OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
-execute_process(COMMAND ${git} log -1 --format=%cs OUTPUT_VARIABLE date OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
-execute_process(COMMAND ${git} status --porcelain --untracked-files=no OUTPUT_VARIABLE changed OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+# (A ZIP of the project has no history. On a Mac without Apple's developer tools, asking Git opens a window to install them.)
+if (EXISTS "${SRC}/.git" OR EXISTS "${SRC}/../.git")
+    execute_process(COMMAND ${git} rev-parse --short=9 HEAD OUTPUT_VARIABLE commit OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+    execute_process(COMMAND ${git} log -1 --format=%cs OUTPUT_VARIABLE date OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+    execute_process(COMMAND ${git} status --porcelain --untracked-files=no OUTPUT_VARIABLE changed OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+endif()
 if (NOT commit)
     set(commit "unknown")
 elseif (changed)

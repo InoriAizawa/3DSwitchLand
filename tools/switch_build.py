@@ -1,11 +1,16 @@
 """Builds 3DSwitchLand, Super Mario 3D Land for the Nintendo Switch, from your own copy of the game.
 
-Started by build-linux.sh (and in a container by build-immutable.sh), which install Python and devkitPro's package manager.
-Everything after that is here: install what is missing, check it, look at the game, translate its code, build the graphics
-driver and the program, and put together the folder for the SD card.
+Started by build-linux.sh (and in a container by build-immutable.sh), build-windows.bat and build-macos.command, which
+install Python and, on Linux and macOS, devkitPro's package manager. Everything after that is here: install what is missing,
+check it, look at the game, translate its code, make the graphics driver ready, build the program, and put together the
+folder for the SD card.
+
+On Windows everything is a normal Windows program in the project's own folder; nothing is installed in Windows itself.
+Only devkitPro's packages need more, MSYS2's package manager, which is unpacked there, too.
 """
 import argparse
 import contextlib
+import ctypes
 import hashlib
 import io
 import json
@@ -18,6 +23,7 @@ import struct
 import subprocess
 import sys
 import tarfile
+import zipfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -27,10 +33,18 @@ RECOMPILER = SOURCE / "tools" / "nl" / "recomp"
 sys.path.insert(0, str(RECOMPILER))
 import build_module  # noqa: E402  (knows the releases of the game and translates its code)
 
-DEVKITPRO = Path("/opt/devkitpro")
+WINDOWS = os.name == "nt"
+MAC = sys.platform == "darwin"
+LINUX = not WINDOWS and not MAC
+SCRIPT = "build-windows.bat" if WINDOWS else "build-macos.command" if MAC else "build-linux.sh"
+EXAMPLE = "C:\\3DSwitchLand" if WINDOWS else "~/3DSwitchLand"  # a good place for the project
 TOOLS = ROOT / ".deps"  # everything downloaded for this project alone
+MSYS = TOOLS / "msys64"  # Windows: MSYS2, a small Unix environment, for devkitPro's package manager
+DEVKITPRO = MSYS / "opt" / "devkitpro" if WINDOWS else Path("/opt/devkitpro")
+BUILD_TOOLS = TOOLS / "tools"  # Windows and macOS: CMake and Ninja
 KIT = TOOLS / "kit"
-DRIVER = TOOLS / "mesa"  # tools/mesa.sh works there
+DRIVER = TOOLS / "mesa"  # Linux: tools/mesa.sh works there
+READY_DRIVER = ROOT / "tools" / "mesa" / "driver.tar.xz"  # Windows and macOS: the same driver, built already (tools/mesa-pack.sh)
 WORK = ROOT / "build"
 PROGRAM_FOLDER = WORK / "switch1"
 LOG = ROOT / "logs" / "switch-build.log"
@@ -45,11 +59,13 @@ OLDEST_COMPILER = 16  # the builds that ran on a console were made with devkitA6
 # Set by build-immutable.sh, which runs all of this in a container: the folders the container shares with the real system.
 SHARED = [Path(folder) for folder in os.environ.get("NL_CONTAINER_FOLDERS", "").split(":") if folder]
 STARTED_IN = Path(os.environ.get("NL_STARTED_IN") or os.getcwd())  # (the starting scripts go to the project's folder)
+PYTHON = [sys.executable] + (["-X", "utf8"] if WINDOWS else [])
 REAL_SYSTEM = Path("/run/host")  # the rest of the real system as the container sees it, only for reading
+LONGEST_FOLDER = 90  # Windows: devkitPro's longest path below the project's folder has 160 characters, and 259 is the most there can be
 # File systems that cannot hold a build folder, or only a very slow one: Windows' drives in WSL, shared folders, memory cards.
 UNFIT_FOR_BUILDING = {"vboxsf", "9p", "drvfs", "cifs", "smb3", "nfs", "nfs4", "vfat", "exfat"}
 
-# Programs of the system itself: name, what to look for (a program, or a module of Python), and its package for apt, dnf and pacman.
+# Linux: programs of the system itself: name, what to look for (a program, or a module of Python), and its package for apt, dnf and pacman.
 SYSTEM = [
     ("CMake", "cmake", ("cmake", "cmake", "cmake")),
     ("Ninja", "ninja", ("ninja-build", "ninja-build", "ninja")),
@@ -62,11 +78,10 @@ SYSTEM = [
     ("pkg-config", "pkg-config", ("pkg-config", "pkgconf-pkg-config", "pkgconf")),
     ("Binutils (nm)", "nm", ("binutils", "binutils", "binutils")),
     ("Which", "which", ("debianutils", "which", "which")),  # devkitPro's Meson files use it; a small Fedora has none
-    ("Shader compiler (glslang)", "glslangValidator", ("glslang-tools", "glslang", "glslang")),
 ]
 INSTALLERS = [("apt-get", "apt", 0), ("dnf", "dnf", 1), ("pacman", "pacman", 2)]  # (Fedora can have a pacman too, for devkitPro)
 
-# What comes from devkitPro: name, file, package.
+# What comes from devkitPro: name, file (a program's without Windows' .exe), package.
 PARTS = [
     ("Compiler (devkitA64)", "devkitA64/bin/aarch64-none-elf-g++", "devkitA64"),
     ("Switch library (libnx)", "libnx/lib/libnx.a", "libnx"),
@@ -78,28 +93,58 @@ PARTS = [
     ("libpng", "portlibs/switch/lib/libpng.a", "switch-libpng"),
     ("zlib", "portlibs/switch/lib/libz.a", "switch-zlib"),
     ("Zstandard", "portlibs/switch/lib/libzstd.a", "switch-libzstd"),
+    ("pkg-config for the Switch", "portlibs/switch/bin/aarch64-none-elf-pkg-config", "switch-pkg-config"),
+] + ([
     ("Meson files for the Switch", "meson-cross.sh", "dkp-meson-scripts"),
     ("Compiler settings for the Switch", "switchvars.sh", "dkp-toolchain-vars"),
-    ("pkg-config for the Switch", "portlibs/switch/bin/aarch64-none-elf-pkg-config", "switch-pkg-config"),
-]
+] if LINUX else [])
+DEVKITPRO_PUBLIC_KEY = ROOT / "tools" / "devkitpro.asc"  # signs its packages
+DEVKITPRO_KEY = "BC26F752D25B92CE272E0F44F7FD5492264BB9D0"
 
 # Downloads for this project alone, each from its own project and checked. Zig and Capstone are the ones 3DNewLand's start
 # screen uses (repo/native/runtime/nl/launcher.cpp).
-MACHINE = platform.machine()
+PYPI = "https://files.pythonhosted.org/packages/"
+MACHINE = "x86_64" if WINDOWS else {"arm64": "aarch64"}.get(platform.machine(), platform.machine())
+SYSTEM_NAME = ("windows-" if WINDOWS else "macos-" if MAC else "linux-") + MACHINE
 ZIG = {
-    "x86_64": ("https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz",
-               "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239"),
-    "aarch64": ("https://ziglang.org/download/0.15.2/zig-aarch64-linux-0.15.2.tar.xz",
-                "958ed7d1e00d0ea76590d27666efbf7a932281b3d7ba0c6b01b0ff26498f667f"),
+    "linux-x86_64": ("https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz",
+                     "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239"),
+    "linux-aarch64": ("https://ziglang.org/download/0.15.2/zig-aarch64-linux-0.15.2.tar.xz",
+                      "958ed7d1e00d0ea76590d27666efbf7a932281b3d7ba0c6b01b0ff26498f667f"),
+    "windows-x86_64": ("https://ziglang.org/download/0.15.2/zig-x86_64-windows-0.15.2.zip",
+                       "3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c"),
+    "macos-x86_64": ("https://ziglang.org/download/0.15.2/zig-x86_64-macos-0.15.2.tar.xz",
+                     "375b6909fc1495d16fc2c7db9538f707456bfc3373b14ee83fdd3e22b3d43f7f"),
+    "macos-aarch64": ("https://ziglang.org/download/0.15.2/zig-aarch64-macos-0.15.2.tar.xz",
+                      "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b"),
 }
 CAPSTONE = {
-    "x86_64": ("https://files.pythonhosted.org/packages/d1/39/17747862222bb062e86b501f1f148d5ff589b77908b080d30f7f085cbfb7/"
-               "capstone-5.0.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
-               "273fd8d747d2e35c88f91450be51a603ecfaafb00d96d9f315dcb8689c86193e"),
-    "aarch64": ("https://files.pythonhosted.org/packages/45/d9/dbeadb9fcd461e608ce79b1cb647fed6baa812fa6e1c68b0ba5ef81291af/"
-                "capstone-5.0.9-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
-                "41772ad0c71aa5d3e97d541e802593c2e71fb94ac7e20d4202f97ce2a3eb8ed5"),
+    "linux-x86_64": (PYPI + "d1/39/17747862222bb062e86b501f1f148d5ff589b77908b080d30f7f085cbfb7/"
+                     "capstone-5.0.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+                     "273fd8d747d2e35c88f91450be51a603ecfaafb00d96d9f315dcb8689c86193e"),
+    "linux-aarch64": (PYPI + "45/d9/dbeadb9fcd461e608ce79b1cb647fed6baa812fa6e1c68b0ba5ef81291af/"
+                      "capstone-5.0.9-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+                      "41772ad0c71aa5d3e97d541e802593c2e71fb94ac7e20d4202f97ce2a3eb8ed5"),
+    "windows-x86_64": (PYPI + "50/e6/6f06fdb6a9ed32b2f7cd9c036b92d5324112c3ef7080f2c71efc367d40dd/capstone-5.0.9-py3-none-win_amd64.whl",
+                       "732cedbbb56d42e723f14d7af6387f1454194a820b4b96b56d1e53f865ef85d0"),
+    "macos-x86_64": (PYPI + "70/74/d00de02c62ce864c6b43796c524516ea064e3e6fc1327d452f78270e8323/capstone-5.0.9-py3-none-macosx_10_9_x86_64.whl",
+                     "8c4a1d7134d7d5290e5d77066500385f2c7a4bf66835ccbfde5180042d508b3c"),
+    "macos-aarch64": (PYPI + "42/9a/4eecfbc94961cda70301fd13de69042be1943bee456e37bc1369840601b1/capstone-5.0.9-py3-none-macosx_11_0_arm64.whl",
+                      "fc269c5082e17d7f9f265cd6980e2fdc6ab572df913951d76db0357e06b8001d"),
 }
+# CMake and Ninja as their projects publish them for Python: plain archives with the finished programs in them.
+CMAKE = (PYPI + "2c/ce/475f5b71b30c31072d2ad0740fac7a34c9971e94aea4ee9bf64813dba7ad/cmake-4.5.2-py3-none-win_amd64.whl",
+         "e09c9d6a270c6c2dbf3cc281003c2e9b99d6675a17256b6ea8bbf27be88c88e4") if WINDOWS else \
+        (PYPI + "7e/39/d0cde8b4b9ff1966d42aa3da75e23274462f4735f631e8398bd561387287/cmake-4.5.2-py3-none-macosx_10_10_universal2.whl",
+         "3babd61f17ad99759fc0f1a3a2ad44bf1afd710bee360874d5c9533ee2af22f8")
+NINJA = (PYPI + "3f/dd/3766b5f4d32e8a9b97d195496b0b01fbbe2e1a41669dab0cd6492a6ce199/ninja-1.13.2-py3-none-win_amd64.whl",
+         "1293f4078278b70d0ee4b6cc8f3a9e030656c9b2f59909970343c4fe76070118") if WINDOWS else \
+        (PYPI + "b5/b8/90a9518f2264637084d6199bc20c2f3fb97fefc4c474d277720150c3bd6d/ninja-1.13.2-py3-none-macosx_10_9_universal2.whl",
+         "fd82e26c0706ad4ab88e5fdd26f3fab0a987a90f810160f6c322e752c6af298b")
+CMAKE_PROGRAM = BUILD_TOOLS / "cmake" / "data" / "bin" / "cmake"
+NINJA_PROGRAM = BUILD_TOOLS / "ninja-1.13.2.data" / "scripts" / "ninja"
+MSYS2 = ("https://github.com/msys2/msys2-installer/releases/download/2026-12-16/msys2-base-x86_64-20261216.tar.xz",
+         "4fc0648206189b7a97146dcd52ab305e26f64475910d7933f2e905d3d5c2b702")
 VULKAN_VERSION = "1.4.341"
 VULKAN = (f"https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v{VULKAN_VERSION}.tar.gz",
           "8876aad926b2e72bdefddc34885472d5332e2d20aa3ed57313466f0bc982cf3f")
@@ -145,9 +190,16 @@ def agree_to_install(question, options):
     return bool(SHARED) or agree(question, options)
 
 
+def exe(path):
+    """The file of a program: on Windows its name ends with .exe."""
+    return path.with_name(path.name + ".exe") if WINDOWS else path
+
+
 def environment():
-    values = dict(os.environ)
-    values.update(DEVKITPRO=str(DEVKITPRO), DEVKITA64=str(DEVKITPRO / "devkitA64"), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1",
+    # (Someone who builds other things, too, may have settings for those. They do not belong in here.)
+    values = {name: value for name, value in os.environ.items() if name.upper() not in
+              ("CFLAGS", "CXXFLAGS", "CPPFLAGS", "ASMFLAGS", "LDFLAGS", "CMAKE_GENERATOR", "CMAKE_TOOLCHAIN_FILE", "CMAKE_PREFIX_PATH")}
+    values.update(DEVKITPRO=DEVKITPRO.as_posix(), DEVKITA64=(DEVKITPRO / "devkitA64").as_posix(), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1",
                   TAR_OPTIONS="--no-same-owner")  # (root in the container: what it unpacks has to belong to the person)
     return values
 
@@ -212,6 +264,9 @@ def sha256(path):
 def typed_path(text):
     """A path as people type it or drop it into the window: with quotes, backslashes before spaces, or a ~."""
     text = text.strip()
+    if WINDOWS:  # (the last \\ of "E:\\" is lost on the way here, and the quote after it is not)
+        text = text.strip("\"'")
+        return STARTED_IN / Path(text + "\\" if text.endswith(":") else text).expanduser()
     plain = STARTED_IN / Path(text).expanduser()
     if os.path.exists(plain):
         return plain
@@ -248,11 +303,20 @@ def file_system(path):
 
 
 def check_folder():
-    wrong = sorted(set(re.findall(r"""['"`*?\[\]$;&|<>\s]""", str(ROOT))))
+    wrong = sorted(set(re.findall(r"[^A-Za-z0-9_.:\\/+-]" if WINDOWS else r"""['"`*?\[\]$;&|<>\s]""", str(ROOT))))
     if wrong:
-        shown = " ".join("a space" if sign.isspace() else sign for sign in wrong)
+        shown = " or ".join("a space" if sign.isspace() else sign for sign in wrong)
         raise Problem(f"The build tools cannot work in a folder with {shown} in its name:\n  {ROOT}\nMove the project to another folder, for example "
-                      "~/3DSwitchLand.")
+                      f"{EXAMPLE}.")
+    if WINDOWS:
+        if len(str(ROOT)) > LONGEST_FOLDER:
+            raise Problem(f"The name of the project's folder is too long for the build tools:\n  {ROOT}\nMove the project to a folder with a short name, "
+                          f"for example {EXAMPLE}.")
+        if "onedrive" in str(ROOT).lower():
+            raise Problem(f"The project is in a folder that OneDrive copies to the internet, and the build makes about 2 GB of files:\n  {ROOT}\nMove the "
+                          f"project to another folder, for example {EXAMPLE}.")
+        if str(ROOT).startswith("\\\\") or ctypes.windll.kernel32.GetDriveTypeW(ROOT.anchor) == 4:
+            raise Problem(f"The project is on a network drive:\n  {ROOT}\nMove it to a drive of this computer, for example to {EXAMPLE}.")
     if file_system(ROOT) in UNFIT_FOR_BUILDING:
         raise Problem(f"The project is on a Windows drive, a shared folder or a memory card:\n  {ROOT}\nBuilding does not work there. Copy the project into "
                       "your Linux home folder, for example ~/3DSwitchLand, and start the script there.")
@@ -271,8 +335,17 @@ def jobs(options):
         return options.jobs
     cores = os.cpu_count() or 1
     try:
-        megabytes = int(re.search(r"MemTotal:\s+(\d+)", Path("/proc/meminfo").read_text()).group(1)) >> 10
-    except (OSError, AttributeError):
+        if WINDOWS:
+            numbers = (ctypes.c_ulonglong * 8)()  # MEMORYSTATUSEX: its own size, then the memory in bytes
+            numbers[0] = ctypes.sizeof(numbers)
+            megabytes = numbers[1] >> 20 if ctypes.windll.kernel32.GlobalMemoryStatusEx(numbers) else 0
+        elif MAC:
+            megabytes = int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) >> 20
+        else:
+            megabytes = int(re.search(r"MemTotal:\s+(\d+)", Path("/proc/meminfo").read_text()).group(1)) >> 10
+    except (OSError, AttributeError, ValueError):
+        return cores
+    if not megabytes:
         return cores
     return max(1, min(cores, (megabytes - 1536) // 1024))
 
@@ -297,11 +370,11 @@ def version_of(command):
 
 def compiler_version():
     """For example 16.2.0, or None when there is no compiler or it does not run."""
-    return version_of([DEVKITPRO / PARTS[0][1], "-dumpfullversion"])
+    return version_of([exe(DEVKITPRO / PARTS[0][1]), "-dumpfullversion"])
 
 
 def missing_parts():
-    return [part for part in PARTS if not (DEVKITPRO / part[1]).is_file()]
+    return [part for part in PARTS if not (DEVKITPRO / part[1]).is_file() and not exe(DEVKITPRO / part[1]).is_file()]
 
 
 def as_root(command, what):
@@ -315,7 +388,7 @@ def as_root(command, what):
 
 
 def install_system_programs(options):
-    missing = [part for part in SYSTEM if not have(part[1])]
+    missing = [part for part in SYSTEM if not have(part[1])] if LINUX else []
     if not missing:
         return False
     found = next(((program, name, column) for program, name, column in INSTALLERS if shutil.which(program)), None)
@@ -346,6 +419,8 @@ def install_devkitpro_packages(options):
         packages = {part[2] for part in PARTS}
     if not packages:
         return False
+    if WINDOWS:
+        return install_on_windows(sorted(packages), options)
     manager = shutil.which("dkp-pacman") or shutil.which("pacman")
     if not manager:
         raise Problem("devkitPro's package manager is missing. See https://devkitpro.org/wiki/devkitPro_pacman")
@@ -356,27 +431,111 @@ def install_devkitpro_packages(options):
     return True
 
 
+@contextlib.contextmanager
+def window_kept():
+    """MSYS2's programs leave the window in a mode of their own, in which lines do not end any more. Puts it back."""
+    import msvcrt  # (only Windows has it)
+    modes = []
+    for stream in (sys.stdin, sys.stdout):
+        handle, mode = ctypes.c_void_p(msvcrt.get_osfhandle(stream.fileno())), ctypes.c_ulong()
+        if ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            modes.append((handle, mode))
+    try:
+        yield
+    finally:
+        for handle, mode in modes:
+            ctypes.windll.kernel32.SetConsoleMode(handle, mode)
+
+
+def msys(script, **more):
+    """Runs lines of bash in MSYS2. Returns whether they worked."""
+    values = {**environment(), "MSYSTEM": "MSYS", "CHERE_INVOKING": "1", "MSYS2_PATH_TYPE": "strict"}
+    with window_kept():
+        return subprocess.run([str(MSYS / "usr" / "bin" / "bash.exe"), "-lc", script], env=values, cwd=ROOT, **more).returncode == 0
+
+
+def in_msys(script, what):
+    note("\n> (MSYS2) " + script)
+    if not msys(script):
+        raise Problem(f"{what} did not work. The lines above say why.")
+
+
+def install_on_windows(packages, options):
+    """devkitPro's packages, as it describes for people who have MSYS2 (https://devkitpro.org/wiki/devkitPro_pacman)."""
+    print(f"The compiler and the libraries for the Switch come from devkitPro (150 MB). MSYS2 (43 MB) installs them.\n"
+          f"Both go into the project's own folder {TOOLS.name}. Nothing is installed in Windows itself.")
+    if not agree("Download and set them up now?", options):
+        raise Problem("Nothing was installed. The build needs these packages.")
+    ready = MSYS / "3dswitchland.ready"
+    if not ready.is_file():
+        check_space(TOOLS, 2)
+        archive = TOOLS / "downloads" / "msys2.tar.xz"
+        download(MSYS2, archive)
+        print("Unpacking MSYS2...", flush=True)
+        shutil.rmtree(MSYS, ignore_errors=True)
+        unpack(archive, TOOLS)
+        # Its own list of sources, with devkitPro's two alone: MSYS2's are not needed.
+        (MSYS / "etc" / "pacman-3dswitchland.conf").write_text(
+            "[options]\nHoldPkg = pacman\nArchitecture = auto\nSigLevel = Required DatabaseOptional\nLocalFileSigLevel = Optional\n\n"
+            "[dkp-libs]\nServer = https://pkg.devkitpro.org/packages\n\n[dkp-windows]\nServer = https://pkg.devkitpro.org/packages/windows/$arch/\n", newline="\n")
+        shutil.copyfile(DEVKITPRO_PUBLIC_KEY, MSYS / "tmp" / "devkitpro.asc")
+        print("Setting up MSYS2. This takes a minute or two...", flush=True)
+        in_msys("true", "Starting MSYS2")  # (the first start sets itself up)
+        # Only signs the key with exactly this fingerprint, and fails when the file has another one.
+        in_msys(f"set -e; [ -s /etc/pacman.d/gnupg/trustdb.gpg ] || pacman-key --init; pacman-key --add /tmp/devkitpro.asc; pacman-key --lsign-key {DEVKITPRO_KEY}; "
+                "rm /tmp/devkitpro.asc; pacman --config /etc/pacman-3dswitchland.conf -U --needed --noconfirm https://pkg.devkitpro.org/devkitpro-keyring.pkg.tar.zst",
+                "Setting up devkitPro's package manager")
+        ready.write_text("")
+        archive.unlink()
+    try:
+        in_msys("pacman --config /etc/pacman-3dswitchland.conf -Sy --needed --noconfirm --disable-download-timeout " + " ".join(packages)
+                + " && rm -f /var/cache/pacman/pkg/*", "Installing devkitPro's packages")
+    finally:
+        # (what it leaves running would keep the folder from being deleted)
+        msys("gpgconf --homedir /etc/pacman.d/gnupg --kill all", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return True
+
+
+def unpack(archive, folder):
+    with tarfile.open(archive) as content:
+        content.extractall(folder, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+
+
+def fetch(url, target):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    command = ["curl", "--fail", "--location", "--retry", "3", "--progress-bar", "--output", str(target), url]
+    if WINDOWS:
+        # Its curl also asks another server whether a certificate was revoked, and gives up when that one does not answer.
+        number = re.match(r"curl (\d+)\.(\d+)", version_of(["curl", "--version"]) or "")
+        if number and tuple(map(int, number.groups())) >= (7, 70):
+            command.insert(1, "--ssl-revoke-best-effort")
+    result = subprocess.run(command)
+    if result.returncode != 0:
+        target.unlink(missing_ok=True)
+        raise Problem(f"The download did not work: {url}\nCheck the internet connection and start the script again.")
+
+
 def download(details, target):
     url, expected = details
     if target.is_file() and sha256(target) == expected:
         return
-    target.parent.mkdir(parents=True, exist_ok=True)
-    result = subprocess.run(["curl", "--fail", "--location", "--retry", "3", "--progress-bar", "--output", str(target), url])
-    if result.returncode != 0:
-        target.unlink(missing_ok=True)
-        raise Problem(f"The download did not work: {url}\nCheck the internet connection and start the script again.")
+    fetch(url, target)
     if sha256(target) != expected:
         target.unlink()
         raise Problem(f"{target.name} did not arrive as expected (wrong checksum), so it was deleted. Start the script again.")
 
 
 def kit_stamp():
-    return ZIG[MACHINE][1] + " " + CAPSTONE[MACHINE][1]
+    return ZIG[SYSTEM_NAME][1] + " " + CAPSTONE[SYSTEM_NAME][1]
 
 
 def kit_ready():
     stamp = KIT / ".ready"
-    return stamp.is_file() and stamp.read_text().strip() == kit_stamp() and (KIT / "zig" / "zig").is_file()
+    return stamp.is_file() and stamp.read_text().strip() == kit_stamp() and exe(KIT / "zig" / "zig").is_file()
+
+
+def build_tools_ready():
+    return LINUX or ((BUILD_TOOLS / ".ready").is_file() and (BUILD_TOOLS / ".ready").read_text() == CMAKE[1] + NINJA[1])
 
 
 def vulkan_ready():
@@ -384,7 +543,8 @@ def vulkan_ready():
 
 
 def install_downloads(options):
-    wanted = ([] if kit_ready() else ["Zig 0.15.2, which compiles the translated game (51 MB)", "Capstone 5.0.9, which reads the game's code (1 MB)"]) + \
+    wanted = ([] if build_tools_ready() else ["CMake 4.5.2 and Ninja 1.13.2, which run the build (%d MB)" % (44 if WINDOWS else 57)]) + \
+             ([] if kit_ready() else ["Zig 0.15.2, which compiles the translated game (%d MB)" % (93 if WINDOWS else 56), "Capstone 5.0.9, which reads the game's code (1 MB)"]) + \
              ([] if vulkan_ready() else [f"Vulkan headers {VULKAN_VERSION} (3 MB)"])
     if not wanted:
         return False
@@ -394,13 +554,23 @@ def install_downloads(options):
     if not agree_to_install("Download them now?", options):
         raise Problem("Nothing was downloaded. The build needs these tools.")
     downloads = TOOLS / "downloads"
+    if not build_tools_ready():
+        shutil.rmtree(BUILD_TOOLS, ignore_errors=True)
+        for details, program in ((CMAKE, CMAKE_PROGRAM), (NINJA, NINJA_PROGRAM)):
+            wheel = downloads / "tool.whl"
+            download(details, wheel)
+            with zipfile.ZipFile(wheel) as content:
+                content.extractall(BUILD_TOOLS)
+            exe(program).chmod(0o755)
+            wheel.unlink()
+        (BUILD_TOOLS / ".ready").write_text(CMAKE[1] + NINJA[1])
     if not kit_ready():
-        zig, wheel = downloads / "zig.tar.xz", downloads / "capstone.whl"
-        download(ZIG[MACHINE], zig)
-        download(CAPSTONE[MACHINE], wheel)
+        zig, wheel = downloads / ("zig.zip" if WINDOWS else "zig.tar.xz"), downloads / "capstone.whl"
+        download(ZIG[SYSTEM_NAME], zig)
+        download(CAPSTONE[SYSTEM_NAME], wheel)
         print("Unpacking Zig...", flush=True)
-        run([sys.executable, RECOMPILER / "build_module.py", "--setup-kit", KIT, "--zig-archive", zig, "--wheel", wheel], "Unpacking the tools")
-        if os.geteuid() == 0:  # root, as in the container: Python unpacked it with the owners in the archive
+        run([*PYTHON, RECOMPILER / "build_module.py", "--setup-kit", KIT, "--zig-archive", zig, "--wheel", wheel], "Unpacking the tools")
+        if not WINDOWS and os.geteuid() == 0:  # root, as in the container: Python unpacked it with the owners in the archive
             owner = ROOT.stat()
             for folder, _, files in os.walk(KIT):
                 for name in [".", *files]:
@@ -412,8 +582,7 @@ def install_downloads(options):
         headers = downloads / "vulkan-headers.tar.gz"
         download(VULKAN, headers)
         shutil.rmtree(VULKAN_FOLDER, ignore_errors=True)
-        with tarfile.open(headers) as archive:
-            archive.extractall(TOOLS, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+        unpack(headers, TOOLS)
         headers.unlink()
     return True
 
@@ -435,7 +604,10 @@ def check_dependencies():
             missing.append(name)
 
     row("Python", platform.python_version(), sys.version_info >= (3, 9))
-    for name, what, _ in SYSTEM:
+    for name, program in () if LINUX else (("CMake", CMAKE_PROGRAM), ("Ninja", NINJA_PROGRAM)):
+        number = re.search(r"\d+(\.\d+)+", (version_of([exe(program), "--version"]) or "") if build_tools_ready() else "")
+        row(name, number.group(0) if number else "", number is not None)
+    for name, what, _ in SYSTEM if LINUX else ():
         good, state = have(what), ""
         if good and what in ("cmake", "ninja", "meson", "bison", "flex"):
             state = version_of([what, "--version"]) or "does not run"
@@ -451,7 +623,7 @@ def check_dependencies():
             state = compiler_version()
             good, state = state is not None and int(state.split(".")[0]) >= OLDEST_COMPILER, state or "does not run"
         row(part[0], state, good)
-    zig = version_of([KIT / "zig" / "zig", "version"]) if kit_ready() else None
+    zig = version_of([exe(KIT / "zig" / "zig"), "version"]) if kit_ready() else None
     row("Zig", zig or "", zig is not None)
     row("Capstone", "", kit_ready() and (KIT / "site" / "capstone").is_dir())
     row("Vulkan headers", VULKAN_VERSION if vulkan_ready() else "", vulkan_ready())
@@ -510,8 +682,8 @@ def ask_for_game(options):
                 print(problem + "\n")
     if options.yes:
         raise Problem("Say where your game file is, with --game FILE.")
-    print("The game is made from your own copy of Super Mario 3D Land: a decrypted .3ds, .cci or .cxi file. The American, European, Japanese,\n"
-          "Korean and Taiwanese versions can be used.")
+    print("The game is made from your own copy of Super Mario 3D Land: a decrypted .3ds, .cci or .cxi file.\n"
+          "The American, European, Japanese, Korean and Taiwanese versions can be used.")
     while True:
         answer = ask("Type its path or drop the file into this window, then press Enter:\n>")
         if not answer:
@@ -563,7 +735,7 @@ def translate(options, game, program_id):
             progress.at(int(match.group(1)), int(match.group(2)))
 
     try:
-        run([sys.executable, RECOMPILER / "build_module.py", "--dump", game, "--user", user, "--kit", KIT, "--target", build_module.ANDROID,
+        run([*PYTHON, RECOMPILER / "build_module.py", "--dump", game, "--user", user, "--kit", KIT, "--target", build_module.ANDROID,
              "--port-version", port_version(), "--jobs", jobs(options)], "Translating the game", seen)
     except Problem as problem:
         raise Problem(f"{problem}\n\nIf it says \"Killed\" or \"out of memory\", start the script again with --jobs 1.")
@@ -574,8 +746,23 @@ def translate(options, game, program_id):
 
 # Step 5
 
+def unpack_driver():
+    """Windows and macOS: the driver comes with the project. Mesa's own build needs tools these systems do not have."""
+    stamp, known = TOOLS / "driver" / ".ready", sha256(READY_DRIVER)
+    if stamp.is_file() and stamp.read_text() == known:
+        print("The graphics driver is unpacked already.")
+    else:
+        shutil.rmtree(TOOLS / "driver", ignore_errors=True)
+        unpack(READY_DRIVER, TOOLS)
+        stamp.write_text(known)
+        print("The graphics driver comes with this project. It is unpacked now.")
+    return TOOLS / "driver"
+
+
 def build_driver():
     """The OpenGL driver with the shader cache on the SD card (tools/mesa.sh). Nothing to do when it is there already."""
+    if not LINUX:
+        return unpack_driver()
     check_space(TOOLS, 1)
     stamp, compiler = DRIVER / "compiler.txt", compiler_version()
     if stamp.is_file() and stamp.read_text().strip() != compiler:
@@ -585,11 +772,12 @@ def build_driver():
     run(["bash", ROOT / "tools" / "mesa.sh"], "Building the graphics driver")
     stamp.write_text(compiler + "\n")
     print("The graphics driver is ready.")
+    return DRIVER / "prefix"
 
 
 # Step 6
 
-def build_program(options):
+def build_program(options, driver):
     check_space(WORK, 1)
     cache = PROGRAM_FOLDER / "CMakeCache.txt"
     if cache.is_file():
@@ -600,8 +788,11 @@ def build_program(options):
             shutil.rmtree(PROGRAM_FOLDER)
     program = PROGRAM_FOLDER / "3dnewland.nro"
     print("Preparing the program...", flush=True)
-    run(["cmake", "-S", SOURCE / "native", "-B", PROGRAM_FOLDER, "-G", "Ninja", f"-DCMAKE_TOOLCHAIN_FILE={DEVKITPRO / 'cmake' / 'Switch.cmake'}",
-         "-DCMAKE_BUILD_TYPE=Release", f"-DNL_VULKAN_HEADERS={VULKAN_FOLDER / 'include'}", f"-DNL_SWITCH_MESA={DRIVER / 'prefix'}"], "Preparing the program")
+    cmake = "cmake" if LINUX else exe(CMAKE_PROGRAM)
+    switch = ROOT / "tools" / "switch-windows.cmake" if WINDOWS else DEVKITPRO / "cmake" / "Switch.cmake"
+    run([cmake, "-S", SOURCE / "native", "-B", PROGRAM_FOLDER, "-G", "Ninja", f"-DCMAKE_TOOLCHAIN_FILE={switch.as_posix()}",
+         "-DCMAKE_BUILD_TYPE=Release", f"-DNL_VULKAN_HEADERS={(VULKAN_FOLDER / 'include').as_posix()}", f"-DNL_SWITCH_MESA={driver.as_posix()}"]
+        + ([] if LINUX else [f"-DCMAKE_MAKE_PROGRAM={exe(NINJA_PROGRAM).as_posix()}"]), "Preparing the program")
     progress = Progress("Building")
 
     def seen(line):
@@ -610,7 +801,7 @@ def build_program(options):
             progress.at(int(match.group(1)), int(match.group(2)))
 
     try:
-        run(["cmake", "--build", PROGRAM_FOLDER, "--parallel", jobs(options)], "Building the program", seen)
+        run([cmake, "--build", PROGRAM_FOLDER, "--parallel", jobs(options)], "Building the program", seen)
     except Problem as problem:
         raise Problem(f"{problem}\n\nIf it says \"Killed\" or \"out of memory\", start the script again with --jobs 1. What is built already is kept.")
     finally:
@@ -704,7 +895,7 @@ These files contain your copy of the game. They are for you only; please do not 
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="build-linux.sh", description="Builds Super Mario 3D Land for the Nintendo Switch from your own copy of the game. "
+    parser = argparse.ArgumentParser(prog=SCRIPT, description="Builds Super Mario 3D Land for the Nintendo Switch from your own copy of the game. "
                                      "Without options it asks.")
     parser.add_argument("--game", metavar="FILE", help="your game file: a decrypted .3ds, .cci or .cxi")
     parser.add_argument("--output", metavar="FOLDER", help="folder for the finished files; it can be the SD card itself")
@@ -714,7 +905,7 @@ def main():
     options = parser.parse_args()
     if options.jobs is not None and options.jobs < 1:
         parser.error("--jobs needs a number of 1 or more")
-    if MACHINE not in ZIG:
+    if SYSTEM_NAME not in ZIG:
         raise Problem("This needs a 64-bit Intel, AMD or Arm processor.")
     check_folder()
     note(f"\n===== {platform.platform()}, Python {platform.python_version()}, {shlex.join(sys.argv[1:])}")
@@ -731,9 +922,9 @@ def main():
     title(4, "translating the game")
     library = translate(options, game, program_id)
     title(5, "the graphics driver")
-    build_driver()
+    driver = build_driver()
     title(6, "building the program")
-    program = build_program(options)
+    program = build_program(options, driver)
     explain(put_together(options, folder, program, library, game))
 
 

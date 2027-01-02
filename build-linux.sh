@@ -13,7 +13,7 @@ DOWNLOADS=.deps/downloads
 case "$(uname -s) $(uname -m)" in
     "Linux x86_64"|"Linux aarch64") ;;
     Linux*) echo "This needs a 64-bit Intel, AMD or Arm processor."; exit 1 ;;
-    *) echo "This script is for Linux. On Windows, start it inside WSL (README-SWITCH.md says how)."; exit 1 ;;
+    *) echo "This script is for Linux. On Windows start build-windows.bat, on a Mac build-macos.command."; exit 1 ;;
 esac
 
 YES=no

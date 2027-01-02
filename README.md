@@ -106,6 +106,7 @@ Tested on one original Switch (handheld, system 23.0.1, Atmosphère 1.12.1) with
 Known problems:
 
 - The first visit to a place can stutter for a moment, because the console prepares new shaders. It keeps them for the next time.
+- On the Switch 1, preparing the shaders takes a long time at first. A later version is meant to improve this.
 - Online play, downloads and in-app updates of the PC version are not part of this one.
 
 <br>

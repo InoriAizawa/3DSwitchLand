@@ -164,7 +164,8 @@ These files contain your copy of the game. They are for you only; please do not 
 Start the Homebrew Menu **with full memory**: hold R while you start any game, until the menu opens. Then choose **3DNewLand**, on the
 Switch 2 **3DNewLand (Switch 2)**. From the album the program does not get enough memory.
 
-While you play for the first time, new places can stutter for a moment, because the console prepares the shaders for them. It keeps them on
+While you play for the first time, new places can stutter for a moment, because the console prepares the shaders for them. On the Switch 1
+this takes a long time at first. It keeps them on
 the SD card, and the next time is smoother.
 
 | Button | What it does |
@@ -331,8 +332,7 @@ The script:
 - The fresh Linux systems were containers. They contain less than an installed system does, so nothing was there by accident.
 - From the same game file, every system made exactly the same translated code as the build that runs on the Switch. Windows and Linux also
   made the same program, except for the number that the linker gives to every build.
-- devkitPro always installs its newest compiler, 16.2.0 in these tests. The Switch 2 program made with it runs on a console. The Switch 1
-  versions that ran on a console so far were made with 16.1.0.
+- devkitPro always installs its newest compiler, 16.2.0 in these tests. The Switch 2 program made with it runs on a console.
 
 The program on the console: see [State of the port](README.md#state-of-the-port).
 

@@ -1236,13 +1236,13 @@ static uint32_t ds_pack(const DsState *s) {
    A full table takes no new pipeline: a new effect draws with its generic one from then on. pwr_shaders.bin (below) keeps the
    SEED_KEEP most recently used, a quarter of the table, so that a run starts with room (#62: it kept every one, with 4096
    places; once 4096 had been saved, each run started full and every effect not seen before stayed on its generic pipeline). */
-typedef struct { PKey k; VkPipeline p; atomic_int ready; VkPipeline sp; uint64_t used; } Pipe;   /* sp: compiled on the spot while p is still queued; used: use_clock at its last lookup (0: not in this run) */
+typedef struct { PKey k; VkPipeline p; atomic_int ready, taken; int ahead; uint64_t used; } Pipe;   /* taken: a thread compiles it or has; ahead: queued by the shader seed and not asked for yet; used: use_clock at its last lookup (0: not in this run) */
 #define MAX_PIPES 16384
 #define SEED_KEEP 4096
 static Pipe pipes[MAX_PIPES]; static int npipes; static uint64_t use_clock;
 static int pipe_hash[2 * MAX_PIPES];   /* open addressing: index + 1 into pipes, 0 = empty */
 static VkPipelineCache pcache; static atomic_int pcache_dirty; static double pcache_saved;   /* pwr_pipelines.bin in the working directory */
-#define PQ_N (MAX_PIPES + 1)   /* (a ring of N holds N - 1: every pipe can be queued at once) */
+#define PQ_N (2 * MAX_PIPES + 1)   /* (a ring of N holds N - 1: every pipe can be queued at once, and once more when pipe_hurry moves it ahead) */
 static int pq[PQ_N], pq_head, pq_tail; static pthread_mutex_t pq_lock = PTHREAD_MUTEX_INITIALIZER; static pthread_cond_t pq_cond = PTHREAD_COND_INITIALIZER;
 static atomic_int pipes_pending;
 int pica_vk_npipes(void) { GL_FWD(pica_gl_programs()); return npipes; }
@@ -1258,14 +1258,63 @@ static VkBlendOp bop(uint32_t e) {
     static const VkBlendOp t[5] = { VK_BLEND_OP_ADD, VK_BLEND_OP_SUBTRACT, VK_BLEND_OP_REVERSE_SUBTRACT, VK_BLEND_OP_MIN, VK_BLEND_OP_MAX };
     return e < 5 ? t[e] : VK_BLEND_OP_ADD;
 }
-static VkPipeline make_pipeline(const PKey *kp) {
+/* Fragment shaders with a pipeline's constants already worked in and the rest left out (tools/vkseed.py, spirv-opt): the
+   driver then has 3 to 17 KB to compile, not pica.frag's 57 KB once for each pipeline. pwr_fragments.start.bin, handed
+   out with a build: for the pica.frag they were made from only (frag_stamp), any other pipeline is made as always.
+   Format: FRAG_MAGIC, the stamp (u64), their number (u32); each: nd (u32), sc, its size in bytes (u32), the SPIR-V. */
+#define FRAG_MAGIC "MSRFRG01"
+#define FRAG_FILE "pwr_fragments.start.bin"
+typedef struct { uint32_t nd, sc[NSC]; VkShaderModule m; } Frag;
+static Frag *frags; static uint32_t nfrags;
+static uint64_t frag_stamp(void) {
+    uint64_t h = 0xcbf29ce484222325ull;
+    for (size_t i = 0; i < sizeof frag_spv / 4; i++) h = (h ^ frag_spv[i]) * 0x100000001B3ull;
+    for (size_t i = 0; i < sizeof frag_nd_spv / 4; i++) h = (h ^ frag_nd_spv[i]) * 0x100000001B3ull;
+    return h;
+}
+static int frag_cmp(const void *a, const void *b) { return memcmp(a, b, offsetof(Frag, m)); }
+static void frags_load(void) {
+    if (g_vk_rp || getenv("PWR_VK_NO_FRAGMENTS")) return;   /* (the 1.1 mode has its own SPIR-V) */
+    FILE *f = fopen(FRAG_FILE, "rb");
+    if (!f) return;
+    char magic[8]; uint64_t stamp; uint32_t n = 0; size_t bytes = 0;
+    if (fread(magic, 1, 8, f) != 8 || memcmp(magic, FRAG_MAGIC, 8) || fread(&stamp, 8, 1, f) != 1 || stamp != frag_stamp() || fread(&n, 4, 1, f) != 1 || n > MAX_PIPES)
+        fprintf(stderr, "pica_vk: " FRAG_FILE " is another build's: not used\n");
+    else if ((frags = calloc(n ? n : 1, sizeof *frags))) {
+        for (uint32_t i = 0; i < n; i++) {
+            Frag *e = &frags[nfrags]; uint32_t size;
+            if (fread(&e->nd, 4, 1, f) != 1 || fread(e->sc, sizeof e->sc, 1, f) != 1 || fread(&size, 4, 1, f) != 1 || size > (1u << 20) || size % 4) break;
+            uint32_t *code = malloc(size ? size : 4);
+            const int ok = code && fread(code, 1, size, f) == size;
+            const VkShaderModuleCreateInfo ci = { .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, .codeSize = size, .pCode = code };
+            if (ok && size && !vkCreateShaderModule(dev, &ci, NULL, &e->m)) { nfrags++; bytes += size; }
+            free(code);
+            if (!ok) break;
+        }
+        qsort(frags, nfrags, sizeof *frags, frag_cmp);
+        fprintf(stderr, "pica_vk: " FRAG_FILE ": %u fragment shaders with their constants worked in, %zu KB\n", nfrags, bytes >> 10);
+    }
+    fclose(f);
+}
+static VkShaderModule frag_find(const PKey *k) {
+    if (!nfrags) return VK_NULL_HANDLE;
+    Frag w; w.nd = k->nd; memcpy(w.sc, k->sc, sizeof w.sc);
+    const Frag *e = bsearch(&w, frags, nfrags, sizeof *frags, frag_cmp);
+    return e ? e->m : VK_NULL_HANDLE;
+}
+
+/* the whole pipeline, or one of the two parts it can be joined from (part_get): the vertices' (input, vertex shader,
+   culling) or the pixels' (fragment shader, depth and stencil, blending) */
+enum { PART_NONE, PART_VERTEX, PART_PIXEL };
+static VkPipeline build_pipeline(const PKey *kp, int part) {
     PKey k = *kp;
     VkPipelineShaderStageCreateInfo st[2] = {
         { .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, .stage = VK_SHADER_STAGE_VERTEX_BIT, .module = (VkShaderModule)(uintptr_t)k.vs, .pName = "main" },
         { .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, .stage = VK_SHADER_STAGE_FRAGMENT_BIT, .module = k.nd ? fs_nd_mod : fs_mod, .pName = "main" } };
     VkSpecializationMapEntry me[NSC]; for (uint32_t i = 0; i < NSC; i++) me[i] = (VkSpecializationMapEntry){ i, i * 4, 4 };
     VkSpecializationInfo spi = { NSC, me, sizeof k.sc, k.sc };
-    st[1].pSpecializationInfo = &spi;
+    const VkShaderModule own = frag_find(&k);
+    if (own) st[1].module = own; else st[1].pSpecializationInfo = &spi;
     VkVertexInputBindingDescription vb = { 0, sizeof(Vtx), VK_VERTEX_INPUT_RATE_VERTEX };
     VkVertexInputAttributeDescription va[6] = {
         { 0, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(Vtx, pos) }, { 1, 0, VK_FORMAT_R32G32B32A32_SFLOAT, offsetof(Vtx, col) },
@@ -1312,16 +1361,64 @@ static VkPipeline make_pipeline(const PKey *kp) {
         ci.renderPass = vk_rp_get(cf, VK_IMAGE_LAYOUT_GENERAL, VK_ATTACHMENT_LOAD_OP_LOAD, k.has_depth ? depth_format : VK_FORMAT_UNDEFINED, has_stencil,
                                   VK_ATTACHMENT_LOAD_OP_LOAD, VK_ATTACHMENT_STORE_OP_STORE);
     }
+    VkGraphicsPipelineLibraryCreateInfoEXT li = { .sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT, .pNext = ci.pNext };
+    if (part) {
+        li.flags = part == PART_VERTEX ? VK_GRAPHICS_PIPELINE_LIBRARY_VERTEX_INPUT_INTERFACE_BIT_EXT | VK_GRAPHICS_PIPELINE_LIBRARY_PRE_RASTERIZATION_SHADERS_BIT_EXT
+                                       : VK_GRAPHICS_PIPELINE_LIBRARY_FRAGMENT_SHADER_BIT_EXT | VK_GRAPHICS_PIPELINE_LIBRARY_FRAGMENT_OUTPUT_INTERFACE_BIT_EXT;
+        ci.pNext = &li; ci.flags |= VK_PIPELINE_CREATE_LIBRARY_BIT_KHR; ci.stageCount = 1; ci.pStages = &st[part == PART_PIXEL];
+    }
     VkPipeline p = VK_NULL_HANDLE; double t0 = now_ms();
     vk_compile_lock();
     const VkResult made = vkCreateGraphicsPipelines(dev, pcache, 1, &ci, NULL, &p);
     vk_compile_unlock();
-    if (made) fprintf(stderr, "pica_vk: pipeline creation failed\n");
+    if (made) fprintf(stderr, "pica_vk: pipeline creation failed (%d, part %d)\n", (int)made, part);
     static int ptrace = -1; if (ptrace < 0) ptrace = getenv("PWR_VK_PIPE_TRACE") != NULL;   /* each new pipeline's key, to spot keys that change every frame */
-    if (ptrace) { fprintf(stderr, "vk: pipeline (%.0f ms) vs %llx blend %x/%u cmask %x depth %u nd %u sc", now_ms() - t0, (unsigned long long)k.vs, k.blend, k.blend_on, k.cmask, k.has_depth, k.nd);
+    if (ptrace) { fprintf(stderr, "vk: pipeline%s%s (%.0f ms) vs %llx blend %x/%u cmask %x depth %u nd %u sc", part == PART_VERTEX ? " vertices" : part == PART_PIXEL ? " pixels" : "", own ? " from its own shader" : "", now_ms() - t0, (unsigned long long)k.vs, k.blend, k.blend_on, k.cmask, k.has_depth, k.nd);
                   for (int i = 0; i < NSC; i++) fprintf(stderr, " %x", k.sc[i]); fputc('\n', stderr); }
     atomic_store(&pcache_dirty, 1);
     return p;
+}
+
+/* Joined from parts (g_vk_parts, video.c: VK_EXT_graphics_pipeline_library): a driver compiles a whole pipeline's two
+   shaders together, each time (Mesa's vk_pipeline.c, which the Switch 2's has: one partition), so a vertex shader once for
+   every material drawn with it, and the interpreter's 37 KB for each of them. As parts each is compiled once, and joining
+   two takes next to nothing. */
+typedef struct { PKey k; VkPipeline p; int part, done; } Part;
+#define MAX_PIPE_PARTS (2 * MAX_PIPES)
+static Part *pipe_parts[MAX_PIPE_PARTS]; static int npipe_parts; static int part_hash[2 * MAX_PIPE_PARTS];
+static pthread_mutex_t part_lock = PTHREAD_MUTEX_INITIALIZER; static pthread_cond_t part_cond = PTHREAD_COND_INITIALIZER;
+static VkPipeline part_get(const PKey *kp, int part) {
+    PKey k;   /* only what this part is made from, so that the others find it */
+    if (part == PART_VERTEX) { memset(&k, 0, sizeof k); k.vs = kp->vs; k.gpu_vs = kp->gpu_vs; k.ds = kp->ds & (1u << 31 | 3u); }
+    else { k = *kp; k.vs = 0; k.gpu_vs = 0; k.ds &= ~3u; }
+    uint32_t j = (pkey_hash(&k) + (uint32_t)part) & (2 * MAX_PIPE_PARTS - 1);
+    pthread_mutex_lock(&part_lock);
+    for (; part_hash[j]; j = (j + 1) & (2 * MAX_PIPE_PARTS - 1)) {
+        Part *e = pipe_parts[part_hash[j] - 1];
+        if (e->part != part || memcmp(&e->k, &k, sizeof k)) continue;
+        while (!e->done) pthread_cond_wait(&part_cond, &part_lock);
+        const VkPipeline p = e->p;
+        pthread_mutex_unlock(&part_lock);
+        return p;
+    }
+    Part *e = npipe_parts < MAX_PIPE_PARTS ? calloc(1, sizeof *e) : NULL;
+    if (!e) { pthread_mutex_unlock(&part_lock); return VK_NULL_HANDLE; }
+    e->k = k; e->part = part; pipe_parts[npipe_parts] = e; part_hash[j] = ++npipe_parts;
+    pthread_mutex_unlock(&part_lock);
+    const VkPipeline p = build_pipeline(&k, part);
+    pthread_mutex_lock(&part_lock); e->p = p; e->done = 1; pthread_cond_broadcast(&part_cond); pthread_mutex_unlock(&part_lock);
+    return p;
+}
+static VkPipeline make_pipeline(const PKey *k) {
+    if (g_vk_parts) {
+        const VkPipeline both[2] = { part_get(k, PART_VERTEX), part_get(k, PART_PIXEL) };
+        const VkPipelineLibraryCreateInfoKHR lib = { .sType = VK_STRUCTURE_TYPE_PIPELINE_LIBRARY_CREATE_INFO_KHR, .libraryCount = 2, .pLibraries = both };
+        const VkGraphicsPipelineCreateInfo ci = { .sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, .pNext = &lib, .layout = playout };
+        VkPipeline p = VK_NULL_HANDLE;
+        if (both[0] && both[1] && !vkCreateGraphicsPipelines(dev, pcache, 1, &ci, NULL, &p)) return p;
+        static int told; if (!told) { told = 1; fprintf(stderr, "pica_vk: joining a pipeline from its parts failed: made whole\n"); }
+    }
+    return build_pipeline(k, PART_NONE);
 }
 
 /* what the log says of them (#69): the compiles in play since the last line, their time and the longest, and the draws the
@@ -1345,6 +1442,7 @@ static void *pipe_worker(void *arg) {
         while (pq_head == pq_tail) pthread_cond_wait(&pq_cond, &pq_lock);
         int i = pq[pq_head]; pq_head = (pq_head + 1) % PQ_N;
         pthread_mutex_unlock(&pq_lock);
+        if (atomic_exchange(&pipes[i].taken, 1)) continue;   /* (moved ahead, or a draw could not wait for its turn) */
         const double t0 = now_ms();
         pipes[i].p = make_pipeline(&pipes[i].k);
         const double ms = now_ms() - t0;
@@ -1532,13 +1630,18 @@ static void preload_wait(double t0) {
     pthread_mutex_unlock(&preload_lock);
 }
 
-static void seed_load(void) {
-    FILE *f = fopen("pwr_shaders.bin", "rb");
+/* back: built by the threads that compile in play while the game goes on, in the file's order, those a draw asks for
+   ahead of the rest (pipe_hurry). The Switch 2's way: its driver's cache is empty at the first start, and the wait for
+   the whole list would be a black screen for a minute. */
+#define SEED_START "pwr_shaders.start.bin"   /* the list a build was handed out with (tools/vkseed.py), beside the player's own */
+static void pipe_workers(void);
+static void seed_load(const char *name, int back) {
+    FILE *f = fopen(name, "rb");
     if (!f) return;
     double t0 = now_ms();
     char magic[8], stamp[64], want[64]; uint32_t pk = 0, nvs = 0, np = 0; seed_stamp(want);
     if (fread(magic, 1, 8, f) != 8 || memcmp(magic, SEED_MAGIC, 8) || fread(stamp, 1, 64, f) != 64 || memcmp(stamp, want, 64)) {
-        fprintf(stderr, "pica_vk: pwr_shaders.bin is from another build: shaders are built when needed and saved again\n");
+        fprintf(stderr, "pica_vk: %s is from another build: shaders are built when needed and saved again\n", name);
         fclose(f); return;
     }
     if (fread(&pk, 4, 1, f) != 1 || (pk != sizeof(PKey) && pk != sizeof(PKey30)) ||
@@ -1572,11 +1675,21 @@ static void seed_load(void) {
         uint32_t hs = pkey_hash(&k) & (2 * MAX_PIPES - 1), j; int dup = 0;
         for (j = hs; pipe_hash[j]; j = (j + 1) & (2 * MAX_PIPES - 1)) if (!memcmp(&pipes[pipe_hash[j] - 1].k, &k, sizeof k)) { dup = 1; break; }
         if (dup || npipes >= MAX_PIPES) continue;
-        Pipe *e = &pipes[npipes]; e->k = k; e->p = e->sp = VK_NULL_HANDLE; e->used = 0; atomic_store(&e->ready, 0);
+        Pipe *e = &pipes[npipes]; e->k = k; e->p = VK_NULL_HANDLE; e->used = 0; atomic_store(&e->ready, 0); atomic_store(&e->taken, !back); e->ahead = back;
         pipe_hash[j] = ++npipes;
         preload_idx[preload_n++] = (int)(e - pipes);
     }
     fclose(f);
+    if (back) {
+        atomic_fetch_add(&pipes_pending, preload_n);
+        pthread_mutex_lock(&pq_lock);
+        for (int i = 0; i < preload_n; i++) { pq[pq_tail] = preload_idx[i]; pq_tail = (pq_tail + 1) % PQ_N; }
+        pthread_cond_broadcast(&pq_cond); pthread_mutex_unlock(&pq_lock);
+        free(preload_idx); preload_idx = NULL;
+        fprintf(stderr, "pica_vk: %s: %u vertex shaders, and %d pipelines to build while the game runs (read in %.0f ms)\n", name, vs_ok, preload_n, now_ms() - t0);
+        if (preload_n) pipe_workers();
+        return;
+    }
     pthread_t th[16]; const int nt = preload_n > 64 ? preload_threads() : preload_n > 0 ? 1 : 0; int started = 0;
     atomic_store(&preload_next, 0); atomic_store(&preload_done, 0); atomic_store(&preload_total, preload_n);
     if (preload_n > 64) fprintf(stderr, "pica_vk: preloading %u vertex shaders and %d pipelines on %d thread%s\n", vs_ok, preload_n, nt, nt == 1 ? "" : "s");
@@ -1608,21 +1721,39 @@ static int pipe_threads(void) {
 #elif defined(__ANDROID__)
     const int n = k_cpu_threads() - 2;
     return n < 3 ? 3 : n > 6 ? 6 : n;
+#elif defined(__SWITCH2__)
+    return 4;   /* (of its six cores) */
 #else
     return 3;   /* (a new area or effect brings dozens) */
 #endif
+}
+
+static void pipe_workers(void) {
+    static int started;
+    if (started) return;
+    started = 1; const int nt = pipe_threads(); pthread_t th;
+    for (int t = 0; t < nt; t++) if (!pthread_create(&th, NULL, pipe_worker, NULL)) pthread_detach(th);
+    fprintf(stderr, "pica_vk: %d pipeline compile threads\n", nt);
+}
+/* one the shader seed queued is wanted now: ahead of the others */
+static void pipe_hurry(Pipe *e) {
+    e->ahead = 0;
+    if (atomic_load(&e->taken)) return;
+    pthread_mutex_lock(&pq_lock);
+    pq_head = (pq_head + PQ_N - 1) % PQ_N; pq[pq_head] = (int)(e - pipes);
+    pthread_cond_signal(&pq_cond); pthread_mutex_unlock(&pq_lock);
 }
 
 /* the pipe for k, created now (sync) or queued for the worker (urgent: ahead of the others); NULL when the table is full */
 static Pipe *pipe_get(const PKey *k, int sync, int urgent) {
     uint32_t hs = pkey_hash(k) & (2 * MAX_PIPES - 1), j;
     for (j = hs; pipe_hash[j]; j = (j + 1) & (2 * MAX_PIPES - 1))
-        if (!memcmp(&pipes[pipe_hash[j] - 1].k, k, sizeof *k)) { Pipe *e = &pipes[pipe_hash[j] - 1]; e->used = ++use_clock; return e; }
+        if (!memcmp(&pipes[pipe_hash[j] - 1].k, k, sizeof *k)) { Pipe *e = &pipes[pipe_hash[j] - 1]; e->used = ++use_clock; if (e->ahead) pipe_hurry(e); return e; }
     if (npipes >= MAX_PIPES) {
         static int told; if (!told) { told = 1; fprintf(stderr, "pica_vk: the pipeline table is full (%d): new effects draw with their generic pipeline\n", MAX_PIPES); }
         return NULL;
     }
-    Pipe *e = &pipes[npipes]; e->k = *k; e->p = e->sp = VK_NULL_HANDLE; e->used = ++use_clock; atomic_store(&e->ready, 0);
+    Pipe *e = &pipes[npipes]; e->k = *k; e->p = VK_NULL_HANDLE; e->used = ++use_clock; atomic_store(&e->ready, 0); atomic_store(&e->taken, sync); e->ahead = 0;
     pipe_hash[j] = ++npipes;
     atomic_store(&seed_dirty, 1);
     if (sync) {
@@ -1630,12 +1761,7 @@ static Pipe *pipe_get(const PKey *k, int sync, int urgent) {
         atomic_store_explicit(&e->ready, 1, memory_order_release);
         if (getenv("PWR_VK_PIPE_TRACE")) fprintf(stderr, "vk: pipeline compiled on the spot for target %08x\n", cur_c ? cur_c->addr : 0);
     } else {
-        static pthread_t th; static int started;
-        if (!started) {
-            started = 1; const int nt = pipe_threads();
-            for (int t = 0; t < nt; t++) if (!pthread_create(&th, NULL, pipe_worker, NULL)) pthread_detach(th);
-            fprintf(stderr, "pica_vk: %d pipeline compile threads\n", nt);
-        }
+        pipe_workers();
         atomic_fetch_add(&pipes_pending, 1);
         pthread_mutex_lock(&pq_lock);
         if (urgent) { pq_head = (pq_head + PQ_N - 1) % PQ_N; pq[pq_head] = (int)(e - pipes); }
@@ -1645,17 +1771,21 @@ static Pipe *pipe_get(const PKey *k, int sync, int urgent) {
     return e;
 }
 
+static void pipe_wait(const Pipe *e) { const struct timespec d = { 0, 500000 }; while (!atomic_load_explicit(&e->ready, memory_order_acquire)) nanosleep(&d, NULL); }
 /* must: the draw cannot be skipped */
 static VkPipeline pipeline_for(PKey k, int must) {
     static int sync_all = -1; if (sync_all < 0) sync_all = getenv("PWR_VK_SYNC_PIPES") != NULL;
     Pipe *e = pipe_get(&k, sync_all || must, 0);
     if (e && atomic_load_explicit(&e->ready, memory_order_acquire)) return e->p;
-    if (e && must) {
-        if (!e->sp) {
-            double t0 = now_ms(); GX_WAIT("compiling a pipeline it needs at once", e->sp = make_pipeline(&k)); bs.pipe_ms += now_ms() - t0; bs.pipes++;
+    if (e && must) {   /* still queued: compiled here; a thread is at it: waited for, which is sooner than doing it again */
+        const double t0 = now_ms();
+        if (!atomic_exchange(&e->taken, 1)) {
+            GX_WAIT("compiling a pipeline it needs at once", e->p = make_pipeline(&k));
+            atomic_store_explicit(&e->ready, 1, memory_order_release); atomic_fetch_sub(&pipes_pending, 1);
             if (getenv("PWR_VK_PIPE_TRACE")) fprintf(stderr, "vk: pipeline compiled on the spot for target %08x\n", cur_c ? cur_c->addr : 0);
-        }
-        return e->sp;
+        } else GX_WAIT("waiting for a pipeline it needs at once", pipe_wait(e));
+        bs.pipe_ms += now_ms() - t0; bs.pipes++;
+        return e->p;
     }
     if (k.sc[0] == 0) return VK_NULL_HANDLE;   /* a generic pipeline that is still compiling */
     PKey g = k; memset(g.sc, 0, sizeof g.sc);   /* not ready yet: the generic pipeline for the same fixed-function state */
@@ -1819,7 +1949,16 @@ static int init(void) {
     vkCmdCopyBufferToImage(cb_up, upbuf.buf, white.img, VK_IMAGE_LAYOUT_GENERAL, 1, &cp);
     pica_vk_flush();
     nl_textures_set_stager(stage_make, stage_drop);   /* texture packs: uploads prepared on their workers */
-    if (preload_on && !getenv("PWR_NO_PRELOAD")) seed_load();
+    if (preload_on && !getenv("PWR_NO_PRELOAD")) {
+#ifdef __SWITCH2__
+        int back = 1;
+#else
+        int back = 0;
+#endif
+        const char *e = getenv("PWR_VK_PRELOAD_BACK"); if (e) back = atoi(e) != 0;   /* (A/B, and the Switch 2's way on a PC) */
+        frags_load();
+        seed_load("pwr_shaders.bin", back); seed_load(SEED_START, back);
+    }
     fprintf(stderr, "pica_vk: hardware renderer on%s\n", g_vk_rp ? " (Vulkan 1.1: render passes, depth and stencil state in the pipelines)" : "");
     return 0;
 }

@@ -643,6 +643,11 @@ static int vb_run(VBatch *b, uint32_t pc, uint32_t end, int depth) {
 /* a draw's set-up for the batches: the attributes' fetches and the output map, once */
 #ifdef __SWITCH__
 #include "pica_vsjit.h"
+#ifdef __SWITCH2__   /* (the GPU shades nearly all of them there: PWR_VS_JIT=1 for the few left to the processor) */
+#define VJ_WANTED (getenv("PWR_VS_JIT") != NULL)
+#else
+#define VJ_WANTED (getenv("PWR_VS_NO_JIT") == NULL)
+#endif
 #else
 typedef void (*VjFn)(const void *);
 #endif
@@ -694,7 +699,7 @@ static void vb_draw(void) {   /* (before the draw's vertices are shaded: the GX 
     vbd.jit = NULL;
 #ifdef __SWITCH__
     {   /* the program as code (pica_vsjit.h), for the switches (bool uniforms) and the output map as they are */
-        static int jit_on = -1; if (jit_on < 0) { jit_on = getenv("PWR_VS_NO_JIT") == NULL; vj_exact = getenv("PWR_VS_CHECK") != NULL || getenv("PWR_VS_EXACT") != NULL; }
+        static int jit_on = -1; if (jit_on < 0) { jit_on = VJ_WANTED; vj_exact = getenv("PWR_VS_CHECK") != NULL || getenv("PWR_VS_EXACT") != NULL; }
         if (jit_on) {
             static const uint8_t sem_of[22] = { 0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23, 16, 4, 5, 6, 7, 18, 19, 20 };   /* (Vtx: pica_int.h) */
             uint8_t map[22]; for (int k = 0; k < 22; k++) { const int m = vbd.sem[sem_of[k]]; map[k] = (uint8_t)(m >= 0 ? m : m == -1 ? VJ_ZERO : VJ_ONE); }
@@ -787,7 +792,8 @@ static void shade_jit(const VjPlan *plan, VjFn fn, const V4 *consts, const uint3
 }
 #endif
 #endif
-#ifdef __SWITCH__
+#if defined(__SWITCH__) && defined(NL_OPENGL)
+#define SHADE_LATER   /* (pica_gl.c's; with Vulkan the GPU shades them) */
 /* ---------------- vertices shaded while the GX thread goes on ----------------
  * A draw whose vertices nobody but the GPU looks at leaves them to a worker: what its program needs is copied (the plan of
  * its fetches, the constants), and they are written straight into the draw's place in the mapped buffer. pica_gl.c keeps
@@ -2363,7 +2369,7 @@ static int ui_world_probe(void) {
     float dx, dy;
     return ui_world_group(x, x, y, y, &dx, &dy);
 }
-#ifdef __SWITCH__
+#ifdef SHADE_LATER
 /* A draw left to the worker mostly takes every vertex between its lowest and its highest: those are shaded as they lie and
  * its indices copied less the lowest, without numbering them (86,000 indices a picture in course 1-1, a tenth of the GX
  * thread's time, 2026-12-29). How many it takes is counted the first time a list of indices is met; should it change
@@ -2443,7 +2449,7 @@ void pica_sw_draw(int indexed) {
     if (n > 65536) return;
     static uint32_t idx[65536];   /* cache slot of each vertex in draw order */
     const double prof0 = g_sw_prof_on ? prof_ms_now() : 0;
-#ifdef __SWITCH__
+#ifdef SHADE_LATER
     int vb_done = 0;
     if (indexed && !imm_active && n >= 3 && topo != 2 && ibase) {
         SEC(SEC_VERTEX_PLAN); vb_draw(); vb_done = 1;
@@ -2476,7 +2482,10 @@ void pica_sw_draw(int indexed) {
        of a Steam Deck's GX thread a picture, 2026-12-07) */
     extern int pica_hud_placing(void);
     if (pica_vk_enabled() && pica_vk_gpu_vs() && pica_vk_vs_ready() && !pica_top_ui() && (!pica_overlay_replaying() || pica_hud_placing()) && !ui_world_probe()) { draw_debug(n, topo, idx, 0); pica_vk_draw(NULL, vlist_index, vlist_slot, nvlist, idx, n, topo); return; }
-#ifdef __SWITCH__
+#if defined(__SWITCH__) && !defined(SHADE_LATER)
+    vb_draw();
+#endif
+#ifdef SHADE_LATER
     if (!vb_done) vb_draw();
     if (nvlist && later_can() && !ui_world_probe()) {
         draw_debug(n, topo, idx, 0);
@@ -2523,7 +2532,10 @@ void pica_state_load(SRd *r) {
     imm_n = 0;
     pica_vs_version++; light_lut_version++; light_lut_dirty = 0x1ffffff;   /* uploaded again, and the vertex shaders looked up again */
 }
-#ifndef __SWITCH__   /* (only the Switch leaves vertices to a worker) */
+#ifndef NL_OPENGL
+void pica_gl_draws_go(void) {}   /* (pica.c: no draw waits for its vertices there) */
+#endif
+#ifndef SHADE_LATER   /* (only the Switch 1 leaves vertices to a worker) */
 void pica_shade_wait(void) {}
 int pica_shade_room(uint32_t n) { (void)n; return 0; }
 void pica_shade_later(Vtx *to, const uint32_t *index, uint32_t first, uint32_t n, float sx, float sy, float ox, float oy) { (void)to; (void)index; (void)first; (void)n; (void)sx; (void)sy; (void)ox; (void)oy; }

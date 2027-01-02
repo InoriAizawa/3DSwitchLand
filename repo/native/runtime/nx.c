@@ -3,7 +3,14 @@
 #include "android.h"
 #include "log.h"
 #include <switch.h>
+#ifdef NL_OPENGL
 #include <EGL/egl.h>
+#endif
+#ifdef __SWITCH2__
+#include "nx2.h"
+#include <kaihen.h>
+#include <switch2/memory/heap.h>
+#endif
 #include <SDL.h>
 #include <elf.h>
 #include <errno.h>
@@ -41,16 +48,30 @@ static void image_range(void) {
    59, the main thread too (nl_nx_start), may run on any of the program's cores, and starts on the next in turn (core 0
    last: the main thread's). The linker sends pthread_create here (--wrap=pthread_create). */
 #define NX_THREAD_PRIO 59
+#ifdef __SWITCH2__
+#define NX_MIN_STACK (8u << 20)   /* (as on Linux: Vulkan's driver compiles shaders on the thread that asks for them) */
+#else
 #define NX_MIN_STACK (1u << 20)
+#endif
 typedef struct { void *(*fn)(void *); void *arg; s32 prio; s32 core; } NxStart;
 static u64 g_core_mask;
 static unsigned g_next_core = 1;
 static void core_mask_init(void) {
     if (g_core_mask) return;
     u64 mask = 0;
-    if (R_SUCCEEDED(svcGetInfo(&mask, InfoType_CoreMask, CUR_PROCESS_HANDLE, 0))) g_core_mask = mask & 0x7;   /* (core 3: the system's) */
+    if (R_SUCCEEDED(svcGetInfo(&mask, InfoType_CoreMask, CUR_PROCESS_HANDLE, 0))) 
+#ifdef __SWITCH2__
+        g_core_mask = mask & 0xff;   /* (six: the other two are the system's, and not in it) */
+#else
+        g_core_mask = mask & 0x7;   /* (core 3: the system's) */
+#endif
     if (!g_core_mask) g_core_mask = 1;
 }
+#ifdef __SWITCH2__
+int nl_nx_cores(void) { core_mask_init(); return __builtin_popcountll(g_core_mask); }
+#else
+int nl_nx_cores(void) { return 3; }
+#endif
 /* ---- the start ---- */
 
 static char g_nro[768];    /* this .nro's path, for the next start */
@@ -110,6 +131,7 @@ int nl_android_sd_root(char *out, size_t n) { (void)out; (void)n; return 0; }
 int nl_android_set_root(const char *path) { (void)path; return -1; }
 const char *nl_android_module(const char *path) { return path; }
 
+#ifdef NL_OPENGL
 /* OpenGL's lock (switch/include/nl_gl_lock.h) */
 static RMutex g_gl_lock;
 /* PWR_NX_LOCKS=1 (a test): how long each place holds it, every 10 s in the log (locks: <ms> <times> <longest ms> <where>) */
@@ -194,6 +216,8 @@ void *__wrap_nouveau_bufctx_refn(void *ctx, int bin, void *bo, uint32_t flags) {
     return ref;
 }
 
+#endif   /* NL_OPENGL */
+
 /* std::filesystem's copies give the copy the first file's permissions; the SD card has none, and the C library's "not
    implemented" made each copy fail (the saves' backups and imports). Nothing to do, then. (--wrap=fchmod, chmod) */
 int __wrap_fchmod(int fd, mode_t mode) { (void)fd; (void)mode; return 0; }
@@ -262,6 +286,11 @@ void nl_android_perf_frame(int which, int64_t target_ns, int64_t work_ns) { (voi
 
 /* ---- clocks ---- */
 
+int nl_nx_docked(void) { return appletGetOperationMode() == AppletOperationMode_Console; }
+#ifdef __SWITCH2__
+void nl_nx_clocks(void) {}   /* (they are the system's there) */
+void nl_nx_clocks_restore(void) {}
+#else
 static u32 g_cpu_was, g_gpu_was;
 static int g_clocks_set;
 
@@ -286,7 +315,6 @@ static int clock_set(PcvModuleId id, PcvModule old_id, u32 hz) {
     return R_SUCCEEDED(pcvSetClockRate(old_id, hz)) ? 0 : -1;
 }
 
-int nl_nx_docked(void) { return appletGetOperationMode() == AppletOperationMode_Console; }
 void nl_nx_clocks(void) {   /* (again when that changes: the clocks to go back to at the end stay the first ones) */
     const int clkrst = hosversionAtLeast(8, 0, 0);
     if (R_FAILED(clkrst ? clkrstInitialize() : pcvInitialize())) {
@@ -317,6 +345,7 @@ void nl_nx_clocks_restore(void) {
     if (g_cpu_was) clock_set(PcvModuleId_CpuBus, PcvModule_CpuBus, g_cpu_was);
     if (g_gpu_was) clock_set(PcvModuleId_GPU, PcvModule_GPU, g_gpu_was);
 }
+#endif
 
 void nl_nx_game_end(void) {
     fflush(NULL);
@@ -339,8 +368,50 @@ void nx_home(void) {
 
 /* ---- memory ---- */
 
-#define GUEST_CHUNK 0x10000u   /* committed in 64 KiB pieces, a run of them a mapping */
 static uint8_t *g_guest;
+#ifdef __SWITCH2__
+/* One block of the heap, all of it there from the start: a game has 9 GB on that console, and the system ends a program at an
+   address with nothing behind it without a word. The 3DS's whole 4 GiB where there is room, as on a PC; else its first
+   1 GiB or 512 MiB, past which the checked accesses answer (dispatch.cpp). */
+static uint64_t g_guest_size;
+int nl_nx_guest_present(uint32_t addr) { return addr < g_guest_size; }
+int nl_nx_guest_commit(uint32_t addr, size_t len) { return (uint64_t)addr + len <= g_guest_size ? 0 : -1; }
+uint8_t *nl_nx_guest_memory(size_t *size) {
+    static const unsigned mib[] = { 4096, 1024, 512 };
+    const u64 room = heapGetFreeSize();
+    for (size_t i = 0; i < sizeof mib / sizeof mib[0] && !g_guest; i++) {
+        const u64 bytes = (u64)mib[i] << 20;
+        if (i + 1 < sizeof mib / sizeof mib[0] && room < bytes + (2048ull << 20)) continue;   /* (2 GiB left for the rest: the pictures, the driver) */
+        if ((g_guest = aligned_alloc(2u << 20, bytes))) g_guest_size = bytes;
+    }
+    *size = g_guest_size;
+    if (!g_guest) { fprintf(stderr, "native: no memory for the 3DS's (%llu MiB free)\n", (unsigned long long)(room >> 20)); return NULL; }
+    const u64 t0 = armGetSystemTick();
+    memset(g_guest, 0, g_guest_size);
+    fprintf(stderr, "native: the 3DS's memory at %p: %llu MiB, cleared in %u ms (%llu MiB were free)\n", (void *)g_guest, (unsigned long long)(g_guest_size >> 20),
+            (unsigned)(armTicksToNs(armGetSystemTick() - t0) / 1000000), (unsigned long long)(room >> 20));
+    return g_guest;
+}
+/* Memory for the game's code, which the loader maps as such: whole pages the graphics driver has let go of */
+static void *plain_heap(size_t bytes) {
+    void *passed[8]; int n = 0; void *p = NULL;
+    while (n < (int)(sizeof passed / sizeof *passed) && (p = aligned_alloc(0x1000, bytes))) {
+        int plain = 1;
+        for (u64 at = (u64)(uintptr_t)p, end = at + bytes; at < end && plain; ) {
+            MemoryInfo mi = { 0 }; u32 page;
+            if (R_FAILED(svcQueryMemory(&mi, &page, at)) || !mi.size) break;
+            if (mi.device_refcount || mi.ipc_refcount) plain = 0;
+            at = mi.addr + mi.size;
+        }
+        if (plain) break;
+        passed[n++] = p; p = NULL;
+    }
+    if (!p && n) p = passed[--n];   /* (the loader then says what is wrong with it) */
+    while (n) free(passed[--n]);
+    return p;
+}
+#else
+#define GUEST_CHUNK 0x10000u   /* committed in 64 KiB pieces, a run of them a mapping */
 static uint8_t g_committed[(1u << 16) / 8];   /* a bit per 64 KiB of the 4 GiB */
 static pthread_mutex_t g_commit_lock = PTHREAD_MUTEX_INITIALIZER;
 static uint64_t g_committed_bytes;
@@ -476,6 +547,7 @@ uint8_t *nl_nx_guest_memory(size_t *size) {
                    (unsigned long long)(total >> 20));
     return base;
 }
+#endif   /* (the Switch 1's) */
 
 /* ---- files ---- */
 
@@ -517,6 +589,14 @@ size_t nl_nx_fwrite(const void *src, size_t n, FILE *f) {
     return done;
 }
 
+#ifdef __SWITCH2__
+void nl_nx_memory_line(const char *when) {
+    u64 total, used; nl_nx_memory(&total, &used);
+    const u64 all = heapGetTotalSize(), left = heapGetFreeSize();
+    fprintf(stderr, "[memory] %s: heap %llu MiB, %llu MiB of it free; the program %llu of %llu MiB\n", when, (unsigned long long)(all >> 20),
+            (unsigned long long)(left >> 20), (unsigned long long)(used >> 20), (unsigned long long)(total >> 20));
+}
+#else
 extern char *fake_heap_start, *fake_heap_end;   /* (libnx's heap, from its start: newlib's sbrk takes from it) */
 void nl_nx_memory_line(const char *when) {
     const struct mallinfo m = mallinfo();
@@ -526,6 +606,7 @@ void nl_nx_memory_line(const char *when) {
             (unsigned)(m.uordblks >> 20), (unsigned)(m.fordblks >> 20), (unsigned)(((size_t)(fake_heap_end - fake_heap_start) - m.arena) >> 20),
             (unsigned long long)(used >> 20), (unsigned long long)(total >> 20));
 }
+#endif
 
 void nl_nx_memory(uint64_t *total, uint64_t *used) {
     u64 t = 0, u = 0;
@@ -569,7 +650,12 @@ int __wrap_pthread_create(pthread_t *t, const pthread_attr_t *a, void *(*fn)(voi
     a = &own;
     if (g_core_mask) {   /* the next core of the mask, in turn */
         unsigned c = __atomic_fetch_add(&g_next_core, 1, __ATOMIC_RELAXED);
+#ifdef __SWITCH2__
+        u64 left = g_core_mask; for (c %= (unsigned)nl_nx_cores(); c; c--) left &= left - 1;   /* (as many threads for each) */
+        s->core = (s32)__builtin_ctzll(left);
+#else
         for (int tries = 0; tries < 4; tries++, c++) if (g_core_mask & (1u << (c % 4))) { s->core = (s32)(c % 4); break; }
+#endif
     }
     const int r = __real_pthread_create(t, a, nx_thread_main, s);
     if (r) free(s);
@@ -581,6 +667,9 @@ int __wrap_pthread_create(pthread_t *t, const pthread_attr_t *a, void *(*fn)(voi
 #define LOG_RING (1u << 20)
 static char *g_ring;
 static size_t g_ring_r, g_ring_w;   /* read and write counts (positions mod LOG_RING) */
+#ifdef __SWITCH2__
+static size_t g_ring_done;           /* what the writer has finished with: it is in the file */
+#endif
 static pthread_mutex_t g_ring_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t g_ring_cond = PTHREAD_COND_INITIALIZER;
 static volatile int g_direct_fd = -1;
@@ -606,6 +695,13 @@ static ssize_t ring_write(struct _reent *r, void *fd, const char *ptr, size_t le
         g_ring_w += n; done += n;
         pthread_cond_broadcast(&g_ring_cond);
     }
+#ifdef __SWITCH2__
+    if (nl_nx2_starting()) {   /* (until the game runs: the line is on the SD card before what it announces is done, as a crash leaves nothing else) */
+        const size_t mine = g_ring_w; struct timespec until; clock_gettime(CLOCK_REALTIME, &until);
+        until.tv_nsec += 250 * 1000000; if (until.tv_nsec >= 1000000000) { until.tv_sec++; until.tv_nsec -= 1000000000; }
+        while ((ptrdiff_t)(g_ring_done - mine) < 0) if (pthread_cond_timedwait(&g_ring_cond, &g_ring_lock, &until)) break;
+    }
+#endif
     pthread_mutex_unlock(&g_ring_lock);
     return (ssize_t)len;
 }
@@ -623,6 +719,9 @@ void nl_nx_log_capture(int stdout_too) {
 
 size_t nl_nx_log_read(char *buf, size_t n) {
     pthread_mutex_lock(&g_ring_lock);
+#ifdef __SWITCH2__
+    g_ring_done = g_ring_r; pthread_cond_broadcast(&g_ring_cond);   /* (asked for more: the last is written) */
+#endif
     while (g_ring_w == g_ring_r) pthread_cond_wait(&g_ring_cond, &g_ring_lock);
     size_t have = g_ring_w - g_ring_r; if (have > n) have = n;
     const size_t at = g_ring_r % LOG_RING; if (have > LOG_RING - at) have = LOG_RING - at;
@@ -674,10 +773,12 @@ static void *import(const char *name) {
     return NULL;
 }
 
+#ifdef NL_OPENGL
 static int is_gl_name(const char *path) {
     const char *base = strrchr(path, '/'); base = base ? base + 1 : path;
     return !strncmp(base, "libGL.", 6) || !strncmp(base, "libGL-", 6) || !strncmp(base, "libOpenGL", 9) || !strncmp(base, "libGLES", 7);
 }
+#endif
 
 static NxLib *load_elf(const char *path) {
     /* its headers, then each segment read straight into place (the whole file is never held as well: the homebrew
@@ -766,6 +867,21 @@ static NxLib *load_elf(const char *path) {
     }
     armDCacheFlush(src, span);
 
+#ifdef __SWITCH2__
+    /* kaiHEN maps it: a page's permission is given along, and what is not named is read only */
+    KaihenJitImageRange range[32]; size_t ranges = 0; uint64_t before = 0;
+    for (int i = 0; i < eh->e_phnum; i++) {
+        if (ph[i].p_type != PT_LOAD || !ph[i].p_memsz) continue;
+        const uint64_t lo = ph[i].p_vaddr & ~0xfffull, hi = (ph[i].p_vaddr + ph[i].p_memsz + 0xfff) & ~0xfffull;
+        if (lo < before) { free(src); dl_fail("%s: two of its segments share a page (0x%llx)", path, (unsigned long long)lo); return NULL; }
+        before = hi;
+        range[ranges++] = (KaihenJitImageRange){ .offset = lo, .size = hi - lo,
+                                                 .permission = (ph[i].p_flags & PF_X) ? Perm_Rx : (ph[i].p_flags & PF_W) ? Perm_Rw : Perm_R };
+    }
+    const Result res = kaihenMapJitImage(base, src, span, range, ranges);
+    if (R_FAILED(res)) { free(src); dl_fail("%s: kaiHEN could not map the code (0x%x)", path, res); return NULL; }
+    for (size_t i = 0; i < ranges; i++) if (range[i].permission == Perm_Rx) armICacheInvalidate(base + range[i].offset, range[i].size);
+#else
     const Handle proc = own_process();
     Result res = svcMapProcessCodeMemory(proc, (u64)(uintptr_t)base, (u64)(uintptr_t)src, span);
     if (R_FAILED(res)) { free(src); dl_fail("%s: the code could not be mapped (0x%x)", path, res); return NULL; }
@@ -778,6 +894,7 @@ static NxLib *load_elf(const char *path) {
                                      perm == Perm_Rx ? "executable" : perm == Perm_Rw ? "writable" : "read-only", res); return NULL; }
         if (perm == Perm_Rx) armICacheInvalidate(base + lo, hi - lo);
     }
+#endif
     NxLib *lib = calloc(1, sizeof *lib);
     lib->base = base; lib->source = src; lib->size = span;
     lib->syms = (const Elf64_Sym *)(syms ? (const uint8_t *)syms - src + base : NULL); lib->nsyms = nsyms;
@@ -790,10 +907,16 @@ static NxLib *load_elf(const char *path) {
 
 void *dlopen(const char *path, int flags) {
     g_dlerror[0] = 0;
+#ifdef NL_OPENGL
     if (!path) return NX_GL_HANDLE;
+#else
+    if (!path) { dl_fail("the program itself cannot be looked through"); return NULL; }
+#endif
     const char *base = strrchr(path, '/'); base = base ? base + 1 : path;
+#ifdef NL_OPENGL
     if (!strncmp(base, "libEGL", 6)) return NX_EGL_HANDLE;
     if (is_gl_name(path)) return NX_GL_HANDLE;
+#endif
     if (flags & RTLD_NOLOAD) { dl_fail("%s: not loaded", path); return NULL; }
     if (!strncmp(base, "libvulkan", 9) || !strncmp(base, "libGLX", 6)) { dl_fail("%s: not on the Switch", path); return NULL; }
     for (size_t i = 0; i < sizeof g_libs / sizeof g_libs[0]; i++) {
@@ -806,11 +929,13 @@ void *dlopen(const char *path, int flags) {
 }
 
 void *dlsym(void *handle, const char *name) {
+#ifdef NL_OPENGL
     if (handle == NX_GL_HANDLE || handle == NX_EGL_HANDLE) {
         if (!strcmp(name, "eglGetProcAddress")) return (void *)eglGetProcAddress;
         if (!strncmp(name, "glX", 3)) return NULL;
         return (void *)eglGetProcAddress(name);
     }
+#endif
     const NxLib *lib = handle;
     for (size_t i = 0; lib && lib->syms && i < lib->nsyms; i++) {
         const Elf64_Sym *s = &lib->syms[i];
@@ -853,9 +978,14 @@ void *nl_nx_jit_put(const void *code, size_t bytes, int reset) {
 
 /* ---- what the end needs (nx_end.c) ---- */
 
+#ifdef NL_OPENGL
 /* OpenGL's lock let go of by a thread that ends with it */
 void nx_gl_leave(void) { while (mutexIsLockedByCurrentThread(&g_gl_lock.lock) && g_gl_lock.counter) rmutexUnlock(&g_gl_lock); }
 void nx_gl_finish(void) { void (*finish)(void) = (void (*)(void))eglGetProcAddress("glFinish"); if (finish && eglGetCurrentContext() != EGL_NO_CONTEXT) finish(); }
+#else
+void nx_gl_leave(void) {}
+void nx_gl_finish(void) { extern void video_gpu_idle(void); video_gpu_idle(); }
+#endif
 void nx_image(uint64_t *lo, uint64_t *hi) { image_range(); *lo = g_image_lo; *hi = g_image_hi; }
 void nx_log_line(const char *line, size_t n) { if (g_direct_fd >= 0) { if (write(g_direct_fd, line, n) < 0) return; fsync(g_direct_fd); } }
 void nx_files_close(void) {
@@ -867,6 +997,22 @@ void nx_files_close(void) {
 }
 /* what is still open of the system's services but libnx's own (__appExit closes those): SDL's battery, the clocks */
 void nx_services_close(void) { for (int i = 0; i < 8; i++) { psmExit(); clkrstExit(); pcvExit(); } }   /* (counted; more do nothing) */
+#ifdef __SWITCH2__
+int nx_unmap_all(void) {
+    if (g_jit_on > 0 && R_FAILED(jitClose(&g_jit))) return -1;
+    g_jit_on = -1;
+    for (size_t i = 0; i < sizeof g_libs / sizeof g_libs[0]; i++) if (g_libs[i]) {
+        const Result r = kaihenUnmapJitImage(g_libs[i]->base, g_libs[i]->source, g_libs[i]->size);
+        if (R_FAILED(r)) {
+            char line[160]; const int w = snprintf(line, sizeof line, "[end] the game's code at %p could not be given back: 0x%x\n", (void *)g_libs[i]->base, r);
+            nx_log_line(line, (size_t)w);
+            return -1;
+        }
+        g_libs[i] = NULL;
+    }
+    return 0;
+}
+#else
 /* A mapping of heap memory as a program's own undone, a piece at a time: the system takes only one kind of memory at once */
 static int unmap(uint8_t *at, void *src, size_t bytes, const char *what) {
     for (size_t o = 0; o < bytes;) {
@@ -892,6 +1038,7 @@ int nx_unmap_all(void) {
     while (g_nmaps) { g_nmaps--; if (unmap(g_maps[g_nmaps].at, g_maps[g_nmaps].src, g_maps[g_nmaps].bytes, "the 3DS's memory")) return -1; }
     return 0;
 }
+#endif
 
 /* ---- the crash report ---- */
 
@@ -1012,6 +1159,15 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
 
 /* ---- the system ---- */
 
+#ifdef __SWITCH2__
+void nl_nx_system_text(char *out, size_t n) {   /* (only what needs no service a game may lack) */
+    const u32 v = hosversionGet(); char loader[96];
+    nl_nx2_loader_text(loader, sizeof loader);
+    image_range();
+    snprintf(out, n, "Horizon %u.%u.%u, %s, Switch 2, %d cores; " NX_NRO_NAME " at %p", (unsigned)HOSVER_MAJOR(v), (unsigned)HOSVER_MINOR(v), (unsigned)HOSVER_MICRO(v),
+             loader, nl_nx_cores(), (void *)g_image_lo);
+}
+#else
 void nl_nx_system_text(char *out, size_t n) {
     char fw[64] = "?";
     if (R_SUCCEEDED(setsysInitialize())) {
@@ -1035,6 +1191,7 @@ void nl_nx_system_text(char *out, size_t n) {
     image_range();
     snprintf(out, n, "Horizon %s%s; " NX_NRO_NAME " at %p", fw, ams, (void *)g_image_lo);   /* (a crash's addresses, a debugger's) */
 }
+#endif
 
 /* ---- the C library's gaps ---- */
 

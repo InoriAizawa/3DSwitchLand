@@ -39,6 +39,9 @@
 #include "vk_rp.h"
 #include "vk_wait.h"
 #include "vk_diag.h"
+#ifdef __SWITCH2__
+#include "nx2.h"   /* (the window's side of Vulkan, which SDL has not there) */
+#endif
 #ifdef NL_OPENGL
 #include "video_gl.h"
 #endif
@@ -97,6 +100,7 @@ int g_vk_attachment_none;   /* pica_vk.c: VK_ATTACHMENT_LOAD_OP_NONE and STORE_O
 int g_vk_driver_id;         /* pica_vk.c: the device's VkDriverId (0: not known) */
 uint32_t g_vk_driver_version;   /* pica_vk.c: the device's driverVersion (Mesa's: VK_MAKE_VERSION of its release) */
 int g_vk_huawei, g_vk_serial_compile;   /* vk_compile.h (#14) */
+int g_vk_parts;
 static pthread_mutex_t vk_compile_mutex = PTHREAD_MUTEX_INITIALIZER;
 void vk_compile_lock(void) { if (g_vk_serial_compile) pthread_mutex_lock(&vk_compile_mutex); }
 void vk_compile_unlock(void) { if (g_vk_serial_compile) pthread_mutex_unlock(&vk_compile_mutex); }
@@ -170,7 +174,9 @@ static const char *aspect_names[3] = { "keep", "integer", "stretch" };
 static const char *fs_names[3] = { "off", "borderless", "exclusive" };
 enum { R_AUTO, R_VULKAN, R_OPENGL };
 static const char *renderer_names[3] = { "auto", "vulkan", "opengl" };
-#ifdef __SWITCH__
+#ifdef __SWITCH2__
+static int opt_renderer = R_VULKAN;   /* (OunceVK's; no OpenGL in that build) */
+#elif defined(__SWITCH__)
 static int opt_renderer = R_OPENGL;   /* (the Switch's homebrew has no Vulkan: OpenGL, Mesa's) */
 #else
 static int opt_renderer = R_AUTO;   /* the graphics API (video_init): auto = Vulkan with 1.3, else OpenGL, else Vulkan without 1.3 */
@@ -221,7 +227,7 @@ int video_option(const char *name, const char *value) {
     else if (!strcmp(name, "fullscreen") && (i = pick(value, fs_names, 3)) >= 0) { opt_fs = i; if (i) fs_last = i; }
     else if (!strcmp(name, "auto_gameplay") && (i = pick(value, layout_names, L_AUTO)) >= 0) opt_auto_gameplay = i;
     else if (!strcmp(name, "renderer") && (i = pick(value, renderer_names, 3)) >= 0) {
-#ifndef __SWITCH__   /* (OpenGL is all there is) */
+#ifndef __SWITCH__   /* (OpenGL is all there is on the Switch 1, Vulkan on the Switch 2) */
         opt_renderer = i;
 #endif
     }
@@ -575,6 +581,9 @@ static void match_resolution(int drawable_w, int drawable_h);
    checks DWM's against it */
 double video_display_hz(void) {
     if (!win) return 0;
+#ifdef __SWITCH2__
+    { const double hz = nl_nx2_display_hz(); if (hz > 0) return hz; }   /* (SDL calls it 60 always) */
+#endif
     SDL_DisplayMode m; const int i = SDL_GetWindowDisplayIndex(win);
     if (i < 0 || SDL_GetCurrentDisplayMode(i, &m) || m.refresh_rate <= 0) return 0;
     return m.refresh_rate;
@@ -588,6 +597,9 @@ double video_display_hz(void) {
    else immediate (tearing). */
 static VkPresentModeKHR sc_present_mode;   /* the swapchain's (create_swapchain) */
 static VkPresentModeKHR present_mode_at(int fps) {
+#ifdef __SWITCH2__
+    (void)fps; return VK_PRESENT_MODE_FIFO_KHR;   /* (the one that works there) */
+#endif
     const double hz = video_display_hz();
     if (opt_vsync && (fps <= 60 || (hz > 0 && fps <= hz + 1))) return VK_PRESENT_MODE_FIFO_KHR;
     VkPresentModeKHR modes[16]; uint32_t n = 16;
@@ -610,6 +622,9 @@ static void gl_interval(void);
 void video_set_fps(int fps) {
     int before = swap ? (int)present_mode() : -1;
     target_fps = fps;
+#ifdef __SWITCH2__
+    nl_nx2_rate(fps);
+#endif
     gl_interval();
     if (swap && before != (int)present_mode()) recreate_swapchain();
 }
@@ -1048,7 +1063,15 @@ static int vk_open(int win_w, int win_h, int probe) {
 #else
     const Uint32 win_flags = SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE;
 #endif
+#ifdef __SWITCH2__
+    /* the whole screen; SDL's window is for the touch screen and its events alone, and as one for OpenGL it asks for nothing
+       more than that (nx2.c) */
+    (void)win_w; (void)win_h; (void)win_flags;
+    nl_nx2_window();
+    win = SDL_CreateWindow("3DNewLand", 0, 0, NX2_W, NX2_H, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+#else
     win = SDL_CreateWindow("3DNewLand", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, win_w, win_h, win_flags | hidden_until_fullscreen());
+#endif
     if (!win) {   /* no Vulkan library at all (vulkan-1.dll comes with the graphics driver) */
         fprintf(stderr, "video: SDL_CreateWindow: %s\n", SDL_GetError());
         snprintf(init_error, sizeof init_error, "%s", SDL_GetError());
@@ -1068,6 +1091,9 @@ static int vk_open(int win_w, int win_h, int probe) {
         for (uint32_t i = 0; i < n; i++) if (!strcmp(ep[i].extensionName, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME)) has_portability_enum = 1;
 #endif
         free(ep);
+#ifdef __SWITCH2__
+        has_colorspace_ext = 0;   /* (no HDR there yet: never tried) */
+#endif
         if (safe_level >= 1) has_colorspace_ext = 0;   /* safe levels: no HDR color spaces (as Azahar never asks for them) */
         if (has_colorspace_ext) exts[ne++] = VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME;
         if (has_portability_enum) exts[ne++] = VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME;
@@ -1217,6 +1243,18 @@ static int vk_open(int win_w, int win_h, int probe) {
 #endif
     int diag_fault, diag_marks; vk_diag_wanted(dep, nde, &diag_fault, &diag_marks);   /* if the GPU is lost: where (vk_diag.c) */
     for (uint32_t i = 0; i < nde; i++) if (!strcmp(dep[i].extensionName, VK_EXT_MEMORY_BUDGET_EXTENSION_NAME)) has_memory_budget = 1;
+    /* pipelines joined from a vertex and a fragment part, each compiled once (pica_vk.c part_get) */
+#ifdef __SWITCH2__
+    int parts = 1;
+#else
+    int parts = 0;
+#endif
+    { const char *e = getenv("PWR_VK_PIPE_PARTS"); if (e) parts = atoi(e) != 0; }
+    if (parts) {
+        int have = 0;
+        for (uint32_t i = 0; i < nde; i++) have |= !strcmp(dep[i].extensionName, VK_KHR_PIPELINE_LIBRARY_EXTENSION_NAME) ? 1 : !strcmp(dep[i].extensionName, VK_EXT_GRAPHICS_PIPELINE_LIBRARY_EXTENSION_NAME) ? 2 : 0;
+        parts = have == 3;
+    }
     free(dep);
     if (safe_level >= 1) { has_push = 0; op_none = NULL; has_hdr_metadata = 0; has_metal_objects = 0; diag_fault = diag_marks = 0; has_memory_budget = 0; }   /* safe levels: no optional device extensions (safe_begin) */
     if (inst_version < VK_API_VERSION_1_1) has_memory_budget = 0;   /* (its query is 1.1's) */
@@ -1227,6 +1265,9 @@ static int vk_open(int win_w, int win_h, int probe) {
 #else
     diag_fault = 0;
 #endif
+    VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT parts_have = { .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT, .pNext = f13.pNext },
+                                                       parts_on = { .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT, .graphicsPipelineLibrary = VK_TRUE };
+    if (parts) f13.pNext = &parts_have;
     PFN_vkGetPhysicalDeviceFeatures2 features2 = inst_version >= VK_API_VERSION_1_1
         ? (PFN_vkGetPhysicalDeviceFeatures2)vkGetInstanceProcAddr(inst, "vkGetPhysicalDeviceFeatures2") : NULL;
     if (pp.apiVersion >= VK_API_VERSION_1_3 && features2 && !force11) features2(phys, &f2);
@@ -1256,11 +1297,17 @@ static int vk_open(int win_w, int win_h, int probe) {
         en10.robustBufferAccess = f10.robustBufferAccess;
         if (vk13 ? f2.features.robustBufferAccess : f10.robustBufferAccess) fprintf(stderr, "video: robust buffer access on\n");
     }
-    const char *dext[10] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME }; uint32_t ndext = 1;
+    const char *dext[12] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME }; uint32_t ndext = 1;
 #ifdef VK_EXT_device_fault
     diag_fault = diag_fault && vk13 && fault_have.deviceFault;
     if (diag_fault) { dext[ndext++] = VK_EXT_DEVICE_FAULT_EXTENSION_NAME; en13.pNext = &fault_on; }
 #endif
+    g_vk_parts = parts && vk13 && parts_have.graphicsPipelineLibrary;
+    if (g_vk_parts) {
+        parts_on.pNext = en13.pNext; en13.pNext = &parts_on;
+        dext[ndext++] = VK_KHR_PIPELINE_LIBRARY_EXTENSION_NAME; dext[ndext++] = VK_EXT_GRAPHICS_PIPELINE_LIBRARY_EXTENSION_NAME;
+        fprintf(stderr, "video: pipelines joined from parts compiled once each\n");
+    }
     if (diag_marks) dext[ndext++] = VK_NV_DEVICE_DIAGNOSTIC_CHECKPOINTS_EXTENSION_NAME;
     if (has_memory_budget) dext[ndext++] = VK_EXT_MEMORY_BUDGET_EXTENSION_NAME;
     if (has_portability_subset) dext[ndext++] = "VK_KHR_portability_subset";
@@ -1454,7 +1501,7 @@ static void pad_thread_stop(void) {}
    (main.c). Closed and opened again, some of the memory given back still belonged to the graphics driver (the 3DS's
    memory could not be mapped from it: 0xd401), and the new contexts' shaders could not be read (2026-12-19, in Eden). */
 static int handed_over;
-void video_keep_open(void) { handed_over = use_gl && win; }
+void video_keep_open(void) { handed_over = win && (use_gl || dev); }
 #endif
 int video_init(int scale) {
 #ifdef __SWITCH__
@@ -2818,6 +2865,14 @@ int video_frame(void) {
         if (opt_res_match) match_resolution(dw, dh);
     }
     last_dw = dw; last_dh = dh;
+#ifdef __SWITCH2__
+    if (nl_nx2_screen_changed()) {   /* into the dock or out of it: the same picture, on the other screen */
+        queue_acquire(); vk_wait_device(dev);
+        nl_nx2_screen_move();
+        queue_release();
+        display_line();
+    }
+#endif
     stage_set(STAGE_MAIN, "the settings overlay's actions");
     nl_overlay_frame();   /* the settings overlay's actions: before an image is acquired, as V-Sync rebuilds the swapchain */
     {   /* save states: "Saved", "Loaded"... where the layout label goes */
@@ -3107,6 +3162,9 @@ int video_frame(void) {
         }
     }
     g_vid_wait_present += wait_clock() - w2;
+#ifdef __SWITCH2__
+    { static int shown; if (shown < 300 && (r == VK_SUCCESS || r == VK_SUBOPTIMAL_KHR) && ++shown == 300) nl_nx2_start_over(); }
+#endif
     queue_release();   /* (with what the GX thread submitted meanwhile) */
     if (dump_peak >= 0) { dump_write(dump_paper, dump_peak, dump_knee, dump_desat); dump_peak = -1; }   /* PWR_HDR_DUMP */
     stage_set(STAGE_MAIN, stage_was);
@@ -3199,6 +3257,10 @@ VkResult video_queue_submit(uint32_t n, const VkCommandBuffer *cbs, VkFence f) {
     return r;
 }
 
+#ifdef __SWITCH2__
+/* (nx_end.c) the GPU done with all it was given, before the program's threads end */
+void video_gpu_idle(void) { if (!dev) return; queue_acquire(); vk_wait_device(dev); queue_release(); }
+#endif
 void video_shutdown(void) {
 #ifdef __SWITCH__
     if (handed_over) return;   /* (the game takes the window over) */

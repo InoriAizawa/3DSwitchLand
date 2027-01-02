@@ -6,8 +6,14 @@
 typedef struct { float x, y, z, w; } V4;
 /* clip-space vertex after the vertex shader's output map; the Vulkan vertex layout uses these offsets */
 typedef struct { V4 pos; V4 col; float uv[3][2]; float tw; V4 quat; float view[3]; } Vtx;
+/* the processor's counter, in ticks a millisecond: 19.2 MHz on the Switch 1, 31.25 MHz on the Switch 2 */
+#ifdef __SWITCH2__
+#define PICA_TICKS_MS 31250.0
+#else
+#define PICA_TICKS_MS 19200.0
+#endif
 #ifdef __SWITCH__   /* (the processor's counter: a system clock read costs as much as what is measured) */
-static inline double pica_tick_ms(void) { uint64_t t; __asm__ volatile("mrs %0, cntpct_el0" : "=r"(t)); return (double)t / 19200.0; }
+static inline double pica_tick_ms(void) { uint64_t t; __asm__ volatile("mrs %0, cntpct_el0" : "=r"(t)); return (double)t / PICA_TICKS_MS; }
 #endif
 /* PICA_SECTIONS (a build to measure with): the GX thread's time by what it does, each part without those within it
    (pica_gl.c prints them with PWR_GL_PROF=1). SEC(k): from here on it is k; gives what it was */
@@ -18,7 +24,7 @@ enum { SEC_ELSE, SEC_LIST, SEC_LIST_RIGHT, SEC_UNIFORMS, SEC_TABLES, SEC_DRAW, S
 extern double g_sec_ms[SEC_N]; extern unsigned g_sec_n[SEC_N]; extern int g_sec; extern uint64_t g_sec_t;
 static inline int SEC(int k) {
     uint64_t t; __asm__ volatile("mrs %0, cntpct_el0" : "=r"(t));
-    g_sec_ms[g_sec] += (double)(t - g_sec_t) / 19200.0; g_sec_t = t; g_sec_n[k]++;
+    g_sec_ms[g_sec] += (double)(t - g_sec_t) / PICA_TICKS_MS; g_sec_t = t; g_sec_n[k]++;
     const int was = g_sec; g_sec = k; return was;
 }
 #else

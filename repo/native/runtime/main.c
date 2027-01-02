@@ -70,6 +70,9 @@
 #include "nx.h"
 #include "android.h"
 #endif
+#ifdef __SWITCH2__
+#include "nx2.h"
+#endif
 #ifdef __ANDROID__
 #include "android.h"
 #include <SDL_hints.h>
@@ -359,6 +362,9 @@ static volatile int g_booted;   /* the game's threads exist: the watchdog's repo
 const char *stage_set(int who, const char *what) {
     const char *was = stages[who].what;
     stages[who].since = now_s(); stages[who].what = what;
+#ifdef __SWITCH2__
+    if (what) nl_nx2_step(what);   /* (the start: the log names each step before it is taken, nx2.c) */
+#endif
     if (who == STAGE_MAIN) k_name_host_thread(K_HOST_MAIN);   /* (#37: who held the locks the game's thread waited for, kernel.c) */
 #ifdef _WIN32
     stages[who].tid = GetCurrentThreadId();   /* (the crash report says which thread it was) */
@@ -709,7 +715,11 @@ static void cpu_name(char *out, size_t n) {
 #elif defined(__APPLE__)
     size_t size = n; if (sysctlbyname("machdep.cpu.brand_string", out, &size, NULL, 0)) out[0] = 0;
 #elif defined(__SWITCH__)
+    #ifdef __SWITCH2__
+    snprintf(out, n, "NVIDIA T239 (8 Cortex-A78C cores, %d of them the game's)", nl_nx_cores());
+#else
     snprintf(out, n, "NVIDIA Tegra X1 (4 Cortex-A57 cores, 3 of them the game's)");
+#endif
 #else
     FILE *f = fopen("/proc/cpuinfo", "r"); char line[256];
     while (f && fgets(line, sizeof line, f)) {   /* x86's "model name"; on ARM "Hardware", where there is one */
@@ -932,7 +942,13 @@ int main(int argc, char **argv) {   /* SDL_main */
    has both. The end of either ends the whole program (Quit, Restart, a failure to start), back to the Switch's HOME
    menu: its threads cannot all be stopped, and the homebrew loader would start the next .nro beside them. */
 static int nl_main(int argc, char **argv);
+#ifdef __SWITCH2__
+static int nx_main(int argc, char **argv);
+int main(int argc, char **argv) { return nl_nx2_on_stack(nx_main, argc, argv, 16u << 20); }
+static int nx_main(int argc, char **argv) {
+#else
 int main(int argc, char **argv) {
+#endif
     nl_nx_start(&argc, &argv);   /* the .nro's folder (user/ beside it), nxlink's console, user/switch-args.txt */
     mkdir("user", 0777);
     log_start("user/logs");   /* this session's log (log.c), the launcher's lines in it too */

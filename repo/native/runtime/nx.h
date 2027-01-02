@@ -67,6 +67,8 @@ int  nx_unmap_all(void);
 void nl_nx_memory_line(const char *when);
 /* The memory this program may use and what it uses now, in bytes */
 void nl_nx_memory(uint64_t *total, uint64_t *used);
+/* The cores this program may use */
+int nl_nx_cores(void);
 /* This thread's processor time in nanoseconds (svcGetInfo's thread ticks), 0 when unknown */
 uint64_t nl_nx_thread_cpu_ns(void);
 /* PWR_NX_SAMPLE=gx|main|game|shaders: where that thread's time goes (nx.c), called by each of them */

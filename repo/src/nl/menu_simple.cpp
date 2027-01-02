@@ -31,12 +31,21 @@ struct Preset {
     bool whole;   ///< V-Sync and anti-aliasing too (Minimum leaves them, as it does in the full menu)
     const char* explained;
 };
+#ifdef __SWITCH2__   // (chosen by the console's figures, not measured on one yet)
+constexpr std::array<Preset, 2> Presets{{
+    {"Minimum", 3, true, false,
+     "The lightest: 3x internal resolution (720p), 30 FPS, and waits that save power. For a longer battery, or a cooler console."},
+    {"Recommended", 5, false, true,
+     "What this console plays best with: 5x internal resolution (1200 lines, for the screen's 1080) and a steady 30 FPS."},
+}};
+#else
 constexpr std::array<Preset, 2> Presets{{
     {"Minimum", 2, true, false,
      "The lightest: 2x internal resolution (480p), 30 FPS, and waits that save power. For a longer battery, or a cooler console."},
     {"Recommended", 3, false, true,
      "What this console plays best with: 3x internal resolution (720p, the handheld screen's own) and a steady 30 FPS."},
 }};
+#endif
 constexpr int Recommended = 1;
 
 bool Makes(const Preset& preset, const PlayerSettings& p, const EmulatorSettings& e) {
@@ -81,6 +90,15 @@ constexpr Credit Port[] = {
     {"RedPepper", "GPL 3.0", "By 3dsdecomp and contributors. The decompilation of Super Mario 3D Land: the real names of the game's functions and classes "
                              "come from it.\n\ngithub.com/3dsdecomp/redpepper"},
 };
+#ifdef __SWITCH2__
+constexpr Credit Switch[] = {
+    {"libounce", "ISC", "By the libounce contributors. What homebrew uses to talk to the Switch 2's system."},
+    {"kaiHEN", "ISC", "By the kaiHEN contributors. Runs homebrew on the Switch 2: it starts the game, and takes you back to the Homebrew Menu."},
+    {"OunceVK", "MIT", "By the OunceVK and Mesa authors. Vulkan on the Switch 2, made from Mesa's NVK driver.\n\nmesa3d.org"},
+    {"devkitPro", "GPL", "By the devkitPro team. devkitA64, the compiler, and the libraries built for it.\n\ndevkitpro.org"},
+    {"SDL 2", "zlib", "By Sam Lantinga and contributors. The controllers, the touch screen and the sound.\n\nlibsdl.org"},
+};
+#else
 constexpr Credit Switch[] = {
     {"libnx", "ISC", "By the switchbrew authors. What homebrew uses to talk to the Switch's system.\n\ngithub.com/switchbrew/libnx"},
     {"devkitPro", "GPL", "By the devkitPro team. devkitA64, the compiler for the Switch, and the libraries built for it.\n\ndevkitpro.org"},
@@ -90,6 +108,7 @@ constexpr Credit Switch[] = {
     {"nx-hbloader", "ISC", "By the switchbrew authors. Starts the game, and takes you back to the Homebrew Menu.\n\ngithub.com/switchbrew/nx-hbloader"},
     {"SDL 2", "zlib", "By Sam Lantinga and contributors. The window, the controllers and the sound.\n\nlibsdl.org"},
 };
+#endif
 constexpr Credit Libraries[] = {
     {"Dear ImGui", "MIT", "By Omar Cornut and contributors. What this menu is drawn with.\n\ngithub.com/ocornut/imgui"},
     {"AMD FidelityFX FSR 1", "MIT", "By Advanced Micro Devices. The sharper upscaling.\n\ngithub.com/GPUOpen-Effects/FidelityFX-FSR"},
@@ -103,7 +122,9 @@ constexpr Credit Libraries[] = {
     {"dr_libs", "MIT-0", "By David Reid. Reads music mods: FLAC, MP3 and WAV.\n\ngithub.com/mackron/dr_libs"},
     {"stb", "MIT", "By Sean Barrett and contributors. Reads music mods in Ogg Vorbis, and makes this menu's letters.\n\ngithub.com/nothings/stb"},
     {"CityHash", "MIT", "By Google: Geoff Pike and Jyrki Alakuijala. Tells the game's textures apart.\n\ngithub.com/google/cityhash"},
+#ifndef __SWITCH2__   // (there Vulkan is part of the program)
     {"volk", "MIT", "By Arseny Kapoulkine. Loads Vulkan, which the other versions of the port draw with.\n\ngithub.com/zeux/volk"},
+#endif
     {"Vulkan headers", "Apache 2.0", "By the Khronos Group.\n\ngithub.com/KhronosGroup/Vulkan-Headers"},
 };
 constexpr Credit Fonts[] = {
@@ -114,7 +135,11 @@ constexpr Credit Fonts[] = {
 constexpr Credit Tools[] = {
     {"Capstone", "BSD", "By Nguyen Anh Quynh and contributors. Reads the game's ARM code for the recompiler.\n\ncapstone-engine.org"},
     {"Zig", "MIT", "By Andrew Kelley and contributors, with LLVM's Clang. Compiles the recompiled code.\n\nziglang.org"},
+#ifdef __SWITCH2__
+    {"shaderc and SPIRV-Tools", "Apache 2.0", "By Google, the Khronos Group and contributors. Prepare the shaders.\n\ngithub.com/google/shaderc"},
+#else
     {"Ryujinx", "MIT", "By the Ryujinx team and contributors. The Switch emulator this port is tested in before it goes on a console."},
+#endif
 };
 
 } // namespace

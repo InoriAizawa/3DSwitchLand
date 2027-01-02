@@ -48,6 +48,9 @@
 #include "nx.h"
 #include <sys/statvfs.h>
 #endif
+#ifdef __SWITCH2__
+#include "nx2.h"
+#endif
 #ifdef __ANDROID__
 #include <sys/system_properties.h>
 #endif
@@ -249,6 +252,13 @@ static void *writer(void *arg) {
         if (!start && have == sizeof in) { line_done(in, have); have = 0; }   /* a line longer than the buffer */
         else if (start) { memmove(in, in + start, have - start); have -= start; }
         out_flush(); tee_flush();
+#ifdef __SWITCH2__
+        {   /* a crash there ends the program at once, without the crash report: what was written is on the card by then */
+            static double last, every; const double t = mono_s(); const int starting = nl_nx2_starting();
+            if (!starting && !every) { const char *e = getenv("PWR_LOG_SYNC"); every = e && atof(e) > 0 ? atof(e) : 2; }   /* (PWR_LOG_SYNC=<s>: how often; user/env.txt is read by then) */
+            if (starting || t - last > every) { last = t; fsync(g_file); }
+        }
+#endif
     }
     if (have) line_done(in, have);
     out_flush(); tee_flush();
@@ -613,6 +623,8 @@ void log_start_lines(void) {
     fprintf(stderr, "native: 3DNewLand %s, %s, build %s (%s), %s\n", NL_NATIVE_VERSION,
 #if defined(__ANDROID__)
             "Android"
+#elif defined(__SWITCH2__)
+            "Switch 2"
 #elif defined(__SWITCH__)
             "Switch"
 #elif defined(_WIN32)

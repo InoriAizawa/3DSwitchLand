@@ -1309,7 +1309,7 @@ int k_cpu_threads(void) {
     DWORD n = GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
     return n ? (int)n : 1;
 #elif defined(__SWITCH__)
-    return 3;   /* an application's cores (the fourth is the system's) */
+    return nl_nx_cores();   /* an application's cores: 3 on the Switch 1 (the fourth is the system's), 6 on the Switch 2 */
 #else
     long n = sysconf(_SC_NPROCESSORS_ONLN);
     return n > 0 ? (int)n : 1;

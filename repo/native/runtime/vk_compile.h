@@ -11,6 +11,7 @@ extern "C" {
 
 extern int g_vk_huawei;           /* video.c: the device is Huawei's own GPU (Maleoon), with Huawei's driver */
 extern int g_vk_serial_compile;   /* video.c: the compiler's calls are made one at a time */
+extern int g_vk_parts;   /* video.c: pipelines are joined from a vertex and a pixel part (pica_vk.c part_get) */
 void vk_compile_lock(void);       /* around each call into the compiler (nothing when g_vk_serial_compile is 0) */
 void vk_compile_unlock(void);
 

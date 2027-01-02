@@ -27,7 +27,7 @@
 extern "C" {
 #include "input.h"   // the triggers as buttons (PAD_TRIGGER_*), their press point
 }
-#ifdef __SWITCH__
+#if defined(__SWITCH__) && defined(NL_OPENGL)
 #include "nl_gl_lock.h"   // ImGui's OpenGL calls, under the lock of the rest (one thread at a time)
 #else
 #define NL_GL_HOLD() ((void)0)

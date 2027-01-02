@@ -163,6 +163,13 @@ int __syscall_thread_detach(struct __pthread_t *t) {
 static s32 g_main_prio = -1, g_main_core; static u64 g_main_mask;
 static s64 g_threads_before = -1;
 /* the threads the system counts for this process's limit (an application's own); -1 when it does not say */
+#ifdef __SWITCH2__
+static s64 thread_count(void) { return -1; }   /* (a program may not ask there: the call would end it) */
+extern void __nx_gpu_exit(void);
+extern void __nx_win_exit(void);
+extern void NX_NORETURN __libnx_exit(int rc);
+static u32 g_heap_type = MemType_Heap, g_heap_perm = Perm_Rw;   /* (the heap's pages as they were at the start) */
+#else
 static s64 thread_count(void) {
     u64 h = 0; s64 n = -1;
     if (!envIsSyscallHinted(0x31) || R_FAILED(svcGetInfo(&h, InfoType_ResourceLimit, INVALID_HANDLE, 0)) || !h) return -1;
@@ -170,10 +177,15 @@ static s64 thread_count(void) {
     svcCloseHandle((Handle)h);
     return n;
 }
+#endif
 void nx_end_start(void) {
     if (R_FAILED(svcGetThreadPriority(&g_main_prio, CUR_THREAD_HANDLE))) g_main_prio = -1;
     if (R_FAILED(svcGetThreadCoreMask(&g_main_core, &g_main_mask, CUR_THREAD_HANDLE))) g_main_mask = 0;
     g_threads_before = thread_count();
+#ifdef __SWITCH2__
+    MemoryInfo mi = { 0 }; u32 page;
+    if (envHasHeapOverride() && R_SUCCEEDED(svcQueryMemory(&mi, &page, (u64)(uintptr_t)envGetHeapOverrideAddr()))) { g_heap_type = mi.type & 0xff; g_heap_perm = mi.perm; }
+#endif
 }
 
 /* A line in the log without stderr, whose lock a thread may have taken with it */
@@ -242,7 +254,11 @@ static int plain(u64 lo, u64 hi, int heap, int tell) {
         const u64 from = mi.addr > lo ? mi.addr : lo, to = mi.addr + mi.size < hi ? mi.addr + mi.size : hi;
         /* (as the system's own checks: unmapping the image minds every attribute but "permission locked", using the heap all) */
         int held = mi.device_refcount || mi.ipc_refcount || (mi.attr & ~(MemAttr_IsUncached | (heap ? 0 : MemAttr_IsPermissionLocked)));
+#ifdef __SWITCH2__
+        if (heap) held = held || (mi.type & 0xff) != g_heap_type || mi.perm != g_heap_perm;
+#else
         if (heap) held = held || (mi.type & 0xff) != MemType_Heap || mi.perm != Perm_Rw;
+#endif
         if (!held && mi.attr & MemAttr_IsUncached) held = R_FAILED(svcSetMemoryAttribute((void *)from, to - from, MemAttr_IsUncached, 0));
         if (held && bad++ < 6 && tell)
             say("still held: %llx, %llu KiB (kind %x, attributes %x, access %x, the GPU's %u, the system's %u)", (unsigned long long)from,
@@ -255,16 +271,26 @@ static int plain(u64 lo, u64 hi, int heap, int tell) {
 
 /* Back to the loader. Returns only when that cannot be done (the caller ends the process) */
 void nx_to_menu(void) {
+#ifdef __SWITCH2__
+    if (!envGetExitFuncPtr()) { say("not started by the homebrew loader: to the HOME menu"); return; }
+    const u64 t0 = armGetSystemTick(), lo = envHasHeapOverride() ? (u64)(uintptr_t)envGetHeapOverrideAddr() : 0, hi = lo ? lo + envGetHeapOverrideSize() : 0;
+#else
     if (!envGetExitFuncPtr() || !envHasHeapOverride()) { say("not started by the homebrew loader: to the HOME menu"); return; }
     const u64 t0 = armGetSystemTick(), lo = (u64)(uintptr_t)envGetHeapOverrideAddr(), hi = lo + envGetHeapOverrideSize();
+#endif
     if (R_FAILED(threadCreate(&g_guard, guard, NULL, NULL, 0x4000, 0x2C, -2))) return;
     if (R_FAILED(threadStart(&g_guard))) return;
     at("the sound"); { extern void dsp_device_close(void); dsp_device_close(); }
     at("the GPU's last work"); nx_gl_finish();
     at("the threads"); if (threads_end()) return;
     at("the 3DS's memory and its code"); if (nx_unmap_all()) return;
+#ifdef __SWITCH2__
+    at("the graphics driver"); __nx_gpu_exit();   /* (what the program's end does, before the look through the heap; then once more, with nothing left to do) */
+    at("the picture"); __nx_win_exit();
+#else
     at("the picture"); nwindowClose(nwindowGetDefault());
     at("the graphics service"); for (int i = 0; i < 64; i++) nvExit();   /* (counted: one for each nvInitialize; more do nothing) */
+#endif
     /* The guard first: its own stack is memory of the heap, lent out for as long as it runs, so the look through the heap
        found that and nothing else, every time (2027-01-01, opening-8: closed to the HOME menu). What follows waits for nothing
        without an end of its own. */
@@ -287,6 +313,10 @@ void nx_to_menu(void) {
     nx_files_close();   /* (the log too: a file left open for writing stays locked for the next program) */
     if (g_main_mask) svcSetThreadCoreMask(CUR_THREAD_HANDLE, g_main_core, (u32)g_main_mask);
     if (g_main_prio >= 0) svcSetThreadPriority(CUR_THREAD_HANDLE, (u32)g_main_prio);
+#ifdef __SWITCH2__
+    __libnx_exit(0);   /* (the services closed, the exited threads let go of, then the loader) */
+#else
     __appExit();
     __nx_exit(0, envGetExitFuncPtr());
+#endif
 }

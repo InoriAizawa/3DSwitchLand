@@ -47,7 +47,22 @@ find_package(Threads REQUIRED)
 # renderer is OpenGL (Mesa, through SDL 2's EGL); the Vulkan code still compiles against the headers alone, its functions
 # loaded at run time as on Android (none are found). NL_VULKAN_HEADERS: a folder holding vulkan/vulkan.h (the Vulkan SDK's
 # Include).
-if (NINTENDO_SWITCH)
+# The Switch 2 (an .nro for kaiHEN's homebrew loader; libounce's Switch2.cmake, which sets NINTENDO_SWITCH as well): the
+# Vulkan renderer with OunceVK's driver, linked in whole (libouncevk.a). Its names are the Vulkan functions' own, which volk's
+# pointers would clash with; its OpenGL is the same driver once more, so that is left out. Its headers come before devkitPro's
+# for the Switch 1 (Mesa's).
+if (NINTENDO_SWITCH2)
+    set(CMAKE_DL_LIBS "")   # (dlopen and dlsym are nx.c's)
+    set(NL_OUNCEVK ${DEVKITPRO}/portlibs/switch2)
+    if (NOT EXISTS ${NL_OUNCEVK}/lib/libouncevk.a OR NOT EXISTS ${NL_OUNCEVK}/lib/libkaihen.a)
+        message(FATAL_ERROR "3dnewland: the Switch 2 build needs the packages ouncevk and libkaihen (${NL_OUNCEVK})")
+    endif()
+    add_library(Vulkan::Headers INTERFACE IMPORTED)
+    set_target_properties(Vulkan::Headers PROPERTIES INTERFACE_INCLUDE_DIRECTORIES ${NL_OUNCEVK}/include)
+    target_compile_definitions(Vulkan::Headers INTERFACE VK_USE_PLATFORM_VI_NN)
+    add_library(Vulkan::Vulkan INTERFACE IMPORTED)
+    target_link_libraries(Vulkan::Vulkan INTERFACE Vulkan::Headers ${NL_OUNCEVK}/lib/libouncevk.a stdc++)
+elseif (NINTENDO_SWITCH)
     set(CMAKE_DL_LIBS "")   # (dlopen and dlsym are nx.c's)
     set(NL_VULKAN_HEADERS "$ENV{VULKAN_SDK}/Include" CACHE PATH "The Vulkan headers for the Switch build (a folder holding vulkan/vulkan.h)")
     if (NOT EXISTS ${NL_VULKAN_HEADERS}/vulkan/vulkan.h)
@@ -88,7 +103,7 @@ endif()
 # The Android app: Vulkan through volk (externals/volk), every Vulkan function a pointer loaded at run time (runtime/vk_load.c),
 # from the system's libvulkan.so or from a GPU driver the player installed (libadrenotools, below). Elsewhere linked as above;
 # -DNL_VOLK=ON takes the Android app's way on a PC (a check of it where the game can be run).
-if (ANDROID OR NINTENDO_SWITCH)
+if (ANDROID OR (NINTENDO_SWITCH AND NOT NINTENDO_SWITCH2))
     set(NL_VOLK_DEFAULT ON)
 else()
     set(NL_VOLK_DEFAULT OFF)
@@ -122,7 +137,13 @@ endif()
 # The Switch: a folder with lib/libEGL.a, libGLESv2.a and libglapi.a to link in place of devkitPro's, built by this port's
 # tools/mesa.sh: the same Mesa, which also keeps the finished shaders on the SD card
 set(NL_SWITCH_MESA "" CACHE PATH "The Switch: an OpenGL driver with the shader cache (empty: devkitPro's)")
-if (NINTENDO_SWITCH AND NOT TARGET SDL2::SDL2)
+if (NINTENDO_SWITCH2 AND NOT TARGET SDL2::SDL2)
+    # devkitPro's SDL 2 for the Switch 1, which runs on the Switch 2 as well; what it asks of EGL is runtime/nx2.c's
+    add_library(SDL2::SDL2 INTERFACE IMPORTED)
+    set_target_properties(SDL2::SDL2 PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES ${DEVKITPRO}/portlibs/switch/include/SDL2
+        INTERFACE_LINK_LIBRARIES "${DEVKITPRO}/portlibs/switch/lib/libSDL2.a")
+elseif (NINTENDO_SWITCH AND NOT TARGET SDL2::SDL2)
     set(NL_MESA_LIB ${DEVKITPRO}/portlibs/switch/lib)
     if (NL_SWITCH_MESA)
         set(NL_MESA_LIB ${NL_SWITCH_MESA}/lib)
@@ -143,10 +164,13 @@ if (ANDROID AND NOT GLSLC)   # the Android app: the NDK's own (shader-tools/<hos
         set(GLSLC ${NL_NDK_GLSLC} CACHE FILEPATH "glslc")
     endif()
 endif()
-if (NOT NINTENDO_SWITCH)   # (the Switch needs none of these shaders: nl_shader)
+if (NINTENDO_SWITCH AND NOT NINTENDO_SWITCH2)   # (the Switch 1 needs none of these shaders: nl_shader)
+    set(NL_NO_SPIRV ON)
+else()
+    set(NL_NO_SPIRV OFF)
     find_program(GLSLC glslc)
 endif()
-if (NOT GLSLC AND NOT NINTENDO_SWITCH)
+if (NOT GLSLC AND NOT NL_NO_SPIRV)
     # glslangValidator instead (Linux build environments often have only glslang-tools): SPIR-V, then the same C
     # initializer glslc -mfmt=c writes (cmake/spv2inc.cmake)
     find_program(GLSLANG glslangValidator REQUIRED)
@@ -156,7 +180,7 @@ set(SH ${CMAKE_CURRENT_SOURCE_DIR}/runtime/shaders)
 set(SHO ${CMAKE_CURRENT_BINARY_DIR}/shaders)
 # out: the .inc name; src: the shader; env: the Vulkan version it is for (vulkan1.3, vulkan1.1); extra: defines
 function(nl_shader out src env)
-  if (NINTENDO_SWITCH)
+  if (NL_NO_SPIRV)
     # OpenGL draws there, from the shaders' text (NL_GL_SOURCES below), and Vulkan is never loaded (runtime/nx.c dlopen,
     # runtime/video.c): SPIR-V's first word alone in each one's place, and building needs no shader compiler
     file(GENERATE OUTPUT ${SHO}/${out} CONTENT "{0x07230203}\n")
@@ -198,7 +222,9 @@ endforeach()
 
 # OpenGL 3.3 (runtime/video_gl.c, pica_gl.c, gl_load.c): presentation and the PICA renderer where Vulkan has no 1.3 device
 # (--renderer=auto, or opengl), with the shaders as GLSL text (cmake/glsl2inc.cmake) the driver compiles. Windows and Linux.
-if (WIN32 OR NINTENDO_SWITCH OR (UNIX AND NOT APPLE AND NOT ANDROID))
+if (NINTENDO_SWITCH2)
+    set(NL_OPENGL_DEFAULT OFF)
+elseif (WIN32 OR NINTENDO_SWITCH OR (UNIX AND NOT APPLE AND NOT ANDROID))
     set(NL_OPENGL_DEFAULT ON)
 else()
     set(NL_OPENGL_DEFAULT OFF)
@@ -255,19 +281,30 @@ elseif (NINTENDO_SWITCH)
     # the program's threads end when it does, for the way back to the Homebrew Menu (nx_end.c)
     target_link_options(3dnewland PRIVATE "LINKER:--wrap=svcSleepThread" "LINKER:--wrap=__syscall_cond_wait" "LINKER:--wrap=__syscall_cond_wait_recursive"
                                           "LINKER:--wrap=__syscall_thread_create" "LINKER:--wrap=__syscall_thread_join")
-    if (NL_SWITCH_MESA)
+    if (NINTENDO_SWITCH2)
+        # the screen, SDL's window without OpenGL and the loader (nx2.c)
+        target_sources(3dnewland PRIVATE runtime/nx2.c)
+        target_link_options(3dnewland PRIVATE "LINKER:--wrap=nwindowSetDimensions" "LINKER:--wrap=SDL_SetWindowSize")
+        target_link_libraries(3dnewland PRIVATE ${NL_OUNCEVK}/lib/libkaihen.a)
+    elseif (NL_SWITCH_MESA)
         target_compile_definitions(3dnewland PRIVATE NL_SWITCH_MESA)
         target_include_directories(3dnewland PRIVATE ${NL_SWITCH_MESA}/include/nl)
     endif()
-    # OpenGL contexts that share their objects: devkitPro's EGL drops eglCreateContext's share_context (nx.c)
-    target_link_options(3dnewland PRIVATE "LINKER:--wrap=st_create_context")
-    # the driver's lists of what its compute shaders use, which grew with each picture (nx.c)
-    target_link_options(3dnewland PRIVATE "LINKER:--wrap=nouveau_bufctx_new" "LINKER:--wrap=nouveau_bufctx_del" "LINKER:--wrap=nouveau_bufctx_reset" "LINKER:--wrap=nouveau_bufctx_refn")
+    if (NL_OPENGL)
+      # OpenGL contexts that share their objects: devkitPro's EGL drops eglCreateContext's share_context (nx.c)
+      target_link_options(3dnewland PRIVATE "LINKER:--wrap=st_create_context")
+      # the driver's lists of what its compute shaders use, which grew with each picture (nx.c)
+      target_link_options(3dnewland PRIVATE "LINKER:--wrap=nouveau_bufctx_new" "LINKER:--wrap=nouveau_bufctx_del" "LINKER:--wrap=nouveau_bufctx_reset" "LINKER:--wrap=nouveau_bufctx_refn")
+    endif()
     # its RomFS: the open-source 3DS system data (externals/open_source_archives), romfs:/sysdata/ (SDL's base path)
     foreach(f mii.app.romfs bad_word_list.app.romfs shared_font.app.romfs)
         configure_file(${CMAKE_CURRENT_SOURCE_DIR}/../externals/open_source_archives/${f} ${CMAKE_BINARY_DIR}/romfs/sysdata/${f} COPYONLY)
     endforeach()
-    nx_generate_nacp(OUTPUT 3dnewland.nacp NAME "3DNewLand" AUTHOR "gminustwo" VERSION "${NL_NATIVE_VERSION}")
+    set(NL_NACP_NAME "3DNewLand")
+    if (NINTENDO_SWITCH2)
+        set(NL_NACP_NAME "3DNewLand (Switch 2)")
+    endif()
+    nx_generate_nacp(OUTPUT 3dnewland.nacp NAME "${NL_NACP_NAME}" AUTHOR "gminustwo" VERSION "${NL_NATIVE_VERSION}")
     nx_create_nro(3dnewland NACP 3dnewland.nacp ROMFS ${CMAKE_BINARY_DIR}/romfs)
 else()
     add_executable(3dnewland ${NL_NATIVE_SOURCES})

@@ -638,7 +638,8 @@ int pica_vsgen_glsl(const char *clip_z, const char **text, size_t *len) {
 /* specialized module for the current registers, VK_NULL_HANDLE when unavailable or still compiling (the caller uses
    the interpreter) */
 VkShaderModule pica_vsgen_module(VkDevice dev) {
-    if (!shaderc_load()) return VK_NULL_HANDLE;
+    const int compiles = shaderc_load();
+    if (!compiles && !ncache) return VK_NULL_HANDLE;   /* (without the compiler, as on the Switch 2: those the shader seed brought) */
     const uint64_t key = pica_vsgen_key();
     static uint64_t last_key; static VkShaderModule last_mod; static int last_ok;   /* consecutive draws mostly share one */
     if (last_ok && key == last_key) return last_mod;
@@ -651,6 +652,7 @@ VkShaderModule pica_vsgen_module(VkDevice dev) {
         return m;
     }
     pthread_mutex_unlock(&cache_lock);
+    if (!compiles) return VK_NULL_HANDLE;
     int gen_failed = generate();
     { static int trace = -1; if (trace < 0) trace = getenv("PWR_VSGEN_TRACE") != NULL;
       if (trace) fprintf(stderr, "vsgen: %016llx %s\n", (unsigned long long)key, gen_failed ? "not generated" : gen_form); }

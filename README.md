@@ -51,19 +51,20 @@ You need:
 
 - your own copy of Super Mario 3D Land as a **decrypted** `.3ds`, `.cci` or `.cxi` file;
 - a Switch that already runs homebrew (Atmosphère), with about 400 MB free on its SD card;
-- a computer with Linux, or Windows with WSL, and about 3 GB of free space.
+- a computer with Windows, macOS or Linux, and about 3 GB of free space.
 
-Get the project and start the script:
+Get the project: at the top of this page choose **Code**, then **Download ZIP**, and unpack all of it. Then start the script for your
+system in the unpacked folder:
 
-```sh
-git clone --depth 1 https://github.com/InoriAizawa/3DSwitchLand.git
-cd 3DSwitchLand
-bash build-linux.sh
-```
+| System | Script |
+| --- | --- |
+| [Windows](README-SWITCH.md#windows) | double-click `build-windows.bat` |
+| [macOS](README-SWITCH.md#macos) | in Terminal: `bash build-macos.command` |
+| [Linux](README-SWITCH.md#linux) | in a terminal: `bash build-linux.sh` |
+| [Bazzite, SteamOS, NixOS and other read-only systems](README-SWITCH.md#linux-with-a-read-only-system) | in a terminal: `bash build-immutable.sh` |
 
 The script looks for everything the build needs, asks before it installs what is missing, asks for your game file, and puts together
-a folder for the SD card. On read-only systems such as Bazzite, SteamOS or NixOS, use `bash build-immutable.sh` instead. For Windows, see
-[the guide](README-SWITCH.md#windows).
+a folder for the SD card.
 
 Then copy the finished `switch` folder to the top of the SD card. On the Switch, **hold R while you start any game** until the Homebrew
 Menu opens, and choose **3DNewLand**.
@@ -157,9 +158,9 @@ file for each start, the newest ten. Say where in the game you were and whether 
 
 | | |
 | --- | --- |
-| `build-linux.sh`, `build-immutable.sh` | the build scripts |
+| `build-windows.bat`, `build-macos.command`, `build-linux.sh`, `build-immutable.sh` | the build scripts |
 | `repo/` | 3DNewLand with the changes for the Switch. [Its own README](repo/README.md) describes the PC version |
-| `tools/` | the rest of the build script, the recipe for the graphics driver, and tools for testing |
+| `tools/` | the rest of the build scripts, the graphics driver and its recipe, and tools for testing |
 
 ## Credits
 
@@ -178,5 +179,5 @@ Independent fan project, not affiliated with or endorsed by Nintendo. Super Mari
 supply your own legally obtained copy of the game.
 
 The licenses are those of 3DNewLand: `repo/native` is [GPL-3.0-or-later](repo/native/LICENSE), `repo/src` and `repo/tools` are
-[GPL-2.0-or-later](repo/license.txt). The build scripts and `tools/` are GPL-3.0-or-later; the patches in `tools/mesa` are MIT. These licenses
+[GPL-2.0-or-later](repo/license.txt). The build scripts and `tools/` are GPL-3.0-or-later; the graphics driver and the patches in `tools/mesa` are MIT. These licenses
 cover the port, not the game: what 3DNewLand says about [the game's code](repo/README.md#license) applies here too.

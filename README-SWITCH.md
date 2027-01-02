@@ -5,11 +5,13 @@ script and answer its questions. [README.md](README.md) says what this port is a
 
 | System | Script |
 | --- | --- |
-| Linux, and Windows with WSL | `build-linux.sh` |
+| Windows 10 and 11 | `build-windows.bat` |
+| macOS 13 and newer | `build-macos.command` |
+| Linux | `build-linux.sh` |
 | Linux with a read-only system: NixOS, Silverblue, Bazzite, SteamOS and others | `build-immutable.sh` |
 
-**Contents:** [What you need](#what-you-need) · [Linux](#linux) · [Linux with a read-only system](#linux-with-a-read-only-system) ·
-[Windows](#windows) · [What the script asks](#what-the-script-asks) · [SD card](#putting-it-on-the-sd-card) · [Playing](#playing) ·
+**Contents:** [What you need](#what-you-need) · [Windows](#windows) · [macOS](#macos) · [Linux](#linux) ·
+[Linux with a read-only system](#linux-with-a-read-only-system) · [What the script asks](#what-the-script-asks) · [SD card](#putting-it-on-the-sd-card) · [Playing](#playing) ·
 [Settings](#settings) · [Saves and logs](#saves-and-logs) · [New version](#building-a-new-version) · [Options](#options) ·
 [Problems](#if-something-goes-wrong) · [What gets installed](#what-gets-installed-and-how-to-remove-it) ·
 [What has been tested](#what-has-been-tested) · [By hand](#building-by-hand)
@@ -29,11 +31,45 @@ script and answer its questions. [README.md](README.md) says what this port is a
   The script checks the file and says so if it is another one, encrypted or not complete.
 - **A Switch that already runs homebrew** (Atmosphère), with about 400 MB free on its SD card.
 - **A 64-bit computer** with about 3 GB of free space, and an internet connection for the first run.
-- Some patience. From nothing to the finished folder it took 12 minutes with 4 processor cores and 8 GB of memory, and 6 minutes with
+- Some patience. From nothing to the finished folder it took 10 to 12 minutes with 4 processor cores, and 6 to 7 minutes with
   12 cores. A slow internet connection adds to that. Later builds take seconds to a few minutes.
 
-Put the project into a folder with a plain name, for example `3DSwitchLand` in your home folder. The build tools cannot work with spaces
-or characters like `'`, `&` or `$` in the path; the script tells you if it finds one.
+Put the project into a folder with a plain name, for example `C:\3DSwitchLand` on Windows or `3DSwitchLand` in your home folder elsewhere. The
+build tools cannot work with spaces or characters like `'`, `&` or `$` in the path, on Windows also not with letters like `ü`. The script
+tells you if it finds one.
+
+## Windows
+
+1. On the project's GitHub page choose **Code**, then **Download ZIP**.
+2. Right-click the ZIP and choose **Extract All**. The suggested folder is fine. Do not use a folder that OneDrive keeps in the cloud; on
+   many computers that includes the desktop and the documents.
+3. Open the unpacked folder until you see `build-windows` (`build-windows.bat`), and double-click it.
+4. Windows warns that it cannot verify the publisher, because the script is not signed. Choose **Run**. If it says "Windows protected your
+   PC" instead, choose **More info**, then **Run anyway**.
+5. Answer [the questions](#what-the-script-asks). You can drop the game file into the window.
+
+Nothing is installed in Windows itself, and no administrator rights are needed. Everything goes into the folder `.deps` of the project:
+Python, CMake, Ninja, Zig, and devkitPro's compiler with the package manager of [MSYS2](https://www.msys2.org).
+
+For the [options](#options), open the Command Prompt in the project's folder: type `cmd` into the address bar of the Explorer and press
+Enter. Then, for example: `build-windows.bat --check`.
+
+## macOS
+
+1. On the project's GitHub page choose **Code**, then **Download ZIP**, and unpack it with a double-click.
+2. Open **Terminal**. Type `cd` and a space, drop the unpacked folder into the window, and press Enter.
+3. Start the script:
+
+   ```sh
+   bash build-macos.command
+   ```
+
+   Use Terminal for this, not a double-click: macOS normally blocks downloaded scripts that are not signed by a registered developer.
+4. If macOS asks whether Terminal may use your downloads folder, allow it.
+5. Answer [the questions](#what-the-script-asks), and enter your password when asked; it installs devkitPro's package manager.
+
+On a Mac with an Apple processor the script also installs **Rosetta** if it is missing, because devkitPro makes its compiler for Intel
+processors. Rosetta is a part of macOS and is there up to macOS 27. Apple's developer tools are not needed.
 
 ## Linux
 
@@ -81,19 +117,6 @@ system, and the normal script runs in there. It only writes in your home folder.
 
 The script needs Podman or Docker, and most of these systems bring one of them along. If you have neither, it tells you what to do.
 
-## Windows
-
-There is no script for Windows itself. It should work with **WSL**, which runs Linux inside Windows, but nobody has tried this on a real
-Windows PC yet.
-
-1. Open PowerShell as administrator, install Ubuntu with `wsl --install -d Ubuntu`, and restart the computer if it asks for that.
-2. Open **Ubuntu** from the start menu and choose a name and a password.
-3. Follow [the steps for Linux](#linux) in that window. Keep the project in Ubuntu's own home folder (`cd ~` takes you there), not on a
-   Windows drive: building does not work there, and the script says so.
-4. Your Windows drives are under `/mnt`. A game file in your downloads is, for example,
-   `/mnt/c/Users/YourName/Downloads/game.3ds`.
-5. To get at the finished files, type `\\wsl.localhost\Ubuntu\home` into the address bar of the Explorer.
-
 ## What the script asks
 
 It works in six steps and asks before it installs anything. Where it shows `[Y/n]`, Enter means yes.
@@ -104,7 +127,8 @@ It works in six steps and asks before it installs anything. Where it shows `[Y/n
    again. Then type the folder for the finished files, or press Enter for `build/finished` in the project. It can also be the SD card
    itself.
 4. **Translating the game.** The game's code becomes code for the Switch's processor. This is the longest part, and it is only done once.
-5. **The graphics driver.** It builds the Switch's OpenGL driver with an addition that keeps finished shaders on the SD card. Also only once.
+5. **The graphics driver.** This is the Switch's OpenGL driver with an addition that keeps finished shaders on the SD card. On Linux it is
+   built, also only once. On Windows and macOS it comes with the project, because its own build needs tools these systems do not have.
 6. **Building the program.** At the end you see where the files are.
 
 You can stop with Ctrl+C at any time. Start the script again to go on; what is finished is kept.
@@ -192,15 +216,11 @@ Everything is in `switch/3dnewland/user` on the SD card:
 
 ## Building a new version
 
-```sh
-git pull
-bash build-linux.sh
-```
-
-The script only builds what has changed. Then copy the `switch` folder to the SD card again and replace the files there. Your saves and
+If you got the project with Git, run `git pull` and start the script again. It only builds what has changed. Then copy the `switch` folder to the SD card again and replace the files there. Your saves and
 settings stay. Quick saves from the older build no longer load, so save in the game before you change versions.
 
-If you downloaded a ZIP, unpack the new one into a new folder and start the script there.
+If you downloaded a ZIP, unpack the new one into a new folder and start the script there. It downloads its tools again; afterwards you can
+delete the old folder.
 
 ## Options
 
@@ -208,6 +228,10 @@ Without options the script asks for everything. With options it can run without 
 
 ```sh
 bash build-linux.sh --game "/path/to/game.3ds" --output ~/switch-card --yes
+```
+
+```bat
+build-windows.bat --game "D:\Games\game.3ds" --output E:\ --yes
 ```
 
 | Option | Meaning |
@@ -220,7 +244,7 @@ bash build-linux.sh --game "/path/to/game.3ds" --output ~/switch-card --yes
 | `--help` | lists the options |
 | `--remove` | only for `build-immutable.sh`: deletes the container with everything installed in it |
 
-Even with `--yes`, the first run can ask for your password.
+Even with `--yes`, the first run can ask for your password on Linux and macOS, and a Mac shows Apple's license for Rosetta.
 
 ## If something goes wrong
 
@@ -236,7 +260,11 @@ The last lines on the screen say what happened. Starting the script again is saf
 | `That file is compressed` | Decompress it first, for example with the 3DS emulator Azahar |
 | `wrong checksum` | The download was incomplete or changed, and was deleted. Start again |
 | `The build tools cannot work in a folder with…` | Move the project to a folder with a plain name |
-| `The project is on a Windows drive…` | Move the project into your Linux home folder |
+| `The rest of the project is not here` | The script was started inside the ZIP. Unpack all of it first |
+| `The project is in a folder that OneDrive copies…` | Move the project to another folder, for example `C:\3DSwitchLand` |
+| `The name of the project's folder is too long…` | Move the project to a folder with a short name |
+| `The project is on a Windows drive…` | Linux only: move the project into your Linux home folder |
+| `Rosetta is still missing` | Start the script again and type `A` when Apple shows its license |
 | `Your devkitPro has the compiler…` | Yours is older than the one this version is made with. Agree to the update |
 | `Killed` or `out of memory` | Start again with `--jobs 1` |
 | `This Linux keeps its system read-only…` | Use [`build-immutable.sh`](#linux-with-a-read-only-system) |
@@ -251,16 +279,20 @@ build log's often include your user name.
 
 | What | Where | Size |
 | --- | --- | --- |
-| devkitPro: the compiler and the Switch libraries | `/opt/devkitpro` | about 0.7 GB |
-| From your system: CMake, Ninja, Meson, Mako, Bison, Flex, Patch, XZ, pkg-config, Binutils, Which, glslang, and if missing Python, `curl`, `wget`, `tar`, `gzip` and `ca-certificates` | your system | up to 0.6 GB, depending on what is there |
-| Zig, Capstone, Vulkan headers and the graphics driver | `.deps` in the project | about 0.6 GB |
+| devkitPro: the compiler and the Switch libraries | Linux and macOS: `/opt/devkitpro`. Windows: `.deps` in the project | about 0.7 GB |
+| Linux only, from your system: CMake, Ninja, Meson, Mako, Bison, Flex, Patch, XZ, pkg-config, Binutils, Which, and if missing Python, `curl`, `wget`, `tar`, `gzip` and `ca-certificates` | your system | up to 0.6 GB, depending on what is there |
+| macOS only, on Apple processors: Rosetta | your system | |
+| Zig, Capstone, Vulkan headers and the graphics driver; on Windows and macOS also Python, CMake and Ninja | `.deps` in the project | about 0.6 GB |
 | Build files and the finished folder | `build` in the project | about 0.6 GB |
 
 With `build-immutable.sh`, devkitPro and the programs are in the container `3dswitchland-build` instead, which takes about 1.2 GB. It stays
 there for the next build.
 
-To remove everything, delete the project's folder. Remove devkitPro only if you do not build other homebrew with it:
+To remove everything, delete the project's folder. **On Windows that is all.** Remove devkitPro only if you do not build other homebrew with
+it:
 
+- **macOS:** delete `/opt/devkitpro`, the files that begin with `dkp-` in `/usr/local/bin`, `/etc/paths.d/devkitpro-tools` and
+  `/Library/LaunchAgents/devkit.env.plist`.
 - **Ubuntu and Debian:** `sudo apt remove devkitpro-pacman`, then delete `/opt/devkitpro`.
 - **Fedora:** `sudo pacman -Rns $(pacman -Qq)`, then `sudo dnf remove pacman`. The first command removes everything that was installed with
   `pacman`; on Fedora that is normally only devkitPro.
@@ -272,22 +304,25 @@ The script:
 
 | System | State |
 | --- | --- |
+| Windows | Complete, twice, on a fresh Windows 11 Home (26H2, Intel/AMD) in a virtual machine, from the ZIP to the finished folder. **Not run on Windows 10 yet** |
+| macOS | **Not run on a real Mac yet.** Only rehearsed on Linux, with the real downloads for Macs and stand-ins for Apple's programs |
 | Ubuntu | Complete, on a fresh Ubuntu 24.04 (Intel/AMD), from installing to the finished folder |
 | Fedora | Complete, on a fresh Fedora 45 (Intel/AMD), from installing to the finished folder |
 | Linux with a read-only system | `build-immutable.sh` complete with Podman, from installing to the finished folder, but on Ubuntu. **Not run on a read-only system yet**, and not with Docker |
-| Windows with WSL | **Not run yet** |
+| Windows with WSL | **Not run yet.** `build-windows.bat` is the better way |
 | Linux on Arm processors | **Not run yet** |
 
 - The European version was built as a `.3ds` and as a `.cxi` file. The other four versions were not built with this script yet.
-- The fresh systems were containers. They contain less than an installed system does, so nothing was there by accident.
-- From the same game file, every system made exactly the same translated code as the build that runs on the Switch.
+- The fresh Linux systems were containers. They contain less than an installed system does, so nothing was there by accident.
+- From the same game file, every system made exactly the same translated code as the build that runs on the Switch. Windows and Linux also
+  made the same program, except for the number that the linker gives to every build.
 - devkitPro always installs its newest compiler, 16.2.0 in these tests. The versions that ran on a console so far were made with 16.1.0.
 
 The program on the console: see [State of the port](README.md#state-of-the-port).
 
 ## Building by hand
 
-The script runs these steps; you need them only for changes to the port. They expect the tools from the table above, and Zig and Capstone
+The script runs these steps, here for Linux; you need them only for changes to the port. They expect the tools from the table above, and Zig and Capstone
 in `.deps/kit`, where the script puts them.
 
 ```sh
@@ -305,5 +340,8 @@ cmake -S repo/native -B build/switch1 -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DNL_SWITCH_MESA="$PWD/.deps/mesa/prefix" -DNL_VULKAN_HEADERS="$PWD/.deps/Vulkan-Headers-1.4.341/include"
 cmake --build build/switch1
 ```
+
+`tools/mesa-pack.sh` packs the finished driver into `tools/mesa/driver.tar.xz`, which the scripts for Windows and macOS use. Do that after
+a change to the driver.
 
 `build/switch1/3dnewland.elf` belongs to the program with the same build; keep it to read crash reports.

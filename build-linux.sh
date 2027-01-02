@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds 3DSwitchLand (Super Mario 3D Land for the Nintendo Switch) on Linux, from your own copy of the game.
+# Builds 3DSwitchLand (Super Mario 3D Land for the Switch 1 or the Switch 2) on Linux, from your own copy of the game.
 # Start it in a terminal:  bash build-linux.sh        (bash build-linux.sh --help shows the options)
 #
 # This part installs Python and devkitPro's package manager, if they are missing. tools/switch_build.py does the rest:

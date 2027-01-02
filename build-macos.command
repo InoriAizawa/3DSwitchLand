@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds 3DSwitchLand (Super Mario 3D Land for the Nintendo Switch) on a Mac, from your own copy of the game.
+# Builds 3DSwitchLand (Super Mario 3D Land for the Switch 1 or the Switch 2) on a Mac, from your own copy of the game.
 # Start it in Terminal:  bash build-macos.command        (bash build-macos.command --help shows the options)
 #
 # This part installs Python, Apple's Rosetta where it is needed, and devkitPro's package manager. tools/switch_build.py

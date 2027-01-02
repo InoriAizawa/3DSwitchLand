@@ -168,9 +168,13 @@ if (NINTENDO_SWITCH AND NOT NINTENDO_SWITCH2)   # (the Switch 1 needs none of th
     set(NL_NO_SPIRV ON)
 else()
     set(NL_NO_SPIRV OFF)
-    find_program(GLSLC glslc)
+    # the Switch 2 without a shader compiler: a folder with the shaders compiled already (tools/ready_shaders.py)
+    set(NL_READY_SHADERS "" CACHE PATH "The compiled shaders (*.inc) to use instead of compiling them")
+    if (NOT NL_READY_SHADERS)
+        find_program(GLSLC glslc)
+    endif()
 endif()
-if (NOT GLSLC AND NOT NL_NO_SPIRV)
+if (NOT GLSLC AND NOT NL_NO_SPIRV AND NOT NL_READY_SHADERS)
     # glslangValidator instead (Linux build environments often have only glslang-tools): SPIR-V, then the same C
     # initializer glslc -mfmt=c writes (cmake/spv2inc.cmake)
     find_program(GLSLANG glslangValidator REQUIRED)
@@ -184,6 +188,8 @@ function(nl_shader out src env)
     # OpenGL draws there, from the shaders' text (NL_GL_SOURCES below), and Vulkan is never loaded (runtime/nx.c dlopen,
     # runtime/video.c): SPIR-V's first word alone in each one's place, and building needs no shader compiler
     file(GENERATE OUTPUT ${SHO}/${out} CONTENT "{0x07230203}\n")
+  elseif (NL_READY_SHADERS)
+    configure_file(${NL_READY_SHADERS}/${out} ${SHO}/${out} COPYONLY)
   elseif (GLSLC)
     add_custom_command(OUTPUT ${SHO}/${out}
       COMMAND ${CMAKE_COMMAND} -E make_directory ${SHO}

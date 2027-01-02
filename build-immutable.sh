@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds 3DSwitchLand (Super Mario 3D Land for the Nintendo Switch) on a Linux whose system is read-only: NixOS, Fedora Silverblue, Bazzite,
-# SteamOS and others. Start it in a terminal:  bash build-immutable.sh        (--help shows the options)
+# Builds 3DSwitchLand (Super Mario 3D Land for the Switch 1 or the Switch 2) on a Linux whose system is read-only: NixOS, Fedora
+# Silverblue, Bazzite, SteamOS and others. Start it in a terminal:  bash build-immutable.sh        (--help shows the options)
 #
 # Nothing is installed on the system itself. Podman or Docker, which most of these systems bring along, run a container:
 # a small Fedora Linux of its own. build-linux.sh runs in there as it does on a normal Fedora. The container is kept for
@@ -67,10 +67,11 @@ if [ "$TASK" = help ]; then
     cat <<'EOF'
 usage: bash build-immutable.sh [options]
 
-Builds Super Mario 3D Land for the Nintendo Switch from your own copy of the game, on a Linux whose system is read-only.
+Builds Super Mario 3D Land for the Switch 1 or the Switch 2 from your own copy of the game, on a Linux whose system is read-only.
 Everything the build needs is installed in a container. Without options it asks.
 
   --game FILE        your game file: a decrypted .3ds, .cci or .cxi
+  --console 1 or 2   1 for Switch 1, 2 for Switch 2
   --output FOLDER    folder for the finished files, in your home folder
   --jobs NUMBER      how many files to compile at once; fewer need less memory
   --yes              install without asking, and use the standard answers
@@ -114,8 +115,8 @@ if ! have_container; then
     [ "$TASK" = check ] && stop "There is no container yet, so nothing is installed. Start the script without --check."
     echo
     echo "Your system stays as it is. Everything the build needs goes into a container: a small Fedora Linux that runs beside"
-    echo "your system with ${ENGINE^}. The compiler for the Switch from devkitPro is installed in there. It takes about 1.2 GB."
-    echo "The build only writes in your home folder."
+    echo "your system with ${ENGINE^}. The compiler for the Switch from devkitPro and the Switch 2 packages from the ouncebrew"
+    echo "project (https://pkg.ouncebrew.org) are installed in there. It takes about 1.5 GB. The build only writes in your home folder."
     echo "To delete it later:  bash build-immutable.sh --remove"
     agree "Make the container and install everything in it now?" || stop "Nothing was installed. The build needs the container."
     # Home is in its usual place, so that every path is the same inside and outside. Everything else is there for reading, for

@@ -1,9 +1,9 @@
-"""Builds 3DSwitchLand, Super Mario 3D Land for the Nintendo Switch, from your own copy of the game.
+"""Builds 3DSwitchLand, Super Mario 3D Land for the Nintendo Switch or the Switch 2, from your own copy of the game.
 
 Started by build-linux.sh (and in a container by build-immutable.sh), build-windows.bat and build-macos.command, which
 install Python and, on Linux and macOS, devkitPro's package manager. Everything after that is here: install what is missing,
-check it, look at the game, translate its code, make the graphics driver ready, build the program, and put together the
-folder for the SD card.
+check it, ask for the console and the game, translate the game's code, make the graphics driver ready, build the program,
+and put together the folder for the SD card.
 
 On Windows everything is a normal Windows program in the project's own folder; nothing is installed in Windows itself.
 Only devkitPro's packages need more, MSYS2's package manager, which is unpacked there, too.
@@ -30,8 +30,9 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "repo"
 RECOMPILER = SOURCE / "tools" / "nl" / "recomp"
-sys.path.insert(0, str(RECOMPILER))
+sys.path[:0] = [str(RECOMPILER), str(ROOT / "tools")]  # (the small Python on Windows does not look beside this file by itself)
 import build_module  # noqa: E402  (knows the releases of the game and translates its code)
+import ready_shaders  # noqa: E402  (the Switch 2's shaders in compiled form)
 
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
@@ -40,18 +41,19 @@ SCRIPT = "build-windows.bat" if WINDOWS else "build-macos.command" if MAC else "
 EXAMPLE = "C:\\3DSwitchLand" if WINDOWS else "~/3DSwitchLand"  # a good place for the project
 TOOLS = ROOT / ".deps"  # everything downloaded for this project alone
 MSYS = TOOLS / "msys64"  # Windows: MSYS2, a small Unix environment, for devkitPro's package manager
+MSYS_SETTINGS = MSYS / "etc" / "pacman-3dswitchland.conf"  # the package manager's, with devkitPro's sources
 DEVKITPRO = MSYS / "opt" / "devkitpro" if WINDOWS else Path("/opt/devkitpro")
 BUILD_TOOLS = TOOLS / "tools"  # Windows and macOS: CMake and Ninja
 KIT = TOOLS / "kit"
 DRIVER = TOOLS / "mesa"  # Linux: tools/mesa.sh works there
 READY_DRIVER = ROOT / "tools" / "mesa" / "driver.tar.xz"  # Windows and macOS: the same driver, built already (tools/mesa-pack.sh)
 WORK = ROOT / "build"
-PROGRAM_FOLDER = WORK / "switch1"
 LOG = ROOT / "logs" / "switch-build.log"
 LAST_GAME = WORK / "game" / "last-game.txt"
 # Which shaders the game uses, if this computer has such a list (tools/programs.py makes it from a console's own). It comes
 # from the game, so the repository has none; without it the console makes each shader when it is first wanted, and keeps it.
 SHADER_LIST = TOOLS / "seen-programs.bin"
+SHADER_LISTS_2 = [TOOLS / "seed2" / name for name in ("pwr_shaders.start.bin", "pwr_fragments.start.bin")]  # the same for the Switch 2 (tools/vkseed.py)
 CARD = Path("switch") / "3dnewland"  # the program's folder on the SD card
 STEPS = 6
 OLDEST_CMAKE = (3, 20)
@@ -65,39 +67,48 @@ LONGEST_FOLDER = 90  # Windows: devkitPro's longest path below the project's fol
 # File systems that cannot hold a build folder, or only a very slow one: Windows' drives in WSL, shared folders, memory cards.
 UNFIT_FOR_BUILDING = {"vboxsf", "9p", "drvfs", "cifs", "smb3", "nfs", "nfs4", "vfat", "exfat"}
 
-# Linux: programs of the system itself: name, what to look for (a program, or a module of Python), and its package for apt, dnf and pacman.
+# Linux: programs of the system itself: name, what to look for (a program, or a module of Python), which consoles need it, and its
+# package for apt, dnf and pacman. Most are for the Switch 1's graphics driver, which is built here.
 SYSTEM = [
-    ("CMake", "cmake", ("cmake", "cmake", "cmake")),
-    ("Ninja", "ninja", ("ninja-build", "ninja-build", "ninja")),
-    ("Meson", "meson", ("meson", "meson", "meson")),
-    ("Mako for Python", "python:mako", ("python3-mako", "python3-mako", "python-mako")),
-    ("Bison", "bison", ("bison", "bison", "bison")),
-    ("Flex", "flex", ("flex", "flex", "flex")),
-    ("Patch", "patch", ("patch", "patch", "patch")),
-    ("XZ", "xz", ("xz-utils", "xz", "xz")),
-    ("pkg-config", "pkg-config", ("pkg-config", "pkgconf-pkg-config", "pkgconf")),
-    ("Binutils (nm)", "nm", ("binutils", "binutils", "binutils")),
-    ("Which", "which", ("debianutils", "which", "which")),  # devkitPro's Meson files use it; a small Fedora has none
+    ("CMake", "cmake", (1, 2), ("cmake", "cmake", "cmake")),
+    ("Ninja", "ninja", (1, 2), ("ninja-build", "ninja-build", "ninja")),
+    ("Meson", "meson", (1,), ("meson", "meson", "meson")),
+    ("Mako for Python", "python:mako", (1,), ("python3-mako", "python3-mako", "python-mako")),
+    ("Bison", "bison", (1,), ("bison", "bison", "bison")),
+    ("Flex", "flex", (1,), ("flex", "flex", "flex")),
+    ("Patch", "patch", (1,), ("patch", "patch", "patch")),
+    ("XZ", "xz", (1,), ("xz-utils", "xz", "xz")),
+    ("pkg-config", "pkg-config", (1,), ("pkg-config", "pkgconf-pkg-config", "pkgconf")),
+    ("Binutils (nm)", "nm", (1,), ("binutils", "binutils", "binutils")),
+    ("Which", "which", (1,), ("debianutils", "which", "which")),  # devkitPro's Meson files use it; a small Fedora has none
 ]
 INSTALLERS = [("apt-get", "apt", 0), ("dnf", "dnf", 1), ("pacman", "pacman", 2)]  # (Fedora can have a pacman too, for devkitPro)
 
-# What comes from devkitPro: name, file (a program's without Windows' .exe), package.
+# What a build needs from devkitPro: name, file (a program's without Windows' .exe), consoles, package.
 PARTS = [
-    ("Compiler (devkitA64)", "devkitA64/bin/aarch64-none-elf-g++", "devkitA64"),
-    ("Switch library (libnx)", "libnx/lib/libnx.a", "libnx"),
-    ("CMake files for the Switch", "cmake/Switch.cmake", "switch-cmake"),
-    ("NRO tool", "tools/bin/elf2nro", "switch-tools"),
-    ("Title and version tool", "tools/bin/nacptool", "switch-tools"),
-    ("SDL 2", "portlibs/switch/lib/libSDL2.a", "switch-sdl2"),
-    ("Graphics library (libdrm_nouveau)", "portlibs/switch/lib/libdrm_nouveau.a", "switch-libdrm_nouveau"),
-    ("libpng", "portlibs/switch/lib/libpng.a", "switch-libpng"),
-    ("zlib", "portlibs/switch/lib/libz.a", "switch-zlib"),
-    ("Zstandard", "portlibs/switch/lib/libzstd.a", "switch-libzstd"),
-    ("pkg-config for the Switch", "portlibs/switch/bin/aarch64-none-elf-pkg-config", "switch-pkg-config"),
+    ("Compiler (devkitA64)", "devkitA64/bin/aarch64-none-elf-g++", (1, 2), "devkitA64"),
+    ("CMake files for the Switch", "cmake/Switch.cmake", (1, 2), "switch-cmake"),
+    ("NRO tool", "tools/bin/elf2nro", (1, 2), "switch-tools"),
+    ("Title and version tool", "tools/bin/nacptool", (1, 2), "switch-tools"),
+    ("SDL 2", "portlibs/switch/lib/libSDL2.a", (1, 2), "switch-sdl2"),
+    ("libpng", "portlibs/switch/lib/libpng.a", (1, 2), "switch-libpng"),
+    ("zlib", "portlibs/switch/lib/libz.a", (1, 2), "switch-zlib"),
+    ("Zstandard", "portlibs/switch/lib/libzstd.a", (1, 2), "switch-libzstd"),
+    ("Switch 1 library (libnx)", "libnx/lib/libnx.a", (1,), "libnx"),
+    ("Switch 1 graphics library (libdrm_nouveau)", "portlibs/switch/lib/libdrm_nouveau.a", (1,), "switch-libdrm_nouveau"),
+    ("pkg-config for the Switch 1", "portlibs/switch/bin/aarch64-none-elf-pkg-config", (1,), "switch-pkg-config"),
 ] + ([
-    ("Meson files for the Switch", "meson-cross.sh", "dkp-meson-scripts"),
-    ("Compiler settings for the Switch", "switchvars.sh", "dkp-toolchain-vars"),
-] if LINUX else [])
+    ("Meson files for the Switch 1", "meson-cross.sh", (1,), "dkp-meson-scripts"),
+    ("Compiler settings for the Switch 1", "switchvars.sh", (1,), "dkp-toolchain-vars"),
+] if LINUX else []) + [
+    ("Switch 2 library (libounce)", "libounce/cmake/Switch2.cmake", (2,), "libounce"),
+    ("Switch 2 graphics (OunceVK)", "portlibs/switch2/lib/libouncevk.a", (2,), "ouncevk"),
+    ("Switch 2 loader library (libkaihen)", "portlibs/switch2/lib/libkaihen.a", (2,), "libkaihen"),
+]
+# These do not come from devkitPro but from the ouncebrew project, a second source for the same package manager.
+OUNCE_PACKAGES = {"libounce": 38, "ouncevk": 28, "libkaihen": 1}  # with the MB to download
+OUNCE_SERVER = "https://pkg.ouncebrew.org"
+OUNCE_KEY = "DFEAE7FA965D1E6C0D41D4D75DB9FDBFA4A4DE29"
 DEVKITPRO_PUBLIC_KEY = ROOT / "tools" / "devkitpro.asc"  # signs its packages
 DEVKITPRO_KEY = "BC26F752D25B92CE272E0F44F7FD5492264BB9D0"
 
@@ -149,6 +160,13 @@ VULKAN_VERSION = "1.4.341"
 VULKAN = (f"https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v{VULKAN_VERSION}.tar.gz",
           "8876aad926b2e72bdefddc34885472d5332e2d20aa3ed57313466f0bc982cf3f")
 VULKAN_FOLDER = TOOLS / f"Vulkan-Headers-{VULKAN_VERSION}"
+
+CONSOLES = {
+    1: {"console": "Switch 1", "toolchain": "cmake/Switch.cmake", "on Windows": "switch-windows.cmake",
+        "folder": WORK / "switch1", "finished": WORK / "finished", "menu": "3DNewLand"},
+    2: {"console": "Switch 2", "toolchain": "libounce/cmake/Switch2.cmake", "on Windows": "switch2-windows.cmake",
+        "folder": WORK / "switch2", "finished": WORK / "finished-switch2", "menu": "3DNewLand (Switch 2)"},
+}
 
 
 class Problem(Exception):
@@ -377,13 +395,13 @@ def missing_parts():
     return [part for part in PARTS if not (DEVKITPRO / part[1]).is_file() and not exe(DEVKITPRO / part[1]).is_file()]
 
 
-def as_root(command, what):
+def as_root(command, what, **more):
     if os.geteuid() != 0:
         if not shutil.which("sudo"):
             raise Problem(f"{what} needs the administrator, but there is no \"sudo\" here. Install sudo, or start the script as root.")
         command = ["sudo"] + command
     note("\n> " + shlex.join(command))
-    if subprocess.run(command).returncode != 0:
+    if subprocess.run(command, **more).returncode != 0:
         raise Problem(f"{what} did not work. The lines above say why.")
 
 
@@ -396,7 +414,7 @@ def install_system_programs(options):
         raise Problem("These are missing. Install them with your system's package manager, then start the script again:\n  "
                       + ", ".join(part[0] for part in missing))
     program, name, column = found
-    packages = sorted({part[2][column] for part in missing})
+    packages = sorted({part[3][column] for part in missing})
     print(f"These come from your system and are installed with {name}:\n  " + ", ".join(packages))
     if not agree_to_install("Install them now?", options):
         raise Problem("Nothing was installed. The build needs these programs.")
@@ -409,26 +427,63 @@ def install_system_programs(options):
 
 
 def install_devkitpro_packages(options):
-    packages = {part[2] for part in missing_parts()}
+    packages = {part[3] for part in missing_parts()}
     version = compiler_version()
     if version and int(version.split(".")[0]) < OLDEST_COMPILER:
         print(f"\nYour devkitPro has the compiler {version}. This project needs {OLDEST_COMPILER} or newer. An update changes devkitPro for everything\n"
               "else you build with it, too.")
         if not agree_to_install("Update devkitPro's compiler and Switch libraries?", options):
             raise Problem("Nothing was updated. The build needs a newer compiler.")
-        packages = {part[2] for part in PARTS}
+        packages = {part[3] for part in PARTS}
+    ounce = packages & set(OUNCE_PACKAGES)
+    common = packages - ounce
     if not packages:
         return False
-    if WINDOWS:
-        return install_on_windows(sorted(packages), options)
-    manager = shutil.which("dkp-pacman") or shutil.which("pacman")
-    if not manager:
+    manager = None if WINDOWS else shutil.which("dkp-pacman") or shutil.which("pacman")
+    if not WINDOWS and not manager:
         raise Problem("devkitPro's package manager is missing. See https://devkitpro.org/wiki/devkitPro_pacman")
-    print(f"\nThese come from devkitPro and are installed in {DEVKITPRO}:\n  " + ", ".join(sorted(packages)))
-    if not agree_to_install("Install them now?", options):
-        raise Problem("Nothing was installed. The build needs these packages.")
-    as_root([manager, "-Sy", "--needed", "--noconfirm"] + sorted(packages), "Installing the packages")
+    if common and WINDOWS:
+        install_on_windows(sorted(common), options)
+    elif common:
+        print(f"\nThese come from devkitPro and are installed in {DEVKITPRO}:\n  " + ", ".join(sorted(common)))
+        if not agree_to_install("Install them now?", options):
+            raise Problem("Nothing was installed. The build needs these packages.")
+        as_root([manager, "-Sy", "--needed", "--noconfirm"] + sorted(common), "Installing the packages")
+    if ounce:
+        print(f"\nThe Switch 2 needs more: {', '.join(sorted(ounce))} ({sum(OUNCE_PACKAGES[name] for name in ounce)} MB). This does not come from devkitPro but from the\n"
+              f"ouncebrew project ({OUNCE_SERVER}), which is added to devkitPro's package manager as a second source.\n"
+              "Without it you can only build for the Switch 1.")
+        if agree_to_install("Add this source and install it?", options):
+            add_ounce(manager)
+            if WINDOWS:
+                packages_in_msys(sorted(ounce), "Installing the Switch 2 packages")
+            else:
+                as_root([manager, "-Sy", "--needed", "--noconfirm"] + sorted(ounce), "Installing the Switch 2 packages")
     return True
+
+
+def add_ounce(manager):
+    """Makes ouncebrew's packages known to devkitPro's package manager."""
+    dkp = not WINDOWS and Path(manager).name == "dkp-pacman"
+    settings = MSYS_SETTINGS if WINDOWS else Path("/opt/devkitpro/pacman/etc/pacman.conf" if dkp else "/etc/pacman.conf")
+    if re.search(r"^\[ounce\]", settings.read_text(encoding="utf-8", errors="replace"), re.MULTILINE):
+        return
+    source = f"\n[ounce]\nServer = {OUNCE_SERVER}\n"
+    key = MSYS / "tmp" / "ounce.gpg" if WINDOWS else TOOLS / "downloads" / "ounce.gpg"
+    fetch(OUNCE_SERVER + "/ounce.gpg", key)
+    # Both ways only sign the key with exactly this fingerprint, and fail when the download held another one.
+    if WINDOWS:
+        in_msys(f"set -e; pacman-key --add /tmp/ounce.gpg; pacman-key --lsign-key {OUNCE_KEY}", "Trusting the key of the Switch 2 packages")
+        with open(settings, "a", encoding="utf-8", newline="\n") as file:
+            file.write(source)
+    else:
+        keys = shutil.which("dkp-pacman-key" if dkp else "pacman-key")
+        if not keys:
+            raise Problem("devkitPro's package manager is not complete: its program for keys is missing. See https://devkitpro.org/wiki/devkitPro_pacman")
+        as_root([keys, "--add", str(key)], "Adding the key of the Switch 2 packages")
+        as_root([keys, "--lsign-key", OUNCE_KEY], "Trusting the key of the Switch 2 packages")
+        as_root(["tee", "-a", str(settings)], "Adding the source of the Switch 2 packages", text=True, input=source, stdout=subprocess.DEVNULL)
+    key.unlink()
 
 
 @contextlib.contextmanager
@@ -460,6 +515,15 @@ def in_msys(script, what):
         raise Problem(f"{what} did not work. The lines above say why.")
 
 
+def packages_in_msys(packages, what):
+    try:
+        in_msys(f"pacman --config /etc/{MSYS_SETTINGS.name} -Sy --needed --noconfirm --disable-download-timeout " + " ".join(packages)
+                + " && rm -f /var/cache/pacman/pkg/*", what)
+    finally:
+        # (what it leaves running would keep the folder from being deleted)
+        msys("gpgconf --homedir /etc/pacman.d/gnupg --kill all", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def install_on_windows(packages, options):
     """devkitPro's packages, as it describes for people who have MSYS2 (https://devkitpro.org/wiki/devkitPro_pacman)."""
     print(f"The compiler and the libraries for the Switch come from devkitPro (150 MB). MSYS2 (43 MB) installs them.\n"
@@ -468,14 +532,14 @@ def install_on_windows(packages, options):
         raise Problem("Nothing was installed. The build needs these packages.")
     ready = MSYS / "3dswitchland.ready"
     if not ready.is_file():
-        check_space(TOOLS, 2)
+        check_space(TOOLS, 2.5)
         archive = TOOLS / "downloads" / "msys2.tar.xz"
         download(MSYS2, archive)
         print("Unpacking MSYS2...", flush=True)
         shutil.rmtree(MSYS, ignore_errors=True)
         unpack(archive, TOOLS)
         # Its own list of sources, with devkitPro's two alone: MSYS2's are not needed.
-        (MSYS / "etc" / "pacman-3dswitchland.conf").write_text(
+        MSYS_SETTINGS.write_text(
             "[options]\nHoldPkg = pacman\nArchitecture = auto\nSigLevel = Required DatabaseOptional\nLocalFileSigLevel = Optional\n\n"
             "[dkp-libs]\nServer = https://pkg.devkitpro.org/packages\n\n[dkp-windows]\nServer = https://pkg.devkitpro.org/packages/windows/$arch/\n", newline="\n")
         shutil.copyfile(DEVKITPRO_PUBLIC_KEY, MSYS / "tmp" / "devkitpro.asc")
@@ -483,17 +547,11 @@ def install_on_windows(packages, options):
         in_msys("true", "Starting MSYS2")  # (the first start sets itself up)
         # Only signs the key with exactly this fingerprint, and fails when the file has another one.
         in_msys(f"set -e; [ -s /etc/pacman.d/gnupg/trustdb.gpg ] || pacman-key --init; pacman-key --add /tmp/devkitpro.asc; pacman-key --lsign-key {DEVKITPRO_KEY}; "
-                "rm /tmp/devkitpro.asc; pacman --config /etc/pacman-3dswitchland.conf -U --needed --noconfirm https://pkg.devkitpro.org/devkitpro-keyring.pkg.tar.zst",
+                f"rm /tmp/devkitpro.asc; pacman --config /etc/{MSYS_SETTINGS.name} -U --needed --noconfirm https://pkg.devkitpro.org/devkitpro-keyring.pkg.tar.zst",
                 "Setting up devkitPro's package manager")
         ready.write_text("")
         archive.unlink()
-    try:
-        in_msys("pacman --config /etc/pacman-3dswitchland.conf -Sy --needed --noconfirm --disable-download-timeout " + " ".join(packages)
-                + " && rm -f /var/cache/pacman/pkg/*", "Installing devkitPro's packages")
-    finally:
-        # (what it leaves running would keep the folder from being deleted)
-        msys("gpgconf --homedir /etc/pacman.d/gnupg --kill all", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return True
+    packages_in_msys(packages, "Installing devkitPro's packages")
 
 
 def unpack(archive, folder):
@@ -596,18 +654,21 @@ def install_missing(options):
 # Step 2
 
 def check_dependencies():
+    """Prints every part with its state and returns the consoles that can be built for."""
+    ready = {1, 2}
     missing = []
 
-    def row(name, state, good):
+    def row(name, state, good, consoles=(1, 2)):
         print(f"  {'ok     ' if good else 'MISSING'}  {name}{': ' + state if state else ''}")
         if not good:
             missing.append(name)
+            ready.difference_update(consoles)
 
     row("Python", platform.python_version(), sys.version_info >= (3, 9))
     for name, program in () if LINUX else (("CMake", CMAKE_PROGRAM), ("Ninja", NINJA_PROGRAM)):
         number = re.search(r"\d+(\.\d+)+", (version_of([exe(program), "--version"]) or "") if build_tools_ready() else "")
         row(name, number.group(0) if number else "", number is not None)
-    for name, what, _ in SYSTEM if LINUX else ():
+    for name, what, consoles, _ in SYSTEM if LINUX else ():
         good, state = have(what), ""
         if good and what in ("cmake", "ninja", "meson", "bison", "flex"):
             state = version_of([what, "--version"]) or "does not run"
@@ -615,24 +676,55 @@ def check_dependencies():
             good, state = number is not None, number.group(0) if number else state
             if good and what == "cmake" and tuple(int(part) for part in state.split(".")[:2]) < OLDEST_CMAKE:
                 good, state = False, f"{state}, but {'.'.join(map(str, OLDEST_CMAKE))} or newer is needed"
-        row(name, state, good)
+        row(name, state, good, consoles)
+    zig = version_of([exe(KIT / "zig" / "zig"), "version"]) if kit_ready() else None
+    row("Zig", zig or "", zig is not None)
+    row("Capstone", "", kit_ready() and (KIT / "site" / "capstone").is_dir())
+    row("Vulkan headers", VULKAN_VERSION if vulkan_ready() else "", vulkan_ready(), (1,))
     absent = missing_parts()
     for part in PARTS:
         good, state = part not in absent, ""
         if good and part is PARTS[0]:
             state = compiler_version()
             good, state = state is not None and int(state.split(".")[0]) >= OLDEST_COMPILER, state or "does not run"
-        row(part[0], state, good)
-    zig = version_of([exe(KIT / "zig" / "zig"), "version"]) if kit_ready() else None
-    row("Zig", zig or "", zig is not None)
-    row("Capstone", "", kit_ready() and (KIT / "site" / "capstone").is_dir())
-    row("Vulkan headers", VULKAN_VERSION if vulkan_ready() else "", vulkan_ready())
-    if missing:
+        row(part[0], state, good, part[2])
+    if not ready:
         raise Problem("The build cannot start without: " + ", ".join(missing) + ".\nStart the script again (without --check) to install them.")
-    print("\nEverything is there.")
+    if len(ready) == 1:
+        print(f"\nOnly the {CONSOLES[min(ready)]['console']} can be built for until the missing parts are installed.")
+    else:
+        print("\nEverything is there, for both consoles.")
+    return ready
 
 
 # Step 3
+
+def ask_for_console(options, ready):
+    if options.console:
+        if options.console not in ready:
+            raise Problem(f"The parts for the {CONSOLES[options.console]['console']} are not installed. Start the script again to install them.")
+        return options.console
+    if len(ready) == 1:
+        only = min(ready)
+        if not agree(f"Build for the {CONSOLES[only]['console']}?", options):
+            raise Problem("Nothing was built.")
+        return only
+    while True:
+        try:
+            answer = ask("Which console do you want to build for? Type 1 for Switch 1 or 2 for Switch 2:")
+        except Problem:
+            raise Problem("\nSay which console to build for, with --console 1 or --console 2.")
+        if answer in ("1", "2"):
+            return int(answer)
+
+
+def unpack_shaders():
+    """The Switch 2: the renderer's shaders, which come with this project in compiled form. Before the long steps, as it can say no."""
+    folder = WORK / "ready-shaders"
+    if not ready_shaders.unpack(folder):
+        raise Problem("The ready-made shaders do not belong to this version of the source. Get a complete, fresh copy of the project.")
+    return folder
+
 
 def look_at(game):
     """Returns (the release's program ID, None) for a game file that can be used, or (None, what is wrong with it)."""
@@ -760,7 +852,7 @@ def unpack_driver():
 
 
 def build_driver():
-    """The OpenGL driver with the shader cache on the SD card (tools/mesa.sh). Nothing to do when it is there already."""
+    """The Switch 1: the OpenGL driver with the shader cache on the SD card (tools/mesa.sh). Nothing to do when it is there already."""
     if not LINUX:
         return unpack_driver()
     check_space(TOOLS, 1)
@@ -777,22 +869,26 @@ def build_driver():
 
 # Step 6
 
-def build_program(options, driver):
+def build_program(options, console, graphics):
+    """graphics: the folder with the driver for the Switch 1, with the compiled shaders for the Switch 2."""
     check_space(WORK, 1)
-    cache = PROGRAM_FOLDER / "CMakeCache.txt"
+    details = CONSOLES[console]
+    folder = details["folder"]
+    cache = folder / "CMakeCache.txt"
     if cache.is_file():
         made_for = re.search(r"^CMAKE_HOME_DIRECTORY:INTERNAL=(.*)$", cache.read_text(encoding="utf-8", errors="replace"), re.MULTILINE)
-        made_with = {found.group(1) for file in PROGRAM_FOLDER.glob("CMakeFiles/*/CMakeCXXCompiler.cmake")
+        made_with = {found.group(1) for file in folder.glob("CMakeFiles/*/CMakeCXXCompiler.cmake")
                      for found in [re.search(r'^set\(CMAKE_CXX_COMPILER_VERSION "(.*)"\)$', file.read_text(encoding="utf-8", errors="replace"), re.MULTILINE)] if found}
         if not made_for or Path(made_for.group(1)) != SOURCE / "native" or made_with != {compiler_version()}:
-            shutil.rmtree(PROGRAM_FOLDER)
-    program = PROGRAM_FOLDER / "3dnewland.nro"
+            shutil.rmtree(folder)
+    program = folder / "3dnewland.nro"
     print("Preparing the program...", flush=True)
     cmake = "cmake" if LINUX else exe(CMAKE_PROGRAM)
-    switch = ROOT / "tools" / "switch-windows.cmake" if WINDOWS else DEVKITPRO / "cmake" / "Switch.cmake"
-    run([cmake, "-S", SOURCE / "native", "-B", PROGRAM_FOLDER, "-G", "Ninja", f"-DCMAKE_TOOLCHAIN_FILE={switch.as_posix()}",
-         "-DCMAKE_BUILD_TYPE=Release", f"-DNL_VULKAN_HEADERS={(VULKAN_FOLDER / 'include').as_posix()}", f"-DNL_SWITCH_MESA={driver.as_posix()}"]
-        + ([] if LINUX else [f"-DCMAKE_MAKE_PROGRAM={exe(NINJA_PROGRAM).as_posix()}"]), "Preparing the program")
+    toolchain = ROOT / "tools" / details["on Windows"] if WINDOWS else DEVKITPRO / details["toolchain"]
+    settings = [f"-DNL_READY_SHADERS={graphics.as_posix()}"] if console == 2 else \
+               [f"-DNL_VULKAN_HEADERS={(VULKAN_FOLDER / 'include').as_posix()}", f"-DNL_SWITCH_MESA={graphics.as_posix()}"]
+    run([cmake, "-S", SOURCE / "native", "-B", folder, "-G", "Ninja", f"-DCMAKE_TOOLCHAIN_FILE={toolchain.as_posix()}", "-DCMAKE_BUILD_TYPE=Release"]
+        + settings + ([] if LINUX else [f"-DCMAKE_MAKE_PROGRAM={exe(NINJA_PROGRAM).as_posix()}"]), "Preparing the program")
     progress = Progress("Building")
 
     def seen(line):
@@ -801,7 +897,7 @@ def build_program(options, driver):
             progress.at(int(match.group(1)), int(match.group(2)))
 
     try:
-        run([cmake, "--build", PROGRAM_FOLDER, "--parallel", jobs(options)], "Building the program", seen)
+        run([cmake, "--build", folder, "--parallel", jobs(options)], "Building the program", seen)
     except Problem as problem:
         raise Problem(f"{problem}\n\nIf it says \"Killed\" or \"out of memory\", start the script again with --jobs 1. What is built already is kept.")
     finally:
@@ -811,8 +907,8 @@ def build_program(options, driver):
     return program
 
 
-def ask_for_output(options):
-    standard = WORK / "finished"
+def ask_for_output(options, console):
+    standard = CONSOLES[console]["finished"]
     while True:
         answer = options.output or ("" if options.yes else ask(f"Folder for the finished files (it can be the SD card itself) [{standard}]:"))
         folder = Path(os.path.normpath(typed_path(answer))) if answer else standard
@@ -833,15 +929,17 @@ def ask_for_output(options):
         print(problem)
 
 
-def put_together(options, folder, program, library, game):
+def put_together(options, console, folder, program, library, game):
     """The SD card's folder. Saves and settings that are there stay as they are."""
     target = folder / CARD
     files = [(program, target / "3dnewland.nro"),
              (library / "libnl_aot.so", target / "user" / "nl" / "recomp-android" / "libnl_aot.so"),
              (library / "module.json", target / "user" / "nl" / "recomp-android" / "module.json"),
              (game, target / "user" / "game.3ds")]
-    if SHADER_LIST.is_file():
+    if console == 1 and SHADER_LIST.is_file():
         files.append((SHADER_LIST, target / "pwr_gl_programs.start.bin"))
+    if console == 2 and all(file.is_file() for file in SHADER_LISTS_2):
+        files += [(file, target / file.name) for file in SHADER_LISTS_2]
 
     def same(one, other):
         return other.is_file() and one.stat().st_size == other.stat().st_size and sha256(one) == sha256(other)
@@ -863,11 +961,12 @@ def put_together(options, folder, program, library, game):
     return target
 
 
-def explain(target):
+def explain(console, target):
+    details = CONSOLES[console]
     folder = target.parent.parent
     size = sum(file.stat().st_size for file in target.rglob("*") if file.is_file()) / (1 << 20)
     print(f"""
-== Super Mario 3D Land for the Switch is ready ==
+== Super Mario 3D Land for the {details['console']} is ready ==
 
 It is in:  {target}  ({size:.0f} MB)
 
@@ -875,7 +974,7 @@ What to do now:
 
 1. Copy the folder "switch" from
      {folder}
-   to the top of your Switch's SD card. If the card has a "switch" folder already, let them be merged.
+   to the top of your {details['console']}'s SD card. If the card has a "switch" folder already, let them be merged.
    The card should then look like this:
 
      switch/3dnewland/3dnewland.nro
@@ -883,21 +982,23 @@ What to do now:
      switch/3dnewland/user/nl/recomp-android/libnl_aot.so
      switch/3dnewland/user/nl/recomp-android/module.json
 
-2. On the Switch, hold R while you start any game, until the Homebrew Menu opens. Choose 3DNewLand there.
+2. On the {details['console']}, hold R while you start any game, until the Homebrew Menu opens. Choose {details['menu']} there.
    (From the album the Homebrew Menu has too little memory for it.)
 
-3. While you play for the first time the Switch prepares the graphics, so new places can stutter for a moment. It keeps
+3. While you play for the first time the console prepares the graphics, so new places can stutter for a moment. It keeps
    what it made on the SD card, and the next time is smoother.
 
-For a newer build, copy the folder again. Your saves and settings stay.
+For a newer build, copy the folder again. Your saves and settings stay. If you played on the other console before, copy
+switch/3dnewland/user/native-save from its card, too: these are your saves.
 
 These files contain your copy of the game. They are for you only; please do not share them.""")
 
 
 def main():
-    parser = argparse.ArgumentParser(prog=SCRIPT, description="Builds Super Mario 3D Land for the Nintendo Switch from your own copy of the game. "
+    parser = argparse.ArgumentParser(prog=SCRIPT, description="Builds Super Mario 3D Land for the Switch 1 or the Switch 2 from your own copy of the game. "
                                      "Without options it asks.")
     parser.add_argument("--game", metavar="FILE", help="your game file: a decrypted .3ds, .cci or .cxi")
+    parser.add_argument("--console", type=int, choices=(1, 2), help="1 for Switch 1, 2 for Switch 2")
     parser.add_argument("--output", metavar="FOLDER", help="folder for the finished files; it can be the SD card itself")
     parser.add_argument("--jobs", type=int, metavar="NUMBER", help="how many files to compile at once; fewer need less memory")
     parser.add_argument("--yes", action="store_true", help="install without asking, and use the standard answers")
@@ -915,17 +1016,23 @@ def main():
     title(1, "installing what is missing")
     install_missing(options)
     title(2, "checking what the build needs")
-    check_dependencies()
-    title(3, "your game")
+    ready = check_dependencies()
+    title(3, "what to build")
+    console = ask_for_console(options, ready)
+    graphics = unpack_shaders() if console == 2 else None
+    print()
     game, program_id = find_game(options)
-    folder = ask_for_output(options)
+    folder = ask_for_output(options, console)
     title(4, "translating the game")
     library = translate(options, game, program_id)
     title(5, "the graphics driver")
-    driver = build_driver()
-    title(6, "building the program")
-    program = build_program(options, driver)
-    explain(put_together(options, folder, program, library, game))
+    if console == 2:
+        print("The Switch 2's graphics driver is OunceVK, which is installed already. Nothing has to be built for it.")
+    else:
+        graphics = build_driver()
+    title(6, f"building the program for the {CONSOLES[console]['console']}")
+    program = build_program(options, console, graphics)
+    explain(console, put_together(options, console, folder, program, library, game))
 
 
 if __name__ == "__main__":

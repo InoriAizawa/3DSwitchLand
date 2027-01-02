@@ -1,5 +1,5 @@
 @echo off
-rem Builds 3DSwitchLand (Super Mario 3D Land for the Nintendo Switch) on Windows, from your own copy of the game.
+rem Builds 3DSwitchLand (Super Mario 3D Land for the Switch 1 or the Switch 2) on Windows, from your own copy of the game.
 rem Double-click it. The work is done by tools\build-windows.ps1; "build-windows.bat --help" shows the options.
 setlocal
 set "NL_STARTED_IN=%CD%"

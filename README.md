@@ -28,7 +28,8 @@ No emulator, 30 FPS like the original, 720p in handheld mode, and everything on 
 > **No game files are included.** You need your own copy of Super Mario 3D Land. The build script makes the game from it on your computer.
 
 > [!NOTE]
-> This version is for the first **Nintendo Switch**. A version for the **Switch 2** is planned and does not exist yet.
+> The build script asks whether to build for the first **Nintendo Switch** or for the **Switch 2**. The Switch 2 version is new and has
+> hardly been tested yet.
 
 <br>
 
@@ -50,7 +51,7 @@ No emulator, 30 FPS like the original, 720p in handheld mode, and everything on 
 You need:
 
 - your own copy of Super Mario 3D Land as a **decrypted** `.3ds`, `.cci` or `.cxi` file;
-- a Switch that already runs homebrew (Atmosphère), with about 400 MB free on its SD card;
+- a Switch 1 (Atmosphère) or Switch 2 (kaiHEN) that already runs homebrew, with about 400 MB free on its SD card;
 - a computer with Windows, macOS or Linux, and about 3 GB of free space.
 
 Get the project: at the top of this page choose **Code**, then **Download ZIP**, and unpack all of it. Then start the script for your
@@ -63,11 +64,11 @@ system in the unpacked folder:
 | [Linux](README-SWITCH.md#linux) | in a terminal: `bash build-linux.sh` |
 | [Bazzite, SteamOS, NixOS and other read-only systems](README-SWITCH.md#linux-with-a-read-only-system) | in a terminal: `bash build-immutable.sh` |
 
-The script looks for everything the build needs, asks before it installs what is missing, asks for your game file, and puts together
-a folder for the SD card.
+The script looks for everything the build needs, asks before it installs what is missing, asks for your console and your game file, and
+puts together a folder for the SD card.
 
 Then copy the finished `switch` folder to the top of the SD card. On the Switch, **hold R while you start any game** until the Homebrew
-Menu opens, and choose **3DNewLand**.
+Menu opens, and choose **3DNewLand** (on the Switch 2: **3DNewLand (Switch 2)**).
 
 <br>
 
@@ -100,7 +101,7 @@ Tested on one original Switch (handheld, system 23.0.1, Atmosphère 1.12.1) with
 | The rest of the game | not played on a console yet |
 | Docked | not tested yet |
 | American, Japanese, Korean and Taiwanese versions | the script accepts them, not tested on a console yet |
-| Switch 2 | planned |
+| Switch 2 | runs on one console, only tried briefly |
 
 Known problems:
 
@@ -139,9 +140,9 @@ the Switch's processor. Only the hardware around the game (graphics, sound, butt
 <summary><b>Does it overclock my Switch?</b></summary>
 <br>
 
-While the game runs, the processor is set to 1785 MHz. That is a speed the system has itself, for loading screens, and more than games
-normally get (1020 MHz). In handheld mode the graphics chip is set to 460 MHz, the highest speed games get there. Both go back when you
-leave the game.
+On the Switch 2, no. On the first Switch, the processor is set to 1785 MHz while the game runs. That is a speed the system has itself,
+for loading screens, and more than games normally get (1020 MHz). In handheld mode the graphics chip is set to 460 MHz, the highest speed
+games get there. Both go back when you leave the game.
 </details>
 
 <details>
@@ -168,6 +169,7 @@ file for each start, the newest ten. Say where in the game you were and whether 
   **[msr2ds](https://github.com/gminustwo/msr2ds)**.
 - **[RedPepper](https://github.com/3dsdecomp/redpepper)** by 3dsdecomp and contributors: the names of the game's functions and classes.
 - **[devkitPro](https://devkitpro.org)** and **[switchbrew](https://github.com/switchbrew)**: the compiler, libnx and nx-hbloader.
+- **[ouncebrew](https://pkg.ouncebrew.org)**: libounce, the graphics driver OunceVK and libkaihen, for the Switch 2.
 - **[Mesa](https://mesa3d.org)**, and **[SwitchWaker](https://github.com/centollOS/SwitchWaker)** for the changes that keep finished shaders on
   the SD card.
 - Everyone else is in the settings under **Credits**.

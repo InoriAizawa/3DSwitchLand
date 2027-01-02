@@ -382,7 +382,10 @@ uint8_t *nl_nx_guest_memory(size_t *size) {
     for (size_t i = 0; i < sizeof mib / sizeof mib[0] && !g_guest; i++) {
         const u64 bytes = (u64)mib[i] << 20;
         if (i + 1 < sizeof mib / sizeof mib[0] && room < bytes + (2048ull << 20)) continue;   /* (2 GiB left for the rest: the pictures, the driver) */
-        if ((g_guest = aligned_alloc(2u << 20, bytes))) g_guest_size = bytes;
+        /* (at most 64 KiB of alignment: libounce's malloc holds all but 128 MiB of the heap in one arena, and looks for a block
+           of a greater alignment in the rest only. At 2 MiB the first run on a console had none of the three, 2027-01-01) */
+        if ((g_guest = aligned_alloc(0x10000, bytes))) g_guest_size = bytes;
+        else fprintf(stderr, "native: %u MiB for the 3DS's memory: not given (%llu MiB free)\n", mib[i], (unsigned long long)(room >> 20));
     }
     *size = g_guest_size;
     if (!g_guest) { fprintf(stderr, "native: no memory for the 3DS's (%llu MiB free)\n", (unsigned long long)(room >> 20)); return NULL; }

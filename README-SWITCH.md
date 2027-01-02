@@ -331,10 +331,8 @@ The script:
 - The fresh Linux systems were containers. They contain less than an installed system does, so nothing was there by accident.
 - From the same game file, every system made exactly the same translated code as the build that runs on the Switch. Windows and Linux also
   made the same program, except for the number that the linker gives to every build.
-- devkitPro always installs its newest compiler, 16.2.0 in these tests. The versions that ran on a console so far were made with 16.1.0.
-- On the Switch 2, the version that ran also had a list of the game's shaders with it. The script cannot include that list, because it is
-  made from the game. Without it the console prepares more while you play for the first time, and uses a slower general shader for a part of
-  the drawing. This has not been tried on a console yet.
+- devkitPro always installs its newest compiler, 16.2.0 in these tests. The Switch 2 program made with it runs on a console. The Switch 1
+  versions that ran on a console so far were made with 16.1.0.
 
 The program on the console: see [State of the port](README.md#state-of-the-port).
 

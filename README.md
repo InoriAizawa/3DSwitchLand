@@ -28,8 +28,8 @@ No emulator, 30 FPS like the original, 720p in handheld mode, and everything on 
 > **No game files are included.** You need your own copy of Super Mario 3D Land. The build script makes the game from it on your computer.
 
 > [!NOTE]
-> The build script asks whether to build for the first **Nintendo Switch** or for the **Switch 2**. The Switch 2 version is new and has
-> hardly been tested yet.
+> The build script asks whether to build for the first **Nintendo Switch** or for the **Switch 2**. The Switch 2 version is new and
+> has been tested on one console so far.
 
 <br>
 
@@ -101,7 +101,7 @@ Tested on one original Switch (handheld, system 23.0.1, Atmosphère 1.12.1) with
 | The rest of the game | not played on a console yet |
 | Docked | not tested yet |
 | American, Japanese, Korean and Taiwanese versions | the script accepts them, not tested on a console yet |
-| Switch 2 | runs on one console, only tried briefly |
+| Switch 2 | works on one console, built with the script |
 
 Known problems:
 
